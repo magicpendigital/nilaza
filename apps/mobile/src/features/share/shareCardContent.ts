@@ -64,6 +64,8 @@ export type ShareRequest = {
   /** Public sky of the day, only for the daily_sky surface. */
   sky?: ShareSkyDay | null;
   primary?: "image" | "link";
+  /** book_quote only: the Vietnam date (YYYY-MM-DD) of the shared line, so the web page opens the same line. */
+  quoteDate?: string | null;
 };
 
 const noteText = (language: Language) => (language === "vi" ? "Để tự phản chiếu, không phải dự đoán." : "For self-reflection, not prediction.");

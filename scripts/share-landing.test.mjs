@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import fs from "node:fs";
-import { drawWebCard, elementPairKey, isShareVariant, meaningBody, parseMeaningFlag, parseOrientations, playReferrerUrl, readWebDraw, vnDateKey, quoteBooks, quoteDateKey, quoteHash, quoteItemIndex, quoteLibraryPick, isZodiacId, parseCardIds, parseSharedSky, randomIndex, parseShortPath, readShareArrival, shareArrivalAt, shareMeta, shareUtm, sharePhaseNames, shareSurfaces, shareVariants, sunSignFromDateInput, sunSignOf, variantFromSearch, zodiac } from "../apps/web/src/lib/shareLanding.ts";
+import { drawWebCard, elementPairKey, isShareVariant, meaningBody, parseMeaningFlag, parseOrientations, playReferrerUrl, readWebDraw, vnDateKey, quoteBooks, quoteDateKey, quoteHash, parseQuoteDate, quoteDateAgeDays, formatQuoteDate, quoteSourceLine, quoteFallback, QUOTE_LINK_MAX_AGE_DAYS, quoteItemIndex, quoteLibraryPick, isZodiacId, parseCardIds, parseSharedSky, randomIndex, parseShortPath, readShareArrival, shareArrivalAt, shareMeta, shareUtm, sharePhaseNames, shareSurfaces, shareVariants, sunSignFromDateInput, sunSignOf, variantFromSearch, zodiac } from "../apps/web/src/lib/shareLanding.ts";
 import { shareCtaOf } from "../apps/web/src/lib/shareCta.ts";
 import { decodeShareCode, encodeShareCode } from "../packages/share-contracts/share-short-code.ts";
 
@@ -188,7 +188,8 @@ test("public analytics accepts the two share events and drops free text and unkn
   delete globalThis.window;
 });
 
-// Same table as apps/mobile/src/features/bookQuote/__tests__/content.test.ts: the web and the app pick the same line.
+// The app now gets its line from the server; scripts/book-quote-sql.test.mjs replays the SQL pick against this same
+// hash for 400+ dates, so this table pins the page to the line the app shows on those dates.
 test("the quote page picks the same daily line as the app", () => {
   const files = quoteBooks.map((book) => JSON.parse(fs.readFileSync(`packages/content/data/book-quotes/${book.id}.json`, "utf8"))).filter((file) => file.review.status === "approved" && file.items.length);
   const table = [
@@ -336,4 +337,65 @@ test("_redirects serves each short path from its share page with status 200", ()
     ["/en/c/:code", "/en/share/card/", "200"],
     ["/en/r/:code", "/en/share/reading/", "200"]
   ]);
+});
+
+test("quote links: the Vietnam date in d= opens that day for 30 days, anything else is the fallback", () => {
+  const today = "2026-11-29";
+  assert.deepEqual(parseQuoteDate("", today), { status: "today", dateKey: today });
+  assert.deepEqual(parseQuoteDate("?utm_source=share&d=", today), { status: "today", dateKey: today });
+  assert.deepEqual(parseQuoteDate("?d=2026-11-29", today), { status: "today", dateKey: today });
+  assert.deepEqual(parseQuoteDate("?utm_source=share&utm_medium=card&utm_campaign=book_quote&d=2026-11-28", today), { status: "shared", dateKey: "2026-11-28" });
+  assert.equal(QUOTE_LINK_MAX_AGE_DAYS, 30);
+  assert.deepEqual(parseQuoteDate("?d=2026-10-30", today), { status: "shared", dateKey: "2026-10-30" }); // 30 days back
+  assert.deepEqual(parseQuoteDate("?d=2026-10-29", today), { status: "invalid" }); // 31 days back
+  assert.deepEqual(parseQuoteDate("?d=2026-11-30", today), { status: "invalid" }); // the future
+  for (const bad of ["2026-02-30", "2026-13-01", "26-11-29", "2026-11-29T00:00", "<script>", "2026/11/29", "2019-12-31"]) {
+    assert.deepEqual(parseQuoteDate(`?d=${encodeURIComponent(bad)}`, today), { status: "invalid" }, bad);
+  }
+  // Across a year end and a leap day.
+  assert.equal(quoteDateAgeDays("2027-12-31", "2028-01-01"), 1);
+  assert.equal(quoteDateAgeDays("2028-02-28", "2028-03-01"), 2);
+  assert.equal(quoteDateAgeDays("2028-02-30", "2028-03-01"), null);
+  // "Today" is the Vietnam day: 18:00 UTC on 28/11 is already 29/11 in Vietnam.
+  assert.equal(vnDateKey(new Date(Date.UTC(2026, 10, 28, 18, 0))), "2026-11-29");
+  assert.equal(formatQuoteDate("2026-11-05", "vi"), "05/11/2026");
+  assert.equal(formatQuoteDate("2026-11-05", "en"), "November 5, 2026");
+});
+
+test("a shared date opens the same line as the app on that day, and the chips keep that day", () => {
+  const files = quoteBooks.map((book) => JSON.parse(fs.readFileSync(`packages/content/data/book-quotes/${book.id}.json`, "utf8"))).filter((file) => file.review.status === "approved" && file.items.length);
+  const counts = files.map((file) => file.items.length);
+  const linked = parseQuoteDate("?d=2026-11-28", "2026-12-05");
+  assert.equal(linked.status, "shared");
+  // Same pick as the parity table above for 2026-11-28, even a week later.
+  const pick = quoteLibraryPick(linked.dateKey, counts);
+  assert.equal(files[pick.bookIndex].book, "kinh-dich");
+  assert.equal(files[pick.bookIndex].items[pick.itemIndex].id, "kd-09");
+  const phapCu = files.find((file) => file.book === "kinh-phap-cu");
+  assert.equal(phapCu.items[quoteItemIndex(phapCu.book, linked.dateKey, phapCu.items.length)].id, "pc-025");
+});
+
+test("the quote page: approved copy, full source, fallback line from the file, no server client", () => {
+  const page = fs.readFileSync("apps/web/src/components/share/ShareLanding.astro", "utf8");
+  for (const copy of [
+    "Một câu người xưa, gửi bạn.", "Câu ngày ${date} · người gửi chọn từ Nilaza", "Câu hỏi cho bạn", "Xem câu cùng ngày của sách khác:",
+    "Mỗi câu trong Nilaza có lời bình ngắn và chỗ để bạn viết vài dòng cho riêng mình.", "Đọc lời bình trong Nilaza",
+    "Chưa mở được câu người bạn đã gửi", "Trong lúc chờ, đây là một câu nhỏ để bạn đọc.", "Thử lại", "Mở Nilaza trên Google Play", "<noscript>"
+  ]) assert.ok(page.includes(copy), copy);
+  assert.doesNotMatch(page, /supabase|createClient|import\.meta\.env|PUBLIC_[A-Z_]+/i);
+  assert.match(page, /quoteSourceLine\(book\.author, book\.title, ref\)/);
+  // The fallback: Kinh Pháp Cú · Phẩm Hiền Trí · kệ 82, approved, text taken from the file.
+  const file = JSON.parse(fs.readFileSync(`packages/content/data/book-quotes/${quoteFallback.book}.json`, "utf8"));
+  assert.equal(file.review.status, "approved");
+  const item = file.items.find((entry) => entry.id === quoteFallback.itemId);
+  assert.equal(item.quote.vi, "Người trí, sau khi lắng nghe giáo pháp, trở nên thanh tịnh, như một hồ nước sâu, phẳng và lặng.");
+  assert.equal(item.quote.en, "Wise people, after they have listened to the laws, become serene, like a deep, smooth, and still lake.");
+  assert.equal(quoteSourceLine("Kinh Pháp Cú", file.title.vi, item.ref.vi), "Kinh Pháp Cú · Phẩm Hiền Trí · kệ 82");
+  assert.equal(quoteSourceLine("The Dhammapada", file.title.en, item.ref.en), "Dhammapada · The Wise Man · v. 82");
+  assert.equal(quoteSourceLine("Lão Tử", "Đạo Đức Kinh", "Chương 9"), "Lão Tử · Đạo Đức Kinh · Chương 9");
+  assert.equal(quoteSourceLine("The I Ching", "I Ching", "Hexagram 1"), "I Ching · Hexagram 1");
+  // The app's link carries only the Vietnam date (no personal data) and the page reads it with the Vietnam day.
+  assert.match(page, /parseQuoteDate\(location\.search, vnDateKey\(\)\)/);
+  const link = fs.readFileSync("apps/mobile/src/features/share/shareLink.ts", "utf8");
+  assert.match(link, /quoteDate/);
 });

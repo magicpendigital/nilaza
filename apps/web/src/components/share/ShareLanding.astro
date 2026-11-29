@@ -5,7 +5,7 @@ import WaitlistForm from "../WaitlistForm.astro";
 import ShareCta from "./ShareCta.astro";
 import ShareTrust from "./ShareTrust.astro";
 import { shareCtaOf } from "../../lib/shareCta";
-import { quoteBooks, sharePhaseNames, zodiac, type ShareVariant } from "../../lib/shareLanding";
+import { quoteBooks, quoteFallback, quoteSourceLine, sharePhaseNames, zodiac, type ShareVariant } from "../../lib/shareLanding";
 import type { Locale } from "../../lib/site";
 import cards from "../../../../../packages/content/data/tarot-cards.json";
 import numerology from "../../../../../packages/content/data/numerology-blocks.json";
@@ -45,21 +45,29 @@ const skyText = wants("sky")
     }
   : null;
 // Book lines: only files whose review is approved (the app's draft gate), only the quote, reference and question.
-type QuoteFile = { book: string; review: { status: string }; items: { ref: Text; quote: Text; question: Text }[] };
+type QuoteFile = { book: string; title: Text; review: { status: string }; items: { id: string; ref: Text; quote: Text; question: Text }[] };
 const quoteFiles: Record<string, QuoteFile> = { "dao-duc-kinh": daoDucKinh, "suy-tuong": suyTuong, "kinh-phap-cu": kinhPhapCu, "binh-phap-ton-tu": binhPhap, "kinh-dich": kinhDich } as Record<string, QuoteFile>;
 const quote = wants("quote")
   ? quoteBooks
       .filter((book) => quoteFiles[book.id].review.status === "approved" && quoteFiles[book.id].items.length > 0)
-      .map((book) => ({ id: book.id, label: pick(book.label), author: pick(book.author), items: quoteFiles[book.id].items.map((item) => [pick(item.quote), pick(item.ref), pick(item.question)]) }))
+      .map((book) => ({ id: book.id, label: pick(book.label), author: pick(book.author), title: pick(quoteFiles[book.id].title), items: quoteFiles[book.id].items.map((item) => [pick(item.quote), pick(item.ref), pick(item.question)]) }))
   : null;
+// The line shown when a link cannot be opened (prototype v4): Kinh Pháp Cú · Phẩm Hiền Trí · kệ 82, read from the file.
+const fallbackBook = quoteBooks.find((book) => book.id === quoteFallback.book)!;
+const fallbackFile = quoteFiles[quoteFallback.book];
+const fallbackItem = fallbackFile.review.status === "approved" ? fallbackFile.items.find((item) => item.id === quoteFallback.itemId) : undefined;
+const quoteFallbackLine = fallbackItem ? { text: pick(fallbackItem.quote), source: quoteSourceLine(pick(fallbackBook.author), pick(fallbackFile.title), pick(fallbackItem.ref)) } : null;
 const data = JSON.stringify({ locale, variant, tarot, numbers, sky: skyText, quote }).replace(/</g, "\\u003c");
 const cta = shareCtaOf(locale, undefined, variant);
+// Before the Play listing is public, the app buttons on the quote page lead to the waitlist below (#join).
+const quoteAppLink = cta.kind === "play" ? { href: cta.href, store: vi ? "Mở Nilaza trên Google Play" : "Open Nilaza on Google Play" } : { href: cta.href, store: cta.label };
+const quoteAppAttrs = cta.kind === "play" ? { rel: "noopener", target: "_blank" } : {};
 const heading = {
   card: vi ? "Một lá bài để chậm lại một nhịp." : "One card to slow down for a moment.",
   reading: vi ? "Một trải bài để ngồi nghĩ cùng nhau." : "A spread to think about together.",
   numbers: vi ? "Con số chủ đạo của bạn là gì?" : "What is your life path number?",
   sky: vi ? "Bầu trời của một ngày." : "The sky of one day.",
-  quote: vi ? "Một câu cho hôm nay." : "A line for today."
+  quote: vi ? "Một câu người xưa, gửi bạn." : "A line from the ancients, sent to you."
 };
 ---
 <section class="share-hero" data-share-root data-variant={variant}><div class="shell share-frame">
@@ -117,24 +125,57 @@ const heading = {
   {wants("quote") && quote && quote.length > 0 && (
     <div class="panel" data-panel="quote" hidden={!show("quote")}>
       <h1 class="display">{heading.quote}</h1>
-      <p class="lead">{vi ? "Một người bạn vừa chia sẻ một câu từ sách cổ trên Nilaza. Mỗi ngày một câu, kèm một câu hỏi để bạn tự ngẫm." : "A friend just shared a line from an old book on Nilaza. One line a day, with a question to sit with."}</p>
-      <figure class="quote-block" data-quote hidden aria-live="polite">
-        <blockquote class="quote-text" data-quote-text></blockquote>
-        <figcaption class="quote-source" data-quote-source></figcaption>
-        <p class="eyebrow quote-ask">{vi ? "Câu hỏi cho mình" : "A question for you"}</p>
+      <p class="quote-date" data-quote-date hidden></p>
+      <div data-quote-shared hidden>
+        <figure class="quote-block" aria-live="polite">
+          <blockquote class="quote-text" data-quote-text></blockquote>
+          <figcaption class="quote-source" data-quote-source></figcaption>
+        </figure>
+        <p class="eyebrow quote-ask">{vi ? "Câu hỏi cho bạn" : "A question for you"}</p>
         <p class="question" data-quote-question></p>
-      </figure>
-      <div class="try">
-        <p class="eyebrow">{vi ? "Câu hôm nay của sách khác" : "Today's line from another book"}</p>
-        <div class="book-tabs" data-quote-books role="group" aria-label={vi ? "Chọn sách" : "Choose a book"}>
-          {quote.map((book) => <button class="book-tab" type="button" data-book={book.id} aria-pressed="false">{book.label}</button>)}
+        <div class="try">
+          <p class="eyebrow">{vi ? "Xem câu cùng ngày của sách khác:" : "See the same day's line from another book:"}</p>
+          <div class="book-tabs" data-quote-books role="group" aria-label={vi ? "Chọn sách" : "Choose a book"}>
+            {quote.map((book) => <button class="book-tab" type="button" data-book={book.id} aria-pressed="false">{book.label}</button>)}
+          </div>
+          <p class="note">{vi ? "Câu được chọn theo ngày, giống trong ứng dụng. Không có gì được gửi đi." : "The line is chosen by the date, as in the app. Nothing is sent."}</p>
         </div>
-        <p class="note">{vi ? "Câu được chọn theo ngày trên máy bạn, giống trong ứng dụng. Không có gì được gửi đi." : "The line is chosen by the date on your device, as in the app. Nothing is sent."}</p>
+        <div class="quote-cta">
+          <p class="quote-cta-benefit">{vi ? "Mỗi câu trong Nilaza có lời bình ngắn và chỗ để bạn viết vài dòng cho riêng mình." : "Every line in Nilaza comes with a short commentary and a place to write a few lines of your own."}</p>
+          <a class="button secondary" href={quoteAppLink.href} {...quoteAppAttrs} data-analytics-event="waitlist_cta_click" data-analytics-source="share" data-analytics-surface="share_landing" data-analytics-target="quote">{vi ? "Đọc lời bình trong Nilaza" : "Read the commentary in Nilaza"}</a>
+        </div>
       </div>
+      {/* Shown by the script when the link cannot be opened (bad or too old date, script error); the same text without JavaScript. */}
+      <div class="quote-fallback" data-quote-error hidden role="status">
+        <h2 class="result-title">{vi ? "Chưa mở được câu người bạn đã gửi" : "We could not open the line your friend sent"}</h2>
+        <p class="lead">{vi ? "Trong lúc chờ, đây là một câu nhỏ để bạn đọc." : "In the meantime, here is a short line to read."}</p>
+        {quoteFallbackLine && (
+          <figure class="quote-block">
+            <blockquote class="quote-text">{quoteFallbackLine.text}</blockquote>
+            <figcaption class="quote-source">{quoteFallbackLine.source}</figcaption>
+          </figure>
+        )}
+        <div class="quote-actions">
+          <a class="button" href="" data-quote-retry>{vi ? "Thử lại" : "Try again"}</a>
+          <a class="button secondary" href={quoteAppLink.href} {...quoteAppAttrs}>{quoteAppLink.store}</a>
+        </div>
+      </div>
+      <noscript>
+        <div class="quote-fallback">
+          <p class="lead">{vi ? "Trang này cần JavaScript để mở câu người bạn đã gửi. Trong lúc chờ, đây là một câu nhỏ để bạn đọc." : "This page needs JavaScript to open the line your friend sent. In the meantime, here is a short line to read."}</p>
+          {quoteFallbackLine && (
+            <figure class="quote-block">
+              <blockquote class="quote-text">{quoteFallbackLine.text}</blockquote>
+              <figcaption class="quote-source">{quoteFallbackLine.source}</figcaption>
+            </figure>
+          )}
+          <a class="button secondary" href={quoteAppLink.href}>{quoteAppLink.store}</a>
+        </div>
+      </noscript>
     </div>
   )}
 
-  <ShareCta {locale} variant={variant === "auto" ? "share" : variant} />
+  {variant !== "quote" && <ShareCta {locale} variant={variant === "auto" ? "share" : variant} />}
   <ShareTrust {locale} />
 </div></section>
 {cta.kind === "waitlist" && (
@@ -146,7 +187,7 @@ const heading = {
 <script is:inline type="application/json" id="share-landing-data" set:html={data}></script>
 <script>
   import { trackPublicEvent } from "../../lib/analytics";
-  import { drawWebCard, isShareVariant, meaningBody, parseCardIds, parseMeaningFlag, parseOrientations, parseSharedSky, playReferrerUrl, quoteDateKey, quoteItemIndex, quoteLibraryPick, parseShortPath, readWebDraw, shareArrivalAt, variantFromSearch, vnDateKey, type ShareVariant, type WebDraw } from "../../lib/shareLanding";
+  import { drawWebCard, isShareVariant, meaningBody, parseCardIds, parseMeaningFlag, parseOrientations, parseSharedSky, formatQuoteDate, parseQuoteDate, playReferrerUrl, quoteItemIndex, quoteLibraryPick, quoteSourceLine, parseShortPath, readWebDraw, shareArrivalAt, variantFromSearch, vnDateKey, type ShareVariant, type WebDraw } from "../../lib/shareLanding";
   import { lifePathNumber, parseBirthDate } from "../../../../mobile/src/features/numerology/calc";
   import { decodeShareCode } from "../../../../../packages/share-contracts/share-short-code";
 
@@ -157,7 +198,7 @@ const heading = {
     tarot: Record<string, Card> | null;
     numbers: { blocks: Record<string, { title: string; leans: string; question: string }>; masters: Record<string, string> } | null;
     sky: { signs: Record<string, string>; phases: Record<string, string>; moon: Record<string, { tone: Record<string, string>; body: string }> } | null;
-    quote: { id: string; label: string; author: string; items: [string, string, string][] }[] | null;
+    quote: { id: string; label: string; author: string; title: string; items: [string, string, string][] }[] | null;
   };
   const raw = document.getElementById("share-landing-data")?.textContent;
   const data = raw ? (JSON.parse(raw) as Data) : null;
@@ -327,32 +368,56 @@ const heading = {
       }
     }
 
-    if (panelName === "quote" && data.quote?.length) {
-      const books = data.quote;
-      const dateKey = quoteDateKey();
-      const block = root.querySelector<HTMLElement>("[data-quote]");
-      const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-quote-books] [data-book]")];
-      const set = (selector: string, text: string) => { const element = root.querySelector<HTMLElement>(selector); if (element) element.textContent = text; };
-      // First the app's line of the day from the whole library; a book tab then shows that book's own line of the day.
-      const showBook = (index: number, itemIndex = quoteItemIndex(books[index].id, dateKey, books[index].items.length)) => {
-        const book = books[index];
-        const [text, ref, question] = book.items[itemIndex];
-        set("[data-quote-text]", text);
-        set("[data-quote-source]", `${book.author} · ${ref}`);
-        set("[data-quote-question]", question);
-        for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.book === book.id));
-        if (block) block.hidden = false;
+    if (panelName === "quote") {
+      // The generic call to action of the old /share address gives way to the quote page's own buttons.
+      root.querySelector<HTMLElement>(".share-cta")?.setAttribute("hidden", "");
+      const shared = root.querySelector<HTMLElement>("[data-quote-shared]");
+      const error = root.querySelector<HTMLElement>("[data-quote-error]");
+      const dateLine = root.querySelector<HTMLElement>("[data-quote-date]");
+      const showError = () => {
+        if (shared) shared.hidden = true;
+        if (dateLine) dateLine.hidden = true;
+        if (error) error.hidden = false;
       };
-      const daily = quoteLibraryPick(dateKey, books.map((book) => book.items.length));
-      if (daily) showBook(daily.bookIndex, daily.itemIndex);
-      for (const tab of tabs) {
-        tab.addEventListener("click", () => {
-          const index = books.findIndex((book) => book.id === tab.dataset.book);
-          if (index < 0) return;
-          showBook(index);
-          // The variant only: never which book or line.
-          tried();
-        });
+      root.querySelector<HTMLAnchorElement>("[data-quote-retry]")?.addEventListener("click", (event) => {
+        event.preventDefault();
+        location.reload();
+      });
+      try {
+        const books = data.quote ?? [];
+        const linkDate = parseQuoteDate(location.search, vnDateKey());
+        const daily = linkDate.status === "invalid" ? null : quoteLibraryPick(linkDate.dateKey, books.map((book) => book.items.length));
+        if (linkDate.status === "invalid" || !daily) throw new Error("quote link cannot be opened");
+        const dateKey = linkDate.dateKey;
+        const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-quote-books] [data-book]")];
+        const set = (selector: string, text: string) => { const element = root.querySelector<HTMLElement>(selector); if (element) element.textContent = text; };
+        if (dateLine) {
+          const date = formatQuoteDate(dateKey, lang);
+          dateLine.textContent = vi ? `Câu ngày ${date} · người gửi chọn từ Nilaza` : `Line of ${date} · chosen by the sender from Nilaza`;
+          dateLine.hidden = false;
+        }
+        // First the line of that day from the whole library; a book chip then shows that book's own line of the same day.
+        const showBook = (index: number, itemIndex = quoteItemIndex(books[index].id, dateKey, books[index].items.length)) => {
+          const book = books[index];
+          const [text, ref, question] = book.items[itemIndex];
+          set("[data-quote-text]", text);
+          set("[data-quote-source]", quoteSourceLine(book.author, book.title, ref));
+          set("[data-quote-question]", question);
+          for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.book === book.id));
+          if (shared) shared.hidden = false;
+        };
+        showBook(daily.bookIndex, daily.itemIndex);
+        for (const tab of tabs) {
+          tab.addEventListener("click", () => {
+            const index = books.findIndex((book) => book.id === tab.dataset.book);
+            if (index < 0) return;
+            showBook(index);
+            // The variant only: never which book, line or date.
+            tried();
+          });
+        }
+      } catch {
+        showError();
       }
     }
   }
@@ -399,6 +464,12 @@ const heading = {
 .quote-text{margin:0 0 14px;padding:0 0 0 18px;border-left:3px solid var(--gold);font:500 clamp(1.5rem,5vw,2.2rem)/1.3 var(--display);color:var(--ivory)}
 .quote-source{color:var(--moon);font-size:.92rem;margin:0 0 20px}
 .quote-ask{margin:0 0 6px}
+.quote-date{color:var(--moon);font-size:.92rem;margin:0 0 18px}
+.quote-cta{display:grid;gap:10px;justify-items:start;max-width:620px;margin:28px 0 0}
+.quote-cta-benefit{margin:0;color:var(--ivory)}
+.quote-fallback{max-width:680px}
+.quote-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0}
+[data-quote-shared][hidden],[data-quote-error][hidden],.share-cta[hidden]{display:none}
 .book-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .book-tab{min-height:44px;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ivory);font:inherit;font-size:.9rem;cursor:pointer}
 .book-tab[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}

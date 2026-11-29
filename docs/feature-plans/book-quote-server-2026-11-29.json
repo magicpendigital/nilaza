@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "taskId": "book-quote-server-2026-11-29",
+  "ownerAgent": "fullstack_agent",
+  "lane": "Backend + mobile service layer (phase A); mobile and web UI wiring after the Owner approves the prototype (phase B). Việc 2, lô câu sách (Owner decisions 28-29/11/2026).",
+  "goal": "Move the 'Lời người xưa' lines (Nilaza's Vietnamese translation, commentary and question) off the app bundle onto the server. The server picks the line of the day by Vietnam date and returns only that line (library-wide, or one book's line for the persona entry). A date may be asked for only within the last 30 Vietnam days, so a share link keeps its line for 30 days (Owner accepted 29/11 that this allows slowly collecting lines that are public in the repo anyway). The app caches what it fetched for the 24-hour offline window; with no cached line offline, Home shows one quiet line and the screen offers Thử lại and saved quotes (Owner approved design version 4, 29/11). The web share page keeps embedding the approved lines (Owner decision 29/11, no Supabase key on the web) and picks the line of the date carried in the link with the same algorithm as the server.",
+  "successCriteria": [
+    "Phase A, one migration under supabase/migrations/: table(s) for approved books and lines (RLS on, privileges revoked from public/anon/authenticated, select only to service_role) and get_book_quote_of_day(book_input text default null, date_input date default null), security definer, set search_path = '', granted to anon and authenticated. It uses the Asia/Ho_Chi_Minh date; an optional date_input (coordinator scope change 29/11 for share links) is honoured only from Vietnam today - 30 days through today, any other or null date falls back to today; it returns null or one line {dateKey, book, personaId, bookTitle{vi,en}, item{id, ref, quote, gloss, question} in vi and en}.",
+    "The pick is identical to today's app logic (FNV-1a 32-bit over '<date>|library' across approved books in bookQuoteBookOrder and their file order; '<date>|<book>' within one book), so old builds, the server and the share page agree on the same day. A PGlite test compares the SQL pick with the JS pick over at least 400 dates for the library and each book.",
+    "Content import: a generator script turns the approved files in packages/content/data/book-quotes/ into an idempotent SQL packet (upsert, hides lines no longer present) with a printed sha256; drafts are never imported. The Owner approves each packet hash before it runs.",
+    "Phase A, mobile service (no UI): getBookQuoteOfDay(book?) in backendClient using the anon client; a cache keyed by Vietnam date and book in AsyncStorage (device level, public content only) that serves the last fetched line during the 24-hour offline window; unit tests for fetch, cache hit, offline with and without cache, malformed payloads.",
+    "Phase B (Owner approved prototype version 4, https://claude.ai/artifact/8TcEX2kpWtfzjDikmAKUth, spec in docs/design/ux-analysis/book-quote-server-2026-11-29.md section 11): BookQuoteScreen, Home card, Explore entry, persona entry and share card read the fetched line through bookQuoteService; loading, slow, offline-cached, offline-none, error and empty states with the approved copy; Home shows the quiet line when no line is available; Chia sẻ sits under the source line; source line format 'Bản dịch: Nilaza, từ …' with '· có lược …' when cut; the five item JSON imports are removed from the mobile bundle (book metadata stays); the share link carries the Vietnam date of the shared line; the web share page picks that date's line from embedded approved lines (same FNV-1a pick as server), shows the approved header, labels and secondary CTA, and for an invalid or older-than-30-days date shows the approved fallback (Kinh Pháp Cú · Phẩm Hiền Trí · kệ 82) with Thử lại primary; saved quotes keep their text snapshot.",
+    "Checks: mobile tsc + jest, validate:data, validate:backend, supabase:check, supabase:migration-ledger:check, web:check + web:share:test, mobile web export, feature preflight; side-by-side comparison of the build with prototype version 4 and a post-coding customer panel."
+  ],
+  "writeScope": [
+    "docs/proposals/STARTUP_GATE_SERVER_CONTENT_2026-11-27.vi.md",
+    "docs/design/ux-analysis/book-quote-server-2026-11-29.md",
+    "docs/customer-reviews/book-quote-server-2026-11-29.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "PLAN.md",
+    "supabase/migrations/",
+    "supabase/content-packets/book-quotes/",
+    "scripts/build-book-quote-packet.mjs",
+    "scripts/book-quote-sql.test.mjs",
+    "package.json",
+    "apps/mobile/src/backendClient.ts",
+    "apps/mobile/src/features/bookQuote/bookQuoteService.ts",
+    "apps/mobile/src/features/bookQuote/__tests__/bookQuoteService.test.ts",
+    "apps/mobile/src/features/bookQuote/",
+    "apps/mobile/src/features/home/HomeExperience.tsx",
+    "apps/mobile/src/features/home/__tests__/HomeExperience.test.tsx",
+    "apps/mobile/src/features/explore/ExploreHome.tsx",
+    "apps/mobile/src/features/explore/__tests__/ExploreHome.test.tsx",
+    "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+    "apps/mobile/src/features/share/shareLink.ts",
+    "apps/mobile/src/features/share/shareCardContent.ts",
+    "apps/mobile/src/features/share/__tests__/",
+    "apps/mobile/src/features/access/index.ts",
+    "apps/mobile/src/features/privacy/localExport.ts",
+    "apps/mobile/src/features/privacy/__tests__/localExport.test.ts",
+    "apps/mobile/src/types.ts",
+    "apps/web/src/components/share/ShareLanding.astro",
+    "apps/web/src/lib/shareLanding.ts",
+    "scripts/share-landing.test.mjs",
+    "apps/mobile/App.tsx"
+  ],
+  "untouchedSurfaces": [
+    "Admin: no book quote editor in this lot; content is still written and reviewed in the repository and published as an Owner-approved SQL packet. Admin can be added in a later lot.",
+    "AI features, persona chat server contract (bookQuoteHandoff limits unchanged), journal, Tarot, numerology and astrology content stay as they are.",
+    "The repository stays public until production (Owner decision 29/11/2026: 1A, switch to private at the production stage), so the JSON files remain readable on GitHub for now.",
+    "Phase A changes no UI file: BookQuoteScreen, HomeExperience, ShareLanding.astro and content.ts keep the bundled files until phase B."
+  ],
+  "impact": {
+    "entryPoint": "Home card 'Lời người xưa', Explore entry, the persona book-line button, the BookQuote screen and the /share/quote web page. Phase A adds no entry point.",
+    "dataWrite": "Server: new content tables, written only by Owner-approved SQL packets. Device: AsyncStorage cache key for the fetched line (device level, public content only). Saved quotes unchanged (text snapshot per account).",
+    "backendContract": "One RPC get_book_quote_of_day(book_input) for anon and authenticated; no Edge Function, no deploy. The share page calls the same RPC in phase B with the project's publishable key from its build environment.",
+    "adminVisibility": "None in this lot (see untouchedSurfaces). The packet sha256 and the import receipt record what is live.",
+    "privacySafety": "No user data in the request or response; no device id, no account id, no rate-limit log. Content is public reflective text already reviewed with nilaza-content-review and approved by the Owner.",
+    "observability": "Failures surface as the offline state in the app; Supabase API logs show RPC errors. No new analytics event.",
+    "rollback": "Phase A: drop the function and tables (no app reads them yet). Phase B: a build that reads the server cannot fall back to bundled lines, so keep the function; to hide a line, run a packet without it."
+  },
+  "canonicalContracts": [
+    "packages/content/data/book-quotes/",
+    "apps/mobile/src/features/bookQuote/content.ts",
+    "apps/web/src/lib/shareLanding.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing for fullstack backend + mobile work."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Preflight, approvals and validation rules."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules for agents, approvals and delivery."
+    },
+    {
+      "path": "docs/proposals/STARTUP_GATE_SERVER_CONTENT_2026-11-27.vi.md",
+      "sha256": "89c5a1d7c4ab3bed4ac52afc232231ce011125278c6cb33646e65f902d97b05b",
+      "reason": "Proposal for Việc 2 (server content for book quotes) approved by the Owner 29/11."
+    },
+    {
+      "path": "apps/mobile/src/features/bookQuote/content.ts",
+      "sha256": "03baddb32bc3cb8fdd998435abd934e525c313e4e12081a7c086e349d69ce475",
+      "reason": "Current daily pick (FNV-1a, book order, draft gate) the server must match."
+    },
+    {
+      "path": "apps/web/src/lib/shareLanding.ts",
+      "sha256": "ef751945909c0bb859cc2182593fcba08269a4d44a8507702932f24a52a53047",
+      "reason": "Web copy of the daily pick used by the share landing page."
+    },
+    {
+      "path": "apps/web/src/components/share/ShareLanding.astro",
+      "sha256": "abf89868946b71a8a1c0d21871491877416e2018a13f7eb6b2ee4380578b8498",
+      "reason": "Embeds approved lines in page data today (phase B replaces this)."
+    },
+    {
+      "path": "apps/mobile/src/backendClient.ts",
+      "sha256": "455147bc9acb6fe3e7a7dfe5e1f35ec13c440e605c6dd48f458c2dfdb4a888d3",
+      "reason": "Anon Supabase client and RPC helpers the service extends."
+    },
+    {
+      "path": "supabase/migrations/20261128090000_app_release_policy.sql",
+      "sha256": "5239042fe30517d1633d96ace34711832c57056518b52aed8bd289b3623ba2da",
+      "reason": "Pattern for a security definer RPC granted to anon/authenticated."
+    },
+    {
+      "path": "apps/mobile/src/features/bookQuote/BookQuoteScreen.tsx",
+      "sha256": "2a13053e7ee1b402031e620cfb27b39781584232fc6ba578f3c13235f4049bae",
+      "reason": "Screen to rewire to the fetched line with the approved states."
+    },
+    {
+      "path": "apps/mobile/src/features/bookQuote/savedQuotes.ts",
+      "sha256": "bd1616d792c82534c8b1e5b1ca5644e35a1e0809efd5322e018e630b23813e77",
+      "reason": "Saved quotes keep their text snapshot; must work without bundled items."
+    },
+    {
+      "path": "apps/mobile/src/features/home/HomeExperience.tsx",
+      "sha256": "7bd6a0de11e75998b560aadb9fecfe6063483561993dcede9a50d4d2614b0fca",
+      "reason": "Home card reads the fetched line; quiet line when none."
+    },
+    {
+      "path": "apps/mobile/src/features/explore/ExploreHome.tsx",
+      "sha256": "7bcbcb936a2365ebca3849afbeec41649a8ba4fcb92ed104cd275611e80ebe95",
+      "reason": "Explore entry uses book metadata only."
+    },
+    {
+      "path": "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+      "sha256": "cedf995cd02a6892166de11e3da0d951115af553b13cd2b9813b55df683aa892",
+      "reason": "Persona book-line button fetches one book line."
+    },
+    {
+      "path": "apps/mobile/src/features/share/shareLink.ts",
+      "sha256": "f668e6f0cd0d08df666fa554d9900c5048f08825ed51cf1a1789e0f9af8070ea",
+      "reason": "Share link must carry the Vietnam date of the line."
+    },
+    {
+      "path": "apps/mobile/src/features/share/shareCardContent.ts",
+      "sha256": "5659181469ce9580700fb783bddb4819abf0cc099a1dc6076fb27881bb6aa35e",
+      "reason": "Share card reads the line on screen."
+    },
+    {
+      "path": "apps/mobile/src/features/access/index.ts",
+      "sha256": "a8a6acf0a29d7ad6b6f8cafbcd8ebbb1d4628098afa18208fefa8441228c33df",
+      "reason": "Re-exports book quote helpers."
+    },
+    {
+      "path": "apps/mobile/src/features/privacy/localExport.ts",
+      "sha256": "972380b85f43fc7fe1e06ed593649c342d31e01e64b19f2fa4565c4b887cd3b9",
+      "reason": "Exports saved quotes (text snapshot)."
+    },
+    {
+      "path": "apps/mobile/src/types.ts",
+      "sha256": "7b04ebf44e2852d8333c7457cc6c410d62935d7f2e5e568aaff0baf4a0220364",
+      "reason": "Book quote types."
+    },
+    {
+      "path": "scripts/share-landing.test.mjs",
+      "sha256": "4394bd1f7cbf270190f019349e86af74290714bb1bd50942db698f9dd4438abc",
+      "reason": "Web share pick parity tests to extend for the date in the link."
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "sha256": "9db755738748b3efef08a2d9312459b0fe622b47e360a9f24dda364971d47abe",
+      "reason": "Wires BookQuoteScreen, Home card and share link; drops the local daily pick (Owner approved adding to scope 29/11)."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, approvals (SQL and packet hash, web deploy, Android build) and phase split recorded."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Phase A touches no UI source; phase B UI starts only after the prototype is Owner-approved and recorded in designReview."
+    },
+    {
+      "name": "nilaza-brand-experience",
+      "decision": "verified-current",
+      "evidence": "Phase B mobile and web share page follow the approved prototype built on the Nilaza design system (theme.ts tokens, BRAND_GUIDELINES); npm run validate:brand runs after coding."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Pre-design panel record docs/customer-reviews/book-quote-server-2026-11-29.md; post-coding panel on the web export follows."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package: the RPC uses the existing supabase-js client and AsyncStorage helpers."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "New tables RLS on with no policies and no client grants; the getter is security definer with set search_path = '' and returns one public line.",
+    "sensitiveData": "None: no user or device data is read or stored server-side.",
+    "secretsLogging": "No secret read or set; the web page uses the publishable key supplied by its build environment, never the service role key.",
+    "externalInput": "book_input is checked against the active book ids; unknown ids return null. date_input (share links) is honoured only inside Vietnam today - 30 days .. today (server clock); anything else falls back to today, so at most 31 days of lines per scope are reachable at any moment, never the whole calendar.",
+    "dependencies": "No new package; uses the existing supabase-js client, AsyncStorage and PGlite dev dependency.",
+    "migrationRelease": "Migration and content packet each need Owner approval by sha256; the app build that reads the server ships only after both are applied.",
+    "stopCondition": "Stop if the SQL pick cannot be made identical to the app pick, or if the page needs a secret beyond the publishable key.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/mobile/App.tsx",
+      "apps/mobile/src/backendClient.ts",
+      "apps/mobile/src/features/bookQuote/BookQuoteScreen.tsx",
+      "apps/mobile/src/features/bookQuote/__tests__/BookQuoteScreen.test.tsx",
+      "apps/mobile/src/features/bookQuote/__tests__/bookQuoteService.test.ts",
+      "apps/mobile/src/features/bookQuote/__tests__/content.test.ts",
+      "apps/mobile/src/features/bookQuote/bookQuoteService.ts",
+      "apps/mobile/src/features/bookQuote/content.ts",
+      "apps/mobile/src/features/bookQuote/useBookQuoteOfDay.ts",
+      "apps/mobile/src/features/explore/__tests__/ExploreHome.test.tsx",
+      "apps/mobile/src/features/home/HomeExperience.tsx",
+      "apps/mobile/src/features/home/__tests__/HomeExperience.test.tsx",
+      "apps/mobile/src/features/share/__tests__/shareLink.test.ts",
+      "apps/mobile/src/features/share/shareCardContent.ts",
+      "apps/mobile/src/features/share/shareLink.ts",
+      "apps/web/src/components/share/ShareLanding.astro",
+      "apps/web/src/lib/shareLanding.ts",
+      "docs/customer-reviews/book-quote-server-2026-11-29.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/ux-analysis/book-quote-server-2026-11-29.md",
+      "package.json",
+      "scripts/book-quote-sql.test.mjs",
+      "scripts/build-book-quote-packet.mjs",
+      "scripts/share-landing.test.mjs",
+      "supabase/content-packets/book-quotes/book-quotes-20261129.sql",
+      "supabase/migrations/20261129090000_book_quotes.sql"
+    ],
+    "note": "Phase A on branch claude/book-quote-server (worktree), uncommitted. Migration 20261129090000_book_quotes.sql (tables, RLS, no policies, get_book_quote_of_day(book_input, date_input) with a 31-day share-link window), packet book-quotes-20261129.sql from scripts/build-book-quote-packet.mjs, PGlite test scripts/book-quote-sql.test.mjs (added to ai-operations:test), package scripts book-quotes:packet[:check], getBookQuoteOfDay in backendClient (sourceReview hash refreshed) and bookQuoteService.ts + jest test. No UI file changed. The ux-analysis and customer-review docs are design-gate work from the coordinating session. Nothing applied to Supabase, nothing deployed, no package added. Coordinator 29/11: design version 4 approved (registry, designReview, customerReview, ux-analysis section 11); Owner confirmed the 30-day date window and that the web keeps embedding approved lines; writeScope extended for phase B. Phase B (UI, uncommitted): quote screen, Home card, share link date and the /share/quote page read the line through bookQuoteService / the embedded approved lines with the v4 states; content.ts holds metadata only (no item JSON in the mobile bundle); sourceReview hashes refreshed for the files phase B edited. App.tsx wiring is pending (outside writeScope; patch prepared for the coordinator). App.tsx added to writeScope with Owner approval 29/11 and patched by the coordinator (drop local daily pick, quoteDate on share link, Home card loads its own line)."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "npm run validate:backend",
+    "npm run supabase:check",
+    "npm run supabase:migration-ledger:check",
+    "npm run web:check",
+    "npm run web:share:test",
+    "npm run validate:brand"
+  ],
+  "managerTestPath": "Sau khi Owner duyệt SQL, gói nội dung và có bản build mới: mở app có mạng -> Trang chủ có thẻ Lời người xưa, bấm vào thấy câu, lời bình, câu hỏi. Tắt mạng, mở lại trong ngày -> vẫn thấy câu đã tải. Cài mới rồi tắt mạng trước khi mở câu -> Trang chủ không có thẻ, màn câu sách báo cần kết nối mạng. Mở /share/quote trên trình duyệt -> cùng câu với app hôm đó.",
+  "residualRisk": "Text shown on screen can still be copied by hand; the public repository still holds the JSON until it becomes private at production. Users outside Vietnam see the Vietnam day.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner decisions 29/11/2026: 1A (repository private at production, public for now), 2 server picks by Vietnam date, 3 hide the Home card and say a connection is needed when offline without a cached line, 4 plan and code approved; SQL, content packet, web deploy and Android build approved separately.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/8TcEX2kpWtfzjDikmAKUth",
+    "screens": [
+      "Trang chủ: thẻ Lời người xưa (có câu; ngoại tuyến chưa có câu = dòng chờ nhỏ)",
+      "Màn Lời người xưa: đang tải, tải lâu hơn 5 giây, đã tải, ngoại tuyến có câu, ngoại tuyến chưa có câu (có và không có câu đã lưu), lỗi tải, câu dài nhất, chữ 150%",
+      "Web /share/quote: đang tải, đã tải theo ngày được gửi, lỗi hoặc link quá 30 ngày (câu dự phòng)"
+    ],
+    "ownerApprovalReference": "Owner duyệt trong phiên 29/11/2026: \"Duyệt\" thiết kế bản 4; chọn Dòng chờ nhỏ trên Trang chủ khi ngoại tuyến (thay quyết định ẩn thẻ), không hiện câu hôm qua, đưa nút Chia sẻ lên dưới nguồn, câu dự phòng web Kinh Pháp Cú · Phẩm Hiền Trí · kệ 82."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/book-quote-server-2026-11-29.md",
+    "purchasePsychology": "No paywall change; the book_quote Free/Premium switch is unchanged; no countdown or unlock copy in offline or error states; the web store link is secondary and shown after content.",
+    "shareMotivation": "The line and its question are the hook to message a friend; the link keeps the shared date (up to 30 days) so the friend sees the same line; the error page still shows an approved fallback line so the sender is not embarrassed."
+  }
+}

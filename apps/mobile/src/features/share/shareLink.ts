@@ -37,6 +37,11 @@ export type ShareLinkInput = {
   sunSign?: AstrologySignId | null;
   /** Today's public sky, only for the daily_sky surface. */
   sky?: ShareSkyDay | null;
+  /**
+   * book_quote only: the Vietnam date (YYYY-MM-DD) of the shared line. The line of a date is public and the same for
+   * everyone, so the date says nothing about the sender; the page shows that date's line (within 30 days).
+   */
+  quoteDate?: string | null;
 };
 
 /** Public sky of one calendar day: the same for everyone, so it says nothing about the sender. */
@@ -96,7 +101,9 @@ export function buildShareUrl(input: ShareLinkInput): string {
       params.set("p", sky.phase);
       params.set("d", sky.date);
     }
-  } else if (input.surface !== "numerology_map" && input.surface !== "book_quote") {
+  } else if (input.surface === "book_quote") {
+    if (input.quoteDate && /^\d{4}-\d{2}-\d{2}$/.test(input.quoteDate)) params.set("d", input.quoteDate);
+  } else if (input.surface !== "numerology_map") {
     const cards = (input.cardIds ?? []).filter((id) => cardIdPattern.test(id)).slice(0, MAX_SHARE_CARDS);
     if (cards.length) {
       params.set("c", cards.join(","));

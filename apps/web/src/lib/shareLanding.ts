@@ -277,16 +277,67 @@ export function shareUtm(pathname: string, search: string): Record<string, strin
   return { utm_source: "share", utm_medium: fromQr ? "qr" : "card", utm_campaign: path.variant === "card" ? "today_card" : "tarot_reading" };
 }
 
-// "Lời người xưa": the same daily line as the app (dailyBookQuote in apps/mobile/src/features/bookQuote/content.ts), one
-// line drawn from the whole library, so a QR scanned on the day it was shared opens that line. A test keeps both in step.
+// "Lời người xưa": the same daily line as the app. Since the server phase (docs/feature-plans/book-quote-server-2026-11-29.json)
+// the app gets its line from the server (get_book_quote_of_day in supabase/migrations/20261129090000_book_quotes.sql);
+// this page keeps the approved lines it embeds and picks with the same hash, which scripts/book-quote-sql.test.mjs
+// compares with the SQL pick. The link carries the Vietnam date of the shared line (?d=YYYY-MM-DD), so a friend sees the
+// line that was shared for up to 30 days; nothing personal is in the link.
 
-/** Local calendar date as YYYY-MM-DD, like the app's bookQuoteDateKey. */
+/** Local calendar date as YYYY-MM-DD (kept for older callers; the quote page uses the Vietnam day, vnDateKey). */
 export function quoteDateKey(at: Date = new Date()): string {
   const pad = (value: number) => String(value).padStart(2, "0");
   return `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`;
 }
 
-/** FNV-1a 32-bit, identical to the app's stableHash. */
+/** How many days back a shared quote link still opens its own line (the server answers the same window). */
+export const QUOTE_LINK_MAX_AGE_DAYS = 30;
+
+const dayNumber = (dateKey: string): number | null => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateKey);
+  if (!match) return null;
+  const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  if (year < 2020 || year > 2100 || month < 1 || month > 12 || day < 1 || day > new Date(Date.UTC(year, month, 0)).getUTCDate()) return null;
+  return Date.UTC(year, month - 1, day) / 86400000;
+};
+
+/** Days from a calendar date to today (both YYYY-MM-DD); null when either is not a real date. */
+export function quoteDateAgeDays(dateKey: string, today: string): number | null {
+  const shared = dayNumber(dateKey);
+  const now = dayNumber(today);
+  return shared === null || now === null ? null : now - shared;
+}
+
+export type QuoteLinkDate = { status: "today" | "shared"; dateKey: string } | { status: "invalid" };
+
+/**
+ * The date a quote link asks for. No d= means today (Vietnam day). A real date from today back to 30 days opens that
+ * day's line; anything else (malformed, not a real date, in the future, older than 30 days) is "invalid".
+ */
+export function parseQuoteDate(search: string, today: string = vnDateKey()): QuoteLinkDate {
+  const param = new URLSearchParams(search).get("d");
+  if (param === null || param === "") return { status: "today", dateKey: today };
+  const age = quoteDateAgeDays(param, today);
+  if (age === null || age < 0 || age > QUOTE_LINK_MAX_AGE_DAYS) return { status: "invalid" };
+  return { status: age === 0 ? "today" : "shared", dateKey: param };
+}
+
+const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "29/11/2026" in Vietnamese, "November 29, 2026" in English. */
+export function formatQuoteDate(dateKey: string, locale: "vi" | "en"): string {
+  const [year, month, day] = dateKey.split("-");
+  return locale === "vi" ? `${day}/${month}/${year}` : `${monthNames[Number(month) - 1]} ${Number(day)}, ${year}`;
+}
+
+/** "Lão Tử · Đạo Đức Kinh · Chương 9", or "Kinh Pháp Cú · Phẩm Hiền Trí · kệ 82" when the author is the book ("The I Ching" / "I Ching" too). */
+export function quoteSourceLine(author: string, title: string, ref: string): string {
+  const bare = (value: string) => value.replace(/^The /, "");
+  return bare(author) === bare(title) ? `${title} · ${ref}` : `${author} · ${title} · ${ref}`;
+}
+
+/** The approved line the page shows when a link cannot be opened (Owner-approved prototype v4). */
+export const quoteFallback = { book: "kinh-phap-cu", itemId: "pc-082" } as const;
+
+/** FNV-1a 32-bit, identical to the server pick (and to the app's former stableHash). */
 export function quoteHash(input: string): number {
   let hash = 0x811c9dc5;
   for (let index = 0; index < input.length; index += 1) {
@@ -296,13 +347,13 @@ export function quoteHash(input: string): number {
   return hash >>> 0;
 }
 
-/** Index of the line a book shows on a date (the app's pickBookQuote). */
+/** Index of the line a book shows on a date (the server's per-book pick). */
 export function quoteItemIndex(book: string, dateKey: string, count: number): number {
   return count > 0 ? quoteHash(`${dateKey}|${book}`) % count : -1;
 }
 
 /**
- * The one line of the day from the whole library (the app's dailyBookQuote, Owner 28/11/2026): every approved line of
+ * The one line of the day from the whole library (the server's library pick, Owner 28/11/2026): every approved line of
  * every book, in app book order, picked by one hash of the date. `counts` is the number of lines of each book shown.
  */
 export function quoteLibraryPick(dateKey: string, counts: readonly number[]): { bookIndex: number; itemIndex: number } | null {

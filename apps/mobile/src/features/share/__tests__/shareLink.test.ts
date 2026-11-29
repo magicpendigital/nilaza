@@ -180,6 +180,22 @@ test("a book-quote link carries no card id or sign", () => {
   expect(parsed.searchParams.get("sun")).toBeNull();
 });
 
+test("a book-quote link carries the Vietnam date of the shared line and nothing personal", () => {
+  const parsed = parse(buildShareUrl({ language: "vi", surface: "book_quote", id: "abc12345", quoteDate: "2026-11-29" }));
+  expect(parsed.pathname).toBe("/vi/share/quote");
+  expect(Object.fromEntries(parsed.searchParams)).toEqual({
+    d: "2026-11-29", utm_source: "share", utm_medium: "card", utm_campaign: "book_quote", utm_content: "abc12345"
+  });
+  // A malformed date is dropped; the page then shows today's line.
+  for (const quoteDate of ["29/11/2026", "2026-11-29T00:00", "", null]) {
+    expect(parse(buildShareUrl({ language: "vi", surface: "book_quote", id: "abc12345", quoteDate })).searchParams.get("d")).toBeNull();
+  }
+  // Other surfaces ignore it.
+  expect(parse(buildShareUrl({ language: "vi", surface: "numerology_map", id: "abc12345", quoteDate: "2026-11-29" })).searchParams.get("d")).toBeNull();
+  // The QR address stays without a date.
+  expect(parse(buildShareQrUrl("vi", "book_quote")).searchParams.get("d")).toBeNull();
+});
+
 test("every surface has its own invite line in both languages, with the Owner's line for the quote card", () => {
   expect(shareInviteLine("vi", "book_quote")).toBe("Nhận một câu mỗi sáng từ kho tri thức cổ");
   for (const language of ["vi", "en"] as const) {
