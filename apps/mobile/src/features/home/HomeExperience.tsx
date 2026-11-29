@@ -12,6 +12,8 @@ import { moonPhaseLabel } from "./moonPhase";
 import { MoonGlyph } from "./MoonGlyph";
 import { localizeAstrologySign } from "../astrology/contracts";
 import { skyGlanceAt } from "../astrology/dailySky";
+import { bookQuoteAttribution, bookQuoteExcerpt, bookQuoteText } from "../bookQuote/content";
+import { useBookQuoteOfDay, type BookQuoteLoader } from "../bookQuote/useBookQuoteOfDay";
 
 export type HomeTarotTopic = "love" | "career" | "self";
 export type HomeZodiac = { hasBirthDate: boolean; sign: string; signId?: string; line: string };
@@ -107,7 +109,11 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
   /** The one suggested next step after today's card is revealed (analysis HO-05). */
   nextStep?: { title: string; body: string; cta: string; onPress: () => void };
   /** "Lời người xưa": the one line of the day from the whole library and its book; the whole card opens the quote screen. */
-  bookQuote?: { book: string; quote: string; onPress: () => void };
+  /**
+   * "Lời người xưa" card. The card loads the line of the day itself (server + 24 h cache): nothing while loading, the
+   * card when a line of today is there, one quiet line when offline or on an error, nothing when nothing is published.
+   */
+  bookQuote?: { onPress: () => void; load?: BookQuoteLoader; now?: () => number };
 }) {
   const [open, setOpen] = useState(false);
   const [cardOpened, setCardOpened] = useState(false);
@@ -186,13 +192,7 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
       </Pressable>
     </View>
 
-    {bookQuote ? <Pressable testID="home-book-quote" accessibilityRole="button" accessibilityLabel={a11ySentence([vi ? "Lời người xưa" : "Words of the ancients", bookQuote.book, bookQuote.quote, vi ? "Đọc lời bình và câu hỏi" : "Read the commentary and question"])}
-      onPress={bookQuote.onPress} style={s.quoteCard}>
-      <Text style={s.tileKicker}>{vi ? "LỜI NGƯỜI XƯA" : "WORDS OF THE ANCIENTS"}</Text>
-      <Text style={s.quoteBook}>{bookQuote.book}</Text>
-      <Text style={s.quoteText} numberOfLines={3}>{`“${bookQuote.quote}”`}</Text>
-      <Text style={s.link}>{`${vi ? "Đọc lời bình và câu hỏi" : "Read the commentary and question"} →`}</Text>
-    </Pressable> : null}
+    {bookQuote ? <HomeBookQuote language={language} onPress={bookQuote.onPress} load={bookQuote.load} now={bookQuote.now} /> : null}
 
     <Text style={[s.kicker, s.sectionGap]}>{copy.askLabel}</Text>
     <View style={s.askRow}>
@@ -298,9 +298,10 @@ const s = StyleSheet.create({
   mediaTile: { padding: 0, overflow: "hidden", gap: 0 },
   signImage: { width: "100%", height: 70 },
   mediaCopy: { paddingHorizontal: 14, paddingTop: 12, paddingBottom: 14, gap: 6 },
+  quoteQuiet: { marginTop: 12, paddingVertical: 4, paddingHorizontal: 16, color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   quoteCard: { marginTop: 12, minHeight: 48, padding: 16, gap: 8, borderRadius: radius.card, backgroundColor: "#1F1C1E", borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.08)" },
   quoteBook: { color: "#B8B0A4", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5, lineHeight: 18 },
-  quoteText: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 20, lineHeight: 27 },
+  quoteText: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontStyle: "italic", fontSize: 20, lineHeight: 27 },
   link: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, lineHeight: 19 },
   linkButton: { minHeight: 48, justifyContent: "center", paddingLeft: 12 },
   sectionGap: { marginTop: 26 },
@@ -335,3 +336,26 @@ const s = StyleSheet.create({
   modalContent: { width: "100%", maxWidth: 760, alignSelf: "center", padding: 24, gap: 16, paddingBottom: 40 },
   modalFooter: { width: "100%", maxWidth: 760, alignSelf: "center", paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, borderTopWidth: 1, borderTopColor: colors.border }
 });
+
+// Prototype v4 Home card: kicker, the first whole sentence of the line, "Author · Title · Ref", "Đọc lời bình".
+function HomeBookQuote({ language, onPress, load, now }: { language: Language; onPress: () => void; load?: BookQuoteLoader; now?: () => number }) {
+  const vi = language === "vi";
+  const { state } = useBookQuoteOfDay({ load, now });
+  if (state.status === "offline" || state.status === "error") {
+    return <Text testID="home-book-quote-quiet" style={s.quoteQuiet}>{vi ? "Lời người xưa · câu hôm nay sẽ hiện khi bạn có mạng." : "Words of the ancients · today's line will appear when you are online."}</Text>;
+  }
+  if (state.status !== "ready") return null;
+  const quote = state.quote;
+  const excerpt = bookQuoteExcerpt(bookQuoteText(quote.item, "quote", language));
+  const meta = `${bookQuoteAttribution(quote.book, language)} · ${bookQuoteText(quote.item, "ref", language)}`;
+  const action = vi ? "Đọc lời bình" : "Read the commentary";
+  return (
+    <Pressable testID="home-book-quote" accessibilityRole="button" accessibilityLabel={a11ySentence([vi ? "Lời người xưa" : "Words of the ancients", excerpt, meta, action])}
+      onPress={onPress} style={s.quoteCard}>
+      <Text style={s.tileKicker}>{vi ? "Lời người xưa" : "Words of the ancients"}</Text>
+      <Text testID="home-book-quote-text" style={s.quoteText} numberOfLines={4}>{`“${excerpt}”`}</Text>
+      <Text style={s.quoteBook}>{meta}</Text>
+      <Text style={s.link}>{action}</Text>
+    </Pressable>
+  );
+}

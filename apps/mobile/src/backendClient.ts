@@ -1748,3 +1748,39 @@ export async function getAppBootstrap(input: BackendOptions = {}): Promise<unkno
   });
   return readPersonal<unknown>(sb.rpc("get_app_bootstrap"), options);
 }
+
+/**
+ * "Lời người xưa" line of the Vietnam day (SQL get_book_quote_of_day, 20261129090000): the whole library when `book`
+ * is omitted, otherwise that book's line; null when the book is unknown or nothing is published. Public content only,
+ * so it always uses the anon key (no account token, works for guests and signed-in accounts alike). The server picks
+ * the date; nothing about the device or the account is sent. Throws a BookQuoteRequestError: reason "offline" on no
+ * connection or a timeout, "error" when the server answered with an error or the app has no backend configured, so the
+ * screen can say which. The answer is unvalidated: features/bookQuote/bookQuoteService.ts parses and caches it.
+ */
+export class BookQuoteRequestError extends Error {
+  constructor(readonly reason: "offline" | "error") {
+    super(reason === "offline" ? "Book quote: no connection" : "Book quote unavailable");
+    this.name = "BookQuoteRequestError";
+  }
+}
+
+export async function getBookQuoteOfDay(book: string | undefined, input: BackendOptions = {}): Promise<unknown> {
+  const url = input.supabaseUrl ?? input.baseUrl?.replace(/\/functions\/v1\/?$/, "");
+  if (!url || !input.apiKey) throw new BookQuoteRequestError("error");
+  const sb = createClient(url, input.apiKey, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+  });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), input.timeoutMs ?? defaultTimeoutMs);
+  try {
+    // postgrest-js answers a failed fetch (no connection, aborted) with status 0 and an HTTP error with its status.
+    const { data, error, status } = await sb.rpc("get_book_quote_of_day", { book_input: book ?? null }).abortSignal(controller.signal);
+    if (error) throw new BookQuoteRequestError(!status || controller.signal.aborted ? "offline" : "error");
+    return data;
+  } catch (error) {
+    if (error instanceof BookQuoteRequestError) throw error;
+    throw new BookQuoteRequestError("offline");
+  } finally {
+    clearTimeout(timeout);
+  }
+}

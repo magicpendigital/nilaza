@@ -175,7 +175,7 @@ import { NumerologyScreen } from "./src/features/numerology/NumerologyScreen";
 import type { ReportStorage } from "./src/features/numerology/reportStore";
 import { loadSavedName } from "./src/features/numerology/store";
 import { BookQuoteScreen } from "./src/features/bookQuote/BookQuoteScreen";
-import { BOOK_QUOTE_FEATURE_ID, availableBookQuoteBooks, bookQuoteBookForPersona, bookQuoteHandoff, bookQuoteFeatureTitle, bookQuoteText, bookQuoteTitle, dailyBookQuote, type BookQuoteBookId, type BookQuoteOfDay } from "./src/features/bookQuote/content";
+import { BOOK_QUOTE_FEATURE_ID, availableBookQuoteBooks, bookQuoteBookForPersona, bookQuoteHandoff, bookQuoteFeatureTitle, bookQuoteText, bookQuoteTitle, type BookQuoteBookId, type BookQuoteOfDay } from "./src/features/bookQuote/content";
 import personaShortNamesData from "../../packages/content/data/persona-short-names.json";
 import knowledgeBriefIndex from "../../packages/content/data/knowledge-briefs/index.json";
 
@@ -4685,7 +4685,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setShareSheet({
       model: request.model,
       primary: request.primary ?? "image",
-      link: { language, surface: request.model.surface, id: newShareId(), cardIds: request.cardIds, reversed: request.reversed, sunSign: request.sunSign, sky: request.sky }
+      link: { language, surface: request.model.surface, id: newShareId(), cardIds: request.cardIds, reversed: request.reversed, sunSign: request.sunSign, sky: request.sky, quoteDate: request.quoteDate }
     });
   };
   const recordShareEvent = (name: ShareEventName, meta: ShareEventMeta) => {
@@ -6143,7 +6143,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
               onBack={() => navigate("explore")} />
           </ScrollView>
         ) : screen === "bookQuote" ? (
-          <BookQuoteScreen key={`${scope.key}:${bookQuoteBook ?? ""}`} language={language} dateKey={currentDateKey} book={bookQuoteBook}
+          <BookQuoteScreen key={`${scope.key}:${bookQuoteBook ?? ""}`} language={language} book={bookQuoteBook}
             storage={scope.userId ? storage : undefined}
             isPremium={displayedTier === "premium"}
             onOpenPremium={paywallEnabled ? openPremium : undefined}
@@ -6694,7 +6694,6 @@ function HomeScreen({
   onBookQuote?: (book?: BookQuoteBookId) => void;
 }) {
   const card = todayPulse.card;
-  const todayBookQuote = onBookQuote ? dailyBookQuote(currentDateKey) : null;
   const savedTodayEntry = journalEntries.find((entry) => entry.sourceType === "daily" && entry.sourceId === todayCardSourceId(currentDateKey));
   const cardSaved = Boolean(savedTodayEntry);
   const todayMood = journalEntries.find((entry) => !entry.sourceId && entry.sourceSnapshot?.type === "today_pulse" && entry.sourceSnapshot?.dateKey === currentDateKey)?.mood;
@@ -6711,10 +6710,8 @@ function HomeScreen({
     onJournal={onJournal} onNotifications={onNotifications} unread={unreadNotificationCount}
     latest={homeLatestEntry(journalEntries, currentTime, language)} deckCover={getDeckThumbnailImage(selectedDeck.id)}
     onOpenRecent={onOpenRecent} onWritePrompt={onWritePrompt}
-    bookQuote={todayBookQuote && onBookQuote ? {
-      book: bookQuoteTitle(todayBookQuote.book, language),
-      quote: bookQuoteText(todayBookQuote.item, "quote", language),
-      // No book: the screen shows the same library-wide line of the day as this card.
+    bookQuote={onBookQuote ? {
+      // The card loads the library-wide line of the day itself (server + 24 h cache); no book: the screen shows the same line.
       onPress: () => onBookQuote()
     } : undefined}
     continuation={councilSession || guestCarry ? <>

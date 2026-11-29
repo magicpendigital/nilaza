@@ -1,7 +1,10 @@
 import React from "react";
 import { Text } from "react-native";
-import { fireEvent, render } from "@testing-library/react-native";
+import { act, fireEvent, render } from "@testing-library/react-native";
 import { HomeExperience, homeGoalSuggestion, homeSubtitle } from "../HomeExperience";
+
+// The book quote card loads through bookQuoteService, which caches in device storage.
+jest.mock("@react-native-async-storage/async-storage", () => require("@react-native-async-storage/async-storage/jest/async-storage-mock"));
 
 const baseProps = {
   language: "vi" as const, greeting: "Chào An", now: new Date("2024-01-25T12:00:00Z"), revealed: false, streak: 0,
@@ -115,16 +118,56 @@ it("shows one next step card that runs its action (analysis HO-05)", () => {
   expect(screen.queryByText("Bước tiếp theo")).toBeNull();
 });
 
-it("shows today's book quote card after the two tiles and the whole card opens it", () => {
+const serverLine = (overrides: Record<string, unknown> = {}) => ({
+  dateKey: "2026-11-29", book: "dao-duc-kinh", personaId: "book-harmony-guide",
+  bookTitle: { vi: "Đạo Đức Kinh", en: "Tao Te Ching" },
+  source: { original: "Đạo Đức Kinh", englishBase: "James Legge 1891 (public domain)", vietnamese: "Nilaza dịch từ nguyên văn" },
+  item: {
+    id: "ddk-009", ref: { vi: "Chương 9", en: "Chapter 9" },
+    quote: { vi: "Cầm cho đầy mãi, chẳng bằng dừng đúng lúc; mài cho nhọn mãi, không giữ được lâu. … Công thành thì thân lui, ấy là đạo của trời.", en: "To keep filling a vessel to the brim is not as good as to stop in time. … When the work is done, to withdraw is the way of heaven." },
+    gloss: { vi: "Lời bình.", en: "Commentary." }, question: { vi: "Câu hỏi?", en: "Question?" }
+  },
+  ...overrides
+});
+// 2026-11-29 10:00 in Vietnam.
+const homeNow = () => Date.parse("2026-11-29T03:00:00.000Z");
+
+it("shows today's book quote card with the first whole sentence, the source and one action; the whole card opens it", async () => {
   const onPress = jest.fn();
-  const screen = render(<HomeExperience {...baseProps} bookQuote={{ book: "Suy tưởng", quote: "Bạn có quyền với tâm mình.", onPress }} />);
-  expect(screen.getByText("LỜI NGƯỜI XƯA")).toBeTruthy();
-  expect(screen.getByText("Suy tưởng")).toBeTruthy();
-  expect(screen.getByText("“Bạn có quyền với tâm mình.”")).toBeTruthy();
-  expect(screen.getByText("Đọc lời bình và câu hỏi →")).toBeTruthy();
-  fireEvent.press(screen.getByLabelText("Lời người xưa. Suy tưởng. Bạn có quyền với tâm mình. Đọc lời bình và câu hỏi"));
+  const load = jest.fn(async () => ({ status: "fresh" as const, quote: serverLine() as any }));
+  const screen = render(<HomeExperience {...baseProps} bookQuote={{ onPress, load, now: homeNow }} />);
+  expect(await screen.findByTestId("home-book-quote")).toBeTruthy();
+  expect(screen.getByText("Lời người xưa")).toBeTruthy();
+  expect(screen.getByTestId("home-book-quote-text").props.children).toBe("“Cầm cho đầy mãi, chẳng bằng dừng đúng lúc; mài cho nhọn mãi, không giữ được lâu.”");
+  expect(screen.getByText("Lão Tử · Đạo Đức Kinh · Chương 9")).toBeTruthy();
+  expect(screen.getByText("Đọc lời bình")).toBeTruthy();
+  fireEvent.press(screen.getByLabelText("Lời người xưa. Cầm cho đầy mãi, chẳng bằng dừng đúng lúc; mài cho nhọn mãi, không giữ được lâu. Lão Tử · Đạo Đức Kinh · Chương 9. Đọc lời bình"));
   expect(onPress).toHaveBeenCalledTimes(1);
   expect(render(<HomeExperience {...baseProps} />).queryByTestId("home-book-quote")).toBeNull();
+});
+
+it("Home without a line: one quiet line and no button when offline or on an error; nothing while loading or when empty", async () => {
+  const quiet = "Lời người xưa · câu hôm nay sẽ hiện khi bạn có mạng.";
+  for (const reason of ["offline", "error"] as const) {
+    const screen = render(<HomeExperience {...baseProps} bookQuote={{ onPress: jest.fn(), load: async () => ({ status: "unavailable", reason }), now: homeNow }} />);
+    expect(await screen.findByText(quiet)).toBeTruthy();
+    expect(screen.queryByTestId("home-book-quote")).toBeNull();
+    expect(screen.queryByRole("button", { name: /Lời người xưa/ })).toBeNull();
+    screen.unmount();
+  }
+  // Yesterday's cached line is never shown: quiet line instead.
+  const stale = render(<HomeExperience {...baseProps} bookQuote={{ onPress: jest.fn(), load: async () => ({ status: "cached", quote: serverLine({ dateKey: "2026-11-28" }) as any }), now: homeNow }} />);
+  expect(await stale.findByText(quiet)).toBeTruthy();
+  stale.unmount();
+  const empty = render(<HomeExperience {...baseProps} bookQuote={{ onPress: jest.fn(), load: async () => ({ status: "unavailable", reason: "empty" }), now: homeNow }} />);
+  await act(async () => { await Promise.resolve(); });
+  expect(empty.queryByTestId("home-book-quote")).toBeNull();
+  expect(empty.queryByText(quiet)).toBeNull();
+  empty.unmount();
+  const loading = render(<HomeExperience {...baseProps} bookQuote={{ onPress: jest.fn(), load: () => new Promise(() => undefined), now: homeNow }} />);
+  expect(loading.queryByTestId("home-book-quote")).toBeNull();
+  expect(loading.queryByText(quiet)).toBeNull();
+  expect(loading.queryByText(/Đang lấy/)).toBeNull();
 });
 
 it("every Home card has a target and a visible action label", () => {
