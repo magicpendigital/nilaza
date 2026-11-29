@@ -262,7 +262,7 @@
     "databaseWrite": false,
     "productionRelease": false
   },
-  "note": "Owner decisions 29/11/2026: 1A (repository private at production, public for now), 2 server picks by Vietnam date, 3 hide the Home card and say a connection is needed when offline without a cached line, 4 plan and code approved; SQL, content packet, web deploy and Android build approved separately. 2026-11-29 receipt PR (Owner approved): rollout receipt docs/release/singapore-edge-functions-2026-11-09/book-quote-server-rollout-2026-11-29.json and PLAN.md results after merge (PR #106), SQL, web deploy 14145b75 and EAS build c345b569.",
+  "note": "Owner decisions 29/11/2026: 1A (repository private at production, public for now), 2 server picks by Vietnam date, 3 hide the Home card and say a connection is needed when offline without a cached line, 4 plan and code approved; SQL, content packet, web deploy and Android build approved separately. 2026-11-29 receipt PR (Owner approved): rollout receipt docs/release/singapore-edge-functions-2026-11-09/book-quote-server-rollout-2026-11-29.json and PLAN.md results after merge (PR #106), SQL, web deploy 14145b75 and EAS build c345b569. 29/11 post-coding: device test on versionCode 11 and the 5-persona panel on the build recorded in the customer review record; no code change.",
   "designReview": {
     "status": "owner-approved",
     "artifactUrl": "https://claude.ai/artifact/8TcEX2kpWtfzjDikmAKUth",
@@ -281,7 +281,8 @@
       "gen_z_discovery_customer_qa_agent",
       "emotional_reflection_customer_qa_agent",
       "wisdom_mentor_customer_qa_agent",
-      "social_sharer_customer_qa_agent"
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
     ],
     "recordPath": "docs/customer-reviews/book-quote-server-2026-11-29.md",
     "purchasePsychology": "No paywall change; the book_quote Free/Premium switch is unchanged; no countdown or unlock copy in offline or error states; the web store link is secondary and shown after content.",

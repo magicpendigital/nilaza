@@ -174,3 +174,125 @@ Out of scope, recorded:
 ## Feature plan fields
 
 customerReview: {personas: ["gen_z_discovery_customer_qa_agent", "emotional_reflection_customer_qa_agent", "wisdom_mentor_customer_qa_agent", "social_sharer_customer_qa_agent"], recordPath: "docs/customer-reviews/book-quote-server-2026-11-29.md", purchasePsychology: "No paywall change; the book_quote Free/Premium switch is unchanged; no countdown or unlock copy in offline or error states; the web store link is secondary and shown after content.", shareMotivation: "The line and its question are the hook to message a friend. The link keeps the shared date so the friend sees the same line. The error page still shows a line, so the sender is not embarrassed."}
+
+---
+
+# Post-coding review (on the build)
+
+- Phase: post-coding
+- Date: 2026-11-29
+- Build: Android APK 0.1.3, versionCode 11, EAS `c345b569-4a74-4602-bba0-e54848ace831`; web deploy `14145b75`.
+- Evidence channel: native_device (test phone), plus the text of the live `/share/quote?d=2026-11-29` page.
+- Material given to personas: sanitized screenshots, with the status bar cropped and no name, sun sign or contacts:
+  - A: Home card at font 150%;
+  - B: quote screen, online;
+  - C: quote screen, airplane mode with a cached line;
+  - D, E: quote screen at font 150%;
+  - F: bottom of the quote screen;
+  - G: share card;
+  - H: text of the web page.
+- Personas run: all five, each a Sonnet 5.5 sub-agent at effort high.
+  - premium_buyer was added after coding to check whether free daily content builds or erodes trust before any ask.
+- **Status of all findings: synthetic hypothesis, not validated with real users.**
+
+## Side-by-side with prototype v4 (orchestrator, on device)
+
+The build matches prototype v4 in every state that was reached:
+
+- Home card;
+- quote screen: source, translator line, Share pill under the source, Lời bình, question, the three buttons, saved list and empty text;
+- share card and Android share sheet;
+- offline-cached note;
+- font 150%.
+
+States not reached on the device:
+
+- offline with no line, and the Home quiet line (these need an app-data wipe);
+- server error and slow loading;
+- real TalkBack;
+- Zalo and Messenger link previews.
+
+## Scenarios
+
+- **S1:** read today's line from Home, then send it to a friend; the friend sees the same line.
+- **S2:** in airplane mode on the bus, open the line.
+- **S3:** each persona's own scenario:
+  - gen_z: keep the line at 11 PM at large font;
+  - emotional: tired at 11:30 PM at large font;
+  - wisdom: source and translation credibility;
+  - sharer: share loop;
+  - premium: does free daily content raise or lower the will to pay.
+
+## Merged findings
+
+| ID | Severity | Status | Raised by | Screen or state | Finding | Change requested |
+|---|---|---|---|---|---|---|
+| B1 | P1 | observed_on_build | gen_z (P1); sharer, emotional, wisdom, premium (P2) | Web share page, bottom | The friend reads the line, then hits "Nilaza chưa ra mắt công khai" and "Biểu mẫu hiện chưa sẵn sàng". The card and page also promise "Nhận một câu mỗi sáng" with a QR. Pre-existing block, but this feature now sends people to it | One honest, working next step, or hide the dead form and the promise |
+| B2 | P1 | hypothesis, partly confirmed in data | emotional (P1) | Home card, other days | Lines with a verdict word in the first sentence, which the Home card shows, may reach a low-mood reader at night. Data check: 3 of 303 (kd-06 "đến cuối hung", kd-12 "không lợi…", kd-54 "đi tới thì hung") | Safer Home preview for those lines; keep the classical text whole on the quote screen |
+| B3 | P2 | observed_on_build | all five | Share screen | Two long grey paragraphs; "Chia sẻ ảnh" and "Gửi kèm link" differ unclearly; the second button sits below the fold; "link của bạn" sounds like tracking | One line on what is sent; name buttons by what they send; both visible |
+| B4 | P2 | observed_on_build | all five | Prefilled share message | "Sáng nay… cứ nghĩ mãi" claims a time and a feeling. "câu của bạn hôm nay" implies a personal line, but the line is by date and the same for everyone | Neutral, editable default, e.g. "Mình gửi bạn câu hôm nay trong Nilaza." |
+| B5 | P2 | observed_on_build | all five | Floating Oracle button | Covers reading text: commentary offline, the "Câu hỏi cho bạn" heading at 150%, the disclaimer | Already approved for removal in the content and UX quality plan (section 11) |
+| B6 | P2 | observed_on_build | gen_z, emotional, wisdom, premium | Tab bar at font 150% | Labels clipped: "Hôm na", "Khám p", "Trò chu" (pre-existing) | Let labels wrap or cap their scaling |
+| B7 | P2 | hypothesis | all five | Offline AI entry points | Oracle and "Hỏi tiếp Kinh Dịch" look active although the banner says AI needs network | Show them as paused offline, with a reason; verify on the device |
+| B8 | P2 | observed_on_build | wisdom | Home card | First sentence shown inside closed quote marks with no "…", so half a line reads as the whole line | Mark truncation |
+| B9 | P2 | observed_on_build | wisdom | Web page vs app | "người gửi chọn từ Nilaza" vs "Câu được chọn theo ngày"; "Mỗi ngày chỉ một câu" vs five books on the web page | One rule, worded the same everywhere |
+| B10 | P2 | observed_on_build | wisdom | Source block | No section label (Quái từ) and no Hán original; commentary has no byline | Small section label; Hán original behind a tap; say who wrote the commentary |
+| B11 | P2 | observed_on_build | emotional | Quote screen | Today's line "không làm được việc lớn" startles before the commentary; commentary opens with explanation; the question reads like homework at night | Reframe right under the line; question as an invitation (content review) |
+| B12 | P2 | observed_on_build / hypothesis | emotional, gen_z | Bottom of quote screen | Save and journal far below; unclear where a saved line lives tomorrow; save feedback not captured | Closer actions; verify "Đã lưu" feedback |
+| B13 | P2 | hypothesis | premium | "Hỏi tiếp Kinh Dịch" | No cue whether it is free, uses credits or needs Premium | Short note on cost before the tap |
+| B14 | P2 | hypothesis | premium | Offline on a later day | "đây vẫn là câu hôm nay" would be false if the cached line is from yesterday | Show the cached line's real date |
+| B15 | P3 | observed_on_build | all five | Offline screen | Two offline notes, different wording ("ngoại tuyến" vs "không có mạng") | Keep the inline note |
+| B16 | P3 | observed_on_build | emotional, wisdom | Card vs web | "CÂU HỎI CHO MÌNH" on the card vs "CÂU HỎI CHO BẠN" on the page; the privacy note says "câu hỏi… không được gửi đi" | One wording; say "câu hỏi bạn đã hỏi Oracle" |
+| B17 | P3 | observed_on_build | gen_z, emotional, wisdom, premium | Buttons | Labels sit higher than their icons | Centre vertically |
+| B18 | P3 | observed_on_build | gen_z, emotional | Home card, share card | "Quẻ 62 · Lôi Sơn Tiểu Quá" jargon; the card is dense | Keep as is (wisdom values it); check the Story 9:16 card |
+
+Cross-persona agreement:
+
+- B1 and B3–B5 were raised by all five personas.
+- B6 was raised by four.
+- No P0.
+
+## Debate (P1 only)
+
+- Designer: a Sonnet 5.5 sub-agent. It read the screenshots, the web text, spec section 11 and the quote data.
+- Persona replies: one round, by the persona that raised each P1.
+
+| ID | Designer answer | Persona reply | Decision |
+|---|---|---|---|
+| B1 | **Accept, P1.**<br>(1) Hide the dead form and the "chưa sẵn sàng" text. Show instead: "Nilaza đang thử kín trên Android. Bạn muốn đọc thêm lời bình? Lưu trang này, hoặc xin người gửi lời mời thử." Keep "Đọc lời bình trong Nilaza" only if it leads somewhere that works.<br>(2) Drop "Nhận một câu mỗi sáng" and the QR from the card and page until sign-up works.<br>A working waitlist or invite link is an Owner decision. | gen_z: **compromise**. Hiding the dead form fixes the embarrassment. "Lưu trang này" still gives the friend homework; a working invite or waitlist is wanted later. | Accept the designer's change as the next small web/app fix. It needs a prototype update and Owner approval, because it changes a screen. The waitlist or invite is an **Owner decision**. Dissent recorded. |
+| B2 | **Compromise.** P2 overall, with a P1 content-safety check on the few worst lines.<br>Do not alter the classical text.<br>For flagged lines, the Home card shows a safer preview: the first clause of the commentary, or "Lời quẻ là một hình ảnh để suy ngẫm, không phải lời phán."<br>Use a per-item flag through content review. No alarm banners. | emotional: **compromise**. Accepted on two conditions: the classical text stays whole on the quote screen, and the preview never reads as the quote itself. Keep it P1 until the content review passes the three lines. | Keep **P1 open** for kd-06, kd-12 and kd-54. Next step: `nilaza-content-review` with a low-mood night-reader lens, plus a Home preview rule. The layout part needs a prototype and Owner approval. |
+
+## Decisions for the Owner
+
+1. **B1, the friend's web page.** Choose one:
+   - hide the dead form and the "Nhận một câu mỗi sáng" promise now (designer proposal);
+   - or open a working waitlist or invite first. That step is an infrastructure decision.
+2. **B2, the 3 Kinh Dịch lines.** Approve:
+   - a content review of kd-06, kd-12 and kd-54;
+   - a safer Home preview rule for flagged lines. It needs a prototype first.
+3. **Small follow-ups that need a prototype before code.** These are low-risk copy and layout changes:
+   - B3, share screen text and buttons;
+   - B4, prefilled message;
+   - B8, the "…" on the Home card;
+   - B9, one wording for "chọn theo ngày";
+   - B15, one offline note.
+4. **Already planned elsewhere:**
+   - B5, Oracle button removal (content and UX quality plan);
+   - B6, tab bar clipping at large font (pre-existing; add to the backlog).
+
+Still hypotheses, to test on the device or with real users:
+
+- B7, offline AI buttons;
+- B12, save feedback;
+- B13, the cost cue on "Hỏi tiếp";
+- B14, a cached line from yesterday;
+- offline with no line;
+- server error;
+- slow network;
+- TalkBack;
+- Zalo and Messenger previews;
+- the Story 9:16 card.
+
+## Feature plan fields (post-coding)
+
+`customerReview.personas` now lists all five personas. No code changed in this round.
