@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "title": "Book quotes from the server (Việc 2): migration 20261129090000 and content packet applied, web share page deployed, Android 0.1.3 (versionCode 11) APK built and installed on the test phone",
+  "date": "2026-11-29",
+  "target": {
+    "projectRef": "etfajmrwyywokgafzxsb",
+    "label": "production (Owner decision 2026-11-12)"
+  },
+  "ownerApproval": "Owner approved in chat on 2026-11-29: 'Đồng ý duyệt vào main. Đồng ý chạy SQL. Đồng ý deploy web. Đồng ý build Android và cài lên điện thoại Android đang kết nối.' Receipt PR approved on 2026-11-29: 'Đồng ý làm PR biên nhận và gộp vào main.'",
+  "records": [
+    "docs/feature-plans/book-quote-server-2026-11-29.json",
+    "docs/design/ux-analysis/book-quote-server-2026-11-29.md",
+    "docs/customer-reviews/book-quote-server-2026-11-29.md"
+  ],
+  "sourceCommit": "2b545cf (merge of PR #106 into main)",
+  "preDeployChecks": [
+    "PR #106 CI green (Admin contract after refreshing the App.tsx digest in apps/admin/workflow-catalog.js, Mobile type/tests/bundles, Plan/skills/preflight)",
+    "Local: tsc OK, mobile jest 1258/1258, PGlite SQL tests 4/4, web:share:test 36/36, web:check 0 errors, validate:data OK, admin:check OK, admin:test 338/338",
+    "Migration file sha256 1c962c9080c829561e12bf083c57521f46e96571e9e6002d706fd1b0d4367fdf and content packet sha256 b31c9dd3ec6934a15b351f2303d5f0674b159dac869f2a01be94701a3ef937d3, equal to the approved hashes"
+  ],
+  "migration": {
+    "version": "20261129090000",
+    "name": "book_quotes",
+    "method": "Claude ran 'npx --yes supabase@3.1.0 db query --remote=etfajmrwyywokgafzxsb --yes -f supabase/migrations/20261129090000_book_quotes.sql', then the same command for supabase/content-packets/book-quotes/book-quotes-20261129.sql, then inserted the ledger row (version 20261129090000, name book_quotes) on conflict do nothing.",
+    "verified": [
+      "public.book_quote_books has 5 rows, public.book_quote_items has 303 rows; row level security on for both",
+      "anon and authenticated: execute on public.get_book_quote_of_day(text, date) = true; select on both tables = false",
+      "RPC as anon (inside a rolled-back transaction): date 2026-11-29 returns kinh-dich kd-62; 2026-01-01 (outside the 30-day window) falls back to today; 2026-11-25 returns st-09-06, the same line the web share page shows for that date; the book parameter selects the requested book",
+      "supabase_migrations.schema_migrations contains 20261129090000 book_quotes"
+    ]
+  },
+  "web": {
+    "method": "npm run web:build, then in apps/web: npx --yes wrangler pages deploy dist --project-name nilaza-web-staging --branch main --commit-hash 2b545cf",
+    "deploymentId": "14145b75",
+    "verified": [
+      "Live domain /share/quote with d= inside 30 days shows the line for that date",
+      "Expired or invalid d= shows the fallback line (Pháp Cú kệ 82)",
+      "English page returns 200"
+    ]
+  },
+  "android": {
+    "method": "git archive of main 2b545cf into a scratch folder, then in apps/mobile: EAS_SKIP_AUTO_FINGERPRINT=1 EAS_NO_VCS=1 EAS_PROJECT_ROOT=../.. npx --yes eas-cli@27.11.0 build -p android --profile preview --non-interactive --json",
+    "easBuildId": "c345b569-4a74-4602-bba0-e54848ace831",
+    "version": "0.1.3",
+    "versionCode": 11,
+    "artifact": "APK (preview profile)",
+    "sha256": "4db00b44db2f33ef52ef1172f29872416188a029219bed321b259a2888453446",
+    "sizeBytes": 190548241,
+    "bundleChecks": [
+      "Contains the RPC name get_book_quote_of_day, the 24-hour cache key and the Singapore project ref",
+      "Contains no secrets and no book quote item ids or quote text"
+    ],
+    "install": "adb install -r on the connected test phone: Success; dumpsys shows versionCode 11; app opens to Home normally"
+  },
+  "notVerified": [
+    "Lời người xưa screen on the phone in every state (online, offline with and without cache, server error)",
+    "Home quiet line when there is no quote",
+    "Sharing from the app with d= and the Zalo/Messenger previews",
+    "TalkBack and large text",
+    "Side-by-side comparison with prototype v4 and the post-coding customer panel on the build"
+  ],
+  "knownPreExistingIssues": [
+    "Web share pages load no font, so stacked Vietnamese diacritics render detached on Windows",
+    "validate:brand fails on the geometry.json checksum on origin/main before this change",
+    "Share page waitlist form reports it is not ready to accept email"
+  ],
+  "rollback": "App: older builds still bundle quotes locally and are unaffected. Server: the RPC and tables are additive; revoke execute on public.get_book_quote_of_day from anon, authenticated to disable without dropping data. Web: redeploy the previous Cloudflare deployment."
+}
