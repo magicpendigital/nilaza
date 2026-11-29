@@ -1,5 +1,6 @@
 import type { Language } from "../../types";
 import { astrologySignIds, type AstrologySignId } from "../astrology/contracts";
+import { encodeShareCode } from "../../../../../packages/share-contracts/share-short-code";
 
 // Public origin of the Nilaza website. Share links open a public page here; they never open the app.
 export const SHARE_ORIGIN = "https://nilaza.magicpendigital.com";
@@ -28,6 +29,10 @@ export type ShareLinkInput = {
   id: string;
   /** Public tarot card ids shown on the card (at most four). */
   cardIds?: string[];
+  /** Orientation of each card in cardIds (true = reversed), as shown on the card. */
+  reversed?: boolean[];
+  /** Tarot only: the sharer kept "Kèm ý nghĩa lá bài" on, so the page shows the library meaning. */
+  withMeaning?: boolean;
   /** The sender's Sun sign, only when the chart gives a single sign. */
   sunSign?: AstrologySignId | null;
   /** Today's public sky, only for the daily_sky surface. */
@@ -55,12 +60,29 @@ export const sharePagePath: Record<ShareSurface, string> = {
   astro_invite: "compare"
 };
 
+const isTarotSurface = (surface: ShareSurface) => surface === "today_card" || surface === "tarot_reading";
+
+/**
+ * Short Tarot address (shortlink option A, Owner 29/11/2026): /c/<code> for a card of the day, /r/<code> for a reading,
+ * with /en in front for English. Null when there is no card or a card is outside the fixed list.
+ */
+function shortTarotUrl(language: Language, surface: ShareSurface, input: Pick<ShareLinkInput, "cardIds" | "reversed" | "withMeaning">, fromQr: boolean): string | null {
+  if (!isTarotSurface(surface)) return null;
+  const ids = (input.cardIds ?? []).filter((id) => cardIdPattern.test(id)).slice(0, MAX_SHARE_CARDS);
+  const code = encodeShareCode(ids.map((id, index) => ({ id, reversed: Boolean(input.reversed?.[index]) })), { withMeaning: Boolean(input.withMeaning), fromQr });
+  if (!code) return null;
+  return `${SHARE_ORIGIN}${language === "vi" ? "" : "/en"}/${surface === "today_card" ? "c" : "r"}/${code}`;
+}
+
 /**
  * Tracked link for one share. Only public card ids, one sign name, the public sky of the day, the surface and a random id
  * leave the device. A number-map link carries no number, name or date.
  * The website forwards the utm_* values to the existing waitlist function, so signups from shares are countable.
  */
 export function buildShareUrl(input: ShareLinkInput): string {
+  // Tarot: the short address replaces the long one. The page reads the card, orientation and meaning flag from the path.
+  const short = shortTarotUrl(input.language, input.surface, input, false);
+  if (short) return short;
   const locale = input.language === "vi" ? "vi" : "en";
   const isAstro = input.surface === "astro_big3" || input.surface === "astro_invite";
   const params = new URLSearchParams();
@@ -76,7 +98,11 @@ export function buildShareUrl(input: ShareLinkInput): string {
     }
   } else if (input.surface !== "numerology_map" && input.surface !== "book_quote") {
     const cards = (input.cardIds ?? []).filter((id) => cardIdPattern.test(id)).slice(0, MAX_SHARE_CARDS);
-    if (cards.length) params.set("c", cards.join(","));
+    if (cards.length) {
+      params.set("c", cards.join(","));
+      if (input.reversed?.some(Boolean)) params.set("o", cards.map((_, index) => (input.reversed?.[index] ? "1" : "0")).join(""));
+      if (input.withMeaning) params.set("m", "1");
+    }
   }
   params.set("utm_source", "share");
   params.set("utm_medium", input.surface === "astro_invite" ? "invite" : "card");
@@ -86,11 +112,15 @@ export function buildShareUrl(input: ShareLinkInput): string {
 }
 
 /**
- * Address encoded in the QR on the card image: the feature's try page with three enumerated utm values and nothing else.
+ * Address encoded in the QR on the card image. Tarot: the short address of the shown cards with "q" at the end, so the page
+ * can tell a scan from a sent link; the cards are already printed on the image.
+ * Other features: the feature's try page with three enumerated utm values and nothing else.
  * No card id, sign, sky, share id, name or date, so the code stays short enough to scan from a phone screen and says nothing
  * about the sender.
  */
-export function buildShareQrUrl(language: Language, surface: ShareSurface): string {
+export function buildShareQrUrl(language: Language, surface: ShareSurface, cards: Pick<ShareLinkInput, "cardIds" | "reversed" | "withMeaning"> = {}): string {
+  const short = shortTarotUrl(language, surface, cards, true);
+  if (short) return short;
   const locale = language === "vi" ? "vi" : "en";
   const params = new URLSearchParams({ utm_source: "share", utm_medium: "qr", utm_campaign: surface });
   return `${SHARE_ORIGIN}/${locale}/${sharePagePath[surface] ?? "share"}?${params.toString()}`;

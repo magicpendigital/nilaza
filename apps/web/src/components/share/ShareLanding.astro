@@ -146,8 +146,9 @@ const heading = {
 <script is:inline type="application/json" id="share-landing-data" set:html={data}></script>
 <script>
   import { trackPublicEvent } from "../../lib/analytics";
-  import { drawWebCard, isShareVariant, meaningBody, parseCardIds, parseMeaningFlag, parseOrientations, parseSharedSky, playReferrerUrl, quoteDateKey, quoteItemIndex, quoteLibraryPick, readShareArrival, readWebDraw, variantFromSearch, vnDateKey, type ShareVariant, type WebDraw } from "../../lib/shareLanding";
+  import { drawWebCard, isShareVariant, meaningBody, parseCardIds, parseMeaningFlag, parseOrientations, parseSharedSky, playReferrerUrl, quoteDateKey, quoteItemIndex, quoteLibraryPick, parseShortPath, readWebDraw, shareArrivalAt, variantFromSearch, vnDateKey, type ShareVariant, type WebDraw } from "../../lib/shareLanding";
   import { lifePathNumber, parseBirthDate } from "../../../../mobile/src/features/numerology/calc";
+  import { decodeShareCode } from "../../../../../packages/share-contracts/share-short-code";
 
   type Card = { name: string; keywords: string[]; upright: string; reversed: string; question: string };
   type Data = {
@@ -171,7 +172,7 @@ const heading = {
     if (ctaButton) ctaButton.dataset.analyticsTarget = variant;
     const tried = () => trackPublicEvent("share_landing_try", { locale: lang, source: "share", variant });
 
-    const arrival = readShareArrival(location.search);
+    const arrival = shareArrivalAt(location.pathname, location.search);
     if (arrival.fromShare) trackPublicEvent("share_link_opened", { locale: lang, source: "share", surface: arrival.surface, medium: arrival.medium, variant });
 
     // Every element below is built with textContent and fixed attributes: nothing from the address becomes markup.
@@ -220,9 +221,13 @@ const heading = {
       if (heading) heading.textContent = (variant === "reading" ? heading.dataset.reading : heading.dataset.card) ?? heading.textContent;
       const params = new URLSearchParams(location.search);
       const known = new Set(Object.keys(tarot));
-      const ids = parseCardIds(params.get("c"), known);
-      const turned = parseOrientations(params.get("o"), ids.length);
-      const withMeaning = parseMeaningFlag(params.get("m"));
+      // Short links (/c/<code>, /r/<code>) first; older long links keep ?c=&o=&m=. A code that does not decode shows the plain page.
+      const shortPath = parseShortPath(location.pathname);
+      const short = shortPath ? decodeShareCode(shortPath.code) : null;
+      const shortCards = short ? short.cards.filter((card) => known.has(card.id)) : [];
+      const ids = short ? shortCards.map((card) => card.id) : parseCardIds(params.get("c"), known);
+      const turned = short ? shortCards.map((card) => card.reversed) : parseOrientations(params.get("o"), ids.length);
+      const withMeaning = short ? short.withMeaning : parseMeaningFlag(params.get("m"));
       const friend = root.querySelector<HTMLElement>("[data-friend-cards]");
       const friendQuestion = root.querySelector<HTMLElement>("[data-friend-question]");
       if (ids.length && friend && heading) {
