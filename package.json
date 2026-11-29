@@ -43,6 +43,8 @@
     "validate:governance": "node scripts/validate-agent-governance.mjs",
     "feature:preflight": "node scripts/feature-preflight.mjs",
     "feature:preflight:test": "node --test scripts/feature-preflight.test.mjs",
+    "design:contract-check": "node scripts/design-contract.mjs --check",
+    "design:contract:test": "node --test scripts/design-contract.test.mjs",
     "feature:run": "node scripts/feature-run.mjs",
     "feature:run:test": "node --test scripts/feature-run.test.mjs",
     "growth:validate": "node scripts/validate-growth-pilot.mjs",

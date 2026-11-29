@@ -136,12 +136,13 @@ const approvedUrl = "https://claude.ai/artifact/TestApprovedPrototype01";
 const designContext = (status = "owner-approved") => ({
   registry: { entries: [{ url: approvedUrl, status }] },
   personaIds: new Set(["gen_z_discovery_customer_qa_agent", "premium_buyer_customer_qa_agent"]),
-  recordExists: (relative) => relative === "docs/customer-reviews/test-task.md"
+  recordExists: (relative) => relative === "docs/customer-reviews/test-task.md",
+  contractBoards: new Set(["TarotFreeNote", "TarotNoteStates"])
 });
 function uiRecord() {
   const record = validRecord();
   record.writeScope = ["apps/mobile/src/features/tarot/"];
-  record.designReview = { status: "owner-approved", artifactUrl: approvedUrl, screens: ["Tarot result", "Deep reading loading"], ownerApprovalReference: "Owner approved the Tarot prototype in chat on 29/11/2026." };
+  record.designReview = { status: "owner-approved", artifactUrl: approvedUrl, screens: ["Tarot result", "Deep reading loading"], contractScreens: ["TarotFreeNote", "TarotNoteStates"], ownerApprovalReference: "Owner approved the Tarot prototype in chat on 29/11/2026." };
   record.customerReview = {
     personas: ["gen_z_discovery_customer_qa_agent", "premium_buyer_customer_qa_agent"],
     recordPath: "docs/customer-reviews/test-task.md",
@@ -178,6 +179,24 @@ test("design gate rejects unregistered links, draft prototypes and non-artifact 
   assert.match(errors, /designReview\.status must be owner-approved/);
   assert.match(errors, /designReview\.artifactUrl must be a https:\/\/claude\.ai\/artifact/);
   assert.match(errors, /designReview\.screens must list/);
+});
+
+test("design review must name screen contract rows that exist", () => {
+  const record = uiRecord();
+  delete record.designReview.contractScreens;
+  assert.match(collectDesignGateErrors(record, record.writeScope, designContext()).join("\n"), /designReview\.contractScreens must list the artboard ids from docs\/design\/SCREEN_CONTRACTS\.json/);
+  record.designReview.contractScreens = ["TarotFreeNote", "NoSuchBoard"];
+  assert.match(collectDesignGateErrors(record, record.writeScope, designContext()).join("\n"), /not in docs\/design\/SCREEN_CONTRACTS\.json: NoSuchBoard/);
+});
+
+test("a registered canvas page link with a #page- fragment is accepted", () => {
+  const record = uiRecord();
+  const pageUrl = "https://claude.ai/artifact/TestApprovedPrototype01#page-tarot-l1-2026-11-29";
+  record.designReview.artifactUrl = pageUrl;
+  const context = { ...designContext(), registry: { entries: [{ url: pageUrl, status: "owner-approved" }] } };
+  assert.deepEqual(collectDesignGateErrors(record, record.writeScope, context), []);
+  record.designReview.artifactUrl = "https://claude.ai/artifact/TestApprovedPrototype01#anything";
+  assert.match(collectDesignGateErrors(record, record.writeScope, context).join("\n"), /designReview\.artifactUrl must be a https:\/\/claude\.ai\/artifact/);
 });
 
 test("a layout-neutral fix may be exempt only with a reason and then needs no customer review", () => {
