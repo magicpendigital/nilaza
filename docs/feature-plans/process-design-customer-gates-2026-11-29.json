@@ -33,10 +33,11 @@
     "docs/PLAN_QC_PROTOCOL.md",
     "AGENTS.md",
     "CLAUDE.md",
-    "PLAN.md"
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js"
   ],
   "untouchedSurfaces": [
-    "No app, web, Admin, Edge Function, SQL or content data change in this batch; UI work starts only after designs are approved (L1).",
+    "No app, web, Edge Function, SQL or content data change in this batch; the only Admin edit refreshes the App.tsx source digest in apps/admin/workflow-catalog.js after main PR #102 changed share-link code (Face Reading card reviewed, unchanged). UI work starts only after designs are approved (L1).",
     "Existing feature-plan records are not rewritten; the new gate applies to records that touch UI source from now on.",
     "Tarot, numerology, Council and Oracle fixes are later batches with their own records."
   ],
