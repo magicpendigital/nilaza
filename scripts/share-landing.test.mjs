@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import fs from "node:fs";
-import { drawWebCard, elementPairKey, isShareVariant, meaningBody, parseMeaningFlag, parseOrientations, playReferrerUrl, readWebDraw, vnDateKey, quoteBooks, quoteLibraryPick, quoteDateKey, quoteHash, quoteItemIndex, isZodiacId, parseCardIds, parseSharedSky, randomIndex, readShareArrival, shareMeta, sharePhaseNames, shareSurfaces, shareVariants, sunSignFromDateInput, sunSignOf, variantFromSearch, zodiac } from "../apps/web/src/lib/shareLanding.ts";
+import { drawWebCard, elementPairKey, isShareVariant, meaningBody, parseMeaningFlag, parseOrientations, playReferrerUrl, readWebDraw, vnDateKey, quoteBooks, quoteDateKey, quoteHash, quoteItemIndex, quoteLibraryPick, isZodiacId, parseCardIds, parseSharedSky, randomIndex, parseShortPath, readShareArrival, shareArrivalAt, shareMeta, shareUtm, sharePhaseNames, shareSurfaces, shareVariants, sunSignFromDateInput, sunSignOf, variantFromSearch, zodiac } from "../apps/web/src/lib/shareLanding.ts";
 import { shareCtaOf } from "../apps/web/src/lib/shareCta.ts";
+import { decodeShareCode, encodeShareCode } from "../packages/share-contracts/share-short-code.ts";
 
 test("finds the Sun sign on both sides of every boundary", () => {
   const cases = [
@@ -300,4 +301,39 @@ test("Tarot pages promise what only the app gives", () => {
     assert.notEqual(shareCtaOf(locale, "", "card").benefit, shareCtaOf(locale, "", "numbers").benefit);
     assert.match(shareCtaOf(locale, "", "reading").benefit, locale === "vi" ? /chuyện của chính mình/ : /your own situation/);
   }
+});
+
+test("short Tarot paths: shape check, arrival and waitlist utm (T2, shortlink option A)", () => {
+  assert.deepEqual(parseShortPath("/c/001m"), { variant: "card", code: "001m" });
+  assert.deepEqual(parseShortPath("/en/r/000111q"), { variant: "reading", code: "000111q" });
+  assert.deepEqual(parseShortPath("/vi/c/000/"), { variant: "card", code: "000" });
+  for (const bad of ["/c/", "/c/00", "/x/000", "/fr/c/000", "/c/000/extra", "/c/ABC", "/c/<s>", "/vi/share/card", "/c/0000000000000000"]) assert.equal(parseShortPath(bad), null, bad);
+  assert.deepEqual(shareArrivalAt("/c/001mq", ""), { fromShare: true, surface: "today_card", medium: "qr" });
+  assert.deepEqual(shareArrivalAt("/r/000", ""), { fromShare: true, surface: "tarot_reading", medium: "card" });
+  // Long links keep reading the query.
+  assert.deepEqual(shareArrivalAt("/vi/share/card", "?utm_source=share&utm_medium=card&utm_campaign=today_card"), readShareArrival("?utm_source=share&utm_medium=card&utm_campaign=today_card"));
+  assert.equal(shareArrivalAt("/vi/share/card", "").fromShare, false);
+  assert.deepEqual(shareUtm("/c/001q", ""), { utm_source: "share", utm_medium: "qr", utm_campaign: "today_card" });
+  assert.deepEqual(shareUtm("/vi/share/numbers", "?utm_source=share&utm_campaign=numerology_map&x=1"), { utm_source: "share", utm_campaign: "numerology_map" });
+  assert.deepEqual(shareUtm("/vi/", ""), {});
+});
+
+test("the page decodes the same codes the app builds", () => {
+  const cards = JSON.parse(fs.readFileSync(new URL("../packages/content/data/tarot-cards.json", import.meta.url), "utf8"));
+  const code = encodeShareCode([{ id: cards[0].id, reversed: true }, { id: cards[77].id, reversed: false }], { withMeaning: true, fromQr: true });
+  assert.equal(code, "001250mq");
+  assert.deepEqual(decodeShareCode(code), { cards: [{ id: cards[0].id, reversed: true }, { id: cards[77].id, reversed: false }], withMeaning: true, fromQr: true });
+  for (const bad of ["260", "000000", "00x", "000qm"]) assert.equal(decodeShareCode(bad), null, bad);
+});
+
+test("_redirects serves each short path from its share page with status 200", () => {
+  const rules = fs.readFileSync(new URL("../apps/web/public/_redirects", import.meta.url), "utf8").split(/\r?\n/).filter((line) => line && !line.startsWith("#")).map((line) => line.trim().split(/\s+/));
+  assert.deepEqual(rules, [
+    ["/c/:code", "/vi/share/card/", "200"],
+    ["/r/:code", "/vi/share/reading/", "200"],
+    ["/vi/c/:code", "/vi/share/card/", "200"],
+    ["/vi/r/:code", "/vi/share/reading/", "200"],
+    ["/en/c/:code", "/en/share/card/", "200"],
+    ["/en/r/:code", "/en/share/reading/", "200"]
+  ]);
 });
