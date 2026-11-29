@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nilaza UX Design Gate"
+  short_description: "Impact review, design lookup, prototype and approval before UI code"
+  default_prompt: "Use $nilaza-ux-design-gate to review system impact, find or create an approved Artifact prototype, run the customer panel, and get Owner design approval before any UI code."

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "taskId": "process-design-customer-gates-2026-11-29",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Agent governance and project skills (L0 of the content and UX quality plan approved by the Owner 29/11/2026)",
+  "goal": "Stop UI coding before a design exists: add a design gate (an Owner-approved Claude Artifact prototype registered in docs/design/ARTIFACT_REGISTRY.json) and a customer-panel gate (five synthetic customer personas review the prototype for behaviour, purchase psychology and share motivation) to feature preflight, add two project skills that run these steps, add model routing for sub-agent teams to nilaza-plan-qc, and fix docs drift about skills.",
+  "successCriteria": [
+    "feature-preflight fails when writeScope touches mobile, web or admin UI source and the record has neither an Owner-approved designReview with a registered claude.ai artifact URL nor an exempt reason; it also fails without a customerReview (personas from the declared list, existing record file, purchase psychology and share motivation).",
+    "feature-preflight.test.mjs covers pass, missing design, unregistered URL, draft status, exemption and missing customer review cases.",
+    "New skills nilaza-ux-design-gate and nilaza-customer-panel exist with references, are in skills/manifest.json and the sync list, and skills:validate passes.",
+    "nilaza-plan-qc documents the design gate, the customer gate and a model routing table (Fable 5.2 / Opus 5.5 for complex code and visual work, Sonnet 5.5 medium or high for content, tests and bug fixes).",
+    "coding-agents.json and feature-workflows.json declare five customer personas and a pre-design customer review workflow; validate:governance passes.",
+    "AGENTS.md, CLAUDE.md, skills/README.md and docs/AGENT_TASK_ROUTER.md list all project skills and point to the artifact registry."
+  ],
+  "writeScope": [
+    "skills/nilaza-ux-design-gate/",
+    "skills/nilaza-customer-panel/",
+    "skills/nilaza-plan-qc/",
+    "skills/manifest.json",
+    "skills/README.md",
+    "scripts/feature-preflight.mjs",
+    "scripts/feature-preflight.test.mjs",
+    "scripts/sync-project-skills.mjs",
+    "scripts/validate-agent-governance.mjs",
+    "scripts/validate-repo-skills.mjs",
+    "packages/agent-config/feature-workflows.json",
+    "packages/agent-config/coding-agents.json",
+    "docs/CUSTOMER_PERSPECTIVE_QA.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/customer-reviews/README.md",
+    "docs/proposals/CONTENT_UX_QUALITY_PLAN_2026-11-29.vi.md",
+    "docs/AGENT_TASK_ROUTER.md",
+    "docs/PLAN_QC_PROTOCOL.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js"
+  ],
+  "untouchedSurfaces": [
+    "No app, web, Edge Function, SQL or content data change in this batch; the only Admin edit refreshes the App.tsx source digest in apps/admin/workflow-catalog.js after main PR #102 changed share-link code (Face Reading card reviewed, unchanged). UI work starts only after designs are approved (L1).",
+    "Existing feature-plan records are not rewritten; the new gate applies to records that touch UI source from now on.",
+    "Tarot, numerology, Council and Oracle fixes are later batches with their own records."
+  ],
+  "impact": {
+    "entryPoint": "Agents running npm run feature:preflight locally and the CI preflight job on pull requests.",
+    "dataWrite": "Repository files only; no user data and no database.",
+    "backendContract": "No API or database contract change; only the feature-plan record schema gains designReview and customerReview for UI scopes.",
+    "adminVisibility": "None; Admin is not changed (each push to main still deploys Admin staging).",
+    "privacySafety": "Customer personas are synthetic and labelled as unvalidated hypotheses; reviews use sanitized screenshots or prototypes only.",
+    "observability": "Preflight error messages name the missing design or customer evidence; registry lists every approved prototype.",
+    "rollback": "Revert the commit; old records keep passing because the gate only reads the new fields for UI scopes."
+  },
+  "canonicalContracts": [
+    "scripts/feature-preflight.mjs record schema",
+    "skills/manifest.json",
+    "packages/agent-config/feature-workflows.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Approval boundaries and the skill list that has drifted.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Lane routing that still points at the gitignored design folder.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Gates the new design and customer gates join.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "scripts/feature-preflight.mjs",
+      "reason": "Record checks to extend with designReview and customerReview.",
+      "sha256": "b5e7f3188144d4d307d5bc44b0cffbb6ccb281ae0ae0e90b56877c3406eb0bd1"
+    },
+    {
+      "path": "scripts/validate-agent-governance.mjs",
+      "reason": "Asserts exactly three customer QA agents; must accept five and the pre-design workflow.",
+      "sha256": "7938e0a552ef404fb1724d6c5b0b4c867447baefe44e56b6cd73f01588b84228"
+    },
+    {
+      "path": "docs/CUSTOMER_PERSPECTIVE_QA.md",
+      "reason": "Existing synthetic customer roles to extend.",
+      "sha256": "93e9d929bc9cf93e9cce5e3c33b54d8b7a5303997de0e46a3bd0cee3e52ebb5e"
+    },
+    {
+      "path": "skills/nilaza-plan-qc/SKILL.md",
+      "reason": "Process skill to extend with gates and model routing.",
+      "sha256": "d279a0463c8ed83af77c166c796502dccd09601db1066788199a2ee38d9ff3ba"
+    },
+    {
+      "path": "packages/agent-config/feature-workflows.json",
+      "reason": "Customer QA workflow runs only after coding today.",
+      "sha256": "119850ed1b7009b8b308012e19124da2a775120ade019818efe22b9dd5c22927"
+    },
+    {
+      "path": "packages/agent-config/coding-agents.json",
+      "reason": "Customer QA agent definitions.",
+      "sha256": "35ed749d21f26b1bb9300bc0bc8324ce4ddce45b2f00ba73e0763645864a08d2"
+    },
+    {
+      "path": "scripts/validate-repo-skills.mjs",
+      "reason": "Skill manifest and hash validation for the two new skills.",
+      "sha256": "79817cb4c73c98ec36d964b0a39376dca6f3968bbdb194e5a3cdf72a663fd6cc"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "updated",
+      "evidence": "Version 1.8.0 adds the design and customer gates and the sub-agent model routing table (effort by difficulty for Fable/Opus, Sonnet 5.5 high by default, Owner 29/11)."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "updated",
+      "evidence": "New skill 1.0.0: impact review, Artifact registry lookup, UX and purchase-psychology analysis, prototype, Owner approval before UI code."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "updated",
+      "evidence": "New skill 1.0.0: five synthetic customer personas run in parallel on a prototype or build, merged review record and designer debate."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API; model names come from the Owner's request and the session environment."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No access change.",
+    "sensitiveData": "No user data; personas are synthetic.",
+    "secretsLogging": "No secret read or written; .env not read.",
+    "externalInput": "Artifact URLs are only string-checked against the registry; nothing is fetched by scripts.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No SQL, deploy or release.",
+    "stopCondition": "Stop if validate:governance, skills:validate or the preflight tests fail for reasons outside this scope.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "All listed paths are this batch's own edits on branch claude/nilaza-content-quality-6f820d (from origin/main 2497584), made after the record and reviewed in this session; nothing else was dirty.",
+    "paths": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "PLAN.md",
+      "docs/AGENT_TASK_ROUTER.md",
+      "docs/CUSTOMER_PERSPECTIVE_QA.md",
+      "docs/PLAN_QC_PROTOCOL.md",
+      "docs/customer-reviews/README.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/proposals/CONTENT_UX_QUALITY_PLAN_2026-11-29.vi.md",
+      "packages/agent-config/coding-agents.json",
+      "packages/agent-config/feature-workflows.json",
+      "scripts/feature-preflight.mjs",
+      "scripts/feature-preflight.test.mjs",
+      "scripts/sync-project-skills.mjs",
+      "scripts/validate-agent-governance.mjs",
+      "skills/README.md",
+      "skills/manifest.json",
+      "skills/nilaza-customer-panel/SKILL.md",
+      "skills/nilaza-customer-panel/agents/openai.yaml",
+      "skills/nilaza-customer-panel/references/panel-run.md",
+      "skills/nilaza-customer-panel/references/personas/emotional-reflection.md",
+      "skills/nilaza-customer-panel/references/personas/gen-z-discovery.md",
+      "skills/nilaza-customer-panel/references/personas/premium-buyer.md",
+      "skills/nilaza-customer-panel/references/personas/social-sharer.md",
+      "skills/nilaza-customer-panel/references/personas/wisdom-mentor.md",
+      "skills/nilaza-plan-qc/SKILL.md",
+      "skills/nilaza-ux-design-gate/SKILL.md",
+      "skills/nilaza-ux-design-gate/agents/openai.yaml",
+      "skills/nilaza-ux-design-gate/references/design-system-rules.md",
+      "skills/nilaza-ux-design-gate/references/ux-analysis-template.md"
+    ]
+  },
+  "validationCommands": [
+    "npm run feature:preflight:test",
+    "npm run validate:governance",
+    "npm run skills:validate",
+    "npm run feature:preflight -- --record docs/feature-plans/process-design-customer-gates-2026-11-29.json"
+  ],
+  "managerTestPath": "Owner đọc docs/proposals/CONTENT_UX_QUALITY_PLAN_2026-11-29.vi.md và hai skill mới; thử: một hồ sơ sửa giao diện mà không có link Artifact đã duyệt thì preflight báo lỗi bằng tên trường designReview.",
+  "residualRisk": "Customer personas are synthetic hypotheses, not research with real users; the gate checks that evidence is declared, not that the design is good.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}

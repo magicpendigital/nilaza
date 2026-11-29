@@ -1,0 +1,56 @@
+---
+name: nilaza-ux-design-gate
+description: Gate for any Nilaza task that changes what a user sees or does in the mobile app, web or Admin UI - new screens, layout or flow changes, copy that changes navigation, paywall, sharing, empty or error states. Requires a system-impact review, a design lookup in the Artifact registry, UX analysis, a prototype on a Claude Artifact, a synthetic customer panel critique and Owner approval BEFORE any UI code is written. Use with nilaza-plan-qc; pure bug fixes that do not change layout or flow may be exempt.
+---
+
+# Nilaza UX Design Gate
+
+Owner rule (2026-11-29): **no UI code until the requested screen has a prototype (Claude Artifact, image or video) the Owner approved.** Coding started without designs and without customer critique produced screens with different palettes, content users never found, async buttons with no feedback and compatibility screens nobody wants to share. This gate moves that critique before coding. Use it with `$nilaza-plan-qc`; the plan record cannot pass preflight for UI work without the result.
+
+Default order: impact review, design lookup, UX analysis, prototype, customer panel, Owner approval, then (and only then) code.
+
+## Step 1 - System impact review
+
+Write a short list before touching design. For each, say "none" or name it:
+
+- Screens and flows touched; every **entry point** and **exit** (tab bar, Home cards, deep links, notifications, share links, back behaviour).
+- Data read and written (local, Supabase, Admin-edited), and what Admin must show or control.
+- Sharing (share card, link, second person's data), Premium or credit paywall, notifications, offline and guest mode.
+- Accessibility: TalkBack labels and focus order, font 150-200%, reduced motion, contrast.
+- Other features that link in or out (Tarot, Bản đồ số, Chiêm tinh, Journal, Oracle, Council, Profile).
+
+## Step 2 - Design lookup
+
+1. Read `docs/design/ARTIFACT_REGISTRY.json`. Schema: `{schemaVersion:1, designSystem:{url,status}, entries:[{id, title, url, screens:[...], status, approvedOn, approvalNote, featurePlans:[...]}]}`. `url` is `https://claude.ai/artifact/...` or `https://claude.ai/code/artifact/...`; `status` is `draft`, `owner-approved` or `superseded`.
+2. Find an entry whose `screens` cover **every screen and state** of this task. Open it with the Artifact tool, action `read` (not WebFetch).
+3. Entry `owner-approved` and covers it: go to Step 6 (record reuse) and then code, comparing the build to that prototype. Entry `draft` or `superseded`, or missing, or screen/state not covered: continue to Step 3. Never treat a `draft` as approval.
+
+## Step 3 - UX analysis
+
+Fill [references/ux-analysis-template.md](references/ux-analysis-template.md). It must answer: user goal and job-to-be-done; entry context and emotional state; behaviour model (people scroll down, finish, go back; thumb zone; skimming); **content discoverability plan** (every section has a forward link or "Tiếp theo"; nothing hidden behind controls users will not notice; no preselected state that reads as a verdict); **feedback for every async action** (where the result appears, progress, scroll to it); purchase psychology (value before ask; no dark patterns; no countdowns or fake discounts - Owner rule); share moments (what is worth sharing, privacy of a second person); and the full states list (empty, loading, error, guest, Free, Premium, offline, long text, large font).
+
+## Step 4 - Prototype on a Claude Artifact
+
+- Build on the Nilaza Design System artifact (the registry's `designSystem.url`; read it first). Do not invent colours, radii or components: follow [references/design-system-rules.md](references/design-system-rules.md).
+- Publish with the Artifact tool, mobile width 360-412px, real Vietnamese copy (no lorem), dark theme as the product default.
+- Cover **every state** from the analysis, each reachable in the prototype (tabs or a state switcher), plus font 150% and one long-text case.
+- Keep the prototype a draft registry entry (`status: "draft"`) until Step 6. Artifacts are private by default; the Owner opens them.
+
+## Step 5 - Customer panel critique
+
+Run `$nilaza-customer-panel` on the prototype (default all five personas for reflection features; add money-heavy flows at high effort). The UI/UX designer answers every P0/P1, personas reply once, the orchestrator decides, the prototype is revised and republished. Keep the record path `docs/customer-reviews/<taskId>.md`.
+
+## Step 6 - Owner approval and recording
+
+1. Send the Owner (Vietnamese, plain): artifact link, screens covered, panel's top changes and what was changed or rejected, what is still a hypothesis. Ask for approval of the design, one decision.
+2. On "approved": set the registry entry `status: "owner-approved"`, `approvedOn`, `approvalNote` (quote or reference), `featurePlans`.
+3. In the feature plan record add `designReview: {status:"owner-approved", artifactUrl, screens:[...], ownerApprovalReference}` and `customerReview: {personas:[ids], recordPath, purchasePsychology, shareMotivation}`. **`npm run feature:preflight` fails for UI `writeScope` without `designReview`.**
+4. Exemption only for a bug fix that changes neither layout nor flow: `designReview: {exempt:true, exemptReason}` with a concrete reason. "Small change" is not a reason.
+
+## Hard stop
+
+Do not write, generate or scaffold UI code (screens, components, styles, navigation) before Step 6 is recorded. If exploring code shows the task grows to new screens or states, stop, update the analysis and prototype, and ask again.
+
+## At handoff
+
+The coding agent compares the running build with the approved prototype **side by side** (same state, same width, same font scale), lists deviations and fixes or justifies each, and runs the customer panel again on the build (`$nilaza-customer-panel`, evidence channel `web_export` or `native_device`). Report in Vietnamese what was verified on the build versus only on the prototype. Device behaviour (Back, TalkBack, large text) stays "not verified" until tested on a phone.

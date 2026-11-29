@@ -66,6 +66,7 @@
           "packages/content/data"
         ],
         "qualityGate": [
+          "customer_perspective_pre_design_review",
           "mobile:check",
           "validate:data",
           "council:contract:check_when_council_changes",
@@ -258,6 +259,77 @@
     }
   },
   {
+    "id": "customer_perspective_pre_design_review",
+    "status": "active",
+    "name": {
+      "vi": "Phản biện thiết kế theo góc nhìn khách hàng trước khi Owner duyệt",
+      "en": "Pre-design customer-perspective review"
+    },
+    "purpose": {
+      "vi": "Trước khi code bất kỳ màn hình nào, các chân dung khách hàng giả định dùng thử prototype trên Claude Artifact, chỉ ra chỗ bỏ đi, chỗ bối rối, nội dung không tìm thấy, động lực chia sẻ và lý do trả tiền hay từ chối; nhóm UI/UX trả lời từng điểm rồi sửa prototype trước khi Owner duyệt.",
+      "en": "Before any screen is coded, synthetic customer personas use the Claude Artifact prototype and report drop-off points, confusion, undiscovered content, share motivation and reasons to pay or refuse; the UI/UX team answers each point and revises the prototype before Owner approval."
+    },
+    "ownerAgent": "qa_review_agent",
+    "executionMode": "declared_manual_or_orchestrated_handoff",
+    "trigger": "after_prototype_before_owner_design_approval",
+    "skill": "nilaza-customer-panel",
+    "customerAgentIds": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "requiredHandoffFields": [
+      "taskId",
+      "ownerAgent",
+      "purpose",
+      "writeScope",
+      "allowedDataClasses",
+      "validation",
+      "stopCondition"
+    ],
+    "allowedDataClasses": [
+      "sanitized_project_context",
+      "synthetic_mobile_test_scenarios",
+      "sanitized_ui_screenshots"
+    ],
+    "evidenceChannels": [
+      "artifact_prototype",
+      "sanitized_ui_screenshots"
+    ],
+    "findingStatuses": [
+      "observed_on_prototype",
+      "hypothesis"
+    ],
+    "severityLevels": [
+      "P0",
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "recordLocation": "docs/customer-reviews/",
+    "steps": [
+      "design_owner_registers_prototype_in_artifact_registry",
+      "orchestrator_selects_personas_and_scenario",
+      "customer_agents_review_prototype_in_parallel_without_seeing_each_other",
+      "orchestrator_merges_findings_into_review_record",
+      "design_team_answers_each_p0_p1_and_personas_reply_once",
+      "prototype_revised_and_owner_design_approval_recorded"
+    ],
+    "qualityGate": [
+      "Each persona reviews independently and returns first impression, drop-off point, undiscovered content, share motivation, pay or refuse reasons and its top three changes.",
+      "P0 and P1 findings are accepted and fixed in the prototype, or rejected with a written reason, before the Owner is asked to approve.",
+      "The feature plan records customerReview with personas, recordPath, purchasePsychology and shareMotivation.",
+      "Synthetic customer roles remain hypotheses until validated with real customer research."
+    ],
+    "blockedIf": [
+      "No prototype or image for the screen and state is registered in docs/design/ARTIFACT_REGISTRY.json.",
+      "The review needs private user content, real birth data of a second person or production access.",
+      "A persona output is presented as real user research."
+    ]
+  },
+  {
     "id": "customer_perspective_post_coding_qa",
     "status": "active",
     "name": {
@@ -265,8 +337,8 @@
       "en": "Post-coding customer-perspective QA"
     },
     "purpose": {
-      "vi": "Giao tình huống giả định cho ba góc nhìn khách hàng để kiểm thử mọi luồng mobile vừa coding, xử lý và kiểm tra lại vấn đề trải nghiệm trước khi chủ sản phẩm nghiệm thu.",
-      "en": "Assign synthetic scenarios to three customer perspectives after mobile coding so experience issues across the changed flow are found, fixed, and retested before owner acceptance."
+      "vi": "Giao tình huống giả định cho các góc nhìn khách hàng liên quan (tối đa năm) để kiểm thử mọi luồng mobile vừa coding, so với prototype đã duyệt, xử lý và kiểm tra lại vấn đề trải nghiệm trước khi chủ sản phẩm nghiệm thu.",
+      "en": "Assign synthetic scenarios to the relevant customer perspectives (up to five) after mobile coding so experience issues across the changed flow, and gaps against the approved prototype, are found, fixed, and retested before owner acceptance."
     },
     "ownerAgent": "qa_review_agent",
     "executionMode": "declared_manual_or_orchestrated_handoff",
@@ -274,7 +346,9 @@
     "customerAgentIds": [
       "gen_z_discovery_customer_qa_agent",
       "emotional_reflection_customer_qa_agent",
-      "wisdom_mentor_customer_qa_agent"
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
     ],
     "requiredHandoffFields": [
       "taskId",

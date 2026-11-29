@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Single list of Claude Artifact designs for Nilaza screens. A feature plan that touches UI source must link an entry with status owner-approved in designReview.artifactUrl (scripts/feature-preflight.mjs). See skills/nilaza-ux-design-gate.",
+  "statuses": {
+    "draft": "Design or analysis exists but the Owner has not approved it for coding (or the approval is not recorded here).",
+    "owner-approved": "The Owner approved this prototype for coding; approvedOn and approvalNote say when and where.",
+    "superseded": "Replaced by a newer entry; do not code from it."
+  },
+  "designSystem": {
+    "url": null,
+    "status": "missing",
+    "note": "The Nilaza Design System artifact is created in batch L1 of docs/proposals/CONTENT_UX_QUALITY_PLAN_2026-11-29.vi.md from apps/mobile/src/theme.ts and docs/BRAND_GUIDELINES.md."
+  },
+  "entries": [
+    {
+      "id": "tarot-astrology-redesign-2026-11",
+      "title": "Nilaza — Thiết kế lại Tarot & Astrology",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y",
+      "screens": ["Tarot reading flow", "Astrology chart", "Numerology map"],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Existing reference recorded on 29/11/2026; Owner approval for the coming batches is not recorded here yet.",
+      "featurePlans": []
+    },
+    {
+      "id": "ui-ux-screen-review-2026-11-22",
+      "title": "Nilaza — Rà soát UI/UX từng màn hình và kế hoạch nâng cấp trước khi code",
+      "url": "https://claude.ai/artifact/R3fnJ82TurGTSyhAHynv6t",
+      "screens": ["Screen-by-screen UI/UX review"],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Analysis document, not a prototype to code from.",
+      "featurePlans": []
+    },
+    {
+      "id": "zodiac-numerology-proposal-2026-11-22",
+      "title": "Nilaza — Đề xuất phát triển Cung hoàng đạo và Thần số học",
+      "url": "https://claude.ai/artifact/AM84QrqAEWitWuEuKunEhh",
+      "screens": ["Zodiac and numerology development proposal"],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Proposal document, not a prototype to code from.",
+      "featurePlans": []
+    },
+    {
+      "id": "share-cards-v2-2026-11-28",
+      "title": "Nilaza thẻ chia sẻ v2",
+      "url": "https://claude.ai/artifact/Kk7sPYvPm3hWh4kyvdeoCS",
+      "screens": ["Share card 4:5", "Story 9:16"],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Existing reference for share cards; record the Owner approval here before a new batch codes from it.",
+      "featurePlans": []
+    },
+    {
+      "id": "tarot-value-report-2026-11-20",
+      "title": "Giá trị sau lá bài",
+      "url": "https://claude.ai/artifact/UaekT5zES8H1TcK5ge7iqV",
+      "screens": ["Tarot value analysis"],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Analysis document, not a prototype to code from.",
+      "featurePlans": []
+    },
+    {
+      "id": "admin-redesign-2026-11-04",
+      "title": "Nilaza Admin mới",
+      "url": "https://claude.ai/artifact/JfSTk3fKJANL1T8Ptcxo9k",
+      "screens": ["Admin shell and navigation"],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Existing reference; Owner approval is not recorded here.",
+      "featurePlans": []
+    }
+  ]
+}
