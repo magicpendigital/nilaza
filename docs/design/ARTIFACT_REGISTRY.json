@@ -102,6 +102,50 @@
       "featurePlans": [
         "docs/feature-plans/book-quote-server-2026-11-29.json"
       ]
+    },
+    {
+      "id": "signin-android-2026-11-29",
+      "title": "Đăng nhập · Android (chỉ nút Google), board SignIn trên trang Thiết kế lại",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-thiet-ke-lai",
+      "screens": [
+        "SignIn: màn Đăng nhập Android, hàng 4 trang Thiết kế lại (board SignIn.dc.html). Nút quay lại và logo ở đầu, form email và mật khẩu, nút Đăng nhập màu kem, gạch ngang 'hoặc', nút 'Tiếp tục với Google' dưới form và chỉ hiện khi dùng được, đáy màn: Tạo tài khoản, Xem trước nội dung, dòng 18+ kèm Điều khoản và Chính sách riêng tư"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-11-29",
+      "approvalNote": "Owner 29/11/2026, qua phiên điều phối: \"thiết kế chính vẫn phải nằm trên trang Thiêt kế lại Tarot & Astrology, Tất cả nội dung trên Tarot - L1 và Đăng nhập Google phải đồng bộ và theo khung đã chốt trên Thiết kế lại Tarot & Astrology.\" Sau đó Owner trả lời trực tiếp trong phiên đăng nhập Google (câu hỏi: Owner tự ghi duyệt màn SignIn hay để agent ghi): \"Hãy ghi giúp tôi.\" Mục này chỉ áp cho board SignIn; các board khác trên trang vẫn theo mục tarot-astrology-redesign-2026-11.",
+      "featurePlans": [
+        "docs/feature-plans/google-sign-in-2026-11-29.json"
+      ]
+    },
+    {
+      "id": "google-signin-panel-2026-11-29",
+      "title": "Đăng nhập Google: trang riêng cũ (đã để trống)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-google-signin-2026-11-29",
+      "screens": [
+        "Trang \"Đăng nhập Google (29/11)\" đã để trống từ canvas v92; các board được dựng lại theo khung SignIn ở hàng 14 trang Thiết kế lại (mục google-signin-states-2026-11-29). Bản cũ là tài liệu cho nhóm khách hàng giả định"
+      ],
+      "status": "superseded",
+      "approvedOn": null,
+      "approvalNote": "Ngày 29/11/2026 Owner quyết định giao diện theo board SignIn trên trang Thiết kế lại (mục signin-android-2026-11-29), bỏ phương án \"Google ở trên cùng\" và chuyển các board Google về trang chính hàng 14. Trang này để trống, chưa xóa khi Owner chưa đồng ý. Ghi chép nhóm khách hàng giả định: docs/customer-reviews/google-sign-in-2026-11-29.md.",
+      "featurePlans": [
+        "docs/feature-plans/google-sign-in-2026-11-29.json"
+      ]
+    },
+    {
+      "id": "google-signin-states-2026-11-29",
+      "title": "Đăng nhập Google: trạng thái theo khung SignIn (hàng 14 trang Thiết kế lại)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-thiet-ke-lai",
+      "screens": [
+        "google-signin-Main: Đăng nhập và Tạo tài khoản theo SignIn, Google dưới form sau gạch ngang \"hoặc\"",
+        "google-signin-States: Đang chờ (nút \"Đang mở Google…\", form mờ), Lỗi mạng, Máy chưa sẵn sàng, Xong, Chưa bật (không có nút), Chữ lớn; lỗi nằm ngay dưới nút Google",
+        "google-signin-Notes: quyết định, bảng thay đổi, câu hỏi 18+ chờ Owner"
+      ],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Dựng lại ngày 29/11/2026 (canvas v92) theo chỉ đạo Owner qua phiên điều phối: \"Tất cả nội dung trên Tarot - L1 và Đăng nhập Google phải đồng bộ và theo khung đã chốt trên Thiết kế lại Tarot & Astrology\", lỗi đặt ngay dưới nút Google. Bố cục chính thuộc board SignIn đã duyệt (signin-android-2026-11-29); các khung trạng thái này chờ Owner xem trên canvas.",
+      "featurePlans": [
+        "docs/feature-plans/google-sign-in-2026-11-29.json"
+      ]
     }
   ]
 }

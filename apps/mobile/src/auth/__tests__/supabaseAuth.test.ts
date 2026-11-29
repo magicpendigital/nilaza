@@ -1,4 +1,4 @@
-import { emailLocaleFor, resendSupabaseSignupConfirmation, signInWithSupabaseEmail, signOutSupabase, signUpWithSupabaseEmail, resetSupabasePasswordForEmail, updateSupabaseUserLocale } from "../supabaseAuth";
+import { emailLocaleFor, resendSupabaseSignupConfirmation, signInWithSupabaseEmail, signInWithSupabaseGoogle, signOutSupabase, signUpWithSupabaseEmail, resetSupabasePasswordForEmail, updateSupabaseUserLocale } from "../supabaseAuth";
 jest.mock("@react-native-async-storage/async-storage", () => require("@react-native-async-storage/async-storage/jest/async-storage-mock"));
 
 const mockLoginResults: Array<Promise<unknown>> = [];
@@ -10,6 +10,7 @@ const mockResend = jest.fn(async () => ({ error: null }));
 const mockSignup = jest.fn(async (_input: unknown): Promise<any> => ({ data: { user: { identities: [{}] }, session: null }, error: null }));
 const mockGetSession = jest.fn(async (): Promise<any> => ({ data: { session: null }, error: null }));
 const mockUpdateUser = jest.fn(async (_input: unknown) => ({ data: {}, error: null }));
+const mockIdToken = jest.fn(async (_input: unknown): Promise<any> => ({ data: { session: session("G") }, error: null }));
 const mockReset = jest.fn(async (_email: string, _options: unknown) => ({ error: null }));
 jest.mock("../../runtimeConfig", () => ({
   isSupabaseAuthConfigured: true, supabaseUrl: "https://qa.invalid", supabaseAnonKey: "public-test"
@@ -23,6 +24,7 @@ jest.mock("@supabase/supabase-js", () => ({
       updateUser: (input: unknown) => mockUpdateUser(input)
     } : {
       signInWithPassword: () => mockLoginResults.shift(),
+      signInWithIdToken: (input: unknown) => mockIdToken(input),
       resend: (...args: unknown[]) => mockResend(...args as [any]),
       signUp: (input: unknown) => mockSignup(input),
       resetPasswordForEmail: (email: string, options: unknown) => mockReset(email, options)
@@ -124,4 +126,35 @@ it("updates the account email language only when signed in and changed", async (
   mockGetSession.mockResolvedValueOnce({ data: { session: { user: { user_metadata: { locale: "en" } } } }, error: null });
   await expect(updateSupabaseUserLocale("en")).resolves.toBe(true);
   expect(mockUpdateUser).toHaveBeenCalledTimes(1);
+});
+
+describe("Google sign-in through Supabase", () => {
+  it("exchanges the Google ID token on the isolated client and records the 18+ confirmation once", async () => {
+    const result = await signInWithSupabaseGoogle("google-id-token-fixture");
+    expect(mockIdToken).toHaveBeenCalledWith({ provider: "google", token: "google-id-token-fixture" });
+    expect(mockAdopt).toHaveBeenCalledWith({ access_token: "G", refresh_token: "refresh" });
+    expect(mockUpdateUser).toHaveBeenCalledWith({ data: { adult_confirmed_at: expect.any(String) } });
+    expect(result?.authState).toMatchObject({ status: "signed_in", user: { id: "G" } });
+  });
+
+  it("keeps an existing 18+ record and reports the Google provider", async () => {
+    mockAdopt.mockImplementationOnce(async ({ access_token, refresh_token }) => ({
+      data: { session: { ...session(access_token, refresh_token), user: { id: "G", email: "g@example.test", app_metadata: { provider: "google" }, user_metadata: { adult_confirmed_at: "2026-11-29T00:00:00.000Z" } } } },
+      error: null
+    }));
+    const result = await signInWithSupabaseGoogle("google-id-token-fixture");
+    expect(mockUpdateUser).not.toHaveBeenCalled();
+    expect(result?.authState).toMatchObject({ status: "signed_in", user: { provider: "google" } });
+  });
+
+  it("still signs in when writing the 18+ record fails", async () => {
+    mockUpdateUser.mockRejectedValueOnce(new Error("fixture offline"));
+    await expect(signInWithSupabaseGoogle("google-id-token-fixture")).resolves.toMatchObject({ authState: { status: "signed_in" } });
+  });
+
+  it("throws the Supabase error so the caller can show a message", async () => {
+    mockIdToken.mockResolvedValueOnce({ data: { session: null }, error: new Error("Provider is not enabled") });
+    await expect(signInWithSupabaseGoogle("google-id-token-fixture")).rejects.toThrow("Provider is not enabled");
+    expect(mockAdopt).not.toHaveBeenCalled();
+  });
 });

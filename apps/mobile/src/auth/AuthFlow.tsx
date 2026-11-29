@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useRef, useState } from "react";
 import {
+  ActivityIndicator,
   Animated,
   Image,
   KeyboardAvoidingView,
@@ -20,9 +21,10 @@ import { brandCopy } from "../brand/copy";
 import { getFeatureVisual } from "../visualAssets";
 import { languageOptions } from "../i18n";
 import { colors, radius, spacing, typography } from "../theme";
-import { AuthProvider, AuthView, Language } from "../types";
+import { AuthView, Language } from "../types";
 import { isValidEmail, isValidPassword } from "./localAuth";
 import { nilazaLegalUrlFor } from "../runtimeConfig";
+import type { GoogleSignInOutcome } from "./googleSignIn";
 
 declare const require: (path: string) => number;
 
@@ -53,11 +55,16 @@ type AuthCopy = {
   sendResetLink: string;
   resettingPassword: string;
   or: string;
-  orEmail: string;
+  passwordPlaceholder: string;
+  previewNoAccount: string;
+  googleContinue: string;
+  googleOpening: string;
+  googleNetwork: string;
+  googlePlayServices: string;
+  googleUnavailable: string;
   newToNilaza: string;
   alreadyHaveProfile: string;
   signIn: string;
-  continueWith: string;
   termsLeadContinue: string;
   termsLeadSignUp: string;
   terms: string;
@@ -68,7 +75,6 @@ type AuthCopy = {
   shortPassword: string;
   resetPasswordEmailRequired: string;
   resetPasswordSent: string;
-  comingSoon: string;
   adultConfirm: string;
   adultRequired: string;
   confirmationTitle: string;
@@ -94,7 +100,7 @@ const authCopy: Record<"vi" | "en", AuthCopy> = {
     name: "Tên",
     namePlaceholder: "Người lữ hành",
     email: "Email",
-    emailPlaceholder: "ban@example.com",
+    emailPlaceholder: "ban@email.com",
     password: "Mật khẩu",
     createAccount: "Tạo tài khoản",
     continue: "Tiếp tục",
@@ -105,12 +111,17 @@ const authCopy: Record<"vi" | "en", AuthCopy> = {
     forgotPasswordBody: "Nhập email để Nilaza gửi cho bạn liên kết đặt lại mật khẩu.",
     sendResetLink: "Gửi liên kết đặt lại mật khẩu",
     resettingPassword: "Đang gửi...",
-    or: "HOẶC",
-    orEmail: "HOẶC EMAIL",
+    or: "hoặc",
+    passwordPlaceholder: "Ít nhất 8 ký tự",
+    previewNoAccount: "Xem trước nội dung, chưa cần đăng nhập",
+    googleContinue: "Tiếp tục với Google",
+    googleOpening: "Đang mở Google…",
+    googleNetwork: "Chưa kết nối được. Kiểm tra mạng rồi bấm lại nút Google nhé.",
+    googlePlayServices: "Máy này chưa dùng được đăng nhập Google (Google Play chưa có hoặc cần cập nhật). Bạn đăng nhập bằng email ở trên nhé.",
+    googleUnavailable: "Chưa đăng nhập được bằng Google. Bạn thử lại sau hoặc dùng email.",
     newToNilaza: "Chưa có tài khoản?",
     alreadyHaveProfile: "Đã có tài khoản?",
     signIn: "Đăng nhập",
-    continueWith: "Tiếp tục với",
     termsLeadContinue: "Tiếp tục nghĩa là bạn từ 18 tuổi và đồng ý với",
     termsLeadSignUp: "Khi đăng ký, bạn đồng ý với",
     terms: "Điều khoản",
@@ -121,7 +132,6 @@ const authCopy: Record<"vi" | "en", AuthCopy> = {
     shortPassword: "Mật khẩu cần có ít nhất 8 ký tự.",
     resetPasswordEmailRequired: "Nhập email của bạn để Nilaza gửi liên kết đặt lại mật khẩu.",
     resetPasswordSent: "Nếu email này có tài khoản Nilaza, liên kết đặt lại mật khẩu sẽ được gửi đến hộp thư của bạn.",
-    comingSoon: "Sắp ra mắt",
     adultConfirm: "Tôi xác nhận mình từ 18 tuổi trở lên.",
     adultRequired: "Nilaza dành cho người từ 18 tuổi trở lên. Hãy xác nhận để tạo tài khoản.",
     confirmationTitle: "Kiểm tra email của bạn",
@@ -156,12 +166,17 @@ const authCopy: Record<"vi" | "en", AuthCopy> = {
     forgotPasswordBody: "Enter your email and Nilaza will send you a password reset link.",
     sendResetLink: "Send reset link",
     resettingPassword: "Sending...",
-    or: "OR",
-    orEmail: "OR EMAIL",
+    or: "or",
+    passwordPlaceholder: "At least 8 characters",
+    previewNoAccount: "Preview the content without signing in",
+    googleContinue: "Continue with Google",
+    googleOpening: "Opening Google…",
+    googleNetwork: "Could not connect. Check your network, then tap the Google button again.",
+    googlePlayServices: "This phone cannot use Google sign-in yet (Google Play is missing or needs an update). Please sign in with email above.",
+    googleUnavailable: "Could not sign in with Google. Try again later or use email.",
     newToNilaza: "New to Nilaza?",
     alreadyHaveProfile: "Already have an account?",
     signIn: "Sign In",
-    continueWith: "Continue with",
     termsLeadContinue: "By continuing, you confirm you are 18 or older and agree to our",
     termsLeadSignUp: "By signing up, you agree to our",
     terms: "Terms of Service",
@@ -172,7 +187,6 @@ const authCopy: Record<"vi" | "en", AuthCopy> = {
     shortPassword: "Password must be at least 8 characters.",
     resetPasswordEmailRequired: "Enter your email so Nilaza can send a password reset link.",
     resetPasswordSent: "If this email has a Nilaza account, a password reset link will be sent to your inbox.",
-    comingSoon: "Coming soon",
     adultConfirm: "I confirm that I am 18 or older.",
     adultRequired: "Nilaza is for people aged 18 and over. Please confirm to create an account.",
     confirmationTitle: "Check your email",
@@ -186,22 +200,21 @@ const authCopy: Record<"vi" | "en", AuthCopy> = {
   }
 };
 
-// No social provider completes sign-in yet. Buttons appear only for providers
-// marked as signing in, so a reviewer never meets a control that does nothing.
-const providers: Array<{ id: Exclude<AuthProvider, "email" | "legacy-local">; label: string; icon: any; enabled: boolean; signsIn: boolean }> = [
-  { id: "apple", label: "Apple", icon: "logo-apple", enabled: true, signsIn: false },
-  { id: "google", label: "Google", icon: "logo-google", enabled: true, signsIn: false },
-  { id: "facebook", label: "Facebook", icon: "logo-facebook", enabled: false, signsIn: false },
-  { id: "x", label: "X", icon: "logo-twitter", enabled: false, signsIn: false }
-];
-// Lô 1 (UI/UX review): Android shows Google only and iOS shows Apple only, so each store sees the
-// button its users expect; other platforms keep both. Facebook and X stay hidden while disabled.
-export function socialProvidersForPlatform<T extends { id: string }>(list: T[], os: string): T[] {
-  if (os === "android") return list.filter((provider) => provider.id !== "apple");
-  if (os === "ios") return list.filter((provider) => provider.id !== "google");
-  return list;
-}
-const signInProviders = socialProvidersForPlatform(providers.filter((provider) => provider.signsIn), Platform.OS);
+// Sign-in and sign-up follow the approved SignIn board (canvas "Thiết kế lại Tarot & Astrology", row 4)
+// and its Google states (row 14, 29/11/2026): email form first, then "hoặc", then Google.
+const board = {
+  background: "#151416",
+  ivory: "#F7F1E6",
+  label: "#E9E2D6",
+  lead: "#B8B0A4",
+  faint: "#8F877C",
+  field: "#1F1C1E",
+  border: "rgba(247,241,230,0.2)",
+  line: "rgba(247,241,230,0.12)",
+  alertBorder: "rgba(201,164,92,0.45)"
+} as const;
+
+type GoogleMessage = { kind: "alert" | "info"; text: string };
 
 export type SignUpOutcome = "pending-email-confirmation" | void;
 
@@ -217,6 +230,8 @@ export type AuthFlowProps = {
   onContinueAsGuest?: () => void;
   /** Opens the static guest preview (78 cards, 12 signs) without an account. */
   onPreview?: () => void;
+  /** Present only where Google sign-in works (Android build with a Web client ID); otherwise no button. */
+  onGoogleSignIn?: () => Promise<GoogleSignInOutcome>;
 };
 
 function useEntrance(view: AuthView) {
@@ -320,41 +335,13 @@ function LanguageFlag({ code, disabled = false }: { code: Language; disabled?: b
   );
 }
 
-function SocialButton({ provider, copy, onPress, compact = false }: { provider: typeof providers[number]; copy: AuthCopy; onPress: () => void; compact?: boolean }) {
-  const disabled = !provider.enabled;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${copy.continueWith} ${provider.label}${disabled ? `, ${copy.comingSoon}` : ""}`}
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => [styles.socialButton, compact && styles.socialButtonCompact, disabled && styles.socialButtonDisabled, pressed && !disabled && styles.controlPressed]}
-    >
-      <Ionicons name={provider.icon} size={23} color={disabled ? colors.outline : colors.onSurface} />
-      <Text numberOfLines={1} style={[styles.socialButtonText, compact && styles.socialButtonTextCompact, disabled && styles.socialButtonTextDisabled]}>{compact ? provider.label : `${copy.continueWith} ${provider.label}`}</Text>
-      {disabled && !compact ? <Text style={styles.socialButtonBadge}>{copy.comingSoon}</Text> : null}
-    </Pressable>
-  );
-}
-
-function Divider({ label }: { label: string }) {
-  return (
-    <View style={styles.dividerRow}>
-      <View style={styles.dividerLine} />
-      <Text style={styles.dividerText}>{label}</Text>
-      <View style={styles.dividerLine} />
-    </View>
-  );
-}
-
 function LegalCopy({ copy, signUp, onOpen }: { copy: AuthCopy; signUp: boolean; onOpen: (page: "terms" | "privacy") => void }) {
   return (
-    <Text style={styles.legalText}>
+    <Text style={styles.siLegal}>
       {signUp ? copy.termsLeadSignUp : copy.termsLeadContinue}{" "}
-      <Text accessibilityRole="link" onPress={() => onOpen("terms")} style={styles.legalLink}>{copy.terms}</Text>{" "}
+      <Text accessibilityRole="link" onPress={() => onOpen("terms")} style={styles.siLegalLink}>{copy.terms}</Text>{" "}
       {copy.and}{" "}
-      <Text accessibilityRole="link" onPress={() => onOpen("privacy")} style={styles.legalLink}>{copy.privacy}</Text>.
+      <Text accessibilityRole="link" onPress={() => onOpen("privacy")} style={styles.siLegalLink}>{copy.privacy}</Text>.
     </Text>
   );
 }
@@ -369,7 +356,8 @@ export function AuthFlow({
   onResendConfirmation,
   onForgotPassword,
   onContinueAsGuest,
-  onPreview
+  onPreview,
+  onGoogleSignIn
 }: AuthFlowProps) {
   const copy = authCopy[language === "vi" ? "vi" : "en"];
   const entranceStyle = useEntrance(view);
@@ -389,6 +377,8 @@ export function AuthFlow({
   const [confirmationResendSubmitting, setConfirmationResendSubmitting] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [resetSubmitting, setResetSubmitting] = useState(false);
+  const [googleBusy, setGoogleBusy] = useState(false);
+  const [googleMessage, setGoogleMessage] = useState<GoogleMessage | null>(null);
   const mountedRef = useRef(true);
   const intentGeneration = useRef(0);
   const operationPhase = useRef<"delay" | "network" | null>(null);
@@ -423,17 +413,14 @@ export function AuthFlow({
     setConfirmationResendSubmitting(false);
     setSubmitting(false);
     setResetSubmitting(false);
+    setGoogleBusy(false);
+    setGoogleMessage(null);
     if (nextView === "sign-in" || nextView === "forgot-password") setEmail(email.trim());
     if (nextView === "forgot-password") {
       setPassword("");
       setPasswordVisible(false);
     }
     onViewChange(nextView);
-  };
-
-  const showPreview = (message: string) => {
-    setError("");
-    setPreviewMessage(message);
   };
 
   const submitSignIn = async () => {
@@ -460,6 +447,36 @@ export function AuthFlow({
       if (currentIntent(generation)) setError(submissionError instanceof Error && submissionError.message ? submissionError.message : copy.invalidEmail);
     } finally {
       if (currentIntent(generation)) { operationPhase.current = null; setSubmitting(false); }
+    }
+  };
+
+  // Google: the picker is Android's own; cancelling it returns here silently. Errors sit under the button.
+  const startGoogleSignIn = async () => {
+    if (operationPhase.current || !onGoogleSignIn) return;
+    if (signUp && !adultConfirmed) {
+      setError("");
+      setGoogleMessage({ kind: "alert", text: copy.adultRequired });
+      return;
+    }
+    setError("");
+    setPreviewMessage("");
+    setGoogleMessage(null);
+    setGoogleBusy(true);
+    const generation = ++intentGeneration.current;
+    operationPhase.current = "network";
+    try {
+      const outcome = await onGoogleSignIn();
+      if (currentIntent(generation) && outcome.status === "error") {
+        setGoogleMessage(outcome.reason === "network"
+          ? { kind: "alert", text: copy.googleNetwork }
+          : outcome.reason === "play_services"
+            ? { kind: "info", text: copy.googlePlayServices }
+            : { kind: "alert", text: copy.googleUnavailable });
+      }
+    } catch {
+      if (currentIntent(generation)) setGoogleMessage({ kind: "alert", text: copy.googleUnavailable });
+    } finally {
+      if (currentIntent(generation)) { operationPhase.current = null; setGoogleBusy(false); }
     }
   };
 
@@ -596,19 +613,15 @@ export function AuthFlow({
     );
   }
 
-  return (
-    <SafeAreaView style={styles.safeArea}>
-      {!forgotPassword && !pendingConfirmationEmail ? (
-        // Same menu as the welcome screen, so people can switch before signing up or in.
-        <LanguageMenu language={language} onChange={onLanguageChange} />
-      ) : null}
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-        <ScrollView
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={[styles.formScroll, !signUp && styles.signInScroll]}
-        >
-          <Animated.View style={[styles.formCanvas, entranceStyle]}>
-            {signUp || forgotPassword ? (
+  if (forgotPassword || pendingConfirmationEmail) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={[styles.formScroll, forgotPassword && styles.signInScroll]}
+          >
+            <Animated.View style={[styles.formCanvas, entranceStyle]}>
               <View style={styles.formTopBar}>
                 <Pressable
                   accessibilityRole="button"
@@ -622,17 +635,46 @@ export function AuthFlow({
                 <Brand width={40} />
                 <View style={styles.backButton} />
               </View>
-            ) : null}
 
-            {!pendingConfirmationEmail ? (
-              <View style={[styles.formHeader, signUp && styles.signUpHeader, forgotPassword && styles.forgotPasswordHeader]}>
-                <Text style={[styles.formTitle, signUp && styles.signUpTitle]}>{signUp ? copy.signUpTitle : forgotPassword ? copy.forgotPasswordTitle : copy.signInTitle}</Text>
-                <Text style={[styles.formBody, signUp && styles.formBodyItalic]}>{signUp ? copy.signUpBody : forgotPassword ? copy.forgotPasswordBody : copy.signInBody}</Text>
-              </View>
-            ) : null}
+              {forgotPassword ? (
+                <View style={[styles.formHeader, styles.forgotPasswordHeader]}>
+                  <Text style={styles.formTitle}>{copy.forgotPasswordTitle}</Text>
+                  <Text style={styles.formBody}>{copy.forgotPasswordBody}</Text>
+                </View>
+              ) : null}
 
-            {signUp ? (
-              pendingConfirmationEmail ? (
+              {forgotPassword ? (
+                <View style={styles.fields}>
+                  <FieldLabel label={copy.email} />
+                  <TextInput
+                    accessibilityLabel={copy.email}
+                    autoCapitalize="none"
+                    autoComplete="email"
+                    keyboardType="email-address"
+                    onChangeText={(value) => { setEmail(value); setError(""); setPreviewMessage(""); }}
+                    placeholder={copy.emailPlaceholder}
+                    placeholderTextColor="rgba(168,163,160,0.55)"
+                    style={[styles.input, styles.signInInput]}
+                    value={email}
+                  />
+                  {error ? <Text accessibilityRole="alert" style={styles.errorText}>{error}</Text> : null}
+                  <Pressable
+                    accessibilityRole="button"
+                    disabled={resetSubmitting}
+                    onPress={() => void requestPasswordReset()}
+                    style={({ pressed }) => [styles.primaryButton, styles.signInPrimary, (pressed || resetSubmitting) && styles.controlPressed]}
+                  >
+                    <Text style={styles.signInPrimaryText}>{resetSubmitting ? copy.resettingPassword : copy.sendResetLink}</Text>
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => changeView("sign-in")}
+                    style={({ pressed }) => [styles.forgotBackButton, pressed && styles.controlPressed]}
+                  >
+                    <Text style={styles.forgotBackText}>{copy.continueToSignIn}</Text>
+                  </Pressable>
+                </View>
+              ) : (
                 <View accessibilityLiveRegion="polite" accessibilityRole="alert" style={styles.confirmationState}>
                   <View style={styles.confirmationIcon}>
                     <Ionicons name="mail-open-outline" size={28} color={colors.gold} />
@@ -668,210 +710,207 @@ export function AuthFlow({
                     <Text style={styles.confirmationSecondaryText}>{copy.forgotPassword}</Text>
                   </Pressable>
                 </View>
-              ) : (
-              <View style={styles.fields}>
-                <FieldLabel label={copy.name} />
-                <TextInput
-                  accessibilityLabel={copy.name}
-                  autoCapitalize="words"
-                  onChangeText={(value) => { setName(value); setError(""); }}
-                  placeholder={copy.namePlaceholder}
-                  placeholderTextColor="rgba(168,163,160,0.48)"
-                  style={[styles.input, styles.signUpInput]}
-                  value={name}
-                />
-                <FieldLabel label={copy.email} />
+              )}
+
+              {previewMessage ? (
+                <View accessibilityRole="alert" style={styles.previewPanel}>
+                  <Ionicons name="information-circle-outline" size={18} color={colors.gold} />
+                  <Text style={styles.previewText}>{previewMessage}</Text>
+                </View>
+              ) : null}
+            </Animated.View>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    );
+  }
+
+  // Sign-in and sign-up: the approved SignIn board. Email form, "hoặc", Google (only when it works), footer.
+  const passwordToggleLabel = passwordVisible ? (language === "vi" ? "Ẩn mật khẩu" : "Hide password") : (language === "vi" ? "Hiện mật khẩu" : "Show password");
+  return (
+    <SafeAreaView style={[styles.safeArea, styles.siSafeArea]}>
+      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.siScroll}>
+          <Animated.View style={[styles.siCanvas, entranceStyle]}>
+            <View style={styles.siHead}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={copy.back}
+                disabled={googleBusy}
+                hitSlop={8}
+                onPress={() => changeView("welcome")}
+                style={({ pressed }) => [styles.siBack, pressed && styles.controlPressed]}
+              >
+                <Ionicons name="chevron-back" size={22} color={board.ivory} />
+              </Pressable>
+              <Brand width={24} />
+              <View style={styles.siBack} />
+            </View>
+
+            <View style={styles.siIntro}>
+              <Text accessibilityRole="header" style={styles.siTitle}>{signUp ? copy.signUpTitle : copy.signInTitle}</Text>
+              <Text style={styles.siLead}>{signUp ? copy.signUpBody : copy.signInBody}</Text>
+            </View>
+
+            <View pointerEvents={googleBusy ? "none" : "auto"} style={[styles.siForm, googleBusy && styles.siDimmed]}>
+              {signUp ? (
+                <View style={styles.siField}>
+                  <Text style={styles.siLabel}>{copy.name}</Text>
+                  <TextInput
+                    accessibilityLabel={copy.name}
+                    autoCapitalize="words"
+                    editable={!googleBusy}
+                    onChangeText={(value) => { setName(value); setError(""); }}
+                    placeholder={copy.namePlaceholder}
+                    placeholderTextColor={board.faint}
+                    style={styles.siInput}
+                    value={name}
+                  />
+                </View>
+              ) : null}
+              <View style={styles.siField}>
+                <Text style={styles.siLabel}>{copy.email}</Text>
                 <TextInput
                   accessibilityLabel={copy.email}
                   autoCapitalize="none"
                   autoComplete="email"
+                  editable={!googleBusy}
                   keyboardType="email-address"
                   onChangeText={(value) => { setEmail(value); setError(""); }}
                   placeholder={copy.emailPlaceholder}
-                  placeholderTextColor="rgba(168,163,160,0.48)"
-                  style={[styles.input, styles.signUpInput]}
+                  placeholderTextColor={board.faint}
+                  style={styles.siInput}
                   value={email}
                 />
                 {invalidSignupEmail && error !== copy.invalidEmail ? (
-                  <Text accessibilityLiveRegion="polite" style={styles.errorText}>{copy.invalidEmail}</Text>
+                  <Text accessibilityLiveRegion="polite" style={styles.siError}>{copy.invalidEmail}</Text>
                 ) : null}
-                <FieldLabel label={copy.password} />
-                <View style={styles.passwordField}>
+              </View>
+              <View style={styles.siField}>
+                <Text style={styles.siLabel}>{copy.password}</Text>
+                <View style={styles.siPasswordField}>
                   <TextInput
                     accessibilityLabel={copy.password}
                     autoCapitalize="none"
-                    autoComplete="new-password"
+                    autoComplete={signUp ? "new-password" : "current-password"}
+                    editable={!googleBusy}
                     onChangeText={(value) => { setPassword(value); setError(""); }}
-                    placeholder="••••••••"
-                    placeholderTextColor="rgba(168,163,160,0.48)"
+                    placeholder={copy.passwordPlaceholder}
+                    placeholderTextColor={board.faint}
                     secureTextEntry={!passwordVisible}
-                    style={[styles.input, styles.signUpInput, styles.passwordInput]}
+                    style={[styles.siInput, styles.siPasswordInput]}
                     value={password}
                   />
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel={passwordVisible ? (language === "vi" ? "Ẩn mật khẩu" : "Hide password") : (language === "vi" ? "Hiện mật khẩu" : "Show password")}
-                    hitSlop={10}
+                    accessibilityLabel={passwordToggleLabel}
                     onPress={() => setPasswordVisible((current) => !current)}
-                    style={styles.passwordToggle}
+                    style={styles.siEye}
                   >
-                    <Ionicons name={passwordVisible ? "eye-off-outline" : "eye-outline"} size={20} color={colors.moon} />
+                    <Ionicons name={passwordVisible ? "eye-off-outline" : "eye-outline"} size={20} color={board.lead} />
                   </Pressable>
                 </View>
+              </View>
+              {signUp ? (
                 <Pressable
                   accessibilityRole="checkbox"
                   accessibilityLabel={copy.adultConfirm}
                   accessibilityState={{ checked: adultConfirmed }}
-                  onPress={() => { setAdultConfirmed((current) => !current); setError(""); }}
-                  style={({ pressed }) => [styles.adultConfirmRow, pressed && styles.controlPressed]}
+                  onPress={() => { setAdultConfirmed((current) => !current); setError(""); setGoogleMessage(null); }}
+                  style={({ pressed }) => [styles.siCheckRow, pressed && styles.controlPressed]}
                 >
-                  <Ionicons name={adultConfirmed ? "checkbox" : "square-outline"} size={22} color={adultConfirmed ? colors.gold : colors.moon} />
-                  <Text style={styles.adultConfirmText}>{copy.adultConfirm}</Text>
+                  <Ionicons name={adultConfirmed ? "checkbox" : "square-outline"} size={22} color={adultConfirmed ? colors.gold : board.lead} />
+                  <Text style={styles.siCheckText}>{copy.adultConfirm}</Text>
                 </Pressable>
-                {error ? <Text accessibilityRole="alert" style={styles.errorText}>{error}</Text> : null}
-                <Pressable
-                  accessibilityRole="button"
-                  disabled={submitting}
-                  onPress={() => void submitSignUp()}
-                  style={({ pressed }) => [styles.primaryButton, styles.formPrimaryButton, (pressed || submitting) && styles.controlPressed]}
-                >
-                  <Text style={styles.primaryButtonText}>{submitting ? copy.creating : copy.createAccount}</Text>
-                </Pressable>
-                <View style={styles.emailSignInRow}>
-                  <Text style={styles.switchAuthText}>{copy.alreadyHaveProfile}</Text>
-                  <Pressable accessibilityRole="link" onPress={() => changeView("sign-in")} hitSlop={8} style={styles.emailSignInLink}>
-                    <Text style={styles.switchAuthLink}>{copy.signIn}</Text>
-                  </Pressable>
-                </View>
-              </View>
-              )
-            ) : null}
-
-            {!signUp && !forgotPassword ? (
-              <View style={styles.authMethods}>
-                {signInProviders.length ? (
-                  <>
-                    <View style={styles.socialGrid}>
-                      {signInProviders.map((provider) => (
-                        <SocialButton key={provider.id} provider={provider} compact copy={copy} onPress={() => showPreview(copy.comingSoon)} />
-                      ))}
-                    </View>
-                    <Divider label={copy.orEmail} />
-                  </>
-                ) : null}
-                <FieldLabel label={copy.email} />
-                <TextInput
-                  accessibilityLabel={copy.email}
-                  autoCapitalize="none"
-                  autoComplete="email"
-                  keyboardType="email-address"
-                  onChangeText={(value) => { setEmail(value); setError(""); }}
-                  placeholder="your@email.com"
-                  placeholderTextColor="rgba(168,163,160,0.55)"
-                  style={[styles.input, styles.signInInput]}
-                  value={email}
-                />
-                <FieldLabel label={copy.password} />
-                <View style={styles.passwordField}>
-                  <TextInput
-                    accessibilityLabel={copy.password}
-                    autoCapitalize="none"
-                    autoComplete="current-password"
-                    onChangeText={(value) => { setPassword(value); setError(""); }}
-                    placeholder="••••••••"
-                    placeholderTextColor="rgba(168,163,160,0.55)"
-                    secureTextEntry={!passwordVisible}
-                    style={[styles.input, styles.signInInput, styles.passwordInput]}
-                    value={password}
-                  />
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={passwordVisible ? (language === "vi" ? "Ẩn mật khẩu" : "Hide password") : (language === "vi" ? "Hiện mật khẩu" : "Show password")}
-                    hitSlop={10}
-                    onPress={() => setPasswordVisible((current) => !current)}
-                    style={styles.passwordToggle}
-                  >
-                    <Ionicons name={passwordVisible ? "eye-off-outline" : "eye-outline"} size={20} color={colors.moon} />
-                  </Pressable>
-                </View>
+              ) : (
                 <Pressable
                   accessibilityRole="link"
                   hitSlop={8}
                   onPress={() => changeView("forgot-password")}
-                  style={({ pressed }) => [styles.forgotPasswordLink, pressed && styles.controlPressed]}
+                  style={({ pressed }) => [styles.siForgot, pressed && styles.controlPressed]}
                 >
-                  <Text style={styles.forgotPasswordText}>{copy.forgotPassword}</Text>
+                  <Text style={styles.siForgotText}>{copy.forgotPassword}</Text>
                 </Pressable>
-                {error ? <Text accessibilityRole="alert" style={styles.errorText}>{error}</Text> : null}
-                <Pressable
-                  accessibilityRole="button"
-                  disabled={submitting}
-                  onPress={() => void submitSignIn()}
-                  style={({ pressed }) => [styles.primaryButton, styles.signInPrimary, (pressed || submitting) && styles.controlPressed]}
-                >
-                  <Text style={styles.signInPrimaryText}>{submitting ? copy.continuing : copy.signIn}</Text>
-                </Pressable>
-                <View style={styles.switchAuthRow}>
-                  <Text style={styles.switchAuthText}>{copy.newToNilaza}</Text>
-                  <Pressable accessibilityRole="link" onPress={() => changeView("sign-up")} hitSlop={8}>
-                    <Text style={styles.switchAuthLink}>{copy.createAccount}</Text>
-                  </Pressable>
-                </View>
-              </View>
-            ) : forgotPassword ? (
-              <View style={styles.fields}>
-                <FieldLabel label={copy.email} />
-                <TextInput
-                  accessibilityLabel={copy.email}
-                  autoCapitalize="none"
-                  autoComplete="email"
-                  keyboardType="email-address"
-                  onChangeText={(value) => { setEmail(value); setError(""); setPreviewMessage(""); }}
-                  placeholder={copy.emailPlaceholder}
-                  placeholderTextColor="rgba(168,163,160,0.55)"
-                  style={[styles.input, styles.signInInput]}
-                  value={email}
-                />
-                {error ? <Text accessibilityRole="alert" style={styles.errorText}>{error}</Text> : null}
-                <Pressable
-                  accessibilityRole="button"
-                  disabled={resetSubmitting}
-                  onPress={() => void requestPasswordReset()}
-                  style={({ pressed }) => [styles.primaryButton, styles.signInPrimary, (pressed || resetSubmitting) && styles.controlPressed]}
-                >
-                  <Text style={styles.signInPrimaryText}>{resetSubmitting ? copy.resettingPassword : copy.sendResetLink}</Text>
-                </Pressable>
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => changeView("sign-in")}
-                  style={({ pressed }) => [styles.forgotBackButton, pressed && styles.controlPressed]}
-                >
-                  <Text style={styles.forgotBackText}>{copy.continueToSignIn}</Text>
-                </Pressable>
-              </View>
-            ) : pendingConfirmationEmail || !signInProviders.length ? null : (
+              )}
+              {error ? <Text accessibilityRole="alert" style={styles.siError}>{error}</Text> : null}
+              <Pressable
+                accessibilityRole="button"
+                disabled={submitting || googleBusy}
+                onPress={() => void (signUp ? submitSignUp() : submitSignIn())}
+                style={({ pressed }) => [styles.siPrimary, (pressed || submitting) && styles.controlPressed]}
+              >
+                <Text style={styles.siPrimaryText}>
+                  {signUp ? (submitting ? copy.creating : copy.createAccount) : (submitting ? copy.continuing : copy.signIn)}
+                </Text>
+              </Pressable>
+            </View>
+
+            {onGoogleSignIn ? (
               <>
-                <Divider label={copy.or} />
-                <View style={styles.socialGrid}>
-                  {signInProviders.map((provider) => (
-                    <SocialButton key={provider.id} provider={provider} compact copy={copy} onPress={() => showPreview(copy.comingSoon)} />
-                  ))}
+                <View style={styles.siDivider}>
+                  <View style={styles.siDividerLine} />
+                  <Text style={styles.siDividerText}>{copy.or}</Text>
+                  <View style={styles.siDividerLine} />
+                </View>
+                <View style={styles.siSocial}>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={googleBusy ? copy.googleOpening : copy.googleContinue}
+                    accessibilityState={{ busy: googleBusy, disabled: googleBusy || submitting }}
+                    disabled={googleBusy || submitting}
+                    onPress={() => void startGoogleSignIn()}
+                    style={({ pressed }) => [styles.siGoogle, pressed && styles.controlPressed]}
+                  >
+                    {googleBusy
+                      ? <ActivityIndicator size="small" color={board.ivory} />
+                      : <Ionicons name="logo-google" size={18} color={board.ivory} />}
+                    <Text style={[styles.siGoogleText, googleBusy && styles.siGoogleTextBusy]}>{googleBusy ? copy.googleOpening : copy.googleContinue}</Text>
+                  </Pressable>
+                  {googleMessage ? (
+                    <Text
+                      accessibilityLiveRegion="polite"
+                      accessibilityRole={googleMessage.kind === "alert" ? "alert" : "text"}
+                      style={[styles.siNotice, googleMessage.kind === "alert" ? styles.siNoticeAlert : styles.siNoticeInfo]}
+                    >
+                      {googleMessage.text}
+                    </Text>
+                  ) : null}
                 </View>
               </>
-            )}
+            ) : null}
 
             {previewMessage ? (
-              <View accessibilityRole="alert" style={styles.previewPanel}>
+              <View accessibilityRole="alert" style={[styles.previewPanel, styles.siPreviewPanel]}>
                 <Ionicons name="information-circle-outline" size={18} color={colors.gold} />
                 <Text style={styles.previewText}>{previewMessage}</Text>
               </View>
             ) : null}
 
-            {!pendingConfirmationEmail && !forgotPassword ? (
-              <View style={[styles.legalArea, signUp && styles.signUpLegalArea]}>
-                <LegalCopy copy={copy} signUp={signUp} onOpen={(page) => { void Linking.openURL(nilazaLegalUrlFor(page, language)).catch(() => undefined); }} />
+            <View style={styles.siFoot}>
+              <View style={styles.siSwitchRow}>
+                <Text style={styles.siSwitchText}>{signUp ? copy.alreadyHaveProfile : copy.newToNilaza}</Text>
+                <Pressable
+                  accessibilityRole="link"
+                  disabled={googleBusy}
+                  hitSlop={8}
+                  onPress={() => changeView(signUp ? "sign-in" : "sign-up")}
+                  style={styles.siSwitchLink}
+                >
+                  <Text style={styles.siSwitchLinkText}>{signUp ? copy.signIn : copy.createAccount}</Text>
+                </Pressable>
               </View>
-            ) : null}
+              {!signUp && onPreview ? (
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={googleBusy}
+                  onPress={onPreview}
+                  style={({ pressed }) => [styles.siPreview, pressed && styles.controlPressed]}
+                >
+                  <Text style={styles.siPreviewText}>{copy.previewNoAccount}</Text>
+                </Pressable>
+              ) : null}
+              <LegalCopy copy={copy} signUp={signUp} onOpen={(page) => { void Linking.openURL(nilazaLegalUrlFor(page, language)).catch(() => undefined); }} />
+            </View>
           </Animated.View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -879,36 +918,78 @@ export function AuthFlow({
   );
 }
 
+
 function FieldLabel({ label }: { label: string }) {
   return <Text style={styles.fieldLabel}>{label}</Text>;
 }
 
 const styles = StyleSheet.create({
-  adultConfirmRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: spacing.sm,
-    marginTop: spacing.sm,
-    minHeight: 48
-  },
-  adultConfirmText: {
-    color: colors.onSurface,
-    flex: 1,
+  // SignIn board (390 wide): sizes and colours copied from SignIn.dc.html.
+  siSafeArea: { backgroundColor: board.background },
+  siScroll: { flexGrow: 1 },
+  siCanvas: { alignSelf: "center", flexGrow: 1, maxWidth: 520, width: "100%" },
+  siHead: { alignItems: "center", flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 12, paddingTop: 12 },
+  siBack: { alignItems: "center", height: 44, justifyContent: "center", width: 44 },
+  siIntro: { paddingHorizontal: 24, paddingTop: 18 },
+  siTitle: { color: board.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 34, lineHeight: 38 },
+  siLead: { color: board.lead, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22, marginTop: 8 },
+  siForm: { gap: 14, marginHorizontal: 24, marginTop: 24 },
+  siDimmed: { opacity: 0.4 },
+  siField: { gap: 6 },
+  siLabel: { color: board.label, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
+  siInput: {
+    backgroundColor: board.field,
+    borderColor: board.border,
+    borderRadius: 8,
+    borderWidth: 1,
+    color: board.ivory,
     fontFamily: typography.bodyFontFamily,
-    fontSize: 14,
-    lineHeight: 20
+    fontSize: 16,
+    minHeight: 52,
+    paddingHorizontal: 14,
+    paddingVertical: 12
   },
-  emailSignInRow: {
+  siPasswordField: { justifyContent: "center" },
+  siPasswordInput: { paddingRight: 52 },
+  siEye: { alignItems: "center", height: 44, justifyContent: "center", position: "absolute", right: 4, width: 44 },
+  siForgot: { alignSelf: "flex-end", justifyContent: "center", minHeight: 32 },
+  siForgotText: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
+  siCheckRow: { alignItems: "center", flexDirection: "row", gap: 12, minHeight: 48 },
+  siCheckText: { color: board.label, flex: 1, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
+  siError: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
+  siPrimary: { alignItems: "center", backgroundColor: board.ivory, borderRadius: 8, justifyContent: "center", minHeight: 54, paddingHorizontal: 16, paddingVertical: 8 },
+  siPrimaryText: { color: board.background, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15.5, lineHeight: 22, textAlign: "center" },
+  siDivider: { alignItems: "center", flexDirection: "row", gap: 12, marginHorizontal: 24, marginTop: 20 },
+  siDividerLine: { backgroundColor: board.line, flex: 1, height: 1 },
+  siDividerText: { color: board.faint, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 18 },
+  siSocial: { gap: 10, marginHorizontal: 24, marginTop: 16 },
+  siGoogle: {
     alignItems: "center",
+    borderColor: board.border,
+    borderRadius: 8,
+    borderWidth: 1,
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: spacing.sm
-  },
-  emailSignInLink: {
+    gap: 10,
     justifyContent: "center",
-    minHeight: 48,
-    paddingHorizontal: spacing.sm
+    minHeight: 52,
+    paddingHorizontal: 12,
+    paddingVertical: 8
   },
+  siGoogleText: { color: board.ivory, flexShrink: 1, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, textAlign: "center" },
+  siGoogleTextBusy: { color: board.lead },
+  siNotice: { borderRadius: 8, borderWidth: 1, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20, paddingHorizontal: 14, paddingVertical: 12 },
+  siNoticeAlert: { borderColor: board.alertBorder, color: board.label },
+  siNoticeInfo: { borderColor: board.border, color: board.lead },
+  siPreviewPanel: { marginHorizontal: 24 },
+  siFoot: { alignItems: "center", marginTop: "auto", paddingBottom: 28, paddingHorizontal: 24, paddingTop: 28 },
+  siSwitchRow: { alignItems: "center", flexDirection: "row", flexWrap: "wrap", justifyContent: "center" },
+  siSwitchText: { color: board.label, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
+  siSwitchLink: { justifyContent: "center", minHeight: 44, paddingHorizontal: 6 },
+  siSwitchLinkText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 20 },
+  siPreview: { justifyContent: "center", minHeight: 44 },
+  siPreviewText: { color: board.lead, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20, textAlign: "center", textDecorationLine: "underline" },
+  siLegal: { color: board.faint, fontFamily: typography.bodyFontFamily, fontSize: 11.5, lineHeight: 17, marginTop: 4, textAlign: "center" },
+  siLegalLink: { color: colors.gold, textDecorationLine: "underline" },
   safeArea: {
     backgroundColor: colors.surface,
     flex: 1,
@@ -1074,18 +1155,6 @@ const styles = StyleSheet.create({
     paddingBottom: 34,
     paddingTop: 260
   },
-  welcomeLogo: {
-    height: 72,
-    marginBottom: 22,
-    width: 72
-  },
-  wordmark: {
-    color: "#E8C176",
-    fontFamily: typography.headlineFontFamily,
-    fontSize: 43,
-    letterSpacing: 7,
-    lineHeight: 52
-  },
   welcomePromise: {
     color: colors.onSurface,
     fontFamily: typography.headlineFontFamily,
@@ -1153,14 +1222,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     textDecorationLine: "underline"
   },
-  signInHint: {
-    color: colors.outline,
-    fontFamily: typography.bodySemiBoldFontFamily,
-    fontSize: 10,
-    letterSpacing: 1.5,
-    marginTop: 6,
-    textTransform: "uppercase"
-  },
   formScroll: {
     flexGrow: 1,
     paddingBottom: 44,
@@ -1190,17 +1251,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     width: 44
   },
-  topBarLogo: {
-    height: 34,
-    width: 34
-  },
   formHeader: {
     alignItems: "center",
     marginBottom: 42
-  },
-  signUpHeader: {
-    marginBottom: 30,
-    paddingTop: 40
   },
   forgotPasswordHeader: {
     marginBottom: 30,
@@ -1213,11 +1266,6 @@ const styles = StyleSheet.create({
     lineHeight: 54,
     textAlign: "center"
   },
-  signUpTitle: {
-    color: colors.onSurface,
-    fontSize: 34,
-    lineHeight: 42
-  },
   formBody: {
     color: colors.onSurfaceVariant,
     fontFamily: typography.bodyFontFamily,
@@ -1226,10 +1274,6 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
     maxWidth: 360,
     textAlign: "center"
-  },
-  formBodyItalic: {
-    fontFamily: typography.bodyItalicFontFamily,
-    fontSize: 16
   },
   fields: {
     width: "100%"
@@ -1256,27 +1300,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: 14
   },
-  signUpInput: {
-    backgroundColor: colors.ivory,
-    borderColor: colors.outline,
-    color: colors.surfaceContainer
-  },
-  passwordField: {
-    position: "relative"
-  },
-  passwordInput: {
-    paddingRight: 52,
-    width: "100%"
-  },
-  passwordToggle: {
-    alignItems: "center",
-    bottom: 0,
-    justifyContent: "center",
-    position: "absolute",
-    right: 4,
-    top: 0,
-    width: 46
-  },
   errorText: {
     color: "#FFB4AB",
     fontFamily: typography.bodyMediumFontFamily,
@@ -1284,99 +1307,9 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     marginTop: spacing.sm
   },
-  formPrimaryButton: {
-    marginTop: 22
-  },
-  authMethods: {
-    width: "100%"
-  },
-  socialGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 10,
-    justifyContent: "space-between"
-  },
-  socialStack: {
-    gap: spacing.md
-  },
-  socialStackCompact: {
-    gap: 10
-  },
-  socialButton: {
-    alignItems: "center",
-    backgroundColor: "rgba(33,31,29,0.72)",
-    borderColor: "rgba(72,70,74,0.72)",
-    borderRadius: radius.control,
-    borderWidth: 1,
-    flexDirection: "row",
-    gap: 14,
-    justifyContent: "center",
-    minHeight: 54,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 12
-  },
-  socialButtonCompact: {
-    flexBasis: "48%",
-    flexGrow: 1,
-    minHeight: 48,
-    paddingHorizontal: 10
-  },
-  socialButtonDisabled: {
-    backgroundColor: "rgba(33,31,29,0.38)",
-    borderColor: "rgba(72,70,74,0.42)"
-  },
-  socialButtonText: {
-    color: colors.onSurface,
-    fontFamily: typography.bodyMediumFontFamily,
-    flex: 1,
-    fontSize: 16,
-    textAlign: "center"
-  },
-  socialButtonTextCompact: {
-    flex: 0,
-    fontSize: 14
-  },
-  socialButtonTextDisabled: {
-    color: colors.outline
-  },
-  socialButtonBadge: {
-    color: colors.gold,
-    fontFamily: typography.bodySemiBoldFontFamily,
-    fontSize: 9,
-    letterSpacing: 0.45,
-    marginLeft: 8,
-    textTransform: "uppercase"
-  },
-  dividerRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 18,
-    marginVertical: 30
-  },
-  dividerLine: {
-    backgroundColor: colors.outlineVariant,
-    flex: 1,
-    height: 1,
-    opacity: 0.65
-  },
-  dividerText: {
-    color: colors.outline,
-    fontFamily: typography.bodySemiBoldFontFamily,
-    fontSize: 11,
-    letterSpacing: 1.4
-  },
   signInInput: {
     backgroundColor: colors.surfaceHigh,
     minHeight: 58
-  },
-  forgotPasswordLink: {
-    alignSelf: "flex-end",
-    marginTop: 12
-  },
-  forgotPasswordText: {
-    color: "#E8C176",
-    fontFamily: typography.bodySemiBoldFontFamily,
-    fontSize: 13
   },
   forgotBackButton: {
     alignItems: "center",
@@ -1487,41 +1420,5 @@ const styles = StyleSheet.create({
     fontFamily: typography.bodyFontFamily,
     fontSize: 13,
     lineHeight: 19
-  },
-  legalArea: {
-    marginTop: 76
-  },
-  signUpLegalArea: {
-    marginTop: 54
-  },
-  legalText: {
-    color: colors.moon,
-    fontFamily: typography.bodyFontFamily,
-    fontSize: 13,
-    lineHeight: 20,
-    textAlign: "center"
-  },
-  legalLink: {
-    color: "#E8C176",
-    textDecorationLine: "underline"
-  },
-  switchAuthText: {
-    color: colors.onSurfaceVariant,
-    fontFamily: typography.bodyMediumFontFamily,
-    fontSize: 14,
-    textAlign: "center"
-  },
-  switchAuthRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 6,
-    justifyContent: "center",
-    marginTop: 30
-  },
-  switchAuthLink: {
-    color: "#E8C176",
-    fontFamily: typography.bodySemiBoldFontFamily,
-    fontSize: 14
   }
 });
