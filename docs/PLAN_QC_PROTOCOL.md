@@ -36,6 +36,12 @@ Cross-cutting tasks must read the expanded Plan-QC reference and task-specific d
 
 Small typo-only fixes may use a short inline plan locally, but they still need scoped validation. Any pull request touching feature documentation or design must include a JSON Feature Preflight record under the conservative CI gate, even when the local edit was typo-only.
 
+## Design And Customer Gates (Owner rule 2026-11-29)
+
+No UI code while the requested screen or state lacks a prototype, image or video the Owner approved. Follow `skills/nilaza-ux-design-gate/SKILL.md`: system impact review, design lookup in `docs/design/ARTIFACT_REGISTRY.json`, UX analysis including discoverability, feedback for async actions, purchase psychology and share moments, a Claude Artifact prototype on the Nilaza Design System, a `skills/nilaza-customer-panel/SKILL.md` review by the synthetic personas (workflow `customer_perspective_pre_design_review`) with a designer debate, then Owner approval recorded in the registry.
+
+The Feature Preflight record then needs `designReview` (`status: "owner-approved"`, a registered `artifactUrl`, `screens`, `ownerApprovalReference`) and `customerReview` (`personas`, `recordPath` under `docs/customer-reviews/`, `purchasePsychology`, `shareMotivation`) whenever `writeScope` touches `apps/mobile/App.tsx`, `apps/mobile/src/theme.ts`, `.tsx` under `apps/mobile/src/`, `.astro`/`.tsx`/`.css` under `apps/web/src/` or `.tsx`/`.css` under `apps/admin/src/`. A fix that changes neither layout nor flow may use `designReview: {"exempt": true, "exemptReason": "..."}`. Personas are synthetic hypotheses, never customer research.
+
 ## Feature Preflight Before Implementation
 
 For each new feature or material expansion, finish scoped read-only discovery and prepare `docs/feature-plans/<task>.json`. Run the gate from the repository root **before implementation edits, generators, dependency installs, or development commands**:

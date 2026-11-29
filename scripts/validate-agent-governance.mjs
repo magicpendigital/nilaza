@@ -53,6 +53,14 @@ const customerQaRoles = {
   wisdom_mentor_customer_qa_agent: {
     customerGroup: "deeper_mentor_wisdom_seeker",
     subAgents: ["content_consistency_subagent", "depth_and_followup_subagent"]
+  },
+  social_sharer_customer_qa_agent: {
+    customerGroup: "social_sharer",
+    subAgents: ["share_moment_subagent", "second_person_privacy_subagent"]
+  },
+  premium_buyer_customer_qa_agent: {
+    customerGroup: "premium_considering_buyer",
+    subAgents: ["value_before_ask_subagent", "fair_pricing_and_trust_subagent"]
   }
 };
 const customerQaAgentIds = Object.keys(customerQaRoles);
@@ -74,7 +82,7 @@ assert(customerQaWorkflow?.status === "active", "Customer-perspective QA workflo
 assert(customerQaWorkflow?.ownerAgent === "qa_review_agent", "Customer-perspective QA must be owned by qa_review_agent");
 assert(customerQaWorkflow?.executionMode === "declared_manual_or_orchestrated_handoff", "Customer-perspective QA must not claim automatic execution");
 assert(customerQaWorkflow?.trigger === "after_coding_handoff_before_manager_acceptance", "Customer-perspective QA must run after coding and before acceptance");
-assert(customerQaWorkflow?.customerAgentIds?.length === customerQaAgentIds.length && customerQaAgentIds.every((id) => customerQaWorkflow.customerAgentIds.includes(id)), "Customer-perspective QA must include all three customer agents exactly once");
+assert(customerQaWorkflow?.customerAgentIds?.length === customerQaAgentIds.length && customerQaAgentIds.every((id) => customerQaWorkflow.customerAgentIds.includes(id)), "Customer-perspective QA must include every customer agent exactly once");
 for (const field of policy.subAgentContract?.requiredHandoffFields || []) {
   assert(customerQaWorkflow?.requiredHandoffFields?.includes(field), `Customer-perspective QA handoff must require ${field}`);
 }
@@ -108,6 +116,30 @@ for (const step of ["coding_owner_handoff_with_build_source_mode_and_changed_flo
 assert(Array.isArray(customerQaWorkflow?.qualityGate) && customerQaWorkflow.qualityGate.length >= 4, "Customer-perspective QA needs quality gates");
 assert(Array.isArray(customerQaWorkflow?.blockedIf) && customerQaWorkflow.blockedIf.length >= 3, "Customer-perspective QA needs explicit stop conditions");
 
+// Pre-design gate (Owner rule 29/11/2026): customer personas critique the Artifact prototype before the Owner approves it.
+const preDesignWorkflow = workflows.find((workflow) => workflow.id === "customer_perspective_pre_design_review");
+assert(preDesignWorkflow?.status === "active", "Pre-design customer review workflow must be active");
+assert(preDesignWorkflow?.ownerAgent === "qa_review_agent", "Pre-design customer review must be owned by qa_review_agent");
+assert(preDesignWorkflow?.executionMode === "declared_manual_or_orchestrated_handoff", "Pre-design customer review must not claim automatic execution");
+assert(preDesignWorkflow?.trigger === "after_prototype_before_owner_design_approval", "Pre-design customer review must run on the prototype before Owner design approval");
+assert(preDesignWorkflow?.skill === "nilaza-customer-panel", "Pre-design customer review must use the nilaza-customer-panel skill");
+assert(preDesignWorkflow?.recordLocation === "docs/customer-reviews/", "Pre-design customer review must record results under docs/customer-reviews/");
+assert(preDesignWorkflow?.customerAgentIds?.length === customerQaAgentIds.length && customerQaAgentIds.every((id) => preDesignWorkflow.customerAgentIds.includes(id)), "Pre-design customer review must include every customer agent exactly once");
+for (const field of policy.subAgentContract?.requiredHandoffFields || []) {
+  assert(preDesignWorkflow?.requiredHandoffFields?.includes(field), `Pre-design customer review handoff must require ${field}`);
+}
+for (const dataClass of preDesignWorkflow?.allowedDataClasses || []) {
+  assert(!policy.forbiddenDataClasses.includes(dataClass), `Pre-design customer review cannot allow forbidden data class ${dataClass}`);
+}
+for (const status of ["observed_on_prototype", "hypothesis"]) {
+  assert(preDesignWorkflow?.findingStatuses?.includes(status), `Pre-design customer review must distinguish ${status}`);
+}
+for (const step of ["customer_agents_review_prototype_in_parallel_without_seeing_each_other", "design_team_answers_each_p0_p1_and_personas_reply_once", "prototype_revised_and_owner_design_approval_recorded"]) {
+  assert(preDesignWorkflow?.steps?.includes(step), `Pre-design customer review is missing ${step}`);
+}
+assert(Array.isArray(preDesignWorkflow?.qualityGate) && preDesignWorkflow.qualityGate.length >= 3, "Pre-design customer review needs quality gates");
+assert(Array.isArray(preDesignWorkflow?.blockedIf) && preDesignWorkflow.blockedIf.length >= 2, "Pre-design customer review needs explicit stop conditions");
+
 const parallelDelivery = workflows.find((workflow) => workflow.id === "parallel_feature_delivery");
 assert(Boolean(parallelDelivery), "Feature workflows must define parallel_feature_delivery");
 for (const lane of parallelDelivery?.lanes || []) {
@@ -117,6 +149,7 @@ for (const lane of parallelDelivery?.lanes || []) {
 }
 assert(parallelDelivery?.lanes?.some((lane) => lane.id === "backend_supabase_lane"), "Parallel delivery needs a backend_supabase_lane");
 assert(parallelDelivery?.lanes?.find((lane) => lane.id === "mobile_experience_lane")?.qualityGate?.includes("customer_perspective_post_coding_qa"), "Mobile delivery must include customer-perspective QA before acceptance");
+assert(parallelDelivery?.lanes?.find((lane) => lane.id === "mobile_experience_lane")?.qualityGate?.includes("customer_perspective_pre_design_review"), "Mobile delivery must include the pre-design customer review before coding");
 
 const planGate = workflows.find((workflow) => workflow.id === "plan_qc_gate");
 assert(planGate?.status === "active", "Plan QC gate must be active");

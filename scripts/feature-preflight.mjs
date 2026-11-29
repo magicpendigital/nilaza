@@ -19,6 +19,14 @@ const skillRoutes = [
   { name: "nilaza-tarot-content-qc", matches: (entry) => entry.startsWith("packages/content/data/tarot-") || entry === "packages/agent-config/tarot-card-skills.json" || entry === "docs/TAROT_CONTENT_SYSTEM.md" },
   { name: "nilaza-tarot-art-qc", matches: (entry) => entry.startsWith("assets/tarot/") || entry === "docs/TAROT_CONTENT_SYSTEM.md" }
 ];
+// Design and customer gates (Owner rule 29/11/2026): UI source may change only after an Owner-approved
+// Claude Artifact prototype is registered and the synthetic customer panel has reviewed it.
+const designRegistryPath = "docs/design/ARTIFACT_REGISTRY.json";
+const customerReviewPrefix = "docs/customer-reviews/";
+const artifactUrlPattern = /^https:\/\/claude\.ai\/(?:code\/)?artifact\/[A-Za-z0-9_-]+$/;
+const uiRoots = ["apps/mobile/src/", "apps/web/src/", "apps/admin/src/"];
+const uiFileFilters = { "apps/mobile/src/": /\.tsx$/, "apps/web/src/": /\.(?:astro|tsx|css)$/, "apps/admin/src/": /\.(?:tsx|css)$/ };
+const uiFiles = new Set(["apps/mobile/App.tsx", "apps/mobile/src/theme.ts"]);
 const hexSha256 = /^[a-f0-9]{64}$/i;
 const textExtensions = /\.(?:md|json|mjs|js|jsx|ts|tsx|yaml|yml|txt|toml|sql|py|ps1|html|css|xml)$/i;
 
@@ -92,6 +100,61 @@ export function unreviewedChangedSkills(changedPaths, records, knownSkills) {
   return [...names].filter((name) => !knownSkills.has(name) || !records.some((record) => record.skillReview?.some((item) => item.name === name && item.decision === "updated")));
 }
 
+export function isUiScope(entry) {
+  if (uiFiles.has(entry)) return true;
+  if (entry.endsWith("/")) return uiRoots.some((uiRoot) => entry.startsWith(uiRoot) || uiRoot.startsWith(entry));
+  const uiRoot = uiRoots.find((candidate) => entry.startsWith(candidate));
+  return Boolean(uiRoot && uiFileFilters[uiRoot].test(entry));
+}
+
+function readJson(relativePath) {
+  const absolute = resolveExistingFile(relativePath);
+  if (!absolute) return null;
+  try { return JSON.parse(fs.readFileSync(absolute, "utf8")); } catch { return null; }
+}
+
+export function collectDesignGateErrors(record, scope, context = {}) {
+  const errors = [];
+  const uiEntries = scope.filter(isUiScope);
+  if (!uiEntries.length) return errors;
+  const requireText = (value, label) => { if (!nonempty(value)) errors.push(`${label} needs a concrete explanation (12+ characters)`); };
+  const review = record.designReview;
+  if (!review || typeof review !== "object") {
+    errors.push(`designReview is required because writeScope touches UI source (${uiEntries.join(", ")}): link an Owner-approved Claude Artifact prototype from ${designRegistryPath}, or set exempt with a reason for a fix that keeps layout and flow`);
+    return errors;
+  }
+  if (review.exempt === true) {
+    requireText(review.exemptReason, "designReview.exemptReason");
+    return errors;
+  }
+  if (review.status !== "owner-approved") errors.push("designReview.status must be owner-approved before UI code starts");
+  if (typeof review.artifactUrl !== "string" || !artifactUrlPattern.test(review.artifactUrl)) errors.push("designReview.artifactUrl must be a https://claude.ai/artifact/... or https://claude.ai/code/artifact/... link");
+  else {
+    const registry = context.registry !== undefined ? context.registry : readJson(designRegistryPath);
+    const entry = registry?.entries?.find?.((item) => item?.url === review.artifactUrl);
+    if (!entry) errors.push(`designReview.artifactUrl is not registered in ${designRegistryPath}`);
+    else if (entry.status !== "owner-approved") errors.push(`designReview.artifactUrl is ${String(entry.status)} in ${designRegistryPath}; the Owner must approve it first`);
+  }
+  if (!Array.isArray(review.screens) || !review.screens.length || !review.screens.every((screen) => typeof screen === "string" && screen.trim())) errors.push("designReview.screens must list the prototype screens or states this task implements");
+  requireText(review.ownerApprovalReference, "designReview.ownerApprovalReference");
+
+  const customer = record.customerReview;
+  if (!customer || typeof customer !== "object") {
+    errors.push("customerReview is required with a UI designReview: run nilaza-customer-panel on the prototype and record the result");
+    return errors;
+  }
+  const personaIds = context.personaIds || new Set(JSON.parse(fs.readFileSync(path.join(root, "packages/agent-config/coding-agents.json"), "utf8")).filter((agent) => agent.customerGroup && agent.status === "active").map((agent) => agent.id));
+  const recordExists = context.recordExists || ((relative) => Boolean(resolveExistingFile(relative)));
+  if (!Array.isArray(customer.personas) || !customer.personas.length) errors.push("customerReview.personas must be a nonempty list");
+  for (const persona of customer.personas || []) if (!personaIds.has(persona)) errors.push(`customerReview.personas has an unknown customer persona: ${String(persona)}`);
+  const recordPath = normalizeRepoPath(customer.recordPath);
+  if (!recordPath || !recordPath.startsWith(customerReviewPrefix) || !recordPath.endsWith(".md")) errors.push(`customerReview.recordPath must be a Markdown file under ${customerReviewPrefix}`);
+  else if (!recordExists(recordPath)) errors.push(`customerReview.recordPath does not exist: ${recordPath}`);
+  requireText(customer.purchasePsychology, "customerReview.purchasePsychology");
+  requireText(customer.shareMotivation, "customerReview.shareMotivation");
+  return errors;
+}
+
 function parseArgs(argv) {
   const options = { ci: false, record: null, base: null };
   for (let index = 0; index < argv.length; index += 1) {
@@ -106,7 +169,7 @@ function parseArgs(argv) {
   return options;
 }
 
-export function collectRecordErrors(record, relativePath, { checkWorkingTree = false } = {}) {
+export function collectRecordErrors(record, relativePath, { checkWorkingTree = false, designContext } = {}) {
   const errors = [];
   const requireText = (value, label) => { if (!nonempty(value)) errors.push(`${label} needs a concrete explanation (12+ characters)`); };
   const requireList = (value, label) => { if (!Array.isArray(value) || value.length === 0) errors.push(`${label} must be a nonempty list`); };
@@ -171,6 +234,8 @@ export function collectRecordErrors(record, relativePath, { checkWorkingTree = f
     const skillName = entry.split("/")[1];
     if (knownSkills.has(skillName) && reviewedSkills.get(skillName) !== "updated") errors.push(`Skill ${skillName} is in writeScope and must be marked updated`);
   }
+
+  errors.push(...collectDesignGateErrors(record, scope, designContext));
 
   if (!record.dependencyReview || typeof record.dependencyReview.usesVolatileExternalKnowledge !== "boolean") errors.push("dependencyReview.usesVolatileExternalKnowledge must be boolean");
   requireText(record.dependencyReview?.evidence, "dependencyReview.evidence");

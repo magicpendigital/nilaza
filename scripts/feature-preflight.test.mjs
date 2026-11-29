@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { changedPathsSince, collectRecordErrors, normalizeRepoPath, scopeCovers, uncoveredFeaturePaths, unreviewedChangedSkills } from "./feature-preflight.mjs";
+import { changedPathsSince, collectDesignGateErrors, collectRecordErrors, isUiScope, normalizeRepoPath, scopeCovers, uncoveredFeaturePaths, unreviewedChangedSkills } from "./feature-preflight.mjs";
 
 const root = process.cwd();
 const source = (relativePath) => ({
@@ -130,6 +130,81 @@ test("clear brand and Tarot scopes require their task skills to be reviewed", ()
     record.skillReview.push({ name, decision: "verified-current", evidence: "Reviewed current task route and reviewed source against the planned work." });
   }
   assert.deepEqual(collectRecordErrors(record, "docs/feature-plans/test.json").errors, []);
+});
+
+const approvedUrl = "https://claude.ai/artifact/TestApprovedPrototype01";
+const designContext = (status = "owner-approved") => ({
+  registry: { entries: [{ url: approvedUrl, status }] },
+  personaIds: new Set(["gen_z_discovery_customer_qa_agent", "premium_buyer_customer_qa_agent"]),
+  recordExists: (relative) => relative === "docs/customer-reviews/test-task.md"
+});
+function uiRecord() {
+  const record = validRecord();
+  record.writeScope = ["apps/mobile/src/features/tarot/"];
+  record.designReview = { status: "owner-approved", artifactUrl: approvedUrl, screens: ["Tarot result", "Deep reading loading"], ownerApprovalReference: "Owner approved the Tarot prototype in chat on 29/11/2026." };
+  record.customerReview = {
+    personas: ["gen_z_discovery_customer_qa_agent", "premium_buyer_customer_qa_agent"],
+    recordPath: "docs/customer-reviews/test-task.md",
+    purchasePsychology: "Free summary shows value first; deep reading is the paid step with no countdown.",
+    shareMotivation: "The card face with one short line is worth a story screenshot."
+  };
+  return record;
+}
+
+test("UI scope detection covers screens, styles and parent folders but not logic or data", () => {
+  for (const entry of ["apps/mobile/App.tsx", "apps/mobile/src/theme.ts", "apps/mobile/src/features/tarot/", "apps/mobile/src/features/tarot/TarotResultView.tsx", "apps/mobile/", "apps/web/src/pages/compare.astro", "apps/web/src/styles/site.css", "apps/admin/src/App.tsx"]) assert.equal(isUiScope(entry), true, entry);
+  for (const entry of ["apps/mobile/src/features/numerology/compat.ts", "apps/mobile/package.json", "packages/content/data/numerology-blocks.json", "supabase/functions/ai-council/", "apps/admin/src/lib/api.ts", "scripts/feature-preflight.mjs"]) assert.equal(isUiScope(entry), false, entry);
+});
+
+test("UI scope passes with an Owner-approved registered prototype and a customer review", () => {
+  assert.deepEqual(collectRecordErrors(uiRecord(), "docs/feature-plans/test.json", { designContext: designContext() }).errors, []);
+});
+
+test("UI scope without designReview fails and names the field", () => {
+  const record = uiRecord();
+  delete record.designReview;
+  assert.match(collectDesignGateErrors(record, record.writeScope, designContext()).join("\n"), /designReview is required because writeScope touches UI source/);
+});
+
+test("design gate rejects unregistered links, draft prototypes and non-artifact links", () => {
+  const record = uiRecord();
+  record.designReview.artifactUrl = "https://claude.ai/artifact/SomeOtherPrototype";
+  assert.match(collectDesignGateErrors(record, record.writeScope, designContext()).join("\n"), /not registered in docs\/design\/ARTIFACT_REGISTRY\.json/);
+  assert.match(collectDesignGateErrors(uiRecord(), uiRecord().writeScope, designContext("draft")).join("\n"), /is draft in docs\/design\/ARTIFACT_REGISTRY\.json/);
+  record.designReview.artifactUrl = "https://www.figma.com/file/abc";
+  record.designReview.status = "draft";
+  record.designReview.screens = [];
+  const errors = collectDesignGateErrors(record, record.writeScope, designContext()).join("\n");
+  assert.match(errors, /designReview\.status must be owner-approved/);
+  assert.match(errors, /designReview\.artifactUrl must be a https:\/\/claude\.ai\/artifact/);
+  assert.match(errors, /designReview\.screens must list/);
+});
+
+test("a layout-neutral fix may be exempt only with a reason and then needs no customer review", () => {
+  const record = uiRecord();
+  record.designReview = { exempt: true, exemptReason: "short" };
+  delete record.customerReview;
+  assert.match(collectDesignGateErrors(record, record.writeScope, designContext()).join("\n"), /designReview\.exemptReason needs a concrete explanation/);
+  record.designReview.exemptReason = "Moves the scroll-to-top button above the result dock; layout and flow stay the same.";
+  assert.deepEqual(collectDesignGateErrors(record, record.writeScope, designContext()), []);
+});
+
+test("customer review must name known personas, an existing record and purchase and share notes", () => {
+  const record = uiRecord();
+  delete record.customerReview;
+  assert.match(collectDesignGateErrors(record, record.writeScope, designContext()).join("\n"), /customerReview is required/);
+  record.customerReview = { personas: ["imaginary_customer"], recordPath: "docs/customer-reviews/missing.md", purchasePsychology: "", shareMotivation: "tbd" };
+  const errors = collectDesignGateErrors(record, record.writeScope, designContext()).join("\n");
+  assert.match(errors, /unknown customer persona: imaginary_customer/);
+  assert.match(errors, /customerReview\.recordPath does not exist/);
+  assert.match(errors, /customerReview\.purchasePsychology needs/);
+  assert.match(errors, /customerReview\.shareMotivation needs/);
+  record.customerReview.recordPath = "docs/notes/review.md";
+  assert.match(collectDesignGateErrors(record, record.writeScope, designContext()).join("\n"), /must be a Markdown file under docs\/customer-reviews\//);
+});
+
+test("records without UI scope ignore the design gate", () => {
+  assert.deepEqual(collectDesignGateErrors(validRecord(), validRecord().writeScope, designContext()), []);
 });
 
 test("Git change discovery includes deletions and preserves Unicode filenames", () => {

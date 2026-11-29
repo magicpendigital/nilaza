@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nilaza Customer Panel"
+  short_description: "Synthetic Vietnamese customer personas critique prototypes and builds"
+  default_prompt: "Use $nilaza-customer-panel to run the five synthetic customer personas in parallel on the prototype or build, merge a review record, and hold the designer debate."
