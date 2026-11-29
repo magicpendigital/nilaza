@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkDatabaseTargetReference } from "./database-target-gate.mjs";
+import { contractBoardIds, contractsPath } from "./design-contract.mjs";
 
 const root = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const coreSources = ["AGENTS.md", "docs/AGENT_TASK_ROUTER.md", "docs/PLAN_QC_PROTOCOL.md"];
@@ -23,7 +24,8 @@ const skillRoutes = [
 // Claude Artifact prototype is registered and the synthetic customer panel has reviewed it.
 const designRegistryPath = "docs/design/ARTIFACT_REGISTRY.json";
 const customerReviewPrefix = "docs/customer-reviews/";
-const artifactUrlPattern = /^https:\/\/claude\.ai\/(?:code\/)?artifact\/[A-Za-z0-9_-]+$/;
+// A canvas page may be linked with its #page-<id> fragment; the registry entry must use the same link.
+const artifactUrlPattern = /^https:\/\/claude\.ai\/(?:code\/)?artifact\/[A-Za-z0-9_-]+(?:#page-[A-Za-z0-9_-]+)?$/;
 const uiRoots = ["apps/mobile/src/", "apps/web/src/", "apps/admin/src/"];
 const uiFileFilters = { "apps/mobile/src/": /\.tsx$/, "apps/web/src/": /\.(?:astro|tsx|css)$/, "apps/admin/src/": /\.(?:tsx|css)$/ };
 const uiFiles = new Set(["apps/mobile/App.tsx", "apps/mobile/src/theme.ts"]);
@@ -136,6 +138,11 @@ export function collectDesignGateErrors(record, scope, context = {}) {
     else if (entry.status !== "owner-approved") errors.push(`designReview.artifactUrl is ${String(entry.status)} in ${designRegistryPath}; the Owner must approve it first`);
   }
   if (!Array.isArray(review.screens) || !review.screens.length || !review.screens.every((screen) => typeof screen === "string" && screen.trim())) errors.push("designReview.screens must list the prototype screens or states this task implements");
+  // Screen contract (Owner review 29/11/2026): name the artboard rows this task implements so the
+  // design-to-code ledger is updated with the code and nothing is bolted onto an old screen unnoticed.
+  const boards = context.contractBoards || contractBoardIds();
+  if (!Array.isArray(review.contractScreens) || !review.contractScreens.length || !review.contractScreens.every((board) => typeof board === "string" && board.trim())) errors.push(`designReview.contractScreens must list the artboard ids from ${contractsPath} this task implements (add rows there for a new prototype)`);
+  else for (const board of review.contractScreens) if (!boards.has(board)) errors.push(`designReview.contractScreens has a board that is not in ${contractsPath}: ${board}`);
   requireText(review.ownerApprovalReference, "designReview.ownerApprovalReference");
 
   const customer = record.customerReview;
@@ -310,7 +317,7 @@ function main() {
     checked.push(result);
     errors.push(...result.errors.map((message) => `${result.relativePath}: ${message}`));
   }
-  for (const [script, args] of [["validate-repo-skills.mjs", []], ["validate-agent-governance.mjs", []]]) {
+  for (const [script, args] of [["validate-repo-skills.mjs", []], ["validate-agent-governance.mjs", []], ["design-contract.mjs", ["--check"]]]) {
     try { runCheck(script, args); }
     catch { errors.push(`${script} failed; review its output with the matching npm validation command`); }
   }

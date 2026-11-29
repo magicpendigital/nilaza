@@ -37,6 +37,9 @@ jobs:
       - name: Test feature preflight
         run: npm run feature:preflight:test
 
+      - name: Check the design-to-code screen contract
+        run: npm run design:contract:test && npm run design:contract-check
+
       - name: Require a scoped preflight record for feature changes
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

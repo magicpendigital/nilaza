@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "taskId": "design-code-contract-2026-11-29",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Agent governance and design records (R0 of the design-vs-code restructuring plan the Owner approved 29/11/2026). No app, Admin or backend behaviour changes.",
+  "goal": "Record the design-vs-code review of the canvas 'Nilaza - Thiết kế lại Tarot & Astrology' in the repository and add a screen contract: one row per artboard with the code that implements it, how far it matches (done, partial, different, missing, blocked, superseded, unverified), the gaps and the restructuring step (R1-R7) that will fix it. Feature preflight then requires every UI design review to name the contract rows it implements, so later batches rebuild a screen to its artboard and update the contract in the same PR instead of bolting new parts onto an old screen.",
+  "successCriteria": [
+    "docs/design/reviews/design-vs-code-2026-11-29.vi.md holds the review (what matches, what is missing or different, root causes, plan R0-R7, Owner approvals and questions) and states that every finding comes from reading code, not from running the app.",
+    "docs/design/SCREEN_CONTRACTS.json lists all 65 artboards of the two canvas pages (thiet-ke-lai and tarot-l1-2026-11-29) with status, verification level code-read, existing code paths, gaps and planned step.",
+    "scripts/design-contract.mjs validates the contract (known statuses, pages, steps and verification levels; code paths exist; rows that are not done name their gaps and a step) and prints a summary; npm run design:contract-check passes and npm run design:contract:test covers the rules.",
+    "feature-preflight requires designReview.contractScreens (board ids present in the contract) for any non-exempt UI design review, accepts a registered canvas page link with a #page-<id> fragment, and runs the contract check; feature:preflight:test covers both.",
+    "CI (feature-governance workflow) runs the contract test and check; PLAN.md section 11 records the review, R0 and the Owner questions."
+  ],
+  "writeScope": [
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/reviews/",
+    "scripts/design-contract.mjs",
+    "scripts/design-contract.test.mjs",
+    "scripts/feature-preflight.mjs",
+    "scripts/feature-preflight.test.mjs",
+    "package.json",
+    ".github/workflows/feature-governance.yml",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Mobile app, web, Admin and Supabase code: no screen, logic, SQL or Edge Function changes in R0.",
+    "docs/design/ARTIFACT_REGISTRY.json and skills/nilaza-ux-design-gate/SKILL.md stay as on main; they change with the L1 design batch, which is waiting for Owner design approval.",
+    "The design canvas artifact itself is not edited; fixing its outdated notes needs Owner consent."
+  ],
+  "impact": {
+    "entryPoint": "Agents and the Owner: npm run design:contract-check, the review document, and the feature preflight error that asks for designReview.contractScreens.",
+    "dataWrite": "Repository files only; no database, storage or device data.",
+    "backendContract": "None. The only contract added is the JSON shape of docs/design/SCREEN_CONTRACTS.json checked by scripts/design-contract.mjs.",
+    "adminVisibility": "None. Every push to main still triggers the Admin staging deploy on Vercel, with no Admin change.",
+    "privacySafety": "No user data; the contract holds artboard ids, file paths and Vietnamese gap notes only.",
+    "observability": "The contract check prints counts by status and open rows by restructuring step; CI fails on an invalid row.",
+    "rollback": "Revert the commit; the preflight returns to the previous design gate and the contract files disappear."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json checked by scripts/design-contract.mjs",
+    "designReview.contractScreens in docs/feature-plans/*.json checked by scripts/feature-preflight.mjs"
+  ],
+  "validationCommands": [
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run feature:preflight:test",
+    "npm run feature:preflight -- --record docs/feature-plans/design-code-contract-2026-11-29.json",
+    "npm run validate:governance",
+    "npm run skills:validate"
+  ],
+  "securityReview": {
+    "authzRls": "No database, policy or role change.",
+    "sensitiveData": "None: the contract stores public file paths and design notes.",
+    "secretsLogging": "No secret read, set or logged.",
+    "externalInput": "The contract file is repository content reviewed in PRs; code paths are checked against a strict relative-path pattern and must exist inside the repository.",
+    "dependencies": "No package added; Node built-ins only.",
+    "migrationRelease": "No SQL, deploy or app release.",
+    "stopCondition": "Stop if the new preflight rule would fail an existing record that CI re-checks, or if governance or skill validation fails for reasons outside this scope.",
+    "unresolvedHighRisks": []
+  },
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    { "path": "AGENTS.md", "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff", "reason": "Repository rules for plans, approvals and handoff." },
+    { "path": "docs/AGENT_TASK_ROUTER.md", "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c", "reason": "Task routing for governance and design records." },
+    { "path": "docs/PLAN_QC_PROTOCOL.md", "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8", "reason": "Plan and QC protocol that the preflight enforces." },
+    { "path": "docs/design/ARTIFACT_REGISTRY.json", "sha256": "9cd77e8d0a6a76440dea16a9e1e27a991cafe2810648a2eb87fed90fad682ca4", "reason": "Registry entry tarot-astrology-redesign-2026-11 that the contract pages point to; not edited here." },
+    { "path": "docs/proposals/CONTENT_UX_QUALITY_PLAN_2026-11-29.vi.md", "sha256": "100eee16ee05f21202f1bd50a4df8377fdde14712516659ab2fc958c37295650", "reason": "Approved batches L0-L9 that the R0-R7 steps attach to." },
+    { "path": "skills/nilaza-ux-design-gate/SKILL.md", "sha256": "a08919d37ebb7b020e20f152215dde836600b88802105d8086564c005c2eb339", "reason": "Design gate rules the new contractScreens field extends." }
+  ],
+  "skillReview": [
+    { "name": "nilaza-plan-qc", "decision": "verified-current", "evidence": "Impact map, untouched surfaces, validation commands and the single commit-merge-push approval are recorded; model routing followed the plan-qc table." },
+    { "name": "nilaza-ux-design-gate", "decision": "verified-current", "evidence": "R0 adds no UI code; the skill text will mention contractScreens with the L1 batch, and the preflight error already tells agents what to add." }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external service; Node built-ins only."
+  },
+  "externalSourceReview": [],
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "workingTreeReview": {
+    "note": "All listed paths are this batch's own edits on branch claude/r0-design-contract (from origin/main 2b545cf), reviewed in this session; nothing else was dirty.",
+    "paths": [
+      ".github/workflows/feature-governance.yml",
+      "PLAN.md",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/design/reviews/design-vs-code-2026-11-29.vi.md",
+      "package.json",
+      "scripts/design-contract.mjs",
+      "scripts/design-contract.test.mjs",
+      "scripts/feature-preflight.mjs",
+      "scripts/feature-preflight.test.mjs"
+    ]
+  },
+  "managerTestPath": "Owner đọc docs/design/reviews/design-vs-code-2026-11-29.vi.md; chạy npm run design:contract-check để thấy số màn theo trạng thái và theo bước R1-R7; thử một hồ sơ sửa giao diện không có designReview.contractScreens thì preflight báo lỗi.",
+  "residualRisk": "Every contract row is based on reading code only; no screenshot or phone check yet, so some partial or done rows may still differ on device. The preflight checks that contract rows are named, not that the built screen matches the artboard."
+}
