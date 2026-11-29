@@ -271,7 +271,10 @@
       "Màn Lời người xưa: đang tải, tải lâu hơn 5 giây, đã tải, ngoại tuyến có câu, ngoại tuyến chưa có câu (có và không có câu đã lưu), lỗi tải, câu dài nhất, chữ 150%",
       "Web /share/quote: đang tải, đã tải theo ngày được gửi, lỗi hoặc link quá 30 ngày (câu dự phòng)"
     ],
-    "ownerApprovalReference": "Owner duyệt trong phiên 29/11/2026: \"Duyệt\" thiết kế bản 4; chọn Dòng chờ nhỏ trên Trang chủ khi ngoại tuyến (thay quyết định ẩn thẻ), không hiện câu hôm qua, đưa nút Chia sẻ lên dưới nguồn, câu dự phòng web Kinh Pháp Cú · Phẩm Hiền Trí · kệ 82."
+    "ownerApprovalReference": "Owner duyệt trong phiên 29/11/2026: \"Duyệt\" thiết kế bản 4; chọn Dòng chờ nhỏ trên Trang chủ khi ngoại tuyến (thay quyết định ẩn thẻ), không hiện câu hôm qua, đưa nút Chia sẻ lên dưới nguồn, câu dự phòng web Kinh Pháp Cú · Phẩm Hiền Trí · kệ 82.",
+    "contractScreens": [
+      "BookQuote"
+    ]
   },
   "customerReview": {
     "personas": [
