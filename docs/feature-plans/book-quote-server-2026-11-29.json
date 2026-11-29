@@ -43,7 +43,8 @@
     "apps/web/src/lib/shareLanding.ts",
     "scripts/share-landing.test.mjs",
     "apps/mobile/App.tsx",
-    "apps/admin/workflow-catalog.js"
+    "apps/admin/workflow-catalog.js",
+    "docs/release/singapore-edge-functions-2026-11-09/book-quote-server-rollout-2026-11-29.json"
   ],
   "untouchedSurfaces": [
     "Admin: no book quote editor in this lot; content is still written and reviewed in the repository and published as an Owner-approved SQL packet. Admin can be added in a later lot.",
@@ -261,7 +262,7 @@
     "databaseWrite": false,
     "productionRelease": false
   },
-  "note": "Owner decisions 29/11/2026: 1A (repository private at production, public for now), 2 server picks by Vietnam date, 3 hide the Home card and say a connection is needed when offline without a cached line, 4 plan and code approved; SQL, content packet, web deploy and Android build approved separately.",
+  "note": "Owner decisions 29/11/2026: 1A (repository private at production, public for now), 2 server picks by Vietnam date, 3 hide the Home card and say a connection is needed when offline without a cached line, 4 plan and code approved; SQL, content packet, web deploy and Android build approved separately. 2026-11-29 receipt PR (Owner approved): rollout receipt docs/release/singapore-edge-functions-2026-11-09/book-quote-server-rollout-2026-11-29.json and PLAN.md results after merge (PR #106), SQL, web deploy 14145b75 and EAS build c345b569.",
   "designReview": {
     "status": "owner-approved",
     "artifactUrl": "https://claude.ai/artifact/8TcEX2kpWtfzjDikmAKUth",
