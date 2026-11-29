@@ -58,6 +58,8 @@ export type ShareCardModel = {
 export type ShareRequest = {
   model: ShareCardModel;
   cardIds?: string[];
+  /** Orientation of each card in cardIds (true = reversed): the link shows the cards the way the image does. */
+  reversed?: boolean[];
   sunSign?: AstrologySignId | null;
   /** Public sky of the day, only for the daily_sky surface. */
   sky?: ShareSkyDay | null;

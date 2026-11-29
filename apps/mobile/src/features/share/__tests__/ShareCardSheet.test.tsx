@@ -4,7 +4,7 @@ import { Share } from "react-native";
 import { releasePending } from "../captureShareCard";
 import { ShareCardSheet } from "../ShareCardSheet";
 import { todayCardModel } from "../shareCardContent";
-import { shareLinkMessage } from "../shareLink";
+import { buildShareUrl, shareLinkMessage, type ShareLinkInput } from "../shareLink";
 
 // The first render in a cold Jest worker can take several seconds.
 jest.setTimeout(20000);
@@ -33,12 +33,13 @@ jest.mock("expo-sharing", () => ({
 }));
 
 const model = todayCardModel({ language: "vi", cardName: "Ngôi Sao", meaning: "Hy vọng quay lại nhẹ nhàng.", image: { uri: "card" } });
-const url = "https://nilaza.magicpendigital.com/vi/share?utm_source=share";
+const link: ShareLinkInput = { language: "vi", surface: "today_card", id: "abc12345" };
+const url = buildShareUrl({ ...link, withMeaning: true });
 
 function setup(primary?: "image" | "link") {
   const onEvent = jest.fn();
   const onClose = jest.fn();
-  const screen = render(<ShareCardSheet visible language="vi" model={model} url={url} primary={primary} onClose={onClose} onEvent={onEvent} />);
+  const screen = render(<ShareCardSheet visible language="vi" model={model} link={link} primary={primary} onClose={onClose} onEvent={onEvent} />);
   return { screen, onEvent, onClose };
 }
 
@@ -190,4 +191,38 @@ it("prints the QR, the feature invite line and the address on the card, and send
   fireEvent.press(screen.getByText("Gửi kèm link"));
   await waitFor(() => expect(onEvent).toHaveBeenCalledWith("share_completed", { surface: "today_card", action: "link", outcome: "returned" }));
   expect(onEvent).toHaveBeenNthCalledWith(1, "share_tapped", { surface: "today_card", action: "link" });
+});
+
+describe("Kèm ý nghĩa lá bài (T2)", () => {
+  const cardLink: ShareLinkInput = { language: "vi", surface: "today_card", id: "abc12345", cardIds: ["major-17-star"], reversed: [true] };
+  const renderCard = (shareModel = model, shareLink = cardLink) =>
+    render(<ShareCardSheet visible language="vi" model={shareModel} link={shareLink} onClose={jest.fn()} onEvent={jest.fn()} />);
+
+  it("is on by default: the image prints the meaning and the short link carries the meaning flag", async () => {
+    const screen = renderCard();
+    const toggle = screen.getByTestId("share-meaning-toggle");
+    expect(toggle.props.accessibilityState).toMatchObject({ checked: true });
+    expect(screen.getAllByText("Hy vọng quay lại nhẹ nhàng.").length).toBeGreaterThan(0);
+    fireEvent.press(screen.getByText("Gửi kèm link"));
+    await waitFor(() => expect(Share.share).toHaveBeenCalled());
+    expect((Share.share as jest.Mock).mock.calls[0][0].message).toContain("https://nilaza.magicpendigital.com/c/0h1m");
+  });
+
+  it("when turned off, drops the meaning from the image and the flag from the link", async () => {
+    const screen = renderCard();
+    fireEvent.press(screen.getByTestId("share-meaning-toggle"));
+    expect(screen.getByTestId("share-meaning-toggle").props.accessibilityState).toMatchObject({ checked: false });
+    expect(screen.queryByText("Hy vọng quay lại nhẹ nhàng.")).toBeNull();
+    fireEvent.press(screen.getByText("Gửi kèm link"));
+    await waitFor(() => expect(Share.share).toHaveBeenCalled());
+    const message = (Share.share as jest.Mock).mock.calls[0][0].message as string;
+    expect(message).toContain("https://nilaza.magicpendigital.com/c/0h1");
+    expect(message).not.toContain("/c/0h1m");
+  });
+
+  it("is not shown for shares that are not Tarot", () => {
+    const quote = { ...model, surface: "book_quote" as const };
+    const screen = renderCard(quote, { language: "vi", surface: "book_quote", id: "abc12345" });
+    expect(screen.queryByTestId("share-meaning-toggle")).toBeNull();
+  });
 });

@@ -1,0 +1,10 @@
+# Short Tarot share links (shortlink option A, Owner 29/11/2026; docs/proposals/SHARE_SHORTLINK_2026-11-29.vi.md).
+# Status 200 serves the card or reading page and keeps the short address in the browser (the target needs its trailing
+# slash: without it Pages redirects to /…/card/ and the code is lost); the page script decodes the
+# code from the path (packages/share-contracts/share-short-code.ts). Older long links (?c=&o=&m=) are unchanged.
+/c/:code /vi/share/card/ 200
+/r/:code /vi/share/reading/ 200
+/vi/c/:code /vi/share/card/ 200
+/vi/r/:code /vi/share/reading/ 200
+/en/c/:code /en/share/card/ 200
+/en/r/:code /en/share/reading/ 200

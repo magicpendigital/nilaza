@@ -1,11 +1,11 @@
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { colors, layout } from "../../theme";
 import type { Language } from "../../types";
 import { copyShareText, shareCardImage, shareLinkText, type ShareOutcome } from "./captureShareCard";
 import type { ShareCardModel } from "./shareCardContent";
 import type { ShareFormat } from "./shareEvents";
-import { buildShareQrUrl, shareLinkMessage } from "./shareLink";
+import { buildShareQrUrl, buildShareUrl, shareLinkMessage, type ShareLinkInput } from "./shareLink";
 import { ShareCardView } from "./ShareCardView";
 
 export type ShareEventName = "share_tapped" | "share_completed";
@@ -15,15 +15,15 @@ type Props = {
   visible: boolean;
   language: Language;
   model: ShareCardModel;
-  /** Tracked link built once per opening, so the same id is used for both buttons. */
-  url: string;
+  /** Public values the link may carry, fixed once per opening so the same share id is used for both buttons. */
+  link: ShareLinkInput;
   /** Invite flows lead with the link; card flows lead with the image. */
   primary?: "image" | "link";
   onClose: () => void;
   onEvent: (name: ShareEventName, meta: ShareEventMeta) => void;
 };
 
-export function ShareCardSheet({ visible, language, model, url, primary = "image", onClose, onEvent }: Props) {
+export function ShareCardSheet({ visible, language, model, link, primary = "image", onClose, onEvent }: Props) {
   const vi = language === "vi";
   const cardRef = useRef<View>(null);
   const { width } = useWindowDimensions();
@@ -35,7 +35,17 @@ export function ShareCardSheet({ visible, language, model, url, primary = "image
   const postWidth = Math.max(240, Math.min(360, width - 48));
   // The 9:16 preview is narrower so the whole card and the buttons stay close on a phone screen; the image is still 1080x1920.
   const cardWidth = format === "story" ? Math.round(postWidth * 0.72) : postWidth;
-  const qrUrl = buildShareQrUrl(language, model.surface);
+  // T2 (Owner, 28/11/2026): Tarot shares get "Kèm ý nghĩa lá bài", on by default. It controls both the meaning line on the
+  // image and the meaning flag in the link and QR, so the page shows the meaning only when the image does.
+  const tarot = model.surface === "today_card" || model.surface === "tarot_reading";
+  const [withMeaning, setWithMeaning] = useState(true);
+  const includeMeaning = tarot && withMeaning;
+  const url = useMemo(() => buildShareUrl({ ...link, withMeaning: includeMeaning }), [link, includeMeaning]);
+  const qrUrl = useMemo(
+    () => buildShareQrUrl(language, model.surface, { cardIds: link.cardIds, reversed: link.reversed, withMeaning: includeMeaning }),
+    [language, model.surface, link, includeMeaning]
+  );
+  const shownModel = useMemo(() => (tarot && !withMeaning ? { ...model, message: "" } : model), [model, tarot, withMeaning]);
 
   const finish = (action: "image" | "link", outcome: ShareOutcome, copied = false) => {
     onEvent("share_completed", { surface: model.surface, action, outcome, ...(action === "image" ? { format } : {}) });
@@ -98,8 +108,24 @@ export function ShareCardSheet({ visible, language, model, url, primary = "image
               );
             })}
           </View>
+          {tarot ? (
+            <Pressable
+              testID="share-meaning-toggle"
+              accessibilityRole="switch"
+              accessibilityState={{ checked: withMeaning, disabled: busy }}
+              accessibilityHint={vi ? "Bật thì ảnh và link có câu ý nghĩa của lá bài." : "When on, the image and the link include the card meaning."}
+              disabled={busy}
+              onPress={() => setWithMeaning((value) => !value)}
+              style={styles.toggle}
+            >
+              <Text style={styles.toggleLabel}>{vi ? "Kèm ý nghĩa lá bài" : "Include the card meaning"}</Text>
+              <View style={[styles.track, withMeaning && styles.trackOn]}>
+                <View style={[styles.thumb, withMeaning && styles.thumbOn]} />
+              </View>
+            </Pressable>
+          ) : null}
           <View style={styles.cardWrap}>
-            <ShareCardView ref={cardRef} model={model} width={cardWidth} format={format} qrUrl={qrUrl} />
+            <ShareCardView ref={cardRef} model={shownModel} width={cardWidth} format={format} qrUrl={qrUrl} />
           </View>
           <Text style={styles.privacy}>
             {vi
@@ -147,6 +173,12 @@ const styles = StyleSheet.create({
   primaryText: { color: colors.charcoal, fontFamily: "HankenGrotesk_600SemiBold", fontSize: 16 },
   secondary: { minHeight: layout.minimumTouchTarget, alignSelf: "stretch", borderRadius: 8, borderWidth: 1, borderColor: colors.gold, alignItems: "center", justifyContent: "center" },
   secondaryText: { color: colors.gold, fontFamily: "HankenGrotesk_600SemiBold", fontSize: 16 },
+  toggle: { minHeight: layout.minimumTouchTarget, alignSelf: "stretch", flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
+  toggleLabel: { flex: 1, color: colors.ivory, fontFamily: "HankenGrotesk_500Medium", fontSize: 15 },
+  track: { width: 44, height: 26, borderRadius: 13, borderWidth: 1, borderColor: colors.border, padding: 2, justifyContent: "center" },
+  trackOn: { backgroundColor: colors.gold, borderColor: colors.gold },
+  thumb: { width: 20, height: 20, borderRadius: 10, backgroundColor: colors.muted },
+  thumbOn: { backgroundColor: colors.charcoal, alignSelf: "flex-end" },
   disabled: { opacity: 0.6 },
   statusOk: { color: colors.moon },
   status: { color: colors.rose, fontFamily: "HankenGrotesk_400Regular", fontSize: 13, textAlign: "center" },

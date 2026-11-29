@@ -235,6 +235,48 @@ export function readShareArrival(search: string): ShareArrival {
   };
 }
 
+export type ShortSharePath = { variant: "card" | "reading"; code: string };
+
+/**
+ * Short Tarot address (shortlink option A, Owner 29/11/2026): /c/<code> for a card of the day, /r/<code> for a reading,
+ * optionally after /vi or /en. Cloudflare Pages serves the card or reading page there with a 200 rewrite (public/_redirects).
+ * Only the shape is checked here; the page decodes the code with decodeShareCode from packages/share-contracts/share-short-code.ts (shared with the app).
+ */
+export function parseShortPath(pathname: string): ShortSharePath | null {
+  const match = /^\/(?:(?:vi|en)\/)?([cr])\/([0-9a-z]{3,14})\/?$/.exec(pathname);
+  return match ? { variant: match[1] === "c" ? "card" : "reading", code: match[2] } : null;
+}
+
+/** A short path stands for utm_source=share, its surface, and the card or qr medium ("q" at the end of the code). */
+export function shortArrival(path: ShortSharePath, fromQr: boolean): ShareArrival {
+  return { fromShare: true, surface: path.variant === "card" ? "today_card" : "tarot_reading", medium: fromQr ? "qr" : "card" };
+}
+
+/** Arrival for any share page: utm values in the query (long links, other features), else a short Tarot path. */
+export function shareArrivalAt(pathname: string, search: string): ShareArrival {
+  const fromQuery = readShareArrival(search);
+  if (fromQuery.fromShare) return fromQuery;
+  const path = parseShortPath(pathname);
+  return path ? shortArrival(path, path.code.endsWith("q")) : fromQuery;
+}
+
+const utmKeys =["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
+
+/** utm values the waitlist form forwards: from the query as before, or, for a short Tarot path, its three enumerated values. */
+export function shareUtm(pathname: string, search: string): Record<string, string> {
+  const params = new URLSearchParams(search);
+  const fromQuery: Record<string, string> = {};
+  for (const key of utmKeys) {
+    const value = params.get(key);
+    if (value) fromQuery[key] = value;
+  }
+  if (Object.keys(fromQuery).length) return fromQuery;
+  const path = parseShortPath(pathname);
+  if (!path) return {};
+  const fromQr = path.code.endsWith("q");
+  return { utm_source: "share", utm_medium: fromQr ? "qr" : "card", utm_campaign: path.variant === "card" ? "today_card" : "tarot_reading" };
+}
+
 // "Lời người xưa": the same daily line as the app (dailyBookQuote in apps/mobile/src/features/bookQuote/content.ts), one
 // line drawn from the whole library, so a QR scanned on the day it was shared opens that line. A test keeps both in step.
 

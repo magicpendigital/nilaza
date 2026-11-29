@@ -165,7 +165,7 @@ import type { ReaderAiSuggestion, TarotNoteExperiment, TarotNoteOutcome } from "
 import { readingShareText } from "./src/features/tarot/shareText";
 import { ShareCardSheet, type ShareEventMeta, type ShareEventName } from "./src/features/share/ShareCardSheet";
 import { readingModel, todayCardModel, type ShareCardModel, type ShareRequest } from "./src/features/share/shareCardContent";
-import { buildShareUrl, newShareId } from "./src/features/share/shareLink";
+import { newShareId, type ShareLinkInput } from "./src/features/share/shareLink";
 import { toShareEventPayload } from "./src/features/share/shareEvents";
 import { homeNextStep, homeNextStepCopy } from "./src/features/home/nextStep";
 import { previousDayKey, visibleStreak } from "./src/features/home/streak";
@@ -3188,7 +3188,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const [generationActivities, setGenerationActivities] = useState<GenerationActivity[]>([]);
   const [confirmationDialog, setConfirmationDialog] = useState<ConfirmationDialogState>(null);
   const [feedbackTarget, setFeedbackTarget] = useState<FeedbackPanelTarget | null>(null);
-  const [shareSheet, setShareSheet] = useState<{ model: ShareCardModel; url: string; primary: "image" | "link" } | null>(null);
+  const [shareSheet, setShareSheet] = useState<{ model: ShareCardModel; link: ShareLinkInput; primary: "image" | "link" } | null>(null);
   const screenRef = useRef(screen);
   const chatModeRef = useRef(chatMode);
   const selectedPersonaIdRef = useRef(selectedPersonaId);
@@ -4680,12 +4680,12 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     recordEvent("today_card_saved", { cardId: card.id, deckId: todayPulse.deck.id, dateKey: currentDateKey });
   };
 
-  // One entry for every share: the sheet shows the card, builds the tracked link and records share_tapped / share_completed.
+  // One entry for every share: the sheet shows the card, builds the link (Tarot: with the meaning toggle) and records share_tapped / share_completed.
   const openShareSheet = (request: ShareRequest) => {
     setShareSheet({
       model: request.model,
       primary: request.primary ?? "image",
-      url: buildShareUrl({ language, surface: request.model.surface, id: newShareId(), cardIds: request.cardIds, sunSign: request.sunSign, sky: request.sky })
+      link: { language, surface: request.model.surface, id: newShareId(), cardIds: request.cardIds, reversed: request.reversed, sunSign: request.sunSign, sky: request.sky }
     });
   };
   const recordShareEvent = (name: ShareEventName, meta: ShareEventMeta) => {
@@ -6490,7 +6490,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             visible
             language={language}
             model={shareSheet.model}
-            url={shareSheet.url}
+            link={shareSheet.link}
             primary={shareSheet.primary}
             onClose={() => setShareSheet(null)}
             onEvent={recordShareEvent}
@@ -7697,7 +7697,8 @@ export function TarotFlow({
         summary: reading.summary,
         question: reading.question
       }),
-      cardIds: reading.selected.map((card) => card.id)
+      cardIds: reading.selected.map((card) => card.id),
+      reversed: reading.selected.map((card) => Boolean(card.reversed))
     });
   };
   const tarotGuideOptions = getTarotGuideOptions(selectedDeck.id);

@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "taskId": "share-tarot-t2-shortlink-2026-11-29",
+  "ownerAgent": "mobile_agent + web_agent (share links)",
+  "lane": "Step T2 of docs/proposals/SHARE_TAROT_LANDING_FLOW_2026-11-28.vi.md plus shortlink option A of docs/proposals/SHARE_SHORTLINK_2026-11-29.vi.md. Owner 29/11/2026: \"Ghi deploy vào PLAN và bắt đầu T2\"; option A approved \"làm cùng T2\".",
+  "goal": "App: a \"Kèm ý nghĩa lá bài\" toggle (default on) on Tarot shares that controls both the meaning line on the image and the meaning flag in the link; Tarot links carry each card's orientation; Tarot links and their QR use short paths /c/<code> and /r/<code> (/en/... for English) on the existing domain. Web: serve those paths with Cloudflare Pages 200 rewrites, decode the code strictly, keep old long links working, keep share analytics and waitlist attribution.",
+  "successCriteria": [
+    "A fixed, append-only card order list (78 ids) is shared by app and web; a test pins its order and checks it matches the card library.",
+    "Today card and reading links from the app are short (/c/<code>, /r/<code>, /en/...); the code holds 2 base-36 characters per card, 1 orientation character, then optional m (meaning) and q (QR).",
+    "The toggle defaults on, shows only for Tarot shares, hides the meaning line on the image when off and drops the m flag from link and QR.",
+    "Non-Tarot shares (numbers, sky, quote, astrology) keep their current links.",
+    "The web decodes only well-formed codes (known indexes, 0/1 orientation, at most four distinct cards); anything else falls back to the plain page; nothing from the address becomes markup.",
+    "share_link_opened and waitlist utm are filled from the short path (surface today_card or tarot_reading, medium card or qr).",
+    "Old long links (?c=&o=&m=&utm_...) still open as before."
+  ],
+  "writeScope": [
+    "apps/mobile/src/features/share/",
+    "apps/mobile/App.tsx",
+    "apps/web/src/components/share/",
+    "apps/web/src/components/WaitlistForm.astro",
+    "apps/web/src/lib/shareLanding.ts",
+    "apps/web/public/_redirects",
+    "packages/share-contracts/",
+    "scripts/share-landing.test.mjs",
+    "docs/proposals/",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Play install referrer reading in the app and carrying the web draw into the app (T3).",
+    "Card library text (meaning rewrites wait for the Owner).",
+    "No SQL, Edge Function, secret, Supabase, Vercel, Cloudflare setting, EAS or Play change. Web deploy and a new Android build each need a separate Owner approval.",
+    "Server share event allow-list (shareEvents.ts surfaces) unchanged."
+  ],
+  "impact": {
+    "entryPoint": "Tarot today card and reading Share buttons open the share sheet; recipients open /c/<code> or /r/<code>.",
+    "dataWrite": "None new: the toggle is per-sheet UI state, not stored.",
+    "backendContract": "Unchanged: no API call added; the waitlist function receives the same utm fields.",
+    "adminVisibility": "Unchanged: no Admin field, metric or setting is touched.",
+    "privacySafety": "The link carries only public card positions in a fixed list, orientation and two 0/1 flags; the random share id (utm_content) is no longer sent on Tarot links. No name, question, notes or AI text.",
+    "rollback": "Revert the PR; the web keeps decoding short links even if the app is reverted, and old app builds keep sending long links that still work.",
+    "observability": "share_link_opened gets surface and medium from the short path; app share_tapped/share_completed unchanged."
+  },
+  "canonicalContracts": [
+    "packages/share-contracts/share-short-code.ts",
+    "apps/mobile/src/features/share/shareLink.ts",
+    "apps/web/src/lib/shareLanding.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Approval boundaries.",
+      "sha256": "ff21becbcc436980d3262022e54ff801dbf16bd5eb5fcd6a5712f05f0f8d66b5"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Mobile and website routes and checks.",
+      "sha256": "e508d09a9fdffc78da809a4f1449f1d77999186b9bd371870bd8582e132075e1"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Record and preflight rules.",
+      "sha256": "5480428c010680cfd9103da052f702d2695f7d25a2dc38bb99d7484b11a19db2"
+    },
+    {
+      "path": "docs/BRAND_GUIDELINES.md",
+      "reason": "Toggle styling and copy tone.",
+      "sha256": "bce12144fa7d6074c3213c977b0bc0187e2c9fa2d43453fab81f1145fa0129de"
+    },
+    {
+      "path": "docs/proposals/SHARE_TAROT_LANDING_FLOW_2026-11-28.vi.md",
+      "reason": "T2 scope and Owner decisions of 28/11.",
+      "sha256": "5dcbfa20ecd2b36d1f6af6694acb5d9b5ca32d4be105da5f5a094e5ab30402e8"
+    },
+    {
+      "path": "docs/proposals/SHARE_SHORTLINK_2026-11-29.vi.md",
+      "reason": "Option A design approved by the Owner on 29/11.",
+      "sha256": "9318e10be1d9ce9858b37f63b03147b806e6bf39fe9c7339cfea7c53022cfd37"
+    },
+    {
+      "path": "apps/mobile/src/features/share/shareLink.ts",
+      "reason": "Link builder being changed.",
+      "sha256": "e03f2fe05f2daa7e66f5adaebf473e37cab8c5856aa911bb1918adb44ef4e83e"
+    },
+    {
+      "path": "apps/mobile/src/features/share/ShareCardSheet.tsx",
+      "reason": "Share sheet: meaning toggle and link building.",
+      "sha256": "48ee9190b20459728d9cecc1bcf13a82cc1afbbc0dbd2fd796ec00247bca96b9"
+    },
+    {
+      "path": "apps/mobile/src/features/share/shareCardContent.ts",
+      "reason": "ShareRequest carries orientation.",
+      "sha256": "a8697659d942bf60348d018ab72c9041908a61ae8df43baf73745a78ec0cc4d7"
+    },
+    {
+      "path": "apps/mobile/src/features/share/ShareCardView.tsx",
+      "reason": "How the meaning line is printed on the image.",
+      "sha256": "14e61a8916953929f03e6fa5c3a423698f12fa5a317b329b6bc4ed3ff7b26c76"
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "reason": "openShareSheet and the two Tarot share entry points.",
+      "sha256": "c188223410370567863d201eedad31d761fed70b7b1f7ad985a2292a79e40f33"
+    },
+    {
+      "path": "apps/web/src/components/share/ShareLanding.astro",
+      "reason": "Page script reads the short code.",
+      "sha256": "e2aec9787c75639f9f7657cd70a67ee9c23e87e1aefee530a61418afb422505c"
+    },
+    {
+      "path": "apps/web/src/components/WaitlistForm.astro",
+      "reason": "Forwards share attribution to the waitlist.",
+      "sha256": "2e0268cd908484d940afcdfe9c9e18a84d25d9d60f9b37ba1eed57744d4e3649"
+    },
+    {
+      "path": "apps/web/src/lib/shareLanding.ts",
+      "reason": "Link parsing helpers.",
+      "sha256": "cc3222b6a42773b11335cf5688fafdb16b15abd248f465180120fc4ddebbb039"
+    },
+    {
+      "path": "apps/web/astro.config.mjs",
+      "reason": "Static output, directory format, no trailing slash.",
+      "sha256": "0c3690560fd958b310c77ee6687a75eb86735446962b5b8325105f9da9a7b642"
+    },
+    {
+      "path": "apps/web/public/_headers",
+      "reason": "Existing Cloudflare Pages headers.",
+      "sha256": "889d52c10c98c6d98b8351a8a9e7e470935d2c9d58b7f35b230754c3f8d14742"
+    },
+    {
+      "path": "packages/content/data/tarot-cards.json",
+      "reason": "The 78 card ids the code list must match.",
+      "sha256": "dadfbeb7b9bc11d27d95534897f55b76ed3914d7b1657febf2c26a90f3560dfd"
+    },
+    {
+      "path": "scripts/share-landing.test.mjs",
+      "reason": "Web share tests.",
+      "sha256": "5ab2c3ebee121531628ee295ca5f1cb216f546335fcb8f8185a6639220b2fe31"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before edits; merge, web deploy and Android build each after Owner approval."
+    },
+    {
+      "name": "nilaza-brand-experience",
+      "decision": "verified-current",
+      "evidence": "Toggle reuses the share sheet's existing ivory/gold control styles; no new colours or fonts."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Cloudflare Pages _redirects 200 rewrites with placeholders, read in the official docs developers.cloudflare.com/pages/configuration/redirects/ on 29/11/2026 (shortlink proposal section 4). Checked locally with wrangler pages dev on the built site 29/11: a target without its trailing slash got a 308 to /vi/share/card/ and lost the code, so the rules point at /…/card/ and /…/reading/ (200, address kept). The codec lives in packages/share-contracts/ because importing it from apps/mobile pulled the Expo tsconfig into the web build. Real-host behaviour stays unverified until a web deploy."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://developers.cloudflare.com/pages/configuration/redirects/",
+      "checkedAt": "2026-11-29",
+      "reason": "Confirms the 200 rewrite and rule limits the short paths rely on.",
+      "claim": "_redirects supports status 200 proxying to relative URLs with :placeholders; 100 dynamic rules; query strings are not matched."
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No auth or RLS change.",
+    "sensitiveData": "No personal data in the link, page or analytics.",
+    "secretsLogging": "No secret read or written; .env not opened.",
+    "unresolvedHighRisks": [],
+    "externalInput": "Short code checked with an anchored pattern, length a multiple of three, indexes inside the fixed list, orientation 0/1, at most four distinct cards; failures show the plain page. All text set with textContent.",
+    "dependencies": "No package added, removed or updated.",
+    "migrationRelease": "No migration. Web deploy and EAS Android build are separate Owner approvals.",
+    "stopCondition": "Stop and report if Cloudflare cannot serve the 200 rewrite locally (wrangler pages dev) in a way that matches the docs."
+  },
+  "workingTreeReview": {
+    "note": "Record written before any T2 edit on branch claude/share-tarot-t2 cut from origin/main 29d52a2.",
+    "paths": [
+      "PLAN.md",
+      "apps/mobile/App.tsx",
+      "apps/mobile/src/features/share/ShareCardSheet.tsx",
+      "apps/mobile/src/features/share/__tests__/ShareCardSheet.test.tsx",
+      "apps/mobile/src/features/share/__tests__/shareShortCode.test.ts",
+      "apps/mobile/src/features/share/shareCardContent.ts",
+      "apps/mobile/src/features/share/shareLink.ts",
+      "apps/web/public/_redirects",
+      "apps/web/src/components/WaitlistForm.astro",
+      "apps/web/src/components/share/ShareLanding.astro",
+      "apps/web/src/lib/shareLanding.ts",
+      "packages/share-contracts/share-short-code.ts",
+      "packages/share-contracts/tsconfig.json",
+      "scripts/share-landing.test.mjs"
+    ]
+  },
+  "validationCommands": [
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent src/features/share",
+    "node --test scripts/share-landing.test.mjs",
+    "npm run web:check",
+    "npm run web:build",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Trên bản Android mới: mở Lá bài hôm nay → Chia sẻ → thấy công tắc 'Kèm ý nghĩa lá bài' đang bật → tắt thì câu ý nghĩa biến khỏi ảnh → Gửi kèm link → link dạng nilaza.magicpendigital.com/c/… → mở link trên điện thoại khác thấy đúng lá, đúng chiều, có/không ý nghĩa đúng như công tắc.",
+  "residualRisk": "Short links need the web deploy before an app build that sends them; Zalo/Messenger previews of the short path are unverified until tested on a phone.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}
