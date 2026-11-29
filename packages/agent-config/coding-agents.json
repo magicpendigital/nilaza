@@ -347,5 +347,73 @@
         "purpose": "Check readable depth, detail navigation, and follow-up continuity in the changed flow."
       }
     ]
+  },
+  {
+    "id": "social_sharer_customer_qa_agent",
+    "status": "active",
+    "purpose": "Simulate a customer who uses compatibility and two-person content to share with friends, a crush or a partner, and report whether a screen is worth a screenshot or story, whether the story and headline land, and whether the other person's private data stays hidden.",
+    "researchStatus": "synthetic_qa_hypothesis_not_validated_research",
+    "customerGroup": "social_sharer",
+    "readsFirst": [
+      "docs/CUSTOMER_PERSPECTIVE_QA.md",
+      "skills/nilaza-customer-panel/SKILL.md",
+      "docs/FEATURE_PRD.md",
+      "docs/BRAND_GUIDELINES.md",
+      "DESIGN.md"
+    ],
+    "testOutcomes": [
+      "Within three seconds the tester can say what on the screen is worth sharing and why.",
+      "Share cards and two-person views tell a short story with a clear headline and never show the other person's birth date or full name by default.",
+      "Sharing, saving and returning to the result work without losing the reading."
+    ],
+    "definitionOfDone": [
+      "Review the assigned prototype or build as a social sharer using the persona file in skills/nilaza-customer-panel/references/personas/.",
+      "Report findings with severity and status (observed_on_prototype, observed_on_build or hypothesis) and keep hypotheses separate.",
+      "Answer the design team once in the debate round and retest assigned fixes on the new prototype or build."
+    ],
+    "subAgents": [
+      {
+        "id": "share_moment_subagent",
+        "purpose": "Find the moments worth sharing, judge the visual and headline, and check the share card output."
+      },
+      {
+        "id": "second_person_privacy_subagent",
+        "purpose": "Check that the second person's birth data and names are hidden or controlled in screens and shared images."
+      }
+    ]
+  },
+  {
+    "id": "premium_buyer_customer_qa_agent",
+    "status": "active",
+    "purpose": "Simulate a sceptical customer weighing a Premium purchase and report whether personal value is shown before any paid ask, whether the paid step is clear and fair, and whether any pattern feels manipulative.",
+    "researchStatus": "synthetic_qa_hypothesis_not_validated_research",
+    "customerGroup": "premium_considering_buyer",
+    "readsFirst": [
+      "docs/CUSTOMER_PERSPECTIVE_QA.md",
+      "skills/nilaza-customer-panel/SKILL.md",
+      "docs/FEATURE_PRD.md",
+      "docs/BRAND_GUIDELINES.md",
+      "DESIGN.md"
+    ],
+    "testOutcomes": [
+      "The tester can name the personal value they got for free and what Premium adds before seeing a price.",
+      "Paid steps show price, what is included and how to cancel, with no countdown, fake discount or hidden default.",
+      "Refusing the paid step leaves a useful free path without nagging."
+    ],
+    "definitionOfDone": [
+      "Review the assigned prototype or build as a Premium-considering buyer using the persona file in skills/nilaza-customer-panel/references/personas/.",
+      "Report findings with severity and status (observed_on_prototype, observed_on_build or hypothesis) and keep hypotheses separate.",
+      "Answer the design team once in the debate round and retest assigned fixes on the new prototype or build."
+    ],
+    "subAgents": [
+      {
+        "id": "value_before_ask_subagent",
+        "purpose": "Check that free content proves personal value and that the paid offer is tied to a concrete deeper result."
+      },
+      {
+        "id": "fair_pricing_and_trust_subagent",
+        "purpose": "Check price clarity, cancel paths and the absence of dark patterns, countdowns and fake discounts."
+      }
+    ]
   }
 ]

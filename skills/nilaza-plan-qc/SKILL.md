@@ -17,7 +17,7 @@ description: Plan and quality-control Nilaza project tasks before implementation
 Use this skill before non-trivial Nilaza edits. Keep the plan concise but decision-complete enough that another agent can implement safely.
 
 1. Identify the task lane: mobile, content, admin, backend/AI, safety/privacy, design, website, documents/communications, skills, or cross-cutting. For AI features (prompts, model routes, providers, fallback, context sent to models, live QA traces) also use `$nilaza-ai-runtime`.
-2. Produce a Whole-App Impact Brief (below) before edits.
+2. Produce a Whole-App Impact Brief (below) before edits. If the task changes what a user sees or does, pass the Design and customer gates (below) before any UI code.
 3. Write the implementation plan with success criteria, affected files, validation commands, rollout/rollback notes, and manager test path.
 4. Prepare `docs/feature-plans/<task>.json` and pass the Feature Preflight **before** the first edit. Writing the record after editing is a process failure; say so in the handoff if it happens.
 5. Keep changes scoped. If exploration reveals new surfaces, update the record and rerun the preflight.
@@ -28,6 +28,25 @@ Use this skill before non-trivial Nilaza edits. Keep the plan concise but decisi
 Run `npm run feature:preflight -- --record docs/feature-plans/<task>.json` from the repository root before a new feature's implementation, generation, dependency-install, or development commands, and `node scripts/feature-preflight.mjs --ci --base origin/main` before pushing. The record needs `writeScope` covering every changed feature path, `sourceReview` SHA-256 values (CRLF normalized to LF for text), `workingTreeReview.paths` and a `note` for already-edited files, and `securityReview.unresolvedHighRisks` as a list. Template: the latest record in `docs/feature-plans/`.
 
 For allowlisted local dev and generation commands use `npm run feature:run -- --record <record> --script <name>` (names in `docs/PLAN_QC_PROTOCOL.md`). Direct commands can bypass the runner; CI checks committed changes. Record each affected repository skill as `updated` or `verified-current` with evidence. For volatile API, library, and security claims, cite current official sources with the access date. An unresolved high-risk issue stops implementation.
+
+## Design and customer gates (Owner rule 2026-11-29)
+
+No UI code while the requested screen or state lacks a prototype, image or video the Owner approved. For mobile, web or Admin UI work run `$nilaza-ux-design-gate`: system impact review, lookup in `docs/design/ARTIFACT_REGISTRY.json`, UX analysis (discoverability, feedback for async actions, purchase psychology, share moments, all states), prototype on a Claude Artifact built on the Nilaza Design System, `$nilaza-customer-panel` critique by the synthetic personas with a designer debate, then Owner approval recorded in the registry.
+
+The feature record then carries `designReview {status: "owner-approved", artifactUrl, screens, ownerApprovalReference}` and `customerReview {personas, recordPath, purchasePsychology, shareMotivation}`. `feature:preflight` fails without them when `writeScope` touches `apps/mobile/App.tsx`, `apps/mobile/src/theme.ts`, `.tsx` under `apps/mobile/src/`, or UI files under `apps/web/src/` and `apps/admin/src/`. A fix that changes neither layout nor flow may use `designReview {exempt: true, exemptReason}`. Purchase behaviour and psychology are analysed at design time, not after launch: value before any paid ask, no countdowns, fake discounts or other dark patterns. At handoff compare the build with the prototype side by side and rerun the customer panel on the build.
+
+## Sub-agent teams and model routing
+
+The session that receives the Owner request is the coordinator: it splits work into briefs with a write scope, runs independent briefs in parallel (separate worktrees when they write code), reviews every diff and runs the checks before reporting. Pick the model by the work and the effort by the nature and difficulty of that brief, not by habit (Owner rule 2026-11-29: Fable and Opus effort follows difficulty; Sonnet 5.5 leans to high):
+
+| Work | Model | Effort |
+|---|---|---|
+| Complex or cross-cutting code, performance, animation, visual/UI implementation, prototype and design-system design | Fable 5.2 or Opus 5.5 | by difficulty: medium for a small well-specified change, high for most work, xhigh or max for hard architecture, performance or multi-surface problems |
+| Edge Function or prompt contract changes, refactors of large files such as `App.tsx` | Opus 5.5 | high; xhigh when the contract spans several surfaces |
+| Content writing and review rounds, persona voice cards, customer-panel personas | Sonnet 5.5 | high |
+| Tests, bug fixes, docs, evals | Sonnet 5.5 | high by default; medium only for purely mechanical edits |
+
+Persona agents never see each other's output or the designer's reasoning. Delegates never receive secrets, `.env` values, user data or outward actions.
 
 ## Whole-App Impact Brief
 

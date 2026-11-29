@@ -3,7 +3,7 @@
   "skills": [
     {
       "name": "nilaza-plan-qc",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -22,8 +22,8 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "894c6f880816c2a65737daeea9adc26db246ac6cdb41a37c74ef564a5ee14782",
-          "previousInstalledSha256": "fd61dfef1056107b5375df53a906db4394ba35f54d45eec061a02383822b62db"
+          "sha256": "d279a0463c8ed83af77c166c796502dccd09601db1066788199a2ee38d9ff3ba",
+          "previousInstalledSha256": "894c6f880816c2a65737daeea9adc26db246ac6cdb41a37c74ef564a5ee14782"
         },
         {
           "path": "references/release-control.md",
@@ -183,6 +183,78 @@
         {
           "path": "SKILL.md",
           "sha256": "e792475bc5856501f8a386f414a6616660d6f915e9ba8f59c05ffdfa4f231e86"
+        }
+      ]
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "version": "1.0.0",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a08919d37ebb7b020e20f152215dde836600b88802105d8086564c005c2eb339",
+          "previousInstalledSha256": "a08919d37ebb7b020e20f152215dde836600b88802105d8086564c005c2eb339"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "3686cef1385705bd8867b68530e9d03e75132a5de650829296630a14f6356c97",
+          "previousInstalledSha256": "3686cef1385705bd8867b68530e9d03e75132a5de650829296630a14f6356c97"
+        },
+        {
+          "path": "references/design-system-rules.md",
+          "sha256": "38e7d02c39c64fda7182022e1e6680c98b36eda8af441a0b59fe0d27fe8bfb10",
+          "previousInstalledSha256": "38e7d02c39c64fda7182022e1e6680c98b36eda8af441a0b59fe0d27fe8bfb10"
+        },
+        {
+          "path": "references/ux-analysis-template.md",
+          "sha256": "e8ab74991014859d6f31335d9e4664b5dc5c2cb05796d9ee58dec1b6400d221a",
+          "previousInstalledSha256": "e8ab74991014859d6f31335d9e4664b5dc5c2cb05796d9ee58dec1b6400d221a"
+        }
+      ]
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "version": "1.0.0",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "940444fb4da5cdd0915ccdf0bb57ba913c7cecb4f19a8868f1292d094edd7ace",
+          "previousInstalledSha256": "940444fb4da5cdd0915ccdf0bb57ba913c7cecb4f19a8868f1292d094edd7ace"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "9a4fc71a19480f87a6a789dabedb635a8932da3ac3f5402783d3af184b2c0a94",
+          "previousInstalledSha256": "9a4fc71a19480f87a6a789dabedb635a8932da3ac3f5402783d3af184b2c0a94"
+        },
+        {
+          "path": "references/panel-run.md",
+          "sha256": "efa54913124ccc3cdb844d7d079b4b0ed83a9997e371769094cfdb907befcab6",
+          "previousInstalledSha256": "efa54913124ccc3cdb844d7d079b4b0ed83a9997e371769094cfdb907befcab6"
+        },
+        {
+          "path": "references/personas/emotional-reflection.md",
+          "sha256": "8ed11fe383b5e0c64b3df1fbeb8abc9e9228147fb5620c0f7848edbbcbba825b",
+          "previousInstalledSha256": "8ed11fe383b5e0c64b3df1fbeb8abc9e9228147fb5620c0f7848edbbcbba825b"
+        },
+        {
+          "path": "references/personas/gen-z-discovery.md",
+          "sha256": "38fa5d7ecb78f31c38a9d1d972071a10be708a9d9599873a7f9dba300c6c49f2",
+          "previousInstalledSha256": "38fa5d7ecb78f31c38a9d1d972071a10be708a9d9599873a7f9dba300c6c49f2"
+        },
+        {
+          "path": "references/personas/premium-buyer.md",
+          "sha256": "decb926ecab5d2eab7c8156ca685407a36cf1794240f4b782bcb3acd4aa595fa",
+          "previousInstalledSha256": "decb926ecab5d2eab7c8156ca685407a36cf1794240f4b782bcb3acd4aa595fa"
+        },
+        {
+          "path": "references/personas/social-sharer.md",
+          "sha256": "8971c9e343196f9de575dba2712ac57abff902328d905a5c692e13c736d32065",
+          "previousInstalledSha256": "8971c9e343196f9de575dba2712ac57abff902328d905a5c692e13c736d32065"
+        },
+        {
+          "path": "references/personas/wisdom-mentor.md",
+          "sha256": "41aabab3950d50d73dc8316f0892fdaf08a341944909ef403aa850a37e154e41",
+          "previousInstalledSha256": "41aabab3950d50d73dc8316f0892fdaf08a341944909ef403aa850a37e154e41"
         }
       ]
     }
