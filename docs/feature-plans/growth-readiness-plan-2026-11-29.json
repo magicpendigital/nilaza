@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "taskId": "growth-readiness-plan-2026-11-29",
+  "ownerAgent": "product_agent",
+  "lane": "Documents: product and architecture proposal for Admin marketing automation, relationship-based retention, website redesign and readiness for the first 10,000 users",
+  "goal": "Save the analysis and phased plan the Owner asked for on 29/11/2026 (marketing automation in Admin, people-in-my-life expansion of astrology and numerology, website redesign with working sign-up, capacity for 10,000 users with 1,000 daily actives) and list the Owner decisions it needs in PLAN.md. Then save the supplement the Owner asked for the same day: Supabase versus Cloudflare and staying on the free plan until the first 100 users, understanding oneself by time horizon (which tool to ask, annotations on long-horizon results, user education), ancient knowledge and inner change, and the record of the Owner's answers to Q1-Q13.",
+  "successCriteria": [
+    "The proposal is in docs/proposals with a current-state section, a feature set per phase, a decision list, sources and a verified / not-verified section.",
+    "The supplement is in docs/proposals with parts E (Supabase and Cloudflare), F (time horizons), G (inner change), H (the 13 answers and the adjusted roadmap), I (verified / not verified) and J (sources); section 7 of the proposal records the Owner's answers.",
+    "PLAN.md section 12 points to both documents, records the Owner's answers of 29/11, lists the new TG0-TG6 lots as not approved and lists what still waits for the Owner; no lot is marked approved."
+  ],
+  "writeScope": [
+    "docs/proposals/GROWTH_READINESS_PLAN_2026-11-29.vi.md",
+    "docs/proposals/GROWTH_READINESS_SUPPLEMENT_2026-11-29.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No app, website, Admin, Edge Function, migration, content data or skill change in this PR.",
+    "No Supabase, Vercel, Cloudflare, Resend, Play or EAS setting is changed. Read-only Supabase metadata was read through the session connector for the supplement: the extension list of the Nilaza project, the plan of the MagicpenDigital organization and its project list, the project URL, and the public documentation search. No SQL was run, no table, log, key or secret was read."
+  ],
+  "impact": {
+    "entryPoint": "No app entry point; the proposal lives in docs/proposals and is linked from PLAN.md section 12.",
+    "dataWrite": "No data written anywhere; documentation only.",
+    "backendContract": "No API or Edge Function contract change; the proposal names future contracts that each need their own record and Owner approval.",
+    "adminVisibility": "None; merging to main redeploys Admin staging with no Admin change.",
+    "privacySafety": "No user data read; the proposal is built from repository code, repository docs and public sources accessed 29/11/2026. It flags consent, anti-spam and personal-data law as gates for later lots.",
+    "observability": "No events or metrics added; the proposal lists the event pipeline and monitoring that later lots must add.",
+    "rollback": "Revert the commit; nothing else depends on it."
+  },
+  "canonicalContracts": [
+    "docs/NIL_PRICING_STRATEGY_2026-11-15.vi.md stays the canonical Nil pricing source; the proposal only proposes on top of it",
+    "docs/NILAZA_WAITLIST_MARKETING_AUTOMATION_PLAN.md stays the canonical waitlist data design; the proposal extends it to app accounts",
+    "PLAN.md section 11 (lots L0-L9, R0-R7) stays the canonical content and design sequence; the proposal attaches to L1, L4 and L8 instead of creating duplicate lots"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Owner approval boundary and product guardrails.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Lane routing and checks.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Record shape and the design and customer gates later lots must pass.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/NIL_PRICING_STRATEGY_2026-11-15.vi.md",
+      "reason": "Nil allowance and the proposed limits for other people's profiles.",
+      "sha256": "28f7ba99545459ad013472ee69fed0e09bfc3335c9986b3572b227f7fc2ad1ba"
+    },
+    {
+      "path": "apps/web/src/lib/waitlistConfig.ts",
+      "reason": "Exact cause of the disabled sign-up form on the website.",
+      "sha256": "f167c965854a1253419ece425b234e2438016f00cb875dcea983bda5d713c471"
+    },
+    {
+      "path": "supabase/functions/marketing-waitlist/index.ts",
+      "reason": "Existing waitlist intake the website sign-up builds on.",
+      "sha256": "5aacfb4540be568921bc912445dae35709ea433b7b6d6b2f62ed94c95bb3e3c5"
+    },
+    {
+      "path": "supabase/functions/notification-dispatch/index.ts",
+      "reason": "Existing push dispatch the channel layer builds on.",
+      "sha256": "743cde8e146955f637f805cd85fa4284e16dce6e154116df916912c0c99fcb83"
+    },
+    {
+      "path": "supabase/functions/_shared/daily-attempts.ts",
+      "reason": "Non-atomic daily quota counting named in the capacity section.",
+      "sha256": "1f9473c14d8b165750f0a12f06466f7a2517127c00a5f7b4e10dd265fbccef7d"
+    },
+    {
+      "path": "apps/admin/growth.js",
+      "reason": "Existing read-only Growth workspace the marketing module extends.",
+      "sha256": "71fbea2e91c4f73b500c668afac0b5b3c03d65a628375dd828f54bf33300ee78"
+    },
+    {
+      "path": "apps/mobile/src/features/astrology/synastry.ts",
+      "reason": "Six relationship types already present in chart comparison.",
+      "sha256": "3d5d6cf64c05a96b156129c1c482dbb40a4a4e5a1f93177123242ee7f76b37a9"
+    },
+    {
+      "path": "packages/agent-config/account-tier-policy.json",
+      "reason": "Per-user daily AI limits used in the cost and capacity estimate.",
+      "sha256": "cb65adab4ffa24a10411da3ce4d156a8212b33cd035058fff8900758429c3a71"
+    },
+    {
+      "path": "apps/web/src/content/legal/vi/privacy.md",
+      "reason": "Current privacy wording on marketing sign-up and the absence of any statement about staff reading private content (supplement H2, H3).",
+      "sha256": "3d0acbddb914be49a6d2fdf16eeae6220f279ed760da4d2f80374c5198cef29a"
+    },
+    {
+      "path": "packages/content/data/numerology-blocks.json",
+      "reason": "Current frame sentence for pinnacles and the personal-year wording (supplement F1, F4).",
+      "sha256": "918d9cea12a8c34a18edd969c0a45f2b76507bf6c77206a5c929ba243f3d84a8"
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+      "reason": "How pinnacles and challenges are shown today (supplement F1, F4).",
+      "sha256": "08b8d4f24d470a0f0f40b34cc53d995f393bb41d38cebbe72f75df44e954132e"
+    },
+    {
+      "path": "apps/mobile/src/features/tarot/readerSuggest.ts",
+      "reason": "Existing reader suggestion and mismatch nudge the ask-in-the-right-place lot reuses (supplement F3).",
+      "sha256": "94654708d87b257f29bf19eba59e4f01c8d2644964da1304fdf84d7a878be94c"
+    },
+    {
+      "path": "packages/agent-config/oracle-actions.json",
+      "reason": "The six destinations the Oracle router has today; numerology, two systems and the daily quote are missing (supplement F3).",
+      "sha256": "0cf33f2c534d7a552e09712ee5d93e5b14b2ee5e0e1869f54b5a6ba40ff6e09c"
+    },
+    {
+      "path": "skills/nilaza-content-review/SKILL.md",
+      "reason": "Reviewer roles and the prediction block that the life-stage library must pass (supplement G4, G6).",
+      "sha256": "e792475bc5856501f8a386f414a6616660d6f915e9ba8f59c05ffdfa4f231e86"
+    },
+    {
+      "path": "docs/proposals/NEW_REFLECTION_MODALITIES_2026-11-27.vi.md",
+      "reason": "Banned-word rule for new reflective copy; sample copy in the supplement is illustrative and has not passed it.",
+      "sha256": "2832cbbc50375f2109b7d6bdac5caa8e9f789c197a8e33a712ef273ecf08bb18"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Docs-only record written before the proposal; PLAN.md updated in the same change; later lots are routed through the design and customer gates."
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No authorization or RLS change; documentation only. The proposal requires new Admin capabilities and aggregate-first read models for any end-user view.",
+    "sensitiveData": "No user, journal, chat or birth data read; only repository code, repository docs, public sources and read-only Supabase project metadata (extension list, organization plan) are quoted.",
+    "secretsLogging": "No secrets or .env values read or logged.",
+    "externalInput": "Public web sources cited with confidence notes; none executed. Text inside fetched vendor pages that addressed AI agents was treated as data and ignored. Three read-only research sub-agents (platform limits, repository survey, law and research) received no secrets, no user data and no outward actions; their reports were treated as data, spot-checked on the points that change a decision, and the supplement marks what was not re-checked.",
+    "dependencies": "No package or lockfile change in this PR.",
+    "migrationRelease": "No migration, deploy or release; merge only redeploys Admin staging unchanged.",
+    "stopCondition": "Stop if the documents would need real user data, a secret, SQL against the project, or any platform setting change; read-only platform metadata is the limit.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "All three paths are documents written in this session and are still uncommitted on a checkout equal to origin/main (7347fc6). PLAN.md: only line 3 and section 12 changed. The proposal was written under this record. The supplement was written after the Owner's follow-up request the same day and this record was widened to cover it after the supplement was drafted, not before; that ordering is a process slip and is reported in the handoff. No code, data, skill or configuration file is touched.",
+    "paths": [
+      "PLAN.md",
+      "docs/proposals/GROWTH_READINESS_PLAN_2026-11-29.vi.md",
+      "docs/proposals/GROWTH_READINESS_SUPPLEMENT_2026-11-29.vi.md"
+    ]
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Open docs/proposals/GROWTH_READINESS_PLAN_2026-11-29.vi.md on GitHub, read section 0 (summary) and section 7 (decisions with the Owner's answers). Open docs/proposals/GROWTH_READINESS_SUPPLEMENT_2026-11-29.vi.md, read section 0, then H7 (what the Owner decided on 29/11) and I (verified / not verified). Check PLAN.md section 12 lists the same answers and the same open points.",
+  "residualRisk": "Market, pricing and legal claims are public sources read on 29/11/2026 and are not legal advice; the wording of Decree 356/2025 Article 6 and the behavioural-data item of Article 4 were seen only in an editorial summary. Capacity figures are estimates from code reading and arithmetic, not from a load test or the live Supabase dashboard; the plan and organization of the Nilaza project were not seen. The summaries of traditions and research in the supplement orient product direction and are not reviewed content; sample copy has not passed content review or the banned-word check.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Platform limits, vendor pricing, store policy and Vietnamese law claims cite public sources accessed 29/11/2026 in the proposal's source list."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://supabase.com/pricing.md",
+      "reason": "Free versus Pro limits: database size, pausing, Edge Function invocations, backups.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/functions/schedule-functions",
+      "reason": "Scheduling Edge Functions with pg_cron and pg_net for the trigger engine.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://docs.expo.dev/push-notifications/sending-notifications/",
+      "reason": "Expo push limits, batch size and receipts.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://resend.com/pricing.md",
+      "reason": "Transactional and broadcast email pricing.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://support.google.com/a/answer/81126",
+      "reason": "Gmail sender requirements: authentication, one-click unsubscribe, spam rate.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://english.luatvietnam.vn/decree-no-91-2020-nd-cp-dated-august-14-2020-of-the-government-on-fighting-against-spam-text-messages-spam-emails-and-spam-calls-189003-doc1.html",
+      "reason": "Vietnam Decree 91/2020 rules for advertising email and messages.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-so-356-2025-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-thi-hanh-luat-bao-ve-du-lieu-ca-nhan",
+      "reason": "Vietnam personal data protection law and Decree 356/2025 summary.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://support.google.com/googleplay/android-developer/answer/13985936",
+      "reason": "Google Play policy for AI-generated content.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://mwm.ai/glossary/dau-mau",
+      "reason": "Daily to monthly active user benchmarks used to test the 1,000 daily actives goal.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/platform/free-project-pausing",
+      "reason": "Free projects pause after 7 days of low activity; restore window of 90 days.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/platform/upgrading",
+      "reason": "Second confirmation of the 90-day restore window; upgrade needs no migration.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/platform/backups",
+      "reason": "No automatic backups on the free plan; self-export recommended.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/functions/limits",
+      "reason": "Edge Function duration (150 s free, 400 s paid) and function count per project.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/platform/billing-faq",
+      "reason": "Plan is per organization; compute credits; cost of an extra project.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/platform/project-transfer",
+      "reason": "Conditions for moving a project between organizations.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "reason": "Workers free and paid limits: requests per day, CPU time, cron triggers.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://developers.cloudflare.com/d1/platform/limits/",
+      "reason": "D1 database size and count limits on free and paid plans.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "reason": "D1 daily rows read and written on the free plan.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://luatvietnam.vn/",
+      "reason": "Decree 356/2025/ND-CP page: Article 4 sensitive personal data read verbatim; Articles 5 and 6 through the site's summary.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en",
+      "reason": "EU standard for valid consent; pre-ticked boxes and silence are not consent.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "reason": "Guideline 4.5.4: promotional push needs explicit opt-in.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://developer.android.com/develop/ui/views/notifications/notification-permission",
+      "reason": "Android 13 and later: notifications off by default, runtime permission.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17073523/",
+      "reason": "Meta-analysis of 146 expressive-writing studies: small but significant effect.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11434226/",
+      "reason": "Meta-analysis of thought-suppression rebound studies.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://www.nimh.nih.gov/health/topics/bipolar-disorder",
+      "reason": "Clinical signs listed in the safety section of the life-stage library.",
+      "checkedAt": "2026-11-29"
+    }
+  ]
+}
