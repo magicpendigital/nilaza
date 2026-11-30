@@ -721,7 +721,12 @@
     "id": "PY-1..9",
     "what": "Viết lại câu “nghiêng về” của 9 năm cá nhân trong packages/content/data/numerology-blocks.json",
     "reason": "Owner duyệt numerology-blocks.json ngày 25/11 với ghi chú mọi sửa sau phải duyệt lại; bản sao phía máy chủ supabase/functions/_shared/numerology-blocks.ts phải đổi theo, cần deploy Edge Function. Làm lô riêng.",
-    "status": "held"
+    "status": "owner-approved-applied",
+    "ownerDecision": {
+      "date": "2026-11-30",
+      "note": "Owner: 'Duyệt lô câu \"nghiêng về\" kèm deploy Edge Function.' và 'Duyệt câu nghiêng về và duyệt deploy áp cho 9 câu đã chốt.' Áp dụng câu một câu (bỏ câu thứ hai 'Bạn thường…'); tiêu đề và câu hỏi giữ nguyên.",
+      "record": "docs/feature-plans/numerology-py-leans-2026-11-30.json"
+    }
   },
   "summary": {
     "pass": 23,
