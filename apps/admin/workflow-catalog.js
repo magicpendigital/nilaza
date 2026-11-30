@@ -657,7 +657,7 @@
   },
   {
     "path": "packages/content/data/numerology-blocks.json",
-    "sha256": "918d9cea12a8c34a18edd969c0a45f2b76507bf6c77206a5c929ba243f3d84a8"
+    "sha256": "aec83886525e680a2b8101790b57859ed89a154463038de0ae5a6bf07f8c1105"
   },
   {
     "path": "supabase/functions/ai-numerology-report/index.ts",
