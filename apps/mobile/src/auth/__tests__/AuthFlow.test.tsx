@@ -2,8 +2,9 @@ import { fireEvent, render } from "@testing-library/react-native";
 import { act, useState } from "react";
 import { AccessibilityInfo, Linking } from "react-native";
 
-import { AuthFlow, socialProvidersForPlatform } from "../AuthFlow";
+import { AuthFlow } from "../AuthFlow";
 import type { SignUpOutcome } from "../AuthFlow";
+import type { GoogleSignInOutcome } from "../googleSignIn";
 import { AuthView, Language } from "../../types";
 
 function Harness({
@@ -403,7 +404,7 @@ describe("AuthFlow", () => {
     expect(screen.getByRole("button", { name: "Sign In" })).toBeTruthy();
   });
 
-  it("hides sign-in providers that do not work yet and opens the real legal pages", () => {
+  it("shows no Google button without a working Google sign-in and opens the real legal pages", () => {
     const openURL = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
     const screen = render(
       <AuthFlow
@@ -420,6 +421,7 @@ describe("AuthFlow", () => {
     for (const provider of ["Apple", "Google", "Facebook", "X"]) {
       expect(screen.queryByLabelText(new RegExp(`Continue with ${provider}`))).toBeNull();
     }
+    expect(screen.queryByText("or")).toBeNull();
     fireEvent.press(screen.getByText("Terms of Service"));
     expect(openURL).toHaveBeenCalledWith("https://nilaza.magicpendigital.com/en/terms/");
     fireEvent.press(screen.getByText("Privacy Policy"));
@@ -427,9 +429,92 @@ describe("AuthFlow", () => {
   });
 });
 
-test("Lô 1: Android keeps Google only, iOS keeps Apple only", () => {
-  const list = [{ id: "apple" }, { id: "google" }];
-  expect(socialProvidersForPlatform(list, "android").map((p) => p.id)).toEqual(["google"]);
-  expect(socialProvidersForPlatform(list, "ios").map((p) => p.id)).toEqual(["apple"]);
-  expect(socialProvidersForPlatform(list, "web").map((p) => p.id)).toEqual(["apple", "google"]);
+describe("AuthFlow Google sign-in (SignIn board, row 14)", () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.spyOn(AccessibilityInfo, "isReduceMotionEnabled").mockResolvedValue(true);
+  });
+
+  afterEach(() => {
+    act(() => jest.runOnlyPendingTimers());
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+  });
+
+  function renderGoogle(onGoogleSignIn: () => Promise<GoogleSignInOutcome>, view: AuthView = "sign-in", language: Language = "vi") {
+    return render(
+      <AuthFlow
+        language={language}
+        onLanguageChange={jest.fn()}
+        onSignIn={jest.fn()}
+        onSignUp={jest.fn()}
+        onForgotPassword={jest.fn()}
+        onViewChange={jest.fn()}
+        onGoogleSignIn={onGoogleSignIn}
+        view={view}
+      />
+    );
+  }
+
+  function textOrder(screen: ReturnType<typeof render>, texts: string[]) {
+    const json = JSON.stringify(screen.toJSON());
+    return texts.map((text) => json.indexOf(JSON.stringify(text)));
+  }
+
+  it.each(["sign-in", "sign-up"] as const)("puts Google under the email form after the divider \"hoặc\" on %s", (view) => {
+    const screen = renderGoogle(jest.fn(), view);
+    const primary = view === "sign-in" ? "Đăng nhập" : "Tạo tài khoản";
+    const positions = textOrder(screen, ["Email", "Mật khẩu", primary, "hoặc", "Tiếp tục với Google"]);
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+    expect(screen.getByLabelText("Tiếp tục với Google")).toBeTruthy();
+  });
+
+  it("shows the waiting label and locks the form while Google is open, then returns silently on cancel", async () => {
+    let resolve!: (outcome: GoogleSignInOutcome) => void;
+    const onGoogleSignIn = jest.fn(() => new Promise<GoogleSignInOutcome>((done) => { resolve = done; }));
+    const screen = renderGoogle(onGoogleSignIn);
+    fireEvent.press(screen.getByLabelText("Tiếp tục với Google"));
+    expect(screen.getByText("Đang mở Google…")).toBeTruthy();
+    expect(screen.getByLabelText("Email").props.editable).toBe(false);
+    fireEvent.press(screen.getByLabelText("Đang mở Google…"));
+    expect(onGoogleSignIn).toHaveBeenCalledTimes(1);
+    await act(async () => { resolve({ status: "cancelled" }); });
+    expect(screen.getByText("Tiếp tục với Google")).toBeTruthy();
+    expect(screen.getByLabelText("Email").props.editable).toBe(true);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it.each([
+    ["network", "Chưa kết nối được. Kiểm tra mạng rồi bấm lại nút Google nhé."],
+    ["play_services", "Máy này chưa dùng được đăng nhập Google (Google Play chưa có hoặc cần cập nhật). Bạn đăng nhập bằng email ở trên nhé."],
+    ["unavailable", "Chưa đăng nhập được bằng Google. Bạn thử lại sau hoặc dùng email."]
+  ] as const)("shows the %s message under the Google button and lets the user try again", async (reason, message) => {
+    const onGoogleSignIn = jest.fn(async (): Promise<GoogleSignInOutcome> => ({ status: "error", reason }));
+    const screen = renderGoogle(onGoogleSignIn);
+    await act(async () => { fireEvent.press(screen.getByLabelText("Tiếp tục với Google")); });
+    expect(screen.getByText(message)).toBeTruthy();
+    const [google, notice] = textOrder(screen, ["Tiếp tục với Google", message]);
+    expect(notice).toBeGreaterThan(google);
+    await act(async () => { fireEvent.press(screen.getByLabelText("Tiếp tục với Google")); });
+    expect(onGoogleSignIn).toHaveBeenCalledTimes(2);
+  });
+
+  it("treats a thrown Google error as unavailable", async () => {
+    const screen = renderGoogle(jest.fn(async () => { throw new Error("fixture"); }), "sign-in", "en");
+    await act(async () => { fireEvent.press(screen.getByLabelText("Continue with Google")); });
+    expect(screen.getByText("Could not sign in with Google. Try again later or use email.")).toBeTruthy();
+  });
+
+  it("asks for the 18+ confirmation before opening Google on sign-up", async () => {
+    const onGoogleSignIn = jest.fn(async (): Promise<GoogleSignInOutcome> => ({ status: "signed_in" }));
+    const screen = renderGoogle(onGoogleSignIn, "sign-up", "en");
+    await act(async () => { fireEvent.press(screen.getByLabelText("Continue with Google")); });
+    expect(onGoogleSignIn).not.toHaveBeenCalled();
+    expect(screen.getByText("Nilaza is for people aged 18 and over. Please confirm to create an account.")).toBeTruthy();
+    fireEvent.press(screen.getByRole("checkbox"));
+    expect(screen.queryByText("Nilaza is for people aged 18 and over. Please confirm to create an account.")).toBeNull();
+    await act(async () => { fireEvent.press(screen.getByLabelText("Continue with Google")); });
+    expect(onGoogleSignIn).toHaveBeenCalledTimes(1);
+  });
 });

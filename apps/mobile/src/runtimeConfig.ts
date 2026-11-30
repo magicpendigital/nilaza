@@ -13,6 +13,7 @@ declare const process: {
     EXPO_PUBLIC_REVENUECAT_ANDROID_KEY?: string;
     EXPO_PUBLIC_REVENUECAT_IOS_KEY?: string;
     EXPO_PUBLIC_BILLING_TEST?: string;
+    EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID?: string;
   };
 };
 
@@ -117,3 +118,10 @@ export function billingPublicKeyForPlatform(
  */
 export const billingTestEnabled = typeof process !== "undefined"
   && process.env.EXPO_PUBLIC_BILLING_TEST?.trim().toLowerCase() === "true";
+
+/**
+ * Google sign-in Web client ID (a public OAuth client ID, never a secret). Set per EAS environment by the
+ * Owner; empty means the Google button stays hidden and sign-in works by email exactly as before.
+ */
+export const googleWebClientId =
+  typeof process !== "undefined" ? process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID?.trim() || undefined : undefined;

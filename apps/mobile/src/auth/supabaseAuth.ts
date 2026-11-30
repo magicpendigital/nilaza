@@ -88,7 +88,7 @@ function sessionToAuthState(session: Session, fallbackName?: string): LocalAuthS
       id: session.user.id,
       name,
       email,
-      provider: "email",
+      provider: session.user.app_metadata?.provider === "google" ? "google" : "email",
       ...(session.user.created_at ? { createdAt: session.user.created_at } : {})
     },
     backendSession: {
@@ -115,6 +115,26 @@ export async function signInWithSupabaseEmail(email: string, password: string): 
   if (error) throw error;
   if (!data.session) return null;
   return { authState: sessionToAuthState(await adoptSession(data.session, attempt)) };
+}
+
+// Google returns an ID token to the app; Supabase checks it and signs in. A Google address that matches
+// an existing verified email account lands in that same account (Supabase automatic identity linking).
+export async function signInWithSupabaseGoogle(idToken: string): Promise<SupabaseAuthResult | null> {
+  if (!supabaseClient) return null;
+  const attempt = ++authAttempt;
+  const { data, error } = await withAuthTimeout(isolatedAuthClient().auth.signInWithIdToken({ provider: "google", token: idToken }));
+  if (error) throw error;
+  if (!data.session) return null;
+  const adopted = await adoptSession(data.session, attempt);
+  if (!adopted.user.user_metadata?.adult_confirmed_at) {
+    // The sign-in screen says "continuing means you are 18 or older"; keep the same record email sign-up keeps.
+    try {
+      await withAuthTimeout(supabaseClient.auth.updateUser({ data: { adult_confirmed_at: new Date().toISOString() } }));
+    } catch {
+      // Sign-in already succeeded; the next Google sign-in writes it again.
+    }
+  }
+  return { authState: sessionToAuthState(adopted) };
 }
 
 export async function signUpWithSupabaseEmail(name: string, email: string, password: string, locale?: EmailLocale): Promise<SupabaseAuthResult | null> {

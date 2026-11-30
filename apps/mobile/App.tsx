@@ -149,6 +149,8 @@ import { localizePulseSign } from "./src/features/home/localizePulseSign";
 import { colors, layout, radius, spacing, typography } from "./src/theme";
 import { getDeckVisual, getFeatureVisual, getPersonaVisual, personaPlaceholderArtTint } from "./src/visualAssets";
 import { AuthFlow } from "./src/auth/AuthFlow";
+import { googleSignInEnabled, signInWithGoogleAccount } from "./src/auth/googleAuth";
+import type { GoogleSignInOutcome } from "./src/auth/googleSignIn";
 import { AiCouncilRoom, type AiCouncilRoomProps, type AiCouncilSessionSummary, useAiCouncilRoom } from "./src/features/council";
 import { OracleRoom } from "./src/features/oracle";
 import { ChatHub } from "./src/features/chat/ChatHub";
@@ -4850,6 +4852,23 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     recordEvent("local_account_signed_in", { provider: "email" });
   };
 
+  // Google (Android): same landing as email sign-in. Cancel and errors stay on the sign-in screen.
+  const signInWithGoogle = async (): Promise<GoogleSignInOutcome> => {
+    const result = await signInWithGoogleAccount();
+    if (result.status !== "signed_in") {
+      if (result.status === "error") recordEvent("supabase_account_sign_in_failed", { provider: "google", reason: result.reason });
+      return result;
+    }
+    const nextAuthState = result.authState;
+    if (!profile.onboarded) {
+      setProfile((current) => ({ ...current, nickname: nextAuthState.user.name, goals: [] }));
+    }
+    setAuthState(nextAuthState);
+    setAuthView("welcome");
+    recordEvent("supabase_account_signed_in", { provider: "google" });
+    return { status: "signed_in" };
+  };
+
   const resetPasswordLocally = async (email: string) => {
     if (isSupabaseAuthConfigured) {
       try {
@@ -5850,6 +5869,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
           onForgotPassword={resetPasswordLocally}
           onViewChange={setAuthView}
           onPreview={guestEntryEnabled ? () => setGuestPreview(true) : undefined}
+          onGoogleSignIn={googleSignInEnabled ? signInWithGoogle : undefined}
           view={authView}
         />
       </>

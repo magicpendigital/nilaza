@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "taskId": "google-sign-in-2026-11-29",
+  "ownerAgent": "mobile_agent",
+  "lane": "Mobile auth (Android first): native Google Sign-In to Supabase signInWithIdToken, sign-in screen aligned to the Owner-approved SignIn board. Owner approved doing it now on 29/11/2026.",
+  "goal": "Let Android users sign in or sign up with Google. The app gets a Google ID token with @react-native-google-signin/google-signin and exchanges it with Supabase signInWithIdToken (provider google). The button 'Tiếp tục với Google' appears only when it can work (Android, EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID set, native module in the build). The sign-in screen follows the approved board SignIn.dc.html (page thiet-ke-lai); sign-up keeps its layout and gains the same Google button under the form, gated by the existing 18+ checkbox. The Owner sets up Google Cloud, Supabase and EAS from the Vietnamese guide.",
+  "successCriteria": [
+    "Sign-in view matches the SignIn board: back button 44x44 and 28px logo at top, serif title and body, labelled email and password fields with eye toggle, 'Quên mật khẩu?' right-aligned, cream primary 'Đăng nhập' (height 54), divider 'hoặc', outline 'Tiếp tục với Google' (height 52, G mark) below the form, footer 'Chưa có tài khoản? Tạo tài khoản', 'Xem trước nội dung, chưa cần đăng nhập' when preview is available, and the 18+ legal line. Divider and Google button hidden when Google is not available.",
+    "Google flow: configure(webClientId), hasPlayServices, signIn; cancel returns silently; Play services, network and configuration errors map to plain Vietnamese/English messages in the existing error spot; success adopts the Supabase session through the same path as email sign-in and maps provider 'google'; adult_confirmed_at is written if missing.",
+    "Sign-up: Google button below the form; tapping it without the 18+ checkbox shows the existing 18+ error and does not open Google.",
+    "No Google token or ID token is stored or logged; usage events carry no email.",
+    "Tests: googleSignIn result mapping (success, cancel, in progress, Play services, network, config, unavailable), supabaseAuth Google exchange and provider mapping, AuthFlow sign-in layout and Google visibility, sign-up 18+ gate. Checks: mobile tsc, jest, validate:data, design contract, feature preflight."
+  ],
+  "writeScope": [
+    "docs/design/ux-analysis/google-sign-in-2026-11-29.md",
+    "docs/customer-reviews/google-sign-in-2026-11-29.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/release/GOOGLE_SIGN_IN_SETUP_2026-11-29.vi.md",
+    "docs/release/GOOGLE_SIGN_IN_PRIVACY_REVIEW_2026-11-29.vi.md",
+    "PLAN.md",
+    "apps/mobile/package.json",
+    "package-lock.json",
+    "apps/mobile/App.tsx",
+    "apps/mobile/src/auth/AuthFlow.tsx",
+    "apps/mobile/src/auth/googleAuth.ts",
+    "apps/mobile/src/auth/googleSignIn.ts",
+    "apps/mobile/src/auth/googleSignInModule.ts",
+    "apps/mobile/src/auth/googleSignInModule.native.ts",
+    "apps/mobile/src/auth/supabaseAuth.ts",
+    "apps/mobile/src/auth/__tests__/",
+    "apps/mobile/src/runtimeConfig.ts",
+    "apps/admin/workflow-catalog.js"
+  ],
+  "untouchedSurfaces": [
+    "iOS and web: no Google button (Apple sign-in for iOS later, per board title).",
+    "Supabase settings, Google Cloud clients and EAS variables: Owner actions from docs/release/GOOGLE_SIGN_IN_SETUP_2026-11-29.vi.md; the agent changes none of them.",
+    "Privacy page and Play Data safety: proposal only (docs/release/GOOGLE_SIGN_IN_PRIVACY_REVIEW_2026-11-29.vi.md); apps/web legal files unchanged in this PR.",
+    "Guest carry (GuestCarryCard), account deletion, password recovery boundary and Welcome screen unchanged.",
+    "Panel copy proposals 1-3 (account line, password line, data line) not built: not on the approved board."
+  ],
+  "impact": {
+    "entryPoint": "Welcome -> Đăng nhập and Welcome -> Tạo tài khoản; the sign-in view gains a back button to Welcome as on the board.",
+    "dataWrite": "Supabase Auth user and google identity (created or linked by verified email); user metadata adult_confirmed_at when missing. Local session storage as today. No new table, no migration.",
+    "backendContract": "Supabase Auth signInWithIdToken({provider:'google', token}) with the Web client ID in the provider's Client IDs; no Edge Function.",
+    "adminVisibility": "Existing usage events supabase_account_signed_in / sign_in_failed gain a provider field (google) without email; no Admin UI change.",
+    "privacySafety": "Scopes openid, email, profile only. ID token passed straight to Supabase, never stored or logged. Privacy page needs a sign-in section (Owner to approve text).",
+    "observability": "Failure reasons mapped to coarse codes (cancelled, play_services, network, config, unknown) in the existing failure event.",
+    "rollback": "Remove EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID and rebuild to hide the button, or disable the Google provider in Supabase; email sign-in is unaffected."
+  },
+  "canonicalContracts": [
+    "apps/mobile/src/auth/supabaseAuth.ts",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules for agents, approvals and delivery."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing for mobile auth work."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Preflight, approvals and validation rules."
+    },
+    {
+      "path": "apps/mobile/src/auth/AuthFlow.tsx",
+      "sha256": "498c11d601567d6d9745cda5f283e8ac000b39cba1cc70f07d6d3bb2e956189b",
+      "reason": "Current sign-in and sign-up layout, social provider list and intent guards to align with the SignIn board."
+    },
+    {
+      "path": "apps/mobile/src/auth/supabaseAuth.ts",
+      "sha256": "640e5bf7860e09fd8c2af1beb1c5e26c848fc8081a49fd751330c575cf087a5c",
+      "reason": "Supabase session adoption, isolated client and provider mapping for the new Google path."
+    },
+    {
+      "path": "apps/mobile/src/runtimeConfig.ts",
+      "sha256": "68d2e5545eef6c9cb38ad382292cba7402119d5b1a14c99d50c81e0be87dfd3a",
+      "reason": "EXPO_PUBLIC_* runtime config pattern for the Web client ID."
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "sha256": "455e299fb8f2d8cac9a9d7a974a7a6a0c16ca1b35b4ac672ac36336112a2480b",
+      "reason": "AuthFlow wiring, signInLocally error mapping and usage events; guest carry flow."
+    },
+    {
+      "path": "apps/mobile/src/features/billing/purchasesModule.native.ts",
+      "sha256": "8d5837ec90c166b43b6b20fc8658431d100229fbc8da3893bc816086ecd38bb5",
+      "reason": "Guarded native module pattern copied for the Google Sign-In module."
+    },
+    {
+      "path": "apps/mobile/src/features/tarot/GuestCarryCard.tsx",
+      "sha256": "75f19384433733a838bd9defcf2b5ef59a4c6124eb39624e37c9474ee41d9174",
+      "reason": "Confirms the guest daily card carries over after any sign-in, so no change is needed."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, Owner-only actions (Google Cloud, Supabase provider, EAS variable, EAS build) and validation list recorded."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "SignIn board owner-approved and registered as signin-android-2026-11-29; UX analysis docs/design/ux-analysis/google-sign-in-2026-11-29.md."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Pre-design panel record docs/customer-reviews/google-sign-in-2026-11-29.md (four personas, social_sharer skipped with reason)."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "New package @react-native-google-signin/google-signin pinned to 16.2.0 (peer expo>=52.0.40; the project uses the committed android/ folder and autolinking, so no config plugin is needed on Android). Supabase signInWithIdToken for Google and automatic identity linking checked in current docs."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://react-native-google-signin.github.io/docs/setting-up/expo",
+      "reason": "Install, Expo prebuild and Android setup for the library version used.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://react-native-google-signin.github.io/docs/original",
+      "reason": "Legacy GoogleSignin API: configure, hasPlayServices, signIn response types and status codes.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/auth/social-login/auth-google",
+      "reason": "signInWithIdToken with provider google from React Native; Web client ID first in Client IDs.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/auth/auth-identity-linking",
+      "reason": "Automatic linking of identities with the same verified email.",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "url": "https://developers.google.com/identity/branding-guidelines",
+      "reason": "Google sign-in button wording and G mark use.",
+      "checkedAt": "2026-11-29"
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No database or RLS change; Supabase Auth verifies the Google ID token audience against the configured Client IDs.",
+    "sensitiveData": "Name, email and Google subject id stored by Supabase Auth as for any account; the ID token is transient and never persisted or logged; events carry no email.",
+    "secretsLogging": "Only the public Web client ID is in the app (EXPO_PUBLIC_*); the Client secret lives only in Supabase and is entered by the Owner. The agent reads and writes no secret or .env.",
+    "externalInput": "The ID token comes from Google Play services and is validated server-side by Supabase; the app does not decode or trust its claims.",
+    "dependencies": "One new native package pinned to an exact version with lockfile integrity; guarded require so builds without the module and web/Expo Go keep working.",
+    "migrationRelease": "No migration. Needs Owner actions (Google Cloud clients, Supabase provider, EAS variable) and a new EAS build, each approved separately.",
+    "stopCondition": "Stop if the package needs a config plugin or Firebase on Android, if the board cannot be matched without a new layout, or if the flow would require storing Google tokens.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/customer-reviews/google-sign-in-2026-11-29.md",
+      "docs/design/ux-analysis/google-sign-in-2026-11-29.md",
+      "docs/release/GOOGLE_SIGN_IN_SETUP_2026-11-29.vi.md",
+      "docs/release/GOOGLE_SIGN_IN_PRIVACY_REVIEW_2026-11-29.vi.md"
+    ],
+    "note": "Design-gate documents written before preflight: the registry entry (Owner said 'Hãy ghi giúp tôi' in this session on 29/11/2026), the panel record, the UX analysis, the Owner setup guide and the privacy proposal. No code edited before preflight."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "npm run validate:brand"
+  ],
+  "managerTestPath": "Sau khi Owner làm xong hướng dẫn cài đặt và có bản build EAS mới: mở app trên Android -> Đăng nhập -> thấy nút 'Tiếp tục với Google' dưới form email -> bấm, chọn Gmail -> vào app. Đóng hộp chọn -> quay lại không báo lỗi. Cùng Gmail với tài khoản email cũ -> thấy lại Nhật ký. Tạo tài khoản: chưa tích 18+ mà bấm Google -> báo cần xác nhận 18+.",
+  "residualRisk": "Nothing is tested on a real device or against the Singapore project: account linking by email, first password via reset for a Google-only account, Play services errors and large text are unverified. A wrong SHA-1 shows a configuration error until the Owner adds the right Android client.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner approved doing Google sign-in now (29/11/2026, via the coordinator session). Owner decision 29/11: sign-in follows the settled SignIn board on 'Thiết kế lại Tarot & Astrology'; no frames or layouts outside the canvas. Owner told this session 'Hãy ghi giúp tôi' to record the SignIn approval in the registry. Cập nhật 29/11/2026 tối: bố cục code đổi theo khung SignIn và các board hàng 14 (canvas v92); thêm googleAuth.ts; kiểm thử AuthFlow/Google/Supabase; digest App.tsx trong workflow-catalog được làm mới.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-thiet-ke-lai",
+    "screens": [
+      "Đăng nhập Android (board SignIn, hàng 4): Email, Mật khẩu, Quên mật khẩu?, Đăng nhập, gạch 'hoặc', Tiếp tục với Google (chỉ hiện khi dùng được), đáy màn Tạo tài khoản, Xem trước nội dung, dòng 18+",
+      "Tạo tài khoản theo cùng khung SignIn (board google-signin-Main, hàng 14): Tên, Email, Mật khẩu, ô 18+, Tạo tài khoản, rồi 'hoặc' và nút Google dưới form",
+      "Trạng thái Google (board google-signin-States, hàng 14, canvas v92): Đang chờ, Lỗi mạng, Máy chưa sẵn sàng, Xong, Chưa bật, Chữ lớn; lỗi ngay dưới nút Google"
+    ],
+    "ownerApprovalReference": "Owner 29/11/2026 qua phiên điều phối: \"Tất cả nội dung trên Tarot - L1 và Đăng nhập Google phải đồng bộ và theo khung đã chốt trên Thiết kế lại Tarot & Astrology\"; bỏ phương án Google ở trên cùng, chuyển board Google về hàng 14 trang chính. Owner trả lời trực tiếp trong phiên này 'Hãy ghi giúp tôi' để ghi duyệt board SignIn (mục signin-android-2026-11-29). Các khung trạng thái hàng 14 (mục google-signin-states-2026-11-29) dựng theo chỉ đạo đó, chờ Owner xem.",
+    "contractScreens": [
+      "SignIn"
+    ]
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/google-sign-in-2026-11-29.md",
+    "purchasePsychology": "No paywall or price change on sign-in. Premium follows the Supabase account, so the same verified Gmail keeps Premium and a different Gmail is a new account; no pressure or urgency copy.",
+    "shareMotivation": "None: sign-in has no share moment, so social_sharer was skipped."
+  }
+}
