@@ -146,6 +146,22 @@
       "featurePlans": [
         "docs/feature-plans/google-sign-in-2026-11-29.json"
       ]
+    },
+    {
+      "id": "tg1-time-horizon-2026-11-29",
+      "title": "TG1 · Tầng thời gian trên Bản đồ số (trang mới trên canvas Tarot & Chiêm tinh)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-tg1-tang-thoi-gian-2026-11-29",
+      "screens": [
+        "Bản đồ số · Nhịp thời gian (bố cục mới, board tg1-Main)",
+        "Nhịp thời gian · trạng thái chọn Khớp / Một phần / Chưa khớp, quay lại, đổi, xoá, lỗi lưu, chữ dài, chữ 150% (board tg1-States)",
+        "Ghi chú thiết kế và tóm tắt hội đồng khách hàng (board tg1-Notes)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-11-30",
+      "approvalNote": "Owner trong phiên 30/11/2026: \"Duyệt thiết kế. 1. Theo phương án đề xuất. 2. Theo phương án đề xuất. 3. Theo phương án đề xuất. 4. Theo phương án đề xuất.\" Áp cho canvas phiên bản 1795967980-5229, trang tg1-tang-thoi-gian-2026-11-29. Các trang khác của canvas vẫn là bản nháp.",
+      "featurePlans": [
+        "docs/feature-plans/tg1-time-horizon-2026-11-29.json"
+      ]
     }
   ]
 }
