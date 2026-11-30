@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "taskId": "tg1-time-horizon-2026-11-29",
   "ownerAgent": "mobile_agent",
-  "lane": "Design (this PR: record the Owner design approval) then mobile UI on Bản đồ số 'Nhịp thời gian' (lô TG1 of the growth readiness plan, Owner decisions 29-30/11/2026). Coding starts only after content review of the new copy and an Owner go-ahead.",
+  "lane": "Mobile UI on Bản đồ số 'Nhịp thời gian' (lô TG1), coding phase after the Owner design approval (30/11/2026) and the content review of the new copy (docs/content-reviews/tg1-time-horizon-2026-11-30.json).",
   "goal": "Make the time layer of Bản đồ số readable and testable by the user: tier labels (ngày, tháng, năm, nhiều năm liền), a short 'Đọc thế nào' explainer, the section 'Các giai đoạn lớn' (with the original name 'giai đoạn đỉnh cao' on a small line), 'Thử thách đi cùng', and a Khớp / Một phần / Chưa khớp choice on two places only (personal year and current stage), stored on the device only, with hidden notes, change and clear controls and a save-error state.",
   "successCriteria": [
     "This PR (records only): registry entry tg1-time-horizon-2026-11-29 is owner-approved with the Owner's words and canvas version 1795967980-5229; SCREEN_CONTRACTS lists boards tg1-Main and tg1-States as missing with plannedStep R4; the customer review record docs/customer-reviews/tg1-time-horizon-2026-11-29.md holds the 5-persona panel, debate and Owner decisions; PLAN.md shows TG1 design approved and the next steps.",
@@ -21,18 +21,21 @@
     "apps/mobile/src/features/numerology/__tests__/",
     "apps/mobile/src/features/numerology/copy/",
     "apps/mobile/src/features/privacy/localExport.ts",
-    "apps/mobile/src/features/privacy/__tests__/localExport.test.ts"
+    "apps/mobile/src/features/privacy/__tests__/localExport.test.ts",
+    "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+    "docs/content-reviews/tg1-time-horizon-2026-11-30.json"
   ],
   "untouchedSurfaces": [
     "Supabase, Edge Functions and Admin: no table, no RPC, no event; anonymous counts are a separate later approval.",
     "Numerology formulas in calc.ts, core numbers, compatibility (NumerologyCompat) and the rest of NumerologyScreen.",
     "Share card for the Year block: a separate later lot (Owner decision 4), not in TG1.",
     "TG2-TG6 (Hỏi đúng nơi, Hẹn nhìn lại, Chặng đời, Thư viện, Nhận ra bước chuyển) and AI features.",
-    "This PR changes no app code."
+    "packages/content/data/numerology-blocks.json and its server copy supabase/functions/_shared/numerology-blocks.ts: the reviewed personal-year 'leans' rewrite (PY-1..9) is held for a separate lot because it needs a new Owner content review and an Edge Function deploy for the private-message AI; TG1 shows the existing lines plus the new generic-line notice TG1-32.",
+    "App.tsx: local delete already clears the whole account namespace (storage.clear()), so the new key needs no change there."
   ],
   "impact": {
     "entryPoint": "Bản đồ số result -> tab 'Nhịp thời gian'. No new entry point, tab or deep link; back behaviour unchanged.",
-    "dataWrite": "Coding phase: one AsyncStorage key per profile holding {scope: year|stage, cycleKey, choice, note?, savedAt}; included in local export and local delete. This PR: none.",
+    "dataWrite": "One device storage key nilaza.numerology.timeFit.v1 in the signed-in account namespace: {schemaVersion:1, howSeen, entries:{year?, stage?}} with {scope, cycleKey, choice, note?, savedAt}; note capped at 1000 characters. Included in local export (localExport sources) and removed by local delete (storage.clear of the namespace). Guests have no account storage, so the fit question is hidden for guests (deviation from the board, reported to the Owner).",
     "backendContract": "None: no Supabase table, RPC or Edge Function is read or written.",
     "adminVisibility": "None (Owner decision 2).",
     "privacySafety": "Notes are personal reflection: hidden on return visits until the user taps 'Xem ghi chú', never sent off the device, never in notifications. Copy avoids verdicts ('Bạn không cần nhận phần nào chưa đúng với mình'); distress wording is not expected here, crisis line stays 115 elsewhere.",
@@ -75,7 +78,7 @@
     },
     {
       "path": "apps/mobile/src/features/numerology/NumerologyTime.tsx",
-      "sha256": "08b8d4f24d470a0f0f40b34cc53d995f393bb41d38cebbe72f75df44e954132e",
+      "sha256": "bb0b06829b394e86379fd718464a30e4893e6c54a554470bcdfea497b43d6c10",
       "reason": "Current 'Nhịp thời gian' screen the prototype redesigns."
     },
     {
@@ -87,6 +90,26 @@
       "path": "docs/customer-reviews/README.md",
       "sha256": "ca62ee92b55ef0886a4b2d5e6dc78cbb4f49720d092d302077abdb211e16d600",
       "reason": "Format of the customer review record."
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+      "sha256": "cbda477f55adbc1b0d3ed4c1beb128f5599bf49f09d8fdc7b272fa0ce87291fb",
+      "reason": "Wires NumerologyTime (storage, journal) and the shared footer the time tab replaces."
+    },
+    {
+      "path": "apps/mobile/src/features/privacy/localExport.ts",
+      "sha256": "e5e8b1fa9a6798e747cb5d0a956883296cf1b8a527affc89e32bf710093bf1fc",
+      "reason": "Local export sources; the new key is added."
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/reportStore.ts",
+      "sha256": "684c3233998aebbddea84b5bf3853d9cf988504c876d85d1c270054b048e8022",
+      "reason": "Existing device-storage pattern (loadJson/saveJson, clear by null) reused by timeFit."
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/content.ts",
+      "sha256": "4b3624cf9a5b2bae6d2fad3f7d7817377186aa654ef40911f191921d6d453007",
+      "reason": "Text helpers NumerologyTime keeps using."
     }
   ],
   "skillReview": [
@@ -108,7 +131,7 @@
     {
       "name": "nilaza-content-review",
       "decision": "verified-current",
-      "evidence": "Required before coding: the new vi copy (labels, explainer, choice replies, save states) and en versions go through a content review round; existing number texts flagged by the panel (Barnum-like lines, repeated 'có thể nghiêng về') are queued for that review."
+      "evidence": "Three review rounds on 32 TG1 items and the 9 personal-year lines (symbolic-systems, safety-ethics, sources-rights, language-translation, psychology); record docs/content-reviews/tg1-time-horizon-2026-11-30.json, status draft until the Owner approves."
     },
     {
       "name": "nilaza-brand-experience",
@@ -133,12 +156,9 @@
   },
   "workingTreeReview": {
     "paths": [
-      "docs/customer-reviews/tg1-time-horizon-2026-11-29.md",
-      "docs/design/ARTIFACT_REGISTRY.json",
-      "docs/design/SCREEN_CONTRACTS.json",
-      "PLAN.md"
+      "docs/feature-plans/tg1-time-horizon-2026-11-29.json"
     ],
-    "note": "Record written first on branch claude/tg1-design-approval (origin/main 54e5ab6). Preflight cannot pass designReview until the registry entry, contract rows and review record exist, so these four record files were written right after the record and reviewed here: registry entry tg1-time-horizon-2026-11-29 added (no other entry changed), two contract rows and one page appended (existing rows untouched), new review record, PLAN.md header and TG section updated. No app code changed."
+    "note": "Coding phase on branch claude/tg1-time-fit from origin/main de9ccb5: the record is updated first (write scope, sources, data note) and preflight rerun before any app file is edited."
   },
   "validationCommands": [
     "node scripts/feature-preflight.mjs --ci --base origin/main",
@@ -147,7 +167,8 @@
     "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
     "npm --prefix apps/mobile test -- --silent",
     "npm run validate:data",
-    "npm run validate:brand"
+    "npm run validate:brand",
+    "cd apps/mobile && npx expo export --platform web --output-dir .ci-web-export"
   ],
   "managerTestPath": "Sau khi có bản build mới: mở Bản đồ số với ngày sinh 15/03/2000 -> tab Nhịp thời gian -> thấy nhãn ngày, tháng, năm, nhiều năm liền và mục Đọc thế nào; ở Năm cá nhân bấm Khớp -> dòng 'Đã ghi … chỉ lưu trên máy này' hiện ngay dưới nút; ở Các giai đoạn lớn bấm Chưa khớp -> thấy câu trả lời nhẹ nhàng và ô ghi điều mình thấy (không bắt buộc); thoát rồi vào lại -> ghi chú đang ẩn, bấm Xem ghi chú mới hiện; bấm Xoá lựa chọn và ghi chú -> trở về chưa chọn. Ngày và tháng không có nút chọn.",
   "residualRisk": "Personas are synthetic hypotheses, not real users. Choices stay on one device and are lost when the phone changes (said in the UI). Existing number texts may still read as general statements until the content review round fixes them.",

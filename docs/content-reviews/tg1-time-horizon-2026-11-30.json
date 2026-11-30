@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 1,
+  "batchId": "tg1-time-horizon-2026-11-30",
+  "feature": "TG1 · Tầng thời gian trên Nhịp thời gian của Bản đồ số",
+  "dataFiles": [
+    "apps/mobile/src/features/numerology/copy/tg1.ts"
+  ],
+  "dataFileSha256": "40314f2c5ea5c7d58fa759448bd7a3c43820d806457b7de5da10ec54946a4577",
+  "hashMethod": "Mỗi mục: sha256 của các dòng `key|vi|en` (hàm định dạng lấy mã nguồn) sau khi chuyển tg1.ts sang JS.",
+  "reviewedAt": "2026-11-30",
+  "editor": "editor-in-chief agent (Claude Code, Opus 5.5)",
+  "drafter": "AI (phiên Claude Code soạn trên board TG1), editor sửa theo góp ý",
+  "panel": [
+    {
+      "role": "symbolic-systems",
+      "engine": "claude-subagent (Sonnet 5.5)"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent (Sonnet 5.5)"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "claude-subagent (Sonnet 5.5)"
+    },
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent (Sonnet 5.5)"
+    },
+    {
+      "role": "psychology",
+      "engine": "claude-subagent (Sonnet 5.5)"
+    }
+  ],
+  "roundsNote": "Vòng 1: cả 5 người duyệt trên TG1-01..32. Vòng 2: người đã yêu cầu sửa duyệt lại bản sửa. Vòng 3: ngôn ngữ, tâm lý, an toàn duyệt các mục còn lại. Ghi chú ở mỗi mục là tóm tắt; chi tiết trong bản ghi phiên.",
+  "items": [
+    {
+      "id": "TG1-01",
+      "keys": [
+        "title",
+        "kicker"
+      ],
+      "contentSha256": "5bb7429c0672aa9082d0144a9bd044fdb8e97b3ee98ef9d70108b69ce12bc5ea",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 1 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-02",
+      "keys": [
+        "intro"
+      ],
+      "contentSha256": "fec26d0ca6643fbb421d508b9c06479d24cc13b25a386518bb07b15757aee446",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 1 đạt."
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Không dẫn dắt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-03",
+      "keys": [
+        "how"
+      ],
+      "contentSha256": "f9babf712c08c1e614aa9dc1a26c0d1c5eb611292523fc71d26010371275badb",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 1 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-04",
+      "keys": [
+        "tier",
+        "tierSpan",
+        "backgroundStageYears",
+        "backgroundFrom",
+        "backgroundAlongside"
+      ],
+      "contentSha256": "4874798a2e2496a97cd4b34a5ce0c7aec937c25df4c58d029858d0a3a4db863a",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Vòng 1: nhãn nền nhiều năm cần ghi đúng độ dài từng giai đoạn (giai đoạn 1 dài hơn 9 năm; giai đoạn 4 không có điểm kết thúc)."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Vòng 2: cách ghi theo giai đoạn đúng phép tính Pythagoras."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-05..08",
+      "keys": [
+        "howRows"
+      ],
+      "contentSha256": "547381e97d1d839bcf6b8607c6057139b0657fab2ac66148ab7a8c5174aad431",
+      "verdict": "REVISE-APPLIED",
+      "round": 3,
+      "findings": [
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "Vòng 1–2: nhắc người đọc nhớ cả những lúc không khớp (thiên lệch xác nhận, hiệu ứng Barnum)."
+        },
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 3: TG1-05, 06, 08 đạt."
+        },
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "Vòng 3: TG1-07 (năm) còn đề xuất nhỏ; editor áp dụng nguyên văn, không chạy lại người duyệt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-09",
+      "keys": [
+        "howBars"
+      ],
+      "contentSha256": "2ba0ed555626ff6260db0af7276a23188fb4235a15a6399876ea1da8bb795700",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Vòng 1: câu về vạch vàng khó hiểu."
+        },
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 3 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-10",
+      "keys": [
+        "howAges"
+      ],
+      "contentSha256": "f6e025ded7bc53ef6957848ed5a41e24a8101f85c29ec05434d88b6e07da73cb",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Vòng 1: nói rõ giai đoạn đầu dài hơn, hai giai đoạn giữa 9 năm, giai đoạn 4 kéo dài; gọi là cách tính thường dùng."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Vòng 2 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-11",
+      "keys": [
+        "howNotFit"
+      ],
+      "contentSha256": "27bd3c27882feddcd4edae4e951fd381d430ae6d48a95518d27e598593d638a5",
+      "verdict": "REVISE-APPLIED",
+      "round": 2,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Vòng 1–2 đạt."
+        },
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 2 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true,
+      "editorNote": "Editor sửa cho thống nhất nhãn “Không khớp” sau vòng 3; không chạy lại người duyệt."
+    },
+    {
+      "id": "TG1-12",
+      "keys": [
+        "dayTouch"
+      ],
+      "contentSha256": "a66d259ce89444765890aea3e3c689a2377cd7fc7f268c67a4143d684dd843e8",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 1 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-13",
+      "keys": [
+        "monthLayer"
+      ],
+      "contentSha256": "d2d7b67ad2b6069def76896dbe79133d62327c005c2f817fd54b05d29e77ee6e",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 1 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-14",
+      "keys": [
+        "thinkLead"
+      ],
+      "contentSha256": "b6d57b3df9ab1e976bdd8f23fcbcd9b6afce6db28a91ebd62d85ccf5c60ec18e",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Câu hỏi mở, không bắt trả lời."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-15",
+      "keys": [
+        "monthsPassed"
+      ],
+      "contentSha256": "5d9410a5363d225e9268e741cc3d01d436488dc3599c6f97a964dac748200fab",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Vòng 1: nói rõ năm cá nhân đổi vào 1/1 là cách tính của Nilaza (có trường phái tính theo sinh nhật)."
+        },
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 3 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-16",
+      "keys": [
+        "yearAsk"
+      ],
+      "contentSha256": "d88c5f896316a8c1c0f61719aa5a206df084348fa72b3a1ae7eccc1a1510ef57",
+      "verdict": "REVISE-APPLIED",
+      "round": 2,
+      "findings": [
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Vòng 2: câu hỏi mở, nhắc cả lúc không khớp."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true,
+      "editorNote": "Editor chỉnh cho thống nhất với TG1-27 sau vòng 3; không chạy lại."
+    },
+    {
+      "id": "TG1-17",
+      "keys": [
+        "yearTooEarly"
+      ],
+      "contentSha256": "10451f5eb22eef8d0261d7b4a6edaeec56fd8ed8cf8195a0d4eb285ff4ecfdf2",
+      "verdict": "REVISE-APPLIED",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 2 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true,
+      "editorNote": "Editor chỉnh cho thống nhất sau vòng 3; không chạy lại."
+    },
+    {
+      "id": "TG1-18",
+      "keys": [
+        "choices"
+      ],
+      "contentSha256": "5ab0305e3fb29d0bbd1d93c3ab0ba7a2a98ee7b9a0e93534797821dea440073d",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "Vòng 1: “Chưa khớp” ngầm ý người dùng rồi sẽ thấy khớp; đổi thành “Không khớp”."
+        },
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 3 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true,
+      "ownerNote": "Nhãn đổi từ “Chưa khớp” (board đã duyệt) thành “Không khớp”; Owner cần xác nhận."
+    },
+    {
+      "id": "TG1-19",
+      "keys": [
+        "saved"
+      ],
+      "contentSha256": "fa9c2163ba8bccb4cd37882cb45bd865dcff5488db66371e69d29aa91b684dd8",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Nói rõ chỉ lưu trên máy và bản đồ không đổi."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-20",
+      "keys": [
+        "writeJournal"
+      ],
+      "contentSha256": "205a67f1d9aefc7130be9895cd897a7ce6da6387fa3ad83b50f2b6d923198e89",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "Vòng 1: câu giao diện, không có nguồn để xét."
+        },
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-21",
+      "keys": [
+        "partlyPrompt",
+        "notePlaceholder",
+        "saveNote"
+      ],
+      "contentSha256": "e88b6d621c77ac46492aa1c8839b69501ecd402bdcd057333c7dce5f7b0df829",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Vòng 1: nói rõ không bắt buộc và chỉ lưu trên máy."
+        },
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 2 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-22",
+      "keys": [
+        "notFitReply",
+        "notFitPrompt",
+        "notFitButton"
+      ],
+      "contentSha256": "f0315b7828361b00f390ae49c7b25f25f5bdd70ebf752dd5ec95d3361c09e4ac",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "Vòng 1: câu đáp không được bênh vực bài đọc."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Vòng 2 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-23",
+      "keys": [
+        "lastTime",
+        "noteHidden",
+        "showNote",
+        "hideNote",
+        "chooseAgain",
+        "clear",
+        "clearConfirm",
+        "clearYes",
+        "clearKeep"
+      ],
+      "contentSha256": "196263552edeee418909b39404fc0d3c411446c6eba9e43979827b8af6f830d8",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Vòng 1: ẩn ghi chú cũ tới khi người dùng mở; xóa phải hỏi lại."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Vòng 2 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true,
+      "ownerNote": "Hộp hỏi lại trước khi xóa."
+    },
+    {
+      "id": "TG1-24",
+      "keys": [
+        "saveError",
+        "retry"
+      ],
+      "contentSha256": "b3230dc2efa4ace1c14a3550f2d32c1b59b74f289bcb7fabe2c2d2b521b295ad",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 1 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-25",
+      "keys": [
+        "stagesKicker",
+        "stagesOriginal",
+        "stagesFrame",
+        "currentStage"
+      ],
+      "contentSha256": "d5b7c43594b7b595c31454b69b4b37f09953f2111bca2f93fb4c97a2a4e30a5f",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Vòng 1: giữ tên gốc “giai đoạn đỉnh cao” ở dòng nhỏ; khoảng tuổi chỉ gần đúng."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Vòng 2 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-26",
+      "keys": [
+        "stageFirst",
+        "stageMiddle",
+        "stageFourth"
+      ],
+      "contentSha256": "08adb03bc7b3d42c6761b0f800d0f74209814c86edb5b65bf1d0818aa1c51f0e",
+      "verdict": "REVISE-APPLIED",
+      "round": 3,
+      "findings": [
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Vòng 1–2: cách đếm năm trong giai đoạn."
+        },
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Vòng 3: số ít/số nhiều tiếng Anh; editor áp dụng, không chạy lại."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-27",
+      "keys": [
+        "stageAskFirst",
+        "stageAskLater"
+      ],
+      "contentSha256": "cad9293891a93cd8db0fedeefa32cc25c914606df7bea712d0585ce7abf10ede",
+      "verdict": "REVISE-APPLIED",
+      "round": 3,
+      "findings": [
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "Vòng 3: câu hỏi giai đoạn sau bỏ chữ dẫn dắt; editor áp dụng, không chạy lại."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-28",
+      "keys": [
+        "stageJust",
+        "stageTooEarly"
+      ],
+      "contentSha256": "1937c28b3c038e61a6b20be2f3060c30f89c64c67c85dfef825ff38ad1bcb7f9",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Vòng 2: nói rõ có thể không thấy bước chuyển nào."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Vòng 3 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-29",
+      "keys": [
+        "stageRow",
+        "stageRowAges"
+      ],
+      "contentSha256": "d069ae2c730c8113ed15353e35e410b63c4dbeacda2e51bf6ece92baee628873",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Vòng 1 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-30",
+      "keys": [
+        "challengesKicker",
+        "challengeBadge"
+      ],
+      "contentSha256": "6507fa34c00c87fb93bbf9fbb25ede223a93ac04e3798bfff5f1042e68f662f7",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "Vòng 1: không có nguồn cụ thể."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Vòng 3 đạt."
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Vòng 3 đạt nhưng ghi ý kiến khác: nhãn “Có thể đang đi cùng bạn” vẫn có thể đọc như lời khẳng định; nên theo dõi trên bản build."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true,
+      "dissent": "psychology"
+    },
+    {
+      "id": "TG1-31",
+      "keys": [
+        "footer"
+      ],
+      "contentSha256": "5f7e60c010552d16fda5d274c527253c7b30b4093000cc8c9b03f64d95e3e835",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Vòng 1: nói rõ không phải khoa học, không dự đoán."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Vòng 2 đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TG1-32",
+      "keys": [
+        "yearGeneric"
+      ],
+      "contentSha256": "938641c1742e61e01556396ec797146544e405c7a562fad55d06725f0faf238f",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Vòng 3: câu chống hiệu ứng Barnum đạt."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Đạt."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true,
+      "ownerNote": "Câu mới thêm sau hội đồng khách hàng."
+    },
+    {
+      "id": "NEW-unreviewed",
+      "keys": [
+        "noteSaved",
+        "noteSaveError",
+        "justStarted",
+        "choicesGroup",
+        "monthsBarLabel",
+        "stageBarLabel",
+        "journalButton",
+        "dayHead",
+        "monthHead",
+        "yearHead",
+        "stageHead",
+        "challengeHead",
+        "challengeRow",
+        "challengeRowAges"
+      ],
+      "contentSha256": "9394f04dfa93b974d485507bef1d50637db07d62bcbae08280582cb320514779",
+      "verdict": "NOT-REVIEWED",
+      "round": 0,
+      "findings": [],
+      "proposedFix": null,
+      "ownerSpotCheck": true,
+      "editorNote": "Câu giao diện và tiêu đề định dạng thêm khi viết mã (báo đã lưu ghi chú, lỗi lưu ghi chú, nhãn trợ năng của thanh tiến độ, nút Nhật ký, tiêu đề khối). Lấy theo chữ trên board nơi có; chưa qua người duyệt."
+    }
+  ],
+  "held": {
+    "id": "PY-1..9",
+    "what": "Viết lại câu “nghiêng về” của 9 năm cá nhân trong packages/content/data/numerology-blocks.json",
+    "reason": "Owner duyệt numerology-blocks.json ngày 25/11 với ghi chú mọi sửa sau phải duyệt lại; bản sao phía máy chủ supabase/functions/_shared/numerology-blocks.ts phải đổi theo, cần deploy Edge Function. Làm lô riêng.",
+    "status": "held"
+  },
+  "summary": {
+    "pass": 23,
+    "reviseApplied": 6,
+    "block": 0,
+    "unsure": 0,
+    "notReviewed": 1
+  },
+  "notVerified": [
+    "Không có chuyên gia người thật (thần số học, tâm lý); toàn bộ là người duyệt AI.",
+    "Các mục REVISE-APPLIED là chữ editor áp dụng sau vòng cuối, chưa chạy lại người duyệt.",
+    "Nhóm NEW-unreviewed chưa qua người duyệt.",
+    "Chưa xem chữ trên điện thoại thật (cỡ chữ lớn, TalkBack)."
+  ],
+  "ownerDecision": {
+    "status": "owner-approved",
+    "date": "2026-11-30",
+    "note": "Owner (chat 30/11/2026): “Duyệt nội dung chữ TG1, gồm cả nhãn “Không khớp”.” Áp cho toàn bộ chữ trong tg1.ts ở dataFileSha256 này, gồm nhóm REVISE-APPLIED và NEW-unreviewed. Sửa sau này phải duyệt lại."
+  }
+}

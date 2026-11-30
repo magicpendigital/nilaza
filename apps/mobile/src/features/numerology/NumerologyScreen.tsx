@@ -374,10 +374,11 @@ function Result({ map, name, language, onShare, onAddName, onCompared, onRequest
       <Text style={s.hint}>{notes.label}</Text>
       </>) : null}
 
-      {section === "time" ? <NumerologyTime map={map} language={language} /> : null}
+      {section === "time" ? <NumerologyTime map={map} language={language} storage={reportStorage} onWriteJournal={onWriteJournal} /> : null}
       {section === "compat" ? <NumerologyCompat map={map} language={language} onCompared={onCompared} /> : null}
 
-      <View style={s.section}>
+      {/* TG1: the time tab has its own journal button and footer (board tg1-Main). */}
+      {section !== "time" ? <View style={s.section}>
         {onShare ? (
           <Pressable accessibilityRole="button" onPress={onShare} style={s.primary}>
             <Text style={s.primaryText}>{vi ? "Chia sẻ thẻ" : "Share card"}</Text>
@@ -395,7 +396,7 @@ function Result({ map, name, language, onShare, onAddName, onCompared, onRequest
             ? "Thần số học là một khung truyền thống để tự phản chiếu, không phải khoa học và không dự đoán tương lai."
             : "Numerology is a traditional frame for self-reflection, not science and not a forecast."}
         </Text>
-      </View>
+      </View> : null}
     </View>
   );
 }

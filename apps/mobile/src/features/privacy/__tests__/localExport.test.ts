@@ -58,3 +58,10 @@ test("includes the saved Number Map report (kept on this device only)", async ()
   const json = await buildLocalExport({ userId: "qa", active: () => true, read: read as any, journalSnapshot: journal });
   expect(JSON.parse(json).data.numerologyReport).toEqual(saved);
 });
+
+test("includes the Nhịp thời gian fit choices and notes (kept on this device only)", async () => {
+  const saved = { schemaVersion: 1, howSeen: true, entries: { year: { scope: "year", cycleKey: "2026-1", choice: "partly", note: "Ghi chú thử.", savedAt: "2026-11-30T08:00:00.000Z" } } };
+  const read = jest.fn(async (key: string) => key === "nilaza.numerology.timeFit.v1" ? saved : null);
+  const json = await buildLocalExport({ userId: "qa", active: () => true, read: read as any, journalSnapshot: journal });
+  expect(JSON.parse(json).data.numerologyTimeFit).toEqual(saved);
+});

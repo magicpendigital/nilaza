@@ -3,6 +3,7 @@ import { journalDraftStorageKey, readJournalDraft } from "../journal/journalDraf
 import { feedbackStorageKey, readFeedbackQueue } from "../feedback/feedbackQueue";
 import { bookQuoteSavedStorageKey } from "../bookQuote/savedQuotes";
 import { numerologyReportStorageKey } from "../numerology/reportStore";
+import { numerologyTimeFitStorageKey } from "../numerology/timeFit";
 
 const sources = {
   profile: "nilaza.profile", birthProfile: "nilaza.birthProfile", journal: journalStateKey,
@@ -15,7 +16,9 @@ const sources = {
   learnedTarotCards: "nilaza.learnedTarotCards.v1", dailyReminder: "nilaza.dailyReminder.v1",
   bookQuotesSaved: bookQuoteSavedStorageKey,
   // 2026-11-28: the Number Map report is saved on this device only, so Export data is its only copy outside the app.
-  numerologyReport: numerologyReportStorageKey
+  numerologyReport: numerologyReportStorageKey,
+  // 2026-11-30 (TG1): "does it fit" choices and notes for the personal year and current stage, device only.
+  numerologyTimeFit: numerologyTimeFitStorageKey
 } as const;
 const secretKey = /authorization|password|secret|token|api.?key|service.?role|credential|device.?push|grant/i;
 function exportValue(value: unknown, depth = 0): unknown {

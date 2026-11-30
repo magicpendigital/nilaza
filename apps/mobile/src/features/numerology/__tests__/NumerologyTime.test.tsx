@@ -1,0 +1,198 @@
+import React from "react";
+import { act, fireEvent, render, waitFor } from "@testing-library/react-native";
+import { buildNumerologyMap } from "../calc";
+import { NumerologyTime } from "../NumerologyTime";
+import { tg1Copy } from "../copy/tg1";
+import { numerologyTimeFitStorageKey, readTimeFit, timeFitNoteMax } from "../timeFit";
+
+// TG1 "Nhịp thời gian": boards tg1-Main and tg1-States (Owner design approval 30/11/2026).
+
+const map = buildNumerologyMap("2000-03-15")!;
+const nov = { year: 2026, month: 11, day: 23 };
+
+function makeStorage(initial: Record<string, unknown> = {}) {
+  const data: Record<string, unknown> = { ...initial };
+  const box = { data, fail: false } as { data: Record<string, unknown>; fail: boolean; loadJson: any; saveJson: any };
+  box.loadJson = jest.fn(async (key: string, fallback: unknown) => (key in data ? data[key] : fallback));
+  box.saveJson = jest.fn(async (key: string, value: unknown) => {
+    if (box.fail) throw new Error("disk full");
+    data[key] = value;
+  });
+  return box;
+}
+
+const vi = tg1Copy("vi");
+
+async function renderTime(props: Partial<React.ComponentProps<typeof NumerologyTime>> = {}) {
+  const screen = render(<NumerologyTime map={map} language="vi" today={nov} {...props} />);
+  await act(async () => { await Promise.resolve(); });
+  return screen;
+}
+
+describe("TG1 layout", () => {
+  test("labels each block by span, keeps the order day, month, year, background, and shows the explainer on a first visit", async () => {
+    const storage = makeStorage();
+    const screen = await renderTime({ storage });
+    expect(screen.getByText(vi.title)).toBeTruthy();
+    expect(screen.getAllByLabelText("HÔM NAY · 1 ngày").length).toBeGreaterThan(0); // explainer row + day card
+    expect(screen.getByText("Ngày cá nhân 8 · 23/11")).toBeTruthy();
+    expect(screen.getByText("Tháng cá nhân 3 · tháng 11")).toBeTruthy();
+    expect(screen.getByText("Năm cá nhân 1 · 2026 · Năm gieo hạt")).toBeTruthy();
+    expect(screen.getByText(vi.yearGeneric(1))).toBeTruthy();
+    expect(screen.getByText(vi.monthsPassed(10))).toBeTruthy();
+    expect(screen.getByText("Bạn 26 tuổi, đã đi khoảng 26 năm trong giai đoạn này. Theo cách tính, giai đoạn kế tiếp bắt đầu quanh tuổi 35.")).toBeTruthy();
+    expect(screen.getAllByLabelText("NỀN NHIỀU NĂM · giai đoạn này 34 năm").length).toBeGreaterThan(0); // stages chip
+    expect(screen.getByTestId("time-how-body")).toBeTruthy();
+    expect(screen.getByText(vi.footer)).toBeTruthy();
+    // Opening the explainer once is remembered on this device.
+    await waitFor(() => expect(readTimeFit(storage.data[numerologyTimeFitStorageKey]).howSeen).toBe(true));
+  });
+
+  test("the explainer is collapsed on later visits and opens in place", async () => {
+    const storage = makeStorage({ [numerologyTimeFitStorageKey]: { schemaVersion: 1, howSeen: true, entries: {} } });
+    const screen = await renderTime({ storage });
+    expect(screen.queryByTestId("time-how-body")).toBeNull();
+    fireEvent.press(screen.getByTestId("time-how"));
+    expect(screen.getByTestId("time-how-body")).toBeTruthy();
+  });
+
+  test("days and months never ask; a guest gets no fit question at all", async () => {
+    const screen = await renderTime();
+    expect(screen.queryByTestId("fit-year")).toBeNull();
+    expect(screen.queryByTestId("fit-stage")).toBeNull();
+    expect(screen.getByTestId("personal-day")).toBeTruthy();
+  });
+
+  test("in January and February the year question waits", async () => {
+    const screen = await renderTime({ storage: makeStorage(), today: { year: 2027, month: 2, day: 10 } });
+    expect(screen.getByTestId("fit-year-too-early")).toBeTruthy();
+    expect(screen.queryByTestId("fit-year")).toBeNull();
+    expect(screen.getByTestId("fit-stage")).toBeTruthy();
+  });
+
+  test("other stages and challenges are rows that open in place", async () => {
+    const screen = await renderTime({ storage: makeStorage() });
+    expect(screen.getByText("Khoảng tuổi 35–43 · từ khoảng năm 2035")).toBeTruthy();
+    expect(screen.getByText("Thử thách 1 · số 3 · khoảng tuổi 0–34")).toBeTruthy();
+    expect(screen.getByText(vi.challengeBadge)).toBeTruthy();
+    fireEvent.press(screen.getByLabelText("Giai đoạn 2 · số 8. Khoảng tuổi 35–43 · từ khoảng năm 2035"));
+    expect(screen.getByTestId("pinnacle-2").props.children).toBeTruthy();
+  });
+
+  test("a stage that just began does not ask yet; a middle stage counts year k of 9", async () => {
+    const just = await renderTime({ storage: makeStorage(), today: { year: 2035, month: 4, day: 1 } });
+    expect(just.getByText(vi.justStarted)).toBeTruthy();
+    expect(just.getByTestId("fit-stage-too-early")).toBeTruthy();
+    expect(just.queryByTestId("fit-stage")).toBeNull();
+    just.unmount();
+    const mid = await renderTime({ storage: makeStorage(), today: { year: 2038, month: 6, day: 1 } });
+    expect(mid.getByText("Bạn 38 tuổi, đang ở năm thứ 4 trong 9 năm của giai đoạn này.")).toBeTruthy();
+    expect(mid.getByText(vi.stageAskLater)).toBeTruthy();
+  });
+
+  test("English uses year or years correctly", async () => {
+    const screen = await renderTime({ language: "en", storage: makeStorage(), today: { year: 2054, month: 6, day: 1 } });
+    expect(screen.getByText("You are 54, in the fourth stage, which runs from age 53 onward; you are about 1 year into it.")).toBeTruthy();
+  });
+});
+
+describe("TG1 fit choice (device only)", () => {
+  test("no button is preselected; Khớp saves at once with the date and offers the Journal", async () => {
+    const storage = makeStorage();
+    const onWriteJournal = jest.fn();
+    const screen = await renderTime({ storage, onWriteJournal });
+    for (const choice of ["fits", "partly", "notFit"]) {
+      expect(screen.getByTestId(`fit-year-${choice}`).props.accessibilityState).toMatchObject({ selected: false });
+    }
+    await act(async () => { fireEvent.press(screen.getByTestId("fit-year-fits")); });
+    expect(screen.getByTestId("fit-year-fits").props.accessibilityState).toMatchObject({ selected: true });
+    expect(screen.getByTestId("fit-year-saved").props.children).toContain("Đã ghi “Khớp”");
+    const saved = readTimeFit(storage.data[numerologyTimeFitStorageKey]);
+    expect(saved.entries.year).toMatchObject({ scope: "year", cycleKey: "2026-1", choice: "fits" });
+    fireEvent.press(screen.getByTestId("fit-year-journal"));
+    expect(onWriteJournal).toHaveBeenCalledWith(vi.yearAsk(10));
+  });
+
+  test("Một phần opens an optional note; the note is saved on the device and capped", async () => {
+    const storage = makeStorage();
+    const screen = await renderTime({ storage });
+    await act(async () => { fireEvent.press(screen.getByTestId("fit-stage-partly")); });
+    fireEvent.changeText(screen.getByTestId("fit-stage-note"), "Phần đầu khớp.");
+    await act(async () => { fireEvent.press(screen.getByTestId("fit-stage-note-save")); });
+    expect(screen.getByTestId("fit-stage-note-saved")).toBeTruthy();
+    expect(readTimeFit(storage.data[numerologyTimeFitStorageKey]).entries.stage).toMatchObject({ choice: "partly", note: "Phần đầu khớp.", cycleKey: "1-9-0" });
+    expect(screen.getByTestId("fit-stage-note").props.maxLength).toBe(timeFitNoteMax);
+  });
+
+  test("Không khớp answers without defending the reading and only opens a note on request", async () => {
+    const screen = await renderTime({ storage: makeStorage() });
+    await act(async () => { fireEvent.press(screen.getByTestId("fit-year-notFit")); });
+    expect(screen.getByText(vi.notFitReply)).toBeTruthy();
+    expect(screen.queryByTestId("fit-year-note")).toBeNull();
+    fireEvent.press(screen.getByTestId("fit-year-note-open"));
+    expect(screen.getByTestId("fit-year-note")).toBeTruthy();
+  });
+
+  test("return visit: last choice with date, note hidden until asked, choose again, clear after confirm", async () => {
+    const storage = makeStorage({ [numerologyTimeFitStorageKey]: { schemaVersion: 1, howSeen: true, entries: {
+      stage: { scope: "stage", cycleKey: "1-9-0", choice: "notFit", note: "Ghi chú riêng.", savedAt: "2026-11-29T08:00:00.000Z" }
+    } } });
+    const screen = await renderTime({ storage });
+    expect(screen.getByTestId("fit-stage-last").props.children).toBe("Lần trước bạn ghi “Không khớp” · 29/11/2026");
+    expect(screen.queryByText("Ghi chú riêng.")).toBeNull();
+    fireEvent.press(screen.getByTestId("fit-stage-toggle-note"));
+    expect(screen.getByText("Ghi chú riêng.")).toBeTruthy();
+    fireEvent.press(screen.getByTestId("fit-stage-clear"));
+    expect(screen.getByText(vi.clearConfirm)).toBeTruthy();
+    fireEvent.press(screen.getByTestId("fit-stage-clear-keep"));
+    expect(readTimeFit(storage.data[numerologyTimeFitStorageKey]).entries.stage).toBeTruthy();
+    fireEvent.press(screen.getByTestId("fit-stage-clear"));
+    await act(async () => { fireEvent.press(screen.getByTestId("fit-stage-clear-yes")); });
+    expect(readTimeFit(storage.data[numerologyTimeFitStorageKey]).entries.stage).toBeUndefined();
+    expect(screen.getByTestId("fit-stage-notFit").props.accessibilityState).toMatchObject({ selected: false });
+  });
+
+  test("Chọn lại shows the three buttons with the saved one pressed", async () => {
+    const storage = makeStorage({ [numerologyTimeFitStorageKey]: { schemaVersion: 1, howSeen: true, entries: {
+      year: { scope: "year", cycleKey: "2026-1", choice: "fits", savedAt: "2026-11-29T08:00:00.000Z" }
+    } } });
+    const screen = await renderTime({ storage });
+    fireEvent.press(screen.getByTestId("fit-year-again"));
+    expect(screen.getByTestId("fit-year-fits").props.accessibilityState).toMatchObject({ selected: true });
+  });
+
+  test("a choice from last year is not shown as this year's", async () => {
+    const storage = makeStorage({ [numerologyTimeFitStorageKey]: { schemaVersion: 1, howSeen: true, entries: {
+      year: { scope: "year", cycleKey: "2025-9", choice: "fits", savedAt: "2025-11-29T08:00:00.000Z" }
+    } } });
+    const screen = await renderTime({ storage });
+    expect(screen.queryByTestId("fit-year-last")).toBeNull();
+    expect(screen.getByTestId("fit-year-fits").props.accessibilityState).toMatchObject({ selected: false });
+  });
+
+  test("save error: nothing looks chosen, the message names the choice, and Thử lưu lại works", async () => {
+    const storage = makeStorage({ [numerologyTimeFitStorageKey]: { schemaVersion: 1, howSeen: true, entries: {} } });
+    const screen = await renderTime({ storage });
+    storage.fail = true;
+    await act(async () => { fireEvent.press(screen.getByTestId("fit-year-fits")); });
+    expect(screen.getByTestId("fit-year-error").props.children).toBe(vi.saveError("Khớp"));
+    expect(screen.getByTestId("fit-year-fits").props.accessibilityState).toMatchObject({ selected: false });
+    storage.fail = false;
+    await act(async () => { fireEvent.press(screen.getByTestId("fit-year-retry")); });
+    expect(screen.queryByTestId("fit-year-error")).toBeNull();
+    expect(screen.getByTestId("fit-year-saved")).toBeTruthy();
+  });
+});
+
+describe("readTimeFit", () => {
+  test("drops unknown shapes, bad choices and caps notes", () => {
+    expect(readTimeFit(null).entries).toEqual({});
+    expect(readTimeFit({ schemaVersion: 2 }).entries).toEqual({});
+    const state = readTimeFit({ schemaVersion: 1, howSeen: true, entries: {
+      year: { scope: "year", cycleKey: "2026-1", choice: "maybe", savedAt: "2026-11-29T08:00:00.000Z" },
+      stage: { scope: "stage", cycleKey: "1-9-0", choice: "partly", note: "x".repeat(5000), savedAt: "2026-11-29T08:00:00.000Z" }
+    } });
+    expect(state.entries.year).toBeUndefined();
+    expect(state.entries.stage?.note).toHaveLength(timeFitNoteMax);
+  });
+});
