@@ -44,10 +44,10 @@ test("digits and all eight arrows have text; Vietnamese keeps its accents", () =
   expect(blocks.arrows["1-2-3"].label.vi).toBe("Kế hoạch");
 });
 
-test("the store is approved by a named reviewer (Owner, 25/11/2026)", () => {
+test("the store is approved by a named reviewer (Owner, 25/11/2026; personal-year leans re-approved 30/11/2026)", () => {
   expect(blocks.review.status).toBe("approved");
   expect(blocks.review.reviewer).toBe("Owner");
-  expect(blocks.review.reviewedAt).toBe("2026-11-25");
+  expect(blocks.review.reviewedAt).toBe("2026-11-30");
   expect(numerologyContentReviewed).toBe(true);
 });
 

@@ -3,8 +3,8 @@
   "review": {
     "status": "approved",
     "reviewer": "Owner",
-    "reviewedAt": "2026-11-25",
-    "note": "AI-drafted, then read and approved by the Owner on 25/11/2026 for the app and the private-message AI. Not reviewed by an external numerology expert. Any later edit needs a new Owner review."
+    "reviewedAt": "2026-11-30",
+    "note": "AI-drafted, then read and approved by the Owner on 25/11/2026 for the app and the private-message AI. Personal-year leans (9 sentences) rewritten after the TG1 content review and re-approved by the Owner on 30/11/2026. Not reviewed by an external numerology expert. Any later edit needs a new Owner review."
   },
   "kinds": {
     "lifePath": {
@@ -206,47 +206,47 @@
       "frame": { "vi": "Năm cá nhân đổi vào ngày 1 tháng 1, không đổi theo sinh nhật. Đây là mô tả một năm có thể nghiêng về điều gì, chứ không dự đoán chuyện xảy ra.", "en": "The personal year changes on 1 January, not on your birthday. It describes what a year may lean toward, not a forecast of events." },
       "1": {
         "title": { "vi": "Năm gieo hạt", "en": "A year of planting" },
-        "leans": { "vi": "Năm này có thể nghiêng về việc bắt đầu một hướng mới do chính bạn đặt điểm xuất phát. Bạn thường thấy sốt ruột với những điều cũ đã hết sức sống.", "en": "This year may lean toward starting a new direction from a point you set yourself. You often grow impatient with old things that have lost their life." },
+        "leans": { "vi": "Năm này có thể nghiêng về việc bắt đầu một hướng mới mà chính bạn là người mở đầu.", "en": "This year may lean toward starting a new direction from a point you set yourself." },
         "question": { "vi": "Điều gì bạn muốn là người đầu tiên bắt đầu trong năm nay?", "en": "What would you like to be the first to begin this year?" }
       },
       "2": {
         "title": { "vi": "Năm đi chậm cùng nhau", "en": "A year of going slowly together" },
-        "leans": { "vi": "Năm này có thể nghiêng về sự chờ đợi, lắng nghe và những việc cần hai người cùng nhích. Bạn thường nhận ra nhịp nhanh không còn khớp với mình.", "en": "This year may lean toward waiting, listening and things that need two people moving together. You often notice that a fast pace no longer fits you." },
+        "leans": { "vi": "Năm này có thể nghiêng về sự chờ đợi, lắng nghe và những việc cần hai người cùng nhích.", "en": "This year may lean toward waiting, listening and things that need two people moving together." },
         "question": { "vi": "Việc nào đang cần thêm thời gian chín thay vì thêm sức đẩy?", "en": "Which matter needs more time to ripen rather than more push?" }
       },
       "3": {
         "title": { "vi": "Năm bày tỏ", "en": "A year of expression" },
-        "leans": { "vi": "Năm này có thể nghiêng về việc nói ra, tạo ra và gặp gỡ nhiều hơn. Bạn thường thấy mình muốn được nhìn thấy, đôi khi rải sức ra quá nhiều hướng.", "en": "This year may lean toward speaking, making and meeting more. You often find yourself wanting to be seen, and sometimes spread your energy across too many directions." },
+        "leans": { "vi": "Năm này có thể nghiêng về việc nói ra, tạo ra và gặp gỡ nhiều hơn.", "en": "This year may lean toward speaking, making and meeting more." },
         "question": { "vi": "Điều gì trong bạn đang muốn được nói ra hoặc làm ra?", "en": "What in you is waiting to be said or made?" }
       },
       "4": {
         "title": { "vi": "Năm dựng nền", "en": "A year of laying foundations" },
-        "leans": { "vi": "Năm này có thể nghiêng về việc sắp xếp, lặp lại và dựng một nền chắc từng bước nhỏ. Bạn thường thấy nhẹ lòng khi mọi thứ có trật tự, đôi khi cũng thấy mình bị bó chặt.", "en": "This year may lean toward arranging, repeating and building a solid base in small steps. You often feel at ease when things have order, and sometimes feel hemmed in." },
+        "leans": { "vi": "Năm này có thể nghiêng về việc sắp xếp, lặp lại và dựng một nền chắc từng bước nhỏ.", "en": "This year may lean toward arranging, repeating and building a solid base in small steps." },
         "question": { "vi": "Bạn muốn nền móng nào đứng vững sau một năm kiên nhẫn?", "en": "Which foundation would you like to see standing after a patient year?" }
       },
       "5": {
         "title": { "vi": "Năm đổi hướng", "en": "A year of changing course" },
-        "leans": { "vi": "Năm này có thể nghiêng về sự thay đổi, chuyến đi và những điều bất ngờ làm bạn mở rộng. Bạn thường thấy hứng khởi với cái mới, đôi khi thiếu chỗ bám để nghỉ.", "en": "This year may lean toward change, movement and surprises that stretch you. You often feel drawn to the new, and sometimes lack a place to rest." },
+        "leans": { "vi": "Năm này có thể nghiêng về sự thay đổi, chuyến đi và những điều bất ngờ mở rộng tầm nhìn của bạn.", "en": "This year may lean toward change, travel and surprises that stretch you." },
         "question": { "vi": "Điều cũ nào bạn đã sẵn sàng buông để đón điều mới?", "en": "Which old thing are you ready to release to make room for something new?" }
       },
       "6": {
         "title": { "vi": "Năm gắn bó", "en": "A year of belonging" },
-        "leans": { "vi": "Năm này có thể nghiêng về tổ ấm, trách nhiệm với người thân và những việc chăm sóc lâu dài. Bạn thường thấy ấm áp khi được cần đến, đôi khi gánh phần của người khác.", "en": "This year may lean toward home, duties to those close to you and long-term care. You often feel warm when you are needed, and sometimes carry what belongs to others." },
+        "leans": { "vi": "Năm này có thể nghiêng về tổ ấm, trách nhiệm với người thân và những việc chăm sóc lâu dài.", "en": "This year may lean toward home, duties to those close to you and long-term care." },
         "question": { "vi": "Phần chăm sóc nào bạn dành cho chính mình trong năm nay?", "en": "What share of care do you set aside for yourself this year?" }
       },
       "7": {
         "title": { "vi": "Năm nhìn vào trong", "en": "A year of looking inward" },
-        "leans": { "vi": "Năm này có thể nghiêng về việc học sâu, ở một mình và đặt lại câu hỏi về điều mình tin. Bạn thường thấy cần khoảng lặng, đôi khi rút xa hơn mức mình muốn.", "en": "This year may lean toward deep study, solitude and questioning what you believe. You often need quiet, and sometimes withdraw further than you intend." },
+        "leans": { "vi": "Năm này có thể nghiêng về việc học hỏi chuyên sâu, ở một mình và đặt lại câu hỏi về điều mình tin.", "en": "This year may lean toward deep study, solitude and questioning what you believe." },
         "question": { "vi": "Câu hỏi nào bạn muốn ngồi với đủ lâu để nghe được câu trả lời?", "en": "Which question would you like to sit with long enough to hear an answer?" }
       },
       "8": {
         "title": { "vi": "Năm dốc sức", "en": "A year of committed effort" },
-        "leans": { "vi": "Năm này có thể nghiêng về việc gánh việc lớn, nhận quyền quyết định và nhìn kết quả của nỗ lực. Bạn thường thấy mình đòi hỏi cao, đôi khi quên dừng để thở.", "en": "This year may lean toward taking on big tasks, holding decisions and seeing what effort produces. You often ask a lot of yourself, and sometimes forget to stop and breathe." },
+        "leans": { "vi": "Năm này có thể nghiêng về việc đảm nhận việc lớn, là người quyết định và nhìn kết quả của nỗ lực.", "en": "This year may lean toward taking on big tasks, being the one who decides and seeing what effort produces." },
         "question": { "vi": "Bạn muốn nỗ lực của mình để lại điều gì ngoài kết quả?", "en": "What would you like your effort to leave behind besides results?" }
       },
       "9": {
         "title": { "vi": "Năm khép lại", "en": "A year of closing" },
-        "leans": { "vi": "Năm này có thể nghiêng về việc khép một chương, dọn bớt và buông những gì đã xong. Bạn thường thấy lòng rộng hơn, đôi khi vướng lại ở điều đáng ra đã được cất đi.", "en": "This year may lean toward closing a chapter, clearing out and releasing what is done. You often feel more spacious, and sometimes linger over what could already be put away." },
+        "leans": { "vi": "Năm này có thể nghiêng về việc khép một chương, dọn bớt và buông những gì đã xong.", "en": "This year may lean toward closing a chapter, clearing out and releasing what is done." },
         "question": { "vi": "Điều gì đã xong mà bạn vẫn đang giữ trong tay?", "en": "What is already finished that you are still holding?" }
       }
     },

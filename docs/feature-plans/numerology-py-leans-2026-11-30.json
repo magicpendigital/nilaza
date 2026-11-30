@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "taskId": "numerology-py-leans-2026-11-30",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Content (Bản đồ số, năm cá nhân) plus Edge Function redeploy.",
+  "goal": "Replace the 9 personal-year 'leans' sentences in numerology-blocks.json with the one-sentence versions reviewed in the TG1 content review and approved by the Owner on 30/11/2026, then redeploy ai-numerology-message and ai-numerology-report, which bundle this JSON.",
+  "successCriteria": [
+    "personalYear['1'..'9'].leans vi/en equal the approved text exactly; titles and questions unchanged (PY-9 question unchanged).",
+    "review block notes the Owner re-approval of 30/11/2026.",
+    "tsc, mobile tests, validate:data, Deno tests for _shared/numerology-*, validate:backend pass.",
+    "After merge, both functions redeployed from origin/main, ACTIVE with verify_jwt true, unauthenticated POST returns 401; rollout receipt written."
+  ],
+  "writeScope": [
+    "packages/content/data/numerology-blocks.json",
+    "apps/mobile/src/features/numerology/__tests__/content.test.ts",
+    "docs/content-reviews/tg1-time-horizon-2026-11-30.json",
+    "docs/release/singapore-edge-functions-2026-11-09/numerology-py-leans-rollout-2026-11-30.json",
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js"
+  ],
+  "untouchedSurfaces": [
+    "Mobile UI code (text comes from the JSON).",
+    "Admin: no screen or config change.",
+    "Database: no SQL.",
+    "Other numerology blocks (numbers, months, days, pinnacles, challenges)."
+  ],
+  "impact": {
+    "entryPoint": "Bản đồ số > Nhịp thời gian (khối Năm) and the AI private message / full report that quote the personal-year block.",
+    "dataWrite": "Bundled content only; no user data.",
+    "backendContract": "No shape change; same keys, shorter text. The two Edge Functions import the JSON at build time, so they need a redeploy for the server to send the new wording.",
+    "adminVisibility": "Workflow catalog fingerprint for numerology-blocks.json refreshed (text only, flow unchanged); a push to main still deploys Admin staging.",
+    "privacySafety": "Shorter, generic sentences; drops the second 'Bạn thường…' sentence that read as a personal claim (TG1-32 already shows a generic notice).",
+    "observability": "Function list status and a 401 probe after deploy.",
+    "rollback": "Revert the commit and redeploy both functions from the previous main."
+  },
+  "canonicalContracts": [
+    "packages/content/data/numerology-blocks.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing for content and backend work."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules for agents, approvals and delivery."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Feature record and preflight rules."
+    },
+    {
+      "path": "packages/content/data/numerology-blocks.json",
+      "sha256": "aec83886525e680a2b8101790b57859ed89a154463038de0ae5a6bf07f8c1105",
+      "reason": "The data file whose personalYear leans change."
+    },
+    {
+      "path": "supabase/functions/_shared/numerology-blocks.ts",
+      "sha256": "afa58748e822b7b27a0fa94d639f154324f696bf5d70008c07ed2973ce71b059",
+      "reason": "Server module that imports the JSON; reason the Edge Functions must be redeployed."
+    },
+    {
+      "path": "supabase/functions/ai-numerology-message/handler.ts",
+      "sha256": "6f27c82c6a8545618fc7ca5558ff873617b1d47d8bf76a48084ab209e3ddeb52",
+      "reason": "Imports the blocks; redeploy target."
+    },
+    {
+      "path": "supabase/functions/ai-numerology-report/handler.ts",
+      "sha256": "17151ec2636f15b0bf383c7e535887858f08cdc8c4d9e53402c9f2f1a72318a8",
+      "reason": "Imports the blocks; redeploy target."
+    },
+    {
+      "path": "docs/content-reviews/tg1-time-horizon-2026-11-30.json",
+      "sha256": "685f7f3f43bb2749753d6280ecc60b31d13dadb282c4af40a83518f6b39ab640",
+      "reason": "Review record that held the PY lot."
+    },
+    {
+      "path": "scripts/validate-data.mjs",
+      "sha256": "b38792587eb82efa2989de8f63e830709e66f93048ab8c9ebd4cdb6dde821705",
+      "reason": "Checks every personalYear title, leans and question."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "The PY lot went through the TG1 review rounds; this record applies the approved result."
+    },
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Owner approval boundary followed: content and deploy approved separately on 30/11."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API change."
+  },
+  "externalSourceReview": [],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Text-only change in a data file; no layout or flow change."
+  },
+  "securityReview": {
+    "authzRls": "Unchanged: both functions keep verify_jwt true.",
+    "sensitiveData": "None in this change.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "No new user or network input is read.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration. Edge Function redeploy approved by the Owner on 30/11/2026 for exactly these 9 sentences.",
+    "stopCondition": "Stop if the deployed bundle would include any other uncommitted or unapproved content change.",
+    "unresolvedHighRisks": []
+  },
+  "validationCommands": [
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "npm run validate:backend",
+    "npx --yes deno@2 test supabase/functions/_shared/",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở Bản đồ số > Nhịp thời gian: khối Năm cá nhân chỉ còn một câu 'Năm này có thể nghiêng về…'.",
+  "residualRisk": "Low: text-only. Reviewers were AI only; no human numerology expert.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "edgeFunctionDeploy": [
+      "ai-numerology-message",
+      "ai-numerology-report"
+    ]
+  },
+  "note": "Owner 30/11/2026: 'Duyệt lô câu \"nghiêng về\" kèm deploy Edge Function.' và 'Duyệt câu nghiêng về và duyệt deploy áp cho 9 câu đã chốt.'",
+  "workingTreeReview": {
+    "paths": [
+      "docs/content-reviews/tg1-time-horizon-2026-11-30.json"
+    ],
+    "note": "The held-lot status in the TG1 review record was updated in the same edit as the data file; reviewed: only held.status and held.ownerDecision changed."
+  }
+}
