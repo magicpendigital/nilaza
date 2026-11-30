@@ -78,7 +78,7 @@
     },
     {
       "path": "apps/mobile/src/features/numerology/NumerologyTime.tsx",
-      "sha256": "08b8d4f24d470a0f0f40b34cc53d995f393bb41d38cebbe72f75df44e954132e",
+      "sha256": "bb0b06829b394e86379fd718464a30e4893e6c54a554470bcdfea497b43d6c10",
       "reason": "Current 'Nhịp thời gian' screen the prototype redesigns."
     },
     {
@@ -93,12 +93,12 @@
     },
     {
       "path": "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
-      "sha256": "8b9eb1ba0cc67f1c54f223f754da34a4d04f70415e84736b136770f5437a23f9",
+      "sha256": "cbda477f55adbc1b0d3ed4c1beb128f5599bf49f09d8fdc7b272fa0ce87291fb",
       "reason": "Wires NumerologyTime (storage, journal) and the shared footer the time tab replaces."
     },
     {
       "path": "apps/mobile/src/features/privacy/localExport.ts",
-      "sha256": "972380b85f43fc7fe1e06ed593649c342d31e01e64b19f2fa4565c4b887cd3b9",
+      "sha256": "e5e8b1fa9a6798e747cb5d0a956883296cf1b8a527affc89e32bf710093bf1fc",
       "reason": "Local export sources; the new key is added."
     },
     {
