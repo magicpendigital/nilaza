@@ -15,7 +15,8 @@
     "apps/mobile/src/features/numerology/__tests__/content.test.ts",
     "docs/content-reviews/tg1-time-horizon-2026-11-30.json",
     "docs/release/singapore-edge-functions-2026-11-09/numerology-py-leans-rollout-2026-11-30.json",
-    "PLAN.md"
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js"
   ],
   "untouchedSurfaces": [
     "Mobile UI code (text comes from the JSON).",
@@ -27,7 +28,7 @@
     "entryPoint": "Bản đồ số > Nhịp thời gian (khối Năm) and the AI private message / full report that quote the personal-year block.",
     "dataWrite": "Bundled content only; no user data.",
     "backendContract": "No shape change; same keys, shorter text. The two Edge Functions import the JSON at build time, so they need a redeploy for the server to send the new wording.",
-    "adminVisibility": "None; a push to main still deploys Admin staging.",
+    "adminVisibility": "Workflow catalog fingerprint for numerology-blocks.json refreshed (text only, flow unchanged); a push to main still deploys Admin staging.",
     "privacySafety": "Shorter, generic sentences; drops the second 'Bạn thường…' sentence that read as a personal claim (TG1-32 already shows a generic notice).",
     "observability": "Function list status and a 401 probe after deploy.",
     "rollback": "Revert the commit and redeploy both functions from the previous main."
