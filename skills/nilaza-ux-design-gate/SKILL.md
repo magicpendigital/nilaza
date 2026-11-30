@@ -32,6 +32,7 @@ Fill [references/ux-analysis-template.md](references/ux-analysis-template.md). I
 ## Step 4 - Prototype on a Claude Artifact
 
 - Build on the Nilaza Design System artifact (the registry's `designSystem.url`; read it first). Do not invent colours, radii or components: follow [references/design-system-rules.md](references/design-system-rules.md).
+- **Extend, do not scatter (Owner rule 2026-11-29):** when the registry already has a design canvas for this area (for example the Nilaza Tarot & Astrology canvas), add a new page to that canvas, named for the batch and date, and install the Design System there. Never edit or remove existing artboards. Create a new artifact only when no canvas covers the area, and register it.
 - Publish with the Artifact tool, mobile width 360-412px, real Vietnamese copy (no lorem), dark theme as the product default.
 - Cover **every state** from the analysis, each reachable in the prototype (tabs or a state switcher), plus font 150% and one long-text case.
 - Keep the prototype a draft registry entry (`status: "draft"`) until Step 6. Artifacts are private by default; the Owner opens them.
@@ -43,7 +44,7 @@ Run `$nilaza-customer-panel` on the prototype (default all five personas for ref
 ## Step 6 - Owner approval and recording
 
 1. Send the Owner (Vietnamese, plain): artifact link, screens covered, panel's top changes and what was changed or rejected, what is still a hypothesis. Ask for approval of the design, one decision.
-2. On "approved": set the registry entry `status: "owner-approved"`, `approvedOn`, `approvalNote` (quote or reference), `featurePlans`.
+2. On "approved": set the registry entry `status: "owner-approved"`, `approvedOn`, `approvalNote` (quote or reference), `featurePlans`. For one page of a shared canvas, add a separate entry whose `url` ends in `#page-<pageId>` so only that page is approved (the canvas entry stays `draft`), and add the page and its boards to `docs/design/SCREEN_CONTRACTS.json`; `designReview.contractScreens` must name those boards.
 3. In the feature plan record add `designReview: {status:"owner-approved", artifactUrl, screens:[...], ownerApprovalReference}` and `customerReview: {personas:[ids], recordPath, purchasePsychology, shareMotivation}`. **`npm run feature:preflight` fails for UI `writeScope` without `designReview`.**
 4. Exemption only for a bug fix that changes neither layout nor flow: `designReview: {exempt:true, exemptReason}` with a concrete reason. "Small change" is not a reason.
 
