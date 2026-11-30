@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 1,
+  "batchId": "tg1-1-how-calc-review-2026-11-30",
+  "feature": "Bản đồ số > Nhịp thời gian (TG1.1): rút gọn 'Đọc thế nào', mục 'Cách tính' gập sẵn, dòng 'Xem lại ở đâu', sửa câu 'Đối chiếu được ngay trong ngày'.",
+  "dataFiles": [
+    "apps/mobile/src/features/numerology/copy/tg1.ts (not yet changed: copy waits for Owner approval)"
+  ],
+  "reviewedAt": "2026-11-30",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (this session)",
+  "panel": [
+    {
+      "role": "symbolic-systems",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "claude-subagent"
+    }
+  ],
+  "removed": [
+    {
+      "id": "TG1-10",
+      "note": "Calculation paragraph removed from 'Đọc thế nào'; its content now lives in TG1-41..47."
+    }
+  ],
+  "unchanged": [
+    {
+      "id": "TG1-11"
+    }
+  ],
+  "displayRule": "In every template, print '→' and the bracketed digit steps only when the number actually changes (e.g. month 3 shows 'tháng 3'; a single-digit sum shows '= 7' not '= 7 → 7').",
+  "calculationFacts": {
+    "personalYear": "reduce(birth day) + reduce(birth month) + reduce(current calendar year), reduced to one digit (no 11/22); changes on 1 January.",
+    "personalMonth": "personal year + current calendar month, reduced to one digit.",
+    "personalDay": "personal month + today's day of month, reduced to one digit.",
+    "pinnacles": "Engine (calc.ts pinnacles): birth day, month, year each reduced KEEPING 11 and 22 (day 11, 29 -> 11, month 11, a year summing to 22 stay as master numbers). P1 = month + day; P2 = day + year; P3 = P1 + P2 (P1/P2 as kept, e.g. 11); P4 = month + year; each result reduced keeping 11 and 22; 33 is not kept (-> 6). Challenges and personal cycles, by contrast, reduce everything to one digit (11 -> 2, 22 -> 4).",
+    "pinnacleAges": "stage 1 from birth through age (36 - life path root) inclusive; stage 2 from firstEnd+1 for 9 years; stage 3 next 9 years; stage 4 from firstEnd+19 on.",
+    "challenges": "birth day, month, year reduced to one digit (11->2, 22->4). C1 = |month - day|; C2 = |day - year|; C3 = |C1 - C2|; C4 = |month - year|. 0 is a valid challenge.",
+    "example": "Birth 15/03/2000, today 30/11/2026: day 15->6, month 3, year 2000->2. Personal year 6+3+(2026->10->1) = 10 -> 1. Personal month 1+11 = 12 -> 3. Personal day 3+30 = 33 -> 6. Life path 11, root 2, stage 1 through age 34, stage 2 from 35, stage 4 from 53. P = 9/8/8/5. C = 3/4/1/1."
+  },
+  "items": [
+    {
+      "id": "TG1-05r",
+      "vi": "Một cái chạm nhẹ, chỉ nói về hôm nay.",
+      "en": "A light touch, about today only.",
+      "contentSha256": "a45600e30571cc3e10813764ceea5e1aa454c4ea4128aee2de64672b0a3179a2",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "round": 1,
+          "role": "all four",
+          "result": "PASS",
+          "note": "Replaces 'Đối chiếu được ngay trong ngày' (Owner decision 4)."
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-06r",
+      "vi": "Nét nghiêng của tháng. Cuối tháng, bạn tự xem có chạm tới mình không.",
+      "en": "A lean for the month. At the end of the month, see for yourself whether it touched you.",
+      "contentSha256": "7d8ad048a5f342dc1c9ebf60f64ad4b5072a59104390df0b351b181a18bffc26",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "round": 1,
+          "role": "all four",
+          "result": "PASS",
+          "note": ""
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-07r",
+      "vi": "Một quãng dài. Khi nhìn lại, thử nhớ cả những lúc không khớp.",
+      "en": "A long stretch. When you look back, try to recall the times it didn't fit too.",
+      "contentSha256": "80d26b532f16e6ad277a0b4f39316ecb9c08febc7ef45cb20bdeca9071260e8b",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "round": 1,
+          "role": "all four",
+          "result": "PASS",
+          "note": ""
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-08r",
+      "vi": "Chủ đề nền kéo dài nhiều năm. Nhìn lại dễ khiến điều gì cũng có vẻ khớp, nên thử nhớ cả những lúc không khớp.",
+      "en": "A background theme lasting many years. Hindsight makes almost anything seem to fit, so try to recall the times it didn't too.",
+      "contentSha256": "5013dfc91d9a979a112c15bf98efc6b968481d5626e88631a78cc8f52e3ded51",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "round": 1,
+          "role": "all four",
+          "result": "PASS",
+          "note": "Hindsight caveat kept."
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-09r",
+      "vi": "Càng nhiều vạch vàng cạnh tên mục, quãng càng dài. Ngày và tháng quá ngắn để nói khớp hay không, nên Nilaza chỉ hỏi ở năm và ở giai đoạn hiện tại.",
+      "en": "The more gold bars beside a section's name, the longer the span. A day or a month is too short to say whether something fits, so Nilaza only asks about the year and the current stage.",
+      "contentSha256": "0ec90bc312b3ebae3b01a359d37983fbf62729fd5fc0395cfb39e9e8d7c41fa0",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'nhãn' ambiguous; now 'cạnh tên mục'."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": ""
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": ""
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": ""
+        },
+        {
+          "round": 2,
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": ""
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-40",
+      "vi": "Cách tính",
+      "en": "How it's calculated",
+      "contentSha256": "4a04170049fd7760af82f9665bd59c089722d5e229173060795bff068e125581",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "round": 1,
+          "role": "all four",
+          "result": "PASS",
+          "note": "Fold title."
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-41",
+      "vi": "Các số dưới đây tính từ ngày sinh {date} của bạn, theo một cách tính thường gặp trong thần số học hệ Pythagoras; các nguồn có thể khác nhau đôi chút. Mỗi phần được rút gọn bằng cách cộng các chữ số với nhau. Đây chỉ là phép tính để bạn nhìn lại mình, không phải kết quả đo hay lời báo trước.",
+      "en": "The numbers below come from your birth date {date}, by one common method in Pythagorean-system numerology; sources differ slightly. Each part is reduced by adding its digits together. This is only a calculation to help you reflect, not a measurement or a forecast.",
+      "contentSha256": "84db054034cc31b9268a1deb846f4a8dfdfdb0f7ab48f410ae42833b880c33d5",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Add 'not a measurement or forecast'."
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Say 'one common method; sources differ'."
+        },
+        {
+          "round": 2,
+          "role": "all four",
+          "result": "PASS",
+          "note": ""
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-42",
+      "vi": "Năm cá nhân: rút ngày sinh, tháng sinh và năm hiện tại về một chữ số rồi cộng. Ngày {dRaw} → {d} ({dSteps}), tháng {mRaw} → {m} ({mSteps}), năm {Y} → {yR} ({ySteps}). {d} + {m} + {yR} = {sum} → {py}. Đổi vào ngày 1 tháng 1.",
+      "en": "Personal year: reduce your birth day, birth month and the current year to one digit, then add. Day {dRaw} → {d} ({dSteps}), month {mRaw} → {m} ({mSteps}), year {Y} → {yR} ({ySteps}). {d} + {m} + {yR} = {sum} → {py}. It changes on 1 January.",
+      "contentSha256": "52025a45a38f35cd30ea2b04f90a8442e8e3c79be62ca02ea163d121fab1a759",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "round": 1,
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Reduction of day not shown; '= 10' ambiguous."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Same ambiguity."
+        },
+        {
+          "round": 2,
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Birth month 10-12 reduction not shown."
+        },
+        {
+          "round": 3,
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Two examples recomputed (15/03/2000 -> 1; 29/11/1993 -> 5)."
+        },
+        {
+          "round": 3,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": ""
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-43",
+      "vi": "Tháng cá nhân: năm cá nhân {py} + tháng hiện tại {M} = {pmSum} → {pm}. Ngày cá nhân: tháng cá nhân {pm} + ngày hôm nay {D} = {pdSum} → {pd}.",
+      "en": "Personal month: personal year {py} + current month {M} = {pmSum} → {pm}. Personal day: personal month {pm} + today's date {D} = {pdSum} → {pd}.",
+      "contentSha256": "f41edb6f48bc66b854dcb16b9b8aee2302c63985cc2c1dacba7cebb171392fb2",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Say current month / today."
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "Convention not checked."
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Confirmed: affinitynumerology.com personal years/months/days page."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": ""
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": ""
+        },
+        {
+          "round": 2,
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": ""
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-44",
+      "vi": "Số của các giai đoạn: rút gọn ngày, tháng, năm sinh trước khi cộng; riêng ở phần này, 11 và 22 được giữ nguyên chứ không rút tiếp. Giai đoạn 1 = tháng + ngày sinh ({p1}); giai đoạn 2 = ngày + năm sinh ({p2}); giai đoạn 3 = số giai đoạn 1 + số giai đoạn 2 ({p3}); giai đoạn 4 = tháng + năm sinh ({p4}). Kết quả cũng rút gọn như vậy: giữ 11 và 22, còn 33 rút thành 6.",
+      "en": "Stage numbers: reduce your birth day, month and year before adding; in this part only, 11 and 22 are kept rather than reduced further. Stage 1 = birth month + day ({p1}); stage 2 = day + birth year ({p2}); stage 3 = stage 1 number + stage 2 number ({p3}); stage 4 = birth month + birth year ({p4}). Results are reduced the same way: 11 and 22 are kept, 33 becomes 6.",
+      "contentSha256": "98ee3b16ff59ba4b4e36e454933c4928f12b0019ce4022d617579ced8b3fa6e3",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "round": 1,
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Part reduction and 33->6 not stated."
+        },
+        {
+          "round": 2,
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Suggested 11->2 for parts; editor checked calc.ts pinnacles(): parts KEEP 11/22, so text follows the engine instead."
+        },
+        {
+          "round": 3,
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Recomputed 29/11/1993: 22/6/1/6."
+        },
+        {
+          "round": 3,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": ""
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-45",
+      "vi": "Mốc tuổi: giai đoạn 1 kéo đến hết tuổi {firstEnd} (36 − số chủ đạo rút gọn {root}). Giai đoạn 2 và 3 mỗi giai đoạn 9 năm. Giai đoạn 4 từ tuổi {p4From} trở đi. Một số tài liệu tính mốc này hơi khác. Các mốc chỉ là cách chia để nhìn lại, không nói điều gì xảy ra vào tuổi đó.",
+      "en": "Ages: stage 1 runs through age {firstEnd} (36 − your reduced life path number {root}). Stages 2 and 3 last 9 years each. Stage 4 runs from age {p4From} onward. Some sources set these ages slightly differently. The ages are only a way to divide time for reflection; they don't say anything happens at that age.",
+      "contentSha256": "b4b2d8d331eba3051a635db5a8836d6921472b514aef3d5fd69fa536f3740e23",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "round": 1,
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Boundary ambiguous; convention varies."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Calque; write as formula."
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Add 'ages don't say anything happens'."
+        },
+        {
+          "round": 2,
+          "role": "all four",
+          "result": "PASS",
+          "note": ""
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-46",
+      "vi": "Thử thách: rút ngày, tháng, năm sinh về một chữ số (11 → 2, 22 → 4), rồi lấy số lớn trừ số nhỏ. Thử thách 1 = tháng và ngày sinh ({c1}); 2 = ngày và năm sinh ({c2}); 3 = hiệu của thử thách 1 và 2 ({c3}); 4 = tháng và năm sinh ({c4}). Số 0 cũng là một thử thách.",
+      "en": "Challenges: reduce your birth day, month and year to one digit (11 → 2, 22 → 4), then take the larger number minus the smaller. Challenge 1 = birth month and day ({c1}); 2 = day and birth year ({c2}); 3 = the difference between challenges 1 and 2 ({c3}); 4 = birth month and birth year ({c4}). 0 is a challenge too.",
+      "contentSha256": "65d5c4639fc423fa99f985e4eaee08df4073146cae5ff3c6002a9e6f960d6166",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "round": 1,
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Reduce-to-one-digit step missing."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'thử thách 1 và 2' ambiguous."
+        },
+        {
+          "round": 2,
+          "role": "all four",
+          "result": "PASS",
+          "note": ""
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-47",
+      "vi": "“Hệ Pythagoras” là tên gọi quen dùng của thần số học hiện đại; tên gọi này không có nghĩa là cách tính được truyền lại nguyên vẹn từ Pythagoras thời cổ đại. Mốc tuổi tính theo công thức; cách mỗi người sống qua một giai đoạn thì khác nhau.",
+      "en": "“Pythagorean system” is the usual name in modern numerology; the name does not mean this way of calculating was handed down intact from the ancient Pythagoras. The ages follow the formula; how each person lives through a stage differs.",
+      "contentSha256": "697bd1dfa40f6a2010fd86a06b942f10f2c2e6cc668752d3f78e6abfb3862553",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "History claim needs source."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'thời cổ đại'."
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "Wikipedia 'Numerology' supports only part of the claim; softened wording proposed."
+        },
+        {
+          "round": 3,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Softened wording ('tên gọi này không có nghĩa là ...')."
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-29r",
+      "vi": "Đây là chủ đề nền kéo dài nhiều năm, không mô tả riêng hôm nay hay tuần này. Mốc tuổi tính theo công thức (xem “Cách tính”); cách mỗi người sống qua một giai đoạn thì khác nhau.",
+      "en": "This is a background theme lasting many years; it doesn't describe today or this week. The ages follow the formula (see “How it's calculated”); how each person lives through a stage differs.",
+      "contentSha256": "92cb9c74e6f92e36042739c71abcb1cd19394e2a65f64714bb6ab14f67312160",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "round": 1,
+          "role": "all four",
+          "result": "PASS",
+          "note": "Points to 'Cách tính'."
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-19r",
+      "vi": "Đã ghi “{choice}” · {date} · chỉ lưu trên máy này, đổi máy thì không mang theo. Bấm nút khác để đổi.",
+      "en": "Saved “{choice}” · {date} · kept on this device only, and it won't move to a new device. Tap another button to change it.",
+      "contentSha256": "873668c3f749951cac4af1c7849045c030b7059659b8bad6962c9b60602b373c",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en 'new phone' -> 'new device'."
+        },
+        {
+          "round": 2,
+          "role": "all four",
+          "result": "PASS",
+          "note": ""
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-48",
+      "vi": "Lần sau mở tab Nhịp, lựa chọn này hiện lại ngay ở khối này. Bản đồ của bạn không đổi theo lựa chọn. Điều bạn viết vào Nhật ký thì xem trong mục Nhật ký.",
+      "en": "Next time you open the Timing tab, this choice shows again right here. Your map doesn't change with it. Anything you write in your Journal is in the Journal section.",
+      "contentSha256": "19d2ef74c3d1da71782f3c9e497e98adc0e0fd53e404ab601eb6c25c42cfb567",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Journal storage unverified; editor checked App.tsx: Journal syncs, so no device-only claim."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Too long; tab is 'Nhịp'/'Timing'."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Optional trim taken in round 3."
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": ""
+        },
+        {
+          "round": 3,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": ""
+        }
+      ],
+      "ownerSpotCheck": true
+    }
+  ],
+  "summary": {
+    "pass": 16,
+    "revise": 0,
+    "block": 0,
+    "unsure": 0
+  },
+  "notVerified": [
+    "No human specialist review.",
+    "TG1-47 history claim kept in softened form only; no encyclopedic source states the stronger claim (Britannica fetch failed 403).",
+    "Engine facts checked by reading calc.ts, not by running new tests.",
+    "Owner spot check: every item, because the whole batch is new user-facing copy."
+  ],
+  "ownerDecision": {
+    "status": "approved",
+    "date": "2026-11-30",
+    "note": "Owner 30/11/2026: \"Duyệt TG1.1\" (design and wording of all 16 items, canvas version 1796052861-7b6a). Earlier the same day: decisions 1, 2, 4, 5 approved, 3 rejected."
+  }
+}

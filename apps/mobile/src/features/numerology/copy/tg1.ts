@@ -1,13 +1,42 @@
 import type { Language } from "../../../types";
 
 // TG1 "Nhịp thời gian" copy (vi + en). Reviewed in docs/content-reviews/tg1-time-horizon-2026-11-30.json
-// (three rounds, status draft until the Owner approves). IDs in comments match that record.
+// (three rounds). TG1.1 items (TG1-05r..09r, 19r, 29r, 40..48) come from
+// docs/content-reviews/tg1-1-how-calc-review-2026-11-30.json, Owner-approved 30/11/2026 ("Duyệt TG1.1").
+// IDs in comments match those records. The Cách tính lines are the approved sentences split at "." or ";" only.
 
 export type FitChoice = "fits" | "partly" | "notFit";
 export type TierId = "day" | "month" | "year" | "background";
 
+/** A run of text; `{ b }` is a result number shown bold in gold. */
+export type CalcSeg = string | { b: string };
+export type CalcStep = { head: string; rule?: string; lines: CalcSeg[][] };
+/** Values for the Cách tính fold. The "...Text" and "...Prefix" fields already follow the display rule: "→" only when a number changes. */
+export type CalcValues = {
+  date: string;
+  dayText: string; // "15 → 6 (1+5)" or "7"
+  monthText: string; // "3" or "12 → 3 (1+2)"
+  yearText: string; // "2026 → 1 (2+0+2+6 = 10 → 1)"
+  d: number;
+  m: number;
+  yR: number;
+  sumPrefix: string; // "10 → " or "" when the sum is already one digit
+  py: number;
+  M: number;
+  pmPrefix: string;
+  pm: number;
+  D: number;
+  pdPrefix: string;
+  pd: number;
+  p: [string, string, string, string];
+  firstEnd: number;
+  root: number;
+  p4From: number;
+  c: [number, number, number, number];
+};
+export type CalcCopy = { intro: string; steps: CalcStep[]; closing: string };
+
 type Copy = {
-  kicker: string;
   title: string; // TG1-01
   intro: string; // TG1-02
   how: string; // TG1-03
@@ -16,10 +45,11 @@ type Copy = {
   backgroundStageYears: (years: number) => string;
   backgroundFrom: (from: number) => string;
   backgroundAlongside: string;
-  howRows: Record<TierId, string>; // TG1-05..08
-  howBars: string; // TG1-09
-  howAges: string; // TG1-10
+  howRows: Record<TierId, string>; // TG1-05r..08r
+  howBars: string; // TG1-09r
   howNotFit: string; // TG1-11
+  calcTitle: string; // TG1-40
+  calc: (v: CalcValues) => CalcCopy; // TG1-41..47
   dayTouch: string; // TG1-12
   monthLayer: string; // TG1-13
   thinkLead: string; // TG1-14
@@ -33,7 +63,8 @@ type Copy = {
   yearTooEarly: string; // TG1-17
   choices: Record<FitChoice, string>; // TG1-18
   choicesGroup: string;
-  saved: (choice: string, date: string) => string; // TG1-19
+  saved: (choice: string, date: string) => string; // TG1-19r
+  reviewLine: { before: string; link: string; after: string }; // TG1-48, the link opens the Journal
   writeJournal: string; // TG1-20
   partlyPrompt: string; // TG1-21
   notePlaceholder: string;
@@ -56,7 +87,7 @@ type Copy = {
   retry: string;
   stagesKicker: string; // TG1-25
   stagesOriginal: string;
-  stagesFrame: string;
+  stagesFrame: string; // TG1-29r
   currentStage: string;
   justStarted: string;
   stageHead: (stage: number, from: number, to: number | null, label: string) => string;
@@ -80,7 +111,6 @@ type Copy = {
 };
 
 const vi: Copy = {
-  kicker: "NHỊP THỜI GIAN",
   title: "Bốn tầng thời gian của bạn",
   intro: "Mỗi khối dưới đây nói về một quãng dài ngắn khác nhau. Nhãn ở đầu khối cho biết quãng đó. Không cần đọc hết, xem phần nào chạm tới bạn.",
   how: "Đọc thế nào",
@@ -90,14 +120,61 @@ const vi: Copy = {
   backgroundFrom: (from) => `từ tuổi ${from} trở đi`,
   backgroundAlongside: "đi cùng từng giai đoạn",
   howRows: {
-    day: "Một cái chạm nhẹ. Đối chiếu được ngay trong ngày.",
-    month: "Một nét nghiêng của tháng. Cuối tháng nhìn lại, bạn tự xem có chạm tới mình không.",
-    year: "Cả năm là một quãng dài nên khó nói một chủ đề có khớp hay không. Khi nhìn lại, thử nhớ cả những lúc chủ đề ấy không khớp.",
-    background: "Một chủ đề nền kéo dài nhiều năm. Một ngày hay một tuần chưa đủ để thấy khớp hay không. Khi nhìn lại cả một quãng, thử nhớ cả những lúc không khớp, vì nhìn lại dễ khiến điều gì cũng có vẻ khớp."
+    day: "Một cái chạm nhẹ, chỉ nói về hôm nay.",
+    month: "Nét nghiêng của tháng. Cuối tháng, bạn tự xem có chạm tới mình không.",
+    year: "Một quãng dài. Khi nhìn lại, thử nhớ cả những lúc không khớp.",
+    background: "Chủ đề nền kéo dài nhiều năm. Nhìn lại dễ khiến điều gì cũng có vẻ khớp, nên thử nhớ cả những lúc không khớp."
   },
-  howBars: "Bốn vạch ở nhãn: càng nhiều vạch vàng, quãng càng dài. Ngày và tháng đổi nhanh nên Nilaza không hỏi “có khớp không”; chỉ hỏi ở năm và ở giai đoạn hiện tại.",
-  howAges: "Mốc tuổi tính từ ngày sinh theo cách tính thường dùng trong thần số học hệ Pythagoras: giai đoạn đầu dài hơn hai giai đoạn giữa (mỗi giai đoạn giữa 9 năm), giai đoạn thứ tư kéo dài từ mốc tuổi của nó trở đi.",
+  howBars: "Càng nhiều vạch vàng cạnh tên mục, quãng càng dài. Ngày và tháng quá ngắn để nói khớp hay không, nên Nilaza chỉ hỏi ở năm và ở giai đoạn hiện tại.",
   howNotFit: "Thấy không khớp cũng là một ghi nhận có giá trị. Đó không phải là bạn đọc sai, và cũng không phải lỗi ở bạn.",
+  calcTitle: "Cách tính",
+  calc: (v) => ({
+    intro: `Các số dưới đây tính từ ngày sinh ${v.date} của bạn, theo một cách tính thường gặp trong thần số học hệ Pythagoras; các nguồn có thể khác nhau đôi chút. Mỗi phần được rút gọn bằng cách cộng các chữ số với nhau. Đây chỉ là phép tính để bạn nhìn lại mình, không phải kết quả đo hay lời báo trước.`,
+    steps: [
+      {
+        head: "Năm cá nhân:",
+        rule: "rút ngày sinh, tháng sinh và năm hiện tại về một chữ số rồi cộng.",
+        lines: [
+          [`Ngày ${v.dayText}, tháng ${v.monthText}, năm ${v.yearText}.`],
+          [`${v.d} + ${v.m} + ${v.yR} = ${v.sumPrefix}`, { b: String(v.py) }, ". Đổi vào ngày 1 tháng 1."]
+        ]
+      },
+      { head: "Tháng cá nhân:", lines: [[`năm cá nhân ${v.py} + tháng hiện tại ${v.M} = ${v.pmPrefix}`, { b: String(v.pm) }, "."]] },
+      { head: "Ngày cá nhân:", lines: [[`tháng cá nhân ${v.pm} + ngày hôm nay ${v.D} = ${v.pdPrefix}`, { b: String(v.pd) }, "."]] },
+      {
+        head: "Số của các giai đoạn:",
+        rule: "rút gọn ngày, tháng, năm sinh trước khi cộng; riêng ở phần này, 11 và 22 được giữ nguyên chứ không rút tiếp.",
+        lines: [
+          ["Giai đoạn 1 = tháng + ngày sinh (", { b: v.p[0] }, ");"],
+          ["giai đoạn 2 = ngày + năm sinh (", { b: v.p[1] }, ");"],
+          ["giai đoạn 3 = số giai đoạn 1 + số giai đoạn 2 (", { b: v.p[2] }, ");"],
+          ["giai đoạn 4 = tháng + năm sinh (", { b: v.p[3] }, ")."],
+          ["Kết quả cũng rút gọn như vậy: giữ 11 và 22, còn 33 rút thành 6."]
+        ]
+      },
+      {
+        head: "Mốc tuổi:",
+        lines: [
+          ["giai đoạn 1 kéo đến hết tuổi ", { b: String(v.firstEnd) }, ` (36 − số chủ đạo rút gọn ${v.root}).`],
+          ["Giai đoạn 2 và 3 mỗi giai đoạn 9 năm."],
+          ["Giai đoạn 4 từ tuổi ", { b: String(v.p4From) }, " trở đi."],
+          ["Một số tài liệu tính mốc này hơi khác. Các mốc chỉ là cách chia để nhìn lại, không nói điều gì xảy ra vào tuổi đó."]
+        ]
+      },
+      {
+        head: "Thử thách:",
+        rule: "rút ngày, tháng, năm sinh về một chữ số (11 → 2, 22 → 4), rồi lấy số lớn trừ số nhỏ.",
+        lines: [
+          ["Thử thách 1 = tháng và ngày sinh (", { b: String(v.c[0]) }, ");"],
+          ["2 = ngày và năm sinh (", { b: String(v.c[1]) }, ");"],
+          ["3 = hiệu của thử thách 1 và 2 (", { b: String(v.c[2]) }, ");"],
+          ["4 = tháng và năm sinh (", { b: String(v.c[3]) }, ")."],
+          ["Số 0 cũng là một thử thách."]
+        ]
+      }
+    ],
+    closing: "“Hệ Pythagoras” là tên gọi quen dùng của thần số học hiện đại; tên gọi này không có nghĩa là cách tính được truyền lại nguyên vẹn từ Pythagoras thời cổ đại. Mốc tuổi tính theo công thức; cách mỗi người sống qua một giai đoạn thì khác nhau."
+  }),
   dayTouch: "Chỉ là một cái chạm nhẹ, ít trọng lượng.",
   monthLayer: "Đây là lớp nhỏ nằm trong năm cá nhân.",
   thinkLead: "Câu để nghĩ, không cần trả lời ở đây:",
@@ -111,7 +188,12 @@ const vi: Copy = {
   yearTooEarly: "Năm cá nhân này mới bắt đầu từ 1 tháng 1. Câu hỏi “có khớp không” hiện từ tháng 3, khi đã có vài tháng để nhìn lại.",
   choices: { fits: "Khớp", partly: "Một phần", notFit: "Không khớp" },
   choicesGroup: "Mức khớp",
-  saved: (choice, date) => `Đã ghi “${choice}” · ${date} · chỉ lưu trên máy này, đổi máy thì không mang theo. Bản đồ của bạn không đổi; lựa chọn này để bạn nhìn lại về sau. Bấm nút khác để đổi.`,
+  saved: (choice, date) => `Đã ghi “${choice}” · ${date} · chỉ lưu trên máy này, đổi máy thì không mang theo. Bấm nút khác để đổi.`,
+  reviewLine: {
+    before: "Lần sau mở tab Nhịp, lựa chọn này hiện lại ngay ở khối này. Bản đồ của bạn không đổi theo lựa chọn. Điều bạn viết vào Nhật ký thì xem trong ",
+    link: "mục Nhật ký",
+    after: "."
+  },
   writeJournal: "Viết vài dòng vào Nhật ký",
   partlyPrompt: "Phần nào khớp, phần nào không? Không bắt buộc. Ghi chú chỉ lưu trên máy này.",
   notePlaceholder: "Viết ở đây…",
@@ -134,7 +216,7 @@ const vi: Copy = {
   retry: "Thử lưu lại",
   stagesKicker: "CÁC GIAI ĐOẠN LỚN",
   stagesOriginal: "Thần số học gọi đây là “giai đoạn đỉnh cao”.",
-  stagesFrame: "Đây là chủ đề nền kéo dài nhiều năm, không mô tả riêng hôm nay hay tuần này. Khoảng tuổi chỉ gần đúng, vì mỗi người đi qua mỗi giai đoạn theo cách riêng.",
+  stagesFrame: "Đây là chủ đề nền kéo dài nhiều năm, không mô tả riêng hôm nay hay tuần này. Mốc tuổi tính theo công thức (xem “Cách tính”); cách mỗi người sống qua một giai đoạn thì khác nhau.",
   currentStage: "Giai đoạn hiện tại",
   justStarted: "Vừa bước sang",
   stageHead: (stage, from, to, label) => `Giai đoạn ${stage} · ${to === null ? `từ khoảng ${from} tuổi` : `khoảng tuổi ${from}–${to}`} · số ${label}`,
@@ -160,7 +242,6 @@ const vi: Copy = {
 const yearsEn = (k: number) => (k === 1 ? "1 year" : `${k} years`);
 
 const en: Copy = {
-  kicker: "TIMING",
   title: "Your four layers of time",
   intro: "Each block below covers a span of a different length. The label at the top of each block tells you which span. You don't need to read it all; look at whatever speaks to you.",
   how: "How to read this",
@@ -170,14 +251,61 @@ const en: Copy = {
   backgroundFrom: (from) => `from age ${from} onward`,
   backgroundAlongside: "runs alongside each stage",
   howRows: {
-    day: "A light touch. You can check it against your day the same day.",
-    month: "A lean for the month. At the end of the month, look back and see for yourself whether it touched you.",
-    year: "A whole year is a long stretch, so it's hard to say whether one theme fits. When you look back, try to recall the times it didn't fit too.",
-    background: "A background theme lasting many years. A day or a week is not enough to tell whether it fits. When you look back over a whole stretch, try to recall the times it did not fit too, because hindsight makes almost anything seem to fit."
+    day: "A light touch, about today only.",
+    month: "A lean for the month. At the end of the month, see for yourself whether it touched you.",
+    year: "A long stretch. When you look back, try to recall the times it didn't fit too.",
+    background: "A background theme lasting many years. Hindsight makes almost anything seem to fit, so try to recall the times it didn't too."
   },
-  howBars: "The four bars on each label: the more gold bars, the longer the span. Days and months change quickly, so Nilaza doesn't ask “does it fit”; it only asks about the year and the current stage.",
-  howAges: "The ages come from your birth date by the method commonly used in Pythagorean-system numerology: the first stage is longer than the two middle ones (9 years each), and the fourth stage runs on from its starting age.",
+  howBars: "The more gold bars beside a section's name, the longer the span. A day or a month is too short to say whether something fits, so Nilaza only asks about the year and the current stage.",
   howNotFit: "Finding that something doesn't fit is a useful observation too. It doesn't mean you read it wrong, and it isn't a fault in you.",
+  calcTitle: "How it's calculated",
+  calc: (v) => ({
+    intro: `The numbers below come from your birth date ${v.date}, by one common method in Pythagorean-system numerology; sources differ slightly. Each part is reduced by adding its digits together. This is only a calculation to help you reflect, not a measurement or a forecast.`,
+    steps: [
+      {
+        head: "Personal year:",
+        rule: "reduce your birth day, birth month and the current year to one digit, then add.",
+        lines: [
+          [`Day ${v.dayText}, month ${v.monthText}, year ${v.yearText}.`],
+          [`${v.d} + ${v.m} + ${v.yR} = ${v.sumPrefix}`, { b: String(v.py) }, ". It changes on 1 January."]
+        ]
+      },
+      { head: "Personal month:", lines: [[`personal year ${v.py} + current month ${v.M} = ${v.pmPrefix}`, { b: String(v.pm) }, "."]] },
+      { head: "Personal day:", lines: [[`personal month ${v.pm} + today's date ${v.D} = ${v.pdPrefix}`, { b: String(v.pd) }, "."]] },
+      {
+        head: "Stage numbers:",
+        rule: "reduce your birth day, month and year before adding; in this part only, 11 and 22 are kept rather than reduced further.",
+        lines: [
+          ["Stage 1 = birth month + day (", { b: v.p[0] }, ");"],
+          ["stage 2 = day + birth year (", { b: v.p[1] }, ");"],
+          ["stage 3 = stage 1 number + stage 2 number (", { b: v.p[2] }, ");"],
+          ["stage 4 = birth month + birth year (", { b: v.p[3] }, ")."],
+          ["Results are reduced the same way: 11 and 22 are kept, 33 becomes 6."]
+        ]
+      },
+      {
+        head: "Ages:",
+        lines: [
+          ["stage 1 runs through age ", { b: String(v.firstEnd) }, ` (36 − your reduced life path number ${v.root}).`],
+          ["Stages 2 and 3 last 9 years each."],
+          ["Stage 4 runs from age ", { b: String(v.p4From) }, " onward."],
+          ["Some sources set these ages slightly differently. The ages are only a way to divide time for reflection; they don't say anything happens at that age."]
+        ]
+      },
+      {
+        head: "Challenges:",
+        rule: "reduce your birth day, month and year to one digit (11 → 2, 22 → 4), then take the larger number minus the smaller.",
+        lines: [
+          ["Challenge 1 = birth month and day (", { b: String(v.c[0]) }, ");"],
+          ["2 = day and birth year (", { b: String(v.c[1]) }, ");"],
+          ["3 = the difference between challenges 1 and 2 (", { b: String(v.c[2]) }, ");"],
+          ["4 = birth month and birth year (", { b: String(v.c[3]) }, ")."],
+          ["0 is a challenge too."]
+        ]
+      }
+    ],
+    closing: "“Pythagorean system” is the usual name in modern numerology; the name does not mean this way of calculating was handed down intact from the ancient Pythagoras. The ages follow the formula; how each person lives through a stage differs."
+  }),
   dayTouch: "Only a light touch, with little weight.",
   monthLayer: "This is a smaller layer inside the personal year.",
   thinkLead: "A question to think about, no need to answer here:",
@@ -191,7 +319,12 @@ const en: Copy = {
   yearTooEarly: "This personal year only began on 1 January. The “does it fit” question appears from March, once there are a few months to look back on.",
   choices: { fits: "Fits", partly: "Partly", notFit: "Doesn't fit" },
   choicesGroup: "How well it fits",
-  saved: (choice, date) => `Saved “${choice}” · ${date} · kept on this device only, and it won't move to a new phone. Your map doesn't change; this choice is for you to look back on later. Tap another button to change it.`,
+  saved: (choice, date) => `Saved “${choice}” · ${date} · kept on this device only, and it won't move to a new device. Tap another button to change it.`,
+  reviewLine: {
+    before: "Next time you open the Timing tab, this choice shows again right here. Your map doesn't change with it. Anything you write in your Journal is in the ",
+    link: "Journal section",
+    after: "."
+  },
   writeJournal: "Write a few lines in your Journal",
   partlyPrompt: "Which part fits, which part doesn't? Optional. The note is kept on this device only.",
   notePlaceholder: "Write here…",
@@ -214,7 +347,7 @@ const en: Copy = {
   retry: "Try saving again",
   stagesKicker: "THE MAJOR STAGES",
   stagesOriginal: "Numerology calls these “pinnacles”.",
-  stagesFrame: "This is a background theme lasting many years; it doesn't describe today or this week. The age ranges are approximate, because everyone moves through each stage in their own way.",
+  stagesFrame: "This is a background theme lasting many years; it doesn't describe today or this week. The ages follow the formula (see “How it's calculated”); how each person lives through a stage differs.",
   currentStage: "Current stage",
   justStarted: "Just begun",
   stageHead: (stage, from, to, label) => `Stage ${stage} · ${to === null ? `from about age ${from}` : `about ages ${from}–${to}`} · number ${label}`,

@@ -162,6 +162,22 @@
       "featurePlans": [
         "docs/feature-plans/tg1-time-horizon-2026-11-29.json"
       ]
+    },
+    {
+      "id": "tg1-1-how-calc-2026-11-30",
+      "title": "TG1.1 · Cách tính & hiển thị (trang mới trên canvas Tarot & Chiêm tinh)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-tg11-cach-tinh-2026-11-30",
+      "screens": [
+        "Nhịp thời gian · Đọc thế nào rút gọn, Cách tính gập và mở, dòng Xem lại ở đâu, Trước/Sau câu ngày (board tg11-Main)",
+        "Bản đồ số · thanh tiêu đề và tab cố định, quay lại, Sửa, cỡ chữ 1.0/1.3/1.5/2.0, 360/412/430/768 (board tg11-Devices)",
+        "Ghi chú, kết quả rà chữ, điểm chờ Owner chọn (board tg11-Notes)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-11-30",
+      "approvalNote": "Owner duyệt trong phiên 30/11/2026: \"Duyệt TG1.1\" cho trang 'TG1.1 · Cách tính & hiển thị (30/11)', canvas phiên bản 1796052861-7b6a (sau khi chọn: quay lại theo phương án đề xuất, bỏ nhãn NHỊP THỜI GIAN, chữ thân bài 15, bỏ ghi chú bản thử).",
+      "featurePlans": [
+        "docs/feature-plans/tg1-1-how-calc-2026-11-30.json"
+      ]
     }
   ]
 }

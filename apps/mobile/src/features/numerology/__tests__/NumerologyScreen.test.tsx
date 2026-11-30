@@ -79,15 +79,33 @@ test("the share request carries numbers only: no name, no birth date", () => {
   for (const secret of ["Phạm", "Gia", "Linh", "2000", "03-15"]) expect(text).not.toContain(secret);
 });
 
-test("Back from the result returns to the form, Back from the form leaves the screen", () => {
+test("TG1.1 back rule: Edit opens the form, Back from it returns to the same tab, Back on the result leaves", () => {
   const onBack = jest.fn();
-  const screen = render(<NumerologyScreen language="en" initialBirthDate="2000-03-15" onBack={onBack} />);
+  const backHandlerRef: { current: (() => boolean) | null } = { current: null };
+  const screen = render(<NumerologyScreen language="en" initialBirthDate="2000-03-15" onBack={onBack} backHandlerRef={backHandlerRef} />);
   fireEvent.press(screen.getByText("See my number map"));
-  fireEvent.press(screen.getByLabelText("Back"));
+  expect(screen.getByTestId("numerology-meta").props.children).toBe("15/03/2000");
+  fireEvent.press(screen.getByTestId("numerology-section-time"));
+  fireEvent.press(screen.getByTestId("numerology-edit"));
   expect(screen.getByText("See my number map")).toBeTruthy();
+  expect(screen.queryByTestId("numerology-sections")).toBeNull();
+  // Android Back goes through the same handler as the on-screen button.
+  let handled: boolean | undefined;
+  act(() => { handled = backHandlerRef.current?.(); });
+  expect(handled).toBe(true);
   expect(onBack).not.toHaveBeenCalled();
+  expect(screen.getByTestId("numerology-section-time").props.accessibilityState).toEqual({ selected: true });
   fireEvent.press(screen.getByLabelText("Back"));
-  expect(onBack).toHaveBeenCalled();
+  expect(onBack).toHaveBeenCalledTimes(1);
+});
+
+test("TG1.1: Back on the form with no result leaves the screen", () => {
+  const onBack = jest.fn();
+  const screen = render(<NumerologyScreen language="vi" initialBirthDate="" onBack={onBack} />);
+  fireEvent.press(screen.getByLabelText("Quay lại"));
+  expect(onBack).toHaveBeenCalledTimes(1);
+  expect(screen.getByText("Bản đồ số")).toBeTruthy();
+  expect(screen.queryByText("BẢN ĐỒ SỐ")).toBeNull();
 });
 
 test("the birth-date-first link ignores the typed name and does not save it", async () => {
@@ -236,7 +254,7 @@ describe("Lô 5: Nhịp thời gian, Hợp số, Lời nhắn riêng", () => {
     enter(screen, "15", "9", "1992");
     fireEvent.press(screen.getByText("So hai bản đồ"));
     expect(screen.getByTestId("compat-results")).toBeTruthy();
-    fireEvent.press(screen.getByLabelText("Quay lại"));
+    fireEvent.press(screen.getByTestId("numerology-edit"));
     fireEvent.press(screen.getByText("Xem bản đồ số của mình"));
     expect(screen.queryByTestId("compat-results")).toBeNull();
     fireEvent.press(screen.getByTestId("numerology-section-compat"));
