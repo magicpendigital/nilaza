@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ai-provider-runtime-fixes-2026-11-30",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Backend/AI runtime (provider adapters, Admin model-route Edge Function) plus one Admin data-class constant.",
+  "goal": "Fix the backend defects found in the 30/11/2026 review of Nhà cung cấp & Model: (1) the Gemini adapter reports an empty reply cut by the token limit as a safety block, so the chain stops instead of trying the next step; (2) the Gemini adapter ignores the route's reasoning setting, so 2.5 models think by default and can use the whole output budget; (3) Admin labels numerology_private_message as personal while the runtime treats it as sensitive; (4) saving or publishing a model route makes about 8 sequential round trips.",
+  "successCriteria": [
+    "Gemini: empty text with finishReason MAX_TOKENS/STOP/OTHER is malformed_response (retryable, chain moves on); only promptFeedback.blockReason or finishReason SAFETY/BLOCKLIST/PROHIBITED_CONTENT/SPII/IMAGE_SAFETY is a safety block.",
+    "Gemini: a JSON-feature reply cut by MAX_TOKENS is malformed_response (same rule as the OpenRouter adapter); persona_chat keeps partial text.",
+    "Gemini: reasoning maps to thinkingConfig — 2.5 models use thinkingBudget (off = 0, Pro minimum 128, Flash-Lite minimum 512 when on), Gemini 3+ use thinkingLevel; not set on persona_chat means off, as on OpenRouter; parts marked thought are not shown.",
+    "Admin numerology_private_message data class is sensitive, matching provider-registry.ts.",
+    "Admin model page no longer runs a separate capability check before each request (the request helper already refreshes it); the Edge Function checks the user and capability in parallel, reads routes and history in parallel, and remembers the step-column check per instance.",
+    "Deno tests for _shared and admin-model-router-config, admin:check, admin:test, validate:backend pass."
+  ],
+  "writeScope": [
+    "supabase/functions/_shared/providers/gemini.ts",
+    "supabase/functions/_shared/providers/gemini_test.ts",
+    "supabase/functions/_shared/model-provider.ts",
+    "supabase/functions/admin-model-router-config/index.ts",
+    "apps/admin/model-providers.js",
+    "apps/admin/workflow-catalog.js",
+    "scripts/admin-a7-providers.test.mjs",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Admin layout and flow (the UI redesign waits for an Owner-approved prototype).",
+    "Mobile app code and request bodies.",
+    "Database: no SQL, no migration.",
+    "OpenRouter, Anthropic, OpenAI and DeepSeek adapters (their reasoning/JSON gaps are listed as follow-ups).",
+    "Model catalogue and Owner provider decisions."
+  ],
+  "impact": {
+    "entryPoint": "Every AI feature whose published chain has a Gemini step; Admin AI Studio > Nhà cung cấp & Model.",
+    "dataWrite": "None; no table or column change.",
+    "backendContract": "Gemini request body gains generationConfig.thinkingConfig; error codes stay within the existing set. admin-model-router-config keeps the same request/response contract.",
+    "adminVisibility": "Numerology private message shows 'Dữ liệu nhạy cảm' and the skip warning now matches the runtime. Saves need fewer round trips.",
+    "privacySafety": "Real safety blocks still never fall through; only non-safety finish reasons now move on. No new data sent to any provider.",
+    "observability": "Trace spans keep error code and provider detail; a cut Gemini reply now appears as a format error instead of a safety block.",
+    "rollback": "Revert the commit and redeploy the shared-code functions and admin-model-router-config from the previous main."
+  },
+  "canonicalContracts": [
+    "supabase/functions/_shared/model-provider.ts",
+    "supabase/functions/admin-model-router-config/contract.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules for agents, approvals and delivery."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing for backend/AI and Admin work."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Feature record and preflight rules."
+    },
+    {
+      "path": "supabase/functions/_shared/providers/gemini.ts",
+      "sha256": "71fbe9811054c3e7fc05c0f2d7cf162920056eac3fe6c00b8c792d431b8b7ac3",
+      "reason": "Adapter with the finishReason and thinking defects."
+    },
+    {
+      "path": "supabase/functions/_shared/model-provider.ts",
+      "sha256": "cd59ca7b4bac7926f3cecf5ea1495aaaf8ce6a94e4176841037dafb32fe0fe72",
+      "reason": "Error classes: a safetyBlocked error never moves to the next step."
+    },
+    {
+      "path": "supabase/functions/_shared/provider-registry.ts",
+      "sha256": "1f7aa57ef7feb34355939719d91a117a3ead8b4ba69e60b4df78c5df8570367d",
+      "reason": "Runtime data class per feature (numerology_private_message is sensitive)."
+    },
+    {
+      "path": "supabase/functions/admin-model-router-config/index.ts",
+      "sha256": "01f77b3a23ca4479726a7891f323981c689697baa0d616698d19442a9e3ca41a",
+      "reason": "Sequential auth, capability, column-check and read calls."
+    },
+    {
+      "path": "apps/admin/model-providers.js",
+      "sha256": "5aceea5624efbf4322a0b780a581ff98a0f5fb4a0d980a199353efe31c20c44b",
+      "reason": "Duplicate capability refresh before each request; numerology data class label."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record written and preflight run before the first edit; deploy left to the Owner."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Follows 'a safety block never falls through' and 'set reasoning per feature and size maxOutputTokens together'."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Gemini thinking parameters checked against the official docs on 30/11/2026."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/generate-content/thinking",
+      "reason": "2.5 models use thinkingBudget (Pro 128-32768, cannot disable; Flash 0-24576; Flash-Lite 512-24576, 0 = off); Gemini 3+ use thinkingLevel (minimal/low/medium/high, Pro has no minimal); thinkingLevel and thinkingBudget together return 400.",
+      "checkedAt": "2026-11-30"
+    }
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "No layout or flow change: one data-class constant and removal of a duplicate permission round trip on the Admin page."
+  },
+  "securityReview": {
+    "authzRls": "Unchanged: the Admin request helper still refreshes the session and capability before every request; the Edge Function still requires a valid user and has_admin_capability (now in parallel, both must pass).",
+    "sensitiveData": "No new data sent; safety blocks still stop the chain.",
+    "secretsLogging": "No secret read or set; the Gemini key stays in the request header.",
+    "externalInput": "Gemini finishReason values are matched against a fixed list.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration. Edge Function deploy (admin-model-router-config and the AI functions that bundle _shared) needs separate Owner approval.",
+    "stopCondition": "Stop if the parallel auth check could let a request through when either check fails.",
+    "unresolvedHighRisks": []
+  },
+  "validationCommands": [
+    "npx --yes deno@2 test supabase/functions/_shared/",
+    "npx --yes deno@2 test supabase/functions/admin-model-router-config/",
+    "npm run validate:backend",
+    "npm run admin:check",
+    "npm run admin:test",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Sau khi Owner duyệt deploy: Admin > Nhà cung cấp & Model, bấm Phát hành một chuỗi và thấy phản hồi nhanh hơn; Lời nhắn riêng Thần số học hiện 'Dữ liệu nhạy cảm'. Với khóa Gemini trên staging: thêm bước Gemini, phát hành, hỏi trên app; câu trả lời bị cắt không còn hiện là 'bị chặn vì an toàn'.",
+  "residualRisk": "Medium-low: Gemini behaviour is checked with mocked responses only, not a live key. Anthropic/OpenAI/DeepSeek still ignore reasoning, Anthropic still ignores JSON mode.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "edgeFunctionDeploy": []
+  },
+  "note": "Owner 30/11/2026: 'Sửa lỗi backend trước' after the provider/model review.",
+  "workingTreeReview": {
+    "paths": [
+      "supabase/functions/_shared/providers/gemini.ts",
+      "supabase/functions/_shared/providers/gemini_test.ts",
+      "supabase/functions/_shared/model-provider.ts",
+      "supabase/functions/admin-model-router-config/index.ts",
+      "apps/admin/model-providers.js",
+      "apps/admin/workflow-catalog.js",
+      "PLAN.md"
+    ],
+    "note": "Edits made in this session after the preflight passed on 30/11/2026, all inside writeScope; reviewed against the plan and covered by Deno 295/295, admin:test 338/338, admin:check and validate:backend."
+  }
+}

@@ -42,7 +42,7 @@
     { id: "ai_council", label: "Hội đồng", dataClass: "sensitive", schema: "ai_council_rounds_v2", wait: 40 },
     { id: "tarot_note", label: "Ghi chú riêng Tarot", dataClass: "personal", schema: "tarot_note_output_v1", wait: 20 },
     { id: "reader_router", label: "Gợi ý người đọc", dataClass: "personal", schema: "reader_router_choice_v1", wait: 3, decisions: true },
-    { id: "numerology_private_message", label: "Lời nhắn riêng Thần số học", dataClass: "personal", schema: "numerology_private_message_v1", wait: 20 },
+    { id: "numerology_private_message", label: "Lời nhắn riêng Thần số học", dataClass: "sensitive", schema: "numerology_private_message_v1", wait: 20 },
     { id: "numerology_report", label: "Báo cáo tổng hợp Thần số học", dataClass: "sensitive", schema: "numerology_report_v1", wait: 60 }
   ]);
   const REASONING = [["", "Mặc định của model"], ["off", "Tắt"], ["minimal", "Rất ít"], ["low", "Ít"], ["medium", "Vừa"], ["high", "Nhiều"]];
@@ -52,6 +52,8 @@
   let active = null, epoch = 0, invalidated = false;
   let forms = { owner: "", chains: {}, dirty: new Set() };
 
+  // Local check only. NilazaAdminRequest / NilazaAdminRpc refresh the session and capability before every request, so a
+  // separate NilazaRequireCapability call here only added a second refresh (2 more round trips per save, 30/11/2026).
   const can = capability => window.NilazaAdminSession?.capabilities?.includes(capability) === true;
   const feature = id => FEATURES.find(item => item.id === id);
   const endpoint = name => {
@@ -343,7 +345,7 @@
     const snapshot = scope(), version = ++epoch;
     if (invalidated || !snapshot.account || typeof window.NilazaAdminRpc !== "function") { active.status = "Chưa xác minh được phiên đăng nhập"; render(); return; }
     active.busy = true; active.status = "Đang tải…"; active.providerStatus = "loading"; active.routeStatus = "loading"; render();
-    if (!await window.NilazaRequireCapability?.("ai.read") || !current(snapshot, version)) { if (active && version === epoch) { active.busy = false; active.status = "Cần quyền ai.read"; render(); } return; }
+    if (!can("ai.read") || !current(snapshot, version)) { if (active && version === epoch) { active.busy = false; active.status = "Cần quyền ai.read"; render(); } return; }
     const [providers, routes] = await Promise.allSettled([window.NilazaAdminRpc("list_ai_providers", {}, "ai.read"), readRoutes()]);
     if (!current(snapshot, version)) return;
     try { if (providers.status !== "fulfilled") throw providers.reason; active.providers = cleanProviders(providers.value); active.providerStatus = "ok"; }
@@ -363,7 +365,7 @@
     const snapshot = scope(), version = ++epoch;
     active.busy = true; active.status = "Đang kiểm tra khóa…"; active.probe = null; render();
     try {
-      if (!await window.NilazaRequireCapability?.("ai.manage") || !current(snapshot, version)) return;
+      if (!can("ai.manage") || !current(snapshot, version)) return;
       const response = await window.NilazaAdminRequest(endpoint("admin-ai-provider-probe"), { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }, "ai.manage");
       const body = await response.json().catch(() => null);
       if (!current(snapshot, version)) return;
@@ -392,7 +394,7 @@
     const snapshot = scope(), version = ++epoch;
     active.busy = true; active.status = "Đang lưu nhà cung cấp…"; render();
     try {
-      if (!await window.NilazaRequireCapability?.("ai.manage") || !current(snapshot, version)) return;
+      if (!can("ai.manage") || !current(snapshot, version)) return;
       const result = await window.NilazaAdminRpc("set_ai_provider", { provider_input: provider, payload }, "ai.manage");
       if (!current(snapshot, version)) return;
       if (result?.provider !== provider) throw Error("invalid_acknowledgement");
@@ -414,7 +416,7 @@
     const snapshot = scope(), version = ++epoch;
     active.busy = true; active.messages[id] = status === "active" ? "Đang phát hành…" : "Đang lưu nháp…"; render();
     try {
-      if (!await window.NilazaRequireCapability?.("ai.manage") || !current(snapshot, version)) return false;
+      if (!can("ai.manage") || !current(snapshot, version)) return false;
       const payload = routePayload(id, status, built, note);
       const response = await window.NilazaAdminRequest(endpoint("admin-model-router-config"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, "ai.manage");
       const body = await response.json().catch(() => null);
