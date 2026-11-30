@@ -103,4 +103,51 @@ No P0 or P1 is left open.
 
 ## Post-coding run (append)
 
-- Not run yet: coding has not started.
+- Date: 2026-11-30. Phase: post-coding. Evidence channel: `web_export` (Expo web on the dev machine, viewport 390x844), source `origin/main` 43e3441 plus a local dev-only preview route `/__preview/numerology-time` (in-memory storage, fictional birth dates 2000-03-15 and 1988-05-10, preview date 2026-11-29).
+- Personas: all five ids above, each a separate Sonnet 5.5 agent at effort high, given only its persona file, the scenario and 8 build screenshots (captured at 0.6 scale, so text looks smaller than on screen). No persona saw another's output or the designer's rationale.
+- Scenario: open "Nhịp thời gian" in Bản đồ số, understand the four time layers, answer "khớp" for the year and the current stage, find what else there is to read.
+- Synthetic hypothesis, not validated with real users.
+
+### Build vs approved boards (side by side)
+
+| # | Deviation | Verdict |
+|---|---|---|
+| D1 | Copy differs from tg1-Main / tg1-States ("Không khớp", "Lưu ghi chú", "Xóa lựa chọn và ghi chú", balance lines such as "Dòng này viết chung…", "kể cả những lúc không khớp") | Justified: follows the Owner-approved TG1 copy of 2026-11-30, which is newer than the boards. Boards not redrawn. |
+| D2 | Months passed: build "10/12 tháng" on 29/11, board "11 trong 12" | Justified: build counts completed months. Panel (wisdom) found it reads low late in the month; Owner proposal below. |
+| D3 | Board guest frame shows the section; app hides Bản đồ số for guests | Pre-existing gate, not TG1. Owner question. |
+| D4 | Brand fonts not loaded in the web preview | Preview limit; not verified on device. |
+| D5 | Header and back come from the parent screen, not drawn in the preview | Preview limit. |
+| D6 | Saved line shows 30/11 while the preview date is 29/11 | Preview artifact: saving uses the real clock (actual date 2026-11-30). Not a bug. |
+
+Verified on the build: layout order, "Đọc thế nào" expanded, Khớp (saved line and link), Một phần (prompt, field, "Lưu ghi chú"), Không khớp on the stage (reply and button), age 38 (stage 2 for ages 32–40, number 9, year 7 of 9), guest shows no ask. Covered only by unit tests (NumerologyTime.test.tsx): return visit, "Chọn lại", save error and "Thử lưu lại", clear confirm. Not verified: 150% font, TalkBack, Back, any phone behaviour.
+
+### Per-persona summary
+
+- gen_z_discovery: explainer too long; two questions in the Year block; selected state hard to see; Một phần and Không khớp branches feel different; year bar unlabeled; no "Tiếp theo" at the end; "đỉnh cao" misread. Payment: not_reached.
+- emotional_reflection: tone kind, nothing judging; month has no ask and only the explainer says why; number labels read like scores; "dễ vấp / cứ mang theo những chương cũ" heavy at night. Payment: not_reached.
+- wisdom_mentor: liked "nhìn lại dễ khiến điều gì cũng có vẻ khớp"; wants the calculation shown; Thử thách 3 text reads two-sided with no way to disagree; "Đối chiếu được ngay trong ngày" contradicts not asking for day and month; "khoảng tuổi chỉ gần đúng" blurs computed vs lived; non-science line only at the bottom; future stage years ("từ khoảng năm 2053") feel like fortune telling. Payment: not_reached.
+- social_sharer: no share card (P1 for this persona); "Giai đoạn" and "Thử thách" look alike; text small (caused by 0.6-scale shots). Payment: not_reached.
+- premium_buyer: content generic, Premium value unclear; after choosing, unclear where to review and how a note differs from Nhật ký. Payment: maybe.
+
+### Merged findings (build)
+
+| ID | Severity | Raised by | Finding | Proposed handling |
+|---|---|---|---|---|
+| B1 | P1 (sharer) / P2 | social_sharer, gen_z | No share card | Already a separate lot (Owner decision 4). No TG1 change. |
+| B2 | P2 | gen_z, emotional, premium, wisdom | After choosing: saved line long; unclear where to review; note vs Nhật ký unclear | Owner proposal: one short line pointing to where to review |
+| B3 | P2 | gen_z, emotional, premium, sharer | "Đọc thế nào" long | Owner proposal: move the Pythagoras/method part into a separate "Cách tính" fold |
+| B4 | P2 | wisdom | No calculation shown; "khoảng tuổi chỉ gần đúng" blurs computed vs lived | Owner proposal: "Cách tính" with the user's own date; reword to "mốc tuổi tính theo công thức; cách mỗi người sống qua giai đoạn thì khác nhau" |
+| B5 | P2 | wisdom | "Đối chiếu được ngay trong ngày" vs not asking for day/month | Copy fix proposal (needs copy approval) |
+| B6 | P2 | wisdom, emotional | Two-sided Thử thách text, no way to disagree; repeated "có thể nghiêng về" | Existing number content (F6), next content-review round |
+| B7 | P2 | wisdom | Non-science line only at the bottom | Owner proposal: one short line under the title |
+| B8 | P2 | gen_z, sharer | Year block holds two questions; "Giai đoạn" and "Thử thách" look alike | Owner proposal, design gate |
+| B9 | P2 | gen_z | Selected state hard to see; no "Tiếp theo" at the end | Check on device first, then design gate |
+| B10 | P3 | wisdom | "10/12 tháng" reads low at month end; month/year text reads as "starting" late in the year | Owner proposal: "gần 11/12 tháng" style, later |
+| B11 | P3 | wisdom | Future stage years feel like prediction | Owner proposal: one reminder line on future stages |
+| B12 | P3 | emotional, gen_z | Number labels read as scores; year bar unlabeled; heavy night wording | Existing content / later |
+| B13 | P3 | all except premium | Date 29 vs 30 | Preview artifact (D6). No change. |
+| B14 | P2 | sharer | Small text | Caused by 0.6-scale screenshots. No change; check 150% font on device. |
+
+### Debate
+
+Only P1 is B1 (share card), already rejected for TG1 with the Owner's decision 4; social_sharer's earlier compromise stands. No P0. No P0 or P1 is left open. All other items are P2/P3 and change UI or copy, so none was applied to code: they go to the Owner as proposals through the design gate and copy approval.

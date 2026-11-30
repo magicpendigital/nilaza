@@ -33,6 +33,10 @@ function NilazaRoot() {
     const AstrologyChartStoryPreview = require("./src/features/astrology/AstrologyChartStoryPreview").default;
     return <SafeAreaProvider initialMetrics={initialWindowMetrics}><AstrologyChartStoryPreview /></SafeAreaProvider>;
   }
+  if (__DEV__ && previewPath === "/__preview/numerology-time") {
+    const NumerologyTimePreview = require("./src/features/numerology/NumerologyTimePreview").default;
+    return <SafeAreaProvider initialMetrics={initialWindowMetrics}><NumerologyTimePreview /></SafeAreaProvider>;
+  }
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <App />

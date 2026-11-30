@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "taskId": "tg1-build-qa-2026-11-30",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Design handoff QA for TG1 (Nhịp thời gian in Bản đồ số): build vs approved boards and post-coding customer panel; plus a dev-only preview route.",
+  "goal": "Record the side-by-side comparison of the TG1 build with the Owner-approved boards and the post-coding run of the five synthetic personas, and keep the dev-only preview route used for it so later QA can reopen the same states without an account.",
+  "successCriteria": [
+    "docs/customer-reviews/tg1-time-horizon-2026-11-29.md has a filled 'Post-coding run' section: evidence channel, deviations with verdicts, per-persona summary, merged findings, debate; no P0 or P1 left open.",
+    "/__preview/numerology-time renders only when __DEV__ is true (same guard as the three existing previews); release bundles never reach it.",
+    "Mobile tsc and tests pass; PLAN.md updated."
+  ],
+  "writeScope": [
+    "apps/mobile/index.js",
+    "apps/mobile/src/features/numerology/NumerologyTimePreview.tsx",
+    "docs/customer-reviews/tg1-time-horizon-2026-11-29.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "NumerologyTime.tsx, NumerologyScreen.tsx, App.tsx and TG1 copy: no change.",
+    "Admin, web, Supabase, Edge Functions: no change.",
+    ".claude/launch.json stays local and is not committed."
+  ],
+  "impact": {
+    "entryPoint": "Developers only: open /__preview/numerology-time in `npm run web` (query lang, birth, today, guest). No user entry point.",
+    "dataWrite": "None: preview storage is in memory and discarded on reload.",
+    "backendContract": "None: no API, database or Edge Function is called by the preview.",
+    "adminVisibility": "None; a push to main still deploys Admin staging.",
+    "privacySafety": "Preview uses fictional birth dates; no user data. Persona agents saw only screenshots of fictional data.",
+    "observability": "None needed.",
+    "rollback": "Revert the commit."
+  },
+  "canonicalContracts": [
+    "apps/mobile/src/features/numerology/copy/tg1.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing for design handoff QA."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules for agents, approvals and delivery."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/feature-plans/tg1-time-horizon-2026-11-29.json",
+      "sha256": "08e4e03db5ce593bab3950d19a98cccb35bd43cb2a398717c1d077b0baaa519e",
+      "reason": "TG1 design approval and customerReview this QA closes."
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+      "sha256": "bb0b06829b394e86379fd718464a30e4893e6c54a554470bcdfea497b43d6c10",
+      "reason": "Component rendered by the preview; props map, language, today, storage, onWriteJournal."
+    },
+    {
+      "path": "apps/mobile/src/features/tarot/TarotDepthPreview.tsx",
+      "sha256": "c4f7030a2300db2d3b52153e8237ced0c76e0fafb1efe9497b041b8920c86179",
+      "reason": "Existing dev-only preview pattern followed."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record, preflight, PLAN.md update and delivery rule followed; no change needed."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Handoff step (side-by-side compare, rerun panel) followed as written."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Five independent persona agents, merged record, debate for P1; no change needed."
+    }
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Dev-only preview harness behind __DEV__ that renders the already Owner-approved TG1 component unchanged; it adds no user-facing screen, layout or flow and is unreachable in release builds."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/tg1-time-horizon-2026-11-29.md",
+    "purchasePsychology": "No paid ask in TG1; premium buyer 'maybe', others not reached.",
+    "shareMotivation": "Share card remains a separate later lot (Owner decision 4)."
+  },
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API involved."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable: no backend access.",
+    "sensitiveData": "None: fictional dates, in-memory storage.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "Query string read only in dev web builds; values parsed as numbers or fixed options.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, no deploy, no release.",
+    "stopCondition": "Stop if the preview could render without __DEV__.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/mobile/index.js",
+      "apps/mobile/src/features/numerology/NumerologyTimePreview.tsx",
+      "docs/customer-reviews/tg1-time-horizon-2026-11-29.md",
+      "PLAN.md"
+    ],
+    "note": "Process slip: the preview route and preview file were written during QA on 30/11 before this record existed; the review record and PLAN.md were edited after the panel. Reviewed after the fact: index.js adds one __DEV__-guarded branch (4 lines) like the three existing previews; the preview file is 38 lines and only renders NumerologyTime."
+  },
+  "validationCommands": [
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở docs/customer-reviews/tg1-time-horizon-2026-11-29.md trên GitHub, phần 'Post-coding run': bảng điểm lệch, tóm tắt 5 khách hàng, bảng góp ý. Trang xem thử chỉ chạy trên máy lập trình.",
+  "residualRisk": "Low: records and a dev-only route. Phone behaviour of TG1 still not verified.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 30/11/2026: 'Duyệt gộp cả hai' (QA record and preview route)."
+}
