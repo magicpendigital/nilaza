@@ -133,7 +133,7 @@ export type ModelProviderRequest = {
   temperature: number;
   maxOutputTokens: number;
   responseSchema?: string;
-  /** OpenRouter only for now; other providers ignore it. */
+  /** Used by OpenRouter and Gemini (thinkingConfig, 30/11/2026); Anthropic, OpenAI and DeepSeek still ignore it. */
   reasoning?: ReasoningSetting;
   /** Abort this attempt after this many ms instead of the feature default (set by the router under a total deadline). */
   timeoutMs?: number;
