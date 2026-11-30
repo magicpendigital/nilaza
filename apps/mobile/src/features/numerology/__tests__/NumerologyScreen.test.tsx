@@ -173,17 +173,20 @@ describe("Lô 5: Nhịp thời gian, Hợp số, Lời nhắn riêng", () => {
     fireEvent.press(screen.getByText("Xem bản đồ số của mình"));
     fireEvent.press(screen.getByTestId("numerology-section-time"));
     expect(screen.getByTestId("numerology-time")).toBeTruthy();
-    expect(screen.getByText("Năm cá nhân 1 · 2026")).toBeTruthy();
-    expect(screen.getByText("Tháng cá nhân 3")).toBeTruthy();
-    expect(JSON.stringify(screen.getByTestId("personal-day").props.children)).toContain("Ngày cá nhân 8");
+    expect(screen.getByText("Năm cá nhân 1 · 2026 · Năm gieo hạt")).toBeTruthy();
+    expect(screen.getByText("Tháng cá nhân 3 · tháng 11")).toBeTruthy();
+    expect(screen.getByText("Ngày cá nhân 8 · 23/11")).toBeTruthy();
     expect(screen.getByText("Giai đoạn 1 · khoảng tuổi 0–34 · số 9")).toBeTruthy();
-    expect(screen.getByText("Giai đoạn 2 · khoảng tuổi 35–43 · số 8")).toBeTruthy();
-    expect(screen.getByText("Giai đoạn 3 · khoảng tuổi 44–52 · số 8")).toBeTruthy();
-    expect(screen.getByText("Giai đoạn 4 · khoảng tuổi 53 trở đi · số 5")).toBeTruthy();
+    expect(screen.getByText("Giai đoạn 2 · số 8")).toBeTruthy();
+    expect(screen.getByText("Giai đoạn 3 · số 8")).toBeTruthy();
+    expect(screen.getByText("Giai đoạn 4 · số 5")).toBeTruthy();
+    expect(screen.getByText("Từ khoảng 53 tuổi · từ khoảng năm 2053")).toBeTruthy();
     expect(within(screen.getByTestId("pinnacle-1")).getByTestId("pinnacle-current")).toBeTruthy();
     expect(screen.getAllByTestId("pinnacle-current")).toHaveLength(1);
-    expect(screen.getByText("Thử thách 1 · số 3")).toBeTruthy();
+    expect(screen.getByText("Thử thách 1 · số 3 · khoảng tuổi 0–34")).toBeTruthy();
     expect(screen.getByText("Thử thách 4 · số 1")).toBeTruthy();
+    // A guest has no account storage, so no fit question is shown.
+    expect(screen.queryByTestId("fit-year")).toBeNull();
   });
 
   test("Hợp số compares without a score or percentage, and the other person's data stays out of storage and events", async () => {
