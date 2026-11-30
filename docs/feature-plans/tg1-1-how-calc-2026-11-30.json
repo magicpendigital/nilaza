@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "taskId": "tg1-1-how-calc-2026-11-30",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Design, content and code for TG1.1 (Nhịp thời gian in Bản đồ số): shorter Đọc thế nào, collapsed Cách tính fold, where a saved choice shows again with a link to the Journal, fixed day line, 35-year stage count, header/tabs/fonts/width/Back rule across devices.",
+  "goal": "Ship the Owner-approved TG1.1 design and copy in the mobile app: the build matches the tg11 boards (Main, Devices) and passes tests, with device behaviour listed as not verified until tested on a phone.",
+  "successCriteria": [
+    "Content review, registry entry and screen contracts record the Owner approval of 30/11/2026 (\"Duyệt TG1.1\").",
+    "tg1.ts vi and en carry the 16 approved items word for word; the Cách tính fold uses calc.ts values and shows → only when a number changes.",
+    "Stage 1 length counts toAge + 1 years (35 years for a stage ending at age 34).",
+    "Header: no NHỊP THỜI GIAN kicker; body text 15/24; type scale and font-scale caps per the Devices board; tabs switch to a 2x2 grid at font scale 1.3+ or width under 360; content width capped at the focused width; 96dp bottom clearance.",
+    "Back rule: on the result both the on-screen back and Android Back go to Khám phá; Sửa opens the input; back from the input returns to the result on the same tab, or to Khám phá when there is no result.",
+    "mục Nhật ký opens the Journal.",
+    "tsc, mobile tests, validate:data and preflight pass; build compared with the boards side by side; customer panel rerun on the build; PLAN.md updated."
+  ],
+  "writeScope": [
+    "docs/content-reviews/tg1-1-how-calc-review-2026-11-30.json",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/customer-reviews/tg1-time-horizon-2026-11-29.md",
+    "PLAN.md",
+    "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+    "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+    "apps/mobile/src/features/numerology/NumerologyTimePreview.tsx",
+    "apps/mobile/src/features/numerology/copy/",
+    "apps/mobile/src/features/numerology/__tests__/",
+    "apps/mobile/App.tsx"
+  ],
+  "untouchedSurfaces": [
+    "calc.ts, timeFit.ts and stored choices: no change to numbers or storage.",
+    "Admin, web, Supabase, Edge Functions: no change.",
+    "Existing TG1 canvas boards: not edited.",
+    "Other App.tsx screens: only the numerology back handler, the numerology width condition and the Journal link prop change.",
+    ".claude/ stays local and is not committed."
+  ],
+  "impact": {
+    "entryPoint": "Bản đồ số from Khám phá: result header, Sửa button, tabs, Nhịp tab Đọc thế nào and Cách tính fold; mục Nhật ký link opens the Journal; Android Back.",
+    "dataWrite": "None new: existing device-only choice storage and Journal prompt flow are reused.",
+    "backendContract": "None: no API, database or Edge Function changes.",
+    "adminVisibility": "None; a push to main still deploys Admin staging.",
+    "privacySafety": "Fold shows the user's own birth date on their own screen; prototype uses a fictional date. Copy avoids prediction and science claims; crisis line unchanged (115).",
+    "observability": "None needed.",
+    "rollback": "Revert the commit; no data migration involved."
+  },
+  "canonicalContracts": [
+    "apps/mobile/src/features/numerology/copy/tg1.ts",
+    "apps/mobile/src/features/numerology/calc.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing for design and content gates."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules for agents, approvals and delivery."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/feature-plans/tg1-time-horizon-2026-11-29.json",
+      "sha256": "08e4e03db5ce593bab3950d19a98cccb35bd43cb2a398717c1d077b0baaa519e",
+      "reason": "Approved TG1 design this lot revises."
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+      "sha256": "65bcd86466b9ec70d6d59c7d30f40170143bb29df92fc0dfaf925e04da06020c",
+      "reason": "Current layout; stage-1 length passes toAge instead of toAge + 1 (35-year count, R3). Hash refreshed after the TG1.1 edits."
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/copy/tg1.ts",
+      "sha256": "f843ba9bf4c4bc8cdfd0b616c21a4d1f77cd33ca8d709ef1c2af3f1fffaab30f",
+      "reason": "Current TG1 copy the new items replace. Hash refreshed after the TG1.1 edits."
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/calc.ts",
+      "sha256": "8965d234a138e9ce4f09ca1933d28b97343142615cf4e07b16aa891caf730bbc",
+      "reason": "Engine rules the 'Cách tính' copy must match (personal cycles, pinnacles keep 11/22, challenges, ages)."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record, preflight and PLAN.md update followed; no change needed."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Impact review, UX report, prototype page on the existing TG1 canvas, panel recheck; code held until Owner approval."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Five independent persona agents, merged record with dissent; designer role taken by the orchestrator for a quick recheck (noted in the record)."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Four reviewers (symbolic-systems, language, safety, sources), three rounds, 16 PASS; record with content hashes."
+    }
+  ],
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/tg1-time-horizon-2026-11-29.md",
+    "purchasePsychology": "No paid ask on the Nhịp tab; premium buyer could check the numbers by hand, which supports trust before any later offer. Paywall not reached.",
+    "shareMotivation": "No share change; a share card without the birth date stays a separate later lot."
+  },
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API involved."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable: no backend or data access change.",
+    "sensitiveData": "The fold shows the user's own birth date on their own screen only; nothing new is sent or stored.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "Birth date already validated by the existing input; no new input.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, no deploy, no release; a push to main still deploys Admin staging.",
+    "stopCondition": "Stop if the work needs a new screen, state or copy not on the approved tg11 boards.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/content-reviews/tg1-1-how-calc-review-2026-11-30.json",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/customer-reviews/tg1-time-horizon-2026-11-29.md",
+      "PLAN.md",
+      "apps/mobile/App.tsx",
+      "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+      "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+      "apps/mobile/src/features/numerology/copy/tg1.ts",
+      "apps/mobile/src/features/numerology/__tests__/NumerologyScreen.test.tsx",
+      "apps/mobile/src/features/numerology/__tests__/NumerologyTime.test.tsx",
+      "apps/mobile/src/features/numerology/NumerologyTimePreview.tsx"
+    ],
+    "note": "Documents edited before this widening: content review, registry, customer-review recheck and PLAN.md during the 30/11 review (process slip noted earlier), then the approval fields and two new screen contracts after the Owner said \"Duyệt TG1.1\". No app code changed before this record passed preflight. App code (tg1.ts, NumerologyTime, NumerologyScreen, App.tsx wiring) and tests changed after this record passed preflight on 30/11, inside writeScope. NumerologyTimePreview.tsx: dev-only preview gains ?full=1 to render the whole NumerologyScreen for the build check."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/tg1-1-how-calc-2026-11-30.json",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở app > Khám phá > Bản đồ số, nhập ngày sinh: tab Nhịp > Đọc thế nào gọn hơn, bấm Cách tính để mở từng phép tính; Năm cá nhân bấm Khớp rồi chạm mục Nhật ký; bấm Sửa để về ô nhập, Quay lại về kết quả cùng tab; nút quay lại trên kết quả về Khám phá; thử cỡ chữ lớn trong cài đặt máy.",
+  "residualRisk": "Medium-low: layout change in one screen plus App.tsx wiring. Device behaviour (Android Back, font 150-200%, TalkBack, Oracle overlap) not verified until tested on a phone.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 30/11/2026: approved decisions 1, 2, 4, 5; rejected 3; Back rule = recommended option, kicker removed, body text 15, draft note stays automatic (hidden while content is approved). Then \"Duyệt TG1.1\": design and copy approved; coding started in this record.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-tg11-cach-tinh-2026-11-30",
+    "screens": [
+      "Nhịp thời gian · Đọc thế nào rút gọn, Cách tính gập và mở, dòng xem lại lựa chọn có liên kết mục Nhật ký, câu ngày đã sửa (tg11-Main)",
+      "Bản đồ số · thanh tiêu đề và tab, quay lại, Sửa, cỡ chữ 1.0/1.3/1.5/2.0, khổ 360/412/430/768 (tg11-Devices)"
+    ],
+    "ownerApprovalReference": "Owner duyệt trong phiên 30/11/2026: \"Duyệt TG1.1\" cho trang 'TG1.1 · Cách tính & hiển thị (30/11)' trên canvas, phiên bản 1796052861-7b6a.",
+    "contractScreens": [
+      "tg11-Main",
+      "tg11-Devices"
+    ]
+  }
+}

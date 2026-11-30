@@ -151,3 +151,82 @@ Verified on the build: layout order, "Đọc thế nào" expanded, Khớp (saved
 ### Debate
 
 Only P1 is B1 (share card), already rejected for TG1 with the Owner's decision 4; social_sharer's earlier compromise stands. No P0. No P0 or P1 is left open. All other items are P2/P3 and change UI or copy, so none was applied to code: they go to the Owner as proposals through the design gate and copy approval.
+
+## TG1.1 quick recheck (30/11/2026, append)
+
+- **Scope:** Owner decisions 1, 2, 4 and 5 of 30/11/2026 (shorter "Đọc thế nào" plus a new collapsed "Cách tính" fold; a line saying where the Khớp / Một phần / Không khớp choice shows again; the "Đối chiếu được ngay trong ngày" fix; header, fonts and Back across devices). Decision 3 (the "không phải khoa học" line under the title) was rejected by the Owner and stays in the footer.
+- **Evidence channel:** prototype only, canvas page "TG1.1 · Cách tính & hiển thị (30/11)" (`#page-tg11-cach-tinh-2026-11-30`), boards tg11-Main, tg11-Devices, tg11-Notes. Large-font boards are browser simulations, not phone screenshots.
+- **Run:** five independent persona agents (Sonnet 5.5, effort medium for a quick recheck), each briefed only with its persona file, the scenario and the canvas link. Synthetic hypotheses, not real users.
+- **Scenario:** on the Nhịp tab, (1) tell how long each layer lasts, (2) check one number by hand in "Cách tính", (3) after choosing "Khớp", find where it shows again, (4) switch tabs, scroll and go Back without getting lost.
+
+### Per-persona summary
+
+| Persona | Tasks 1-4 | Main point |
+|---|---|---|
+| gen_z_discovery | 1 and 4 fine; 2 and 3 done but easy to get lost | "Cách tính" is a wall of text; wants a tap path after choosing |
+| emotional_reflection | done | Choice path unclear; "Thử thách" lines heavy at night; wants a "chỉ để nhìn lại" cue |
+| wisdom_mentor | done | 34 vs 35 years; wants a worked example first and a named source; scroll per tab |
+| social_sharer | 1 and 2 yes, 3 and 4 partly | No tappable "xem lại"; draft note on every tab erodes trust; share card would show the birth date |
+| premium_buyer | checked year, month and day by hand successfully | One calculation per line; 34 vs 35; paywall not reached |
+
+### Merged findings (recheck)
+
+| ID | Sev | Personas | Status | Finding | Decision |
+|---|---|---|---|---|---|
+| R1 | P1/P2 | all 5 | observed_on_prototype | "Cách tính" opened is seven dense paragraphs; hard to check stages and challenges by hand. | **Accepted.** One step per block: label, rule in muted text, each calculation on its own line, results in bold gold. Wording unchanged (breaks only at "." or ";"), so the content review still holds. Sub-accordions rejected: more taps for the same text. |
+| R2 | P1/P2 | all 5 | observed_on_prototype | After choosing there is no tappable path; TG1-48 only describes it. | **Accepted without new copy:** "mục Nhật ký" in TG1-48 becomes a link that opens the Journal; the pressed button stays highlighted. A separate "Xem lựa chọn đã ghi" screen rejected: choices only exist for the year and the current stage, both on this tab. |
+| R3 | P2 | 4 (not gen Z) | observed_on_prototype | Stage 1 label says "34 năm" but ages 0–34 are 35 years. | **Accepted, a counting bug in the shipped build:** `NumerologyTime.tsx` passes `toAge` as the stage-1 length; it should be `toAge + 1`, for the label and the progress bar. No copy change. |
+| R4 | P2 | 3 | observed_on_prototype | "Bản thử: phần diễn giải đang chờ người duyệt chuyên môn" on every tab makes the numbers feel unchecked. | **Owner option.** It is an honest state (expert review pending). Proposal: keep it, but show it once per tab visit under the footer line instead of at the top. Not drawn yet. |
+| R5 | P2 | 2 | observed_on_prototype | "Thử thách" and stage text feel like a verdict at night; disclaimer only in the footer. | **Rejected for now:** the Owner chose (decision 3) to keep the disclaimer in the footer; the Thử thách block already opens with "Đọc như chỗ để ý tới, chứ không là kết luận về bạn." Revisit if the expert review flags the lines. |
+| R6 | P3 | 2 | observed_on_prototype | Wants a named source or "cách tính của Nilaza". | **Rejected:** sources disagree on details, and "của Nilaza" would claim a method Nilaza did not invent. TG1-41/45/47 already say so plainly. |
+| R7 | P3 | 2 | observed_on_prototype | Kicker "NHỊP THỜI GIAN" repeats the tab name. | **Owner option** (UX report R6). |
+| R8 | P1/P2 | all 5 | hypothesis | Back rule, scroll position per tab, diacritics and pinned header at 150–200 %, Oracle button over the footer. | **Stays a hypothesis** until checked on an Android phone. Back rule R2 needs an Owner decision. |
+| R9 | P3 | sharer | hypothesis | A screenshot would expose the birth date. | Share card is a separate later lot (Owner decision 4 of TG1). |
+
+### Debate
+
+The orchestrator answered each P1/P2 in the role of the UI/UX designer (no separate designer agent was run for this quick recheck; noted as a process shortcut). R1, R2 and R3 change the prototype and were applied on the canvas (tg11-Main, version 98). R5 and R6 are rejected with the reasons above; the emotional_reflection and wisdom_mentor dissent is recorded. R4, R7 and the Back rule go to the Owner as single decisions. No P0. The P1s still open (R8) are device hypotheses, not prototype faults: they block release QA, not design approval.
+
+### Owner decisions on the recheck (30/11/2026)
+
+- Back rule: the recommended option. On-screen back and Android Back both go to Khám phá from the result. "Sửa" opens the input, and back from the input returns to the result on the same tab.
+- Kicker "NHỊP THỜI GIAN": removed.
+- Body text: 15/24 (not 16).
+- R4 ("Bản thử" note): no design change needed. The note shows only while `numerology-blocks.json` or `numerology-reading-extra.json` is not approved. Both are Owner-approved (25, 27 and 30/11), so the current build already hides it. The note was drawn on the prototype by mistake and has been removed from the TG1.1 boards (canvas version 99). The automatic rule stays, so the note comes back only if that content is edited and not yet re-approved.
+
+## TG1.1 post-coding run (30/11/2026)
+
+- **Channel:** `web_export` (Expo web build of the mobile app, local preview `NumerologyTimePreview?full=1`), dark theme, widths 340 / 412 / 768.
+- **Data:** fictional birth date 15/03/2000, no name, today 30/11/2026. No real user data.
+- **Personas:** all five (Sonnet, run in parallel, each saw only its persona file, the scenario, six screenshots and the build text).
+- **Scenario:** open Bản đồ số → tab Nhịp, understand where the numbers come from ("Cách tính"), mark "Khớp" on the year and find where that choice lives, then edit the birth date and come back.
+- These are synthetic personas, not real users.
+
+### Build vs approved boards (tg11-Main, tg11-Devices)
+
+Matches: pinned title bar and tabs, no kicker, metaline "15/03/2000 · Sửa", "Đọc thế nào" and "Cách tính" closed by default, one calculation per line, numbers match the boards (6 + 3 + 1 = 10 → 1, 33 → 6, stages 9/8/8/5, challenges 3/4/1/1), stage 1 shows 35 years, "mục Nhật ký" link opens the Journal, 2×2 tabs below 360 width, content capped at 720 on tablet, draft note hidden.
+
+Deviations:
+1. "Cách tính" closes again after returning from "Sửa" (the block remounts). Accepted: the board does not define this state; harmless.
+2. Fonts on web differ slightly from Android. Not a fault; check on a phone.
+
+### Merged findings (post-coding)
+
+| ID | Sev | Personas | Status | Finding | Decision |
+|---|---|---|---|---|---|
+| B1 | P2 | gen Z, emotional, sharer, buyer | observed_on_build | After "Khớp" the three sentences are dense for one tap; where the choice lives gets lost. | **Follow-up (copy).** The text is Owner-approved copy (TG1-48) that answers the earlier R2. Shortening it needs a content-review round; logged for the next TG lot. |
+| B2 | P2 | gen Z, emotional, buyer | observed_on_build | "Sửa" looks like a label, not a button. | **Partly rejected:** the touch area is already 48×48 (`edit` style). The look follows the approved board. A pen icon is a possible later tweak. |
+| B3 | P2 | all 5 | observed_on_build | "Cách tính" opened is still heavy text. | **Rejected for now:** closed by default, one calculation per line as approved (R1). |
+| B4 | P2 | wisdom, buyer | observed_on_build | Life-path 11 is not shown in "Cách tính"; "rút gọn 2" for age milestones vs "giữ 11" for stages looks inconsistent. | **Follow-up (copy).** Valid; needs one approved line, e.g. the life-path sum. Goes through content review. |
+| B5 | P2/P3 | wisdom, emotional, buyer | observed_on_build | "giai đoạn đỉnh cao" for ages 0–34 sounds odd at 26. | **Follow-up (copy),** with B4. |
+| B6 | P2 | buyer, gen Z, sharer | observed_on_build | Own numbers (Hôm nay 6 · Tháng 3 · Năm 1) come after the explanation. | **Follow-up (design).** Changes the approved order; needs a board. |
+| B7 | P1 | sharer | observed_on_build | No shareable card per block; share icon does not say what it shares. | **Out of TG1.1 scope:** share card is a separate later lot (TG1 Owner decision 4). Not a regression. |
+| B8 | P1 | sharer (emotional agrees) | observed_on_build | Birth date sits on screen under the tabs, so a screenshot shows it. | **Kept as designed:** the metaline was on the approved board and tells the user whose map it is. The share card must never carry the birth date (rule for that lot). |
+| B9 | P3 | wisdom, buyer | observed_on_build | "Đã qua 10/12 tháng" on 30/11; asks for a named source; why the year changes on 1/1. | Months count full months (correct). Source and 1/1 rule: the earlier R6 decision stands. |
+| B10 | P3 | gen Z, buyer | hypothesis | 2×2 tabs take height on narrow phones. | As approved (tg11-Devices). Check on a phone. |
+
+Positive, observed by several personas: back and "Sửa" flow is clear, no paywall or pressure, the honest "viết chung cho mọi người" line builds trust, the numbers add up when checked by hand (wisdom checked every sum).
+
+### Debate and close
+
+The orchestrator answered as the UI/UX designer (no separate designer agent; process shortcut, as in the recheck). No P0. The two P1s (B7, B8) are from one persona and concern the share lot, not a fault in the TG1.1 build; sharer dissent is recorded. Copy follow-ups B1, B4, B5 and design follow-up B6 go to the next TG lot through content review and the design gate. Device behaviour (Android Back, font 150–200 %, TalkBack, Oracle button overlap) stays a hypothesis until tested on a phone.

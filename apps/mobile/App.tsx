@@ -4254,6 +4254,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
 
   // Android Back: close a dialog, step back inside Tarot or a chat room, else return to Hôm nay.
   // Astrology handles its own stages; on Hôm nay the system default (leave the app) applies.
+  const numerologyBackRef = useRef<(() => boolean) | null>(null);
   const backRef = useRef<() => boolean>(() => false);
   backRef.current = () => {
     if (confirmationDialog) {
@@ -4262,6 +4263,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     }
     if (screen === "astrology") return false;
     if (screen === "numerology") {
+      // TG1.1: back from the input opened by "Sửa" returns to the result; otherwise Khám phá.
+      if (numerologyBackRef.current?.()) return true;
       navigate("explore");
       return true;
     }
@@ -6055,7 +6058,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         </View>
       ) : null}
       <View style={styles.appShell}>
-        <FadeInView key={screen} style={[styles.surfaceShell, { maxWidth: screen === "profile" || screen === "journal" || (screen === "chat" && chatMode === "detail") ? adaptiveLayout.focusedContentMaxWidth : adaptiveLayout.contentMaxWidth }]}>
+        <FadeInView key={screen} style={[styles.surfaceShell, { maxWidth: screen === "profile" || screen === "journal" || screen === "numerology" || (screen === "chat" && chatMode === "detail") ? adaptiveLayout.focusedContentMaxWidth : adaptiveLayout.contentMaxWidth }]}>
         {screen === "chat" && (chatMode === "oracle" || chatMode === "room" || chatMode === "council") ? (
           chatScreen
         ) : screen === "tarot" ? (
@@ -6153,15 +6156,16 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             initialBirth={{date:birthDate,time:birthTime,place:birthPlace,unknown:birthTimeUnknown}}
             onBack={() => navigate("explore")} />
         ) : screen === "numerology" ? (
-          <ScrollView style={{ flex: 1, minHeight: 0 }} contentContainerStyle={[styles.screen, { paddingHorizontal: adaptiveLayout.gutter }]} keyboardShouldPersistTaps="handled">
-            <NumerologyScreen key={scope.key} language={language} storage={scope.userId ? storage : undefined}
+          <View style={{ flex: 1, minHeight: 0 }}>
+            <NumerologyScreen key={scope.key} backHandlerRef={numerologyBackRef} language={language} storage={scope.userId ? storage : undefined}
               initialBirthDate={birthDate} onBirthDateChange={setBirthDate} onOpenShare={openShareSheet}
               onEvent={(name, metadata) => recordEvent(name, metadata)}
               onRequestPrivateMessage={tarotServerMode ? (payload) => requestNumerologyMessage(payload, backendOptions) : undefined}
               onRequestReport={tarotServerMode ? (payload) => requestNumerologyReport(payload, backendOptions) : undefined}
               onWriteJournal={(prompt) => { setJournalPrompt(prompt); setJournalEntryToOpen(null); navigate("journal"); }}
+              onOpenJournal={() => { setJournalPrompt(null); setJournalEntryToOpen(null); navigate("journal"); }}
               onBack={() => navigate("explore")} />
-          </ScrollView>
+          </View>
         ) : screen === "bookQuote" ? (
           <BookQuoteScreen key={`${scope.key}:${bookQuoteBook ?? ""}`} language={language} book={bookQuoteBook}
             storage={scope.userId ? storage : undefined}

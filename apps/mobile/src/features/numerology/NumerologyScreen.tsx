@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { colors, radius, typography } from "../../theme";
 import type { Language } from "../../types";
@@ -19,6 +19,9 @@ import type { ReportStorage } from "./reportStore";
 // sections "Bạn" and "Biểu đồ ngày sinh"; Lô 5 adds "Nhịp thời gian", "Hợp số" and the "Lời nhắn riêng · Sắp có" card.
 // The section bar (Bạn · Biểu đồ · Nhịp · Hợp số) and "Viết vào Nhật ký" follow the canvas NumMap (28/11).
 // The AI report and "Hỏi Nilaza" belong to later batches.
+// TG1.1 (board tg11-Devices, Owner-approved 30/11/2026): pinned title bar and tabs outside the scroll, a hairline
+// once the page scrolls, "Sửa" on the name line, back on the result goes to Khám phá, back from the input opened by
+// "Sửa" returns to the result on the same tab. Tabs become a 2x2 grid at font scale 1.3+ or width under 360.
 
 const teal = "#9FD3CF";
 const amber = "#E3B583";
@@ -43,21 +46,47 @@ type Props = {
   onRequestReport?: (payload: ReportPayload) => Promise<NumerologyReportOutcome>;
   /** Opens the Journal pre-filled with an approved question; the name, date and numbers are not passed. */
   onWriteJournal?: (prompt: string) => void;
+  /** TG1.1: "mục Nhật ký" under a saved choice opens the Journal list. */
+  onOpenJournal?: () => void;
+  /** TG1.1: App's Android Back asks the screen first; true means the screen handled it. */
+  backHandlerRef?: { current: (() => boolean) | null };
   onBack: () => void;
 };
+
+const capChrome = 1.3;
 
 type ResultSection = "you" | "chart" | "time" | "compat";
 
 // Characters that are neither letters nor spaces: digits and symbols are skipped by the calculation, so say so.
 const oddNameChars = /[0-9_@#$%^&*()+=<>/\\|~`!?;:,"[\]{}]/;
 
-export function NumerologyScreen({ language, storage, initialBirthDate, onBirthDateChange, onOpenShare, onEvent, onRequestPrivateMessage, onRequestReport, onWriteJournal, onBack }: Props) {
+export function NumerologyScreen({ language, storage, initialBirthDate, onBirthDateChange, onOpenShare, onEvent, onRequestPrivateMessage, onRequestReport, onWriteJournal, onOpenJournal, backHandlerRef, onBack }: Props) {
   const vi = language === "vi";
   const [birthDate, setBirthDate] = useState(initialBirthDate);
   const [name, setName] = useState("");
   const [map, setMap] = useState<NumerologyMap | null>(null);
   const [shownName, setShownName] = useState("");
+  // "Sửa" keeps the result in memory so back from the input returns to it on the same tab.
+  const [editing, setEditing] = useState(false);
+  const [section, setSection] = useState<ResultSection>("you");
+  const [scrolled, setScrolled] = useState(false);
+  const scrollRef = useRef<ScrollView>(null);
   const nameTouched = useRef(false);
+  const showResult = Boolean(map) && !editing;
+
+  const handleBack = () => {
+    if (map && editing) {
+      setEditing(false);
+      return true;
+    }
+    onBack();
+    return true;
+  };
+  if (backHandlerRef) backHandlerRef.current = handleBack;
+  useEffect(() => () => {
+    if (backHandlerRef) backHandlerRef.current = null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     onEvent?.("numerology_opened");
@@ -84,51 +113,75 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
     const next = buildNumerologyMap(birthDate, used);
     if (!next) return;
     setMap(next);
+    setEditing(false);
+    setSection("you");
     setShownName(next.name ? cleanName(used).trim() : "");
     if (withName && storage) void saveName(storage, name);
     onEvent?.("numerology_computed", { hasName: Boolean(next.name) });
   };
 
-  const share = map && onOpenShare ? () => onOpenShare(shareRequest(map, language)) : undefined;
+  const share = map && showResult && onOpenShare ? () => onOpenShare(shareRequest(map, language)) : undefined;
+  const changeSection = (next: ResultSection) => {
+    setSection(next);
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  };
+  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const next = event.nativeEvent.contentOffset.y > 8;
+    if (next !== scrolled) setScrolled(next);
+  };
+  const dateText = map ? `${String(map.birth.day).padStart(2, "0")}/${String(map.birth.month).padStart(2, "0")}/${map.birth.year}` : "";
 
   return (
-    <ScrollView testID="numerology-screen" contentContainerStyle={s.screen} keyboardShouldPersistTaps="handled">
-      <View style={s.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Quay lại" : "Back"} onPress={map ? () => setMap(null) : onBack} hitSlop={8} style={s.iconButton}>
-          <Ionicons name="chevron-back" size={22} color={colors.ivory} />
-        </Pressable>
-        <Text style={s.headerKicker}>{vi ? "BẢN ĐỒ SỐ" : "NUMBER MAP"}</Text>
-        {share ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Chia sẻ thẻ số chủ đạo" : "Share life path card"} onPress={share} hitSlop={8} style={s.iconButton}>
-            <Ionicons name="share-outline" size={22} color={colors.ivory} />
+    <View testID="numerology-screen" style={s.root}>
+      <View style={[s.pinned, scrolled && s.pinnedLine]}>
+        <View style={s.bar}>
+          <Pressable testID="numerology-back" accessibilityRole="button" accessibilityLabel={vi ? "Quay lại" : "Back"} onPress={handleBack} style={s.iconButton}>
+            <Ionicons name="chevron-back" size={24} color={colors.ivory} />
           </Pressable>
-        ) : (
-          <View style={s.iconButton} />
-        )}
+          <Text accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={capChrome} style={s.barTitle}>{vi ? "Bản đồ số" : "Number map"}</Text>
+          {share ? (
+            <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Chia sẻ thẻ số chủ đạo" : "Share life path card"} onPress={share} style={s.iconButton}>
+              <Ionicons name="share-outline" size={22} color={colors.ivory} />
+            </Pressable>
+          ) : (
+            <View style={s.iconButton} />
+          )}
+        </View>
+        {showResult ? <View style={s.tabsWrap}><SectionBar value={section} onChange={changeSection} language={language} /></View> : null}
       </View>
-      {!(numerologyContentReviewed && numerologyExtraReviewed) ? (
-        <Text testID="numerology-draft-note" style={s.draft}>
-          {vi ? "Bản thử: phần diễn giải đang chờ người duyệt chuyên môn. Hãy đọc như một gợi ý để tự soi." : "Test version: the readings are waiting for an expert reviewer. Read them as prompts for reflection."}
-        </Text>
-      ) : null}
-      {map ? (
-        <Result map={map} name={shownName} language={language} onShare={share} onAddName={() => setMap(null)}
-          // No metadata: the other person's date, name and numbers never reach an event.
-          onCompared={() => onEvent?.("numerology_compat_compared")} onRequestPrivateMessage={onRequestPrivateMessage}
-          reportStorage={storage as ReportStorage | undefined} onRequestReport={onRequestReport}
-          onWriteJournal={onWriteJournal ? (prompt) => { onEvent?.("numerology_journal_opened"); onWriteJournal(prompt); } : undefined} />
-      ) : (
-        <Input
-          language={language}
-          birthDate={birthDate}
-          birthPrefilled={Boolean(initialBirthDate)}
-          name={name}
-          onBirthDate={changeBirth}
-          onName={(value) => { nameTouched.current = true; setName(cleanName(value)); }}
-          onCompute={compute}
-        />
-      )}
-    </ScrollView>
+      <ScrollView ref={scrollRef} style={s.scroll} contentContainerStyle={s.screen} keyboardShouldPersistTaps="handled"
+        onScroll={onScroll} scrollEventThrottle={32}>
+        {!(numerologyContentReviewed && numerologyExtraReviewed) ? (
+          <Text testID="numerology-draft-note" style={s.draft}>
+            {vi ? "Bản thử: phần diễn giải đang chờ người duyệt chuyên môn. Hãy đọc như một gợi ý để tự soi." : "Test version: the readings are waiting for an expert reviewer. Read them as prompts for reflection."}
+          </Text>
+        ) : null}
+        {map && showResult ? (<>
+          <View style={s.metaline}>
+            <Text testID="numerology-meta" style={s.metaText}>{shownName ? `${shownName} · ${dateText}` : dateText}</Text>
+            <Pressable testID="numerology-edit" accessibilityRole="button" accessibilityLabel={vi ? "Sửa ngày sinh và họ tên" : "Edit birth date and name"}
+              onPress={() => setEditing(true)} style={s.edit}>
+              <Text maxFontSizeMultiplier={1.5} style={s.editText}>{vi ? "Sửa" : "Edit"}</Text>
+            </Pressable>
+          </View>
+          <Result map={map} language={language} section={section} onShare={share} onAddName={() => setEditing(true)}
+            // No metadata: the other person's date, name and numbers never reach an event.
+            onCompared={() => onEvent?.("numerology_compat_compared")} onRequestPrivateMessage={onRequestPrivateMessage}
+            reportStorage={storage as ReportStorage | undefined} onRequestReport={onRequestReport} onOpenJournal={onOpenJournal}
+            onWriteJournal={onWriteJournal ? (prompt) => { onEvent?.("numerology_journal_opened"); onWriteJournal(prompt); } : undefined} />
+        </>) : (
+          <Input
+            language={language}
+            birthDate={birthDate}
+            birthPrefilled={Boolean(initialBirthDate)}
+            name={name}
+            onBirthDate={changeBirth}
+            onName={(value) => { nameTouched.current = true; setName(cleanName(value)); }}
+            onCompute={compute}
+          />
+        )}
+      </ScrollView>
+    </View>
   );
 }
 
@@ -246,6 +299,8 @@ function howLines(map: NumerologyMap, vi: boolean) {
 
 function SectionBar({ value, onChange, language }: { value: ResultSection; onChange: (next: ResultSection) => void; language: Language }) {
   const vi = language === "vi";
+  const { width, fontScale } = useWindowDimensions();
+  const grid = fontScale >= 1.3 || width < 360;
   const items: { id: ResultSection; label: string }[] = [
     { id: "you", label: vi ? "Bạn" : "You" },
     { id: "chart", label: vi ? "Biểu đồ" : "Chart" },
@@ -253,13 +308,13 @@ function SectionBar({ value, onChange, language }: { value: ResultSection; onCha
     { id: "compat", label: vi ? "Hợp số" : "Match" }
   ];
   return (
-    <View testID="numerology-sections" accessibilityRole="tablist" style={s.segments}>
+    <View testID="numerology-sections" accessibilityRole="tablist" style={[s.segments, grid && s.segmentsGrid]}>
       {items.map((item) => {
         const on = item.id === value;
         return (
           <Pressable key={item.id} testID={`numerology-section-${item.id}`} accessibilityRole="tab" accessibilityState={{ selected: on }}
-            onPress={() => onChange(item.id)} style={[s.segment, on && s.segmentOn]}>
-            <Text numberOfLines={1} style={[s.segmentText, on && s.segmentTextOn]}>{item.label}</Text>
+            onPress={() => onChange(item.id)} style={[s.segment, grid && s.segmentGrid, on && s.segmentOn]}>
+            <Text numberOfLines={grid ? 2 : 1} maxFontSizeMultiplier={capChrome} style={[s.segmentText, grid && s.center, on && s.segmentTextOn]}>{item.label}</Text>
           </Pressable>
         );
       })}
@@ -267,18 +322,15 @@ function SectionBar({ value, onChange, language }: { value: ResultSection; onCha
   );
 }
 
-function Result({ map, name, language, onShare, onAddName, onCompared, onRequestPrivateMessage, reportStorage, onRequestReport, onWriteJournal }: { map: NumerologyMap; name: string; language: Language; onShare?: () => void; onAddName: () => void; onCompared?: () => void;
-  onRequestPrivateMessage?: Props["onRequestPrivateMessage"]; reportStorage?: ReportStorage; onRequestReport?: Props["onRequestReport"]; onWriteJournal?: (prompt: string) => void }) {
+function Result({ map, language, section, onShare, onAddName, onCompared, onRequestPrivateMessage, reportStorage, onRequestReport, onWriteJournal, onOpenJournal }: { map: NumerologyMap; language: Language; section: ResultSection; onShare?: () => void; onAddName: () => void; onCompared?: () => void;
+  onRequestPrivateMessage?: Props["onRequestPrivateMessage"]; reportStorage?: ReportStorage; onRequestReport?: Props["onRequestReport"]; onWriteJournal?: (prompt: string) => void; onOpenJournal?: () => void }) {
   const vi = language === "vi";
-  const [section, setSection] = useState<ResultSection>("you");
   const [picked, setPicked] = useState<NumerologyKind | null>(null);
   const present = Object.keys(map.grid.counts).map(Number).sort((a, b) => a - b);
   // Open on the most repeated digit (the lowest one on a tie), so a "×3" cell is read first.
   const [digit, setDigit] = useState<number | null>(present.reduce<number | null>((best, d) => (best === null || map.grid.counts[d] > map.grid.counts[best] ? d : best), null));
   const notes = arrowNotes(language);
   const lifeBlock = numberBlock(map.lifePath, language);
-  const { day, month, year } = map.birth;
-  const dateText = `${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${year}`;
   const [headline, root] = map.lifePath.label.split("/");
   const tiles: { kind: NumerologyKind; number: NumerologyNumber; from: string }[] = [
     { kind: "birthday", number: map.birthday, from: vi ? "Từ ngày sinh" : "From birth date" },
@@ -294,11 +346,6 @@ function Result({ map, name, language, onShare, onAddName, onCompared, onRequest
   const hasEmptyCells = present.length < 9;
   return (
     <View style={s.stack}>
-      <View style={s.stackSm}>
-        <Text style={s.kicker}>{name ? `${name.toUpperCase()} · ${dateText}` : dateText}</Text>
-        <SectionBar value={section} onChange={setSection} language={language} />
-      </View>
-
       {section === "you" ? (<>
       <View style={s.stackSm}>
         <View testID="number-lifePath" style={s.hero}>
@@ -374,7 +421,7 @@ function Result({ map, name, language, onShare, onAddName, onCompared, onRequest
       <Text style={s.hint}>{notes.label}</Text>
       </>) : null}
 
-      {section === "time" ? <NumerologyTime map={map} language={language} storage={reportStorage} onWriteJournal={onWriteJournal} /> : null}
+      {section === "time" ? <NumerologyTime map={map} language={language} storage={reportStorage} onWriteJournal={onWriteJournal} onOpenJournal={onOpenJournal} /> : null}
       {section === "compat" ? <NumerologyCompat map={map} language={language} onCompared={onCompared} /> : null}
 
       {/* TG1: the time tab has its own journal button and footer (board tg1-Main). */}
@@ -510,15 +557,24 @@ function Grid({ counts, language, selected, onSelect }: { counts: Record<number,
 }
 
 const s = StyleSheet.create({
-  screen: { paddingTop: 4, paddingBottom: 48, gap: 16 },
+  root: { flex: 1, minHeight: 0 },
+  scroll: { flex: 1, minHeight: 0 },
+  // 96: room for the floating Oracle launcher so it never covers the last row (board tg11-Devices).
+  screen: { paddingHorizontal: 20, paddingTop: 4, paddingBottom: 96, gap: 16 },
+  pinned: { backgroundColor: colors.charcoal },
+  pinnedLine: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: "rgba(247, 241, 230, 0.12)" },
+  bar: { height: 56, paddingHorizontal: 4, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  barTitle: { flex: 1, minWidth: 0, textAlign: "center", color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, lineHeight: 22 },
+  metaline: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
+  metaText: { flex: 1, minWidth: 0, color: soft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 20 },
+  edit: { minWidth: 48, minHeight: 48, paddingHorizontal: 8, alignItems: "center", justifyContent: "center" },
+  editText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 20 },
   stack: { gap: 16 },
   stackSm: { gap: 8 },
   flex: { flex: 1, minWidth: 0 },
   center: { textAlign: "center" },
   gapTop: { marginTop: 8 },
-  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
-  headerKicker: { color: teal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5 },
+  iconButton: { width: 48, height: 48, alignItems: "center", justifyContent: "center" },
   draft: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, padding: 10, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(247, 241, 230, 0.2)" },
   h1: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 36 },
   h2: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 26, lineHeight: 31 },
@@ -536,10 +592,14 @@ const s = StyleSheet.create({
   link: { minHeight: 44, justifyContent: "center", paddingHorizontal: 8 },
   secondary: { minHeight: 48, borderRadius: 24, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 18 },
   secondaryText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  segments: { flexDirection: "row", padding: 4, gap: 4, borderRadius: radius.pill, backgroundColor: card, marginTop: 8 },
-  segment: { flex: 1, minWidth: 0, minHeight: 44, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
+  // Tabs: 8/16 around, capped at 480 and centred on a tablet (board tg11-Devices).
+  segments: { flexDirection: "row", padding: 4, gap: 4, borderRadius: radius.pill, backgroundColor: card, width: "100%", maxWidth: 480 },
+  tabsWrap: { paddingHorizontal: 16, paddingVertical: 8, alignItems: "center" },
+  segmentsGrid: { flexWrap: "wrap", gap: 8, padding: 0, borderRadius: radius.card, backgroundColor: "transparent" },
+  segment: { flex: 1, minWidth: 0, minHeight: 40, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
+  segmentGrid: { flexBasis: "45%", minHeight: 48, borderRadius: radius.card, backgroundColor: card, paddingVertical: 6 },
   segmentOn: { backgroundColor: "rgba(201, 164, 92, 0.2)" },
-  segmentText: { color: soft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
+  segmentText: { color: soft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 20 },
   segmentTextOn: { color: colors.ivory },
   linkText: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 14, textAlign: "center" },
   linkSoft: { color: soft },

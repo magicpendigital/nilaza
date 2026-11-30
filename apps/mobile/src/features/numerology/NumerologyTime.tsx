@@ -3,9 +3,9 @@ import { Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } fro
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { colors, typography } from "../../theme";
 import type { Language } from "../../types";
-import { challenges, completedAge, currentPinnacleIndex, localToday, personalCycles, pinnacles, type CalendarDay, type NumerologyMap, type Pinnacle } from "./calc";
+import { challenges, completedAge, currentPinnacleIndex, localToday, personalCycles, pinnacles, reduceNumber, type CalendarDay, type NumerologyMap, type Pinnacle } from "./calc";
 import { challengeFrame, challengeLine, personalDayLine, personalMonthLine, personalYearBlock, pinnacleNumberLine, pinnacleStageLine } from "./content";
-import { tg1Copy, type FitChoice, type TierId } from "./copy/tg1";
+import { tg1Copy, type CalcSeg, type CalcValues, type FitChoice, type TierId } from "./copy/tg1";
 import {
   emptyTimeFit,
   entryFor,
@@ -22,7 +22,10 @@ import {
   type TimeFitStorage
 } from "./timeFit";
 
-// TG1 "Nhịp thời gian" (Owner design approval 30/11/2026, canvas boards tg1-Main and tg1-States).
+// TG1 "Nhịp thời gian" (Owner design approval 30/11/2026, canvas boards tg1-Main and tg1-States), revised by TG1.1
+// (Owner "Duyệt TG1.1" 30/11/2026, boards tg11-Main and tg11-Devices): shorter "Đọc thế nào", a collapsed "Cách tính"
+// fold built from calc.ts, the line saying where a saved choice shows again (with a link to the Journal), stage 1
+// length = toAge + 1 years, type scale and font-scale caps from tg11-Devices.
 // Numbers come from calc.ts on the device. The fit choice and note are kept in this device's account storage only;
 // a guest has no account storage, so the fit question is not shown to a guest.
 
@@ -33,6 +36,10 @@ const goldHairline = "rgba(201, 164, 92, 0.5)";
 
 type Copy = ReturnType<typeof tg1Copy>;
 
+// tg11-Devices font-scale caps: navigation chrome (chips) 1.3, headings, buttons and rows 1.5, reading text uncapped.
+const capChrome = 1.3;
+const capHead = 1.5;
+
 type Props = {
   map: NumerologyMap;
   language: Language;
@@ -41,6 +48,8 @@ type Props = {
   /** Account storage. A guest passes nothing and no fit question is shown. */
   storage?: TimeFitStorage;
   onWriteJournal?: (prompt: string) => void;
+  /** Opens the Journal list (TG1-48 link "mục Nhật ký"). */
+  onOpenJournal?: () => void;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -49,10 +58,65 @@ const shortDate = (iso: string) => {
   return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
 };
 
-export function NumerologyTime({ map, language, today = localToday(), storage, onWriteJournal }: Props) {
+const digitSum = (n: number) => String(n).split("").reduce((sum, d) => sum + Number(d), 0);
+
+/** "1+5" or "2+0+2+6 = 10 → 1": the digit steps of a one-digit reduction (no 11/22), for the Cách tính fold. */
+export function digitSteps(n: number): string {
+  let text = String(n).split("").join("+");
+  const chain: number[] = [];
+  let value = digitSum(n);
+  while (value > 9) {
+    chain.push(value);
+    value = digitSum(value);
+  }
+  if (chain.length) text += ` = ${chain.join(" → ")} → ${value}`;
+  return text;
+}
+
+/** Display rule of TG1.1: "→" and the bracketed steps only when the number changes. */
+const reducedText = (raw: number) => {
+  const value = reduceNumber(raw, false);
+  return raw === value ? String(raw) : `${raw} → ${value} (${digitSteps(raw)})`;
+};
+const sumPrefix = (sum: number, result: number) => (sum === result ? "" : `${sum} → `);
+
+export function calcValues(map: NumerologyMap, today: CalendarDay): CalcValues {
+  const { birth } = map;
+  const single = (n: number) => reduceNumber(n, false);
+  const cycles = personalCycles(birth, today);
+  const stages = pinnacles(birth);
+  const d = single(birth.day);
+  const m = single(birth.month);
+  const yR = single(today.year);
+  const sum = d + m + yR;
+  return {
+    date: `${pad(birth.day)}/${pad(birth.month)}/${birth.year}`,
+    dayText: reducedText(birth.day),
+    monthText: reducedText(birth.month),
+    yearText: reducedText(today.year),
+    d,
+    m,
+    yR,
+    sumPrefix: sumPrefix(sum, cycles.year),
+    py: cycles.year,
+    M: today.month,
+    pmPrefix: sumPrefix(cycles.year + today.month, cycles.month),
+    pm: cycles.month,
+    D: today.day,
+    pdPrefix: sumPrefix(cycles.month + today.day, cycles.day),
+    pd: cycles.day,
+    p: [stages[0].number.label, stages[1].number.label, stages[2].number.label, stages[3].number.label],
+    firstEnd: stages[0].toAge ?? 0,
+    root: map.lifePath.root,
+    p4From: stages[3].fromAge,
+    c: challenges(birth)
+  };
+}
+
+export function NumerologyTime({ map, language, today = localToday(), storage, onWriteJournal, onOpenJournal }: Props) {
   const c = tg1Copy(language);
-  const { fontScale } = useWindowDimensions();
-  const stack = fontScale >= 1.5;
+  const { fontScale, width } = useWindowDimensions();
+  const stack = fontScale >= 1.5 || (fontScale >= 1.3 && width < 400);
   const cycles = personalCycles(map.birth, today);
   const year = personalYearBlock(cycles.year, language);
   const stages = pinnacles(map.birth);
@@ -63,6 +127,7 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
 
   const [fit, setFit] = useState<TimeFitState | null>(storage ? null : emptyTimeFit);
   const [howOpen, setHowOpen] = useState(true);
+  const [calcOpen, setCalcOpen] = useState(false);
   const fitRef = useRef<TimeFitState>(emptyTimeFit);
 
   useEffect(() => {
@@ -117,23 +182,24 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
       : current.stage === 4
         ? c.stageFourth(age, current.fromAge, yearsInStage)
         : c.stageMiddle(age, yearsInStage + 1);
+  // Stage 1 runs from age 0 through toAge inclusive, so it lasts toAge + 1 years (35 years when it ends at 34).
   const stageBar = current.toAge === null || justStarted
     ? null
     : current.stage === 1
-      ? { done: age, total: current.toAge }
+      ? { done: age, total: current.toAge + 1 }
       : { done: yearsInStage, total: 9 };
   const backgroundSpan = current.toAge === null
     ? c.backgroundFrom(current.fromAge)
-    : c.backgroundStageYears(current.stage === 1 ? current.toAge : 9);
+    : c.backgroundStageYears(current.stage === 1 ? current.toAge + 1 : 9);
+  const calc = calcOpen ? c.calc(calcValues(map, today)) : null;
 
   const ready = Boolean(storage) && fit !== null;
-  const askProps = { c, stack, onWriteJournal };
+  const askProps = { c, stack, onWriteJournal, onOpenJournal };
 
   return (
     <View testID="numerology-time" style={s.stack}>
       <View style={s.sec}>
-        <Text style={s.kicker}>{c.kicker}</Text>
-        <Text accessibilityRole="header" style={s.h1}>{c.title}</Text>
+        <Text accessibilityRole="header" maxFontSizeMultiplier={capHead} style={[s.h1, width < 360 && s.h1Narrow]}>{c.title}</Text>
         <Text style={s.body}>{c.intro}</Text>
         <Pressable
           testID="time-how"
@@ -142,7 +208,7 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
           onPress={() => setHowOpen((open) => !open)}
           style={s.how}
         >
-          <Text style={s.howText}>{c.how}</Text>
+          <Text maxFontSizeMultiplier={capHead} style={s.howText}>{c.how}</Text>
           <Ionicons name={howOpen ? "chevron-up" : "chevron-down"} size={18} color={colors.onSurface} />
         </Pressable>
         {howOpen ? (
@@ -154,8 +220,30 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
               </View>
             ))}
             <Text style={s.meta}>{c.howBars}</Text>
-            <Text style={s.meta}>{c.howAges}</Text>
             <Text style={s.meta}>{c.howNotFit}</Text>
+          </View>
+        ) : null}
+        <Pressable
+          testID="time-calc"
+          accessibilityRole="button"
+          accessibilityState={{ expanded: calcOpen }}
+          onPress={() => setCalcOpen((open) => !open)}
+          style={s.how}
+        >
+          <Text maxFontSizeMultiplier={capHead} style={s.howText}>{c.calcTitle}</Text>
+          <Ionicons name={calcOpen ? "chevron-up" : "chevron-down"} size={18} color={colors.onSurface} />
+        </Pressable>
+        {calc ? (
+          <View testID="time-calc-body" style={s.howBody}>
+            <Text style={s.meta}>{calc.intro}</Text>
+            {calc.steps.map((step) => (
+              <View key={step.head} style={s.step}>
+                <Text style={s.stepHead}>{step.head}</Text>
+                {step.rule ? <Text style={s.stepRule}>{step.rule}</Text> : null}
+                {step.lines.map((line, i) => <CalcLine key={i} segs={line} />)}
+              </View>
+            ))}
+            <Text style={s.meta}>{calc.closing}</Text>
           </View>
         ) : null}
       </View>
@@ -163,19 +251,19 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
       <View style={s.sec}>
         <View testID="personal-day" style={s.card}>
           <Chip tier="day" span={c.tierSpan.day} c={c} />
-          <Text accessibilityRole="header" style={s.h2}>{c.dayHead(cycles.day, pad(today.day), pad(today.month))}</Text>
+          <Text accessibilityRole="header" maxFontSizeMultiplier={capHead} style={s.h2}>{c.dayHead(cycles.day, pad(today.day), pad(today.month))}</Text>
           <Text style={s.body}>{`${personalDayLine(cycles.day, language)} ${c.dayTouch}`}</Text>
         </View>
 
         <View testID="personal-month" style={s.card}>
           <Chip tier="month" span={c.tierSpan.month} c={c} />
-          <Text accessibilityRole="header" style={s.h2}>{c.monthHead(cycles.month, today.month)}</Text>
+          <Text accessibilityRole="header" maxFontSizeMultiplier={capHead} style={s.h2}>{c.monthHead(cycles.month, today.month)}</Text>
           <Text style={s.body}>{`${personalMonthLine(cycles.month, language)} ${c.monthLayer}`}</Text>
         </View>
 
         <View testID="personal-year" style={s.card}>
           <Chip tier="year" span={c.tierSpan.year} c={c} />
-          <Text accessibilityRole="header" style={s.h2}>{c.yearHead(cycles.year, today.year, year.title)}</Text>
+          <Text accessibilityRole="header" maxFontSizeMultiplier={capHead} style={s.h2}>{c.yearHead(cycles.year, today.year, year.title)}</Text>
           <Text style={s.body}>{year.leans}</Text>
           <Text style={s.meta}>{c.yearGeneric(cycles.year)}</Text>
           <Text style={s.meta}>{c.thinkLead}</Text>
@@ -200,13 +288,13 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
       </View>
 
       <View style={[s.sec, s.secGap]}>
-        <Text accessibilityRole="header" style={s.kicker}>{c.stagesKicker}</Text>
+        <Text accessibilityRole="header" maxFontSizeMultiplier={capChrome} style={s.kicker}>{c.stagesKicker}</Text>
         <Chip tier="background" span={backgroundSpan} c={c} />
         <Text style={s.meta}>{c.stagesOriginal}</Text>
         <Text style={s.body}>{c.stagesFrame}</Text>
         <View testID={`pinnacle-${current.stage}`} style={[s.card, s.cardNow]}>
           <Text testID="pinnacle-current" style={s.badge}>{justStarted ? c.justStarted : c.currentStage}</Text>
-          <Text accessibilityRole="header" style={s.h2}>{c.stageHead(current.stage, current.fromAge, current.toAge, current.number.label)}</Text>
+          <Text accessibilityRole="header" maxFontSizeMultiplier={capHead} style={s.h2}>{c.stageHead(current.stage, current.fromAge, current.toAge, current.number.label)}</Text>
           {stageBar ? <Bar done={stageBar.done} total={stageBar.total} label={c.stageBarLabel(stageBar.done, stageBar.total)} /> : null}
           <Text style={s.meta}>{stageMeta}</Text>
           <Text style={s.body}>{`${pinnacleStageLine(current.stage, language)} ${pinnacleNumberLine(current.number, language)}`}</Text>
@@ -231,7 +319,7 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
       </View>
 
       <View style={[s.sec, s.secGap]}>
-        <Text accessibilityRole="header" style={s.kicker}>{c.challengesKicker}</Text>
+        <Text accessibilityRole="header" maxFontSizeMultiplier={capChrome} style={s.kicker}>{c.challengesKicker}</Text>
         <Chip tier="background" span={c.backgroundAlongside} c={c} />
         <Text style={s.body}>{challengeFrame(language)}</Text>
         {tests.map((value, index) => {
@@ -240,7 +328,7 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
             return (
               <View key={index} testID={`challenge-${index + 1}`} style={[s.card, s.cardNow]}>
                 <Text style={s.badge}>{c.challengeBadge}</Text>
-                <Text accessibilityRole="header" style={s.h2}>{c.challengeHead(index + 1, value, span.fromAge, span.toAge)}</Text>
+                <Text accessibilityRole="header" maxFontSizeMultiplier={capHead} style={s.h2}>{c.challengeHead(index + 1, value, span.fromAge, span.toAge)}</Text>
                 <Text style={s.body}>{challengeLine(value, language)}</Text>
               </View>
             );
@@ -261,7 +349,7 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
       <View style={s.foot}>
         {onWriteJournal ? (
           <Pressable testID="numerology-write-journal" accessibilityRole="button" onPress={() => onWriteJournal(year.question)} style={s.btnPrimary}>
-            <Text style={s.btnPrimaryText}>{c.journalButton}</Text>
+            <Text maxFontSizeMultiplier={capHead} style={s.btnPrimaryText}>{c.journalButton}</Text>
           </Pressable>
         ) : null}
         <Text style={s.legal}>{c.footer}</Text>
@@ -277,7 +365,7 @@ function Chip({ tier, span, c }: { tier: TierId; span: string; c: Copy }) {
       <View style={s.scale} importantForAccessibility="no-hide-descendants">
         {[4, 6, 9, 12].map((height, i) => <View key={i} style={[s.scaleBar, { height }, i < on && s.scaleOn]} />)}
       </View>
-      <Text style={s.chipText}>
+      <Text maxFontSizeMultiplier={capChrome} style={s.chipText}>
         {c.tier[tier]}
         {span ? <Text style={s.chipSpan}>{` · ${span}`}</Text> : null}
       </Text>
@@ -300,8 +388,8 @@ function Row({ testID, title, sub, children }: { testID: string; title: string; 
     <View testID={testID} style={s.row}>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={`${title}. ${sub}`} onPress={() => setOpen((v) => !v)} style={s.rowHead}>
         <View style={s.rowMain}>
-          <Text style={s.rowTitle}>{title}</Text>
-          <Text style={s.rowSub}>{sub}</Text>
+          <Text maxFontSizeMultiplier={capHead} style={s.rowTitle}>{title}</Text>
+          <Text maxFontSizeMultiplier={capHead} style={s.rowSub}>{sub}</Text>
         </View>
         <Ionicons name={open ? "chevron-up" : "chevron-down"} size={18} color={colors.muted} />
       </Pressable>
@@ -332,10 +420,19 @@ type AskProps = {
   onSaveNote: (note: string) => Promise<boolean>;
   onClear: () => Promise<boolean>;
   onWriteJournal?: (prompt: string) => void;
+  onOpenJournal?: () => void;
 };
 
+function CalcLine({ segs }: { segs: CalcSeg[] }) {
+  return (
+    <Text style={s.stepMath}>
+      {segs.map((seg, i) => (typeof seg === "string" ? seg : <Text key={i} style={s.stepResult}>{seg.b}</Text>))}
+    </Text>
+  );
+}
+
 /** Board tg1-States: none chosen, saved Fits / Partly / Doesn't fit, return visit with the note hidden, choose again, clear, save error. */
-function FitAsk({ testID, question, entry, c, stack, onChoose, onSaveNote, onClear, onWriteJournal }: AskProps) {
+function FitAsk({ testID, question, entry, c, stack, onChoose, onSaveNote, onClear, onWriteJournal, onOpenJournal }: AskProps) {
   // A choice saved on an earlier visit opens in the return view; a choice made now shows its reply.
   const [mode, setMode] = useState<"return" | "choose" | "replied">(entry ? "return" : "choose");
   const [failed, setFailed] = useState<FitChoice | null>(null);
@@ -402,7 +499,7 @@ function FitAsk({ testID, question, entry, c, stack, onChoose, onSaveNote, onCle
           </View>
         ) : (
           <Pressable testID={`${testID}-clear`} accessibilityRole="button" onPress={() => setConfirmClear(true)} style={s.link}>
-            <Text style={s.linkText}>{c.clear}</Text>
+            <Text maxFontSizeMultiplier={capHead} style={s.linkText}>{c.clear}</Text>
           </Pressable>
         )}
       </View>
@@ -425,7 +522,7 @@ function FitAsk({ testID, question, entry, c, stack, onChoose, onSaveNote, onCle
               onPress={() => void choose(choice)}
               style={[s.choice, !stack && s.flex, on && s.choiceOn]}
             >
-              <Text style={[s.choiceText, on && s.choiceTextOn]}>{c.choices[choice]}</Text>
+              <Text maxFontSizeMultiplier={capHead} style={[s.choiceText, on && s.choiceTextOn]}>{c.choices[choice]}</Text>
             </Pressable>
           );
         })}
@@ -441,9 +538,16 @@ function FitAsk({ testID, question, entry, c, stack, onChoose, onSaveNote, onCle
       {!failed && mode === "replied" && entry ? (
         <>
           <Text testID={`${testID}-saved`} accessibilityLiveRegion="polite" style={s.meta}>{c.saved(c.choices[entry.choice], shortDate(entry.savedAt))}</Text>
+          <Text testID={`${testID}-review`} style={s.meta}>
+            {c.reviewLine.before}
+            {onOpenJournal ? (
+              <Text testID={`${testID}-open-journal`} accessibilityRole="link" onPress={onOpenJournal} style={s.inlineLink}>{c.reviewLine.link}</Text>
+            ) : c.reviewLine.link}
+            {c.reviewLine.after}
+          </Text>
           {entry.choice === "fits" && onWriteJournal ? (
             <Pressable testID={`${testID}-journal`} accessibilityRole="button" onPress={() => onWriteJournal(question)} style={s.link}>
-              <Text style={s.linkText}>{c.writeJournal}</Text>
+              <Text maxFontSizeMultiplier={capHead} style={s.linkText}>{c.writeJournal}</Text>
             </Pressable>
           ) : null}
           {entry.choice === "partly" ? <Text style={s.meta}>{c.partlyPrompt}</Text> : null}
@@ -481,7 +585,7 @@ function FitAsk({ testID, question, entry, c, stack, onChoose, onSaveNote, onCle
 function Btn({ testID, label, onPress, flex }: { testID: string; label: string; onPress: () => void; flex?: boolean }) {
   return (
     <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={[s.btn, flex && s.flex]}>
-      <Text style={s.btnText}>{label}</Text>
+      <Text maxFontSizeMultiplier={capHead} style={s.btnText}>{label}</Text>
     </Pressable>
   );
 }
@@ -489,17 +593,23 @@ function Btn({ testID, label, onPress, flex }: { testID: string; label: string; 
 const s = StyleSheet.create({
   stack: { gap: 12 },
   sec: { marginTop: 8, gap: 12 },
-  secGap: { marginTop: 24 },
+  secGap: { marginTop: 20 },
   kicker: { color: teal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 17, letterSpacing: 1.7 },
-  h1: { color: colors.onSurface, fontFamily: typography.headlineRegularFontFamily, fontSize: 26, lineHeight: 32 },
-  h2: { color: colors.onSurface, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 28 },
+  h1: { color: colors.onSurface, fontFamily: typography.headlineRegularFontFamily, fontSize: 28, lineHeight: 36 },
+  h1Narrow: { fontSize: 26, lineHeight: 34 },
+  h2: { color: colors.onSurface, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 30 },
   body: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 24 },
   meta: { color: colors.muted, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 20 },
-  q: { color: colors.onSurface, fontFamily: typography.bodyItalicFontFamily, fontSize: 18, lineHeight: 26 },
+  q: { color: colors.onSurface, fontFamily: typography.bodyItalicFontFamily, fontSize: 18, lineHeight: 27 },
   how: { minHeight: 48, paddingHorizontal: 16, borderWidth: 1, borderColor: colors.outline, borderRadius: 999, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
-  howText: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
+  howText: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
   howBody: { gap: 12, padding: 16, borderWidth: 1, borderColor: colors.border, borderRadius: 8, backgroundColor: low },
   howRow: { gap: 4 },
+  step: { gap: 4, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border },
+  stepHead: { color: teal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, lineHeight: 20, letterSpacing: 0.5 },
+  stepRule: { color: colors.muted, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
+  stepMath: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 23 },
+  stepResult: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily },
   card: { gap: 10, padding: 16, borderWidth: 1, borderColor: colors.border, borderRadius: 8, backgroundColor: card },
   cardNow: { borderColor: goldHairline },
   chip: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 3, borderWidth: 1, borderColor: colors.border, borderRadius: 999, maxWidth: "100%" },
@@ -518,23 +628,24 @@ const s = StyleSheet.create({
   flex: { flex: 1 },
   choice: { minHeight: 48, paddingHorizontal: 8, paddingVertical: 6, borderWidth: 1, borderColor: colors.outline, borderRadius: 999, alignItems: "center", justifyContent: "center" },
   choiceOn: { borderColor: colors.ivory, backgroundColor: colors.ivory },
-  choiceText: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20, textAlign: "center" },
+  choiceText: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, textAlign: "center" },
   choiceTextOn: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
   link: { minHeight: 48, justifyContent: "center", alignSelf: "flex-start" },
-  linkText: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
+  linkText: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
+  inlineLink: { color: teal, textDecorationLine: "underline" },
   btn: { minHeight: 48, paddingHorizontal: 16, paddingVertical: 8, borderWidth: 1, borderColor: colors.outline, borderRadius: 999, alignItems: "center", justifyContent: "center" },
-  btnText: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21, textAlign: "center" },
+  btnText: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, textAlign: "center" },
   btnPrimary: { minHeight: 54, borderRadius: 27, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
-  btnPrimaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16 },
+  btnPrimaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, lineHeight: 22 },
   field: { minHeight: 88, paddingHorizontal: 14, paddingVertical: 12, borderWidth: 1, borderColor: colors.outline, borderRadius: 8, backgroundColor: low, color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, textAlignVertical: "top" },
   alert: { padding: 12, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", borderRadius: 8, gap: 10 },
   alertText: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
   row: { borderWidth: 1, borderColor: colors.border, borderRadius: 8, backgroundColor: low },
   rowHead: { minHeight: 56, paddingHorizontal: 14, paddingVertical: 10, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
   rowMain: { flex: 1, gap: 2 },
-  rowTitle: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
+  rowTitle: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
   rowSub: { color: colors.muted, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   rowBody: { paddingHorizontal: 14, paddingBottom: 14 },
-  foot: { marginTop: 24, gap: 12 },
+  foot: { marginTop: 16, gap: 12 },
   legal: { color: colors.muted, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19, textAlign: "center" }
 });

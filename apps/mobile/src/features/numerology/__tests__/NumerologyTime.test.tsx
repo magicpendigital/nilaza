@@ -1,7 +1,7 @@
 import React from "react";
 import { act, fireEvent, render, waitFor } from "@testing-library/react-native";
 import { buildNumerologyMap } from "../calc";
-import { NumerologyTime } from "../NumerologyTime";
+import { NumerologyTime, calcValues, digitSteps } from "../NumerologyTime";
 import { tg1Copy } from "../copy/tg1";
 import { numerologyTimeFitStorageKey, readTimeFit, timeFitNoteMax } from "../timeFit";
 
@@ -41,7 +41,7 @@ describe("TG1 layout", () => {
     expect(screen.getByText(vi.yearGeneric(1))).toBeTruthy();
     expect(screen.getByText(vi.monthsPassed(10))).toBeTruthy();
     expect(screen.getByText("Bạn 26 tuổi, đã đi khoảng 26 năm trong giai đoạn này. Theo cách tính, giai đoạn kế tiếp bắt đầu quanh tuổi 35.")).toBeTruthy();
-    expect(screen.getAllByLabelText("NỀN NHIỀU NĂM · giai đoạn này 34 năm").length).toBeGreaterThan(0); // stages chip
+    expect(screen.getAllByLabelText("NỀN NHIỀU NĂM · giai đoạn này 35 năm").length).toBeGreaterThan(0); // stages chip
     expect(screen.getByTestId("time-how-body")).toBeTruthy();
     expect(screen.getByText(vi.footer)).toBeTruthy();
     // Opening the explainer once is remembered on this device.
@@ -194,5 +194,41 @@ describe("readTimeFit", () => {
     } });
     expect(state.entries.year).toBeUndefined();
     expect(state.entries.stage?.note).toHaveLength(timeFitNoteMax);
+  });
+});
+
+describe("TG1.1 Cách tính and review line", () => {
+  test("digit steps show the arrow only when the number changes", () => {
+    expect(digitSteps(15)).toBe("1+5");
+    expect(digitSteps(2026)).toBe("2+0+2+6 = 10 → 1");
+    const v = calcValues(map, nov);
+    expect(v.date).toBe("15/03/2000");
+    expect(v.dayText).toBe("15 → 6 (1+5)");
+    expect(v.monthText).toBe("3");
+    expect(v.yearText).toBe("2026 → 1 (2+0+2+6 = 10 → 1)");
+    expect([v.d, v.m, v.yR, v.py, v.pm, v.pd]).toEqual([6, 3, 1, 1, 3, 8]);
+    expect(v.sumPrefix).toBe("10 → ");
+    expect(v.p).toEqual(["9", "8", "8", "5"]);
+    expect([v.firstEnd, v.root, v.p4From]).toEqual([34, 2, 53]);
+    expect(v.c).toEqual([3, 4, 1, 1]);
+  });
+
+  test("the Cách tính fold starts closed and opens on tap", async () => {
+    const screen = await renderTime({ storage: makeStorage() });
+    expect(screen.queryByTestId("time-calc-body")).toBeNull();
+    expect(screen.getByTestId("time-calc").props.accessibilityState).toMatchObject({ expanded: false });
+    fireEvent.press(screen.getByTestId("time-calc"));
+    expect(screen.getByTestId("time-calc-body")).toBeTruthy();
+    expect(screen.getByTestId("time-calc").props.accessibilityState).toMatchObject({ expanded: true });
+    expect(screen.queryByText("NHỊP THỜI GIAN")).toBeNull();
+  });
+
+  test("after a saved choice, mục Nhật ký opens the Journal", async () => {
+    const onOpenJournal = jest.fn();
+    const screen = await renderTime({ storage: makeStorage(), onOpenJournal });
+    await act(async () => { fireEvent.press(screen.getByTestId("fit-year-fits")); });
+    expect(screen.getByTestId("fit-year-review")).toBeTruthy();
+    fireEvent.press(screen.getByTestId("fit-year-open-journal"));
+    expect(onOpenJournal).toHaveBeenCalledTimes(1);
   });
 });
