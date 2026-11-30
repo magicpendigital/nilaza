@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "title": "Numerology personal-year leans (9 sentences): two functions redeployed",
+  "date": "2026-11-30",
+  "target": {
+    "projectRef": "etfajmrwyywokgafzxsb",
+    "label": "production (Owner decision 2026-11-12)"
+  },
+  "ownerApproval": "Owner approved in chat on 2026-11-30: 'Duyệt lô câu \"nghiêng về\" kèm deploy Edge Function.' and 'Duyệt câu nghiêng về và duyệt deploy áp cho 9 câu đã chốt.'",
+  "records": ["docs/feature-plans/numerology-py-leans-2026-11-30.json"],
+  "sourceCommit": "c031f36",
+  "sourceNote": "origin/main after PR 115. The bundled packages/content/data/numerology-blocks.json carries exactly the 9 approved personal-year leans; titles and questions unchanged.",
+  "migrations": null,
+  "functions": {
+    "method": "npx --yes supabase@3.1.0 functions deploy <name> --remote=etfajmrwyywokgafzxsb --use-api --yes from local main = origin/main c031f36 (run by Claude)",
+    "deployed": [
+      { "name": "ai-numerology-message", "version": 3, "verifyJwt": true, "status": "ACTIVE", "ezbrSha256": "e7c9d4e3a4772a5e725b7df0f3ea0616de555ae5e953fb045f86756defb3b302" },
+      { "name": "ai-numerology-report", "version": 3, "verifyJwt": true, "status": "ACTIVE", "ezbrSha256": "2783e45fde1a137f9aec42f3994c3296985d917d0726192a80467c07407f32c5" }
+    ]
+  },
+  "verification": {
+    "done": [
+      "both deploys reported 'Deployed Functions.'",
+      "functions list shows both ACTIVE, version 3, verify_jwt true",
+      "unauthenticated POST to each function returns 401"
+    ],
+    "notDone": [
+      "signed-in call to either function to see the new wording in a live AI answer",
+      "phone test of the Nhịp thời gian Year block with a new Android build"
+    ]
+  },
+  "rollback": "Revert PR 115 on main and redeploy both functions from the previous commit (cc4c0e3)."
+}
