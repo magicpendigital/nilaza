@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "taskId": "tg1-time-horizon-2026-11-29",
+  "ownerAgent": "mobile_agent",
+  "lane": "Design (this PR: record the Owner design approval) then mobile UI on Bản đồ số 'Nhịp thời gian' (lô TG1 of the growth readiness plan, Owner decisions 29-30/11/2026). Coding starts only after content review of the new copy and an Owner go-ahead.",
+  "goal": "Make the time layer of Bản đồ số readable and testable by the user: tier labels (ngày, tháng, năm, nhiều năm liền), a short 'Đọc thế nào' explainer, the section 'Các giai đoạn lớn' (with the original name 'giai đoạn đỉnh cao' on a small line), 'Thử thách đi cùng', and a Khớp / Một phần / Chưa khớp choice on two places only (personal year and current stage), stored on the device only, with hidden notes, change and clear controls and a save-error state.",
+  "successCriteria": [
+    "This PR (records only): registry entry tg1-time-horizon-2026-11-29 is owner-approved with the Owner's words and canvas version 1795967980-5229; SCREEN_CONTRACTS lists boards tg1-Main and tg1-States as missing with plannedStep R4; the customer review record docs/customer-reviews/tg1-time-horizon-2026-11-29.md holds the 5-persona panel, debate and Owner decisions; PLAN.md shows TG1 design approved and the next steps.",
+    "Coding phase (later, after content review PASS for the new vi copy plus en versions and an Owner go-ahead): NumerologyTime shows the approved layout of board tg1-Main; every state of board tg1-States is reachable (no choice yet, Khớp saved, Một phần, Chưa khớp with optional note, return visit with hidden note, change, clear, save error with 'Thử lưu lại', first two months of a personal year not asked, long text, font 150%).",
+    "Choices and notes live only in device storage under the active profile, are included in local export and removed by local delete; nothing is sent to Supabase or Admin (Owner decision 2: anonymous counts need a separate approval).",
+    "Same-number stages never repeat text verbatim; numbers come from the existing calc.ts (personalCycles, pinnacles, challenges, currentPinnacleIndex) with no formula change.",
+    "Checks: mobile tsc + jest, validate:data, validate:brand, mobile web export; side-by-side comparison with the approved boards and a post-coding customer panel on the build."
+  ],
+  "writeScope": [
+    "docs/customer-reviews/tg1-time-horizon-2026-11-29.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "PLAN.md",
+    "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+    "apps/mobile/src/features/numerology/timeFit.ts",
+    "apps/mobile/src/features/numerology/__tests__/",
+    "apps/mobile/src/features/numerology/copy/",
+    "apps/mobile/src/features/privacy/localExport.ts",
+    "apps/mobile/src/features/privacy/__tests__/localExport.test.ts"
+  ],
+  "untouchedSurfaces": [
+    "Supabase, Edge Functions and Admin: no table, no RPC, no event; anonymous counts are a separate later approval.",
+    "Numerology formulas in calc.ts, core numbers, compatibility (NumerologyCompat) and the rest of NumerologyScreen.",
+    "Share card for the Year block: a separate later lot (Owner decision 4), not in TG1.",
+    "TG2-TG6 (Hỏi đúng nơi, Hẹn nhìn lại, Chặng đời, Thư viện, Nhận ra bước chuyển) and AI features.",
+    "This PR changes no app code."
+  ],
+  "impact": {
+    "entryPoint": "Bản đồ số result -> tab 'Nhịp thời gian'. No new entry point, tab or deep link; back behaviour unchanged.",
+    "dataWrite": "Coding phase: one AsyncStorage key per profile holding {scope: year|stage, cycleKey, choice, note?, savedAt}; included in local export and local delete. This PR: none.",
+    "backendContract": "None: no Supabase table, RPC or Edge Function is read or written.",
+    "adminVisibility": "None (Owner decision 2).",
+    "privacySafety": "Notes are personal reflection: hidden on return visits until the user taps 'Xem ghi chú', never sent off the device, never in notifications. Copy avoids verdicts ('Bạn không cần nhận phần nào chưa đúng với mình'); distress wording is not expected here, crisis line stays 115 elsewhere.",
+    "observability": "None new; save failures surface in the UI save-error state.",
+    "rollback": "Coding phase: remove the choice UI; the stored key is ignored. This PR: revert the record files."
+  },
+  "canonicalContracts": [
+    "apps/mobile/src/features/numerology/calc.ts",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/ARTIFACT_REGISTRY.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing for mobile UI and design records."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Preflight, approvals and validation rules."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules for agents, approvals and delivery."
+    },
+    {
+      "path": "docs/proposals/GROWTH_READINESS_PLAN_2026-11-29.vi.md",
+      "sha256": "3d9a4b4d0802fca496862588a1bc85319d67f825aedc81e12468cc9da3060951",
+      "reason": "Defines lot TG1 and the Owner decisions behind it."
+    },
+    {
+      "path": "docs/proposals/GROWTH_READINESS_SUPPLEMENT_2026-11-29.vi.md",
+      "sha256": "e2a32ba679ceeb620063522dbd03435dca165db598fed9f69ff7f12434564891",
+      "reason": "Supplement with the TG0-TG6 lots and their limits."
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+      "sha256": "08b8d4f24d470a0f0f40b34cc53d995f393bb41d38cebbe72f75df44e954132e",
+      "reason": "Current 'Nhịp thời gian' screen the prototype redesigns."
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/calc.ts",
+      "sha256": "8965d234a138e9ce4f09ca1933d28b97343142615cf4e07b16aa891caf730bbc",
+      "reason": "Source of personal cycles, stages and challenges used by the prototype sample (15/03/2000)."
+    },
+    {
+      "path": "docs/customer-reviews/README.md",
+      "sha256": "ca62ee92b55ef0886a4b2d5e6dc78cbb4f49720d092d302077abdb211e16d600",
+      "reason": "Format of the customer review record."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, record-before-edit, delivery approval split (design approval is not a merge approval) recorded."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Impact review, registry lookup, UX notes on the Notes board, prototype on the existing Nilaza canvas (new page, no existing board edited), panel, Owner approval recorded here and in the registry."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Five synthetic personas run independently on the prototype; merged findings, debate and decisions in docs/customer-reviews/tg1-time-horizon-2026-11-29.md; no P0/P1 left open."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Required before coding: the new vi copy (labels, explainer, choice replies, save states) and en versions go through a content review round; existing number texts flagged by the panel (Barnum-like lines, repeated 'có thể nghiêng về') are queued for that review."
+    },
+    {
+      "name": "nilaza-brand-experience",
+      "decision": "verified-current",
+      "evidence": "Prototype uses the canvas design system tokens; coding phase runs npm run validate:brand."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package; device storage uses the existing AsyncStorage helpers."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No server data; nothing to authorize.",
+    "sensitiveData": "User notes are personal reflection kept on the device only, hidden by default on return, covered by local export and delete.",
+    "secretsLogging": "No secret read or set; notes are never logged.",
+    "externalInput": "Only the user's own choice and optional note text; length capped in the coding phase.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, no deploy; app change ships with a normal Android build approved separately.",
+    "stopCondition": "Stop if coding needs a server write, a new screen or state not on the approved boards, or a change to calc.ts.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/customer-reviews/tg1-time-horizon-2026-11-29.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "PLAN.md"
+    ],
+    "note": "Record written first on branch claude/tg1-design-approval (origin/main 54e5ab6). Preflight cannot pass designReview until the registry entry, contract rows and review record exist, so these four record files were written right after the record and reviewed here: registry entry tg1-time-horizon-2026-11-29 added (no other entry changed), two contract rows and one page appended (existing rows untouched), new review record, PLAN.md header and TG section updated. No app code changed."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "node scripts/design-contract.mjs",
+    "npm run validate:governance",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "npm run validate:brand"
+  ],
+  "managerTestPath": "Sau khi có bản build mới: mở Bản đồ số với ngày sinh 15/03/2000 -> tab Nhịp thời gian -> thấy nhãn ngày, tháng, năm, nhiều năm liền và mục Đọc thế nào; ở Năm cá nhân bấm Khớp -> dòng 'Đã ghi … chỉ lưu trên máy này' hiện ngay dưới nút; ở Các giai đoạn lớn bấm Chưa khớp -> thấy câu trả lời nhẹ nhàng và ô ghi điều mình thấy (không bắt buộc); thoát rồi vào lại -> ghi chú đang ẩn, bấm Xem ghi chú mới hiện; bấm Xoá lựa chọn và ghi chú -> trở về chưa chọn. Ngày và tháng không có nút chọn.",
+  "residualRisk": "Personas are synthetic hypotheses, not real users. Choices stay on one device and are lost when the phone changes (said in the UI). Existing number texts may still read as general statements until the content review round fixes them.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 30/11/2026: 'Duyệt thiết kế. 1. Theo phương án đề xuất. 2. Theo phương án đề xuất. 3. Theo phương án đề xuất. 4. Theo phương án đề xuất.' -> 1 ask 'khớp' only for personal year and current stage; 2 device-only storage; 3 section name 'Các giai đoạn lớn' with the original name on a small line; 4 Year share card is a separate later lot. Design approval is not a merge approval and not a go-ahead to code.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-tg1-tang-thoi-gian-2026-11-29",
+    "screens": [
+      "Bản đồ số · Nhịp thời gian (bố cục mới): nhãn tầng, Đọc thế nào, Năm cá nhân có Khớp / Một phần / Chưa khớp, Các giai đoạn lớn, Thử thách đi cùng",
+      "Trạng thái: chưa chọn, đã ghi Khớp, Một phần, Chưa khớp có ô ghi điều mình thấy, quay lại với ghi chú ẩn, chọn lại, xoá lựa chọn và ghi chú, lỗi lưu có Thử lưu lại, hai tháng đầu năm cá nhân không hỏi, chữ dài, chữ 150%"
+    ],
+    "ownerApprovalReference": "Owner duyệt trong phiên 30/11/2026: \"Duyệt thiết kế. 1.-4. Theo phương án đề xuất\" cho trang 'TG1 · Tầng thời gian (29/11)' trên canvas, phiên bản 1795967980-5229.",
+    "contractScreens": [
+      "tg1-Main",
+      "tg1-States"
+    ]
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/tg1-time-horizon-2026-11-29.md",
+    "purchasePsychology": "No paywall or paid ask in TG1; the value is understanding and checking one's own time layer. No countdowns, no unlock copy. The premium buyer's doubt ('a free website computes this too') is answered by the fit check and later look-back lots, not by pressure.",
+    "shareMotivation": "Short year labels such as 'Năm gieo hạt' are what the gen Z and sharer personas would send; a designed Year share card is a separate later lot (Owner decision 4). Notes and choices are never part of any share."
+  }
+}
