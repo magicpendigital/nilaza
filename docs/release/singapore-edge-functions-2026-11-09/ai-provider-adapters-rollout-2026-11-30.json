@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "title": "AI provider adapters batch 1 + 2 (Gemini, Anthropic, OpenAI, DeepSeek): ten functions redeployed",
+  "date": "2026-11-30",
+  "target": {
+    "projectRef": "etfajmrwyywokgafzxsb",
+    "label": "production (Owner decision 2026-11-12)"
+  },
+  "ownerApproval": "Owner approved in chat on 2026-11-30: 'Duyệt cả 10 hàm' (after the deploy packet listing the ten functions in groups A and B, source e341300).",
+  "records": [
+    "docs/feature-plans/ai-provider-adapters-batch2-2026-11-30.json"
+  ],
+  "sourceCommit": "e341300",
+  "sourceNote": "Merge of PR 119 (batch 2) on top of PR 117 (batch 1). Deployed from a worktree detached at e341300; origin/main had moved to 2972b3f (Google sign-in, PR 110) but git diff e341300..2972b3f -- supabase/functions is empty, so the function code equals origin/main. Group B functions (admin-ai-eval-run, ai-astrology-insight, ai-council, ai-daily-insight) also shipped every _shared change since their last deploy on 16-24/11.",
+  "migrations": null,
+  "functions": {
+    "method": "npx --yes supabase@3.1.0 functions deploy <name> --remote=etfajmrwyywokgafzxsb --use-api --yes (run by Claude)",
+    "deployed": [
+      { "name": "ai-numerology-message", "previousVersion": 3, "version": 4, "verifyJwt": true, "status": "ACTIVE", "ezbrSha256": "b761f311263019582e62ee49bcace0640708f31f449ae57d534548229a69783f" },
+      { "name": "ai-numerology-report", "previousVersion": 3, "version": 4, "verifyJwt": true, "status": "ACTIVE", "ezbrSha256": "b53209120c567f5dd85eadb14cded571b2b6d8dbbff5c2b415f6f997c2c0ae90" },
+      { "name": "admin-model-router-config", "previousVersion": 11, "version": 12, "verifyJwt": true, "status": "ACTIVE", "ezbrSha256": "6407beeb683bb46bb89f2076f52a3100ab9a4c6894a27a80f9c953cb923eb512" },
+      { "name": "ai-oracle-turn", "previousVersion": 12, "version": 13, "verifyJwt": true, "status": "ACTIVE", "ezbrSha256": "cf3c41659938d77936a5fefe96765e665e89ebe9d8d61b9964f5cf0a33647d27" },
+      { "name": "ai-persona-chat", "previousVersion": 14, "version": 15, "verifyJwt": true, "status": "ACTIVE", "ezbrSha256": "fcf52cd6b68a9df64d62044b3d00f49622b189029e5dc9b1829ee5e089efaeb3" },
+      { "name": "ai-tarot-reading", "previousVersion": 17, "version": 18, "verifyJwt": true, "status": "ACTIVE", "ezbrSha256": "cac7e537e2089430bb38c3f3656b1a8a5ec9c1092cfc1ad03410608014a36926" },
+      { "name": "admin-ai-eval-run", "previousVersion": 9, "version": 10, "verifyJwt": true, "status": "ACTIVE", "ezbrSha256": "64be2b3c563db42e617fe295b070d76774d9602d64246b35e05b7180df16a679" },
+      { "name": "ai-astrology-insight", "previousVersion": 12, "version": 13, "verifyJwt": true, "status": "ACTIVE", "ezbrSha256": "96a3d24a37211351bbc11a561635195ac5a3b0c893c9688501f647c9d8bc134e" },
+      { "name": "ai-council", "previousVersion": 11, "version": 12, "verifyJwt": true, "status": "ACTIVE", "ezbrSha256": "a1a0169b065c86338764499de50d1b3950ee45a6efec335ebbcec53105671ede" },
+      { "name": "ai-daily-insight", "previousVersion": 11, "version": 12, "verifyJwt": true, "status": "ACTIVE", "ezbrSha256": "cca63adb754d90e03110848efffaa8e0d770b7a1e91ebdfd7235f45e4022829e" }
+    ],
+    "notDeployed": "admin-documentation and admin-model-campaigns import only model-provider.ts, where batch 1 changed a comment."
+  },
+  "verification": {
+    "done": [
+      "all ten deploys reported 'Deployed Functions.'",
+      "functions list shows all ten ACTIVE, version raised by one, verify_jwt true",
+      "unauthenticated POST to each function returns 401",
+      "before deploy: Deno 305/305, admin:test 338/338, admin:check, validate:backend, feature preflight, PR 117 and PR 119 CI green"
+    ],
+    "notDone": [
+      "signed-in call to any of the ten functions after deploy (no live answer checked)",
+      "calls with real Anthropic, OpenAI or DeepSeek keys; whether those keys are set on the project was not read",
+      "phone test of Tarot, persona chat, Oracle, Council, daily insight, astrology and numerology after deploy"
+    ]
+  },
+  "rollback": "Redeploy the affected function from f2cd2cb (main before batch 1) to remove batch 1 + 2 only. To return a group B function to its exact previous code, redeploy from the commit in its last receipt (admin-ai-eval-run v9: see tarot-batch-c1-deploy-2026-11-24.json and later; ai-astrology-insight, ai-council, ai-daily-insight: nil-p1-migrations-rollout-2026-11-16.json). Numerology functions v3: c031f36."
+}

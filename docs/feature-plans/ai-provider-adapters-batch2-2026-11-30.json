@@ -20,7 +20,8 @@
     "supabase/functions/_shared/providers/deepseek_test.ts",
     "supabase/functions/_shared/model-provider.ts",
     "apps/admin/workflow-catalog.js",
-    "PLAN.md"
+    "PLAN.md",
+    "docs/release/singapore-edge-functions-2026-11-09/ai-provider-adapters-rollout-2026-11-30.json"
   ],
   "untouchedSurfaces": [
     "Admin UI (redesign waits for an Owner-approved prototype).",
@@ -145,9 +146,20 @@
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false,
-    "edgeFunctionDeploy": []
+    "edgeFunctionDeploy": [
+      "ai-numerology-message",
+      "ai-numerology-report",
+      "admin-model-router-config",
+      "ai-oracle-turn",
+      "ai-persona-chat",
+      "ai-tarot-reading",
+      "admin-ai-eval-run",
+      "ai-astrology-insight",
+      "ai-council",
+      "ai-daily-insight"
+    ]
   },
-  "note": "Owner 30/11/2026: 'duyệt commit → PR → gộp vào main. Triển khai lô tiếp.'",
+  "note": "Owner 30/11/2026: 'duyệt commit → PR → gộp vào main. Triển khai lô tiếp.' Owner 30/11/2026: 'Duyệt cả 10 hàm' (deploy of batch 1 + 2 from e341300; receipt docs/release/singapore-edge-functions-2026-11-09/ai-provider-adapters-rollout-2026-11-30.json) and 'Duyệt gộp main' for the receipt.",
   "workingTreeReview": {
     "paths": [
       "supabase/functions/_shared/providers/anthropic.ts",
