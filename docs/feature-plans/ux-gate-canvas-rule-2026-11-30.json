@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ux-gate-canvas-rule-2026-11-30",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Agent governance and project skills (Owner request 30/11/2026: add the canvas rule to the design gate skill).",
+  "goal": "Bring the repository copy of nilaza-ux-design-gate in line with the Owner rule of 29/11/2026 ('extend, do not scatter': add a page to the existing canvas instead of creating a new artifact) that was only in the installed copy, and document how to record approval of one page of a shared canvas (registry url with #page-<pageId>, SCREEN_CONTRACTS page and boards).",
+  "successCriteria": [
+    "skills/nilaza-ux-design-gate/SKILL.md Step 4 carries the canvas rule word for word as installed; Step 6 explains the #page-<pageId> registry entry and contract boards.",
+    "skills/manifest.json: version 1.1.0, sha256 of the new file, previousInstalledSha256 = hash of the installed copy (3cd233ad…), so skills:sync replaces it without losing edits.",
+    "npm run skills:validate and npm run skills:check pass after npm run skills:sync."
+  ],
+  "writeScope": [
+    "skills/nilaza-ux-design-gate/SKILL.md",
+    "skills/manifest.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "App, Admin, web, Supabase: no change.",
+    "Other skills and their manifest entries.",
+    ".gitattributes (skills/** -text) kept."
+  ],
+  "impact": {
+    "entryPoint": "Agents that load the nilaza-ux-design-gate skill before UI design work.",
+    "dataWrite": "Repository files and the two installed skill copies (~/.claude and ~/.codex) via skills:sync; no user data.",
+    "backendContract": "None: no API, database or Edge Function change.",
+    "adminVisibility": "None; a push to main still deploys Admin staging.",
+    "privacySafety": "No sensitive data; guidance text only.",
+    "observability": "skills:check reports drift between repository and installed copies.",
+    "rollback": "Revert the commit and run skills:sync again."
+  },
+  "canonicalContracts": [
+    "skills/manifest.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing for skill changes."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Skill change and validation rules."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules for agents, approvals and delivery."
+    },
+    {
+      "path": "docs/feature-plans/tg1-time-horizon-2026-11-29.json",
+      "sha256": "08e4e03db5ce593bab3950d19a98cccb35bd43cb2a398717c1d077b0baaa519e",
+      "reason": "First use of the per-page canvas approval this rule documents."
+    },
+    {
+      "path": "scripts/sync-project-skills.mjs",
+      "sha256": "3e37a4c78841839f348a5befd22e80961b601d3894d494fcf7ab9dcb35569e01",
+      "reason": "How previousInstalledSha256 lets sync replace the installed copy."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "updated",
+      "evidence": "Version 1.1.0 adds the Owner canvas rule of 29/11 and the per-page approval recording used for TG1 (PR 112)."
+    },
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Already points to the design gate; no change needed."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API involved."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable: documentation of agent process only.",
+    "sensitiveData": "None: the change is guidance text only.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "None: no user or network input is read.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, no deploy, no release.",
+    "stopCondition": "Stop if skills:sync reports installed edits that differ from the reviewed previous hash.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "skills/nilaza-ux-design-gate/SKILL.md",
+      "skills/manifest.json"
+    ],
+    "note": "Process slip: the two skill files were edited minutes before this record was written (branch claude/ux-gate-canvas-rule from origin/main de9ccb5). Reviewed after the fact: two added lines in SKILL.md, one manifest entry (version, sha256, previousInstalledSha256); nothing else changed."
+  },
+  "validationCommands": [
+    "npm run skills:validate",
+    "npm run skills:check",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở skills/nilaza-ux-design-gate/SKILL.md trên GitHub: Bước 4 có dòng 'Extend, do not scatter (Owner rule 2026-11-29)'; Bước 6 có cách ghi duyệt một trang của canvas (#page-...).",
+  "residualRisk": "Low: guidance text only.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 30/11/2026: 'Bổ sung quy tắc vào hướng dẫn.'"
+}
