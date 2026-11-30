@@ -141,5 +141,11 @@
       "docs/content-reviews/tg1-time-horizon-2026-11-30.json"
     ],
     "note": "The held-lot status in the TG1 review record was updated in the same edit as the data file; reviewed: only held.status and held.ownerDecision changed."
+  },
+  "rollout": {
+    "date": "2026-11-30",
+    "sourceCommit": "c031f36",
+    "receipt": "docs/release/singapore-edge-functions-2026-11-09/numerology-py-leans-rollout-2026-11-30.json",
+    "result": "Both functions ACTIVE version 3, verify_jwt true, unauthenticated POST 401."
   }
 }
