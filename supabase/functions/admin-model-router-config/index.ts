@@ -5,6 +5,8 @@ import { MODEL_ROUTE_PUBLISH_CONTRACT, publishModelRoute } from "./contract.ts";
 
 const STEP_COLUMNS = "steps, total_deadline_ms, publish_note";
 const STEPS_MIGRATION = "20261113140000_model_route_steps.sql";
+// Set once this instance has seen the step columns; a warm instance then skips the extra check on every publish.
+let stepColumnsVerified = false;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -35,10 +37,12 @@ async function createSupabase(req: Request) {
     global: { headers: { Authorization: authHeader } }
   });
   const accessToken = authHeader.replace(/^Bearer\s+/i, "");
-  const { data: userData, error: userError } = await supabase.auth.getUser(accessToken);
+  // Both checks run together (30/11/2026: one round trip fewer); both must pass, the user check first.
+  const [{ data: userData, error: userError }, { data: isAdmin, error: adminError }] = await Promise.all([
+    supabase.auth.getUser(accessToken),
+    supabase.rpc("has_admin_capability", { capability: req.method === "GET" ? "ai.read" : "ai.manage" })
+  ]);
   if (userError || !userData.user) return { error: jsonResponse({ error: "Unauthorized" }, 401) };
-
-  const { data: isAdmin, error: adminError } = await supabase.rpc("has_admin_capability", { capability: req.method === "GET" ? "ai.read" : "ai.manage" });
   if (adminError || isAdmin !== true) return { error: jsonResponse({ error: "Admin role required" }, 403) };
 
   return { supabase, userId: userData.user.id };
@@ -61,15 +65,18 @@ serve(async (req) => {
         .in("status", ["active", "experimental"]).order("published_at", { ascending: false }).limit(100);
       const readHistory = (columns: string) => supabase.from("model_route_versions").select(columns + ", created_at")
         .in("status", ["archived", "draft"]).order("created_at", { ascending: false }).limit(100);
+      // Routes and history are read together (30/11/2026); only before the steps migration are both read again.
       let stepsSupported = true;
-      let { data: routes, error } = await readRoutes(legacyColumns + ", " + STEP_COLUMNS);
+      let [{ data: routes, error }, { data: history, error: historyError }] = await Promise.all([
+        readRoutes(legacyColumns + ", " + STEP_COLUMNS), readHistory(legacyColumns + ", " + STEP_COLUMNS)
+      ]);
       if (error) {
         stepsSupported = false;
-        ({ data: routes, error } = await readRoutes(legacyColumns));
+        [{ data: routes, error }, { data: history, error: historyError }] = await Promise.all([readRoutes(legacyColumns), readHistory(legacyColumns)]);
       }
       if (error) return jsonResponse({ error: "Unable to read model routes" }, 503);
-      const { data: history, error: historyError } = await readHistory(stepsSupported ? legacyColumns + ", " + STEP_COLUMNS : legacyColumns);
       if (historyError) return jsonResponse({ error: "Unable to read model route history" }, 503);
+      if (stepsSupported) stepColumnsVerified = true;
       return jsonResponse({
         status: "connected", contractVersion: MODEL_ROUTE_PUBLISH_CONTRACT, projectHost: new URL(Deno.env.get("SUPABASE_URL")!).hostname,
         checkedAt: new Date().toISOString(), routes: routes ?? [], history: history ?? [],
@@ -82,9 +89,11 @@ serve(async (req) => {
     const input = await req.json();
     // The pre-A7 RPC ignores unknown keys, so a chain sent before migration 20261113140000 would publish without its
     // steps. Refuse instead and name the migration.
-    if (input && typeof input === "object" && ["steps", "totalDeadlineMs", "note"].some((key) => input[key] !== undefined && input[key] !== null)) {
+    // Columns never disappear once added, so this instance checks them at most once (30/11/2026).
+    if (!stepColumnsVerified && input && typeof input === "object" && ["steps", "totalDeadlineMs", "note"].some((key) => input[key] !== undefined && input[key] !== null)) {
       const { error: columnError } = await supabase.from("model_route_versions").select("id, " + STEP_COLUMNS).limit(1);
       if (columnError) return jsonResponse({ error: "Step chains need migration " + STEPS_MIGRATION, code: "migration_missing", migration: STEPS_MIGRATION }, 412);
+      stepColumnsVerified = true;
     }
     const { data: config, error: configError } = await publishModelRoute(supabase, input);
     if (configError) return jsonResponse({

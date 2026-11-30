@@ -497,7 +497,7 @@
   },
   {
     "path": "supabase/functions/_shared/model-provider.ts",
-    "sha256": "94c4ccb76841da405d0d596b2345617ad74ef3c559fe1b44e3ed10ce595f84cf"
+    "sha256": "cd59ca7b4bac7926f3cecf5ea1495aaaf8ce6a94e4176841037dafb32fe0fe72"
   },
   {
     "path": "supabase/functions/_shared/model-router.ts",
