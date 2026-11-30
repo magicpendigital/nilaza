@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ai-provider-adapters-batch2-2026-11-30",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Backend/AI runtime: direct provider adapters (Anthropic, OpenAI, DeepSeek).",
+  "goal": "Batch 2 of the 30/11/2026 provider review: the Anthropic, OpenAI and DeepSeek adapters ignore the route reasoning setting and Anthropic ignores JSON mode; OpenAI sends deprecated max_tokens and a temperature that reasoning models reject; DeepSeek V4 thinks by default; an Anthropic refusal falls through to the next model instead of stopping.",
+  "successCriteria": [
+    "Anthropic: 4.6+ models use adaptive thinking plus output_config.effort (off = no thinking, effort low); 4.7+/5.x/Fable/Mythos never get temperature; legacy models use thinking.enabled with budget_tokens >= 1024 below max_tokens and drop temperature while thinking; only text blocks are shown; stop_reason refusal is a safety block that never moves on; max_tokens outside persona_chat is malformed_response; jsonMode adds a JSON-only instruction and strips code fences.",
+    "OpenAI: max_completion_tokens replaces max_tokens; reasoning models (o-series, gpt-5+) get reasoning_effort from the route and no temperature; finish_reason length outside persona_chat and an empty reply are malformed_response; content_filter is a safety block.",
+    "DeepSeek: mode off (or persona_chat with no setting) sends thinking disabled; other modes send thinking enabled with reasoning_effort low/high; content_filter is a safety block.",
+    "No setting outside persona_chat keeps the provider default, as in the Gemini adapter.",
+    "Deno tests for _shared, admin:check, admin:test, validate:backend pass."
+  ],
+  "writeScope": [
+    "supabase/functions/_shared/providers/anthropic.ts",
+    "supabase/functions/_shared/providers/anthropic_test.ts",
+    "supabase/functions/_shared/providers/openai.ts",
+    "supabase/functions/_shared/providers/openai_test.ts",
+    "supabase/functions/_shared/providers/deepseek.ts",
+    "supabase/functions/_shared/providers/deepseek_test.ts",
+    "supabase/functions/_shared/model-provider.ts",
+    "apps/admin/workflow-catalog.js",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Admin UI (redesign waits for an Owner-approved prototype).",
+    "Mobile app and request bodies.",
+    "Database: no SQL, no migration.",
+    "OpenRouter and Gemini adapters.",
+    "Router chain logic and error classes."
+  ],
+  "impact": {
+    "entryPoint": "Every AI feature whose published chain has an Anthropic, OpenAI or DeepSeek step.",
+    "dataWrite": "None; no table, column or storage change.",
+    "backendContract": "Provider request bodies change (thinking/effort/reasoning_effort, max_completion_tokens, no temperature for reasoning models); ModelProviderRequest and error codes unchanged.",
+    "adminVisibility": "Reasoning set in Admin now reaches these providers; traces show the new request fields.",
+    "privacySafety": "An Anthropic refusal or OpenAI/DeepSeek content_filter now stops the chain instead of moving to another model. No new data sent.",
+    "observability": "Trace spans keep error code; cut replies show as format errors.",
+    "rollback": "Revert the commit and redeploy the AI functions that bundle _shared from the previous main."
+  },
+  "canonicalContracts": [
+    "supabase/functions/_shared/model-provider.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules for agents, approvals and delivery."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing for backend/AI and Admin work."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Feature record and preflight rules."
+    },
+    {
+      "path": "supabase/functions/_shared/providers/anthropic.ts",
+      "sha256": "9622da3c363ce4c59d3f29399351b2b8e04f4e8cfab8b0cdefca145748e79c5a",
+      "reason": "Adapter ignores reasoning and jsonMode; refusal falls through."
+    },
+    {
+      "path": "supabase/functions/_shared/providers/openai.ts",
+      "sha256": "4c12b27b95d36db03047a10974691a78ee84168ca9bc63240cec3be237c57ffa",
+      "reason": "Deprecated max_tokens; temperature on reasoning models; no reasoning_effort."
+    },
+    {
+      "path": "supabase/functions/_shared/providers/deepseek.ts",
+      "sha256": "18de7fda41fd98a97d285d3d9475d21b6fd807f1add8f62b86a2d84e87f7c794",
+      "reason": "No thinking switch; V4 thinks by default."
+    },
+    {
+      "path": "supabase/functions/_shared/model-provider.ts",
+      "sha256": "cd59ca7b4bac7926f3cecf5ea1495aaaf8ce6a94e4176841037dafb32fe0fe72",
+      "reason": "Request shape and error classes."
+    },
+    {
+      "path": "supabase/functions/_shared/providers/gemini.ts",
+      "sha256": "71fbe9811054c3e7fc05c0f2d7cf162920056eac3fe6c00b8c792d431b8b7ac3",
+      "reason": "Batch 1 pattern for reasoning and cut-off rules."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record written and preflight run before the first edit; deploy left to the Owner."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Follows 'a safety block never falls through' and 'set reasoning per feature and size maxOutputTokens together'."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Anthropic, OpenAI and DeepSeek request parameters checked against official docs on 30/11/2026."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking",
+      "reason": "4.6+ adaptive thinking and output_config.effort; budget_tokens and sampling parameters rejected on 4.7+ and 5.x; legacy budget_tokens >= 1024 and below max_tokens; stop_reason refusal.",
+      "checkedAt": "2026-11-30"
+    },
+    {
+      "url": "https://developers.openai.com/api/reference/chat/completions",
+      "reason": "max_completion_tokens replaces deprecated max_tokens and counts reasoning tokens; reasoning_effort values vary by model; temperature unsupported when reasoning effort is not none.",
+      "checkedAt": "2026-11-30"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "reason": "thinking enabled/disabled, on by default; reasoning_effort none/low/high/max; max_tokens includes thinking; V4 model names.",
+      "checkedAt": "2026-11-30"
+    }
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Backend adapters only; no screen, layout or flow change."
+  },
+  "securityReview": {
+    "authzRls": "Unchanged: callers still need sign-in, quota and switch before any model call.",
+    "sensitiveData": "No new data sent; refusals now stop the chain.",
+    "secretsLogging": "No secret read or set; keys stay in request headers.",
+    "externalInput": "Provider stop/finish reasons matched against fixed values.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration. Deploying the AI Edge Functions that bundle _shared needs separate Owner approval.",
+    "stopCondition": "Stop if any change lets a provider refusal move on to another model.",
+    "unresolvedHighRisks": []
+  },
+  "validationCommands": [
+    "npx --yes deno@2 test supabase/functions/_shared/",
+    "npm run validate:backend",
+    "npm run admin:check",
+    "npm run admin:test",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Sau khi Owner duyệt deploy và có khóa: Admin > Nhà cung cấp & Model, thêm bước Claude/OpenAI/DeepSeek với Suy luận = Tắt, phát hành, hỏi trên app; trace hiện tham số suy luận tương ứng và câu trả lời không bị cắt.",
+  "residualRisk": "Medium-low: checked with mocked responses only, no live keys. Model-name detection may misclassify an unknown future model; the safe default is the provider default.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "edgeFunctionDeploy": []
+  },
+  "note": "Owner 30/11/2026: 'duyệt commit → PR → gộp vào main. Triển khai lô tiếp.'",
+  "workingTreeReview": {
+    "paths": [
+      "supabase/functions/_shared/providers/anthropic.ts",
+      "supabase/functions/_shared/providers/anthropic_test.ts",
+      "supabase/functions/_shared/providers/openai.ts",
+      "supabase/functions/_shared/providers/openai_test.ts",
+      "supabase/functions/_shared/providers/deepseek.ts",
+      "supabase/functions/_shared/providers/deepseek_test.ts",
+      "PLAN.md"
+    ],
+    "note": "Edits made after the preflight passed on 30/11/2026, all inside writeScope; covered by Deno 305/305, admin:test 338/338, admin:check and validate:backend."
+  }
+}
