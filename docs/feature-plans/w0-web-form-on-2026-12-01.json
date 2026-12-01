@@ -75,17 +75,17 @@
   },
   {
    "path": "apps/web/src/layouts/BaseLayout.astro",
-   "sha256": "86f89af6084285413d37ada32967d3fb867302a53651966c57d4a139f0e87964",
+   "sha256": "317d1ae7f53255214272ac4af0e918e1d8f138295650f6c2f4b6a527db847aab",
    "reason": "JSON-LD iOS claim and click-tracking handler."
   },
   {
    "path": "apps/web/src/pages/sitemap.xml.ts",
-   "sha256": "b044840adfa68bfe29a0bc3042e0326f4fbda1b609884894f3c8a4bcac2e75a1",
+   "sha256": "85f7e7913045180e0f4dd5f27ceb5ca9080c610bff637bdf7b2b5d644daf871e",
    "reason": "Pages missing from the sitemap."
   },
   {
    "path": "supabase/functions/marketing-waitlist/handler.ts",
-   "sha256": "5996c6fb938b61c59d31d4b4595006674a6f33f8e60bfb32c5ad5da433c29134",
+   "sha256": "5d54dc3d56d4b3ea5b9ef65e5fcfe6e580f56f63885d31bd892d5f40b0d6d546",
    "reason": "Turnstile only, no per-IP limit."
   },
   {
@@ -123,7 +123,7 @@
  },
  "workingTreeReview": {
   "paths": [],
-  "note": "No edit made yet for this lot."
+  "note": "W0 code committed on claude/w0-web-form-readiness (412ced4); record and PLAN.md refreshed by the coordinator after review. No SQL run, no deploy, no secret set."
  },
  "validationCommands": [
   "npm --prefix apps/web run build",
@@ -139,7 +139,7 @@
   "databaseWrite": false,
   "productionRelease": false
  },
- "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: planned, not started. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main.",
+ "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: implemented 01/12 on its own branch. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main.",
  "designReview": {
   "exempt": true,
   "exemptReason": "Edits only non-visual markup (JSON-LD metadata, sitemap, analytics wiring) in the web layout; no layout, style, navigation or state change visible to a visitor."
