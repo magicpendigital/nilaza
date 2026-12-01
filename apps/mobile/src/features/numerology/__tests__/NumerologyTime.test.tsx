@@ -1,7 +1,9 @@
 import React from "react";
 import { act, fireEvent, render, waitFor } from "@testing-library/react-native";
 import { buildNumerologyMap } from "../calc";
-import { NumerologyTime, calcValues, digitSteps } from "../NumerologyTime";
+import { NumerologyTime, YEAR_HIGHLIGHT_MS, calcValues, digitSteps } from "../NumerologyTime";
+import { StyleSheet } from "react-native";
+import { colors } from "../../../theme";
 import { tg1Copy } from "../copy/tg1";
 import { numerologyTimeFitStorageKey, readTimeFit, timeFitNoteMax } from "../timeFit";
 
@@ -248,5 +250,39 @@ describe("TG1.1 Cách tính and review line", () => {
     expect(screen.getByTestId("fit-year-review")).toBeTruthy();
     fireEvent.press(screen.getByTestId("fit-year-open-journal"));
     expect(onOpenJournal).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("TG2a Số của bạn lúc này and arrival from Tarot", () => {
+  test("the current numbers sit above Đọc thế nào with a gloss and one TalkBack label", async () => {
+    const screen = await renderTime({ storage: makeStorage() });
+    const stage = calcValues(map, nov).p[0];
+    expect(screen.getByText(vi.nowLead)).toBeTruthy();
+    expect(screen.getByTestId("time-now-line").props.children).toBe(`Ngày 8 · Tháng 3 · Năm 1 · Giai đoạn hiện tại: số ${stage}`);
+    expect(screen.getByText(vi.nowGloss)).toBeTruthy();
+    expect(screen.getByLabelText(`Số của bạn lúc này: ngày cá nhân 8, tháng cá nhân 3, năm cá nhân 1, giai đoạn đời hiện tại là số ${stage}`)).toBeTruthy();
+    const json = JSON.stringify(screen.toJSON());
+    expect(json.indexOf(vi.nowLead)).toBeLessThan(json.indexOf(vi.how));
+  });
+
+  test("no cue and no highlight on a normal visit", async () => {
+    const screen = await renderTime({ storage: makeStorage() });
+    expect(screen.queryByTestId("time-arrived-cue")).toBeNull();
+    expect(StyleSheet.flatten(screen.getByTestId("personal-year").props.style).borderColor).not.toBe(colors.gold);
+  });
+
+  test("from Tarot: the cue sits above the year card, which glows gold for 2 s", async () => {
+    jest.useFakeTimers();
+    try {
+      const screen = render(<NumerologyTime map={map} language="vi" today={nov} arrivedFromTarot focusYear onFocusYear={jest.fn()} />);
+      expect(screen.getByText(vi.arrivedCue)).toBeTruthy();
+      fireEvent(screen.getByTestId("time-arrived-anchor"), "layout", { nativeEvent: { layout: { x: 0, y: 0, width: 360, height: 40 } } });
+      await act(async () => { await Promise.resolve(); });
+      expect(StyleSheet.flatten(screen.getByTestId("personal-year").props.style).borderColor).toBe(colors.gold);
+      act(() => { jest.advanceTimersByTime(YEAR_HIGHLIGHT_MS); });
+      expect(StyleSheet.flatten(screen.getByTestId("personal-year").props.style).borderColor).not.toBe(colors.gold);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });

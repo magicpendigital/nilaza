@@ -50,6 +50,32 @@ const notes = {
   prediction: { vi: "Tarot không dự đoán chắc chắn. Một câu hỏi mở giúp bạn thấy rõ lựa chọn của mình.", en: "Tarot doesn't predict for certain. An open question helps you see your own choices." }
 };
 
+// TG2a (Owner 01/12/2026): a question that looks several years ahead fits Nhịp thời gian better than
+// Tarot. Only multi-year wording counts; "năm sau" / "next year" alone stays with Tarot.
+const farSpanVi = /\b(?:(?:trong |sau )?(?:[2-9]|\d{2}|hai|ba|bon|nam|sau|bay|tam|chin|muoi|vai|may|nhieu|nhung|cac|mot vai) nam (?:toi|nua|sau|sap toi)|trong (?:[2-9]|\d{2}) nam|muoi nam|thap nien|ca doi|suot doi|ve gia|luc gia|tuong lai xa|lau dai|dai han|ve lau ve dai|sau nay)\b/;
+const farSpanEn = /\b(?:(?:next|coming|few|several|[2-9]|\d{2}|two|three|four|five|ten|twenty|many) years?(?! ago\b| old\b)(?: from now| ahead| down the road)?|in the long run|long term|decades?|rest of my life|my whole life|when i m old|when i am old|someday in the future)\b/;
+const singleYearEn = /\b(?:next|coming) year\b/;
+
+export function isFarSpanQuestion(question: string): boolean {
+  const folded = foldQuestion(question);
+  if (folded.trim().length < 6) return false;
+  if (farSpanVi.test(folded)) return true;
+  const en = folded.replace(singleYearEn, " ");
+  return farSpanEn.test(en);
+}
+
+// One nearer question per topic (approved example: career). Not tailored to the typed text.
+const nearerQuestions: Record<AskTopic, { vi: string; en: string }> = {
+  career: { vi: "Trong vài tuần tới, mình nên chú ý điều gì cho công việc?", en: "In the next few weeks, what should I pay attention to at work?" },
+  love: { vi: "Trong vài tuần tới, mình nên chú ý điều gì trong chuyện tình cảm?", en: "In the next few weeks, what should I pay attention to in my relationships?" },
+  decision: { vi: "Trong vài tuần tới, mình nên lưu ý điều gì khi cân nhắc lựa chọn này?", en: "In the next few weeks, what should I keep in mind as I weigh this choice?" },
+  self: { vi: "Trong vài tuần tới, mình nên chú ý điều gì ở bản thân?", en: "In the next few weeks, what should I pay attention to in myself?" }
+};
+
+export function nearerTarotQuestion(topic: AskTopic, language: Language): string {
+  return nearerQuestions[topic][language === "vi" ? "vi" : "en"];
+}
+
 // Local reframing for questions that ask the cards to read someone's mind or fix the future.
 export function suggestTarotQuestion(question: string, topic: AskTopic, language: Language): AskSuggestion | null {
   const folded = foldQuestion(question);

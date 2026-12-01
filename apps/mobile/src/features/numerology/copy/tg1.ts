@@ -110,6 +110,13 @@ type Copy = {
   challengeRowAges: (from: number, to: number | null) => string;
   footer: string; // TG1-31
   journalButton: string;
+  // TG2a (Owner 01/12/2026, board tg2a-NumTop): the user's current numbers above "Đọc thế nào".
+  nowLead: string;
+  nowLine: (day: number, month: number, year: number, stage: string) => string;
+  nowGloss: string;
+  nowA11y: (day: number, month: number, year: number, stage: string) => string;
+  // TG2a: shown above the year card when Bản đồ số is opened from the Tarot far-span card.
+  arrivedCue: string;
 };
 
 const vi: Copy = {
@@ -240,7 +247,12 @@ const vi: Copy = {
   challengeRow: (i, value) => `Thử thách ${i} · số ${value}`,
   challengeRowAges: (from, to) => to === null ? `Từ khoảng ${from} tuổi` : `Khoảng tuổi ${from}–${to}`,
   footer: "Thần số học là một khung quen thuộc để tự phản chiếu, không phải khoa học và không dự đoán tương lai. Lựa chọn và ghi chú của bạn chỉ lưu trên máy này.",
-  journalButton: "Viết vào Nhật ký"
+  journalButton: "Viết vào Nhật ký",
+  nowLead: "Số của bạn lúc này:",
+  nowLine: (day, month, year, stage) => `Ngày ${day} · Tháng ${month} · Năm ${year} · Giai đoạn hiện tại: số ${stage}`,
+  nowGloss: "Số ngày, tháng, năm cá nhân và số của giai đoạn bạn đang đi qua. Chỉ là một góc nhìn để ngẫm, không phải câu trả lời.",
+  nowA11y: (day, month, year, stage) => `Số của bạn lúc này: ngày cá nhân ${day}, tháng cá nhân ${month}, năm cá nhân ${year}, giai đoạn đời hiện tại là số ${stage}`,
+  arrivedCue: "Xem Hôm nay, Tháng này và “Số của bạn lúc này” ở phía trên."
 };
 
 const yearsEn = (k: number) => (k === 1 ? "1 year" : `${k} years`);
@@ -373,7 +385,12 @@ const en: Copy = {
   challengeRow: (i, value) => `Challenge ${i} · number ${value}`,
   challengeRowAges: (from, to) => to === null ? `From about age ${from}` : `About ages ${from}–${to}`,
   footer: "Numerology is a familiar frame for self-reflection; it is not science and does not predict the future. Your choices and notes are kept on this device only.",
-  journalButton: "Write in Journal"
+  journalButton: "Write in Journal",
+  nowLead: "Your numbers right now:",
+  nowLine: (day, month, year, stage) => `Day ${day} · Month ${month} · Year ${year} · Current stage: number ${stage}`,
+  nowGloss: "Your personal day, month and year numbers, and the number of the life stage you are in. Just one angle to reflect on, not an answer.",
+  nowA11y: (day, month, year, stage) => `Your numbers right now: personal day ${day}, personal month ${month}, personal year ${year}, current life stage number ${stage}`,
+  arrivedCue: "See Today, This month and “Your numbers right now” above."
 };
 
 export function tg1Copy(language: Language): Copy {

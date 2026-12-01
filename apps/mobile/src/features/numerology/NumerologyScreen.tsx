@@ -50,6 +50,8 @@ type Props = {
   onOpenJournal?: () => void;
   /** TG1.1: App's Android Back asks the screen first; true means the screen handled it. */
   backHandlerRef?: { current: (() => boolean) | null };
+  /** TG2a: opened from the Tarot far-span card: compute from the profile date and open on Nhịp at the year card. */
+  openOnTime?: boolean;
   onBack: () => void;
 };
 
@@ -60,7 +62,7 @@ type ResultSection = "you" | "chart" | "time" | "compat";
 // Characters that are neither letters nor spaces: digits and symbols are skipped by the calculation, so say so.
 const oddNameChars = /[0-9_@#$%^&*()+=<>/\\|~`!?;:,"[\]{}]/;
 
-export function NumerologyScreen({ language, storage, initialBirthDate, onBirthDateChange, onOpenShare, onEvent, onRequestPrivateMessage, onRequestReport, onWriteJournal, onOpenJournal, backHandlerRef, onBack }: Props) {
+export function NumerologyScreen({ language, storage, initialBirthDate, onBirthDateChange, onOpenShare, onEvent, onRequestPrivateMessage, onRequestReport, onWriteJournal, onOpenJournal, backHandlerRef, openOnTime = false, onBack }: Props) {
   const vi = language === "vi";
   const [birthDate, setBirthDate] = useState(initialBirthDate);
   const [name, setName] = useState("");
@@ -68,9 +70,12 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
   const [shownName, setShownName] = useState("");
   // "Sửa" keeps the result in memory so back from the input returns to it on the same tab.
   const [editing, setEditing] = useState(false);
-  const [section, setSection] = useState<ResultSection>("you");
+  const [section, setSection] = useState<ResultSection>(openOnTime ? "time" : "you");
   const [scrolled, setScrolled] = useState(false);
   const scrollRef = useRef<ScrollView>(null);
+  const scrollY = useRef(0);
+  // TG2a: the scroll to the year card happens once per visit, not each time the Nhịp tab remounts.
+  const [yearFocusDone, setYearFocusDone] = useState(false);
   const nameTouched = useRef(false);
   const showResult = Boolean(map) && !editing;
 
@@ -98,6 +103,7 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
     void loadSavedName(storage).then((saved) => {
       // Never overwrite what the person already typed while the saved name was loading.
       if (live && saved && !nameTouched.current) setName(saved);
+      if (live && openOnTime) computeFrom(saved ?? "", false);
     });
     return () => { live = false; };
   }, [storage]);
@@ -107,17 +113,29 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
     if (value) onBirthDateChange?.(value);
   };
 
-  // `withName` false is the "see the numbers from the birth date first" path: the typed name is neither used nor saved.
-  const compute = (withName: boolean) => {
-    const used = withName ? name : "";
+  const computeFrom = (used: string, save: boolean) => {
     const next = buildNumerologyMap(birthDate, used);
     if (!next) return;
     setMap(next);
     setEditing(false);
-    setSection("you");
+    setSection(openOnTime ? "time" : "you");
     setShownName(next.name ? cleanName(used).trim() : "");
-    if (withName && storage) void saveName(storage, name);
+    if (save && storage) void saveName(storage, used);
     onEvent?.("numerology_computed", { hasName: Boolean(next.name) });
+  };
+  // `withName` false is the "see the numbers from the birth date first" path: the typed name is neither used nor saved.
+  const compute = (withName: boolean) => computeFrom(withName ? name : "", withName);
+  // TG2a: a guest from Tarot with a profile date goes straight to Nhịp; with storage this waits for the saved name.
+  useEffect(() => {
+    if (openOnTime && !storage) computeFrom("", false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const focusYear = (windowY: number) => {
+    setYearFocusDone(true);
+    const view = scrollRef.current as unknown as { measureInWindow?: (cb: (x: number, y: number) => void) => void } | null;
+    view?.measureInWindow?.((_x, top) => {
+      scrollRef.current?.scrollTo({ y: Math.max(0, scrollY.current + windowY - top - 12), animated: false });
+    });
   };
 
   const share = map && showResult && onOpenShare ? () => onOpenShare(shareRequest(map, language)) : undefined;
@@ -126,6 +144,7 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    scrollY.current = event.nativeEvent.contentOffset.y;
     const next = event.nativeEvent.contentOffset.y > 8;
     if (next !== scrolled) setScrolled(next);
   };
@@ -168,6 +187,7 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
             // No metadata: the other person's date, name and numbers never reach an event.
             onCompared={() => onEvent?.("numerology_compat_compared")} onRequestPrivateMessage={onRequestPrivateMessage}
             reportStorage={storage as ReportStorage | undefined} onRequestReport={onRequestReport} onOpenJournal={onOpenJournal}
+            arrivedFromTarot={openOnTime} focusYear={openOnTime && !yearFocusDone} onFocusYear={focusYear}
             onWriteJournal={onWriteJournal ? (prompt) => { onEvent?.("numerology_journal_opened"); onWriteJournal(prompt); } : undefined} />
         </>) : (
           <Input
@@ -322,8 +342,9 @@ function SectionBar({ value, onChange, language }: { value: ResultSection; onCha
   );
 }
 
-function Result({ map, language, section, onShare, onAddName, onCompared, onRequestPrivateMessage, reportStorage, onRequestReport, onWriteJournal, onOpenJournal }: { map: NumerologyMap; language: Language; section: ResultSection; onShare?: () => void; onAddName: () => void; onCompared?: () => void;
-  onRequestPrivateMessage?: Props["onRequestPrivateMessage"]; reportStorage?: ReportStorage; onRequestReport?: Props["onRequestReport"]; onWriteJournal?: (prompt: string) => void; onOpenJournal?: () => void }) {
+function Result({ map, language, section, onShare, onAddName, onCompared, onRequestPrivateMessage, reportStorage, onRequestReport, onWriteJournal, onOpenJournal, arrivedFromTarot, focusYear, onFocusYear }: { map: NumerologyMap; language: Language; section: ResultSection; onShare?: () => void; onAddName: () => void; onCompared?: () => void;
+  onRequestPrivateMessage?: Props["onRequestPrivateMessage"]; reportStorage?: ReportStorage; onRequestReport?: Props["onRequestReport"]; onWriteJournal?: (prompt: string) => void; onOpenJournal?: () => void;
+  arrivedFromTarot?: boolean; focusYear?: boolean; onFocusYear?: (windowY: number) => void }) {
   const vi = language === "vi";
   const [picked, setPicked] = useState<NumerologyKind | null>(null);
   const present = Object.keys(map.grid.counts).map(Number).sort((a, b) => a - b);
@@ -421,7 +442,7 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
       <Text style={s.hint}>{notes.label}</Text>
       </>) : null}
 
-      {section === "time" ? <NumerologyTime map={map} language={language} storage={reportStorage} onWriteJournal={onWriteJournal} onOpenJournal={onOpenJournal} /> : null}
+      {section === "time" ? <NumerologyTime map={map} language={language} storage={reportStorage} onWriteJournal={onWriteJournal} onOpenJournal={onOpenJournal} arrivedFromTarot={arrivedFromTarot} focusYear={focusYear} onFocusYear={onFocusYear} /> : null}
       {section === "compat" ? <NumerologyCompat map={map} language={language} onCompared={onCompared} /> : null}
 
       {/* TG1: the time tab has its own journal button and footer (board tg1-Main). */}

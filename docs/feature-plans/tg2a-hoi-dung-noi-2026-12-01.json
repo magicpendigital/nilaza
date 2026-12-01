@@ -1,0 +1,222 @@
+{
+ "schemaVersion": 1,
+ "taskId": "tg2a-hoi-dung-noi-2026-12-01",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Mobile UI: Khám phá time-span lines, Tarot far-span nudge card, Nhịp 'Số của bạn lúc này' line (TG2a + B6).",
+ "goal": "Help users ask each tool the kind of question it fits: a 'Dùng cho:' line on Khám phá cards, a gentle card in the Tarot ask step when a question looks years ahead (open Nhịp thời gian, ask nearer, or keep), and the user's current numbers at the top of the Nhịp tab.",
+ "successCriteria": [
+  "Khám phá cards show 'Dùng cho:' lines per the approved board (none on Bầu trời hôm nay); Bản đồ số body drops 'Tính ngay trên máy.'.",
+  "Tarot ask step: a far-span question shows the card 600 ms after typing stops; never for a crisis signal; never preselects or replaces text by itself; 'Bắt đầu rút bài' stays the only filled button and is never blocked.",
+  "Far-span + prediction shows only the far-span card; after 'Giữ câu của mình' neither card shows for that text.",
+  "'Hỏi gần hơn' puts the nearer question in the field with 'Đã đổi câu hỏi · Hoàn tác' (5 s); Hoàn tác restores the exact old text without reopening the card.",
+  "'Xem Nhịp thời gian' opens Bản đồ số on tab Nhịp at the Năm này card (input first if no birth date); Back returns to the Tarot ask step with the question kept.",
+  "Nhịp tab shows 'Số của bạn lúc này:' with day, month, year and current stage numbers plus the gloss, and a TalkBack label.",
+  "Binding (premium panel): no paid prompt, Premium label or purchase step on the card or on the Nhịp screen opened from it; the card says 'Miễn phí'.",
+  "Local events time_span_nudge_shown / time_span_nudge_choice carry only the choice id, never the question text.",
+  "Existing prediction card button reads 'Giữ câu của mình'.",
+  "tsc, mobile tests, validate:data and preflight pass; PLAN.md updated."
+ ],
+ "writeScope": [
+  "apps/mobile/App.tsx",
+  "apps/mobile/src/features/tarot/TarotAskStep.tsx",
+  "apps/mobile/src/features/tarot/askHelpers.ts",
+  "apps/mobile/src/features/tarot/__tests__/",
+  "apps/mobile/src/features/explore/ExploreHome.tsx",
+  "apps/mobile/src/features/explore/__tests__/",
+  "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+  "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+  "apps/mobile/src/features/numerology/copy/tg1.ts",
+  "apps/mobile/src/features/numerology/__tests__/",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/design/ux-analysis/tg2a-hoi-dung-noi-2026-12-01.md",
+  "docs/customer-reviews/tg2a-hoi-dung-noi-2026-12-01.md",
+  "docs/content-reviews/tg2a-hoi-dung-noi-review-2026-12-01.json",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Oracle / Hỏi Nilaza routing and Council card (TG2b).",
+  "Server event allowlist (ProductEventName, share-events) unchanged: new events are local only.",
+  "Tarot draw, reading, AI and deck logic unchanged.",
+  "calc.ts numbers unchanged.",
+  "Other 'tính ngay trên máy' lines (Chiêm tinh, Oracle) unchanged; listed for the Owner as optional.",
+  "Admin, web, Supabase, Edge Functions unchanged.",
+  ".claude/ stays local."
+ ],
+ "impact": {
+  "entryPoint": "Khám phá cards; Tarot > bước hỏi (new card); new link Tarot > Bản đồ số tab Nhịp with Back to Tarot.",
+  "dataWrite": "None stored. Two local usage events in the existing device-only event log, choice id only.",
+  "backendContract": "None: no API, database or Edge Function change.",
+  "adminVisibility": "None; a push to main still deploys Admin staging.",
+  "privacySafety": "Detection runs on the device; the question text never leaves the card or enters an event. Crisis signal (oracleSafetySignal) suppresses the card. Copy says no tool predicts the future.",
+  "observability": "Local events only; no server dashboard in this lot.",
+  "rollback": "Revert the commit."
+ },
+ "canonicalContracts": [
+  "apps/mobile/src/features/tarot/askHelpers.ts"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "docs/design/ux-analysis/tg2a-hoi-dung-noi-2026-12-01.md",
+   "sha256": "220e3d9b5b94465f0ee0534f85183d3498bff4ae9d96f71cea8b087cdb68dadc",
+   "reason": "UX analysis for this lot."
+  },
+  {
+   "path": "docs/customer-reviews/tg2a-hoi-dung-noi-2026-12-01.md",
+   "sha256": "b16928ccc19830d39e248f395dcb688e82958bf336ec12ddd096cd96d5447e4b",
+   "reason": "Panel findings and Owner decision."
+  },
+  {
+   "path": "apps/mobile/src/features/tarot/TarotAskStep.tsx",
+   "sha256": "b52b98976d3eae297b3769510fede86cc9f0d9d64021c6d85cf5f768b0978b42",
+   "reason": "Ask step that gets the card."
+  },
+  {
+   "path": "apps/mobile/src/features/tarot/askHelpers.ts",
+   "sha256": "acf2770d23c24344dc112ff6658f519087f671ba67c2e810c0e14d9bd540c91b",
+   "reason": "Existing question helpers; far-span detection goes here."
+  },
+  {
+   "path": "apps/mobile/src/features/explore/ExploreHome.tsx",
+   "sha256": "96a5cf921419985fba66fbe3d476e0b112aa38318385cd04048c8ea981e87dea",
+   "reason": "Khám phá cards."
+  },
+  {
+   "path": "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+   "sha256": "e5e0c1362251bc7e017345894b7558595c7aa0403dca863d03a99ab1239c74ff",
+   "reason": "Nhịp tab for B6 and the arrival target."
+  },
+  {
+   "path": "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+   "sha256": "5f6bcfe3710d772bf311bbe912c38ea46289277ecee5ec4b0b74469a2702d6e3",
+   "reason": "Section state for opening on Nhịp."
+  },
+  {
+   "path": "apps/mobile/App.tsx",
+   "sha256": "c7c97643a50e6e27416443e7b81b0b31685eab042f0d79f5a92f03be8ee2797b",
+   "reason": "Navigation, back handling, Tarot state, local events."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record and preflight before the first code edit."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "UX analysis, prototype page tg2a-hoi-dung-noi-2026-12-01, panel, Owner approval 01/12/2026 recorded in the registry."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Five personas on the prototype; record docs/customer-reviews/tg2a-hoi-dung-noi-2026-12-01.md."
+  },
+  {
+   "name": "nilaza-content-review",
+   "decision": "verified-current",
+   "evidence": "Language, safety, symbolic reviewers; record docs/content-reviews/tg2a-hoi-dung-noi-review-2026-12-01.json; English strings reviewed before merge."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No package or external API."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Not applicable.",
+  "sensitiveData": "Tarot question text stays in local state; not logged, not sent, not in events. Nhịp shows only the user's own numbers already on that screen.",
+  "secretsLogging": "No secret read or set.",
+  "externalInput": "Typed question matched with local regexes only; no eval, no network.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+  "stopCondition": "Stop if a change needs a new screen, a server event, or a paid surface.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   "PLAN.md",
+   "apps/mobile/App.tsx",
+   "apps/mobile/src/features/explore/ExploreHome.tsx",
+   "apps/mobile/src/features/explore/__tests__/ExploreHome.test.tsx",
+   "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+   "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+   "apps/mobile/src/features/numerology/__tests__/NumerologyScreen.test.tsx",
+   "apps/mobile/src/features/numerology/__tests__/NumerologyTime.test.tsx",
+   "apps/mobile/src/features/numerology/copy/tg1.ts",
+   "apps/mobile/src/features/tarot/TarotAskStep.tsx",
+   "apps/mobile/src/features/tarot/__tests__/TarotNudge.test.tsx",
+   "apps/mobile/src/features/tarot/__tests__/askHelpers.test.ts",
+   "apps/mobile/src/features/tarot/askHelpers.ts",
+   "docs/content-reviews/tg2a-hoi-dung-noi-review-2026-12-01.json",
+   "docs/customer-reviews/tg2a-hoi-dung-noi-2026-12-01.md",
+   "docs/design/ARTIFACT_REGISTRY.json",
+   "docs/design/SCREEN_CONTRACTS.json",
+   "docs/design/ux-analysis/tg2a-hoi-dung-noi-2026-12-01.md"
+  ],
+  "note": "Design-gate documents were written before this record (registry approval, screen contract rows, panel and content-review records, UX analysis). The preflight passed on 2026-12-01 before code edits; the code, tests and docs listed here are the TG2a implementation, reviewed by the orchestrator (diff read, tsc, full mobile tests 1320/1320, content review round 2). sourceReview hashes refreshed after implementation."
+ },
+ "validationCommands": [
+  "npm run feature:preflight -- --record docs/feature-plans/tg2a-hoi-dung-noi-2026-12-01.json",
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "npm run validate:data",
+  "node scripts/design-contract.mjs",
+  "node scripts/feature-preflight.mjs --ci --base origin/main"
+ ],
+ "managerTestPath": "Mở app > Khám phá: xem dòng 'Dùng cho:' dưới mỗi thẻ. Vào Tarot, gõ 'Sự nghiệp của mình 5 năm tới sẽ ra sao?', chờ 1 giây: thẻ 'Một cách khác để nhìn chuyện này' hiện. Thử Hỏi gần hơn rồi Hoàn tác; thử Giữ câu của mình; thử Xem Nhịp thời gian rồi bấm Quay lại (câu hỏi còn nguyên).",
+ "residualRisk": "Keyword detection can miss or over-match some phrasings; the card is optional and never blocks. Not checked on a phone (Back, TalkBack, 200% font).",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "Owner 01/12/2026: \"Duyệt theo đề xuất\" (variant A with 'Dùng cho:', 'Giữ câu của mình', Council to TG2b) plus the edit to drop 'tính ngay trên máy'. Deviation: the nearer question is one per topic, not tailored to the typed text.",
+ "designReview": {
+  "status": "owner-approved",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-tg2a-hoi-dung-noi-2026-12-01",
+  "screens": [
+   "Khám phá · dòng Dùng cho:",
+   "Tarot · bước hỏi: thẻ câu hỏi nhìn xa, Hỏi gần hơn, Hoàn tác, Giữ câu của mình",
+   "Nhịp thời gian · Số của bạn lúc này, mở từ Tarot tới Năm này",
+   "Trạng thái: chữ 200%, khổ 360, TalkBack, chưa có ngày sinh, Back về Tarot"
+  ],
+  "ownerApprovalReference": "Owner 01/12/2026 trong phiên: \"Duyệt theo đề xuất\" cho trang 'TG2a · Hỏi đúng nơi', canvas phiên bản 1796097946-f2bd (đã bỏ 'tính ngay trên máy' theo góp ý Owner).",
+  "contractScreens": [
+   "tg2a-Explore",
+   "tg2a-TarotAsk",
+   "tg2a-NumTop",
+   "tg2a-Devices"
+  ]
+ },
+ "customerReview": {
+  "personas": [
+   "gen_z_discovery_customer_qa_agent",
+   "emotional_reflection_customer_qa_agent",
+   "wisdom_mentor_customer_qa_agent",
+   "social_sharer_customer_qa_agent",
+   "premium_buyer_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/tg2a-hoi-dung-noi-2026-12-01.md",
+  "purchasePsychology": "No paywall in this lot. The redirect is trusted only if Nhịp is free, so the card says 'Miễn phí' and the plan binds: no paid prompt, Premium label or purchase step on the card or the Nhịp screen it opens.",
+  "shareMotivation": "None in this lot; the card is never part of a share. The B6 line is the most shareable moment and goes to a later share-card lot."
+ }
+}

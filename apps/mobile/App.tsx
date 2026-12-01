@@ -3178,6 +3178,9 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   // "Lời người xưa" (book_quote): the book to open on (none = the library-wide line of the day), and where Back returns (Home, Explore or a persona page).
   const [bookQuoteBook, setBookQuoteBook] = useState<BookQuoteBookId | undefined>(undefined);
   const [bookQuoteReturnScreen, setBookQuoteReturnScreen] = useState<Tab>("home");
+  // TG2a: Bản đồ số opened from the Tarot far-span card returns to the Tarot ask step and opens on Nhịp.
+  const [numerologyFromTarot, setNumerologyFromTarot] = useState(false);
+  useEffect(() => { if (screen !== "numerology") setNumerologyFromTarot(false); }, [screen]);
   const [astrologyFocus, setAstrologyFocus] = useState<AstrologyFocus>("soul");
   const [astrologyReport, setAstrologyReport] = useState<AstrologyReport | null>(null);
   const [astrologyGenerating, setAstrologyGenerating] = useState(false);
@@ -4265,7 +4268,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     if (screen === "numerology") {
       // TG1.1: back from the input opened by "Sửa" returns to the result; otherwise Khám phá.
       if (numerologyBackRef.current?.()) return true;
-      navigate("explore");
+      navigate(numerologyFromTarot ? "tarot" : "explore");
       return true;
     }
     if (screen === "bookQuote") {
@@ -6115,6 +6118,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
               );
             } : undefined}
             onQuestionChange={(text) => setTarotQuestion(text)}
+            onOpenRhythm={() => { setNumerologyFromTarot(true); navigate("numerology"); }}
+            onNudgeEvent={(name, metadata) => recordEvent(name, metadata)}
             keepSelectedDeck={tarotKeepSelectedDeck}
             intentionReviewed={tarotIntentionReviewed}
             onKeepSelectedDeckChange={setTarotKeepSelectedDeck}
@@ -6164,7 +6169,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
               onRequestReport={tarotServerMode ? (payload) => requestNumerologyReport(payload, backendOptions) : undefined}
               onWriteJournal={(prompt) => { setJournalPrompt(prompt); setJournalEntryToOpen(null); navigate("journal"); }}
               onOpenJournal={() => { setJournalPrompt(null); setJournalEntryToOpen(null); navigate("journal"); }}
-              onBack={() => navigate("explore")} />
+              openOnTime={numerologyFromTarot}
+              onBack={() => navigate(numerologyFromTarot ? "tarot" : "explore")} />
           </View>
         ) : screen === "bookQuote" ? (
           <BookQuoteScreen key={`${scope.key}:${bookQuoteBook ?? ""}`} language={language} book={bookQuoteBook}
@@ -7607,7 +7613,9 @@ export function TarotFlow({
   onSave,
   onSpreadChange,
   onTopicChange,
-  onWriteJournal
+  onWriteJournal,
+  onOpenRhythm,
+  onNudgeEvent
 }: {
   c: Copy;
   language: Language;
@@ -7657,6 +7665,8 @@ export function TarotFlow({
   onSpreadChange: (spread: TarotSpread) => void;
   onTopicChange: (topic: TarotTopic) => void;
   onWriteJournal?: (prompt: string) => void;
+  onOpenRhythm?: () => void;
+  onNudgeEvent?: (name: "time_span_nudge_shown" | "time_span_nudge_choice", metadata: Record<string, string>) => void;
 }) {
   const deckThemes = selectedDeck.theme
     .map((theme) => localizedText(tarotThemeLabels[theme], language, theme))
@@ -8323,6 +8333,8 @@ export function TarotFlow({
             onSpreadChange={(spreadId) => onSpreadChange(spreadId as TarotSpread)}
             deck={{ name: localizedText(selectedDeck.name, language), detail: localizedText(selectedDeck.vibe, language), cover: getDeckThumbnailImage(selectedDeck.id), comingSoon: !canViewContentTier(selectedDeck.accessTier, displayedTier) }}
             onChangeDeck={() => { onKeepSelectedDeckChange(false); setStage("deck"); }}
+            onOpenRhythm={onOpenRhythm}
+            onNudgeEvent={onNudgeEvent}
           />
         )}
 

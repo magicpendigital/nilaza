@@ -357,3 +357,25 @@ describe("28/11: section bar and journal", () => {
     expect(screen.queryByTestId("numerology-write-journal")).toBeNull();
   });
 });
+
+test("TG2a: opened from Tarot with a profile date, a guest lands on Nhịp with the cue; otherwise the screen opens as before", () => {
+  const fromTarot = render(<NumerologyScreen language="vi" initialBirthDate="2000-03-15" openOnTime onBack={jest.fn()} />);
+  expect(fromTarot.getByTestId("numerology-time")).toBeTruthy();
+  expect(fromTarot.getByTestId("time-arrived-cue")).toBeTruthy();
+  const normal = render(<NumerologyScreen language="vi" initialBirthDate="2000-03-15" onBack={jest.fn()} />);
+  expect(normal.queryByTestId("numerology-time")).toBeNull();
+});
+
+test("TG2a: from Tarot without a birth date the input comes first, then Nhịp", () => {
+  const screen = render(<NumerologyScreen language="vi" initialBirthDate="" openOnTime onBack={jest.fn()} />);
+  expect(screen.queryByTestId("numerology-time")).toBeNull();
+  enter(screen, "15", "3", "2000");
+  fireEvent.press(screen.getByText("Xem bản đồ số của mình"));
+  expect(screen.getByTestId("numerology-time")).toBeTruthy();
+});
+
+test("TG2a: from Tarot with a saved name, the map waits for the name and still opens on Nhịp", async () => {
+  const storage = memoryStorage();
+  const screen = render(<NumerologyScreen language="vi" storage={storage} initialBirthDate="2000-03-15" openOnTime onBack={jest.fn()} />);
+  await waitFor(() => expect(screen.getByTestId("numerology-time")).toBeTruthy());
+});

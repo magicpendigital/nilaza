@@ -11,7 +11,30 @@ import { moonPhaseLabel } from "../home/moonPhase";
 export type ExploreDeckTile = { mood: string; deckName: string; image: ImageSourcePropType; onPress: () => void };
 export type ExploreGuideRow = { key: string; title: string; detail: string; thumbnails: ImageSourcePropType[]; onPress: () => void };
 // "Soi chiếu" group. Extension point: add a row here only when its screen is live (no "soon" tiles in this group).
-export type ExploreReflectRow = { key: string; icon: keyof typeof Ionicons.glyphMap; title: string; detail: string; onPress: () => void };
+export type ExploreReflectRow = { key: string; icon: keyof typeof Ionicons.glyphMap; title: string; detail: string; useFor?: ExploreUseFor; onPress: () => void };
+
+// TG2a (Owner 01/12/2026, board tg2a-Explore, variant A): one "Dùng cho:" line per card says what kind of
+// question each tool fits. None on "Bầu trời hôm nay"; the Council card gets its line in TG2b.
+export type ExploreUseFor = "tarot" | "astrology" | "numerology" | "bookQuote";
+const useForText: Record<ExploreUseFor, { vi: string; en: string }> = {
+  tarot: { vi: "một tình huống gần · vài ngày đến vài tuần", en: "a situation close at hand · a few days to a few weeks" },
+  astrology: { vi: "tính cách · những chủ đề lớn", en: "personality · the big themes" },
+  numerology: { vi: "nhịp năm, tháng · các giai đoạn đời", en: "yearly and monthly rhythms · life stages" },
+  bookQuote: { vi: "một câu để ngẫm · hôm nay", en: "a line to reflect on · today" }
+};
+export function exploreUseFor(id: ExploreUseFor, language: Language) {
+  const vi = language === "vi";
+  return { lead: vi ? "Dùng cho:" : "Good for:", text: useForText[id][vi ? "vi" : "en"] };
+}
+
+function UseFor({ id, language }: { id: ExploreUseFor; language: Language }) {
+  const { lead, text } = exploreUseFor(id, language);
+  return (
+    <View testID={`explore-use-for-${id}`} style={s.useFor}>
+      <Text style={s.useForText}><Text style={s.useForLead}>{lead}</Text>{` ${text}`}</Text>
+    </View>
+  );
+}
 
 export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrology, onSky, onNumerology, onAllDecks, decks, guides, onAllGuides, onBookQuote, now }: {
   language: Language;
@@ -40,6 +63,7 @@ export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrolo
       title: vi ? "Lời người xưa" : "Words of the ancients",
       // No book count: the library grows (Owner 28/11/2026).
       detail: vi ? "Mỗi ngày một câu từ kho sách xưa, kèm lời bình và một câu hỏi để lặng ngẫm." : "One line a day from the old books, with commentary and a question to sit with.",
+      useFor: "bookQuote" as const,
       onPress: onBookQuote
     }] : [])
   ];
@@ -52,6 +76,7 @@ export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrolo
         <Text style={s.kicker}>Tarot</Text>
         <Text style={s.cardTitle}>{vi ? "Hỏi một câu, rút vài lá" : "Ask a question, draw a few cards"}</Text>
         <Text style={s.cardBody}>{vi ? `78 lá · ${deckCount} bộ bài · có giải nghĩa theo câu hỏi của bạn` : `78 cards · ${deckCount} decks · meanings for your question`}</Text>
+        <UseFor id="tarot" language={language} />
         <View style={s.actions}>
           <Pressable accessibilityRole="button" onPress={onTarot} style={s.primary}><Text style={s.primaryText}>{vi ? "Trải bài" : "Draw cards"}</Text></Pressable>
           <Pressable accessibilityRole="button" onPress={onLibrary} style={s.secondary}><Text style={s.secondaryText}>{vi ? "Học 78 lá" : "Learn 78 cards"}</Text></Pressable>
@@ -75,6 +100,7 @@ export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrolo
           <Text style={s.kicker}>{vi ? "Chiêm tinh" : "Astrology"}</Text>
           <Text style={s.cardTitle}>{vi ? "Bầu trời của bạn" : "Your sky"}</Text>
           <Text style={s.cardBody}>{vi ? "Big 3, 12 cung & thần thoại và so lá số với một người." : "Big 3, 12 signs & myths and comparing charts with someone."}</Text>
+          <UseFor id="astrology" language={language} />
         </View>
         <Ionicons name="planet-outline" size={34} color={colors.gold} />
       </Pressable>
@@ -83,7 +109,8 @@ export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrolo
         <View style={s.flex}>
           <Text style={s.kicker}>{vi ? "Bản đồ số" : "Number map"}</Text>
           <Text style={s.cardTitle}>{vi ? "Những con số của bạn" : "Your numbers"}</Text>
-          <Text style={s.cardBody}>{vi ? "Số chủ đạo, ngày sinh và biểu đồ ngày sinh. Tính ngay trên máy." : "Life path, birthday and birth-date chart. Calculated on your device."}</Text>
+          <Text style={s.cardBody}>{vi ? "Số chủ đạo, ngày sinh và biểu đồ ngày sinh." : "Life path, birthday number and birth-date chart."}</Text>
+          <UseFor id="numerology" language={language} />
         </View>
         <Ionicons name="keypad-outline" size={34} color={colors.gold} />
       </Pressable>
@@ -92,10 +119,11 @@ export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrolo
         <View style={s.section}>
           <Text accessibilityRole="header" style={s.kicker}>{vi ? "Soi chiếu" : "Reflect"}</Text>
           {reflectRows.map((row) => (
-            <Pressable key={row.key} accessibilityRole="button" accessibilityLabel={`${row.title}. ${row.detail}`} onPress={row.onPress} style={s.astro}>
+            <Pressable key={row.key} accessibilityRole="button" accessibilityLabel={`${row.title}. ${row.detail}${row.useFor ? ` ${exploreUseFor(row.useFor, language).lead} ${exploreUseFor(row.useFor, language).text}` : ""}`} onPress={row.onPress} style={s.astro}>
               <View style={s.flex}>
                 <Text style={s.cardTitle}>{row.title}</Text>
                 <Text style={s.cardBody}>{row.detail}</Text>
+                {row.useFor ? <UseFor id={row.useFor} language={language} /> : null}
               </View>
               <Ionicons name={row.icon} size={30} color={colors.gold} />
             </Pressable>
@@ -155,6 +183,9 @@ const s = StyleSheet.create({
   tarot: { padding: 18, borderRadius: radius.card, backgroundColor: "#1F1C1E", borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 8 },
   cardTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24, lineHeight: 29 },
   cardBody: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
+  useFor: { marginTop: 6, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "rgba(247, 241, 230, 0.16)" },
+  useForText: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
+  useForLead: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily },
   actions: { flexDirection: "row", gap: 10, marginTop: 6 },
   primary: { flex: 1, minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center" },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },

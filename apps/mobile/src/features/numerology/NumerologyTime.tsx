@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { AccessibilityInfo, findNodeHandle, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { colors, typography } from "../../theme";
+import { useMotionPreference } from "../../a2ui/useMotionPreference";
 import type { Language } from "../../types";
 import { challenges, completedAge, currentPinnacleIndex, localToday, personalCycles, pinnacles, reduceNumber, type CalendarDay, type NumerologyMap, type Pinnacle } from "./calc";
 import { challengeFrame, challengeLine, personalDayLine, personalMonthLine, personalYearBlock, pinnacleNumberLine, pinnacleStageLine } from "./content";
@@ -50,6 +51,11 @@ type Props = {
   onWriteJournal?: (prompt: string) => void;
   /** Opens the Journal list (TG1-48 link "mục Nhật ký"). */
   onOpenJournal?: () => void;
+  /** TG2a: opened from the Tarot far-span card; shows a cue above the year card. */
+  arrivedFromTarot?: boolean;
+  /** TG2a: once, after layout, report the year card's window y so the screen can scroll to it. */
+  focusYear?: boolean;
+  onFocusYear?: (windowY: number) => void;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -114,7 +120,9 @@ export function calcValues(map: NumerologyMap, today: CalendarDay): CalcValues {
   };
 }
 
-export function NumerologyTime({ map, language, today = localToday(), storage, onWriteJournal, onOpenJournal }: Props) {
+export const YEAR_HIGHLIGHT_MS = 2000;
+
+export function NumerologyTime({ map, language, today = localToday(), storage, onWriteJournal, onOpenJournal, arrivedFromTarot = false, focusYear = false, onFocusYear }: Props) {
   const c = tg1Copy(language);
   const { fontScale, width } = useWindowDimensions();
   const stack = fontScale >= 1.5 || (fontScale >= 1.3 && width < 400);
@@ -130,6 +138,13 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
   const [howOpen, setHowOpen] = useState(true);
   const [calcOpen, setCalcOpen] = useState(false);
   const fitRef = useRef<TimeFitState>(emptyTimeFit);
+  // TG2a arrival from Tarot: scroll to the year card (via the screen), focus its heading, gold border for 2 s.
+  const reduceMotion = useMotionPreference();
+  const anchorRef = useRef<View>(null);
+  const yearHeadRef = useRef<Text>(null);
+  const [laidOut, setLaidOut] = useState(false);
+  const [highlight, setHighlight] = useState(false);
+  const focused = useRef(false);
 
   useEffect(() => {
     if (!storage) return;
@@ -195,6 +210,26 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
   const calc = calcOpen ? c.calc(calcValues(map, today)) : null;
 
   const ready = Boolean(storage) && fit !== null;
+
+  // Wait for the saved state (it can fold "Đọc thế nào" and move the card) and the layout, then go once.
+  const loaded = fit !== null;
+  useEffect(() => {
+    if (!focusYear || focused.current || !loaded || !laidOut) return;
+    focused.current = true;
+    const frame = setTimeout(() => {
+      anchorRef.current?.measureInWindow?.((_x, y) => onFocusYear?.(y));
+      const node = yearHeadRef.current ? findNodeHandle(yearHeadRef.current) : null;
+      if (node) AccessibilityInfo.setAccessibilityFocus(node);
+    }, 0);
+    // The border shows only when motion is allowed; the preference may resolve after this runs.
+    setHighlight(true);
+    return () => clearTimeout(frame);
+  }, [focusYear, loaded, laidOut, onFocusYear]);
+  useEffect(() => {
+    if (!highlight) return;
+    const timer = setTimeout(() => setHighlight(false), YEAR_HIGHLIGHT_MS);
+    return () => clearTimeout(timer);
+  }, [highlight]);
   const askProps = { c, stack, onWriteJournal, onOpenJournal };
 
   return (
@@ -202,6 +237,16 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
       <View style={s.sec}>
         <Text accessibilityRole="header" maxFontSizeMultiplier={capHead} style={[s.h1, width < 360 && s.h1Narrow]}>{c.title}</Text>
         <Text style={s.body}>{c.intro}</Text>
+        <View
+          testID="time-now"
+          accessible
+          accessibilityLabel={c.nowA11y(cycles.day, cycles.month, cycles.year, current.number.label)}
+          style={s.now}
+        >
+          <Text maxFontSizeMultiplier={capHead} style={s.nowLead}>{c.nowLead}</Text>
+          <Text testID="time-now-line" maxFontSizeMultiplier={capHead} style={s.nowLine}>{c.nowLine(cycles.day, cycles.month, cycles.year, current.number.label)}</Text>
+          <Text style={s.meta}>{c.nowGloss}</Text>
+        </View>
         <Pressable
           testID="time-how"
           accessibilityRole="button"
@@ -262,9 +307,19 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
           <Text style={s.body}>{`${personalMonthLine(cycles.month, language)} ${c.monthLayer}`}</Text>
         </View>
 
-        <View testID="personal-year" style={s.card}>
+        {arrivedFromTarot ? (
+          <View testID="time-arrived-anchor" ref={anchorRef} onLayout={() => setLaidOut(true)}>
+            <Text testID="time-arrived-cue" style={s.meta}>{c.arrivedCue}</Text>
+          </View>
+        ) : null}
+        <View
+          ref={arrivedFromTarot ? undefined : anchorRef}
+          onLayout={arrivedFromTarot ? undefined : () => setLaidOut(true)}
+          testID="personal-year"
+          style={[s.card, highlight && !reduceMotion && s.cardHighlight]}
+        >
           <Chip tier="year" span={c.tierSpan.year} c={c} />
-          <Text accessibilityRole="header" maxFontSizeMultiplier={capHead} style={s.h2}>{c.yearHead(cycles.year, today.year, year.title)}</Text>
+          <Text ref={yearHeadRef} accessibilityRole="header" maxFontSizeMultiplier={capHead} style={s.h2}>{c.yearHead(cycles.year, today.year, year.title)}</Text>
           <Text style={s.body}>{year.leans}</Text>
           <Text style={s.meta}>{c.yearGeneric(cycles.year)}</Text>
           <Text style={s.meta}>{c.thinkLead}</Text>
@@ -613,6 +668,10 @@ const s = StyleSheet.create({
   stepResult: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily },
   card: { gap: 10, padding: 16, borderWidth: 1, borderColor: colors.border, borderRadius: 8, backgroundColor: card },
   cardNow: { borderColor: goldHairline },
+  cardHighlight: { borderColor: colors.gold },
+  now: { gap: 4, paddingHorizontal: 14, paddingVertical: 12, borderWidth: 1, borderColor: goldHairline, borderRadius: 8 },
+  nowLead: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, lineHeight: 20 },
+  nowLine: { color: colors.onSurface, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15, lineHeight: 22 },
   chip: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 3, borderWidth: 1, borderColor: colors.border, borderRadius: 999, maxWidth: "100%" },
   chipText: { flexShrink: 1, color: colors.onSurface, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 18, letterSpacing: 0.5 },
   chipSpan: { color: colors.muted, fontFamily: typography.bodyFontFamily, letterSpacing: 0 },
