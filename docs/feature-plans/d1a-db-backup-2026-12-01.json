@@ -96,8 +96,13 @@
   "unresolvedHighRisks": []
  },
  "workingTreeReview": {
-  "paths": [],
-  "note": "No edit made yet for this lot."
+  "paths": [
+   ".github/workflows/db-backup.yml",
+   "scripts/backup-supabase-db.mjs",
+   "scripts/backup-supabase-db.test.mjs",
+   "docs/runbooks/DB_BACKUP_RESTORE.vi.md"
+  ],
+  "note": "Workflow, script, tests and runbook written by an Opus 5.5 sub-agent after the record-mode preflight passed; reviewed by the coordinator. Vendor details (Session pooler, dashboard menu names) not yet cited from official docs: listed as not verified in the runbook."
  },
  "validationCommands": [
   "node --test scripts/backup-supabase-db.test.mjs",
@@ -110,5 +115,5 @@
   "databaseWrite": false,
   "productionRelease": false
  },
- "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: planned, not started. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main."
+ "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: implemented 01/12 on its own branch. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main."
 }
