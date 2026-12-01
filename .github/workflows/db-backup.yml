@@ -1,0 +1,93 @@
+name: DB backup
+
+# Lot D1a: weekly encrypted backup of the Supabase Postgres database.
+# Runbook: docs/runbooks/DB_BACKUP_RESTORE.vi.md
+# Destination (interim, Owner decision pending): an encrypted GitHub Actions artifact kept 35 days.
+# The repository is public, so the encrypted file can be downloaded by signed-in GitHub users;
+# only the Owner-held key can open it. Logs show file size and checksum only.
+
+on:
+  schedule:
+    # Sunday 19:00 UTC = Monday 02:00 Asia/Bangkok.
+    - cron: '0 19 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Encrypted database backup
+    if: github.repository == 'magicpendigital/nilaza'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PG_MAJOR: '17' # supabase/config.toml [db] major_version
+
+    steps:
+      - name: Check that the backup secrets are set
+        id: secrets
+        env:
+          HAS_DB_URL: ${{ secrets.SUPABASE_DB_URL != '' }}
+          HAS_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY != '' }}
+        run: |
+          if [ "$HAS_DB_URL" = "true" ] && [ "$HAS_KEY" = "true" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=DB backup skipped::Secrets SUPABASE_DB_URL and BACKUP_ENCRYPTION_KEY are not both set. See docs/runbooks/DB_BACKUP_RESTORE.vi.md. No backup was made."
+            {
+              echo "### DB backup skipped"
+              echo
+              echo "Secrets \`SUPABASE_DB_URL\` and \`BACKUP_ENCRYPTION_KEY\` are not both set. No backup was made."
+              echo "See \`docs/runbooks/DB_BACKUP_RESTORE.vi.md\`."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Checkout
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+
+      - name: Install pg_dump ${{ env.PG_MAJOR }} from the PostgreSQL apt repository
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq --no-install-recommends "postgresql-client-${PG_MAJOR}"
+          "/usr/lib/postgresql/${PG_MAJOR}/bin/pg_dump" --version
+
+      - name: Dump and encrypt
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+          PG_DUMP_PATH: /usr/lib/postgresql/${{ env.PG_MAJOR }}/bin/pg_dump
+          PG_DUMP_MAJOR: ${{ env.PG_MAJOR }}
+        run: node scripts/backup-supabase-db.mjs backup --out-dir "$RUNNER_TEMP/nilaza-db-backup-out"
+
+      - name: Upload encrypted backup
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nilaza-db-backup-${{ github.run_id }}
+          path: ${{ runner.temp }}/nilaza-db-backup-out/nilaza-db-*.aesgcm*
+          if-no-files-found: error
+          retention-days: 35
+          compression-level: 0
+
+      - name: Remove local files from the runner
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/nilaza-db-backup-out"
