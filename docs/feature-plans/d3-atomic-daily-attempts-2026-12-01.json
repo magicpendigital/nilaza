@@ -70,7 +70,7 @@
   },
   {
    "path": "supabase/functions/_shared/daily-attempts.ts",
-   "sha256": "1f9473c14d8b165750f0a12f06466f7a2517127c00a5f7b4e10dd265fbccef7d",
+   "sha256": "e6528b0f86db2401b8ae2c3515453285b0c861c0b0987e38acc9c896171c5971",
    "reason": "Racy count-then-insert in claimDailyAttempt."
   },
   {
@@ -128,7 +128,7 @@
  },
  "workingTreeReview": {
   "paths": [],
-  "note": "No edit made yet for this lot."
+  "note": "D3 code committed on claude/d3-atomic-daily-attempts (106d915); record and PLAN.md refreshed by the coordinator after review. SQL not applied anywhere, no deploy."
  },
  "validationCommands": [
   "npx --yes deno@2 test supabase/functions/_shared/daily-attempts_test.ts supabase/functions/ai-numerology-message supabase/functions/ai-numerology-report",
