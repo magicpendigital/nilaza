@@ -92,8 +92,10 @@
   "unresolvedHighRisks": []
  },
  "workingTreeReview": {
-  "paths": [],
-  "note": "No edit made yet for this lot."
+  "paths": [
+   "docs/runbooks/INCIDENT_AND_SUPPORT.vi.md"
+  ],
+  "note": "Runbook written by a Sonnet 5.5 sub-agent after the record-mode preflight passed; reviewed by the coordinator."
  },
  "validationCommands": [
   "node scripts/feature-preflight.mjs --ci --base origin/main",
@@ -105,5 +107,5 @@
   "databaseWrite": false,
   "productionRelease": false
  },
- "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: planned, not started. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main."
+ "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: implemented 01/12 on its own branch. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main."
 }
