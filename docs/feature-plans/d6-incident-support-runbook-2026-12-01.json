@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "taskId": "d6-incident-support-runbook-2026-12-01",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane B operations, Stage 1: D6 incident and support runbook (documents only).",
+ "goal": "Write who does what when the system breaks, how to switch a feature off quickly, the support inbox, and the deadlines for data deletion and consent withdrawal requests.",
+ "successCriteria": [
+  "docs/runbooks/INCIDENT_AND_SUPPORT.vi.md covers: severity levels, first 15 minutes, feature switches in Admin (feature-switch.ts features), how to pause the waitlist form, Supabase pause recovery, contacting users.",
+  "Support inbox and response times are filled from Owner answers, not invented.",
+  "Deletion and consent-withdrawal deadlines match the public account-deletion and privacy pages, and cite Decree 356/2025 only as quoted in the 29/11 supplement (not legal advice)."
+ ],
+ "writeScope": [
+  "docs/runbooks/INCIDENT_AND_SUPPORT.vi.md",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "No code, setting or public page change; mismatches with public pages go to lane C as follow-ups.",
+  ".claude/ stays local."
+ ],
+ "impact": {
+  "entryPoint": "None for users; Owner and agents use it during incidents.",
+  "dataWrite": "No data written; document only.",
+  "backendContract": "No API or function contract change.",
+  "adminVisibility": "Points to existing Admin feature switches.",
+  "privacySafety": "Describes handling of deletion and consent requests; no personal data in the doc.",
+  "observability": "Names where to look first (Admin, function logs, D4 later).",
+  "rollback": "Revert the document."
+ },
+ "canonicalContracts": [
+  "docs/runbooks/INCIDENT_AND_SUPPORT.vi.md"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "docs/proposals/PARALLEL_LANES_2026-12-01.vi.md",
+   "sha256": "5860f420c7078dbac41823143d37cdba3501f1c78f6b3f91cb2f58c3eab2253a",
+   "reason": "Lane ownership, merge queue and approval calendar."
+  },
+  {
+   "path": "supabase/functions/_shared/feature-switch.ts",
+   "sha256": "874e502f0a8226e4d41ea7c4f4a0b24b42d9c67c8a74ffaaedd7914ab3344a87",
+   "reason": "Features that can be switched off."
+  },
+  {
+   "path": "docs/release/RELEASE_RUNBOOK.md",
+   "sha256": "348e5aa5786a5f8648fd96c94e0b4a831602a5312d318b6e48885a47afd71b39",
+   "reason": "Existing runbook style."
+  },
+  {
+   "path": "apps/web/src/content/legal/vi/account-deletion.md",
+   "sha256": "ad5750360649845a626a31ada731775e6b07b131af634733333d712116a89aaa",
+   "reason": "Public deletion promises to match."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record prepared before any edit of this lot; writeScope follows the lane ownership table."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No package; vendor behaviour to be cited from official docs with access date when the lot starts."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Not applicable.",
+  "sensitiveData": "No personal data added.",
+  "secretsLogging": "No secret read or set by an agent.",
+  "externalInput": "No new user or network input.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "No migration, deploy or release.",
+  "stopCondition": "Stop if the lot needs a path outside writeScope.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [],
+  "note": "No edit made yet for this lot."
+ },
+ "validationCommands": [
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Mở docs/runbooks/INCIDENT_AND_SUPPORT.vi.md: đọc mục “15 phút đầu” và thử làm theo để tắt một tính năng trên Admin staging rồi bật lại.",
+ "residualRisk": "Low: document only; wrong numbers would mislead during an incident, so Owner confirms inbox and deadlines.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: planned, not started. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main."
+}

@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "taskId": "d3-atomic-daily-attempts-2026-12-01",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane B operations, Stage 1: D3 exact quota counting under concurrent requests for the features still on the racy usage_events count.",
+ "goal": "Move daily attempt counting for daily insight, numerology message, numerology report and the remaining claimDailyAttempt callers to one atomic database claim, so two simultaneous requests can never both pass the limit.",
+ "successCriteria": [
+  "A migration adds an atomic claim RPC (row lock or unique slot) that still writes a compatible usage_events row for readers such as user-credits and Admin.",
+  "claimDailyAttempt in _shared/daily-attempts.ts calls the RPC; its signature stays the same for all callers.",
+  "A Deno test fires concurrent claims at the limit and proves exactly the allowed number pass; a SQL test covers the RPC.",
+  "Fable 5.2 (effort medium) reviews the design before code; persona_chat, oracle_router and tarot_reading keep their existing nilaza_ai_usage_reserve path."
+ ],
+ "writeScope": [
+  "supabase/functions/_shared/daily-attempts.ts",
+  "supabase/functions/_shared/daily-attempts_test.ts",
+  "supabase/migrations/",
+  "supabase/tests/",
+  "docs/SUPABASE_MIGRATION_LEDGER.md",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "ai-usage-store.ts reserve path for persona_chat, oracle_router, tarot_reading unchanged.",
+  "Caller Edge Functions unchanged unless a type import moves.",
+  "App and Admin unchanged.",
+  ".claude/ stays local."
+ ],
+ "impact": {
+  "entryPoint": "Every AI feature that calls claimDailyAttempt (daily insight, oracle, persona chat, tarot router, numerology message and report).",
+  "dataWrite": "usage_events rows as today, written through one atomic RPC.",
+  "backendContract": "Same allow/deny result shape; only the race closes.",
+  "adminVisibility": "Admin usage counts unchanged.",
+  "privacySafety": "No new data; counts only.",
+  "observability": "Denied claims logged as today.",
+  "rollback": "Revert the function code to the old count-then-insert; the RPC can stay unused."
+ },
+ "canonicalContracts": [
+  "supabase/functions/_shared/daily-attempts.ts"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "docs/proposals/PARALLEL_LANES_2026-12-01.vi.md",
+   "sha256": "5860f420c7078dbac41823143d37cdba3501f1c78f6b3f91cb2f58c3eab2253a",
+   "reason": "Lane ownership, merge queue and approval calendar."
+  },
+  {
+   "path": "supabase/functions/_shared/daily-attempts.ts",
+   "sha256": "1f9473c14d8b165750f0a12f06466f7a2517127c00a5f7b4e10dd265fbccef7d",
+   "reason": "Racy count-then-insert in claimDailyAttempt."
+  },
+  {
+   "path": "supabase/functions/_shared/ai-usage-store.ts",
+   "sha256": "78723906287f5ccceace3260a85132139f4acc163c6c963fb5c608414a341cf4",
+   "reason": "Existing atomic reserve RPC path to align with."
+  },
+  {
+   "path": "supabase/migrations/20261002000000_ai_usage_reservation.sql",
+   "sha256": "4d4fc2e57d322fa1d4c60e5e305d18653e73f6b5e8d46fba1a3084a115993424",
+   "reason": "Row-lock pattern already used for AI quota days."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record prepared before any edit of this lot; writeScope follows the lane ownership table."
+  },
+  {
+   "name": "nilaza-ai-runtime",
+   "decision": "verified-current",
+   "evidence": "Quota gate in front of AI features; no prompt or model route change."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No package; vendor behaviour to be cited from official docs with access date when the lot starts."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "RPC is security definer limited to the service role; called only from Edge Functions with the user id from the verified JWT.",
+  "sensitiveData": "Counts only; no content.",
+  "secretsLogging": "No secret read or set by an agent.",
+  "externalInput": "No new user or network input.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "One migration (Owner approves SQL) and redeploy of the functions that import daily-attempts (Owner approves deploy).",
+  "stopCondition": "Stop if closing the race needs a change to the reserve path of pilot features or to the Admin readers.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [],
+  "note": "No edit made yet for this lot."
+ },
+ "validationCommands": [
+  "npx --yes deno@2 test supabase/functions/_shared/daily-attempts_test.ts",
+  "npm run validate:backend",
+  "npm run supabase:check",
+  "npm run supabase:migration-ledger:check",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Sau khi triển khai: dùng hết lượt miễn phí của Hôm nay rồi bấm hai lần thật nhanh; chỉ một lần được chạy, lần kia báo hết lượt như cũ.",
+ "residualRisk": "Medium: touches the gate of several AI features; covered by concurrency test and a revert path.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: planned, not started. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main."
+}

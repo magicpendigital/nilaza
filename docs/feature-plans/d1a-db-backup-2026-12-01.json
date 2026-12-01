@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "taskId": "d1a-db-backup-2026-12-01",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane B operations, Stage 1: D1a scheduled encrypted backup of the Supabase database to storage outside Supabase, usage watch and upgrade triggers.",
+ "goal": "Have an automatic encrypted backup every week (daily once real users arrive), one rehearsed restore, and a written list of the four upgrade triggers, before inviting real users.",
+ "successCriteria": [
+  "A scheduled GitHub workflow runs pg_dump against the database using an Owner-set secret, encrypts the dump and stores it outside Supabase; no value is printed in logs.",
+  "One restore rehearsal into a local or throwaway database is documented with the dump checksum.",
+  "A runbook lists the four upgrade triggers (100 accounts, first real payment, 70% of quota, need >150 s or an incident) and how usage is checked."
+ ],
+ "writeScope": [
+  ".github/workflows/db-backup.yml",
+  "scripts/backup-supabase-db.mjs",
+  "scripts/backup-supabase-db.test.mjs",
+  "docs/runbooks/DB_BACKUP_RESTORE.vi.md",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "No change to database schema or Edge Functions.",
+  "Existing rehearsal scripts stay as they are; may be read and reused.",
+  ".claude/ stays local."
+ ],
+ "impact": {
+  "entryPoint": "None for users; Owner reads the runbook and backup run history in GitHub Actions.",
+  "dataWrite": "Encrypted dump files in the destination the Owner chooses.",
+  "backendContract": "No API or function contract change.",
+  "adminVisibility": "None now; D4 later adds backup age to the health digest.",
+  "privacySafety": "Dump contains personal data, so it is encrypted before leaving the runner; key held by the Owner.",
+  "observability": "Workflow failure emails the repo owner by GitHub default.",
+  "rollback": "Disable the workflow."
+ },
+ "canonicalContracts": [
+  ".github/workflows/db-backup.yml"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "docs/proposals/PARALLEL_LANES_2026-12-01.vi.md",
+   "sha256": "5860f420c7078dbac41823143d37cdba3501f1c78f6b3f91cb2f58c3eab2253a",
+   "reason": "Lane ownership, merge queue and approval calendar."
+  },
+  {
+   "path": "scripts/rehearse-encrypted-recovery.mjs",
+   "sha256": "01b89725e2f364746083ce90c581f47ba2cd55e2681127ff823acdbded767f31",
+   "reason": "Existing encrypted recovery design to reuse."
+  },
+  {
+   "path": "docs/release/RECOVERY_DRIVE_TEST_2026-10-18.vi.md",
+   "sha256": "507ed48b198fdefcdf4cba1753c078c83784a3d7a7de830222eeb051fa7a4c37",
+   "reason": "Previous recovery rehearsal and storage choice."
+  },
+  {
+   "path": "docs/proposals/GROWTH_READINESS_SUPPLEMENT_2026-11-29.vi.md",
+   "sha256": "e2a32ba679ceeb620063522dbd03435dca165db598fed9f69ff7f12434564891",
+   "reason": "E5-E6: backup as a hard condition and upgrade triggers."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record prepared before any edit of this lot; writeScope follows the lane ownership table."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No package; vendor behaviour to be cited from official docs with access date when the lot starts."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Not applicable.",
+  "sensitiveData": "Database dump holds account and user data; encrypted at rest with an Owner-held key, never uploaded unencrypted.",
+  "secretsLogging": "Connection string, encryption key and destination credential are Owner-set GitHub secrets read only by the workflow; agents never read them; logs print sizes and checksums only.",
+  "externalInput": "No new user or network input.",
+  "dependencies": "Uses pg_dump from the runner image; no npm package added.",
+  "migrationRelease": "No migration or deploy; adding a scheduled workflow needs Owner approval of the secrets.",
+  "stopCondition": "Stop if the backup needs a Supabase setting change or a paid plan.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [],
+  "note": "No edit made yet for this lot."
+ },
+ "validationCommands": [
+  "node --test scripts/backup-supabase-db.test.mjs",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Owner mở GitHub > Actions > DB backup: thấy lần chạy gần nhất xanh và kích thước bản sao; đọc docs/runbooks/DB_BACKUP_RESTORE.vi.md.",
+ "residualRisk": "Medium: a wrong destination or a leaked key exposes user data; mitigated by encryption and Owner-held secrets.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: planned, not started. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main."
+}
