@@ -1,5 +1,5 @@
 import { assert, assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
-import { claimDeliveredAttempt } from "../_shared/daily-attempts.ts";
+import { claimDeliveredAttempt, type DailyAttemptClaimArgs } from "../_shared/daily-attempts.ts";
 import { localCanonicalPrompt } from "../_shared/global-prompt.ts";
 import { defaultModelRoutes } from "../_shared/model-router.ts";
 import { expectedReportBlockIds, reportSectionBlockIds } from "../_shared/numerology-payload.ts";
@@ -237,24 +237,22 @@ Deno.test("a usage write failure still returns the report, marked usage_error; a
 });
 
 Deno.test("claimDeliveredAttempt with the report events: one delivered report, then two failed attempts at most", async () => {
+  // In-memory stand-in for the atomic RPC nilaza_claim_daily_attempt over a usage_events array.
   const rows: Array<{ event_name: string; created_at: string }> = [];
   const store = {
-    from(_table: string) {
-      const filters: Record<string, string> = {};
-      const query = {
-        select: () => query,
-        eq: (column: string, value: string) => { filters[column] = value; return query; },
-        gte: (_column: string, since: string) =>
-          Promise.resolve({ count: rows.filter((row) => row.event_name === filters.event_name && row.created_at >= since).length, error: null }),
-        insert: (row: { event_name: string }) => { rows.push({ event_name: row.event_name, created_at: NOON_VN }); return Promise.resolve({ error: null }); }
-      };
-      return query;
+    rpc: (args: DailyAttemptClaimArgs) => {
+      const count = (event: string) => rows.filter((row) => row.event_name === event && row.created_at >= args.p_day_start).length;
+      if (args.p_delivered_event && count(args.p_delivered_event) >= (args.p_delivered_limit ?? 0)) return Promise.resolve({ status: "limit_reached", reason: "delivered" });
+      const attempts = count(args.p_event_name);
+      if (attempts >= args.p_limit) return Promise.resolve({ status: "limit_reached", reason: "attempts", limit: args.p_limit, remaining: 0 });
+      rows.push({ event_name: args.p_event_name, created_at: NOON_VN });
+      return Promise.resolve({ status: "allowed", attemptNumber: attempts + 1, limit: args.p_limit, remaining: args.p_limit - attempts - 1 });
     }
   };
   const input = { userId: USER, feature: FEATURE, deliveredEvent: DELIVERED_EVENT, attemptEvent: ATTEMPT_EVENT, deliveredLimit: 1, attemptLimit: 3, now: new Date(NOON_VN) };
-  for (let i = 0; i < 3; i++) assertEquals(await claimDeliveredAttempt(store as never, input), { result: "allowed" });
-  assertEquals(await claimDeliveredAttempt(store as never, input), { result: "limit_reached", reason: "attempts" });
+  for (let i = 0; i < 3; i++) assertEquals(await claimDeliveredAttempt(null, input, store), { result: "allowed" });
+  assertEquals(await claimDeliveredAttempt(null, input, store), { result: "limit_reached", reason: "attempts" });
   rows.length = 0;
   rows.push({ event_name: DELIVERED_EVENT, created_at: "2026-11-28T01:00:00.000Z" });
-  assertEquals(await claimDeliveredAttempt(store as never, input), { result: "limit_reached", reason: "delivered" });
+  assertEquals(await claimDeliveredAttempt(null, input, store), { result: "limit_reached", reason: "delivered" });
 });
