@@ -108,6 +108,7 @@ export function calcValues(map: NumerologyMap, today: CalendarDay): CalcValues {
     p: [stages[0].number.label, stages[1].number.label, stages[2].number.label, stages[3].number.label],
     firstEnd: stages[0].toAge ?? 0,
     root: map.lifePath.root,
+    lifePath: map.lifePath.value,
     p4From: stages[3].fromAge,
     c: challenges(birth)
   };

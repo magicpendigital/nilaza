@@ -31,6 +31,8 @@ export type CalcValues = {
   p: [string, string, string, string];
   firstEnd: number;
   root: number;
+  /** Life path value before reduction (11 or 22 when master; 33 reduces to 6). */
+  lifePath: number;
   p4From: number;
   c: [number, number, number, number];
 };
@@ -63,7 +65,7 @@ type Copy = {
   yearTooEarly: string; // TG1-17
   choices: Record<FitChoice, string>; // TG1-18
   choicesGroup: string;
-  saved: (choice: string, date: string) => string; // TG1-19r
+  saved: (choice: string, date: string) => string; // TG1-19r2 (01/12)
   reviewLine: { before: string; link: string; after: string }; // TG1-48, the link opens the Journal
   writeJournal: string; // TG1-20
   partlyPrompt: string; // TG1-21
@@ -155,7 +157,9 @@ const vi: Copy = {
       {
         head: "Mốc tuổi:",
         lines: [
-          ["giai đoạn 1 kéo đến hết tuổi ", { b: String(v.firstEnd) }, ` (36 − số chủ đạo rút gọn ${v.root}).`],
+          ["giai đoạn 1 kéo đến hết tuổi ", { b: String(v.firstEnd) }, v.lifePath !== v.root
+            ? ` (36 − ${v.root}). Số chủ đạo của bạn là ${v.lifePath}; khi tính mốc tuổi, số này được rút về một chữ số (${v.lifePath} → ${v.root}).`
+            : ` (36 − số chủ đạo ${v.root}).`],
           ["Giai đoạn 2 và 3 mỗi giai đoạn 9 năm."],
           ["Giai đoạn 4 từ tuổi ", { b: String(v.p4From) }, " trở đi."],
           ["Một số tài liệu tính mốc này hơi khác. Các mốc chỉ là cách chia để nhìn lại, không nói điều gì xảy ra vào tuổi đó."]
@@ -188,9 +192,9 @@ const vi: Copy = {
   yearTooEarly: "Năm cá nhân này mới bắt đầu từ 1 tháng 1. Câu hỏi “có khớp không” hiện từ tháng 3, khi đã có vài tháng để nhìn lại.",
   choices: { fits: "Khớp", partly: "Một phần", notFit: "Không khớp" },
   choicesGroup: "Mức khớp",
-  saved: (choice, date) => `Đã ghi “${choice}” · ${date} · chỉ lưu trên máy này, đổi máy thì không mang theo. Bấm nút khác để đổi.`,
+  saved: (choice, date) => `Đã ghi “${choice}” · ${date} · chỉ lưu trên máy này.`,
   reviewLine: {
-    before: "Lần sau mở tab Nhịp, lựa chọn này hiện lại ngay ở khối này. Bản đồ của bạn không đổi theo lựa chọn. Điều bạn viết vào Nhật ký thì xem trong ",
+    before: "Lần sau mở lại, lựa chọn này vẫn hiện ở đây và bản đồ của bạn không đổi. Điều bạn viết ra nằm trong ",
     link: "mục Nhật ký",
     after: "."
   },
@@ -215,7 +219,7 @@ const vi: Copy = {
   saveError: (choice) => `Chưa lưu được lựa chọn “${choice}” vì máy chưa ghi được. Chưa có gì bị mất.`,
   retry: "Thử lưu lại",
   stagesKicker: "CÁC GIAI ĐOẠN LỚN",
-  stagesOriginal: "Thần số học gọi đây là “giai đoạn đỉnh cao”.",
+  stagesOriginal: "Trong thần số học, bốn chặng này được gọi là “giai đoạn đỉnh cao” (pinnacle). Đây chỉ là tên của một quãng đời, không có nghĩa bạn đang ở lúc cao nhất.",
   stagesFrame: "Đây là chủ đề nền kéo dài nhiều năm, không mô tả riêng hôm nay hay tuần này. Mốc tuổi tính theo công thức (xem “Cách tính”); cách mỗi người sống qua một giai đoạn thì khác nhau.",
   currentStage: "Giai đoạn hiện tại",
   justStarted: "Vừa bước sang",
@@ -286,7 +290,9 @@ const en: Copy = {
       {
         head: "Ages:",
         lines: [
-          ["stage 1 runs through age ", { b: String(v.firstEnd) }, ` (36 − your reduced life path number ${v.root}).`],
+          ["stage 1 runs through age ", { b: String(v.firstEnd) }, v.lifePath !== v.root
+            ? ` (36 − ${v.root}). Your life path number is ${v.lifePath}; when working out age milestones, it is reduced to one digit (${v.lifePath} → ${v.root}).`
+            : ` (36 − your life path number ${v.root}).`],
           ["Stages 2 and 3 last 9 years each."],
           ["Stage 4 runs from age ", { b: String(v.p4From) }, " onward."],
           ["Some sources set these ages slightly differently. The ages are only a way to divide time for reflection; they don't say anything happens at that age."]
@@ -319,9 +325,9 @@ const en: Copy = {
   yearTooEarly: "This personal year only began on 1 January. The “does it fit” question appears from March, once there are a few months to look back on.",
   choices: { fits: "Fits", partly: "Partly", notFit: "Doesn't fit" },
   choicesGroup: "How well it fits",
-  saved: (choice, date) => `Saved “${choice}” · ${date} · kept on this device only, and it won't move to a new device. Tap another button to change it.`,
+  saved: (choice, date) => `Saved “${choice}” · ${date} · on this device only.`,
   reviewLine: {
-    before: "Next time you open the Timing tab, this choice shows again right here. Your map doesn't change with it. Anything you write in your Journal is in the ",
+    before: "Next time you come back, your choice will still show here, and your map won't change. Anything you write down is in the ",
     link: "Journal section",
     after: "."
   },
@@ -346,7 +352,7 @@ const en: Copy = {
   saveError: (choice) => `Couldn't save “${choice}” because the device couldn't write it. Nothing has been lost.`,
   retry: "Try saving again",
   stagesKicker: "THE MAJOR STAGES",
-  stagesOriginal: "Numerology calls these “pinnacles”.",
+  stagesOriginal: "In numerology these four stages are called “pinnacles”. The name simply labels a stretch of life; it doesn't mean you are at your highest point.",
   stagesFrame: "This is a background theme lasting many years; it doesn't describe today or this week. The ages follow the formula (see “How it's calculated”); how each person lives through a stage differs.",
   currentStage: "Current stage",
   justStarted: "Just begun",
