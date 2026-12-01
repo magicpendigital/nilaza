@@ -1,0 +1,129 @@
+{
+ "schemaVersion": 1,
+ "taskId": "parallel-lanes-stage0-2026-12-01",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Cross-cutting planning: Stage 0 of the three-lane plan (A web W0-W3, B operations D1-D11, C consent and customer data from Q1-Q13).",
+ "goal": "Write the lane plan the Owner approved on 01/12 (file ownership per lane, merge queue rules, model and effort per role, Owner approval calendar), one shared analytics event dictionary for web and app, and preflight records for the Stage 1 lots, without changing any app, web, backend or setting.",
+ "successCriteria": [
+  "docs/proposals/PARALLEL_LANES_2026-12-01.vi.md states the three lanes, which paths each lane may write, the shared hot files and how they are merged, the model and effort per role (Fable 5.2 at medium per Owner 01/12), the Stage 1-3 order and every Owner approval step.",
+  "docs/contracts/analytics-events.json lists the existing public web events from apps/web/src/lib/analytics.ts unchanged, the allowed properties, the naming and privacy rules, and the planned app events marked blocked until the lawyer answers (Q13, supplement H2).",
+  "Stage 1 lots each have a record under docs/feature-plans/ with a narrow writeScope matching the lane ownership table.",
+  "PLAN.md points to the lane plan; preflight (record and CI mode), validate:governance and git diff --check pass."
+ ],
+ "writeScope": [
+  "docs/proposals/PARALLEL_LANES_2026-12-01.vi.md",
+  "docs/contracts/analytics-events.json",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "No change to apps/mobile, apps/web, apps/admin, supabase, packages or .github: Stage 0 is documents and records only.",
+  "apps/web/src/lib/analytics.ts stays the runtime source of web event names; the dictionary mirrors it and adds nothing to the web build.",
+  "No SQL, deploy, secret, setting or account action.",
+  ".claude/ stays local."
+ ],
+ "impact": {
+  "entryPoint": "None for users; agents and the Owner read the lane plan before starting any W, D or Q lot.",
+  "dataWrite": "None: documents only.",
+  "backendContract": "None now; the event dictionary is a planning contract that lane A (W0) and lane C (Q4 events) must follow when they write code.",
+  "adminVisibility": "None; a push to main still deploys Admin staging.",
+  "privacySafety": "The dictionary forbids free text, birth data, journal, chat, Tarot question or any second person's data in event properties.",
+  "observability": "Defines event names that later lots will emit; nothing is emitted by this change.",
+  "rollback": "Revert the commit."
+ },
+ "canonicalContracts": [
+  "docs/contracts/analytics-events.json (planning dictionary; runtime web names remain in apps/web/src/lib/analytics.ts)"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "PLAN.md",
+   "sha256": "9f8c8c4bcfdc81fcfc28122195a674591bec9fd01fa04ad6c9d6db1b96475126",
+   "reason": "Current state of W, D, Q, TG lots and Owner decisions."
+  },
+  {
+   "path": "docs/proposals/GROWTH_READINESS_PLAN_2026-11-29.vi.md",
+   "sha256": "3d9a4b4d0802fca496862588a1bc85319d67f825aedc81e12468cc9da3060951",
+   "reason": "Definitions of W0-W3, D1-D11, Q1-Q13 and the wave roadmap."
+  },
+  {
+   "path": "docs/proposals/GROWTH_READINESS_SUPPLEMENT_2026-11-29.vi.md",
+   "sha256": "e2a32ba679ceeb620063522dbd03435dca165db598fed9f69ff7f12434564891",
+   "reason": "D1a, D5 deferral, H2-H7 Owner decisions, lawyer question."
+  },
+  {
+   "path": "apps/web/src/lib/analytics.ts",
+   "sha256": "e3d0257606cac00f575102a438d0455e0e9038565edec474ea76ffc3c4c4abe4",
+   "reason": "Existing public web event names and allowed properties."
+  },
+  {
+   "path": "scripts/feature-preflight.mjs",
+   "sha256": "138229ffe7bcffd09d6af69564297e6f683a2f5dc7abbc0358a8cc1679aeeb55",
+   "reason": "What CI checks per record and writeScope."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record and preflight before the first edit; delegation table followed with the Owner's Fable effort override recorded in the lane plan."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "No UI in Stage 0; the lane plan keeps the gate for W1, consent screen and Admin user list."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No package or external API; legal and vendor facts are only cited from the 29/11 proposals, not re-asserted."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Not applicable: no database or policy change.",
+  "sensitiveData": "Event dictionary rules forbid content and personal data in events; app events stay blocked until the lawyer answers.",
+  "secretsLogging": "No secret read or set; the plan lists secrets only by purpose and owner.",
+  "externalInput": "No new user or network input.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+  "stopCondition": "Stop if Stage 0 needs to change code or settings; that belongs to a Stage 1 lot record.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   "PLAN.md",
+   "docs/contracts/analytics-events.json",
+   "docs/proposals/PARALLEL_LANES_2026-12-01.vi.md"
+  ],
+  "note": "Record and record-mode preflight ran first on 01/12; these three files were then written as Stage 0. Hashes refreshed after the edits. Stage 1 records under docs/feature-plans/ are plan files, outside writeScope by rule."
+ },
+ "validationCommands": [
+  "npm run feature:preflight -- --record docs/feature-plans/parallel-lanes-stage0-2026-12-01.json",
+  "npm run validate:governance",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Mở docs/proposals/PARALLEL_LANES_2026-12-01.vi.md trên GitHub: xem bảng ba luồng, bảng tệp từng luồng được sửa, lịch duyệt của Owner; mở docs/contracts/analytics-events.json để xem tên sự kiện.",
+ "residualRisk": "Low: documents only. The lane plan's file ownership is enforced by each lot's writeScope at CI, not by a separate lock.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "Owner 01/12/2026: \"Phần dùng model Fable 5.2, chỉ cần effort medium. Tôi duyệt kế hoạch, hãy triển khai làm chặng 0.\""
+}

@@ -1,0 +1,57 @@
+{
+ "schemaVersion": 1,
+ "updatedOn": "2026-12-01",
+ "purpose": "One list of usage event names for the website (lane A, W0-W3) and the app (lane C, Q4 / M0), so both lanes emit the same names and the Admin funnel can join them. Planning contract: the web runtime list stays in apps/web/src/lib/analytics.ts and must match the 'web' block here.",
+ "rules": [
+  "Names are snake_case, verb last when it is an action (waitlist_success, feature_open). A name never changes meaning once shipped; add a new name instead.",
+  "A lot that adds or renames an event edits this file in the same PR, before the code that emits it.",
+  "Properties come only from allowedProperties. Values are short enums, counts or booleans.",
+  "Never in an event: anything the user typed (questions, journal, chat, search text), birth date, time or place, names, email, phone, a second person's data, card drawn, numbers calculated, AI output, precise location, advertising ID.",
+  "Every event carries locale and surface. App events also carry an anonymous install id and the app version; never the account id in the event body (the server joins it).",
+  "App events are blocked until the lawyer answers whether usage data is sensitive under Decree 356/2025 (Q13, growth supplement H2) and the Owner approves the SQL for the events table."
+ ],
+ "allowedProperties": {
+  "article": "Help article slug.",
+  "locale": "vi or en.",
+  "medium": "Share or campaign medium enum.",
+  "query_length": "Length of a help search, never the text.",
+  "result_count": "Number of results.",
+  "result_type": "Enum of result kinds.",
+  "source": "Campaign or referrer enum (utm_source style).",
+  "surface": "Page or screen id.",
+  "target": "Button or link target id.",
+  "variant": "A/B or page variant id.",
+  "feature": "App feature id: tarot, astrology, numerology, oracle, council, journal, book_quote, explore (app only, planned).",
+  "answer": "yes or no (consent answer, app only, planned).",
+  "copy_version": "Version id of the consent wording shown (app only, planned)."
+ },
+ "web": {
+  "status": "live",
+  "runtimeSource": "apps/web/src/lib/analytics.ts",
+  "events": {
+   "help_search": "A help search ran (query_length, result_count).",
+   "help_no_result": "A help search found nothing.",
+   "help_article_open": "A help article opened (article).",
+   "waitlist_cta_click": "A waitlist button was pressed (surface, target).",
+   "waitlist_success": "The waitlist form was accepted by the server.",
+   "share_link_opened": "A shared link page opened (medium, variant).",
+   "signup_from_share": "A visitor from a share page started sign-up.",
+   "share_landing_try": "A visitor tried the share page's own tool (variant only)."
+  },
+  "note": "W0 turns delivery on (Zaraz) and adds no name. W2 and W3 add store and QR events here first."
+ },
+ "app": {
+  "status": "planned-blocked",
+  "blockedBy": "Lawyer answer (Q13) and Owner SQL approval for the events table (lane C).",
+  "events": {
+   "app_open": "App came to the foreground (surface).",
+   "onboarding_complete": "First-run steps finished.",
+   "feature_open": "A feature screen opened (feature, surface).",
+   "reading_complete": "A reading or result was shown in full (feature).",
+   "journal_entry_saved": "A journal entry was saved; never its text.",
+   "paywall_view": "A paid offer was shown (surface, variant).",
+   "notification_open": "The app opened from a notification (target).",
+   "consent_answered": "The marketing email question was answered (answer, copy_version)."
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "schemaVersion": 1,
+ "taskId": "q13-lawyer-consent-design-2026-12-01",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane C consent and customer data, Stage 1: Q13 lawyer question packet, privacy policy draft, consent data design on paper.",
+ "goal": "Prepare what the lawyer must answer before marketing email and usage events, a draft of the privacy policy changes (not published), and the consent and events data model reviewed by Fable 5.2 (medium), with no code or SQL applied.",
+ "successCriteria": [
+  "docs/legal/LAWYER_QUESTION_PACKET.vi.md lists the three questions (default marketing email to account holders in Vietnam; whether usage events are sensitive data under Decree 356/2025 Article 4; wording of the Có/Không question) with the facts the lawyer needs.",
+  "docs/legal/PRIVACY_DRAFT_2026-12.vi.md and .en.md show the proposed changes to privacy.md line 21 and new sections (in-app inbox, consent evidence, events without content, Admin access under option A); public pages untouched until the Owner approves publication.",
+  "docs/legal/CONSENT_EVENTS_DATA_DESIGN.vi.md describes tables, retention, RLS and Admin audit log; Fable review findings recorded and resolved.",
+  "Drafts pass nilaza-content-review (language, safety, sources) before going to the lawyer."
+ ],
+ "writeScope": [
+  "docs/legal/LAWYER_QUESTION_PACKET.vi.md",
+  "docs/legal/PRIVACY_DRAFT_2026-12.vi.md",
+  "docs/legal/PRIVACY_DRAFT_2026-12.en.md",
+  "docs/legal/CONSENT_EVENTS_DATA_DESIGN.vi.md",
+  "docs/content-reviews/q13-legal-drafts-2026-12.json",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "apps/web/src/content/legal/ unchanged until publication is approved.",
+  "No migration, function, app or Admin change in this lot.",
+  ".claude/ stays local."
+ ],
+ "impact": {
+  "entryPoint": "None for users yet.",
+  "dataWrite": "None; design only.",
+  "backendContract": "Proposes consent and events tables for the next lot; nothing applied.",
+  "adminVisibility": "Design covers the Admin audit log for option A.",
+  "privacySafety": "Core purpose: lawful consent and minimal event data; not legal advice, lawyer confirms.",
+  "observability": "Event names follow docs/contracts/analytics-events.json.",
+  "rollback": "Revert the documents."
+ },
+ "canonicalContracts": [
+  "docs/contracts/analytics-events.json",
+  "docs/legal/CONSENT_EVENTS_DATA_DESIGN.vi.md"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "docs/proposals/PARALLEL_LANES_2026-12-01.vi.md",
+   "sha256": "5860f420c7078dbac41823143d37cdba3501f1c78f6b3f91cb2f58c3eab2253a",
+   "reason": "Lane ownership, merge queue and approval calendar."
+  },
+  {
+   "path": "apps/web/src/content/legal/vi/privacy.md",
+   "sha256": "3d0acbddb914be49a6d2fdf16eeae6220f279ed760da4d2f80374c5198cef29a",
+   "reason": "Current privacy text, line 21 marketing sentence."
+  },
+  {
+   "path": "supabase/migrations/20260913143958_marketing_consent_suppression_foundation.sql",
+   "sha256": "49f76f62e1a0e72c91b4691498f66dbe2ded843ea71ffd20785fe21200e749d9",
+   "reason": "Existing waitlist consent events and suppression model to extend."
+  },
+  {
+   "path": "docs/proposals/GROWTH_READINESS_SUPPLEMENT_2026-11-29.vi.md",
+   "sha256": "e2a32ba679ceeb620063522dbd03435dca165db598fed9f69ff7f12434564891",
+   "reason": "H2-H3 Owner decisions and lawyer question."
+  },
+  {
+   "path": "docs/contracts/analytics-events.json",
+   "sha256": "281d96c2d9f10afb2c85fda7fabf547e6c5f817580eab42d8ed4dd7cb46c15f9",
+   "reason": "Event names and forbidden properties."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record prepared before any edit of this lot; writeScope follows the lane ownership table."
+  },
+  {
+   "name": "nilaza-content-review",
+   "decision": "verified-current",
+   "evidence": "Language, safety and sources reviewers on the drafts before they go to the lawyer."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No package; vendor behaviour to be cited from official docs with access date when the lot starts."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Not applicable.",
+  "sensitiveData": "Design limits events to names and enums; private content reachable by Admin only per case with reason and audit log (option A).",
+  "secretsLogging": "No secret read or set by an agent.",
+  "externalInput": "No new user or network input.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "No migration, deploy or release.",
+  "stopCondition": "Stop before any SQL, public page or app change; those are later lots with their own approval.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [],
+  "note": "No edit made yet for this lot."
+ },
+ "validationCommands": [
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Mở docs/legal/LAWYER_QUESTION_PACKET.vi.md: đọc ba câu hỏi và gửi cho luật sư; mở bản nháp chính sách để so với trang hiện tại.",
+ "residualRisk": "Low for this lot (documents); the legal answer may change the consent design.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: planned, not started. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main."
+}

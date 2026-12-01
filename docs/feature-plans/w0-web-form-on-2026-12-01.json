@@ -1,0 +1,147 @@
+{
+ "schemaVersion": 1,
+ "taskId": "w0-web-form-on-2026-12-01",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane A web, Stage 1: W0 turn on the waitlist form, fix structured data and sitemap, deliver click events, per-IP limit on the form endpoint.",
+ "goal": "Make the website form accept sign-ups once the Owner has set the Turnstile key and deployed marketing-waitlist, and fix the three small web defects found 29/11.",
+ "successCriteria": [
+  "JSON-LD in BaseLayout.astro says Android only (no iOS claim).",
+  "sitemap.xml lists account-deletion and compare pages per locale; share pages follow the robots decision recorded in the lot.",
+  "Clicks on every primary CTA carry data-analytics-event names from docs/contracts/analytics-events.json; delivery verified with Zaraz once the Owner turns it on.",
+  "marketing-waitlist refuses more than a fixed number of requests per hashed IP per hour (IP never stored in clear), with Deno tests.",
+  "Owner steps listed in a go-live note: Turnstile key, two build-time variables, function deploy with TURNSTILE_SECRET_KEY and WAITLIST_ALLOWED_ORIGINS; agents never see their values."
+ ],
+ "writeScope": [
+  "apps/web/src/layouts/BaseLayout.astro",
+  "apps/web/src/pages/sitemap.xml.ts",
+  "apps/web/src/pages/robots.txt.ts",
+  "apps/web/src/lib/analytics.ts",
+  "apps/web/src/components/",
+  "supabase/functions/marketing-waitlist/",
+  "supabase/migrations/",
+  "supabase/tests/",
+  "docs/release/WEB_WAITLIST_GO_LIVE_2026-12.vi.md",
+  "docs/contracts/analytics-events.json",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Legal pages under apps/web/src/content/legal belong to lane C.",
+  "Visual design of the website unchanged (W1/W2).",
+  "App, Admin and AI functions unchanged.",
+  ".claude/ stays local."
+ ],
+ "impact": {
+  "entryPoint": "Website home, feature and help pages; the waitlist form.",
+  "dataWrite": "Existing marketing_waitlist and marketing_consent_events tables; new per-IP counter keyed by a salted hash.",
+  "backendContract": "marketing-waitlist response unchanged except a 429 when the per-IP limit is hit.",
+  "adminVisibility": "Existing waitlist aggregate in Admin; no new screen.",
+  "privacySafety": "Email stored as hash as today; IP only as salted hash with short retention.",
+  "observability": "Click events through Zaraz; waitlist_success already exists.",
+  "rollback": "Revert the web build; the per-IP limit has an env switch to disable."
+ },
+ "canonicalContracts": [
+  "apps/web/src/lib/waitlistConfig.ts",
+  "supabase/functions/marketing-waitlist/handler.ts",
+  "docs/contracts/analytics-events.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "docs/proposals/PARALLEL_LANES_2026-12-01.vi.md",
+   "sha256": "5860f420c7078dbac41823143d37cdba3501f1c78f6b3f91cb2f58c3eab2253a",
+   "reason": "Lane ownership, merge queue and approval calendar."
+  },
+  {
+   "path": "apps/web/src/lib/waitlistConfig.ts",
+   "sha256": "f167c965854a1253419ece425b234e2438016f00cb875dcea983bda5d713c471",
+   "reason": "Form is enabled only with the Singapore endpoint and a real Turnstile key."
+  },
+  {
+   "path": "apps/web/src/layouts/BaseLayout.astro",
+   "sha256": "86f89af6084285413d37ada32967d3fb867302a53651966c57d4a139f0e87964",
+   "reason": "JSON-LD iOS claim and click-tracking handler."
+  },
+  {
+   "path": "apps/web/src/pages/sitemap.xml.ts",
+   "sha256": "b044840adfa68bfe29a0bc3042e0326f4fbda1b609884894f3c8a4bcac2e75a1",
+   "reason": "Pages missing from the sitemap."
+  },
+  {
+   "path": "supabase/functions/marketing-waitlist/handler.ts",
+   "sha256": "5996c6fb938b61c59d31d4b4595006674a6f33f8e60bfb32c5ad5da433c29134",
+   "reason": "Turnstile only, no per-IP limit."
+  },
+  {
+   "path": "docs/NILAZA_WEB_PRODUCTION_ROLLOUT.md",
+   "sha256": "bb526ac30f1fd71ca78cb1c91c57a2d3862461095ba660d9b5aa844046b5476c",
+   "reason": "Build-time variables and fail-closed behaviour."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record prepared before any edit of this lot; writeScope follows the lane ownership table."
+  },
+  {
+   "name": "nilaza-brand-experience",
+   "decision": "verified-current",
+   "evidence": "Web public surface; no visual change in W0, brand check run with validate:brand."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No package; vendor behaviour to be cited from official docs with access date when the lot starts."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Not applicable.",
+  "sensitiveData": "No personal data added.",
+  "secretsLogging": "TURNSTILE_SECRET_KEY and build variables set by the Owner; agents never read values; no IP or email in logs.",
+  "externalInput": "Public form input already validated and Turnstile-checked; adds a per-IP limit.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "One migration for the per-IP counter (Owner approves SQL); function deploy and web upload are Owner-approved steps.",
+  "stopCondition": "Stop if enabling the form needs a visual change (that is W1) or a secret value in the repo.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [],
+  "note": "No edit made yet for this lot."
+ },
+ "validationCommands": [
+  "npm --prefix apps/web run build",
+  "npm run validate:brand",
+  "npx --yes deno@2 test supabase/functions/marketing-waitlist",
+  "npm run supabase:migration-ledger:check",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Mở trang web: điền email vào form, bấm gửi, thấy lời cảm ơn; mở /sitemap.xml thấy trang xóa tài khoản và so sánh; Owner xem Zaraz có sự kiện waitlist_cta_click.",
+ "residualRisk": "Medium: depends on Owner setting keys and deploying; per-IP limit must not block shared networks (limit set generously).",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: planned, not started. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main.",
+ "designReview": {
+  "exempt": true,
+  "exemptReason": "Edits only non-visual markup (JSON-LD metadata, sitemap, analytics wiring) in the web layout; no layout, style, navigation or state change visible to a visitor."
+ }
+}
