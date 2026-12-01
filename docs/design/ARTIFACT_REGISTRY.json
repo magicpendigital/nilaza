@@ -178,6 +178,22 @@
       "featurePlans": [
         "docs/feature-plans/tg1-1-how-calc-2026-11-30.json"
       ]
+    },
+    {
+      "id": "tg2a-hoi-dung-noi-2026-12-01",
+      "title": "TG2a · Hỏi đúng nơi + B6 (trang mới trên canvas Tarot & Chiêm tinh)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-tg2a-hoi-dung-noi-2026-12-01",
+      "screens": [
+        "Khám phá · dòng 'Dùng cho' trên thẻ, kiểu A và kiểu B (board tg2a-Explore)",
+        "Tarot · bước hỏi: câu gần, thẻ câu nhìn xa, nhìn xa + đòi đoán trước, sau Hỏi gần hơn, sau Giữ câu (board tg2a-TarotAsk)",
+        "Bản đồ số · Nhịp: dòng Số của bạn lúc này 100%/200%, đến từ gợi ý Tarot (board tg2a-NumTop)",
+        "Máy 360, chữ 150%/200%, câu rất dài (board tg2a-Devices)",
+        "Ghi chú, cam kết, câu hỏi cho Owner (board tg2a-Notes)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-01",
+      "approvalNote": "Owner 01/12/2026: \"Duyệt theo đề xuất.\" Explore kiểu A với \"Dùng cho:\"; đổi \"Giữ câu của tôi\" thành \"Giữ câu của mình\" trên thẻ đổi câu hỏi hiện có; thẻ Hội đồng để TG2b. Owner sửa thêm: bỏ nhãn \"tính ngay trên máy\" (thừa với người dùng mục tiêu, không lộ cách tính); TA-free còn \"Miễn phí\", thẻ Bản đồ số trên Khám phá bỏ câu \"Tính ngay trên máy.\" Canvas version 1796097946-f2bd.",
+      "featurePlans": ["docs/feature-plans/tg2a-hoi-dung-noi-2026-12-01.json"]
     }
   ]
 }

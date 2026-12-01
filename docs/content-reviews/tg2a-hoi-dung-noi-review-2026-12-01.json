@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "batchId": "tg2a-hoi-dung-noi-review-2026-12-01",
+  "feature": "TG2a Hỏi đúng nơi: horizon lines on Khám phá cards, Tarot far-span card, Bản đồ số Nhịp 'Số của bạn lúc này' line (B6).",
+  "dataFiles": [
+    "design prototype only: https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-tg2a-hoi-dung-noi-2026-12-01 (no app data file yet)"
+  ],
+  "reviewedAt": "2026-12-01",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (this session)",
+  "panel": [
+    {
+      "role": "symbolic-systems",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    }
+  ],
+  "panelNote": "Sources-rights not run: all lines are Nilaza's own UI copy, no quotes. English not written yet; reviewers' en suggestions are proposals only.",
+  "items": [
+    {
+      "id": "EX-A-label",
+      "vi": "Dùng cho:",
+      "en": null,
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R1 language REVISE ('Hợp:' read as compatibility) → R2 PASS all.",
+      "contentSha256": "086ba01b7b349e7d40b9319c0256dd79443114626ae92d5edfb4f134eba8c4ad",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "EX-A-tarot",
+      "vi": "một tình huống gần · vài ngày đến vài tuần",
+      "en": null,
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R2 added 'gần'; PASS all.",
+      "contentSha256": "72a201d90dcb8f97f18f58d4dc5fd23ba91114a96b5546a8adaeae50f4d612d8",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "EX-A-skyYou",
+      "vi": "tính cách · những chủ đề lớn",
+      "en": null,
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R1 'nhịp dài' overlapped Bản đồ số → R2 PASS all.",
+      "contentSha256": "f6d5087096ba02ffdab6f99edc54abd2d0a83f521ae94b33d751e607b5bd35b2",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "EX-A-numMap",
+      "vi": "nhịp năm, tháng · các giai đoạn đời",
+      "en": null,
+      "verdict": "PASS",
+      "round": 1,
+      "note": "R1 PASS all.",
+      "contentSha256": "3594786111196f04992ea66c71568eac2334b67a21352aa9007a14244f909412",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "EX-A-quotes",
+      "vi": "một câu để ngẫm · hôm nay",
+      "en": null,
+      "verdict": "PASS",
+      "round": 1,
+      "note": "R1 PASS all.",
+      "contentSha256": "92b83dc6825165eda653cc5ee6eaa13d3e0bec35f71357cd562ad5db57e45d10",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "EX-A-council",
+      "vi": "nhiều góc nhìn · một lựa chọn",
+      "en": null,
+      "verdict": "PASS",
+      "round": 1,
+      "note": "R1 PASS all.",
+      "contentSha256": "b54d1d648292b351464c161b2e939dcb552a480c2e196ccaf6ebf133f609426f",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "EX-B-tarot",
+      "vi": "Phù hợp nhất với một tình huống bạn đang gặp, trong vài ngày đến vài tuần.",
+      "en": null,
+      "verdict": "PASS",
+      "round": 3,
+      "note": "R1 safety+symbolic REVISE ('Rõ nhất' implied reach) → R2 'Hợp nhất' language REVISE (ambiguous) → R3 language PASS.",
+      "contentSha256": "5e3bb6ecd39b9350100d12626aeaf64990fbdba5b0bbe21425447d8918fd4e79",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "EX-B-skyToday",
+      "vi": "Một gợi ý nhỏ cho ngày hôm nay.",
+      "en": null,
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R2 PASS all.",
+      "contentSha256": "88a8bf404ee4cfd69944aa149fe4a21e29aab943186042b8f5ab321998bec290",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "EX-B-skyYou",
+      "vi": "Để soi tính cách và những chủ đề lớn của bạn.",
+      "en": null,
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R2 PASS all.",
+      "contentSha256": "665381462e4b5a1998fe858b38bc860aab4b75ee5dd37b5544ef2928ffbbdbe4",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "EX-B-numMap",
+      "vi": "Để ngẫm về nhịp năm, nhịp tháng và các giai đoạn trong đời.",
+      "en": null,
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R1 'nhìn' could read as foresight → R2 PASS all.",
+      "contentSha256": "cbbcc9e4dddabc8e55d69ee3525f75e1dad6b79d80c4166defdde27a1a9c7bf6",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "EX-B-quotes",
+      "vi": "Một câu để mang theo và ngẫm trong hôm nay.",
+      "en": null,
+      "verdict": "PASS",
+      "round": 1,
+      "note": "R1 PASS all.",
+      "contentSha256": "3a881545c21b60755c1dc8a115bd6a9c12526b7b536419cb0980c3300fb4c780",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "EX-B-council",
+      "vi": "Khi bạn đang cân một lựa chọn và muốn nghe nhiều góc nhìn.",
+      "en": null,
+      "verdict": "PASS",
+      "round": 1,
+      "note": "R1 PASS all.",
+      "contentSha256": "bf210ce85c0459e2740e080dd700354400438a5b1669362fb75ba29a13cc849c",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TA-heading",
+      "vi": "Một cách khác để nhìn chuyện này",
+      "en": null,
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R1 heading named the question's flaw (persona P1) → R2 PASS all.",
+      "contentSha256": "0f9af7a1bcf7b277ff71eddd38af0ac446f979514572b2245e7da68d7ced5619",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TA-why",
+      "vi": "Câu hỏi về nhiều năm thường chứa nhiều điều đáng suy nghĩ. Tarot hợp để soi một tình huống gần, trong vài ngày đến vài tuần. Nhịp thời gian trong Bản đồ số cho bạn một khung dài hơn để ngẫm. Không công cụ nào ở đây báo trước được tương lai.",
+      "en": null,
+      "verdict": "PASS",
+      "round": 3,
+      "note": "R1 all three reviewers REVISE ('góc nhìn rõ hơn' implies numerology sees years ahead) → R2 safety+symbolic PASS, language REVISE (wording) → R3 language PASS.",
+      "contentSha256": "9da4fd4648a5e6c4be4f8a42949356ce9c19bfce23659484833ea49db4ae8e9d",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TA-btn-rhythm",
+      "vi": "Xem Nhịp thời gian",
+      "en": null,
+      "verdict": "PASS",
+      "round": 1,
+      "note": "R1 PASS all.",
+      "contentSha256": "63c04f6c3f7c9f6f93cc6ef9decb71fa9fb94b43b9e061a26ff8c34df106f24e",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TA-free",
+      "vi": "Miễn phí",
+      "en": null,
+      "verdict": "PASS",
+      "round": 4,
+      "note": "New in R2. PASS all; claim verified in code: Nhịp tab has no backend call (only Báo cáo and Lời nhắn riêng hit the server). R4 (Owner edit 01/12): shortened to \"Miễn phí\"; \"tính ngay trên máy\" removed by Owner decision (not needed by target users; do not expose how values are computed). Pure deletion of an already-PASSed clause, not re-run by reviewers.",
+      "contentSha256": "dfc4f705d8682ece3c72eafd818d1244c589228bf999be397331c7dc6ec1461a",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TA-btn-keep",
+      "vi": "Giữ câu của mình",
+      "en": null,
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R1 'tôi' → 'mình' to match the suggested questions; R2 PASS.",
+      "contentSha256": "633ea591c6e4c4191002eace7a1490dd7b06982ff3ed3bed5495f3b5e9c165e8",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TA-nearer-lead",
+      "vi": "Hoặc hỏi Tarot về quãng gần hơn:",
+      "en": null,
+      "verdict": "PASS",
+      "round": 1,
+      "note": "R1 PASS all.",
+      "contentSha256": "137716599348aeeba5ee51c513ef22c705db8c10affe5cf9e191fe09cd7ee4a6",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TA-nearer-example-1",
+      "vi": "Trong vài tuần tới, mình nên chú ý điều gì cho công việc?",
+      "en": null,
+      "verdict": "PASS",
+      "round": 1,
+      "note": "R1 PASS all.",
+      "contentSha256": "9bc7ae3ce11981364935a91c70441289ff7dd9c3708a61f02ccae4623d218a21",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TA-nearer-example-2",
+      "vi": "Trong vài tuần tới, mình nên lưu ý điều gì khi đang phân vân giữa công việc ổn định và việc mở quán?",
+      "en": null,
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R1 'cùng bạn' ambiguous and dropped the dilemma → R2 PASS all. Safety note: check the Tarot answer to this question in AI runtime QA.",
+      "contentSha256": "15084cd9e25e18a6b2c33841aaae0b83654e6b54efd617971116554343859b18",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TA-btn-nearer",
+      "vi": "Hỏi gần hơn",
+      "en": null,
+      "verdict": "PASS",
+      "round": 1,
+      "note": "R1 PASS all.",
+      "contentSha256": "197262358421b7d6e767644ae93928842e9056e89f7b999eb91dc3fab0f3b9f6",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TA-undo-note",
+      "vi": "Đã đổi câu hỏi",
+      "en": null,
+      "verdict": "PASS",
+      "round": 1,
+      "note": "R1 PASS all.",
+      "contentSha256": "3e05fe408397332d1036f6ba434ff8c8f19e9e62071c9a7e49a964d1c99b645b",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "TA-undo-btn",
+      "vi": "Hoàn tác",
+      "en": null,
+      "verdict": "PASS",
+      "round": 1,
+      "note": "R1 PASS all.",
+      "contentSha256": "e72ff675217efc5ed2c240347e9b1002fab0ae71f55fdf9683227b6da9b68b64",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "B6-label",
+      "vi": "Số của bạn lúc này:",
+      "en": null,
+      "verdict": "PASS",
+      "round": 1,
+      "note": "R1 PASS all.",
+      "contentSha256": "2d379c1f607719dda21a172794e47de0b3e812820ca873713bc1ff18c8ce6541",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "B6-values",
+      "vi": "Ngày 6 · Tháng 3 · Năm 1 · Giai đoạn hiện tại: số 9",
+      "en": null,
+      "verdict": "PASS",
+      "round": 3,
+      "note": "R1 symbolic REVISE ('Giai đoạn 9' clashes with stage index 1–4) → R2 language REVISE → R3 PASS.",
+      "contentSha256": "89e0ecf17b93b7798cab2af227e710af461026d839ee1519eecaebda6affcac8",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "B6-gloss",
+      "vi": "Số ngày, tháng, năm cá nhân và số của giai đoạn bạn đang đi qua. Chỉ là một góc nhìn để ngẫm, không phải câu trả lời.",
+      "en": null,
+      "verdict": "PASS",
+      "round": 3,
+      "note": "New in R2; language REVISE (calque 'lớp') → R3 PASS.",
+      "contentSha256": "75303fd87b1cefc6c6cdf204d2081a981c99548b53fe6d667941087db3e5909e",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "B6-a11y",
+      "vi": "Số của bạn lúc này: ngày cá nhân 6, tháng cá nhân 3, năm cá nhân 1, giai đoạn đời hiện tại là số 9",
+      "en": null,
+      "verdict": "PASS",
+      "round": 3,
+      "note": "Follows B6-values; R3 PASS.",
+      "contentSha256": "65190ad4223a29d260d44b7d86654134104307451a40e0726747bc0ddd53e2d5",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "NT-cue",
+      "vi": "Xem Hôm nay, Tháng này và “Số của bạn lúc này” ở phía trên.",
+      "en": null,
+      "verdict": "PASS",
+      "round": 3,
+      "note": "New in R2; language REVISE (no verb) → R3 PASS.",
+      "contentSha256": "65f753ea3765d977d0af1ad90ca44865dbccde4b5258a5845b85ab3605450f45",
+      "ownerSpotCheck": false
+    }
+  ],
+  "summary": {
+    "pass": 28,
+    "revise": 0,
+    "block": 0,
+    "unsure": 0
+  },
+  "followUps": [
+    "Test: a crisis-wording question never shows the far-span card (safety path and 115 win).",
+    "AI runtime QA on the prefilled 'mở quán' question: the reading must not push the user to quit a stable job.",
+    "Done in code: crisis-wording question never shows the far-span card (TarotNudge.test.tsx)."
+  ],
+  "notVerified": [
+    "No human specialist review.",
+    "The 5 revised lines were applied as the language reviewer proposed; no separate second review run on them.",
+    "Read in code and tests, not on a phone."
+  ],
+  "ownerDecision": {
+    "status": "approved",
+    "date": "2026-12-01",
+    "note": "Owner 01/12/2026: \"Duyệt theo đề xuất.\" Explore kiểu A với \"Dùng cho:\"; đổi \"Giữ câu của tôi\" thành \"Giữ câu của mình\" trên thẻ đổi câu hỏi hiện có; thẻ Hội đồng để TG2b. Owner sửa thêm: bỏ nhãn \"tính ngay trên máy\" (thừa với người dùng mục tiêu, không lộ cách tính); TA-free còn \"Miễn phí\", thẻ Bản đồ số trên Khám phá bỏ câu \"Tính ngay trên máy.\" Canvas version 1796097946-f2bd."
+  },
+  "codeRound": {
+    "reviewedAt": "2026-12-01",
+    "scope": "Final vi + en strings as coded in apps/mobile (TarotAskStep.tsx, askHelpers.ts, numerology/copy/tg1.ts, ExploreHome.tsx).",
+    "panel": [
+      {
+        "role": "safety-ethics",
+        "engine": "claude-subagent"
+      },
+      {
+        "role": "language-translation",
+        "engine": "claude-subagent"
+      }
+    ],
+    "result": "Safety 22/22 PASS. Language 17 PASS, 5 REVISE (en wording, one vi preposition); all 5 fixes applied as proposed, no re-review round run on the fixed lines.",
+    "items": [
+      {
+        "id": "TG2A-CARD-HEAD",
+        "where": "Tarot ask step, gentle card header shown when a question looks years ahead",
+        "vi": "Một cách khác để nhìn chuyện này",
+        "en": "Another way to look at this",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "1c56e37a4cd4a7fc858f4373d88383916943f17facd33039f0e4a6fe3311505d",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-CARD-BODY",
+        "where": "Same card, body",
+        "vi": "Câu hỏi về nhiều năm thường chứa nhiều điều đáng suy nghĩ. Tarot hợp để soi một tình huống gần, trong vài ngày đến vài tuần. Nhịp thời gian trong Bản đồ số cho bạn một khung dài hơn để ngẫm. Không công cụ nào ở đây báo trước được tương lai.",
+        "en": "A question about many years often holds a lot worth thinking about. Tarot works best for a situation close at hand, over a few days to a few weeks. Time rhythms in the Number map give you a longer frame to reflect on. No tool here can tell the future.",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "369de98b155292ef0e2a0fec308148e91fb4ffd1677d7af80dccd9e234747e92",
+        "ownerSpotCheck": true
+      },
+      {
+        "id": "TG2A-BTN-RHYTHM",
+        "where": "Button that opens the Time rhythms tab (Nhịp thời gian) of the Number map; 'Miễn phí' / 'Free' is shown below it",
+        "vi": "Xem Nhịp thời gian · Miễn phí",
+        "en": "See time rhythms · Free",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "62b8786e645e32e5d270f68aad928a5db314eae87f3e59d08b1ee1792dddcf58",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-BTN-KEEP",
+        "where": "Button: keep the question as typed (vi already approved by the Owner)",
+        "vi": "Giữ câu của mình",
+        "en": "Keep my question",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "0fde8e48eca359048beab1f65226e2860c8936564aa92f7be3e1592c19a34668",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-ALT-LEAD",
+        "where": "Line above a suggested nearer question",
+        "vi": "Hoặc hỏi Tarot về quãng gần hơn:",
+        "en": "Or ask Tarot about something closer in time:",
+        "verdict": "PASS",
+        "note": "Safety PASS; language REVISE (wording) → fix applied in code as proposed by the language reviewer.",
+        "contentSha256": "c3e060dc44dd132c50e78f8ef01e58072bb03b94f774ae71bfbcc1333fcafce4",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-BTN-NEARER",
+        "where": "Button that puts the nearer question in the field",
+        "vi": "Hỏi gần hơn",
+        "en": "Ask this instead",
+        "verdict": "PASS",
+        "note": "Safety PASS; language REVISE (wording) → fix applied in code as proposed by the language reviewer.",
+        "contentSha256": "dab6c86aef9fb5998c5c9cc6c17f89f44d080c93f573321064d383b9db5ee2e2",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-UNDO",
+        "where": "Toast after the question was replaced, with an undo button",
+        "vi": "Đã đổi câu hỏi · Hoàn tác",
+        "en": "Question changed · Undo",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "bea66838240a9062ae713f0f4f40375d022245690e6c5b2a6aa33ae9d91d9331",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-NEAR-CAREER",
+        "where": "Suggested nearer Tarot question, topic career (the user speaks: 'mình' = I)",
+        "vi": "Trong vài tuần tới, mình nên chú ý điều gì cho công việc?",
+        "en": "In the next few weeks, what should I pay attention to at work?",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "530051fd62a9fc27e4ee25e1e0049d38c8176697d7011c32ed3b3a3c954fbb13",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-NEAR-LOVE",
+        "where": "Suggested nearer question, topic love",
+        "vi": "Trong vài tuần tới, mình nên chú ý điều gì trong chuyện tình cảm?",
+        "en": "In the next few weeks, what should I pay attention to in my relationships?",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "a7904987567ef2ca67481c7c36f2683326652c95920b3ee9590bb8356087c7da",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-NEAR-DECISION",
+        "where": "Suggested nearer question, topic decision",
+        "vi": "Trong vài tuần tới, mình nên lưu ý điều gì khi cân nhắc lựa chọn này?",
+        "en": "In the next few weeks, what should I keep in mind as I weigh this choice?",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "28c5bb27841f19ca4504b233e98b5c192834ed235721bb21e0e376dee9bf48d6",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-NEAR-SELF",
+        "where": "Suggested nearer question, topic self",
+        "vi": "Trong vài tuần tới, mình nên chú ý điều gì ở bản thân?",
+        "en": "In the next few weeks, what should I pay attention to in myself?",
+        "verdict": "PASS",
+        "note": "Safety PASS; language REVISE (wording) → fix applied in code as proposed by the language reviewer.",
+        "contentSha256": "481a80564fb1f06e76fb3077c7742e429f8d8be5c6d945926c5484f5c1c182a8",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-NOW-LEAD",
+        "where": "Number map, Time rhythms tab: label above the user's current numbers",
+        "vi": "Số của bạn lúc này:",
+        "en": "Your numbers right now:",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "6376b40b6e606fc5b8bdf43389d95265fcbfe8459c6eff67737d60cb0cd3ed09",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-NOW-LINE",
+        "where": "Line with numbers (example values)",
+        "vi": "Ngày 8 · Tháng 3 · Năm 1 · Giai đoạn hiện tại: số 7",
+        "en": "Day 8 · Month 3 · Year 1 · Current stage: number 7",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "9e990f8e9761515b53e189f3c9882665393fa30c83e804b84dd065d631675862",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-NOW-GLOSS",
+        "where": "Gloss under the line",
+        "vi": "Số ngày, tháng, năm cá nhân và số của giai đoạn bạn đang đi qua. Chỉ là một góc nhìn để ngẫm, không phải câu trả lời.",
+        "en": "Your personal day, month and year numbers, and the number of the life stage you are in. Just one angle to reflect on, not an answer.",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "fcfd5b2e2e7735d17fb417cef6c1902f76ef8b08de89922bc7909131e6085ee7",
+        "ownerSpotCheck": true
+      },
+      {
+        "id": "TG2A-NOW-A11Y",
+        "where": "Screen-reader label for the same block",
+        "vi": "Số của bạn lúc này: ngày cá nhân 8, tháng cá nhân 3, năm cá nhân 1, giai đoạn đời hiện tại là số 7",
+        "en": "Your numbers right now: personal day 8, personal month 3, personal year 1, current life stage number 7",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "84d8200bdb7dd9b97921f263e73177394d151e53b206a3c75667649ea2bed160",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-CUE",
+        "where": "Line shown above the 'This year' card when the user arrives from the Tarot card (the day, month and 'your numbers' blocks are above it on the page; 'Hôm nay' and 'Tháng này' are the block labels)",
+        "vi": "Xem Hôm nay, Tháng này và “Số của bạn lúc này” ở phía trên.",
+        "en": "See Today, This month and “Your numbers right now” above.",
+        "verdict": "PASS",
+        "note": "Safety PASS; language REVISE (wording) → fix applied in code as proposed by the language reviewer.",
+        "contentSha256": "d24accaa147da528e0b3701626e7e164c4cb48cea4ad0c6c3334d0396cd65a07",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-USEFOR-LEAD",
+        "where": "Explore tab: label on each tool card, followed by what kind of question the tool fits (vi approved by Owner)",
+        "vi": "Dùng cho:",
+        "en": "Good for:",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "00743513aad1b05a322cc7fd4bb6843a467d07816db712b1fae321f3beb7be0f",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-USEFOR-TAROT",
+        "where": "Explore, Tarot card",
+        "vi": "một tình huống gần · vài ngày đến vài tuần",
+        "en": "a situation close at hand · a few days to a few weeks",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "a9b067a97b357cb5423ab344f1917107f048fd50d6607194a8402952e0eb092b",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-USEFOR-ASTRO",
+        "where": "Explore, Astrology 'Your sky' card",
+        "vi": "tính cách · những chủ đề lớn",
+        "en": "personality · the big themes",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "edf203547bec944cbaa5d17980a63864376ae51e91c82bdd50653ed42de81b40",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-USEFOR-NUM",
+        "where": "Explore, Number map card",
+        "vi": "nhịp năm, tháng · các giai đoạn đời",
+        "en": "yearly and monthly rhythms · life stages",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "9e2bedef152155d0a63b7288cf434640f86438e60afee03695f32dd34413bd24",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-USEFOR-QUOTE",
+        "where": "Explore, 'Words of the ancients' daily quote card",
+        "vi": "một câu để ngẫm · hôm nay",
+        "en": "a line to reflect on · today",
+        "verdict": "PASS",
+        "note": "Safety PASS; language PASS.",
+        "contentSha256": "4228235891e3b98fc4ab06e556611b5e34c9ca5580a8fa5436fc22910a60fe7f",
+        "ownerSpotCheck": false
+      },
+      {
+        "id": "TG2A-NUM-BODY",
+        "where": "Explore, Number map card body (the phrase 'Tính ngay trên máy.' was removed on Owner request)",
+        "vi": "Số chủ đạo, ngày sinh và biểu đồ ngày sinh.",
+        "en": "Life path, birthday number and birth-date chart.",
+        "verdict": "PASS",
+        "note": "Safety PASS; language REVISE (wording) → fix applied in code as proposed by the language reviewer.",
+        "contentSha256": "068be058c24a4303c90cad3b7b408f1e83e9dfd3b9370990a15a50271bd30799",
+        "ownerSpotCheck": false
+      }
+    ],
+    "summary": {
+      "pass": 22,
+      "revise": 0,
+      "block": 0,
+      "unsure": 0,
+      "revisedThenApplied": 5
+    }
+  }
+}
