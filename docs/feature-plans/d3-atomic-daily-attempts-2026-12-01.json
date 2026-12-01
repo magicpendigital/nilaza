@@ -3,38 +3,46 @@
  "taskId": "d3-atomic-daily-attempts-2026-12-01",
  "ownerAgent": "orchestrator_claude_session",
  "lane": "Lane B operations, Stage 1: D3 exact quota counting under concurrent requests for the features still on the racy usage_events count.",
- "goal": "Move daily attempt counting for daily insight, numerology message, numerology report and the remaining claimDailyAttempt callers to one atomic database claim, so two simultaneous requests can never both pass the limit.",
+ "goal": "Make claimDailyAttempt and claimDeliveredAttempt atomic for every caller (daily insight, persona chat, Oracle, Tarot reader router, numerology message and report) through one service-role RPC that counts and inserts usage_events under a per-(user, event) advisory transaction lock, so two simultaneous requests can never both pass the limit.",
  "successCriteria": [
-  "A migration adds an atomic claim RPC (row lock or unique slot) that still writes a compatible usage_events row for readers such as user-credits and Admin.",
-  "claimDailyAttempt in _shared/daily-attempts.ts calls the RPC; its signature stays the same for all callers.",
-  "A Deno test fires concurrent claims at the limit and proves exactly the allowed number pass; a SQL test covers the RPC.",
-  "Fable 5.2 (effort medium) reviews the design before code; persona_chat, oracle_router and tarot_reading keep their existing nilaza_ai_usage_reserve path."
+  "Migration 20261201090000_daily_attempt_claim.sql adds public.nilaza_claim_daily_attempt (security invoker, search_path '', execute granted to service_role only), following the tarot_interpret_claim advisory-lock pattern; usage_events rows keep today's columns and metadata.",
+  "daily-attempts.ts calls the RPC over REST with the service role (same pattern as feature-config.ts), keeps exported names and return shapes, and fails closed (unavailable) when the RPC is missing, times out or returns an unexpected body; no count-then-insert fallback.",
+  "Deno tests prove a concurrent burst admits exactly the limit (with a control that over-admits without the lock); numerology handler tests updated; SQL test supabase/tests/daily_attempt_claim_test.sql covers grants, limit, day boundary, delivered branch and invalid arguments.",
+  "Stale 'own JWT' wording updated in the numerology function comments and the Admin workflow catalog.",
+  "Design reviewed by Fable 5.2 (effort medium) on 01/12 before code; deploy order documented: Owner applies SQL, probes, then deploys the six functions."
  ],
  "writeScope": [
   "supabase/functions/_shared/daily-attempts.ts",
   "supabase/functions/_shared/daily-attempts_test.ts",
-  "supabase/migrations/",
-  "supabase/tests/",
+  "supabase/functions/ai-numerology-message/handler_test.ts",
+  "supabase/functions/ai-numerology-message/index.ts",
+  "supabase/functions/ai-numerology-report/handler_test.ts",
+  "supabase/functions/ai-numerology-report/index.ts",
+  "supabase/migrations/20261201090000_daily_attempt_claim.sql",
+  "supabase/tests/daily_attempt_claim_test.sql",
+  "scripts/ai-answer-endpoints.test.mjs",
+  "apps/admin/workflow-catalog.js",
   "docs/SUPABASE_MIGRATION_LEDGER.md",
   "PLAN.md"
  ],
  "untouchedSurfaces": [
-  "ai-usage-store.ts reserve path for persona_chat, oracle_router, tarot_reading unchanged.",
-  "Caller Edge Functions unchanged unless a type import moves.",
-  "App and Admin unchanged.",
+  "ai-usage-store.ts and the unapplied nilaza_ai_usage_reserve contract stay as they are (not wired into any function today).",
+  "Caller index.ts files other than numerology comments unchanged; tarot_interpret_claim unchanged.",
+  "App and Admin UI unchanged; only catalog description text.",
   ".claude/ stays local."
  ],
  "impact": {
   "entryPoint": "Every AI feature that calls claimDailyAttempt (daily insight, oracle, persona chat, tarot router, numerology message and report).",
   "dataWrite": "usage_events rows as today, written through one atomic RPC.",
-  "backendContract": "Same allow/deny result shape; only the race closes.",
-  "adminVisibility": "Admin usage counts unchanged.",
+  "backendContract": "Same allow/deny result shape for callers; claim now runs as service role via RPC; functions return 503 usage_check_unavailable if deployed before the SQL (deploy order is SQL first).",
+  "adminVisibility": "Workflow catalog text corrected; usage counts unchanged.",
   "privacySafety": "No new data; counts only.",
   "observability": "Denied claims logged as today.",
-  "rollback": "Revert the function code to the old count-then-insert; the RPC can stay unused."
+  "rollback": "Redeploy previous function builds (old count-then-insert); the RPC can stay unused or be dropped; no data migration."
  },
  "canonicalContracts": [
-  "supabase/functions/_shared/daily-attempts.ts"
+  "supabase/functions/_shared/daily-attempts.ts",
+  "supabase/migrations/20261201090000_daily_attempt_claim.sql"
  ],
  "allowedDataClasses": [
   "sanitized_project_context"
@@ -74,6 +82,21 @@
    "path": "supabase/migrations/20261002000000_ai_usage_reservation.sql",
    "sha256": "4d4fc2e57d322fa1d4c60e5e305d18653e73f6b5e8d46fba1a3084a115993424",
    "reason": "Row-lock pattern already used for AI quota days."
+  },
+  {
+   "path": "supabase/functions/_shared/feature-config.ts",
+   "sha256": "eb71e736b91910caed56ebd69c968bd6387ce554430f9efd2b1a0b07e6af8fbc",
+   "reason": "Service-role REST call pattern reused by the helper."
+  },
+  {
+   "path": "supabase/migrations/20261115100000_tarot_reading_lock.sql",
+   "sha256": "e193323e6b96cb2e085ab3f785b8033d221a2fe2cf6a5e90e50a02cfee0740ba",
+   "reason": "Advisory-lock claim RPC pattern to mirror."
+  },
+  {
+   "path": "supabase/functions/_shared/account-tier-policy.ts",
+   "sha256": "a97e401ed48b436efce2ff8e3422bb5c4dbcae88e887e59cc98ee068c6727c44",
+   "reason": "localDayStart day boundary (UTC+7)."
   }
  ],
  "skillReview": [
@@ -94,9 +117,9 @@
  },
  "externalSourceReview": [],
  "securityReview": {
-  "authzRls": "RPC is security definer limited to the service role; called only from Edge Functions with the user id from the verified JWT.",
+  "authzRls": "RPC is security invoker with search_path '' and execute only for service_role (revoked from public, anon, authenticated); user id comes from the verified JWT in each function, never from the request body.",
   "sensitiveData": "Counts only; no content.",
-  "secretsLogging": "No secret read or set by an agent.",
+  "secretsLogging": "Helper reads SUPABASE_SERVICE_ROLE_KEY from the function environment like feature-config.ts; never logged; agents never read its value.",
   "externalInput": "No new user or network input.",
   "dependencies": "No package added or upgraded.",
   "migrationRelease": "One migration (Owner approves SQL) and redeploy of the functions that import daily-attempts (Owner approves deploy).",
@@ -108,7 +131,8 @@
   "note": "No edit made yet for this lot."
  },
  "validationCommands": [
-  "npx --yes deno@2 test supabase/functions/_shared/daily-attempts_test.ts",
+  "npx --yes deno@2 test supabase/functions/_shared/daily-attempts_test.ts supabase/functions/ai-numerology-message supabase/functions/ai-numerology-report",
+  "npm run ai-operations:test",
   "npm run validate:backend",
   "npm run supabase:check",
   "npm run supabase:migration-ledger:check",
@@ -121,5 +145,5 @@
   "databaseWrite": false,
   "productionRelease": false
  },
- "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: planned, not started. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main."
+ "note": "Fable 5.2 (effort medium) design review 01/12 changed the scope: the reserve path is not wired anywhere, so persona chat and Oracle are in scope; user-credits reads credit_ledger, not usage_events; security invoker instead of definer (repo pattern for service-only claim RPCs). databaseWrite and productionRelease are false: agents only write files; applying SQL (ledger is blocked_pending_reconciliation) and deploying functions are separate Owner-approved steps, SQL first."
 }
