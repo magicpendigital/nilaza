@@ -2,9 +2,9 @@
 
 **Draft — not published; awaiting the lawyer.**
 
-This file lists **proposed changes only** against [privacy.md](../../apps/web/src/content/legal/en/privacy.md) (updated 2026-11-28). The public page is **not edited** until the Owner approves publication. The Vietnamese version says the same thing: [PRIVACY_DRAFT_2026-12.vi.md](PRIVACY_DRAFT_2026-12.vi.md). This is not legal advice; every wording depends on the lawyer's answers ([question packet](LAWYER_QUESTION_PACKET.vi.md)). Square brackets mark what is not decided.
+This file lists **proposed changes only** against [privacy.md](../../apps/web/src/content/legal/en/privacy.md) (updated 2026-11-28). The public page is **not edited** until the Owner approves publication. The Vietnamese version says the same thing: [PRIVACY_DRAFT_2026-12.vi.md](PRIVACY_DRAFT_2026-12.vi.md). This is not legal advice; every wording depends on the lawyer's answers ([question packet](LAWYER_QUESTION_PACKET.vi.md)). Square brackets mark what is not decided or waits for the Owner to fill in; curly braces {…} mark a value to be filled in at publication.
 
-Changes take effect only when the matching feature is really switched on. The policy must not promise what the app does not yet do: each block below belongs to its own release lot and is published only after that lot has run.
+Changes take effect only when the matching feature is really switched on. The policy must not promise what the app does not yet do: each block below belongs to its own release lot and is published only after that lot has run and been verified. Every technical promise that is so far only a design (immediate unsubscribe, the access log, case-by-case opening, the append-only history, purging of usage events) carries its condition next to it: publish only after that mechanism has run and been verified; if not, state the real current situation.
 
 ---
 
@@ -16,7 +16,7 @@ Changes take effect only when the matching feature is really switched on. The po
 
 **Proposed text** (only the clause "app accounts are not automatically added to marketing" changes; the rest stays)
 
-> Email is used for launch news and early access opportunities according to your consent. Confirmation/update delivery is a separate step. App accounts are not automatically added to promotional email: Nilaza sends it only if you answer "Yes" to the promotional email question (see the section "Promotional email for app users" below). Once campaigns are active, update emails will include an unsubscribe method, and unsubscribe, undeliverable and spam-report states are preserved. Email addresses and form content are not included in analytics events.
+> Email is used for launch news and early access opportunities according to your consent. Confirmation/update delivery is a separate step. An app account is not automatically added to the promotional email list: Nilaza sends promotional email only if you answer "Yes" to the promotional email question (see the section "Promotional email for app users" below). Once campaigns are active, update emails will include an unsubscribe method, and the unsubscribe, undeliverable-email and spam-report states are preserved. Email addresses and form content are not included in analytics events.
 
 **Reason:** keeps the meaning (no automatic signup) and adds the path to a valid signup. If the lawyer allows a default with opt-out in Vietnam, this sentence must be rewritten.
 
@@ -24,15 +24,17 @@ Changes take effect only when the matching feature is really switched on. The po
 
 ## 2. New section: "Promotional email for app users"
 
+*Internal note (not published):* the "[QC]" label and the email limit: awaiting the lawyer's confirmation against the original text of Decree 91/2020.
+
 **Current text:** none.
 
 **Proposed text**
 
 > When you sign up, Nilaza asks you one separate question: do you want promotional email (one-minute lessons, the weekly rhythm, product news). You must choose "Yes" or "No"; neither option is pre-selected. Choosing "No" still gives you the full Nilaza experience.
-> - **Label and unsubscribe:** promotional email sent to users in Vietnam carries the label [QC] and a one-tap unsubscribe button. Unsubscribing takes effect immediately.
-> - **Changing your mind:** you can change your answer at any time in Settings. Nilaza may ask once more at a moment when the app has just given you something of value; if you chose "No", Nilaza does not ask a third time.
+> - **Label and unsubscribe:** promotional email sent to users in Vietnam carries the label "[QC]" and a one-tap unsubscribe button. Unsubscribing applies to emails sent afterwards {immediately / within at most N working days: state the exact figure the system reaches once verified}.
+> - **Changing your mind:** you can change your answer at any time in Settings. If you choose "No", Nilaza may ask once more, at a moment when you have just finished using a helpful feature; after that Nilaza will not ask again. [awaiting the lawyer, question (c)(2); if the lawyer does not accept it, the re-ask is dropped]
 > - **Volume:** at most [number] promotional emails a week [Owner decides].
-> - **Not promotional:** emails about your account, security, payment receipts and changes to the terms are still sent even if you choose "No".
+> - **Not promotional:** emails about your account, security and changes to the terms are still sent even if you choose "No" [classification awaiting the lawyer, question (a)].
 
 ---
 
@@ -42,7 +44,9 @@ Changes take effect only when the matching feature is really switched on. The po
 
 **Proposed text**
 
-> Nilaza gives every account an inbox inside the app: a welcome note, short readings, guides to features and gentle reminders you set. The inbox is part of the service, so it is on by default and does not need a "Yes" to the promotional email question. You can switch off each kind in Settings. The inbox lives only in the app; its content is not sent out by email unless you have agreed to receive email.
+> Nilaza provides every account with an inbox inside the app: a welcome note, short readings, guides to features and gentle reminders you set. The inbox is part of the service, so it is on by default and does not need a "Yes" to the promotional email question. The inbox {does not contain offers or invitations to buy a plan / may contain notices about plans; this kind can be switched off in Settings}. You can switch off each kind in Settings. The inbox lives only in the app; its content is not additionally sent by email unless you have agreed to receive promotional email.
+
+*Condition for publication:* choose one of the two wordings in braces before publishing; publish only after the per-kind switch has run and been verified.
 
 ---
 
@@ -52,9 +56,11 @@ Changes take effect only when the matching feature is really switched on. The po
 
 **Proposed text**
 
-> Each time you answer the promotional email question, change your mind or unsubscribe, Nilaza records one history line with: your answer (Yes or No), the time, the version of the wording you saw, where you answered (for example the signup screen or Settings), and the language. A history line cannot be edited; if you change your mind, Nilaza adds a new line. Purpose: to show that you agreed or withdrew, and to never email someone who declined.
+> Each time you answer the promotional email question, change your mind or unsubscribe, Nilaza records one history line with: your answer (Yes or No), the time, the version of the wording you saw, where you answered (for example the signup screen or Settings), and the language. History lines can only be added, there is no function to edit them; if you change your mind, Nilaza adds a new line. Purpose: to show that you agreed or withdrew, and to never send promotional email to someone who declined.
 > - **How long we keep it:** [period, awaiting the lawyer and the Owner].
 > - **When you delete your account:** [awaiting the lawyer: the consent history is deleted with the account, or the minimum part is kept for how long and containing what].
+
+*Condition for publication:* write "cannot be edited" only once the blocking trigger has run and been verified; until then write only "can only be added, no edit function".
 
 ---
 
@@ -64,27 +70,36 @@ Changes take effect only when the matching feature is really switched on. The po
 
 **Proposed text** (publish only after the lawyer has answered question (b) and the app starts sending events)
 
-> The app sends Nilaza very short usage events so we know which features are used and where people stop, for example "opened the Tarot screen" or "finished the first guide". Each event holds only the event name and a few short values (feature code, screen code, language, app version), plus an anonymous install ID. When you are signed in, the server links the event to your account; the account ID is not inside the event the app sends.
+> The app sends Nilaza very short usage events so we know which features are used and where people stop, for example "opened the Tarot screen" or "finished the first guide". Each event holds only the event name and a few short values (feature, screen, language, app version; for some events also a button, a variant, a Yes/No answer and the version of the consent wording), plus a random install ID (not your name or email; when you sign in, the server links it to your account). The account ID is not inside the event the app sends.
 > - **Never in an event:** text you type (questions, journal, chat, search words), birth date, time or place, name, email, phone number, information about other people, the card you drew, numbers calculated, AI-written content, precise location, advertising ID.
-> - **Used for:** improving the app, and sending reminders or suggestions that fit what you have done (for example a journal reminder if you wrote on several days), not for reading your content.
+> - **Used for:**
+>   - Improving the app.
+>   - Reminders or suggestions that fit what you have done (for example a journal reminder if you wrote on several days in a row): only if you agree, and you can switch them off in Settings [awaiting the lawyer].
+>   - Neither reads your content.
 > - **Consent and switching off:** [awaiting the lawyer: how consent is requested, where to switch off in Settings].
-> - **How long we keep it:** [period, awaiting the lawyer and the Owner]. When you delete your account, the events linked to it are deleted.
+> - **How long we keep it:** [period, awaiting the lawyer and the Owner]. When you delete your account, the events linked to your account and the events with the same install ID not yet linked to an account are deleted [awaiting open question 3 of the data design; publish only after the deletion function has been extended and verified].
 
 ---
 
 ## 6. New section: "When Nilaza staff can see your data"
+
+**Condition for publication:** publish only after the case-by-case opening mechanism and the access log have run and been verified; if not, state the real current situation.
 
 **Current text:** the policy does not yet say what Nilaza staff can see.
 
 **Proposed text**
 
 > A small number of staff members are given administrator access. It has two levels:
-> - **Account and usage information:** email, plan status and transactions, the features you have used, emails sent to you. Every time a profile is viewed it is recorded: who viewed it, when, and which part.
-> - **Your private content** (text in the Journal, conversations, Tarot questions, birth date, time and place, and information you enter about other people): staff do **not** see this in day-to-day work. It is opened only case by case with a specific reason: you ask for help, suspected abuse, or a legal request. For each opening a reason must be written first, access lasts only a short time, and it is logged. The access log does not contain what you wrote.
+> - **Level 1, account and usage information:** email, plan status and transactions, the features you have used, emails sent to you. Every time a profile is viewed it is recorded: who viewed it, when, and which part.
+> - **Level 2, your private content** (text in the Journal, conversations, Tarot questions, birth date, time and place, and information you enter about other people): staff do **not** see this in day-to-day work. It is opened only case by case with a specific reason: you ask for help, suspected abuse (for example an abuse report or suspected payment fraud), or a legal request. For each opening a reason must be written first, access lasts only a short time, and it is logged. The access log does not contain what you wrote.
+>
+> Please note:
+> - Safety reports only (when the safety filter steps in): staff authorised to review incidents can see the description, which may quote you; this part is deleted when you delete your account.
+> - A very small number of people have technical access to the database to run the system; Nilaza {describe how this access is limited and logged, once verified}.
 > - Some data (for example saved Number Map reports) is on your phone and staff cannot see it.
-> - **How long we keep the access log:** [period, awaiting the lawyer and the Owner]. When you delete your account, the log keeps only a one-way hash that does not reveal who you are.
+> - **How long we keep the access log:** [period, awaiting the lawyer and the Owner]. When you delete your account, the access log keeps only a hash of your user ID, with no email or name [awaiting the lawyer's confirmation of this description].
 
-**Note:** this is option "A", chosen by the Owner on 29/11/2026. If the lawyer requires extra access rules, procedures or security measures for sensitive data (Decree 356/2025, Article 4), they are added to this block.
+**Note:** this is option "A", chosen by the Owner on 29/11/2026. Journal content may fall under point c, clause 1, Article 4 of Decree 356/2025 (private life, personal secrets; per the luatvietnam.vn transcription, not checked against the Official Gazette); the access-control rules, procedures or security measures this may require are awaiting the lawyer's confirmation and, if required, are added to this block.
 
 ---
 
@@ -92,9 +107,14 @@ Changes take effect only when the matching feature is really switched on. The po
 
 Changes only if blocks 4, 5 and 6 are published; final wording awaits the lawyer.
 
-**Current text:** the section says Nilaza removes the plan status and asks RevenueCat to delete the customer record; the page [Delete your account and data](/en/account-deletion) lists what is deleted and what is kept.
+**Current text:** the section says Nilaza removes the plan status and asks RevenueCat to delete the customer record; the page [Delete your account and data](/en/account-deletion) lists what is deleted and what is kept. That page already has an item "technical logs of AI calls"; the new items below are separate so they are not confused with it.
 
-**Proposed text:** add to that page's "Data deleted" list: the answer to the promotional email question and the in-app inbox, and usage events linked to the account; add to "Data kept": [the minimum part of the consent history and of the access log, if the lawyer confirms it must be kept; describe exactly which part and for how long].
+**Proposed text:** add to that page's "Data deleted" list, as separate items:
+- app usage events (signed in) and events with the same install ID;
+- the answer to the promotional email question and the consent history;
+- the in-app inbox.
+
+Keep the existing item "technical logs of AI calls" as it is. Add to "Data kept": [the minimum part of the consent history and of the access log, if the lawyer confirms it must be kept; describe exactly which part and for how long].
 
 ---
 
