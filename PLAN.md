@@ -121,6 +121,8 @@ Bảng rà soát 30/10: **107 mục — 50 xong, 24 làm một phần, 33 chưa 
 
 ## 5. Đã xong gần đây (31/10 – 08/11)
 
+01/12: **Dọn branding cũ** — Owner duyệt xóa `apps/mobile/assets/runtime/brand/nilaza-botanical-infinity.png` và `nilaza-brand-emblem.png` (không app nào dùng; `validate:brand` vẫn pass, đã kiểm chứng). Thư mục `design/launch` (output cục bộ, bị `.gitignore`) chưa xử lý.
+
 08/11: **Bước 2c xong** — Owner chạy `db push` gói v2 lên Singapore; Local = Remote 33/33, 78 lá Tarot, mọi bảng public bật RLS, client không TRUNCATE/không gọi hàm xóa tài khoản, 0 người dùng; Security Advisor 0 lỗi, 3 cảnh báo đã đánh giá.
 
 04/11 (PR #31): skills được rà soát — `nilaza-plan-qc` 1.6.0, thêm `nilaza-ai-runtime`, skills cài cho cả Claude Code lẫn Codex ([đánh giá](docs/SKILLS_REVIEW_2026-11-04.vi.md)); thư mục `project-template/` cho dự án khác (Owner đã chuyển ra khỏi repo 08/11); gói SQL v2 chạy thử PASS.
