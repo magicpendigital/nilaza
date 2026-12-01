@@ -23,7 +23,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image" content={new URL(image || `/brand/v1/og-${locale}.png`, Astro.site)} />
     <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Nilaza", applicationCategory: "LifestyleApplication", operatingSystem: "iOS, Android", description })} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Nilaza", applicationCategory: "LifestyleApplication", operatingSystem: "Android", description })} />
   </head>
   <body data-locale={locale}>
     <a class="skip-link" href="#main">{locale === "vi" ? "Đi tới nội dung" : "Skip to content"}</a>
@@ -32,15 +32,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <FloatingNavigation {locale} {waitlistTarget} />
     <SiteFooter {locale} />
     <script>
-      import { isPublicAnalyticsEvent, trackPublicEvent } from "../lib/analytics";
+      import { isPublicAnalyticsEvent, isWaitlistAnchor, trackPublicEvent, waitlistClickProperties } from "../lib/analytics";
 
+      // Delivery goes through trackPublicEvent: Cloudflare Zaraz (zaraz.track) when Zaraz is on the page, nothing otherwise.
       document.addEventListener("click", (event) => {
-        const element = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-analytics-event]") : null;
-        const eventName = element?.dataset.analyticsEvent;
-        if (!element || !eventName || !isPublicAnalyticsEvent(eventName)) return;
+        if (!(event.target instanceof Element)) return;
+        const locale = document.documentElement.lang === "en" ? "en" : "vi";
+        const marked = event.target.closest<HTMLElement>("[data-analytics-event]");
+        const anchor = event.target.closest<HTMLElement>("a");
+        const element = marked ?? (anchor && isWaitlistAnchor(anchor) ? anchor : null);
+        if (!element) return;
+        const eventName = marked ? element.dataset.analyticsEvent : "waitlist_cta_click";
+        if (!eventName || !isPublicAnalyticsEvent(eventName)) return;
 
+        if (eventName === "waitlist_cta_click") {
+          trackPublicEvent(eventName, waitlistClickProperties(element, location.pathname, locale));
+          return;
+        }
         trackPublicEvent(eventName, {
-          locale: document.documentElement.lang === "en" ? "en" : "vi",
+          locale,
           source: element.dataset.analyticsSource,
           surface: element.dataset.analyticsSurface,
           target: element.dataset.analyticsTarget

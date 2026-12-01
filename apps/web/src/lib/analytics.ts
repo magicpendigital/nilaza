@@ -40,6 +40,35 @@ export function isPublicAnalyticsEvent(value: string): value is PublicAnalyticsE
   return eventNames.has(value);
 }
 
+// Page id for the "surface" property, taken from the path only (never the query or fragment).
+export function surfaceFromPath(pathname: string): string {
+  const section = pathname.split("/").filter(Boolean)[1] ?? "";
+  if (!section) return "landing";
+  if (section === "features") return "feature";
+  if (section === "for") return "intent";
+  if (section === "help") return "help_center";
+  if (section === "share") return "share_landing";
+  if (section === "compare") return "compare";
+  return "legal";
+}
+
+// A plain in-page link to the waitlist form (#join or #waitlist) counts as a waitlist button even when the page did
+// not mark it, so every primary call to action is measured with the same name.
+export function isWaitlistAnchor(element: Element): boolean {
+  if (!(element instanceof HTMLAnchorElement)) return false;
+  const href = element.getAttribute("href") ?? "";
+  return href === "#join" || href === "#waitlist" || /^\/(vi|en)\/?#waitlist$/.test(href);
+}
+
+// waitlist_cta_click carries locale, surface and target only (docs/contracts/analytics-events.json).
+export function waitlistClickProperties(element: HTMLElement, pathname: string, locale: "vi" | "en") {
+  return {
+    locale,
+    surface: element.dataset.analyticsSurface || surfaceFromPath(pathname),
+    target: element.dataset.analyticsTarget || "waitlist"
+  };
+}
+
 export function trackPublicEvent(eventName: PublicAnalyticsEvent, properties: PublicAnalyticsProperties = {}) {
   if (typeof window === "undefined") return;
 
