@@ -213,6 +213,24 @@ describe("TG1.1 Cách tính and review line", () => {
     expect(v.c).toEqual([3, 4, 1, 1]);
   });
 
+  test("TG1.2 B4: the age line names a master life path and its reduction; other paths stay short", () => {
+    const ageLine = (birth: string, lang: "vi" | "en") => {
+      const steps = tg1Copy(lang).calc(calcValues(buildNumerologyMap(birth)!, nov)).steps;
+      return steps[4].lines[0].map((seg) => (typeof seg === "string" ? seg : seg.b)).join("");
+    };
+    expect(calcValues(map, nov).lifePath).toBe(11);
+    expect(ageLine("2000-03-15", "vi")).toBe("giai đoạn 1 kéo đến hết tuổi 34 (36 − 2). Số chủ đạo của bạn là 11; khi tính mốc tuổi, số này được rút về một chữ số (11 → 2).");
+    expect(ageLine("2000-03-15", "en")).toContain("Your life path number is 11; when working out age milestones, it is reduced to one digit (11 → 2).");
+    expect(ageLine("1990-03-15", "vi")).toBe("giai đoạn 1 kéo đến hết tuổi 35 (36 − số chủ đạo 1).");
+    expect(ageLine("1990-03-15", "en")).toBe("stage 1 runs through age 35 (36 − your life path number 1).");
+  });
+
+  test("TG1.2 B1 and B5 copy", () => {
+    expect(tg1Copy("vi").saved("Khớp", "01/12/2026")).toBe("Đã ghi “Khớp” · 01/12/2026 · chỉ lưu trên máy này.");
+    expect(tg1Copy("vi").stagesOriginal).toContain("không có nghĩa bạn đang ở lúc cao nhất");
+    expect(tg1Copy("en").stagesOriginal).toContain("doesn't mean you are at your highest point");
+  });
+
   test("the Cách tính fold starts closed and opens on tap", async () => {
     const screen = await renderTime({ storage: makeStorage() });
     expect(screen.queryByTestId("time-calc-body")).toBeNull();

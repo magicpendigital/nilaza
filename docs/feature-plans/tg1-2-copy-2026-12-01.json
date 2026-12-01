@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "taskId": "tg1-2-copy-2026-12-01",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Content: three copy follow-ups on the Nhịp tab of Bản đồ số (B1, B4, B5 from the TG1.1 post-coding customer panel).",
+  "goal": "Replace three Owner-approved TG1 lines with the reviewed, Owner-approved 01/12 versions, without changing layout or flow.",
+  "successCriteria": [
+    "B1: the line after Khớp / Một phần / Không khớp is two short sentences (vi and en) as approved 01/12.",
+    "B4: the Cách tính age line shows the real life path; for 11, 22 or 33 it says the number is reduced to one digit for age milestones.",
+    "B5: the line under CÁC GIAI ĐOẠN LỚN explains that the pinnacle name does not mean the user is at their highest point.",
+    "Content review record written; tsc, mobile tests, validate:data and preflight pass; PLAN.md updated."
+  ],
+  "writeScope": [
+    "apps/mobile/src/features/numerology/copy/tg1.ts",
+    "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+    "apps/mobile/src/features/numerology/__tests__/",
+    "docs/content-reviews/tg1-2-copy-review-2026-12-01.json",
+    "docs/customer-reviews/tg1-time-horizon-2026-11-29.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "calc.ts numbers and stored choices unchanged.",
+    "Layout, navigation and styles unchanged.",
+    "Admin, web, Supabase, Edge Functions unchanged.",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "Khám phá > Bản đồ số > tab Nhịp: line after a fit choice, Cách tính fold, stages heading.",
+    "dataWrite": "None: no new storage; existing device-only fit choices unchanged.",
+    "backendContract": "None: no API, database or Edge Function change.",
+    "adminVisibility": "None; a push to main still deploys Admin staging.",
+    "privacySafety": "Copy only; reviewed for prediction and safety. No new data shown.",
+    "observability": "None needed.",
+    "rollback": "Revert the commit."
+  },
+  "canonicalContracts": [
+    "apps/mobile/src/features/numerology/copy/tg1.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/feature-plans/tg1-1-how-calc-2026-11-30.json",
+      "sha256": "efe6ab2634c2bdb18038580010d30948ee40890344d7ee4236ee8086dfd62a89",
+      "reason": "TG1.1 record this lot follows up."
+    },
+    {
+      "path": "docs/customer-reviews/tg1-time-horizon-2026-11-29.md",
+      "sha256": "8f22e29c25d7cb898382f3ae10fc7ad2d04ab623811182eeb0295b783be7aff4",
+      "reason": "Post-coding findings B1, B4, B5 this lot answers. Hash refreshed after the TG1.2 edits."
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/copy/tg1.ts",
+      "sha256": "803dc6e0593f203eb9ee815b0f6dcfde9ccc633292aaab014efdeaa7f6846f40",
+      "reason": "Current copy the three items replace. Hash refreshed after the TG1.2 edits."
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+      "sha256": "b39c3bfa534537e6be8a0e40ed5b248392ddf16f1b399ff7a8cf077f49333e0c",
+      "reason": "Builds the Cách tính values; must pass the life path value for B4. Hash refreshed after the TG1.2 edits."
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/calc.ts",
+      "sha256": "8965d234a138e9ce4f09ca1933d28b97343142615cf4e07b16aa891caf730bbc",
+      "reason": "Pinnacle-age rule: 36 minus the reduced life path."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before the first edit."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Four reviewers (symbolic-systems, language, safety, sources); language two rounds; record docs/content-reviews/tg1-2-copy-review-2026-12-01.json."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Copy-only change with no layout or flow change; exemption recorded. B6 (layout) is moved to the TG2a design lot."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable.",
+    "sensitiveData": "No new data shown or stored; the Cách tính fold already shows the user's own numbers.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "No new input; birth date input unchanged.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a change needs new layout or a new state.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [],
+    "note": "Record written and preflight passed before any edit; tg1.ts, NumerologyTime.tsx, the test file, the customer-review follow-up and PLAN.md changed afterwards inside writeScope, then hashes were refreshed."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/tg1-2-copy-2026-12-01.json",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở app > Khám phá > Bản đồ số > tab Nhịp: bấm Khớp ở Năm cá nhân để xem dòng mới; mở Cách tính, xem dòng Mốc tuổi; đọc dòng dưới CÁC GIAI ĐOẠN LỚN. Thử ngày sinh có số chủ đạo 11 (ví dụ 29/11/1990).",
+  "residualRisk": "Low: copy only. Not checked on a phone.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 01/12/2026: \"Duyệt, làm tiếp\" approved the three new lines B1, B4, B5 shown in the session.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Text-only replacement of three lines inside existing text slots on the approved tg11 boards; no layout, style, navigation or state change. Owner approved the new copy 01/12/2026."
+  }
+}

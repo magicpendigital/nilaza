@@ -230,3 +230,8 @@ Positive, observed by several personas: back and "Sửa" flow is clear, no paywa
 ### Debate and close
 
 The orchestrator answered as the UI/UX designer (no separate designer agent; process shortcut, as in the recheck). No P0. The two P1s (B7, B8) are from one persona and concern the share lot, not a fault in the TG1.1 build; sharer dissent is recorded. Copy follow-ups B1, B4, B5 and design follow-up B6 go to the next TG lot through content review and the design gate. Device behaviour (Android Back, font 150–200 %, TalkBack, Oracle button overlap) stays a hypothesis until tested on a phone.
+
+### Follow-up 01/12/2026
+
+- B1, B4, B5: done as copy in TG1.2 after content review and Owner approval ("Duyệt, làm tiếp"); record `docs/content-reviews/tg1-2-copy-review-2026-12-01.json`.
+- B6: moved to the TG2a design lot (needs a board and Owner approval).

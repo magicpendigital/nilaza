@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "batchId": "tg1-2-copy-review-2026-12-01",
+  "feature": "Bản đồ số > Nhịp: three copy follow-ups from the TG1.1 post-coding customer panel (B1 line after a fit choice, B4 Cách tính age line, B5 pinnacle name).",
+  "dataFiles": [
+    "apps/mobile/src/features/numerology/copy/tg1.ts"
+  ],
+  "reviewedAt": "2026-12-01",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (this session)",
+  "panel": [
+    {
+      "role": "symbolic-systems",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "claude-subagent"
+    }
+  ],
+  "replaces": [
+    "TG1-19r",
+    "TG1-48 (before text)",
+    "stagesOriginal",
+    "Cách tính age line"
+  ],
+  "items": [
+    {
+      "id": "TG1-19r2 + TG1-48r (B1)",
+      "vi": "Đã ghi “{choice}” · {date} · chỉ lưu trên máy này. / Lần sau mở lại, lựa chọn này vẫn hiện ở đây và bản đồ của bạn không đổi. Điều bạn viết ra nằm trong [mục Nhật ký].",
+      "en": "Saved “{choice}” · {date} · on this device only. / Next time you come back, your choice will still show here, and your map won't change. Anything you write down is in the [Journal section].",
+      "findings": [
+        {
+          "round": 1,
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "UI copy; dropping 'bấm nút khác để đổi' is safe because the buttons stay visible."
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": ""
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Own UI copy."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Clipped phrasing, vague 'Điều bạn viết'."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Light polish: 'bản đồ của bạn không đổi', en 'come back'. Fix adopted verbatim; no round 3."
+        }
+      ],
+      "contentSha256": "7396183f844a9f0ce195dd4c33c292c0b396cfdcd07e281455a6c00db677ba21",
+      "verdict": "PASS",
+      "round": 2,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-calc-age (B4)",
+      "vi": "A (số chủ đạo 11/22): giai đoạn 1 kéo đến hết tuổi {firstEnd} (36 − {root}). Số chủ đạo của bạn là {lifePath}; khi tính mốc tuổi, số này được rút về một chữ số ({lifePath} → {root}). B: giai đoạn 1 kéo đến hết tuổi {firstEnd} (36 − số chủ đạo {root}).",
+      "en": "A: stage 1 runs through age {firstEnd} (36 − {root}). Your life path number is {lifePath}; when working out age milestones, it is reduced to one digit ({lifePath} → {root}). B: stage 1 runs through age {firstEnd} (36 − your life path number {root}).",
+      "findings": [
+        {
+          "round": 1,
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Rule correct (36 − single-digit life path); fill numbers from the real value, not hardcoded 11/2. Done: template uses lifePath and root."
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": ""
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Method, own wording."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Minor order note; fix text kept the same order."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Reviewer: variant A acceptable as is (its fix is identical); variant B PASS."
+        }
+      ],
+      "contentSha256": "2766921adb0df5d7665dfe631eeabd2a95ec34bd184c7ea903d7325f77bd4e11",
+      "verdict": "PASS",
+      "round": 2,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "TG1-stages-name (B5)",
+      "vi": "Trong thần số học, bốn chặng này được gọi là “giai đoạn đỉnh cao” (pinnacle). Đây chỉ là tên của một quãng đời, không có nghĩa bạn đang ở lúc cao nhất.",
+      "en": "In numerology these four stages are called “pinnacles”. The name simply labels a stretch of life; it doesn't mean you are at your highest point.",
+      "findings": [
+        {
+          "round": 1,
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Standard term kept; disclaimer fixes the 'your peak' reading."
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Removes an implied high/low verdict."
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Generic term."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Calque 'Tên gọi chỉ một chặng đời'."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Repetition 'Tên gọi ... đặt tên'; fix adopted verbatim; no round 3."
+        }
+      ],
+      "contentSha256": "fecd268c2b0cd88d27140feaaf0011eff5b0490321cd27f697fb016f51bb845c",
+      "verdict": "PASS",
+      "round": 2,
+      "ownerSpotCheck": true
+    }
+  ],
+  "summary": {
+    "pass": 3,
+    "revise": 0,
+    "block": 0,
+    "unsure": 0
+  },
+  "notVerified": [
+    "No human specialist review.",
+    "B1 and B5 take the language reviewer's round-2 fix word for word; that fix was not sent for a third round.",
+    "Not checked on a phone."
+  ],
+  "ownerDecision": {
+    "status": "approved",
+    "date": "2026-12-01",
+    "note": "Owner 01/12/2026: \"Duyệt, làm tiếp\" after seeing the three final lines in the session."
+  }
+}
