@@ -8,6 +8,8 @@ Phần mã của W0 đã xong trong repo: website chỉ ghi “Android”, sơ �
 các nút “Đăng ký trước ra mắt” gửi sự kiện `waitlist_cta_click` sang Cloudflare Zaraz, và chức năng nhận đăng ký
 (`marketing-waitlist`) từ chối khi một địa chỉ mạng gửi quá **10 lần trong 1 giờ**.
 
+**Owner quyết 02/12/2026:** cho Google lập chỉ mục các trang chia sẻ (đã có trong sơ đồ trang, không trang nào `noindex`); đồng ý giới hạn 10 lần mỗi giờ cho mỗi địa chỉ mạng. Trang quyền riêng tư (vi, en) đã ghi thêm việc dùng mã băm địa chỉ mạng và cách rút email khỏi danh sách chờ.
+
 Form trên website **vẫn tắt** cho tới khi Owner làm đủ 6 bước dưới đây. Form chỉ tự bật khi có cả hai biến lúc đóng gói
 đúng (địa chỉ máy chủ Singapore và khóa Turnstile thật); thiếu một trong hai thì website vẫn hiện thông báo “chưa mở”.
 

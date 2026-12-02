@@ -22,7 +22,9 @@
   "supabase/tests/",
   "docs/release/WEB_WAITLIST_GO_LIVE_2026-12.vi.md",
   "docs/contracts/analytics-events.json",
-  "PLAN.md"
+  "PLAN.md",
+  "apps/web/src/content/legal/vi/privacy.md",
+  "apps/web/src/content/legal/en/privacy.md"
  ],
  "untouchedSurfaces": [
   "Legal pages under apps/web/src/content/legal belong to lane C.",
@@ -92,6 +94,11 @@
    "path": "docs/NILAZA_WEB_PRODUCTION_ROLLOUT.md",
    "sha256": "bb526ac30f1fd71ca78cb1c91c57a2d3862461095ba660d9b5aa844046b5476c",
    "reason": "Build-time variables and fail-closed behaviour."
+  },
+  {
+   "path": "apps/web/src/content/legal/vi/privacy.md",
+   "sha256": "7832546748d923de68edfa515620b84bc712b0d405bcbe5db62de17e974eb9e7",
+   "reason": "Privacy page waitlist section: add hashed IP limit and waitlist withdrawal (Owner decisions 02/12)."
   }
  ],
  "skillReview": [
@@ -122,8 +129,12 @@
   "unresolvedHighRisks": []
  },
  "workingTreeReview": {
-  "paths": [],
-  "note": "W0 code committed on claude/w0-web-form-readiness (412ced4); record and PLAN.md refreshed by the coordinator after review. No SQL run, no deploy, no secret set."
+  "paths": [
+   "docs/release/WEB_WAITLIST_GO_LIVE_2026-12.vi.md",
+   "apps/web/src/content/legal/vi/privacy.md",
+   "apps/web/src/content/legal/en/privacy.md"
+  ],
+  "note": "Owner decisions 02/12: share pages indexed, 10/hour limit approved; privacy pages (vi, en) describe the hashed IP limit and waitlist withdrawal by email."
  },
  "validationCommands": [
   "npm --prefix apps/web run build",
