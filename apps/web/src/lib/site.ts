@@ -8,14 +8,14 @@ export const isLocale = (value: string | undefined): value is Locale => locales.
 export const copy = {
   vi: {
     nav: { home: "Trang chủ", explore: "Tính năng", how: "Cách sử dụng", help: "Trợ giúp", safety: "An toàn & riêng tư", waitlist: "Tham gia danh sách chờ" },
-    footer: "Nilaza là người bạn đồng hành AI cho chiêm nghiệm và tự khám phá — không phải dịch vụ bói toán hay tư vấn chuyên môn.",
+    footer: "Nilaza là người bạn đồng hành AI cho chiêm nghiệm và tự khám phá — không phải dịch vụ bói toán hay tư vấn chuyên môn. © Magicpen Digital.",
     beta: "Đang hoàn thiện cho đợt thử nghiệm giới hạn",
     available: "Đã có trong bản thử nghiệm",
     planned: "Đang phát triển"
   },
   en: {
     nav: { home: "Home", explore: "Features", how: "How it works", help: "Help", safety: "Safety & privacy", waitlist: "Join the waitlist" },
-    footer: "Nilaza is an AI companion for reflection and self-discovery — not fortune-telling or professional advice.",
+    footer: "Nilaza is an AI companion for reflection and self-discovery — not fortune-telling or professional advice. © Magicpen Digital.",
     beta: "Being refined for a limited beta",
     available: "Available in the beta build",
     planned: "In development"
