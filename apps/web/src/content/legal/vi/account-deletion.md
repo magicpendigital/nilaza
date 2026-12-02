@@ -3,7 +3,7 @@ title: "Xóa tài khoản và dữ liệu"
 description: "Cách xóa tài khoản Nilaza, dữ liệu nào bị xóa và dữ liệu nào được giữ lại."
 locale: vi
 slug: account-deletion
-updatedAt: 2026-11-16
+updatedAt: 2026-12-02
 ---
 
 ## Xóa trong ứng dụng
@@ -35,7 +35,7 @@ Dữ liệu chỉ lưu trên điện thoại của bạn sẽ mất khi bạn g�
 
 - Kết quả của các lần bộ lọc an toàn can thiệp được giữ để thống kê chống lạm dụng, nhưng **phần mô tả có thể trích lời bạn bị xóa** và không còn gắn với tài khoản.
 - Một bản ghi yêu cầu xóa chỉ chứa mã băm (không có email hay tên) để việc xóa có thể tiếp tục nếu bị gián đoạn; bản ghi này tự xóa 90 ngày sau khi hoàn tất.
-- Nhật ký kỹ thuật các thông báo thanh toán đã nhận (mã sự kiện, loại sự kiện, thời điểm và mã người dùng ngẫu nhiên, không có email, tên hay giá) để không xử lý trùng một giao dịch; thời hạn lưu: **[CẦN OWNER QUYẾT: thời hạn lưu]**.
+- Nhật ký kỹ thuật các thông báo thanh toán đã nhận (mã sự kiện, loại sự kiện, thời điểm và mã người dùng ngẫu nhiên, không có email, tên hay giá) để không xử lý trùng một giao dịch; thời hạn lưu: 90 ngày, sau đó tự xóa.
 - Hồ sơ giao dịch do Google Play giữ theo chính sách của Google; Nilaza không xóa được phần này.
 
 Tài khoản của nhân viên vận hành Nilaza không tự xóa được bằng cách này; họ cần được gỡ quyền trước.

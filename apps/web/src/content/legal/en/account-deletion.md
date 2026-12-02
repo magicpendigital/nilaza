@@ -3,7 +3,7 @@ title: "Delete your account and data"
 description: "How to delete a Nilaza account, what is deleted and what is kept."
 locale: en
 slug: account-deletion
-updatedAt: 2026-11-16
+updatedAt: 2026-12-02
 ---
 
 ## Delete in the app
@@ -35,7 +35,7 @@ Data kept only on your phone is removed when you uninstall the app or clear its 
 
 - The outcome of safety-filter interventions is kept for abuse statistics, but **any description that may quote you is removed** and it is no longer linked to your account.
 - A deletion record holding only a hash (no email or name), so an interrupted deletion can resume; it is removed 90 days after completion.
-- A technical log of payment notifications received (event ID, event type, time and the random user ID, with no email, name or price) so the same transaction is not applied twice; retention: **[OWNER TO DECIDE: retention period]**.
+- A technical log of payment notifications received (event ID, event type, time and the random user ID, with no email, name or price) so the same transaction is not applied twice; retention: 90 days, then deleted automatically.
 - Transaction records kept by Google Play under Google's policies; Nilaza cannot delete these.
 
 Accounts of Nilaza operations staff cannot be deleted this way; their access must be removed first.

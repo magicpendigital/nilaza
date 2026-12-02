@@ -50,7 +50,7 @@ RevenueCat cũng ghi: chỉ cần khai "chia sẻ" khi bật tích hợp gửi d
   - Ngoài ứng dụng: trang `https://<tên miền website>/vi/account-deletion`. Owner điền đúng URL đã khai ở mục "Xóa tài khoản" của Play Console.
   - Khi xóa tài khoản, máy chủ xóa trạng thái gói trên Nilaza **và** gọi RevenueCat xóa hồ sơ khách hàng (code Lô 3). Điều kiện: Edge Function `account-delete` đã được deploy **với** bí mật `REVENUECAT_API_KEY`. Xem mục 5.
 - **Dữ liệu còn giữ sau khi xóa** (đã ghi trên trang xóa tài khoản):
-  - Nhật ký kỹ thuật thông báo thanh toán: mã sự kiện, loại, thời gian, mã người dùng ngẫu nhiên. Thời hạn lưu: **[CẦN OWNER QUYẾT]**.
+  - Nhật ký kỹ thuật thông báo thanh toán: mã sự kiện, loại, thời gian, mã người dùng ngẫu nhiên. Thời hạn lưu: **90 ngày** (Owner chốt 02/12/2026; máy chủ tự xóa bản ghi cũ hơn 90 ngày).
   - Bản ghi giao dịch do Google Play giữ.
 
 ### 2.4. Lời nhắn riêng Thần số học (thêm 25/11/2026, chỉ áp dụng khi bật tính năng)
@@ -118,8 +118,8 @@ Phần **Trạng thái** chỉ ghi điều đã thấy trong code hoặc trang w
    - Nếu chưa có khóa, xóa tài khoản vẫn chạy nhưng **không** xóa hồ sơ bên RevenueCat. Khi đó văn bản quyền riêng tư sẽ nói nhiều hơn thực tế.
    - Phải xong việc này **trước** khi mở bán.
 2. Điền các chỗ trống trong văn bản pháp lý:
-   - `[CẦN OWNER ĐIỀN: tên nhà phát triển hoặc pháp nhân bán gói]` trong Điều khoản (vi/en).
-   - `[CẦN OWNER QUYẾT: thời hạn lưu]` cho nhật ký thông báo thanh toán, trên trang Xóa tài khoản (vi/en).
+   - ~~Tên người bán trong Điều khoản (vi/en)~~: đã điền **Magicpen Digital** (Owner 02/12/2026).
+   - ~~Thời hạn lưu nhật ký thông báo thanh toán trên trang Xóa tài khoản (vi/en)~~: đã điền **90 ngày** (Owner 02/12/2026).
    - Danh sách quyền lợi Premium trong đoạn mô tả cửa hàng.
 3. **Nhờ người có chuyên môn pháp lý rà** Điều khoản, Quyền riêng tư và trang Xóa tài khoản trước khi phát hành. Agent không phải luật sư.
 4. Xác nhận RevenueCat chưa bật tích hợp gửi dữ liệu sang bên thứ ba (mục 2.2), và quyết có chọn mục đích "Analytics" hay không (mục 2.1).

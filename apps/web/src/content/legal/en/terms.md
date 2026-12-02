@@ -3,7 +3,7 @@ title: "Terms of use"
 description: "Nilaza is designed for entertainment, self-discovery, and personal reflection."
 locale: en
 slug: terms
-updatedAt: 2026-11-16
+updatedAt: 2026-12-02
 ---
 
 ## Not professional advice
@@ -26,7 +26,7 @@ Nilaza offers one Premium plan, paid monthly or yearly, bought in the Android ap
 - **Deleting your account does not cancel the plan:** if you delete your Nilaza account, the Google Play subscription keeps running until you cancel it in Google Play. See [Delete your account and data](/en/account-deletion).
 - **Benefits:** Premium benefits are what the app describes when you buy. AI features keep reasonable usage limits so the service stays stable. Tarot, Astrology, and AI content are prompts for reflection and do not guarantee any outcome.
 
-Seller shown on Google Play: **[OWNER TO FILL IN: developer or legal entity selling the plan]**. Questions about the plan: [magicpendigital@gmail.com](mailto:magicpendigital@gmail.com).
+Seller shown on Google Play: **Magicpen Digital**. Questions about the plan: [magicpendigital@gmail.com](mailto:magicpendigital@gmail.com).
 
 ## AI guides
 
