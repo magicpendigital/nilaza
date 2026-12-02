@@ -95,7 +95,7 @@
   "paths": [
    "docs/runbooks/INCIDENT_AND_SUPPORT.vi.md"
   ],
-  "note": "Runbook written by a Sonnet 5.5 sub-agent after the record-mode preflight passed; reviewed by the coordinator."
+  "note": "Owner decisions 02/12 applied: response times 24h/48h/7 working days, support mailbox, both shortcuts recorded, public-page label list."
  },
  "validationCommands": [
   "node scripts/feature-preflight.mjs --ci --base origin/main",

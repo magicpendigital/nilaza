@@ -1,18 +1,18 @@
 # Sự cố và hỗ trợ: ai làm gì khi có chuyện
 
-> Lô D6 (01/12/2026). Tài liệu cho Owner, viết bằng ngôn ngữ thường. Chưa có phần nào được diễn tập trên hệ thống thật: mục 11 ghi rõ cái gì đã kiểm chứng và cái gì chưa.
+> Lô D6 (01/12/2026; Owner chốt thời gian phản ứng, hộp thư hỗ trợ và hai đường tắt ngày 02/12/2026). Tài liệu cho Owner, viết bằng ngôn ngữ thường. Chưa có phần nào được diễn tập trên hệ thống thật: mục 11 ghi rõ cái gì đã kiểm chứng và cái gì chưa.
 > Chỗ ghi **[Owner điền: …]** là thông tin chỉ Owner biết. Tài liệu này không tự bịa ra.
 > Không ghi khóa, mật khẩu hay dữ liệu cá nhân của người dùng vào đây hoặc vào bản ghi sự cố.
 
 ## 1. Ba mức nghiêm trọng
 
-Thời gian phản ứng dưới đây là **đề xuất**. Owner chốt hoặc sửa ở mục 10.
+Thời gian phản ứng dưới đây **Owner đã chốt ngày 02/12/2026**.
 
-| Mức | Nghĩa là gì | Ví dụ ở Nilaza | Phản ứng (đề xuất) |
+| Mức | Nghĩa là gì | Ví dụ ở Nilaza | Phản ứng (Owner chốt) |
 |---|---|---|---|
-| **S1: Nghiêm trọng** | Có thể gây hại cho người dùng, mất tiền hoặc lộ dữ liệu. Hoặc cả app không dùng được. | AI trả lời sai nguy hiểm với người đang khủng hoảng. Chi phí AI tăng vọt trong vài giờ. Nghi ngờ lộ dữ liệu người dùng. Ai cũng không đăng nhập được. | Bắt đầu xử lý trong **1 giờ** kể từ lúc biết, kể cả cuối tuần. Làm ngay mục 2. |
-| **S2: Nặng** | Một tính năng chính hỏng hoặc chậm, nhiều người bị ảnh hưởng, nhưng không có hại hay mất tiền. | Tarot không ra kết quả. Oracle báo lỗi liên tục. Nhà cung cấp AI ngừng. Thông báo đẩy không gửi được. | Bắt đầu trong **4 giờ** (trong ngày). Tắt tính năng nếu chưa sửa được ngay. |
-| **S3: Nhẹ** | Lỗi nhỏ hoặc một vài người gặp, có cách khác để dùng. | Một câu chữ sai chính tả. Một người báo không xóa được nhật ký. Trang web hiện lệch trên một điện thoại. | Trong **2 ngày làm việc**. Ghi vào danh sách việc, không cần tắt gì. |
+| **S1: Nghiêm trọng** | Có thể gây hại cho người dùng, mất tiền hoặc lộ dữ liệu. Hoặc cả app không dùng được. | AI trả lời sai nguy hiểm với người đang khủng hoảng. Chi phí AI tăng vọt trong vài giờ. Nghi ngờ lộ dữ liệu người dùng. Ai cũng không đăng nhập được. | Bắt đầu xử lý trong **24 giờ** kể từ lúc biết, kể cả cuối tuần. Làm ngay mục 2; nếu có hại cho người dùng hoặc mất tiền thì tắt tính năng ngay khi biết, không chờ hết 24 giờ. |
+| **S2: Nặng** | Một tính năng chính hỏng hoặc chậm, nhiều người bị ảnh hưởng, nhưng không có hại hay mất tiền. | Tarot không ra kết quả. Oracle báo lỗi liên tục. Nhà cung cấp AI ngừng. Thông báo đẩy không gửi được. | Bắt đầu trong **48 giờ**. Tắt tính năng nếu chưa sửa được ngay. |
+| **S3: Nhẹ** | Lỗi nhỏ hoặc một vài người gặp, có cách khác để dùng. | Một câu chữ sai chính tả. Một người báo không xóa được nhật ký. Trang web hiện lệch trên một điện thoại. | Trong **7 ngày làm việc**. Ghi vào danh sách việc, không cần tắt gì. |
 
 Không chắc là mức nào thì chọn mức **cao hơn**, rồi hạ xuống sau.
 
@@ -83,14 +83,14 @@ Danh sách khớp với `supabase/functions/_shared/feature-switch.ts` và `apps
 
 ## 4. Tạm dừng form danh sách chờ trên web
 
-Form nằm ở website (`apps/web`) và gửi về hàm `marketing-waitlist` trên Supabase. **Không có công tắc trong Admin**, nên có hai cách, mỗi cách cần Owner duyệt.
+Form nằm ở website (`apps/web`) và gửi về hàm `marketing-waitlist` trên Supabase. **Không có công tắc trong Admin**, nên có hai cách, mỗi cách cần Owner duyệt. Owner đồng ý ghi hai cách này làm đường tắt chính thức (02/12/2026).
 
 | Cách | Làm gì | Người dùng thấy gì | Khi nào dùng |
 |---|---|---|---|
 | **A. Tắt ở máy chủ (nhanh)** | Owner xóa hoặc đổi bí mật `TURNSTILE_SECRET_KEY` của hàm trong Supabase. Hàm sẽ trả `waitlist_unavailable` (503) và **không thu email**. | Form báo lỗi, không lưu gì. Trang web vẫn mở. | Có spam, có người lạm dụng, hoặc nghi lộ dữ liệu. |
 | **B. Gỡ form khỏi website** | Owner bỏ biến `PUBLIC_WAITLIST_ENDPOINT` (hoặc khóa Turnstile công khai) khi đóng gói web rồi tải bản web mới lên. Form được thay bằng thông báo "Kết nối đăng ký đang được hoàn thiện." | Thông báo "Biểu mẫu hiện chưa sẵn sàng nhận email; bạn vui lòng quay lại sau." | Cần dừng lâu hơn, hoặc sửa nội dung form. |
 
-Sau khi dừng, kiểm tra bằng cách mở trang web ở cửa sổ ẩn danh và thử gửi (dùng email thử của Owner). Muốn mở lại thì làm ngược lại. Mã nguồn: `supabase/functions/marketing-waitlist/handler.ts` và `apps/web/src/lib/waitlistConfig.ts`. **Chưa thử các bước này** (mục 11). Việc luồng A web đang đổi giới hạn theo địa chỉ mạng, nên cách dừng có thể đổi: kiểm lại sau lô W0.
+Sau khi dừng, kiểm tra bằng cách mở trang web ở cửa sổ ẩn danh và thử gửi (dùng email thử của Owner). Muốn mở lại thì làm ngược lại. Mã nguồn: `supabase/functions/marketing-waitlist/handler.ts` và `apps/web/src/lib/waitlistConfig.ts`. **Chưa thử các bước này** (mục 11). Từ lô W0, hàm còn giới hạn **10 lần gửi mỗi giờ cho mỗi địa chỉ mạng** (Owner duyệt 02/12/2026; người vượt giới hạn nhận lỗi `rate_limited`, 429). Giới hạn này chặn bớt spam nhưng không thay hai cách dừng ở trên: cách A vẫn dừng hẳn việc thu email.
 
 ## 5. Supabase tạm dừng dự án (gói miễn phí)
 
@@ -131,15 +131,15 @@ Sau khi dừng, kiểm tra bằng cách mở trang web ở cửa sổ ẩn danh 
 
 Nguyên tắc: **nói ngắn, nói thật, không đổ lỗi, không hứa giờ xong nếu chưa chắc.** Không nhắc tới nguyên nhân kỹ thuật chi tiết và không nhắc ai bị ảnh hưởng theo tên.
 
-**Kênh có thể dùng:** [Owner điền: những kênh thật sự có, ví dụ dòng thông báo trong app, trang web, hộp thư trong app, email dịch vụ, trang mạng xã hội của Nilaza]. Chưa có kênh nào được xác nhận trong tài liệu này. Thông báo đẩy và email quảng cáo **không** dùng để báo sự cố cho đến khi luồng C xong phần đồng ý (xem mục 9). Email dịch vụ (ví dụ báo lỗi bảo mật) mới được gửi theo bản bổ sung 29/11.
+**Kênh có thể dùng:** hộp thư hỗ trợ **magicpendigital@gmail.com** (Owner xác nhận 02/12/2026). Các kênh khác (dòng thông báo trong app, trang web, mạng xã hội) chưa được xác nhận: [Owner điền khi có]. Thông báo đẩy và email quảng cáo **không** dùng để báo sự cố cho đến khi luồng C xong phần đồng ý (xem mục 9). Email dịch vụ (ví dụ báo lỗi bảo mật) mới được gửi theo bản bổ sung 29/11.
 
 **Mẫu thông báo ngắn (sự cố đang diễn ra):**
 
-> Nilaza đang gặp sự cố ở [tên tính năng]. Chúng tôi đã tạm dừng tính năng này để bảo vệ bạn. Dữ liệu và lượt dùng của bạn không bị mất. Chúng tôi sẽ cập nhật khi có tin mới. Nếu cần hỗ trợ, hãy liên hệ [Owner điền: hộp thư hỗ trợ].
+> Nilaza đang gặp sự cố ở [tên tính năng]. Chúng tôi đã tạm dừng tính năng này để bảo vệ bạn. Dữ liệu và lượt dùng của bạn không bị mất. Chúng tôi sẽ cập nhật khi có tin mới. Nếu cần hỗ trợ, hãy liên hệ magicpendigital@gmail.com.
 
 **Mẫu khi đã xong:**
 
-> [Tên tính năng] đã dùng lại bình thường từ [giờ ngày]. Xin lỗi vì sự bất tiện. Nếu bạn vẫn gặp lỗi, hãy cho chúng tôi biết qua [Owner điền: hộp thư hỗ trợ].
+> [Tên tính năng] đã dùng lại bình thường từ [giờ ngày]. Xin lỗi vì sự bất tiện. Nếu bạn vẫn gặp lỗi, hãy cho chúng tôi biết qua magicpendigital@gmail.com.
 
 **Nếu có khả năng lộ dữ liệu cá nhân:** dừng soạn thông báo chung. Ghi lại sự việc theo mục 8, rồi **hỏi luật sư của Owner** [Owner điền: luật sư hoặc người tư vấn] trước khi gửi thông báo cho người dùng hoặc cơ quan quản lý. Đây là việc Owner quyết, không phải việc agent tự làm.
 
@@ -174,11 +174,11 @@ Người xử lý:
 
 ## 9. Hỗ trợ: hộp thư và thời gian trả lời
 
-Mục này **chưa được Owner xác nhận**, nên toàn bộ thông tin dưới đây để trống.
+Owner xác nhận hộp thư hỗ trợ ngày 02/12/2026. Các ô còn lại chưa xác nhận nên để trống.
 
 | Mục | Nội dung |
 |---|---|
-| Hộp thư hỗ trợ chính thức | [Owner điền: địa chỉ, và xác nhận đây là hộp thư lâu dài]. Trang công khai [Xóa tài khoản và dữ liệu](../../apps/web/src/content/legal/vi/account-deletion.md) đang ghi một địa chỉ; kế hoạch ban đầu có nhắc phương án Cloudflare Email Routing (xem `docs/HANDOFF_CURRENT_STATE.vi.md`). Nếu đổi địa chỉ thì trang công khai phải đổi theo (việc luồng C). |
+| Hộp thư hỗ trợ chính thức | **magicpendigital@gmail.com** (Owner xác nhận 02/12/2026). Trùng với địa chỉ các trang công khai đang ghi. Nếu sau này đổi sang địa chỉ khác (ví dụ Cloudflare Email Routing, xem `docs/HANDOFF_CURRENT_STATE.vi.md`) thì phải sửa cả các trang công khai. |
 | Ai đọc hộp thư | [Owner điền: tên vai trò, không cần tên người] |
 | Giờ làm việc hỗ trợ | [Owner điền: ngày giờ] |
 | Trả lời lần đầu trong | [Owner điền: thời gian cam kết] |
@@ -247,8 +247,19 @@ Luồng C là chủ của các trang công khai (`apps/web/src/content/legal/`).
 3. **Người chỉ đăng ký danh sách chờ (chưa có tài khoản)** không có cách rút email: trang xóa tài khoản chỉ nói đăng ký danh sách chờ bị xóa **khi xóa tài khoản**. Trang riêng về danh sách chờ trên website cần ghi cách hủy.
 4. **Chính sách quyền riêng tư ghi "không tự đăng ký marketing từ tài khoản ứng dụng".** Bản bổ sung nói câu này sẽ phải sửa trước khi gửi bất kỳ email marketing nào tới người dùng app (và nay cần phản ánh mô hình Có/Không đã duyệt).
 5. **Cách xóa khi chỉ có email.** Trang hứa xử lý yêu cầu từ đúng email; chưa có quy trình nội bộ kiểm chứng để làm việc đó (10.3, bước 4).
-6. **Hộp thư hỗ trợ.** Trang công khai ghi một địa chỉ cụ thể; Owner chưa xác nhận đó là hộp thư chính thức (mục 9). Đổi địa chỉ nghĩa là phải sửa trang.
+6. ~~**Hộp thư hỗ trợ.**~~ Đã xong 02/12/2026: Owner xác nhận magicpendigital@gmail.com, trùng địa chỉ trên trang công khai.
 7. **Trạng thái "Xóa trong app".** Trang mô tả đường xóa trong app như đang dùng được, nhưng PLAN.md ghi giao diện đang tắt bằng cờ. Trang đã có câu "nếu chưa thấy mục này…", nên chỉ cần kiểm lúc bật cờ.
+
+### 10.6. Nhãn chờ Owner đang hiện trên trang công khai (rà 02/12/2026)
+
+Rà bằng tìm chữ trong `apps/web/src/content/legal/` (vi và en). Hai nhãn dưới đây đang hiện ra cho người đọc website:
+
+| Trang | Dòng | Nhãn đang hiện | Owner cần quyết |
+|---|---|---|---|
+| Xóa tài khoản và dữ liệu (`vi/account-deletion.md` và `en/account-deletion.md`, dòng 38) | Nhật ký kỹ thuật thông báo thanh toán | [CẦN OWNER QUYẾT: thời hạn lưu] / [OWNER TO DECIDE: retention period] | Giữ nhật ký này bao lâu (ví dụ 90 ngày, 1 năm). |
+| Điều khoản (`vi/terms.md` và `en/terms.md`, dòng 29) | Người bán hiển thị trên Google Play | [CẦN OWNER ĐIỀN: tên nhà phát triển hoặc pháp nhân bán gói] / [OWNER TO FILL IN: …] | Tên người bán đúng như trên Google Play Console. |
+
+Không còn nhãn "chờ duyệt" nào khác trong các trang công khai. Hộp thư trên các trang đã khớp hộp thư hỗ trợ Owner xác nhận. Mục 10.5 điểm 4 (câu "không tự đăng ký marketing") **chưa sửa** vì đang đúng với hiện trạng và chờ luật sư trả lời Q13; lô W0 bổ sung vào trang quyền riêng tư phần mã băm địa chỉ mạng và cách rút email khỏi danh sách chờ.
 
 ## 11. Đã kiểm chứng và chưa kiểm chứng
 
@@ -267,7 +278,7 @@ Luồng C là chủ của các trang công khai (`apps/web/src/content/legal/`).
 - Cách khôi phục dự án Supabase (mục 5) chưa diễn tập; giao diện nút Restore có thể khác.
 - Hành vi từng tính năng AI khi cả chuỗi model lỗi (chỉ đọc mã trò chuyện).
 - Cách xóa thủ công theo yêu cầu qua email.
-- Thời gian phản ứng ở mục 1 là đề xuất, chưa Owner duyệt.
-- Mọi ô **[Owner điền: …]** ở mục 7, 8, 9, 10.
+- Thời gian phản ứng ở mục 1 (24 giờ / 48 giờ / 7 ngày làm việc) Owner đã chốt 02/12/2026 nhưng chưa diễn tập.
+- Các ô **[Owner điền: …]** còn lại ở mục 7, 8, 9, 10.
 
 **Việc tiếp theo cho Owner:** điền các ô trống, rồi cho một phiên thử "15 phút đầu" trên Admin: tắt một công tắc ít quan trọng, đọc lại trạng thái, bật lại, và ghi thời gian thật.
