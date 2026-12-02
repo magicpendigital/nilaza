@@ -243,14 +243,16 @@ Vì trang công khai **không ghi hạn xử lý**, tài liệu này không đ�
 Luồng C là chủ của các trang công khai (`apps/web/src/content/legal/`). Phiên viết tài liệu này **không sửa** các trang. Những chỗ lệch hoặc thiếu:
 
 1. **Không có hạn xử lý ở trang công khai.** Trang xóa tài khoản và trang quyền riêng tư không ghi hạn cho yêu cầu xóa hay rút lại đồng ý, trong khi bản bổ sung 29/11 nêu 2 ngày làm việc cho rút lại đồng ý (chưa có nguyên văn, chưa luật sư xác nhận). Cần quyết định và ghi số ngày nếu muốn công bố.
-2. **Thời hạn lưu nhật ký thanh toán chưa chốt.** Trang xóa tài khoản còn dòng giữ chỗ **[CẦN OWNER QUYẾT: thời hạn lưu]** hiển thị ra công khai.
+2. ~~**Thời hạn lưu nhật ký thanh toán chưa chốt.**~~ Đã xong 02/12/2026: Owner chốt **90 ngày**, khớp lệnh tự xóa đã có trong `20261116090000_revenuecat_entitlements.sql`; trang xóa tài khoản (vi, en) đã ghi.
 3. **Người chỉ đăng ký danh sách chờ (chưa có tài khoản)** không có cách rút email: trang xóa tài khoản chỉ nói đăng ký danh sách chờ bị xóa **khi xóa tài khoản**. Trang riêng về danh sách chờ trên website cần ghi cách hủy.
 4. **Chính sách quyền riêng tư ghi "không tự đăng ký marketing từ tài khoản ứng dụng".** Bản bổ sung nói câu này sẽ phải sửa trước khi gửi bất kỳ email marketing nào tới người dùng app (và nay cần phản ánh mô hình Có/Không đã duyệt).
 5. **Cách xóa khi chỉ có email.** Trang hứa xử lý yêu cầu từ đúng email; chưa có quy trình nội bộ kiểm chứng để làm việc đó (10.3, bước 4).
 6. ~~**Hộp thư hỗ trợ.**~~ Đã xong 02/12/2026: Owner xác nhận magicpendigital@gmail.com, trùng địa chỉ trên trang công khai.
 7. **Trạng thái "Xóa trong app".** Trang mô tả đường xóa trong app như đang dùng được, nhưng PLAN.md ghi giao diện đang tắt bằng cờ. Trang đã có câu "nếu chưa thấy mục này…", nên chỉ cần kiểm lúc bật cờ.
 
-### 10.6. Nhãn chờ Owner đang hiện trên trang công khai (rà 02/12/2026)
+### 10.6. Nhãn chờ Owner đang hiện trên trang công khai (rà 02/12/2026) — **đã xử lý 02/12/2026**
+
+Owner quyết 02/12/2026: thời hạn lưu nhật ký thông báo thanh toán **90 ngày** (sau đó tự xóa); người bán hiển thị trên Google Play: **Magicpen Digital**. Cả hai nhãn dưới đây đã được thay trên trang vi và en; bảng giữ lại để đối chiếu. Tên người bán phải khớp đúng tên nhà phát triển trên Play Console.
 
 Rà bằng tìm chữ trong `apps/web/src/content/legal/` (vi và en). Hai nhãn dưới đây đang hiện ra cho người đọc website:
 

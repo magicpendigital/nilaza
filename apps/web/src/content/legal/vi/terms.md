@@ -3,7 +3,7 @@ title: "Điều khoản sử dụng"
 description: "Nilaza được thiết kế cho mục đích giải trí, tự khám phá và chiêm nghiệm cá nhân."
 locale: vi
 slug: terms
-updatedAt: 2026-11-16
+updatedAt: 2026-12-02
 ---
 
 ## Không phải tư vấn chuyên môn
@@ -26,7 +26,7 @@ Nilaza có một gói Premium, trả theo tháng hoặc theo năm, mua trong ứ
 - **Xóa tài khoản không tự hủy gói:** nếu bạn xóa tài khoản Nilaza, gói đăng ký trên Google Play vẫn chạy cho đến khi bạn tự hủy trong Google Play. Xem [Xóa tài khoản và dữ liệu](/vi/account-deletion).
 - **Quyền lợi:** quyền lợi Premium là những gì ứng dụng mô tả tại lúc mua. Các tính năng AI vẫn có giới hạn sử dụng hợp lý để giữ dịch vụ ổn định. Nội dung Tarot, Chiêm tinh và AI là gợi ý để chiêm nghiệm, không bảo đảm một kết quả nào.
 
-Người bán hiển thị trên Google Play: **[CẦN OWNER ĐIỀN: tên nhà phát triển hoặc pháp nhân bán gói]**. Câu hỏi về gói: [magicpendigital@gmail.com](mailto:magicpendigital@gmail.com).
+Người bán hiển thị trên Google Play: **Magicpen Digital**. Câu hỏi về gói: [magicpendigital@gmail.com](mailto:magicpendigital@gmail.com).
 
 ## Người dẫn đường AI
 

@@ -1,0 +1,136 @@
+{
+ "schemaVersion": 1,
+ "taskId": "legal-placeholders-fill-2026-12-02",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane C public legal pages: fill the two Owner placeholders (copy only, no layout change).",
+ "goal": "Replace the two public placeholder labels with the Owner decisions of 02/12/2026: payment notification log kept 90 days; seller shown on Google Play is Magicpen Digital.",
+ "successCriteria": [
+  "No [CẦN OWNER …] / [OWNER TO …] label left in apps/web/src/content/legal (vi, en).",
+  "90 days matches the existing purge in supabase/migrations/20261116090000_revenuecat_entitlements.sql (received_at < now() - 90 days).",
+  "INCIDENT_AND_SUPPORT 10.6 and the Play data-safety doc record the decisions."
+ ],
+ "writeScope": [
+  "apps/web/src/content/legal/vi/account-deletion.md",
+  "apps/web/src/content/legal/en/account-deletion.md",
+  "apps/web/src/content/legal/vi/terms.md",
+  "apps/web/src/content/legal/en/terms.md",
+  "docs/runbooks/INCIDENT_AND_SUPPORT.vi.md",
+  "docs/release/PLAY_DATA_SAFETY_BILLING_2026-11-16.vi.md",
+  "apps/admin/workflow-catalog.js",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "No code, layout, setting or data change; markdown copy only.",
+  "Privacy sentence about marketing stays for the lawyer (Q13).",
+  ".claude/ stays local."
+ ],
+ "impact": {
+  "entryPoint": "Public web pages /vi|en/account-deletion and /vi|en/terms.",
+  "dataWrite": "No data written; markdown copy only.",
+  "backendContract": "None; 90 days already enforced by the revenuecat webhook purge.",
+  "adminVisibility": "Not shown in Admin; public web pages only.",
+  "privacySafety": "States the real retention period; removes visible placeholder labels before store review.",
+  "observability": "No events or logs added or changed.",
+  "rollback": "Revert the commit."
+ },
+ "canonicalContracts": [
+  "apps/web/src/content/legal/vi/account-deletion.md",
+  "apps/web/src/content/legal/en/account-deletion.md",
+  "apps/web/src/content/legal/vi/terms.md",
+  "apps/web/src/content/legal/en/terms.md"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "apps/web/src/content/legal/vi/account-deletion.md",
+   "sha256": "69939eafa363163655d7b3b7ef0276066e9924d5812fbc95da4a17180a781644",
+   "reason": "Page with the placeholder."
+  },
+  {
+   "path": "apps/web/src/content/legal/en/account-deletion.md",
+   "sha256": "c9aa0d2e57359be05c22e2708c39ee7238a3be29c4cec18598f379240b65d0a6",
+   "reason": "Page with the placeholder."
+  },
+  {
+   "path": "apps/web/src/content/legal/vi/terms.md",
+   "sha256": "a7d0558dff255be2c756626d18751a34c0b4c506931ed9f30a81c5c0bd55d4f1",
+   "reason": "Page with the placeholder."
+  },
+  {
+   "path": "apps/web/src/content/legal/en/terms.md",
+   "sha256": "dd4c49aa036bac43459012df9a6276a34a2319be280928fbf811f3f254d9397f",
+   "reason": "Page with the placeholder."
+  },
+  {
+   "path": "supabase/migrations/20261116090000_revenuecat_entitlements.sql",
+   "sha256": "6b6c768f0dd255c3bee54f108164ec888a175c60d1d6998734423ddabad212df",
+   "reason": "Existing 90-day purge of payment notification log."
+  },
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record prepared before the edit; copy-only change, no UI layout (no design gate needed: markdown legal content)."
+  },
+  {
+   "name": "nilaza-brand-experience",
+   "decision": "verified-current",
+   "evidence": "Public legal copy: only two factual values replace placeholder labels; tone and Help/legal style unchanged; npm run validate:brand to be run."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No package; vendor behaviour to be cited from official docs with access date when the lot starts."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Not applicable.",
+  "sensitiveData": "No personal data; seller name is a public business name given by the Owner.",
+  "secretsLogging": "No secret read or set by an agent.",
+  "externalInput": "No new user or network input.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "No migration, deploy or release.",
+  "stopCondition": "Stop if the lot needs a path outside writeScope.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   "apps/web/src/content/legal/vi/account-deletion.md",
+   "apps/web/src/content/legal/en/account-deletion.md",
+   "apps/web/src/content/legal/vi/terms.md",
+   "apps/web/src/content/legal/en/terms.md",
+   "docs/runbooks/INCIDENT_AND_SUPPORT.vi.md",
+   "docs/release/PLAY_DATA_SAFETY_BILLING_2026-11-16.vi.md"
+  ],
+  "note": "Owner decisions 02/12 applied: 90-day retention and seller Magicpen Digital on vi/en pages; runbook 10.5/10.6 and Play data-safety doc updated."
+ },
+ "validationCommands": [
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Mở trang /vi/account-deletion và /vi/terms trên bản web build: không còn nhãn [CẦN OWNER …]; thấy “90 ngày” và “Magicpen Digital”.",
+ "residualRisk": "Low: copy only. Seller name must match the Play Console developer name exactly; Owner confirms.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "Owner decisions 02/12/2026 in chat: retention 90 days, seller Magicpen Digital. Needs Owner approval to merge into main."
+}
