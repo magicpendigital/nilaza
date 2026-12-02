@@ -97,12 +97,10 @@
  },
  "workingTreeReview": {
   "paths": [
-   ".github/workflows/db-backup.yml",
-   "scripts/backup-supabase-db.mjs",
-   "scripts/backup-supabase-db.test.mjs",
-   "docs/runbooks/DB_BACKUP_RESTORE.vi.md"
+   "docs/runbooks/DB_BACKUP_RESTORE.vi.md",
+   ".github/workflows/db-backup.yml"
   ],
-  "note": "Workflow, script, tests and runbook written by an Opus 5.5 sub-agent after the record-mode preflight passed; reviewed by the coordinator. Vendor details (Session pooler, dashboard menu names) not yet cited from official docs: listed as not verified in the runbook."
+  "note": "Owner decisions 02/12 recorded: GitHub artifact destination until repo goes private; key kept in Owner Google Drive folder Nilaza/Nilaza DB Backup Key."
  },
  "validationCommands": [
   "node --test scripts/backup-supabase-db.test.mjs",

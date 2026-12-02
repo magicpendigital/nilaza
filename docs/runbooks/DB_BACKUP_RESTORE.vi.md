@@ -20,7 +20,7 @@ Cập nhật 01/12/2026. Tài liệu cho Owner. Phần kỹ thuật nằm ở `s
 - **Khi có người dùng thật:** đổi sang **mỗi ngày** (theo phần E5 của đề xuất 29/11). Việc này là một thay đổi nhỏ trong mã, cần một PR và Owner duyệt như mọi PR khác.
 - **Mã hóa:** bản sao lưu được mã hóa ngay trên máy chạy của GitHub, trước khi ghi ra đĩa (AES-256-GCM, cùng cách đã diễn tập ở `scripts/rehearse-encrypted-recovery.mjs`). Bản chưa mã hóa không bao giờ được lưu hay tải lên. Nhật ký chạy chỉ hiện **tên tệp, dung lượng và mã kiểm tra (SHA-256)**, không hiện chuỗi kết nối, khóa hay dữ liệu.
 
-## 2. Bản sao lưu nằm ở đâu — Owner cần quyết
+## 2. Bản sao lưu nằm ở đâu — Owner đã quyết 02/12/2026
 
 Bài thử khôi phục tháng 10 cất khóa trên **Google Drive** của Owner. Tải tự động từ GitHub lên Google Drive cá nhân cần một tài khoản dịch vụ hoặc mã đăng nhập dài hạn của Owner lưu trong GitHub — rắc rối hơn và rủi ro hơn, nên **lô này chưa làm**.
 
@@ -32,7 +32,9 @@ Owner cần biết:
 - Bản sao lưu nằm ở GitHub, tức **ngoài Supabase** — đúng yêu cầu "để ở nơi khác".
 - Nếu GitHub xóa hay khóa tài khoản thì mất cả bản sao lưu. 35 ngày là ngắn.
 
-**Lựa chọn cho Owner (chọn một):**
+**Quyết định của Owner (02/12/2026):** chọn phương án 1, giữ bản sao lưu trên GitHub. Owner sẽ chuyển repo sang riêng tư khi dự án chính thức vận hành và chạy truyền thông; khi đó tệp đã mã hóa không còn tải công khai được. Khóa mã hóa cất trong **Google Drive của Owner**, trong một thư mục riêng `Nilaza DB Backup Key` đặt bên trong thư mục `Nilaza` chứa dữ liệu dự án (xem 3a).
+
+**Các lựa chọn đã cân nhắc:**
 
 1. **Giữ phương án tạm** đến mốc 100 người dùng. Không tốn thêm gì.
 2. **Thêm một nơi cất riêng tư** (ví dụ một kho lưu trữ đối tượng kiểu Cloudflare R2 hay Backblaze B2, hoặc Google Drive qua công cụ đồng bộ). Cần Owner tạo tài khoản và đặt thêm một bí mật; tôi sẽ thêm bước tải lên trong một lô sau.
@@ -53,7 +55,7 @@ Phương án tạm (mục 2) **không cần** bí mật thứ ba. Nếu Owner ch
 
 1. Mở cửa sổ dòng lệnh trong thư mục repo trên máy của Owner.
 2. Chạy: `node scripts/backup-supabase-db.mjs keygen --out <đường-dẫn-tới-tệp-khóa>` — ví dụ một tệp trong thư mục riêng tư của Owner, **không** đặt trong thư mục repo. Lệnh ghi khóa vào tệp và **không in khóa ra màn hình**; lệnh từ chối ghi đè nếu tệp đã có.
-3. Cất khóa ở **hai nơi tách biệt**, giống cách đã làm với khóa recovery tháng 10/2026: trình quản lý mật khẩu của Owner, và một bản sao riêng tư (ví dụ thư mục Recovery trên Drive, quyền chỉ Owner).
+3. Cất khóa theo quyết định của Owner (02/12/2026): trên Google Drive, mở thư mục `Nilaza` chứa dữ liệu dự án, tạo thư mục con `Nilaza DB Backup Key`, tải tệp khóa lên đó. Kiểm tra thư mục **không chia sẻ** cho ai (quyền chỉ Owner). Nên giữ thêm một bản trong trình quản lý mật khẩu, vì mất khóa là mất mọi bản sao lưu. Owner tự tải lên: AI không có quyền ghi vào Drive và không đọc khóa. Sau khi tải lên, xóa tệp khóa khỏi máy nếu máy dùng chung.
 4. **Mất khóa là mất mọi bản sao lưu** — không ai mở được, kể cả GitHub hay Supabase.
 
 ### 3b. Lấy chuỗi kết nối Supabase

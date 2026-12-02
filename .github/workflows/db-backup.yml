@@ -2,8 +2,8 @@ name: DB backup
 
 # Lot D1a: weekly encrypted backup of the Supabase Postgres database.
 # Runbook: docs/runbooks/DB_BACKUP_RESTORE.vi.md
-# Destination (interim, Owner decision pending): an encrypted GitHub Actions artifact kept 35 days.
-# The repository is public, so the encrypted file can be downloaded by signed-in GitHub users;
+# Destination (Owner decision 2026-12-02): an encrypted GitHub Actions artifact kept 35 days, until the repo goes private.
+# The repository is public for now, so the encrypted file can be downloaded by signed-in GitHub users;
 # only the Owner-held key can open it. Logs show file size and checksum only.
 
 on:
