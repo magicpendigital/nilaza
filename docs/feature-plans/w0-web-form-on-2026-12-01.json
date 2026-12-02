@@ -24,7 +24,8 @@
   "docs/contracts/analytics-events.json",
   "PLAN.md",
   "apps/web/src/content/legal/vi/privacy.md",
-  "apps/web/src/content/legal/en/privacy.md"
+  "apps/web/src/content/legal/en/privacy.md",
+  "apps/admin/workflow-catalog.js"
  ],
  "untouchedSurfaces": [
   "Legal pages under apps/web/src/content/legal belong to lane C.",
@@ -99,6 +100,11 @@
    "path": "apps/web/src/content/legal/vi/privacy.md",
    "sha256": "7832546748d923de68edfa515620b84bc712b0d405bcbe5db62de17e974eb9e7",
    "reason": "Privacy page waitlist section: add hashed IP limit and waitlist withdrawal (Owner decisions 02/12)."
+  },
+  {
+   "path": "apps/admin/workflow-catalog.js",
+   "sha256": "183d122e0f850c931384747253511dc9cbe8422e5e76ba89dc4e4829b6a17826",
+   "reason": "CI fix: refresh the App.tsx source digest left stale by TG2a (PR #124). TG2a diff does not touch the Face Reading card the catalog cites."
   }
  ],
  "skillReview": [
@@ -132,9 +138,10 @@
   "paths": [
    "docs/release/WEB_WAITLIST_GO_LIVE_2026-12.vi.md",
    "apps/web/src/content/legal/vi/privacy.md",
-   "apps/web/src/content/legal/en/privacy.md"
+   "apps/web/src/content/legal/en/privacy.md",
+   "apps/admin/workflow-catalog.js"
   ],
-  "note": "Owner decisions 02/12: share pages indexed, 10/hour limit approved; privacy pages (vi, en) describe the hashed IP limit and waitlist withdrawal by email."
+  "note": "Owner decisions 02/12 recorded; privacy pages updated; CI fix refreshes the stale App.tsx digest in the Admin workflow catalog (pre-existing since PR #124)."
  },
  "validationCommands": [
   "npm --prefix apps/web run build",
