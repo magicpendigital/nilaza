@@ -62,7 +62,7 @@
   },
   {
    "path": "apps/web/src/content/legal/vi/privacy.md",
-   "sha256": "3d0acbddb914be49a6d2fdf16eeae6220f279ed760da4d2f80374c5198cef29a",
+   "sha256": "7832546748d923de68edfa515620b84bc712b0d405bcbe5db62de17e974eb9e7",
    "reason": "Current privacy text, line 21 marketing sentence."
   },
   {
@@ -110,7 +110,7 @@
  },
  "workingTreeReview": {
   "paths": [],
-  "note": "No edit made yet for this lot."
+  "note": "Q13 drafts written 01/12 and revised after a four-reviewer round (language, safety, sources, Fable data design); review record docs/content-reviews/q13-legal-drafts-2026-12.json. Documents only; round 2 pending before the lawyer handoff."
  },
  "validationCommands": [
   "node scripts/feature-preflight.mjs --ci --base origin/main",
@@ -122,5 +122,5 @@
   "databaseWrite": false,
   "productionRelease": false
  },
- "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: planned, not started. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main."
+ "note": "databaseWrite and productionRelease are false because agents only write migration and function files; applying SQL, deploying functions and uploading the web build are separate Owner-approved steps listed in the lane plan calendar (the migration ledger is still blocked_pending_reconciliation). Prepared in Stage 0 (01/12/2026) under the Owner-approved three-lane plan. Status: implemented 01/12 on its own branch. Before the first edit of this lot, refresh sourceReview hashes and rerun the record-mode preflight; the lot still needs its own Owner approval to merge into main."
 }

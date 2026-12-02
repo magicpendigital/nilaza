@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "batchId": "q13-legal-drafts-2026-12",
+  "feature": "Q13 lawyer question packet, privacy policy draft (vi/en) and consent/events/admin-access data design.",
+  "dataFiles": [
+    "docs/legal/LAWYER_QUESTION_PACKET.vi.md",
+    "docs/legal/PRIVACY_DRAFT_2026-12.vi.md",
+    "docs/legal/PRIVACY_DRAFT_2026-12.en.md",
+    "docs/legal/CONSENT_EVENTS_DATA_DESIGN.vi.md"
+  ],
+  "reviewedAt": "2026-12-01",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (this session, Sonnet sub-agent); revisions by a Sonnet sub-agent from the merged decisions",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "data-design review",
+      "engine": "claude-subagent (Fable 5.2, effort medium)"
+    }
+  ],
+  "panelNote": "Internal documents, not user-facing yet. No BLOCK. All round-1 fixes applied; round 2 (recheck by the raising reviewers plus Language) not run yet and must pass before the packet goes to the lawyer and before any block is published. Legal citations checked only on a third-party transcription (luatvietnam.vn), not the official gazette; Luật 91/2025 Điều 9, Nghị định 91/2020 details and penalty amounts unchecked. AI review is not legal advice.",
+  "status": "draft",
+  "counts": {
+    "PASS": 0,
+    "REVISE": 14,
+    "BLOCK": 0
+  },
+  "items": [
+    {
+      "id": "Q13-PACKET-facts",
+      "file": "docs/legal/LAWYER_QUESTION_PACKET.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "language": "REVISE",
+        "safety": "REVISE",
+        "sources": "REVISE"
+      },
+      "note": "Terms G6; 1.3 adds model providers, Vercel, email sender placeholder; 1.4 states design is not built, adds safety_events via is_admin() and direct DB access.",
+      "contentSha256": "b4e014b2ea1ee59525dba1b4a5c74c862c545fcc72df791c8dea0d0b059e3106",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Q13-PACKET-qa",
+      "file": "docs/legal/LAWYER_QUESTION_PACKET.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "language": "REVISE",
+        "safety": "PASS",
+        "sources": "REVISE"
+      },
+      "note": "Language context adopted; withdrawal rule recited as Điều 5 khoản 2 (respond 2 working days, act 15 days).",
+      "contentSha256": "b4e014b2ea1ee59525dba1b4a5c74c862c545fcc72df791c8dea0d0b059e3106",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Q13-PACKET-qb",
+      "file": "docs/legal/LAWYER_QUESTION_PACKET.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "language": "REVISE",
+        "safety": "REVISE",
+        "sources": "REVISE"
+      },
+      "note": "Split into three sentences; cites điểm l khoản 1 Điều 4; install id no longer 'ẩn danh'; property list matches analytics contract; added (b1) diary/chat under điểm c and (b2) pre-login events.",
+      "contentSha256": "b4e014b2ea1ee59525dba1b4a5c74c862c545fcc72df791c8dea0d0b059e3106",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Q13-PACKET-qc",
+      "file": "docs/legal/LAWYER_QUESTION_PACKET.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "language": "REVISE",
+        "safety": "PASS",
+        "sources": "PASS"
+      },
+      "note": "Language wording; added sub-questions on splitting purposes, re-ask after No, blocking until a choice.",
+      "contentSha256": "b4e014b2ea1ee59525dba1b4a5c74c862c545fcc72df791c8dea0d0b059e3106",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Q13-PACKET-consent-wording",
+      "file": "docs/legal/LAWYER_QUESTION_PACKET.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "language": "REVISE",
+        "safety": "REVISE"
+      },
+      "note": "Title now says promotional email; vi+en; buttons per Language (wording owner); payment receipts removed (Nilaza sends none). Safety's button wording not adopted: Language decides wording.",
+      "contentSha256": "b4e014b2ea1ee59525dba1b4a5c74c862c545fcc72df791c8dea0d0b059e3106",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Q13-PACKET-citations",
+      "file": "docs/legal/LAWYER_QUESTION_PACKET.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "sources": "REVISE"
+      },
+      "note": "Table corrected (Điều 5 khoản 2 row, Điều 6 khoản 2-3, Điều 4 points, Nghị định 392/2026 unread). Supplement fix listed as follow-up.",
+      "contentSha256": "b4e014b2ea1ee59525dba1b4a5c74c862c545fcc72df791c8dea0d0b059e3106",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Q13-PRIV-1",
+      "file": "docs/legal/PRIVACY_DRAFT_2026-12.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "language": "REVISE",
+        "safety": "PASS",
+        "sources": "PASS"
+      },
+      "note": "Language wording; en in step.",
+      "contentSha256": "88a6ffc98b9638aa07aab6c300866da225d637ea0955c1faff1b845e46b6003d",
+      "ownerSpotCheck": false,
+      "alsoFile": "docs/legal/PRIVACY_DRAFT_2026-12.en.md",
+      "contentSha256En": "adcdb13adff982a7a1e2a492c6b3cbbb88b8d4dfab90ca7239082679814d8abe"
+    },
+    {
+      "id": "Q13-PRIV-2",
+      "file": "docs/legal/PRIVACY_DRAFT_2026-12.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "language": "REVISE",
+        "safety": "REVISE",
+        "sources": "REVISE"
+      },
+      "note": "Unsubscribe timing left as Owner choice after verification; re-ask held for lawyer (c)(2); receipts removed; [QC] note pending 91/2020 original.",
+      "contentSha256": "88a6ffc98b9638aa07aab6c300866da225d637ea0955c1faff1b845e46b6003d",
+      "ownerSpotCheck": false,
+      "alsoFile": "docs/legal/PRIVACY_DRAFT_2026-12.en.md",
+      "contentSha256En": "adcdb13adff982a7a1e2a492c6b3cbbb88b8d4dfab90ca7239082679814d8abe"
+    },
+    {
+      "id": "Q13-PRIV-3",
+      "file": "docs/legal/PRIVACY_DRAFT_2026-12.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "language": "REVISE",
+        "safety": "REVISE",
+        "sources": "PASS"
+      },
+      "note": "Inbox wording; offers-in-inbox choice left for Owner before publication.",
+      "contentSha256": "88a6ffc98b9638aa07aab6c300866da225d637ea0955c1faff1b845e46b6003d",
+      "ownerSpotCheck": false,
+      "alsoFile": "docs/legal/PRIVACY_DRAFT_2026-12.en.md",
+      "contentSha256En": "adcdb13adff982a7a1e2a492c6b3cbbb88b8d4dfab90ca7239082679814d8abe"
+    },
+    {
+      "id": "Q13-PRIV-4",
+      "file": "docs/legal/PRIVACY_DRAFT_2026-12.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "language": "REVISE",
+        "safety": "PASS",
+        "sources": "REVISE"
+      },
+      "note": "'chỉ được thêm, không có chức năng sửa' until the trigger exists.",
+      "contentSha256": "88a6ffc98b9638aa07aab6c300866da225d637ea0955c1faff1b845e46b6003d",
+      "ownerSpotCheck": false,
+      "alsoFile": "docs/legal/PRIVACY_DRAFT_2026-12.en.md",
+      "contentSha256En": "adcdb13adff982a7a1e2a492c6b3cbbb88b8d4dfab90ca7239082679814d8abe"
+    },
+    {
+      "id": "Q13-PRIV-5",
+      "file": "docs/legal/PRIVACY_DRAFT_2026-12.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "language": "REVISE",
+        "safety": "REVISE",
+        "sources": "REVISE"
+      },
+      "note": "Random install ID; purposes split, reminders only with consent; property list per contract; deletion sentence gated on open question 3.",
+      "contentSha256": "88a6ffc98b9638aa07aab6c300866da225d637ea0955c1faff1b845e46b6003d",
+      "ownerSpotCheck": false,
+      "alsoFile": "docs/legal/PRIVACY_DRAFT_2026-12.en.md",
+      "contentSha256En": "adcdb13adff982a7a1e2a492c6b3cbbb88b8d4dfab90ca7239082679814d8abe"
+    },
+    {
+      "id": "Q13-PRIV-6",
+      "file": "docs/legal/PRIVACY_DRAFT_2026-12.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "language": "REVISE",
+        "safety": "REVISE",
+        "sources": "REVISE"
+      },
+      "note": "Publication gate added; safety-report exception; direct DB access line; hash described as pseudonymous; abuse made concrete.",
+      "contentSha256": "88a6ffc98b9638aa07aab6c300866da225d637ea0955c1faff1b845e46b6003d",
+      "ownerSpotCheck": true,
+      "alsoFile": "docs/legal/PRIVACY_DRAFT_2026-12.en.md",
+      "contentSha256En": "adcdb13adff982a7a1e2a492c6b3cbbb88b8d4dfab90ca7239082679814d8abe"
+    },
+    {
+      "id": "Q13-PRIV-7",
+      "file": "docs/legal/PRIVACY_DRAFT_2026-12.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "language": "PASS",
+        "safety": "PASS",
+        "sources": "REVISE"
+      },
+      "note": "Separated from the AI usage log item on the live deletion page.",
+      "contentSha256": "88a6ffc98b9638aa07aab6c300866da225d637ea0955c1faff1b845e46b6003d",
+      "ownerSpotCheck": false,
+      "alsoFile": "docs/legal/PRIVACY_DRAFT_2026-12.en.md",
+      "contentSha256En": "adcdb13adff982a7a1e2a492c6b3cbbb88b8d4dfab90ca7239082679814d8abe"
+    },
+    {
+      "id": "Q13-DESIGN",
+      "file": "docs/legal/CONSENT_EVENTS_DATA_DESIGN.vi.md",
+      "verdict": "REVISE",
+      "round": 1,
+      "fixApplied": true,
+      "roundOneResults": {
+        "data-design (Fable)": "REVISE: yes after fixes (1 P0, 11 P1)"
+      },
+      "note": "P0-1 and all P1 written into the design with a tracking table (section 10); P2 in section 11; lawyer-dependent changes in section 12. Design only, no SQL run.",
+      "contentSha256": "8370b24e95ad0c3b98336b9d172a6952299cfb199157b0b14a88b0c344040b78",
+      "ownerSpotCheck": false
+    }
+  ],
+  "followUps": [
+    "Fix the Điều 6 → Điều 5 khoản 2 slip in docs/proposals/GROWTH_READINESS_SUPPLEMENT_2026-11-29.vi.md H3.",
+    "Change 'anonymous install id' to 'random install id' in docs/contracts/analytics-events.json.",
+    "Round-2 review before sending to the lawyer."
+  ]
+}
