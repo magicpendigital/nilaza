@@ -296,7 +296,7 @@
     n("access_gate", t("Công tắc + duyệt nội dung + Premium", "Switch + content review + Premium"), "gate", 1, 0, t("Đọc công tắc kiểu nghiêm (thiếu dòng hoặc lỗi = tắt): 503 feature_paused. Nội dung numerology-blocks chưa duyệt (review khác approved hoặc chưa có người duyệt): 503 content_not_approved. Không phải Premium: 403 premium_required. Không tốn lượt.", "Strict switch read (missing row or error = off): 503 feature_paused. Numerology blocks not approved (review not approved or no reviewer): 503 content_not_approved. Not Premium: 403 premium_required. No attempt is used."), [nm[1], nm[2], nm[4]],
       [p("userId", "UserId", "request_guard.userId", t("Tài khoản", "Account"))],
       [o("userId", "UserId", "attempt_claim.userId", t("Chỉ khi được phép", "Only when allowed"))]),
-    n("attempt_claim", t("Giữ lượt trong ngày", "Daily attempt claim"), "gate", 2, 0, t("usage_events numerology_message_attempted bằng JWT của chính người dùng: 1 lời nhắn đã giao + tối đa 3 lần thử mỗi ngày giờ Việt Nam; hết lượt: 429 daily_limit_reached kèm nextMessageAt.", "usage_events numerology_message_attempted with the caller's own JWT: 1 delivered message + at most 3 attempts per Vietnam day; otherwise 429 daily_limit_reached with nextMessageAt."), [nm[3]],
+    n("attempt_claim", t("Giữ lượt trong ngày", "Daily attempt claim"), "gate", 2, 0, t("usage_events numerology_message_attempted, đếm và ghi trong một lệnh nguyên tử nilaza_claim_daily_attempt (service role, khóa theo tài khoản): 1 lời nhắn đã giao + tối đa 3 lần thử mỗi ngày giờ Việt Nam; hết lượt: 429 daily_limit_reached kèm nextMessageAt; lệnh lỗi: 503 usage_check_unavailable.", "usage_events numerology_message_attempted, counted and recorded in one atomic service-role RPC nilaza_claim_daily_attempt (per-account lock): 1 delivered message + at most 3 attempts per Vietnam day; otherwise 429 daily_limit_reached with nextMessageAt; RPC failure: 503 usage_check_unavailable."), [nm[3]],
       [p("userId", "UserId", "access_gate.userId", t("Tài khoản", "Account"))],
       [o("userId", "UserId", "block_resolve.userId", t("Đã ghi một lần thử", "One attempt recorded"))]),
     n("block_resolve", t("Kiểm yêu cầu + lấy khối nội dung", "Request check + block lookup"), "context", 3, 0, t("Đọc thân có giới hạn rồi kiểm hợp đồng chặt: version 1, chỉ khóa cho phép, con số đúng dạng, tối đa 16 mã khối không lặp (sai: 400, lần thử đã tính). Chữ của từng khối lấy từ numerology-blocks.json theo ngôn ngữ; không có họ tên, ngày sinh hay tuổi.", "Bounded body read, then a strict contract: version 1, allowed keys only, well-formed numbers, at most 16 distinct block ids (otherwise 400, attempt counted). Each block's text comes from numerology-blocks.json in the chosen language; no name, birth date or age."), [nm[1], nm[4], nm[7]],
@@ -343,7 +343,7 @@
     n("access_gate", t("Công tắc + duyệt nội dung + Premium", "Switch + content review + Premium"), "gate", 1, 0, t("Đọc công tắc kiểu nghiêm (thiếu dòng hoặc lỗi = tắt): 503 feature_paused. numerology-blocks hoặc numerology-report chưa duyệt (chưa approved hoặc chưa có người duyệt): 503 content_not_approved. Không phải Premium: 403 premium_required. Không tốn lượt.", "Strict switch read (missing row or error = off): 503 feature_paused. numerology-blocks or numerology-report not approved (not approved or no reviewer): 503 content_not_approved. Not Premium: 403 premium_required. No attempt is used."), [nrp[1], nrp[2], nrp[4]],
       [p("userId", "UserId", "request_guard.userId", t("Tài khoản", "Account"))],
       [o("userId", "UserId", "attempt_claim.userId", t("Chỉ khi được phép", "Only when allowed"))]),
-    n("attempt_claim", t("Giữ lượt trong ngày", "Daily attempt claim"), "gate", 2, 0, t("usage_events numerology_report_attempted bằng JWT của chính người dùng: 1 báo cáo đã giao + 2 lần lỗi mỗi ngày giờ Việt Nam; hết lượt: 429 daily_limit_reached kèm nextReportAt.", "usage_events numerology_report_attempted with the caller's own JWT: 1 delivered report + 2 failed attempts per Vietnam day; otherwise 429 daily_limit_reached with nextReportAt."), [nrp[3]],
+    n("attempt_claim", t("Giữ lượt trong ngày", "Daily attempt claim"), "gate", 2, 0, t("usage_events numerology_report_attempted, đếm và ghi trong một lệnh nguyên tử nilaza_claim_daily_attempt (service role, khóa theo tài khoản): 1 báo cáo đã giao + 2 lần lỗi mỗi ngày giờ Việt Nam; hết lượt: 429 daily_limit_reached kèm nextReportAt; lệnh lỗi: 503 usage_check_unavailable.", "usage_events numerology_report_attempted, counted and recorded in one atomic service-role RPC nilaza_claim_daily_attempt (per-account lock): 1 delivered report + 2 failed attempts per Vietnam day; otherwise 429 daily_limit_reached with nextReportAt; RPC failure: 503 usage_check_unavailable."), [nrp[3]],
       [p("userId", "UserId", "access_gate.userId", t("Tài khoản", "Account"))],
       [o("userId", "UserId", "section_resolve.userId", t("Đã ghi một lần thử", "One attempt recorded"))]),
     n("section_resolve", t("Kiểm yêu cầu + dựng các phần", "Request check + section build"), "context", 3, 0, t("Đọc thân có giới hạn rồi kiểm hợp đồng chặt: version 1, chỉ khóa cho phép, con số đúng dạng, chữ số 1–9 tăng dần, mũi tên phải suy ra đúng từ chữ số, mã khối phải đúng bộ mà các con số dẫn tới (sai: 400, lần thử đã tính). Chữ của từng khối lấy từ numerology-blocks.json; không có họ tên, ngày sinh, tuổi hay số lần đếm chữ.", "Bounded body read, then a strict contract: version 1, allowed keys only, well-formed numbers, digits 1-9 ascending, arrows must follow from the digits, block ids must be exactly the set the numbers lead to (otherwise 400, attempt counted). Each block's text comes from numerology-blocks.json; no name, birth date, age or letter counts."), [nrp[1], nrp[4], nrp[7]],
@@ -633,7 +633,7 @@
   },
   {
     "path": "supabase/functions/ai-numerology-message/index.ts",
-    "sha256": "e66d9d11438aa696d30af4b0ec4f022ecb6f53961f2d4fec517f9b118c1fcf5a"
+    "sha256": "317655bf23c1eaf25d605d5703dd60c52c58f0b200310720c8ee11454d4c46dc"
   },
   {
     "path": "supabase/functions/ai-numerology-message/handler.ts",
@@ -645,7 +645,7 @@
   },
   {
     "path": "supabase/functions/_shared/daily-attempts.ts",
-    "sha256": "1f9473c14d8b165750f0a12f06466f7a2517127c00a5f7b4e10dd265fbccef7d"
+    "sha256": "e6528b0f86db2401b8ae2c3515453285b0c861c0b0987e38acc9c896171c5971"
   },
   {
     "path": "supabase/functions/_shared/numerology-blocks.ts",
@@ -661,7 +661,7 @@
   },
   {
     "path": "supabase/functions/ai-numerology-report/index.ts",
-    "sha256": "2b60a9c099475b8d9c8d6b5925b52e886c521925b1455824c3ed9f4a570455e8"
+    "sha256": "af2c56ea0b91ac633b2f48441539fe3056e78ee9c650bf6ee1027cf87d16e674"
   },
   {
     "path": "supabase/functions/ai-numerology-report/handler.ts",

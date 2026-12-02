@@ -1,5 +1,5 @@
 import { assert, assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
-import { claimDeliveredAttempt } from "../_shared/daily-attempts.ts";
+import { claimDeliveredAttempt, type DailyAttemptClaimArgs } from "../_shared/daily-attempts.ts";
 import { localCanonicalPrompt } from "../_shared/global-prompt.ts";
 import { defaultModelRoutes } from "../_shared/model-router.ts";
 import {
@@ -209,49 +209,39 @@ Deno.test("a router exception is 503 service_unavailable", async () => {
   assertEquals((await response.json()).error, "service_unavailable");
 });
 
-// claimDeliveredAttempt (daily-attempts.ts): an in-memory usage_events table with the query shape the helper uses.
-function usageStore(rows: Array<{ event_name: string; created_at: string }>, failures: { count?: boolean; insert?: boolean } = {}) {
+// claimDeliveredAttempt (daily-attempts.ts): an in-memory stand-in for the atomic RPC nilaza_claim_daily_attempt over a
+// usage_events array (the SQL itself is covered by supabase/tests/daily_attempt_claim_test.sql).
+function usageRpc(rows: Array<{ event_name: string; created_at: string }>, failures: { down?: boolean } = {}) {
   return {
     rows,
-    from(_table: string) {
-      const filters: Record<string, string> = {};
-      let since = "";
-      const query = {
-        select: () => query,
-        eq: (column: string, value: string) => { filters[column] = value; return query; },
-        gte: (_column: string, value: string) => {
-          since = value;
-          if (failures.count) return Promise.resolve({ count: null, error: { message: "down" } });
-          const count = rows.filter((row) => row.event_name === filters.event_name && row.created_at >= since).length;
-          return Promise.resolve({ count, error: null });
-        },
-        insert: (row: { event_name: string }) => {
-          if (failures.insert) return Promise.resolve({ error: { message: "down" } });
-          rows.push({ event_name: row.event_name, created_at: NOON_VN });
-          return Promise.resolve({ error: null });
-        }
-      };
-      return query;
+    rpc: (args: DailyAttemptClaimArgs) => {
+      if (failures.down) return Promise.reject(new Error("down"));
+      const count = (event: string) => rows.filter((row) => row.event_name === event && row.created_at >= args.p_day_start).length;
+      if (args.p_delivered_event && count(args.p_delivered_event) >= (args.p_delivered_limit ?? 0)) return Promise.resolve({ status: "limit_reached", reason: "delivered" });
+      const attempts = count(args.p_event_name);
+      if (attempts >= args.p_limit) return Promise.resolve({ status: "limit_reached", reason: "attempts", limit: args.p_limit, remaining: 0 });
+      rows.push({ event_name: args.p_event_name, created_at: NOON_VN });
+      return Promise.resolve({ status: "allowed", attemptNumber: attempts + 1, limit: args.p_limit, remaining: args.p_limit - attempts - 1 });
     }
   };
 }
 const claimInput = { userId: USER, feature: FEATURE, deliveredEvent: DELIVERED_EVENT, attemptEvent: ATTEMPT_EVENT, deliveredLimit: 1, attemptLimit: 3, now: new Date(NOON_VN) };
 
 Deno.test("claimDeliveredAttempt: one delivered message per Vietnam day, then two failed attempts at most", async () => {
-  const store = usageStore([]);
-  assertEquals(await claimDeliveredAttempt(store as never, claimInput), { result: "allowed" });
-  assertEquals(await claimDeliveredAttempt(store as never, claimInput), { result: "allowed" });
-  assertEquals(await claimDeliveredAttempt(store as never, claimInput), { result: "allowed" });
-  assertEquals(await claimDeliveredAttempt(store as never, claimInput), { result: "limit_reached", reason: "attempts" });
+  const store = usageRpc([]);
+  assertEquals(await claimDeliveredAttempt(null, claimInput, store), { result: "allowed" });
+  assertEquals(await claimDeliveredAttempt(null, claimInput, store), { result: "allowed" });
+  assertEquals(await claimDeliveredAttempt(null, claimInput, store), { result: "allowed" });
+  assertEquals(await claimDeliveredAttempt(null, claimInput, store), { result: "limit_reached", reason: "attempts" });
   assertEquals(store.rows.filter((row) => row.event_name === ATTEMPT_EVENT).length, 3);
 
-  const delivered = usageStore([{ event_name: DELIVERED_EVENT, created_at: "2026-11-25T01:00:00.000Z" }]);
-  assertEquals(await claimDeliveredAttempt(delivered as never, claimInput), { result: "limit_reached", reason: "delivered" });
+  const delivered = usageRpc([{ event_name: DELIVERED_EVENT, created_at: "2026-11-25T01:00:00.000Z" }]);
+  assertEquals(await claimDeliveredAttempt(null, claimInput, delivered), { result: "limit_reached", reason: "delivered" });
   assertEquals(delivered.rows.length, 1);
   // Yesterday's delivered message (before 00:00 Vietnam time = 17:00 UTC) does not count today.
-  const yesterday = usageStore([{ event_name: DELIVERED_EVENT, created_at: "2026-11-24T16:59:00.000Z" }]);
-  assertEquals(await claimDeliveredAttempt(yesterday as never, claimInput), { result: "allowed" });
+  const yesterday = usageRpc([{ event_name: DELIVERED_EVENT, created_at: "2026-11-24T16:59:00.000Z" }]);
+  assertEquals(await claimDeliveredAttempt(null, claimInput, yesterday), { result: "allowed" });
 
-  assertEquals(await claimDeliveredAttempt(usageStore([], { count: true }) as never, claimInput), { result: "unavailable" });
-  assertEquals(await claimDeliveredAttempt(usageStore([], { insert: true }) as never, claimInput), { result: "unavailable" });
+  // The claim service unreachable (or the SQL not applied yet) refuses the call.
+  assertEquals(await claimDeliveredAttempt(null, claimInput, usageRpc([], { down: true })), { result: "unavailable" });
 });

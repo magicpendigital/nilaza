@@ -9,10 +9,12 @@ import { numerologyMessageDailyLimits } from "../_shared/account-tier-policy.ts"
 import { PREMIUM_ENTITLEMENTS, resolveServerTier } from "../_shared/premium-entitlement.ts";
 import { ATTEMPT_EVENT, createNumerologyMessageHandler, DELIVERED_EVENT, FEATURE } from "./handler.ts";
 
-// Bản đồ số "Lời nhắn riêng" (Owner approval 2026-11-25). Every read and write runs with the caller's own client (user
-// JWT) under RLS: the switch, the prompt, the subscription rows, usage_events (attempt and delivered counts) and
-// safety_events. No service-role key is used and no model campaign applies to this feature. The switch row is seeded
-// enabled=false, so the function answers 503 feature_paused until the Owner turns it on in Admin.
+// Bản đồ số "Lời nhắn riêng" (Owner approval 2026-11-25). Reads and writes run with the caller's own client (user JWT)
+// under RLS: the switch, the prompt, the subscription rows, the delivered usage_events row and safety_events. The one
+// exception is the daily attempt claim (D3, 2026-12-01): claimDeliveredAttempt counts and records the attempt through
+// the atomic service-role RPC nilaza_claim_daily_attempt, for the user id verified from the JWT. No model campaign
+// applies to this feature. The switch row is seeded enabled=false, so the function answers 503 feature_paused until
+// the Owner turns it on in Admin.
 const handler = createNumerologyMessageHandler(req => {
   const url = Deno.env.get("SUPABASE_URL"), anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   if (!url || !anonKey) return null;

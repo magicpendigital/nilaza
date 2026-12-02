@@ -1,19 +1,5 @@
 import { localDayStart } from "./account-tier-policy.ts";
 
-// Minimal slice of the Supabase client used here, so tests can pass a fake.
-type AttemptStore = {
-  from: (table: string) => {
-    select: (columns: string, options: { count: "exact"; head: true }) => {
-      eq: (column: string, value: string) => {
-        eq: (column: string, value: string) => {
-          gte: (column: string, value: string) => PromiseLike<{ count: number | null; error: unknown }>;
-        };
-      };
-    };
-    insert: (row: Record<string, unknown>) => PromiseLike<{ error: unknown }>;
-  };
-};
-
 export type DailyAttemptResult = "allowed" | "limit_reached" | "unavailable";
 
 /**
@@ -27,58 +13,134 @@ export type DailyAttemptResult = "allowed" | "limit_reached" | "unavailable";
  */
 export const TAROT_LOCK_POLICY = Object.freeze({ dailySpreadSoftCap: 3, clarifiersPerReading: 1, claimStaleSeconds: 180 });
 
+/** Named arguments of public.nilaza_claim_daily_attempt (migration 20261201090000_daily_attempt_claim.sql). */
+export type DailyAttemptClaimArgs = {
+  p_user_id: string;
+  p_event_name: string;
+  p_feature: string;
+  p_limit: number;
+  p_day_start: string;
+  p_delivered_event?: string;
+  p_delivered_limit?: number;
+};
+
+/** Test seams. By default the claim RPC is called over REST with the function's service key. */
+export type DailyAttemptDeps = {
+  /** Runs the claim and resolves with the RPC's JSON body; throws on any transport or HTTP failure. */
+  rpc?: (args: DailyAttemptClaimArgs) => Promise<unknown>;
+  env?: { get?: (name: string) => string | undefined };
+  fetch?: typeof fetch;
+};
+
+export const DAILY_ATTEMPT_CLAIM_TIMEOUT_MS = 5_000;
+const RPC_PATH = "rest/v1/rpc/nilaza_claim_daily_attempt";
+
+function restBase(get: (key: string) => string | undefined): { url: URL; key: string } | null {
+  const base = get("SUPABASE_URL"), key = get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!base || !key) return null;
+  try {
+    const url = new URL(base);
+    if (url.username || url.password || url.search || url.hash || url.pathname !== "/"
+      || url.protocol !== "https:" && !(url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname))) return null;
+    return { url, key };
+  } catch {
+    return null;
+  }
+}
+
+/** POST /rest/v1/rpc/nilaza_claim_daily_attempt with the service key (same request shape as feature-config.ts). */
+async function restRpc(args: DailyAttemptClaimArgs, deps: DailyAttemptDeps): Promise<unknown> {
+  const get = (key: string) => deps.env?.get ? deps.env.get(key) : typeof Deno === "undefined" ? undefined : Deno.env.get(key);
+  const target = restBase(get);
+  if (!target) throw new Error("daily_attempt_claim_not_configured");
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), DAILY_ATTEMPT_CLAIM_TIMEOUT_MS);
+  try {
+    const response = await (deps.fetch ?? fetch)(new URL(RPC_PATH, target.url), {
+      method: "POST", redirect: "error", signal: controller.signal,
+      headers: { apikey: target.key, Authorization: `Bearer ${target.key}`, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(args)
+    });
+    if (!response.ok) {
+      await response.body?.cancel().catch(() => undefined);
+      throw new Error(`daily_attempt_claim_http_${response.status}`);
+    }
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+type ClaimOutcome = { result: "allowed" } | { result: "limit_reached"; reason: "delivered" | "attempts" };
+
+const isCount = (value: unknown) => typeof value === "number" && Number.isInteger(value) && value >= 0;
+
+/** The RPC body to a result; anything else is unexpected and refuses the call. */
+function parseClaim(body: unknown, deliveredExpected: boolean): ClaimOutcome | null {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+  const value = body as Record<string, unknown>;
+  if (value.status === "allowed") {
+    return isCount(value.attemptNumber) && (value.attemptNumber as number) >= 1 && isCount(value.limit) && isCount(value.remaining)
+      ? { result: "allowed" }
+      : null;
+  }
+  if (value.status === "limit_reached") {
+    if (value.reason === "attempts") return { result: "limit_reached", reason: "attempts" };
+    if (value.reason === "delivered" && deliveredExpected) return { result: "limit_reached", reason: "delivered" };
+  }
+  return null;
+}
+
+async function claim(args: DailyAttemptClaimArgs, deps: DailyAttemptDeps): Promise<ClaimOutcome | null> {
+  try {
+    const body = await (deps.rpc ? deps.rpc(args) : restRpc(args, deps));
+    const outcome = parseClaim(body, args.p_delivered_event !== undefined);
+    if (!outcome) console.warn("daily attempt claim returned an unexpected body; refusing the call");
+    return outcome;
+  } catch {
+    // Never log the key, the user id or the raw error (it may echo request details).
+    console.warn("daily attempt claim unavailable; refusing the call");
+    return null;
+  }
+}
+
 /**
- * Counts this account's attempts for one feature since local midnight and, when under the limit,
- * records one more before any model work (Owner decision 2026-11-10: 3 per day for Daily Insight and
- * the legacy Astrology preview). A failed count or insert refuses the call, so cost stays bounded.
- * Two simultaneous requests can both pass the count; at most one extra call results.
+ * Counts this account's attempts for one event since local midnight (UTC+7) and, when under the limit, records one
+ * more before any model work (Owner decision 2026-11-10: 3 per day for Daily Insight and the legacy Astrology
+ * preview). D3 (2026-12-01): the count and the insert run in one service-role RPC under a per-(account, event)
+ * advisory lock, so simultaneous requests can never pass the limit together. Any failure (missing RPC or key, HTTP
+ * error, timeout, unexpected body) refuses the call as "unavailable"; there is no count-then-insert fallback.
+ * The first parameter (the caller's Supabase client) is kept for call-site compatibility and is not used.
  */
 export async function claimDailyAttempt(
-  supabase: AttemptStore,
-  input: { userId: string; eventName: string; feature: string; limit: number; now?: Date }
+  _supabase: unknown,
+  input: { userId: string; eventName: string; feature: string; limit: number; now?: Date },
+  deps: DailyAttemptDeps = {}
 ): Promise<DailyAttemptResult> {
   const now = input.now ?? new Date();
-  try {
-    const { count, error } = await supabase.from("usage_events")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", input.userId)
-      .eq("event_name", input.eventName)
-      .gte("created_at", localDayStart(now).toISOString());
-    if (error || count === null) return "unavailable";
-    if (count >= input.limit) return "limit_reached";
-    const { error: insertError } = await supabase.from("usage_events").insert({
-      user_id: input.userId,
-      event_name: input.eventName,
-      feature: input.feature,
-      metadata: { attemptNumber: count + 1, limit: input.limit }
-    });
-    return insertError ? "unavailable" : "allowed";
-  } catch {
-    return "unavailable";
-  }
+  const outcome = await claim({
+    p_user_id: input.userId, p_event_name: input.eventName, p_feature: input.feature, p_limit: input.limit,
+    p_day_start: localDayStart(now).toISOString()
+  }, deps);
+  return outcome ? outcome.result : "unavailable";
 }
 
 /**
  * Numerology private message (Owner 2026-11-25): one delivered message per account per Vietnam day, plus a capped number
  * of failed attempts. A delivered message today ("delivered") refuses first; otherwise the attempt is claimed as in
- * claimDailyAttempt (attemptLimit = delivered + failed allowance). A failed count or insert refuses the call.
+ * claimDailyAttempt (attemptLimit = delivered + failed allowance). Both checks and the insert run in the same atomic
+ * RPC; any failure refuses the call.
  */
 export async function claimDeliveredAttempt(
-  supabase: AttemptStore,
-  input: { userId: string; feature: string; deliveredEvent: string; attemptEvent: string; deliveredLimit: number; attemptLimit: number; now?: Date }
+  _supabase: unknown,
+  input: { userId: string; feature: string; deliveredEvent: string; attemptEvent: string; deliveredLimit: number; attemptLimit: number; now?: Date },
+  deps: DailyAttemptDeps = {}
 ): Promise<{ result: DailyAttemptResult; reason?: "delivered" | "attempts" }> {
   const now = input.now ?? new Date();
-  try {
-    const { count, error } = await supabase.from("usage_events")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", input.userId)
-      .eq("event_name", input.deliveredEvent)
-      .gte("created_at", localDayStart(now).toISOString());
-    if (error || count === null) return { result: "unavailable" };
-    if (count >= input.deliveredLimit) return { result: "limit_reached", reason: "delivered" };
-  } catch {
-    return { result: "unavailable" };
-  }
-  const result = await claimDailyAttempt(supabase, { userId: input.userId, eventName: input.attemptEvent, feature: input.feature, limit: input.attemptLimit, now });
-  return result === "limit_reached" ? { result, reason: "attempts" } : { result };
+  const outcome = await claim({
+    p_user_id: input.userId, p_event_name: input.attemptEvent, p_feature: input.feature, p_limit: input.attemptLimit,
+    p_day_start: localDayStart(now).toISOString(), p_delivered_event: input.deliveredEvent, p_delivered_limit: input.deliveredLimit
+  }, deps);
+  if (!outcome) return { result: "unavailable" };
+  return outcome.result === "limit_reached" ? { result: "limit_reached", reason: outcome.reason } : { result: "allowed" };
 }
