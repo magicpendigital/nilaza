@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "taskId": "web-content-fixes-2026-12-02",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane A public web copy: safety page 115, waitlist help refresh, footer seller name (copy only, no layout change).",
+ "goal": "Fix the content problems found in the 02/12 website review: no 115 on the Safety page, stale waitlist help text, internal jargon, missing seller name in the footer.",
+ "successCriteria": [
+  "Safety page (vi, en) names 115 and states Nilaza is not an emergency service.",
+  "Waitlist help (vi, en) no longer describes the form as not yet ready, explains the few-second verification, and drops the words contact and suppression.",
+  "Footer shows the seller name Magicpen Digital in both languages.",
+  "validate:public-content, validate:brand and web:build pass; help corpus regenerated."
+ ],
+ "writeScope": [
+  "apps/web/src/content/legal/vi/safety.md",
+  "apps/web/src/content/legal/en/safety.md",
+  "apps/web/src/content/help/vi/beta-waitlist.md",
+  "apps/web/src/content/help/en/beta-waitlist.md",
+  "apps/web/src/lib/site.ts",
+  "packages/content/generated/public-help-corpus/corpus.jsonl",
+  "packages/content/generated/public-help-corpus/manifest.json",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Website layout and components (.astro and .css files)",
+  "Mobile app screens and strings",
+  "Edge Functions and SQL migrations",
+  "Cloudflare Pages deployment (needs a separate Owner approval)"
+ ],
+ "impact": {
+  "entryPoint": "Public web pages /vi|en/safety and /vi|en/help/beta-waitlist, and the footer shown on every web page.",
+  "dataWrite": "No data written; markdown and one string table only.",
+  "backendContract": "None; help corpus file is regenerated from the markdown by the repo script.",
+  "adminVisibility": "Not shown in Admin; public web pages only.",
+  "privacySafety": "Adds the 115 emergency number and states Nilaza is not an emergency service; no new personal data.",
+  "observability": "No events or counters change.",
+  "rollback": "Revert the commit and redeploy the web build.",
+  "surfacesUntouched": "Layout, mobile app, backend."
+ },
+ "canonicalContracts": [
+  "apps/web/src/content/legal/vi/safety.md",
+  "apps/web/src/content/legal/en/safety.md",
+  "apps/web/src/content/help/vi/beta-waitlist.md",
+  "apps/web/src/content/help/en/beta-waitlist.md",
+  "apps/web/src/lib/site.ts"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "apps/web/src/content/legal/vi/safety.md",
+   "sha256": "07df3fa1ae85809695687873d278e9755a7a459d91f9ad7a38d2746aa8c5131c",
+   "reason": "Safety page copy (vi)."
+  },
+  {
+   "path": "apps/web/src/content/help/vi/beta-waitlist.md",
+   "sha256": "b05fe3dedc1a52d1bccef95ae1bb494c1670e4467198c48de63d9eae8576723e",
+   "reason": "Waitlist help copy (vi)."
+  },
+  {
+   "path": "apps/web/src/lib/site.ts",
+   "sha256": "5ab552c5f65420fdd05873b840c83bdf3f8470a01ded8375e58a78fbd0950805",
+   "reason": "Footer string table."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Copy-only lot; record written after the first edit (process slip, disclosed in the handoff); no layout change so no design gate."
+  },
+  {
+   "name": "nilaza-brand-experience",
+   "decision": "verified-current",
+   "evidence": "Public web copy only; tone unchanged; npm run validate:brand passes."
+  },
+  {
+   "name": "nilaza-content-review",
+   "decision": "updated",
+   "evidence": "Independent Safety and Language reviewers run on 02/12: Safety S2 and S3 PASS, S1 REVISE (adding that Nilaza does not monitor in real time was NOT adopted: the AI chat does respond in real time and monitoring facts are unverified; Owner to decide); Language revisions P1-P4 adopted, P5 PASS. Owner spot check required for the crisis wording."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No package or vendor claim; 115 is the Vietnamese medical emergency number already named in the product rules."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Not applicable.",
+  "sensitiveData": "No personal data; Magicpen Digital is the public seller name already on the Terms page.",
+  "secretsLogging": "No secret read or set.",
+  "externalInput": "No new user or network input.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "No migration, deploy or release in this lot; the live website changes only after a separate Owner-approved wrangler deploy.",
+  "stopCondition": "Stop if the lot needs a path outside writeScope.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   "apps/web/src/content/legal/vi/safety.md",
+   "apps/web/src/content/legal/en/safety.md",
+   "apps/web/src/content/help/vi/beta-waitlist.md",
+   "apps/web/src/content/help/en/beta-waitlist.md",
+   "apps/web/src/lib/site.ts",
+   "packages/content/generated/public-help-corpus/corpus.jsonl",
+   "packages/content/generated/public-help-corpus/manifest.json",
+   "PLAN.md"
+  ],
+  "note": "Edits were made before this record was written (process slip). All listed paths are copy or regenerated corpus; reviewed by independent Safety and Language reviewers before commit."
+ },
+ "validationCommands": [
+  "npm run validate:public-content",
+  "npm run validate:brand",
+  "npm run web:build",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Sau khi Owner duyệt đưa web lên: mở /vi/safety thấy số 115; /vi/help/beta-waitlist không còn chữ contact hay suppression; chân trang có © Magicpen Digital.",
+ "residualRisk": "Crisis wording is AI-reviewed only; Owner should read it. Whether Nilaza may state that it does not monitor messages is unresolved. Live site not updated until a separate deploy. Items A4 (single CTA label), A7 (badge repetition) and all UI items B1-B8 are not in this lot.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "Content lot from the 02/12/2026 website review, Owner approved 'Làm lô nội dung'."
+}

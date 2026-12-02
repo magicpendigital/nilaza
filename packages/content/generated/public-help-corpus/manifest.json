@@ -1,6 +1,6 @@
 {
   "schema_version": "nilaza.public-help-corpus.v1",
-  "content_updated_at": "2026-11-28",
+  "content_updated_at": "2026-12-02",
   "audience": "public",
   "allowed_source_roots": [
     "apps/web/src/content/help",
@@ -34,7 +34,7 @@
     "vi": 12
   },
   "document_count": 24,
-  "chunk_count": 90,
+  "chunk_count": 89,
   "documents": [
     {
       "document_id": "help:en:account-notifications",
@@ -66,10 +66,10 @@
       "locale": "en",
       "slug": "beta-waitlist",
       "title": "Join Nilaza before launch",
-      "updated_at": "2026-10-11",
+      "updated_at": "2026-12-02",
       "public_url_path": "/en/help/beta-waitlist",
       "source_path": "apps/web/src/content/help/en/beta-waitlist.md",
-      "checksum_sha256": "b75f3b77c1fda9b8a147e460083785881f9e574ae1a2046c669699b8bba79380",
+      "checksum_sha256": "282b08281b00c8e363c9503dd7d57ec66e3f44efb1574cce55a4cbd667c13fad",
       "chunk_count": 4
     },
     {
@@ -162,10 +162,10 @@
       "locale": "vi",
       "slug": "beta-waitlist",
       "title": "Đăng ký trước ra mắt Nilaza",
-      "updated_at": "2026-10-11",
+      "updated_at": "2026-12-02",
       "public_url_path": "/vi/help/beta-waitlist",
       "source_path": "apps/web/src/content/help/vi/beta-waitlist.md",
-      "checksum_sha256": "99e03396b0869e71647ff2caf32ec59a076496569eca8cc197d3f6a7f90d12b2",
+      "checksum_sha256": "b05fe3dedc1a52d1bccef95ae1bb494c1670e4467198c48de63d9eae8576723e",
       "chunk_count": 4
     },
     {
@@ -234,10 +234,10 @@
       "locale": "en",
       "slug": "account-deletion",
       "title": "Delete your account and data",
-      "updated_at": "2026-11-16",
+      "updated_at": "2026-12-02",
       "public_url_path": "/en/account-deletion",
       "source_path": "apps/web/src/content/legal/en/account-deletion.md",
-      "checksum_sha256": "e3912d15e9cd4653fc0f51943d48e553481f63de83b25c18102e3a431a4def38",
+      "checksum_sha256": "c9aa0d2e57359be05c22e2708c39ee7238a3be29c4cec18598f379240b65d0a6",
       "chunk_count": 5
     },
     {
@@ -246,10 +246,10 @@
       "locale": "en",
       "slug": "privacy",
       "title": "Privacy",
-      "updated_at": "2026-11-28",
+      "updated_at": "2026-12-02",
       "public_url_path": "/en/privacy",
       "source_path": "apps/web/src/content/legal/en/privacy.md",
-      "checksum_sha256": "9ba7d268cdf444269fc1fd7b64e212f0cf9f501842b0010266b873ad50b4feef",
+      "checksum_sha256": "2955e1f8186f6df37a9d37880d5879754245e077e03177af518722f32586a756",
       "chunk_count": 7
     },
     {
@@ -258,10 +258,10 @@
       "locale": "en",
       "slug": "safety",
       "title": "Safety principles",
-      "updated_at": "2026-09-10",
+      "updated_at": "2026-12-02",
       "public_url_path": "/en/safety",
       "source_path": "apps/web/src/content/legal/en/safety.md",
-      "checksum_sha256": "0721f0ee5a312e35eaddc04732bd42d52e000c6e4fca9f37999ca35c8a3cc427",
+      "checksum_sha256": "328e283cf7a03cbd10c5199ee02bf2a1d9d8b8260baf3da342b39396c62c916e",
       "chunk_count": 4
     },
     {
@@ -270,10 +270,10 @@
       "locale": "en",
       "slug": "terms",
       "title": "Terms of use",
-      "updated_at": "2026-11-16",
+      "updated_at": "2026-12-02",
       "public_url_path": "/en/terms",
       "source_path": "apps/web/src/content/legal/en/terms.md",
-      "checksum_sha256": "23316867e1d83cab51f3117e4129424a178f07b161fbe4deebb20248526a3754",
+      "checksum_sha256": "dd4c49aa036bac43459012df9a6276a34a2319be280928fbf811f3f254d9397f",
       "chunk_count": 6
     },
     {
@@ -282,10 +282,10 @@
       "locale": "vi",
       "slug": "account-deletion",
       "title": "Xóa tài khoản và dữ liệu",
-      "updated_at": "2026-11-16",
+      "updated_at": "2026-12-02",
       "public_url_path": "/vi/account-deletion",
       "source_path": "apps/web/src/content/legal/vi/account-deletion.md",
-      "checksum_sha256": "ad5750360649845a626a31ada731775e6b07b131af634733333d712116a89aaa",
+      "checksum_sha256": "69939eafa363163655d7b3b7ef0276066e9924d5812fbc95da4a17180a781644",
       "chunk_count": 5
     },
     {
@@ -294,10 +294,10 @@
       "locale": "vi",
       "slug": "privacy",
       "title": "Quyền riêng tư",
-      "updated_at": "2026-11-28",
+      "updated_at": "2026-12-02",
       "public_url_path": "/vi/privacy",
       "source_path": "apps/web/src/content/legal/vi/privacy.md",
-      "checksum_sha256": "3d0acbddb914be49a6d2fdf16eeae6220f279ed760da4d2f80374c5198cef29a",
+      "checksum_sha256": "7832546748d923de68edfa515620b84bc712b0d405bcbe5db62de17e974eb9e7",
       "chunk_count": 7
     },
     {
@@ -306,10 +306,10 @@
       "locale": "vi",
       "slug": "safety",
       "title": "Nguyên tắc an toàn",
-      "updated_at": "2026-09-10",
+      "updated_at": "2026-12-02",
       "public_url_path": "/vi/safety",
       "source_path": "apps/web/src/content/legal/vi/safety.md",
-      "checksum_sha256": "7b982f533bdd3ebbc9491ba81e4234994ca350f5ee75e9a1ff12c9a8f123e23e",
+      "checksum_sha256": "07df3fa1ae85809695687873d278e9755a7a459d91f9ad7a38d2746aa8c5131c",
       "chunk_count": 4
     },
     {
@@ -318,11 +318,11 @@
       "locale": "vi",
       "slug": "terms",
       "title": "Điều khoản sử dụng",
-      "updated_at": "2026-11-16",
+      "updated_at": "2026-12-02",
       "public_url_path": "/vi/terms",
       "source_path": "apps/web/src/content/legal/vi/terms.md",
-      "checksum_sha256": "196718ec4c26e156cf2f934a9b2133386975c1c0b36138e14b32246d919e5e75",
-      "chunk_count": 6
+      "checksum_sha256": "a7d0558dff255be2c756626d18751a34c0b4c506931ed9f30a81c5c0bd55d4f1",
+      "chunk_count": 5
     }
   ]
 }

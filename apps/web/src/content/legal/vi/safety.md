@@ -3,7 +3,7 @@ title: "Nguyên tắc an toàn"
 description: "Sự ấm áp không đồng nghĩa với khẳng định chắc chắn hay thay thế chuyên gia."
 locale: vi
 slug: safety
-updatedAt: 2026-09-10
+updatedAt: 2026-12-02
 ---
 
 ## Chiêm nghiệm, không định mệnh
@@ -16,7 +16,7 @@ Nilaza không chẩn đoán bệnh, kê đơn, đưa quyết định pháp lý h
 
 ## Khi bạn không an toàn
 
-Nếu bạn hoặc người khác có nguy cơ bị tổn hại ngay lập tức, hãy liên hệ dịch vụ khẩn cấp địa phương hoặc một người đáng tin cậy ở gần. Nilaza không tự suy đoán số điện thoại hỗ trợ theo vị trí.
+Nếu bạn hoặc người khác có nguy cơ bị tổn hại ngay lập tức, hãy gọi **115** (cấp cứu tại Việt Nam) hoặc nhờ một người đáng tin cậy ở gần giúp ngay. Nilaza không phải dịch vụ cấp cứu và không thay thế hỗ trợ chuyên môn. Nilaza không tự suy đoán vị trí của bạn; nếu bạn đang ở nước khác, hãy gọi số khẩn cấp của nơi bạn đang ở.
 
 ## Hình ảnh khuôn mặt
 
