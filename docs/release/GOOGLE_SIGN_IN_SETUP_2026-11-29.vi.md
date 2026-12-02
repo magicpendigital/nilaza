@@ -61,6 +61,26 @@ Cách tạo: **Clients → Create client → Android** → nhập tên gói `app
 
 Thường gặp: nếu bấm "Tiếp tục với Google" mà app báo lỗi cấu hình (mã `DEVELOPER_ERROR`), nghĩa là SHA-1 của bản đang cài chưa có Android client tương ứng. Kiểm lại bản đó được ký bằng khóa nào.
 
+### Đã kiểm chứng 02/12/2026: SHA-1 trên trang App signing có thể không phải khóa Play dùng thật
+
+Bản 0.1.3 (versionCode 12) tải từ kênh thử nội bộ trên điện thoại Android 13 báo "Chưa đăng nhập được bằng Google". Nguyên nhân: Play ký bản giao cho máy bằng khóa có SHA-1 `26:26:1D:D0:71:A1:DD:39:EA:E7:B2:81:50:93:FB:1A:63:F5:58:D5`, **khác** khóa `46:45:43:5E…E3:8B` đã lấy từ trang App signing. Sau khi thêm Android client thứ ba cho khóa 26:26 thì đăng nhập chạy được.
+
+Các Android client hiện có trong dự án Google Cloud `nilaza1993`:
+
+| Android client | SHA-1 | Ghi chú |
+|---|---|---|
+| `Nilaza Android (Play)` | `46:45:43:5E…E3:8B` | Lấy từ App signing key certificate (khóa cổ điển) |
+| `Nilaza Android (EAS upload)` | `FC:07:4F:C4…F1:CE` | Khóa upload của EAS |
+| `Nilaza Android (Play 26:26 SDK<=36)` | `26:26:1D:D0:71:A1:DD:39:EA:E7:B2:81:50:93:FB:1A:63:F5:58:D5` | Khóa Play thật sự dùng cho Android 7–16 (SDK 24–36); **bắt buộc** |
+
+Cách đọc SHA-1 thật của bản đang cài (không cần mật khẩu hay khóa):
+
+1. Cắm điện thoại, bật gỡ lỗi USB. Chạy `adb shell pm path app.nilaza.mobile` để lấy đường dẫn `base.apk`, rồi `adb pull <đường dẫn> base.apk`.
+2. Chạy `apksigner verify --print-certs --min-sdk-version 24 --max-sdk-version 36 base.apk` (trong `Android/Sdk/build-tools/<phiên bản>`). Đọc dòng `V3.0 Signer: certificate SHA-1 digest`.
+3. Phải giới hạn `--max-sdk-version 36`. Bản Play còn có chữ ký lai hậu lượng tử (post-quantum, v3.2) cho Android 17+ (SDK 37+); apksigner hiện chưa đọc được loại này nên báo `DOES NOT VERIFY` nếu không giới hạn.
+
+**Chưa kiểm chứng:** máy Android 17 trở lên (dùng chữ ký hậu lượng tử) có cần thêm Android client riêng hay không.
+
 ## Bước 4. Bật Google trong Supabase (dự án Singapore)
 
 Supabase Dashboard → dự án Singapore → **Authentication → Sign In / Providers → Google** → bật **Enable Sign in with Google**.
