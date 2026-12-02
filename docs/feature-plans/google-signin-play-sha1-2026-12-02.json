@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "taskId": "google-signin-play-sha1-2026-12-02",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Release docs: record the real Play signing SHA-1 needed by Google Sign-In (docs only).",
+ "goal": "Document that Play signs delivered APKs (SDK 24-36) with SHA-1 26:26:1D:D0:71:A1:DD:39:EA:E7:B2:81:50:93:FB:1A:63:F5:58:D5, list the three Android OAuth clients in nilaza1993, and how to read the real SHA-1 from an installed APK.",
+ "successCriteria": [
+  "GOOGLE_SIGN_IN_SETUP doc lists the 26:26 key as required and explains apksigner --max-sdk-version 36.",
+  "PLAN.md has the 02/12 entry with verified and not-verified items."
+ ],
+ "writeScope": [
+  "docs/release/GOOGLE_SIGN_IN_SETUP_2026-11-29.vi.md",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "No app, backend, Admin or web code change; markdown only.",
+  "Google Cloud OAuth client was created by the Owner-approved setting change on 02/12, not by this PR.",
+  ".claude/ stays local."
+ ],
+ "impact": {
+  "entryPoint": "None; internal release documentation.",
+  "dataWrite": "No data written.",
+  "backendContract": "No Edge Function, API or Supabase change; Google Sign-In client IDs live in Google Cloud, not in the repo.",
+  "adminVisibility": "Not shown in Admin.",
+  "privacySafety": "Only public certificate fingerprints (not secrets); no keys, passwords or user data.",
+  "observability": "No events or logs changed.",
+  "rollback": "Revert the commit."
+ },
+ "canonicalContracts": [
+  "docs/release/GOOGLE_SIGN_IN_SETUP_2026-11-29.vi.md"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "apps/mobile/src/runtimeConfig.ts",
+   "sha256": "68d2e5545eef6c9cb38ad382292cba7402119d5b1a14c99d50c81e0be87dfd3a",
+   "reason": "Reads the Google web client ID used by Google Sign-In."
+  },
+  {
+   "path": "apps/mobile/app.json",
+   "sha256": "d6422b778588f84e4029c5d917f737e05773a991994823ae813f184a775eec5c",
+   "reason": "Package name app.nilaza.mobile registered on the Android OAuth clients."
+  },
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Docs-only change; no UI, so no design gate. Record added after the doc edit (process gap noted in workingTreeReview)."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "Fingerprint read directly with apksigner from the Play-delivered APK on the Owner's phone on 02/12/2026."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Not applicable.",
+  "sensitiveData": "Certificate SHA-1 fingerprints are public; no personal data.",
+  "secretsLogging": "No secret read or set by an agent.",
+  "externalInput": "No new user or network input.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "No migration, deploy or release.",
+  "stopCondition": "Stop if a path outside writeScope is needed.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   "docs/release/GOOGLE_SIGN_IN_SETUP_2026-11-29.vi.md",
+   "PLAN.md"
+  ],
+  "note": "Doc and PLAN.md were edited before this record was written (preflight first passed locally against a stale base); record added on the same PR to satisfy CI preflight."
+ },
+ "validationCommands": [
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Mở docs/release/GOOGLE_SIGN_IN_SETUP_2026-11-29.vi.md: thấy mục 'Đã kiểm chứng 02/12/2026' với SHA-1 26:26 và bảng 3 Android client.",
+ "residualRisk": "Low: docs only. Android 17+ (PQC signer) and the 11 remaining sign-in test cases are not verified.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "Owner approved merge into main on 02/12/2026 in chat ('Đồng ý merge')."
+}
