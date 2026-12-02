@@ -44,7 +44,7 @@ const languageHref = (id: Locale) => `/${id}${currentPath.slice(locale.length + 
         <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="sr-only">{locale === "vi" ? "Mở menu" : "Open menu"}</span>
       </button>
-      <a class="button compact" href={betaHref} data-analytics-event="waitlist_cta_click" data-analytics-source="header" data-analytics-surface="site_header" data-analytics-target="waitlist">{betaLabel}</a>
+      <a class="button compact" href={betaHref} data-analytics-event="waitlist_cta_click" data-analytics-target="header">{betaLabel}</a>
     </div>
   </div>
   <nav class="mobile-nav-panel shell" id="mobile-site-navigation" aria-label={locale === "vi" ? "Điều hướng di động" : "Mobile navigation"} hidden>
@@ -56,7 +56,7 @@ const languageHref = (id: Locale) => `/${id}${currentPath.slice(locale.length + 
     <p class="menu-group-label">{locale === "vi" ? "Hướng dẫn & chính sách" : "Guides & policies"}</p>
     <a href={pageHref("help")} aria-current={currentPath === `/${locale}/help` ? "page" : undefined}>{t.help}</a>
     <a href={pageHref("safety")} aria-current={currentPath === `/${locale}/safety` ? "page" : undefined}>{locale === "vi" ? "Nguyên tắc an toàn ↗" : "Safety principles ↗"}</a>
-    <a class="mobile-waitlist-link" href={betaHref} data-analytics-event="waitlist_cta_click" data-analytics-source="mobile_menu" data-analytics-surface="site_header" data-analytics-target="waitlist">{betaLabel}</a>
+    <a class="mobile-waitlist-link" href={betaHref} data-analytics-event="waitlist_cta_click" data-analytics-target="mobile_menu">{betaLabel}</a>
   </nav>
 </header>
 <script>

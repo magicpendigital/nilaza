@@ -1,7 +1,8 @@
 import { allowedInterests, cleanUtm, normalizeEmail, sha256 } from "./helpers.ts";
 import { verifyTurnstile } from "./turnstile.ts";
+import type { IpLimiter } from "./ip-limit.ts";
 export type Registration = { p_email: string; p_email_hash: string; p_locale: string; p_interest: string; p_utm: Record<string, string>; p_consent_version: string; p_source: string };
-export type WaitlistDependencies = { allowedOrigins: string[]; turnstileSecret?: string; backendConfigured: boolean; register: (input: Registration) => Promise<void>; verify?: typeof verifyTurnstile };
+export type WaitlistDependencies = { allowedOrigins: string[]; turnstileSecret?: string; backendConfigured: boolean; register: (input: Registration) => Promise<void>; verify?: typeof verifyTurnstile; ipLimiter?: IpLimiter };
 // Identical request logic for the Edge Function and synthetic integration tests.
 // Dependencies are code-owned; a request cannot select a verification bypass.
 export function createWaitlistHandler(deps: WaitlistDependencies) {
@@ -16,6 +17,8 @@ export function createWaitlistHandler(deps: WaitlistDependencies) {
     if (!allowed) return json({ error: "origin_not_allowed" }, 403);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { "Access-Control-Allow-Origin": origin, "Vary": "Origin", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Cache-Control": "no-store" } });
     if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    // Every POST counts toward the per-address limit, before the body is read or Turnstile is called.
+    if (deps.ipLimiter && await deps.ipLimiter(req) === "limited") return json({ error: "rate_limited" }, 429);
     if (req.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") return json({ error: "invalid_request" }, 400);
     const reader = req.body?.getReader();
     if (!reader) return json({ error: "invalid_request" }, 400);

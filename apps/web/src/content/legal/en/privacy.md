@@ -3,7 +3,7 @@ title: "Privacy"
 description: "We only promise data controls verified in the version you are using."
 locale: en
 slug: privacy
-updatedAt: 2026-11-28
+updatedAt: 2026-12-02
 ---
 
 ## Information you choose to provide
@@ -19,6 +19,10 @@ Do not enter information you do not want processed. Nilaza does not request AI-p
 When the form is ready and you actively consent, Nilaza stores your email, language, interest, campaign information in UTM parameters and the consent time/version to record a prelaunch signup request. Data is processed through the Supabase backend; the browser cannot read the email list. Only a successful recorded response confirms the request was saved; a connection-unavailable notice does not collect email.
 
 Email is used for launch news and early access opportunities according to your consent. Confirmation/update delivery is a separate step; app accounts are not automatically added to marketing. Once campaigns are active, update emails will include an unsubscribe method and unsubscribe/bounce/complaint states are preserved. Raw emails and form content are not included in analytics events.
+
+To block automated mass submissions, the server counts form submissions from each network address (at most 10 per hour). Nilaza does not store the original network address, only a one-way hash together with the submission count; records older than one day are deleted at the next count.
+
+To remove your email from the waitlist, email [magicpendigital@gmail.com](mailto:magicpendigital@gmail.com) from the address you signed up with, subject "Leave the Nilaza waitlist".
 
 ## Numerology private message (when the feature is switched on)
 

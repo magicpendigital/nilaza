@@ -3,7 +3,7 @@ title: "Quyền riêng tư"
 description: "Chúng tôi chỉ hứa những kiểm soát dữ liệu đã được kiểm chứng trong phiên bản bạn đang dùng."
 locale: vi
 slug: privacy
-updatedAt: 2026-11-28
+updatedAt: 2026-12-02
 ---
 
 ## Thông tin bạn chủ động cung cấp
@@ -19,6 +19,10 @@ Không nhập thông tin mà bạn không muốn xử lý. Nilaza không yêu c�
 Khi biểu mẫu sẵn sàng và bạn chủ động đồng ý, Nilaza lưu email, ngôn ngữ, điều bạn quan tâm, thông tin chiến dịch trong các tham số UTM và thời điểm/phiên bản consent để ghi nhận yêu cầu đăng ký trước ra mắt. Dữ liệu được xử lý qua backend Supabase; trình duyệt không có quyền đọc danh sách email. Chỉ trạng thái ghi nhận thành công xác nhận yêu cầu đã lưu; thông báo kết nối chưa sẵn sàng không thu email.
 
 Email dùng cho thông tin ra mắt và cơ hội trải nghiệm sớm theo consent của bạn. Việc gửi xác nhận/cập nhật là bước riêng; không tự đăng ký marketing từ tài khoản ứng dụng. Khi chiến dịch hoạt động, email cập nhật sẽ có cách hủy nhận tin và các trạng thái hủy/bounce/complaint được giữ. Raw email và nội dung biểu mẫu không được đưa vào sự kiện analytics.
+
+Để chặn gửi tự động hàng loạt, máy chủ đếm số lần gửi biểu mẫu từ mỗi địa chỉ mạng (tối đa 10 lần mỗi giờ). Nilaza không lưu địa chỉ mạng gốc, chỉ lưu một mã băm không đảo ngược được cùng số lần gửi; các bản ghi cũ hơn một ngày được xóa trong lần đếm kế tiếp.
+
+Muốn rút email khỏi danh sách chờ, hãy gửi email tới [magicpendigital@gmail.com](mailto:magicpendigital@gmail.com) từ đúng địa chỉ đã đăng ký, tiêu đề "Rút khỏi danh sách chờ Nilaza".
 
 ## Lời nhắn riêng Thần số học (khi tính năng được bật)
 
