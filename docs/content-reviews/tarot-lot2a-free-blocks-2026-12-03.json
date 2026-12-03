@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "batchId": "tarot-lot2a-free-blocks-2026-12-03",
+  "feature": "Lô 2a: ba khối miễn phí trên màn kết quả Tarot (Các lá nói gì với nhau, Một bước nhỏ tuần này, Câu hỏi để viết).",
+  "dataFiles": [
+    "apps/mobile/src/features/tarot/localReading.ts (blockCopy, composeFreeBlocks)",
+    "apps/mobile/src/features/tarot/TarotResultView.tsx (labels and meta lines)",
+    "packages/content/data/tarot-reading-layers.json (read only, reused)"
+  ],
+  "reviewedAt": "2026-12-03",
+  "editor": "implementing agent (Claude Code fork), single reviewer",
+  "drafter": "AI (this session) for the frames and English; Owner-approved board for Vietnamese labels and meta lines",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "self-review by the implementing agent, NOT an independent sub-agent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "self-review by the implementing agent, NOT an independent sub-agent"
+    },
+    {
+      "role": "symbolic-systems",
+      "engine": "self-review by the implementing agent, NOT an independent sub-agent"
+    }
+  ],
+  "panelNote": "Forks may not spawn sub-agents, so the multi-agent panel of nilaza-content-review was not run. The same three roles were applied as a checklist by one agent; this lowers but does not remove the risk. Sources-rights not needed: no quotes. Run the independent panel on these strings before the Owner accepts the copy.",
+  "items": [
+    {
+      "id": "label-weight",
+      "vi": "Trọng lượng",
+      "en": "Weight",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "Label from the Owner-approved board.",
+      "contentSha256": "33bf9db54e8a4b34e7217a8cf887c93b995e926439276817d2da59731b9b8d86",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "label-suit",
+      "vi": "Nhóm lá",
+      "en": "Suit",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "Label from the approved board; Vietnamese 'nhóm' used for the suit group, as the library does.",
+      "contentSha256": "4b8fefb241a3533bd1dfc3ce9bb6f7169ca9dccd400c38e8a7354a329db6bd43",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "label-orientation",
+      "vi": "Chiều lá",
+      "en": "Orientation",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "Label from the approved board.",
+      "contentSha256": "f809e3f122ed180df0ff8af471708bc0a48631fd84e9efce5a8e046aa3c08243",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "label-notice",
+      "vi": "Điểm đáng chú ý",
+      "en": "Worth noticing",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "New 4th label, shown only when the existing library notices a pairing.",
+      "contentSha256": "fbc548d9d663071f281ff004974c95770ccd791bd84eba918ab85080e974af53",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "def-majors",
+      "vi": "Ẩn chính thường được đọc như những chủ đề lớn, có sức nặng.",
+      "en": "Major Arcana are usually read as big, weighty themes.",
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R1 REVISE (safety/symbolic): 'ít khi về chuyện của một ngày' is too absolute (a Major in a daily draw is normal) → softened to 'được đọc như'. R2 PASS.",
+      "contentSha256": "d979153ea03cee5de79beea108a3fd3abf25cfcf3fcb1f48351e6fb669c0227c",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "def-minors",
+      "vi": "thường được đọc như chuyện thường ngày",
+      "en": "are usually read as everyday matters",
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R1 'thường nói về' read as a claim about the cards → 'được đọc như'. R2 PASS.",
+      "contentSha256": "bc7b4f94b63c8089380aab1badfeedde7072a587e1039cc403f3959e37bacb07",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "suit-wands",
+      "vi": "chuyện của hành động và những khởi đầu",
+      "en": "about action and new beginnings",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "Matches library suit.wands. Suit name in Vietnamese: Gậy.",
+      "contentSha256": "bff7aef26a9a3083095d8134ce1217edda8c98b69b85af669305f8931dc2d561",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "suit-cups",
+      "vi": "chuyện của cảm xúc và mối quan hệ",
+      "en": "about feelings and relationships",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "Matches library suit.cups. Suit name in Vietnamese: Cốc.",
+      "contentSha256": "231c6fe462a594a178352d245987ab116279d0cc5d49835d7775823efedfa267",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "suit-swords",
+      "vi": "chuyện của suy nghĩ và những điều chưa nói",
+      "en": "about thoughts and what is left unsaid",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "Matches library suit.swords. Suit name in Vietnamese: Kiếm.",
+      "contentSha256": "753ddc36b093855c83a52002fc745f5b6ff8f80e5b178e397d9a6cd27b9b8cae",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "suit-pentacles",
+      "vi": "chuyện của thời gian, tiền bạc và sức lực",
+      "en": "about time, money and energy",
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R1 language REVISE: 'chuyện của những điều cụ thể: thời gian…' double-colon and heavy → R2 aligned with library suit.pentacles. PASS. Suit name in Vietnamese: Tiền.",
+      "contentSha256": "10fc73470d0981ea9719c41996ab41116ecba3ed2f9d5bbe28a018ec0b0eeeed",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "meta-pairing",
+      "vi": "Ghép theo quy tắc từ ý nghĩa truyền thống của các lá. Không dùng AI.",
+      "en": "Paired by rules from the cards' traditional meanings. No AI.",
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R1 REVISE (language): the board's '…không tốn năng lượng' points at an energy bar that is not in the app yet → dropped until it ships (Owner informed). R2 PASS.",
+      "contentSha256": "e63b129f90922bc7ef8fab9f1331e33305c64026fe93442736da5d99365b4df0",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "meta-step",
+      "vi": "Soạn sẵn theo nhóm lá của trải bài này.",
+      "en": "Prepared from the main group of cards in this spread.",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "Vietnamese verbatim from the board. English by the implementing agent.",
+      "contentSha256": "b2029b152c508c24e95038ced057eb60cb17767910c6fe090dc7c6e9d7b3f3f3",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "meta-question-prepared",
+      "vi": "Câu hỏi soạn sẵn, không dùng AI.",
+      "en": "A prepared question, no AI.",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "Verbatim from the board. English by the implementing agent.",
+      "contentSha256": "494af09c7fac55d8827a2b0f9080a60d7977bb00fb7e24b100d2e73acda8eb08",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "meta-question-ai",
+      "vi": "AI viết riêng cho câu hỏi này · gợi ý để soi chiếu, không phải lời phán",
+      "en": "Written by AI for this question · a prompt to reflect with, not a verdict",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "Verbatim from the board's AI meta line; shown only when the reflection came from the AI.",
+      "contentSha256": "c2f9f44f5fba5c6cd7bda35a2725273ff32659f9f6c9ad5fa1f4d499a180b1c0",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "badge-free",
+      "vi": "Miễn phí",
+      "en": "Free",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "Badge from the board ('Miễn phí'); the board's personal-note badge 'Miễn phí hôm nay' is a separate existing component.",
+      "contentSha256": "a11b806bbc995e89c08ef1c98f2dd519dd6dfaae0d340dfa6b6fd4d375a8a77c",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "frame-weight",
+      "vi": "{m} lá Ẩn chính trên {total} lá ({tên lá}). | Chỉ {m} lá Ẩn chính trên {total} lá ({tên lá}); các lá còn lại là Ẩn phụ, … | Không lá nào thuộc Ẩn chính; cả {total} lá là Ẩn phụ, …",
+      "en": "{m} of {total} cards are Major Arcana (…). | Only {m} of {total} … | None of the cards is Major Arcana; both/all … are Minor Arcana, …",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "Counts only; no claim beyond the definitions above.",
+      "contentSha256": "3326138fd214c83dbb08ba8a8d50bd82dabf71c2baad81a39906e6285d2c70da",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "frame-suit",
+      "vi": "{Một|n} lá {Bộ} ({tên lá}) ở vị trí {vị trí}: {mô tả bộ}.",
+      "en": "{One|n} {Suit} card(s) ({names}) in {positions}: {suit description}.",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "At most the two largest suits; names and positions come from the draw.",
+      "contentSha256": "1a3fd6d089eaf601e854af7a811d82656382d5468a1ca76101abb70f25d31fb9",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "frame-orientation",
+      "vi": "{x} lá xuôi, {y} lá ngược. Lá ngược: {tên lá} ở vị trí {vị trí} ({từ khóa} đang bị kìm lại). | Cả {n} lá đều xuôi/ngược.",
+      "en": "{x} upright, {y} reversed. Reversed: {name} in {position} ({keyword} held back). | All/Both … upright/reversed.",
+      "verdict": "PASS",
+      "round": 2,
+      "note": "R1 REVISE (language): em dash before the keyword → parentheses. Keyword phrase 'đang bị kìm lại' is the library's reversedMark. R2 PASS.",
+      "contentSha256": "0e0408e2e43738eb90d7e7ea1f082fc9574697231e545a9ed64920137abf74b5",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "reused-library",
+      "vi": "Câu tiêu đề, 'Nhiều lá ngược cho thấy…', 'Điểm đáng chú ý' (Lửa–Nước, Khí–Đất, Cung đình, Át, số lặp), bước nhỏ, câu hỏi nhật ký",
+      "en": "(same, English side)",
+      "verdict": "PASS",
+      "round": 1,
+      "note": "Not new: taken verbatim from packages/content/data/tarot-reading-layers.json (version 2026-11-22-b3), already reviewed under docs/feature-plans/tarot-reading-layers-complete-2026-11-22.json. Only the selection logic is new.",
+      "contentSha256": "0df772071a6ba2ca4dcb28fa9619d4a279c957bfe8fb57f0c7b7deab67889cc0",
+      "ownerSpotCheck": false
+    }
+  ],
+  "summary": {
+    "pass": 19,
+    "revise": 0,
+    "block": 0,
+    "unsure": 0,
+    "revisedBeforeFinal": 5
+  },
+  "notVerified": [
+    "No independent reviewer agents; no human specialist review.",
+    "English side written by the implementing agent and not read by a native speaker.",
+    "Tarot meaning claims reuse the library; the new Major/Minor and suit descriptions are standard but not checked against a second source.",
+    "Not seen on a phone."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": null,
+    "note": null
+  }
+}

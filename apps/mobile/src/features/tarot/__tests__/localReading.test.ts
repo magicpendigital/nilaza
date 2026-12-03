@@ -1,6 +1,6 @@
 import cards from "../../../../../../packages/content/data/tarot-cards.json";
 import layers from "../../../../../../packages/content/data/tarot-reading-layers.json";
-import { composeLocalReading, deepReadingHook, readingTheme, type LocalReadingCard } from "../localReading";
+import { composeFreeBlocks, composeLocalReading, deepReadingHook, readingTheme, type LocalReadingCard } from "../localReading";
 
 type RawCard = (typeof cards)[number];
 const byId = new Map((cards as RawCard[]).map((card) => [card.id, card]));
@@ -99,5 +99,70 @@ describe("local Tarot reading (five layers)", () => {
     expect(readingTheme([draw("major-00-fool"), draw("minor-cups-two")])).toBe("major");
     expect(readingTheme([draw("minor-swords-two"), draw("minor-swords-three"), draw("minor-cups-two")])).toBe("swords");
     expect(readingTheme([draw("minor-wands-two"), draw("minor-cups-two"), draw("major-00-fool")])).toBe("wands");
+  });
+});
+
+// Lô 2a (Owner approved the redrawn result screen 2026-12-03): the three free blocks are computed, not invented.
+describe("free blocks after the personal note", () => {
+  const positions = ["Điều đang diễn ra", "Điều đang cản", "Hướng nên cân nhắc"];
+
+  it("pairs a Major-heavy love draw by weight, suit and orientation, as in the approved design", () => {
+    const blocks = composeFreeBlocks({ cards: [draw("minor-cups-two"), draw("major-09-hermit", true), draw("major-17-star")], positions, topic: "love", language: "vi" });
+    expect(blocks.pairing?.headline).toBe("Phần lớn các lá thuộc nhóm Ẩn chính, gợi ý đây là một giai đoạn có sức nặng hơn chuyện thường ngày.");
+    expect(blocks.pairing?.rules.map((rule) => rule.key)).toEqual(["weight", "suit", "orientation"]);
+    const [weight, suit, orientation] = blocks.pairing?.rules ?? [];
+    expect(weight.label).toBe("Trọng lượng");
+    expect(weight.text).toContain("2 lá Ẩn chính trên 3 lá");
+    expect(suit.label).toBe("Nhóm lá");
+    expect(suit.text).toContain("Một lá Cốc (Hai Cốc) ở vị trí Điều đang diễn ra");
+    expect(orientation.label).toBe("Chiều lá");
+    expect(orientation.text).toContain("2 lá xuôi, 1 lá ngược.");
+    expect(orientation.text).toContain("Điều đang cản");
+    expect(orientation.text).not.toContain("—");
+  });
+
+  it("adds a worth-noticing rule only when the library notices a pairing (Fire and Water here)", () => {
+    const blocks = composeFreeBlocks({ cards: [draw("minor-wands-eight"), draw("minor-cups-two")], positions: ["A", "B"], topic: "self", language: "vi" });
+    expect(blocks.pairing?.rules.map((rule) => rule.key)).toEqual(["weight", "suit", "orientation", "notice"]);
+    const tension = layers.combinations.elementTension["fire-water"].vi;
+    expect(blocks.pairing?.rules[3].text).toBe(tension.charAt(0).toUpperCase() + tension.slice(1));
+  });
+
+  it("uses the prepared step and journal question of the topic and the leading energy", () => {
+    const blocks = composeFreeBlocks({ cards: [draw("minor-cups-two"), draw("minor-cups-six"), draw("minor-swords-three", true)], positions, topic: "love", language: "vi" });
+    expect(blocks.step).toBe(layers.steps.love.cups.vi);
+    expect(blocks.question).toBe(layers.journal.love.cups.vi);
+    expect(blocks.pairing?.rules.find((rule) => rule.key === "suit")?.text).toContain("2 lá Cốc");
+    const english = composeFreeBlocks({ cards: [draw("minor-cups-two"), draw("minor-cups-six")], positions, topic: "career", language: "en" });
+    expect(english.step).toBe(layers.steps.career.cups.en);
+    expect(english.pairing?.rules[0].label).toBe("Weight");
+  });
+
+  it("reads a draw with no Major Arcana and no reversed card without inventing a tension", () => {
+    const blocks = composeFreeBlocks({ cards: [draw("minor-wands-eight"), draw("minor-cups-two")], topic: "self", language: "vi" });
+    const [weight, , orientation] = blocks.pairing?.rules ?? [];
+    expect(weight.text).toContain("Không lá nào thuộc Ẩn chính");
+    expect(orientation.text).toBe("Cả 2 lá đều xuôi.");
+    expect(blocks.pairing?.headline).toBe("Các lá trải ra nhiều hướng, như có vài lực cùng kéo bạn một lúc.");
+  });
+
+  it("marks every reversed card as held back and adds the reversed-majority note", () => {
+    const blocks = composeFreeBlocks({ cards: [draw("major-16-tower", true), draw("minor-cups-two", true), draw("major-17-star")], positions, topic: "open", language: "vi" });
+    const orientation = blocks.pairing?.rules.find((rule) => rule.key === "orientation");
+    expect(orientation?.text).toContain("đang bị kìm lại");
+    expect(orientation?.text).toContain(layers.combinations.reversedMajority.vi);
+  });
+
+  it("has nothing to pair with a single card but still gives the step and the question", () => {
+    const blocks = composeFreeBlocks({ cards: [draw("major-17-star")], positions: ["Thông điệp"], topic: "open", language: "vi" });
+    expect(blocks.pairing).toBeNull();
+    expect(blocks.step).not.toBe("");
+    expect(blocks.question).not.toBe("");
+  });
+
+  it("keeps the banned wording out of every block", () => {
+    const blocks = composeFreeBlocks({ cards: [draw("major-16-tower", true), draw("minor-swords-three"), draw("minor-swords-ten")], positions, topic: "decision", language: "vi" });
+    const text = [blocks.pairing?.headline, ...(blocks.pairing?.rules.map((rule) => rule.text) ?? []), blocks.step, blocks.question].join(" ");
+    for (const word of banned) expect(text).not.toContain(word);
   });
 });

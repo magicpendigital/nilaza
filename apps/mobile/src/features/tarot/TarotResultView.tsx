@@ -5,6 +5,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { ReadingDetails } from "../../a2ui/ReadingDetails";
 import { colors, layout, radius, typography } from "../../theme";
 import type { Language } from "../../types";
+import type { FreeBlocks } from "./localReading";
 
 export type ResultCard = {
   id: string;
@@ -31,7 +32,14 @@ export type TarotResultViewProps = {
   sourceLabel: string;
   extraSections: Array<{ id: string; title: string; body: string }>;
   reflection: string;
+  /** The reflection was written by the AI for this question (otherwise it is the prepared library question). */
+  reflectionIsAi?: boolean;
+  /** Lô 2a: the three free blocks computed from the drawn cards, shown right after the personal note. */
+  freeBlocks?: FreeBlocks;
+  /** The personal note ("Lời nhắn riêng"); sits before the three free blocks. */
+  freeNote?: ReactNode;
   onWriteJournal?: (prompt: string) => void;
+  /** Rendered after the free blocks: the place where the paid parts hook in (full report, clarifying card). */
   children?: ReactNode;
 };
 
@@ -41,8 +49,13 @@ export function splitSummary(summary: string): { title?: string; body: string } 
   return match ? { title: match[1], body: match[2] } : { body: summary.trim() };
 }
 
-export function TarotResultView({ language, question, cards, summary, sourceLabel, extraSections, reflection, onWriteJournal, children }: TarotResultViewProps) {
+function FreeBadge({ vi }: { vi: boolean }) {
+  return <Text style={s.badge}>{vi ? "Miễn phí" : "Free"}</Text>;
+}
+
+export function TarotResultView({ language, question, cards, summary, sourceLabel, extraSections, reflection, reflectionIsAi, freeBlocks, freeNote, onWriteJournal, children }: TarotResultViewProps) {
   const vi = language === "vi";
+  const writePrompt = reflection.trim() || freeBlocks?.question.trim() || "";
   const [open, setOpen] = useState<string | null>(cards[0]?.id ?? null);
   const { title, body } = splitSummary(summary);
   const orientation = (reversed: boolean) => (reversed ? (vi ? "Ngược" : "Reversed") : vi ? "Xuôi" : "Upright");
@@ -71,6 +84,59 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
         <Text style={s.summaryBody}>{body}</Text>
         <Text style={s.source}>{sourceLabel}</Text>
       </View>
+      {freeNote}
+
+      {freeBlocks?.pairing ? (
+        <View style={s.block} accessibilityLabel={vi ? "Các lá nói gì với nhau" : "What the cards say to each other"}>
+          <View style={s.blockHead}>
+            <Text style={s.kicker}>{vi ? "Các lá nói gì với nhau" : "What the cards say to each other"}</Text>
+            <FreeBadge vi={vi} />
+          </View>
+          <Text style={s.blockTitle} accessibilityRole="header">{freeBlocks.pairing.headline}</Text>
+          <View style={s.rules}>
+            {freeBlocks.pairing.rules.map((rule) => (
+              <View key={rule.key} style={s.rule}>
+                <Text style={s.ruleLabel}>{rule.label}</Text>
+                <Text style={s.body}>{rule.text}</Text>
+              </View>
+            ))}
+          </View>
+          <Text style={s.source}>{vi ? "Ghép theo quy tắc từ ý nghĩa truyền thống của các lá. Không dùng AI." : "Paired by rules from the cards' traditional meanings. No AI."}</Text>
+        </View>
+      ) : null}
+
+      {freeBlocks?.step.trim() ? (
+        <View style={s.block} accessibilityLabel={vi ? "Một bước nhỏ tuần này" : "One small step this week"}>
+          <View style={s.blockHead}>
+            <Text style={s.kicker}>{vi ? "Một bước nhỏ tuần này" : "One small step this week"}</Text>
+            <FreeBadge vi={vi} />
+          </View>
+          <Text style={[s.body, s.blockText]}>{freeBlocks.step.trim()}</Text>
+          <Text style={s.source}>{vi ? "Soạn sẵn theo nhóm lá của trải bài này." : "Prepared from the main group of cards in this spread."}</Text>
+        </View>
+      ) : null}
+
+      {writePrompt ? (
+        <View style={s.block} accessibilityLabel={vi ? "Câu hỏi để viết" : "A question to write about"}>
+          <View style={s.blockHead}>
+            <Text style={s.kicker}>{vi ? "Câu hỏi để viết" : "A question to write about"}</Text>
+            <FreeBadge vi={vi} />
+          </View>
+          <Text style={s.reflectionText}>“{writePrompt}”</Text>
+          {onWriteJournal ? (
+            <Pressable accessibilityRole="button" onPress={() => onWriteJournal(writePrompt)} style={s.writeButton}>
+              <Text style={s.learnText}>{vi ? "Viết vào Nhật ký" : "Write in Journal"}</Text>
+            </Pressable>
+          ) : null}
+          <Text style={s.source}>
+            {reflectionIsAi
+              ? (vi ? "AI viết riêng cho câu hỏi này · gợi ý để soi chiếu, không phải lời phán" : "Written by AI for this question · a prompt to reflect with, not a verdict")
+              : (vi ? "Câu hỏi soạn sẵn, không dùng AI." : "A prepared question, no AI.")}
+          </Text>
+        </View>
+      ) : null}
+
+      {/* Paid parts hook in here (Lô 2b): the full report and the "Lá làm rõ" block render as children. */}
       {children}
 
       <View style={s.accordions}>
@@ -112,18 +178,6 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
 
       {extraSections.length ? (
         <ReadingDetails label={vi ? "Đọc thêm diễn giải" : "Read more of the interpretation"} collapseLabel={vi ? "Thu gọn" : "Collapse"} sections={extraSections} />
-      ) : null}
-
-      {reflection.trim() ? (
-        <View style={s.reflection}>
-          <Text style={[s.kicker, s.center]}>{vi ? "Câu hỏi để viết" : "A question to write about"}</Text>
-          <Text style={s.reflectionText}>{reflection.trim()}</Text>
-          {onWriteJournal ? (
-            <Pressable accessibilityRole="button" onPress={() => onWriteJournal(reflection.trim())} style={s.write}>
-              <Text style={s.learnText}>{vi ? "Viết vào Nhật ký" : "Write in Journal"}</Text>
-            </Pressable>
-          ) : null}
-        </View>
       ) : null}
     </View>
   );
@@ -202,9 +256,16 @@ const s = StyleSheet.create({
   keyword: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, backgroundColor: "#2A2629", color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12, overflow: "hidden" },
   learn: { minHeight: layout.minimumTouchTarget, justifyContent: "center", alignSelf: "flex-start" },
   learnText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
-  reflection: { marginTop: 22, alignItems: "center" },
-  reflectionText: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontStyle: "italic", fontSize: 22, lineHeight: 30, textAlign: "center", marginTop: 10, marginHorizontal: 8 },
-  write: { minHeight: layout.minimumTouchTarget, justifyContent: "center" },
+  block: { marginTop: 14, padding: 20, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.08)" },
+  blockHead: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: "#2A2629", color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12, overflow: "hidden" },
+  blockTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 27, marginTop: 10 },
+  blockText: { marginTop: 10 },
+  rules: { marginTop: 12, gap: 10 },
+  rule: { gap: 3, paddingTop: 10, borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.08)" },
+  ruleLabel: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" },
+  reflectionText: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontStyle: "italic", fontSize: 20, lineHeight: 28, marginTop: 10 },
+  writeButton: { minHeight: layout.minimumTouchTarget, marginTop: 12, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.6)", alignItems: "center", justifyContent: "center" },
   dock: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 24, backgroundColor: colors.charcoal, borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.08)" },
   dockRow: { flexDirection: "row", gap: 10, alignItems: "center" },
   dockButton: { flex: 1, height: 52, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },

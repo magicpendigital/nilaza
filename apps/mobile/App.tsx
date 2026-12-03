@@ -157,7 +157,7 @@ import { ChatHub } from "./src/features/chat/ChatHub";
 import { JournalHome } from "./src/features/journal/JournalHome";
 import { savedReadingCards } from "./src/features/journal/savedReading";
 import { cardInline, cardSubtitle, cardTitle } from "./src/features/tarot/cardName";
-import { composeLocalReading, deepReadingHook } from "./src/features/tarot/localReading";
+import { composeLocalReading, composeFreeBlocks, deepReadingHook } from "./src/features/tarot/localReading";
 import { requestNumerologyMessage, requestNumerologyReport, requestTarotNote, requestTarotReaderSuggestion, sendProductEvent, type ProductEventName } from "./src/backendClient";
 import { ReaderSuggestPanel, useReaderSuggestion, type ReaderOption, type ReaderSuggestReading } from "./src/features/tarot/ReaderSuggestPanel";
 import { markReaderMismatchShown, ReaderMismatchSheet, readerMismatchAlreadyShown } from "./src/features/tarot/ReaderMismatchSheet";
@@ -8675,13 +8675,13 @@ export function TarotFlow({
             summary={reading.summary}
             sourceLabel={tarotSourceLabel({ source: tarotResultSource(reading.moderationStatus), hasDrawId: Boolean(reading.drawId), cardCount: reading.selected.length, language })}
             extraSections={reading.sections
-              .filter((section) => !section.cardIds?.length)
+              .filter((section) => !section.cardIds?.length && section.key !== "small_step")
               .map((section, index) => ({ id: `${section.key}-${index}`, title: localizedText(section.title, language), body: localizedText(section.body, language) }))
               .filter((section) => section.body)}
             reflection={reading.reflection}
-            onWriteJournal={onWriteJournal}
-          >
-            {tarotNote.state ? (
+            reflectionIsAi={tarotResultSource(reading.moderationStatus) === "ai"}
+            freeBlocks={composeFreeBlocks({ cards: reading.selected, positions: reading.selected.map((card) => card.spread), topic: reading.topic ?? tarotTopic, language })}
+            freeNote={tarotNote.state ? (
               <TarotFreeNote
                 language={language}
                 state={tarotNote.state}
@@ -8694,6 +8694,8 @@ export function TarotFlow({
                 }}
               />
             ) : null}
+            onWriteJournal={onWriteJournal}
+          >
             {reading.language && reading.language !== language ? <Text style={styles.muted}>{language === "vi" ? "Đang giữ nguyên ngôn ngữ của bài đọc đã lưu." : "Showing the original language of this saved reading."}</Text> : null}
             {reading.drawId && reading.replayed ? (
               <Text accessibilityLiveRegion="polite" style={styles.muted}>{tarotLockedNote(language === "en" ? "en" : "vi", reading.nextDrawAt)}</Text>

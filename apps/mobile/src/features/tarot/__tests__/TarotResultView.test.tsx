@@ -1,4 +1,5 @@
 import React from "react";
+import { StyleSheet, Text } from "react-native";
 import { fireEvent, render } from "@testing-library/react-native";
 import { splitSummary, TarotResultDock, TarotResultView, type ResultCard } from "../TarotResultView";
 
@@ -31,6 +32,62 @@ test("cards open one at a time, missing blocks stay hidden, and the journal prom
   expect(cards[1].onLearn).toHaveBeenCalled();
   fireEvent.press(screen.getByRole("button", { name: "Viết vào Nhật ký" }));
   expect(onWriteJournal).toHaveBeenCalledWith("Lần gần nhất mình thấy an toàn là khi nào?");
+});
+
+const freeBlocks = {
+  pairing: {
+    headline: "Phần lớn các lá thuộc nhóm Ẩn chính.",
+    rules: [{ key: "weight" as const, label: "Trọng lượng", text: "2 lá Ẩn chính trên 3 lá." }, { key: "orientation" as const, label: "Chiều lá", text: "2 lá xuôi, 1 lá ngược." }]
+  },
+  step: "Viết nháp một tin nhắn, chưa gửi.",
+  question: "Điều gì khiến mình ngại nhắn trước?"
+};
+
+test("the three free blocks come after the personal note and before the paid parts, each marked free", () => {
+  const cards = [card("The Lovers", "Bạn", "Tình Nhân", "Đoạn AI"), card("Two of Cups", "Mối quan hệ", "Hai Cốc", "Nghĩa có sẵn")];
+  const onWriteJournal = jest.fn();
+  const screen = render(
+    <TarotResultView language="vi" question="" cards={cards} summary="Bạn đã sẵn sàng mở lòng. Điều còn thiếu là một cuộc nói chuyện thật." sourceLabel="" extraSections={[]}
+      reflection="" freeBlocks={freeBlocks} onWriteJournal={onWriteJournal} freeNote={<Text>LOI_NHAN_RIENG</Text>}>
+      <Text>PHAN_TRA_PHI</Text>
+    </TarotResultView>
+  );
+  const order = ["LOI_NHAN_RIENG", "Các lá nói gì với nhau", "Một bước nhỏ tuần này", "Câu hỏi để viết", "PHAN_TRA_PHI", "Từng lá"].map((label) => label);
+  const json = JSON.stringify(screen.toJSON());
+  const positions = order.slice(0, 5).map((label) => json.indexOf(label));
+  expect(positions.every((index) => index >= 0)).toBe(true);
+  expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+  expect(screen.getAllByText("Miễn phí")).toHaveLength(3);
+  expect(screen.getByText("Trọng lượng")).toBeTruthy();
+  expect(screen.getByText("2 lá xuôi, 1 lá ngược.")).toBeTruthy();
+  expect(screen.getByText("Viết nháp một tin nhắn, chưa gửi.")).toBeTruthy();
+  expect(screen.getByText("Soạn sẵn theo nhóm lá của trải bài này.")).toBeTruthy();
+  expect(screen.getByText("Câu hỏi soạn sẵn, không dùng AI.")).toBeTruthy();
+  fireEvent.press(screen.getByRole("button", { name: "Viết vào Nhật ký" }));
+  expect(onWriteJournal).toHaveBeenCalledWith("Điều gì khiến mình ngại nhắn trước?");
+});
+
+test("an AI-written reflection is kept and labelled as AI, and a single card hides the pairing block", () => {
+  const screen = render(
+    <TarotResultView language="vi" question="" cards={[card("The Star", "Thông điệp", "Ngôi Sao", "Đoạn AI")]} summary="Một câu ngắn." sourceLabel="" extraSections={[]}
+      reflection="Câu hỏi do AI viết?" reflectionIsAi freeBlocks={{ ...freeBlocks, pairing: null }} />
+  );
+  expect(screen.queryByText("Các lá nói gì với nhau")).toBeNull();
+  expect(screen.getByText("“Câu hỏi do AI viết?”")).toBeTruthy();
+  expect(screen.getByText(/AI viết riêng cho câu hỏi này/)).toBeTruthy();
+  expect(screen.getAllByText("Miễn phí")).toHaveLength(2);
+});
+
+test("every action in the free blocks is at least 48 points tall and the English copy is complete", () => {
+  const screen = render(
+    <TarotResultView language="en" question="" cards={[card("The Star", "Message", "The Star", "AI paragraph"), card("Two of Cups", "You", "Two of Cups", "Library")]} summary="Short." sourceLabel="" extraSections={[]}
+      reflection="" freeBlocks={freeBlocks} onWriteJournal={jest.fn()} />
+  );
+  const write = screen.getByRole("button", { name: "Write in Journal" });
+  expect(StyleSheet.flatten(write.props.style).minHeight).toBeGreaterThanOrEqual(48);
+  expect(screen.getByText("What the cards say to each other")).toBeTruthy();
+  expect(screen.getByText("One small step this week")).toBeTruthy();
+  expect(screen.getAllByText("Free")).toHaveLength(3);
 });
 
 test("each card says whether its paragraph is the reading for this question or the general meaning (analysis TA-08)", () => {
