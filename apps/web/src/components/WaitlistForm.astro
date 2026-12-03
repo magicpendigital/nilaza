@@ -1,24 +1,41 @@
 ---
 import type { Locale } from "../lib/site";
 import { waitlistConfig } from "../lib/waitlistConfig";
-const { locale } = Astro.props as { locale: Locale };
+// showPrice: the Premium price line is drawn only under the home page form (WEB1, Owner decision 3).
+const { locale, showPrice = false } = Astro.props as { locale: Locale; showPrice?: boolean };
 const { endpoint, siteKey, enabled } = waitlistConfig;
 const vi = locale === "vi";
+const onLanding = Astro.url.pathname.replace(/\/+$/, "") === `/${locale}`;
+const featuresHref = onLanding ? "#features" : `/${locale}#features`;
+const featuresLabel = vi ? "Xem các tính năng" : "See the features";
+const cta = vi ? "Đăng ký trước ra mắt" : "Join the waitlist";
 ---
-{enabled ? <form class="waitlist" data-waitlist data-endpoint={endpoint} data-locale={locale} data-turnstile-key={siteKey}>
-  <label><span>{vi ? "Email của bạn" : "Your email"}</span><input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="254" required placeholder="you@example.com" /></label>
-  <label><span>{vi ? "Điều bạn muốn khám phá" : "What would you like to explore?"}</span><select name="interest">
-    <option value="reflection">{vi ? "Sáng rõ & tự chiêm nghiệm" : "Clarity & reflection"}</option><option value="tarot">Tarot</option><option value="guides">{vi ? "Người dẫn đường AI" : "AI guides"}</option><option value="astrology">{vi ? "Chiêm tinh" : "Astrology"}</option>
-  </select></label>
-  <label class="trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
-  <label class="consent"><input type="checkbox" name="consent" required /> <span>{vi ? "Tôi đồng ý để Nilaza lưu email và gửi thông tin ra mắt, cơ hội trải nghiệm sớm. Khi gửi cập nhật, email sẽ có cách hủy nhận tin." : "I agree to Nilaza storing my email and sending launch news and early access opportunities. Updates will include a way to unsubscribe."}</span></label>
-  <a class="privacy-link" href={"/" + locale + "/privacy"}>{vi ? "Email được sử dụng như thế nào?" : "How will my email be used?"} ↗</a>
-  <div data-turnstile-host></div>
-  <button class="button" type="submit" disabled>{vi ? "Đăng ký trước ra mắt" : "Join the waitlist"}</button>
-  <p class="form-assurance">{vi ? "Miễn phí · Không cần thanh toán · Chưa phải tài khoản ứng dụng." : "Free · No payment required · This does not create an app account."}</p>
-  <p class="form-status" role="status" aria-live="polite">{vi ? "Đang tải bước xác minh…" : "Loading verification…"}</p>
-  <noscript><p>{vi ? "Bật JavaScript để xác minh và gửi đăng ký an toàn." : "Enable JavaScript to verify and submit your signup securely."}</p></noscript>
-</form> : <aside class="beta-notice"><p class="eyebrow">{vi ? "Đăng ký trước ra mắt" : "Prelaunch waitlist"}</p><h3>{vi ? "Kết nối đăng ký đang được hoàn thiện." : "Signup is being connected."}</h3><p>{vi ? "Nilaza chưa ra mắt công khai. Biểu mẫu hiện chưa sẵn sàng nhận email; bạn vui lòng quay lại sau." : "Nilaza has not launched publicly. The form is not ready to accept emails yet; please check back soon."}</p><a href={"/" + locale + "/help/beta-waitlist"}>{vi ? "Tìm hiểu về đăng ký trước ra mắt" : "About the prelaunch waitlist"} →</a></aside>}
+{enabled ? <form class="waitlist" data-waitlist data-endpoint={endpoint} data-locale={locale} data-turnstile-key={siteKey} aria-label={cta} novalidate>
+  <div class="waitlist-fields" data-fields>
+    <label class="field"><span>{vi ? "Email của bạn" : "Your email"}</span><input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="254" required placeholder="you@example.com" /></label>
+    <p class="field-error" data-email-error hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><span>{vi ? "Email chưa đúng dạng. Ví dụ: ten@example.com" : "This email does not look right. Example: name@example.com"}</span></p>
+    <label class="field"><span>{vi ? "Điều bạn muốn khám phá" : "What would you like to explore?"}</span><select name="interest">
+      <option value="reflection">{vi ? "Sáng rõ & tự chiêm nghiệm" : "Clarity & reflection"}</option><option value="tarot">Tarot</option><option value="guides">{vi ? "Người dẫn đường AI" : "AI guides"}</option><option value="astrology">{vi ? "Chiêm tinh" : "Astrology"}</option>
+    </select></label>
+    <label class="trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    <label class="consent"><input type="checkbox" name="consent" required /> <span>{vi ? "Tôi đồng ý để Nilaza lưu email và gửi thông tin ra mắt, cơ hội trải nghiệm sớm. Khi gửi cập nhật, email sẽ có cách hủy nhận tin." : "I agree to Nilaza storing my email and sending launch news and early access opportunities. Updates will include a way to unsubscribe."}</span></label>
+    <a class="privacy-link" href={"/" + locale + "/privacy"}>{vi ? "Email được sử dụng như thế nào?" : "How will my email be used?"} ↗</a>
+    <div data-turnstile-host></div>
+  </div>
+  <div class="form-status form-msg" role="status" aria-live="polite" data-kind="info">
+    <span class="msg-icon" data-status-icon aria-hidden="true"></span>
+    <div><span data-status-text><strong>{vi ? "Đang chuẩn bị form, khoảng vài giây." : "Getting the form ready, a few seconds."}</strong> {vi ? "Bạn cứ điền email trước." : "You can type your email meanwhile."}</span><div class="form-progress" data-progress aria-hidden="true"><i></i></div><button class="button secondary compact" type="button" data-prep-retry hidden>{vi ? "Thử lại" : "Try again"}</button></div>
+  </div>
+  <div class="form-alert form-msg" role="alert" data-alert hidden>
+    <span class="msg-icon" data-alert-icon aria-hidden="true"></span>
+    <div data-alert-text></div>
+  </div>
+  <button class="button wide" type="submit" disabled>{cta}</button>
+  <a class="privacy-link after-link" href={featuresHref} data-after hidden>{featuresLabel} →</a>
+  <p class="form-assurance" data-assurance>{vi ? "Đăng ký miễn phí · Không cần thanh toán · Chưa phải tài khoản ứng dụng · Ngày mời chưa được đảm bảo." : "Signup is free · No payment required · This does not create an app account · Invitation timing is not guaranteed."}</p>
+  {showPrice && <p class="form-price" data-price>{vi ? "Đăng ký trước là miễn phí. Trong ứng dụng có phần dùng miễn phí và gói Premium: 99.000 ₫ / tháng hoặc 799.000 ₫ / năm, thanh toán qua Google Play." : "Signing up is free. The app has a free part and a Premium plan: 99,000 ₫ / month or 799,000 ₫ / year, paid through Google Play."}</p>}
+  <noscript><p>{vi ? "Bật JavaScript để gửi đăng ký an toàn." : "Enable JavaScript to submit your signup securely."}</p></noscript>
+</form> : <aside class="beta-notice"><p class="eyebrow">{vi ? "Đăng ký trước ra mắt" : "Prelaunch waitlist"}</p><h3>{vi ? "Kết nối đăng ký đang được hoàn thiện." : "Signup is being connected."}</h3><p>{vi ? "Nilaza chưa ra mắt công khai. Biểu mẫu hiện chưa sẵn sàng nhận email; bạn vui lòng quay lại sau." : "Nilaza has not launched publicly. The form is not ready to accept emails yet; please check back soon."}</p><a href={featuresHref}>{featuresLabel} →</a><p class="beta-more">{vi ? <>Cần hỏi thêm? Xem <a href={`/${locale}/privacy`}>Quyền riêng tư</a> hoặc <a href={`/${locale}/terms`}>Điều khoản</a> ở cuối trang.</> : <>More questions? See <a href={`/${locale}/privacy`}>Privacy</a> or <a href={`/${locale}/terms`}>Terms</a> at the bottom of the page.</>}</p></aside>}
 <script>
   import { trackPublicEvent } from "../lib/analytics";
   import { shareArrivalAt, shareUtm } from "../lib/shareLanding";
@@ -26,43 +43,187 @@ const vi = locale === "vi";
   type Turnstile = { render: (container: HTMLElement, options: Record<string, unknown>) => string; reset: (id: string) => void };
   const win = window as typeof window & { turnstile?: Turnstile };
   const forms = [...document.querySelectorAll<HTMLFormElement>("[data-waitlist]")];
-  // This runs after the async script's load event. ready() rejects async scripts.
-  const init = () => {
-    if (!win.turnstile) return;
-    for (const form of forms) {
-      const status = form.querySelector<HTMLElement>(".form-status")!;
-      const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
-      const host = form.querySelector<HTMLElement>("[data-turnstile-host]")!;
-      const vi = form.dataset.locale === "vi";
-      let token = ""; let sending = false;
-      const widget = win.turnstile!.render(host, { sitekey: form.dataset.turnstileKey, language: vi ? "vi" : "en", theme: "auto", size: host.clientWidth < 300 ? "compact" : "normal",
-        callback: (value: string) => { token = value; button.disabled = sending; if (!form.dataset.status) status.textContent = ""; },
-        "expired-callback": () => { token = ""; button.disabled = true; if (!sending) status.textContent = vi ? "Xác minh đã hết hạn. Vui lòng xác minh lại." : "Verification expired. Please verify again."; },
-        "error-callback": () => { token = ""; button.disabled = true; status.textContent = vi ? "Chưa tải được xác minh. Kiểm tra kết nối hoặc tải lại trang." : "Verification could not load. Check your connection or reload the page."; }
-      });
-      form.addEventListener("submit", async event => {
-        event.preventDefault(); if (sending || !token || !form.reportValidity()) return;
-        const data = new FormData(form); sending = true; button.disabled = true; form.setAttribute("aria-busy", "true");
-        status.textContent = vi ? "Đang ghi nhận đăng ký…" : "Submitting your signup…";
-        // Short Tarot links (/c/…, /r/…) carry no utm query; their path gives the same enumerated values.
-        const result = await sendWaitlistRequest(form.dataset.endpoint!, { email: data.get("email"), interest: data.get("interest"), locale: vi ? "vi" : "en", website: data.get("website"), consent: data.get("consent") === "on", turnstileToken: token, utm: shareUtm(location.pathname, location.search) });
-        form.dataset.status = result;
-        if (result === "accepted") {
-          form.reset(); status.textContent = vi ? "Đã ghi nhận đăng ký trước ra mắt. Đây chưa phải tài khoản hoặc lời mời dùng ứng dụng; thời điểm và điều kiện trải nghiệm sẽ được thông báo sau." : "Your prelaunch signup has been recorded. This is not an account or an invitation to use the app; access timing and conditions will be announced later.";
-          trackPublicEvent("waitlist_success", { locale: vi ? "vi" : "en", surface: "landing_waitlist" });
-          // A signup that began on a Nilaza share link: enumerated values only, never the email or free text.
-          const arrival = shareArrivalAt(location.pathname, location.search);
-          if (arrival.fromShare) trackPublicEvent("signup_from_share", { locale: vi ? "vi" : "en", source: "share", surface: arrival.surface, medium: arrival.medium });
-        } else status.textContent = result === "challenge_failed" ? (vi ? "Xác minh chưa hợp lệ hoặc đã hết hạn. Xác minh lại rồi thử gửi; thông tin của bạn vẫn được giữ." : "Verification failed or expired. Verify again and retry; your details have been kept.") : result === "invalid_request" ? (vi ? "Kiểm tra email và sự đồng ý nhận tin rồi thử lại." : "Check your email and consent, then retry.") : (vi ? "Chưa ghi nhận được đăng ký. Thông tin vẫn được giữ; vui lòng thử lại sau." : "Your signup could not be recorded. Your details have been kept; please try again shortly.");
-        sending = false; token = ""; button.disabled = true; form.removeAttribute("aria-busy"); win.turnstile?.reset(widget);
-      });
-    }
+  const turnstileSrc = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  const icons = {
+    clock: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", "M12 7v5l3 2"],
+    check: ["M20 6 9 17l-5-5"],
+    warning: ["M12 9v4", "M12 17h.01", "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"],
+    offline: ["M12 20h.01", "M8.5 16.429a5 5 0 0 1 7 0", "M5 12.859a10 10 0 0 1 5.17-2.69", "M19 12.859a10 10 0 0 0-2.007-1.523", "M2 8.82a15 15 0 0 1 4.177-2.643", "M22 8.82a15 15 0 0 0-11.288-3.764", "m2 2 20 20"]
   };
+  const drawIcon = (host: HTMLElement, name: keyof typeof icons) => {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    for (const [key, value] of Object.entries({ width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round" })) svg.setAttribute(key, value);
+    for (const d of icons[name]) { const path = document.createElementNS(ns, "path"); path.setAttribute("d", d); svg.append(path); }
+    host.replaceChildren(svg);
+  };
+  // Message = bold lead + plain text, built as text nodes only.
+  const write = (host: HTMLElement, lead: string, rest = "") => {
+    const strong = document.createElement("strong"); strong.textContent = lead;
+    host.replaceChildren(...(lead ? [strong] : []), ...(rest ? [document.createTextNode((lead ? " " : "") + rest)] : []));
+  };
+  type Failure = "invalid" | "rate_limited" | "challenge" | "offline" | "server";
+  const controllers: { ready: () => void; scriptFailed: () => void }[] = [];
+  const loadTurnstile = () => {
+    document.querySelector(`script[src="${turnstileSrc}"]`)?.remove();
+    const script = document.createElement("script"); script.src = turnstileSrc; script.async = true;
+    // This runs after the async script's load event. ready() rejects async scripts.
+    script.onload = () => controllers.forEach(item => item.ready());
+    script.onerror = () => controllers.forEach(item => item.scriptFailed());
+    document.head.append(script);
+  };
+
+  for (const form of forms) {
+    const status = form.querySelector<HTMLElement>(".form-status")!;
+    const statusText = status.querySelector<HTMLElement>("[data-status-text]")!;
+    const statusIcon = status.querySelector<HTMLElement>("[data-status-icon]")!;
+    const progress = status.querySelector<HTMLElement>("[data-progress]")!;
+    const prepRetry = status.querySelector<HTMLButtonElement>("[data-prep-retry]")!;
+    const alert = form.querySelector<HTMLElement>("[data-alert]")!;
+    const alertText = alert.querySelector<HTMLElement>("[data-alert-text]")!;
+    const alertIcon = alert.querySelector<HTMLElement>("[data-alert-icon]")!;
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const host = form.querySelector<HTMLElement>("[data-turnstile-host]")!;
+    const email = form.querySelector<HTMLInputElement>("input[name=email]")!;
+    const consent = form.querySelector<HTMLInputElement>("input[name=consent]")!;
+    const emailError = form.querySelector<HTMLElement>("[data-email-error]")!;
+    const vi = form.dataset.locale === "vi";
+    const submitLabel = button.textContent ?? "";
+    const retryLabel = vi ? "Thử lại" : "Try again";
+    const notSignedUp = vi ? "Bạn chưa được đăng ký." : "You are not signed up yet.";
+    const kept = vi ? " Email bạn điền vẫn còn trong ô phía trên." : " The email you entered is still in the field above.";
+    let token = ""; let widget: string | null = null;
+    let phase: "preparing" | "ready" | "sending" | "done" = "preparing";
+    let queued = false; let retryPreparation = false; let errorShown = false;
+    let slowTimer = 0; let failTimer = 0;
+
+    const setButton = (label: string, disabled: boolean) => { button.textContent = label; button.disabled = disabled; };
+    const hideStatus = () => { status.hidden = true; prepRetry.hidden = true; };
+    const showStatus = (kind: "info" | "ok", icon: "clock" | "check", lead: string, rest: string, options: { bar?: boolean; retry?: boolean } = {}) => {
+      status.dataset.kind = kind; drawIcon(statusIcon, icon); write(statusText, lead, rest);
+      progress.hidden = !options.bar; prepRetry.hidden = !options.retry; status.hidden = false;
+    };
+    const hideAlert = () => { alert.hidden = true; alertText.replaceChildren(); errorShown = false; };
+    const clearFieldErrors = () => { emailError.hidden = true; email.removeAttribute("aria-invalid"); email.removeAttribute("aria-describedby"); consent.removeAttribute("aria-invalid"); };
+    const showPreparing = () => {
+      if (queued) showStatus("info", "clock", vi ? "Đang chuẩn bị form, khoảng vài giây." : "Getting the form ready, a few seconds.", vi ? "Bạn không cần bấm lại." : "No need to press again.", { bar: true });
+      else showStatus("info", "clock", vi ? "Đang chuẩn bị form, khoảng vài giây." : "Getting the form ready, a few seconds.", vi ? "Bạn cứ điền email trước." : "You can type your email meanwhile.", { bar: true });
+    };
+    const showFailure = (kind: Failure) => {
+      hideStatus(); errorShown = true;
+      drawIcon(alertIcon, kind === "offline" ? "offline" : "warning");
+      if (kind === "invalid") write(alertText, "", vi ? "Kiểm tra email và sự đồng ý nhận tin rồi thử lại." : "Check your email and consent, then try again.");
+      else if (kind === "rate_limited") write(alertText, notSignedUp, (vi ? "Đang có quá nhiều lượt đăng ký từ cùng một mạng, ví dụ Wi-Fi dùng chung. Vui lòng thử lại sau khoảng một giờ." : "There are too many signups from the same network right now, for example shared Wi-Fi. Please try again in about an hour.") + kept);
+      else if (kind === "challenge") write(alertText, notSignedUp, (vi ? "Bước kiểm tra chống spam chưa xong. Kiểm tra kết nối rồi bấm Thử lại." : "The anti-spam check did not finish. Check your connection, then press Try again.") + kept);
+      else if (kind === "offline") write(alertText, notSignedUp, (vi ? "Máy đang không có kết nối mạng. Kết nối lại rồi bấm Thử lại." : "This device has no network connection. Reconnect, then press Try again.") + kept);
+      else write(alertText, notSignedUp, (vi ? "Hệ thống đang gặp lỗi, không phải do bạn. Bấm Thử lại hoặc quay lại sau." : "Our system hit an error; it is not your fault. Press Try again or come back later.") + kept);
+      alert.hidden = false;
+      setButton(kind === "invalid" || kind === "rate_limited" ? submitLabel : retryLabel, false);
+    };
+    const stopTimers = () => { window.clearTimeout(slowTimer); window.clearTimeout(failTimer); };
+    const preparationFailed = () => {
+      stopTimers(); token = ""; queued = false; phase = "preparing"; retryPreparation = true; showFailure("challenge");
+    };
+    // silent: a new check runs in the background while an error or the ready form is on screen.
+    const startPreparation = (silent: boolean) => {
+      stopTimers(); token = ""; phase = "preparing";
+      if (!silent) showPreparing();
+      slowTimer = window.setTimeout(() => {
+        if (phase !== "preparing" || errorShown) return;
+        showStatus("info", "clock", vi ? "Lâu hơn thường lệ." : "Taking longer than usual.", vi ? "Bạn có thể chờ thêm hoặc bấm Thử lại." : "You can keep waiting or press Try again.", { bar: true, retry: true });
+      }, 10000);
+      failTimer = window.setTimeout(() => { if (phase === "preparing") preparationFailed(); }, 30000);
+    };
+    const restartPreparation = () => {
+      retryPreparation = false; hideAlert(); if (!queued) setButton(submitLabel, false);
+      startPreparation(false);
+      if (win.turnstile && widget !== null) win.turnstile.reset(widget); else if (win.turnstile) render(); else loadTurnstile();
+    };
+    const send = async () => {
+      const data = new FormData(form); phase = "sending"; queued = false; hideAlert(); form.setAttribute("aria-busy", "true");
+      setButton(vi ? "Đang ghi nhận đăng ký…" : "Recording your signup…", true);
+      showStatus("info", "clock", vi ? "Đang ghi nhận đăng ký…" : "Recording your signup…", "", { bar: true });
+      // Short Tarot links (/c/…, /r/…) carry no utm query; their path gives the same enumerated values.
+      const result = await sendWaitlistRequest(form.dataset.endpoint!, { email: data.get("email"), interest: data.get("interest"), locale: vi ? "vi" : "en", website: data.get("website"), consent: data.get("consent") === "on", turnstileToken: token, utm: shareUtm(location.pathname, location.search) });
+      form.dataset.status = result; form.removeAttribute("aria-busy"); token = "";
+      if (result === "accepted") {
+        phase = "done"; stopTimers(); form.reset();
+        for (const part of form.querySelectorAll<HTMLElement>("[data-fields],[data-assurance],[data-price]")) part.hidden = true;
+        button.hidden = true; form.querySelector<HTMLElement>("[data-after]")!.hidden = false;
+        showStatus("ok", "check", vi ? "Đã ghi nhận đăng ký của bạn." : "Your signup has been recorded.", vi ? "Bạn chưa cần làm gì thêm. Nilaza không gửi email ngay sau khi đăng ký; khi có tin ra mắt, email sẽ đến địa chỉ này và luôn có liên kết hủy nhận tin. Đây chưa phải tài khoản hay lời mời dùng ứng dụng." : "There is nothing more you need to do. Nilaza does not send an email right after signup; when there is launch news, it will arrive at this address and always include an unsubscribe link. This is not an account or an invitation to use the app.");
+        trackPublicEvent("waitlist_success", { locale: vi ? "vi" : "en", surface: "landing_waitlist" });
+        // A signup that began on a Nilaza share link: enumerated values only, never the email or free text.
+        const arrival = shareArrivalAt(location.pathname, location.search);
+        if (arrival.fromShare) trackPublicEvent("signup_from_share", { locale: vi ? "vi" : "en", source: "share", surface: arrival.surface, medium: arrival.medium });
+        return;
+      }
+      if (result === "challenge_failed") { preparationFailed(); return; }
+      showFailure(result === "invalid_request" ? "invalid" : result === "rate_limited" ? "rate_limited" : navigator.onLine === false ? "offline" : "server");
+      // Each check result is single-use: fetch a fresh one quietly so the next press can send.
+      startPreparation(true);
+      if (win.turnstile && widget !== null) win.turnstile.reset(widget);
+    };
+    const render = () => {
+      if (!win.turnstile || widget !== null) return;
+      widget = win.turnstile.render(host, { sitekey: form.dataset.turnstileKey, language: vi ? "vi" : "en", theme: "auto", size: host.clientWidth < 300 ? "compact" : "normal",
+        callback: (value: string) => {
+          token = value; stopTimers(); if (phase !== "preparing") return;
+          phase = "ready";
+          if (queued) void send(); else if (!errorShown) hideStatus();
+        },
+        "expired-callback": () => { if (phase === "ready") startPreparation(true); else token = ""; },
+        "error-callback": () => { if (phase !== "sending" && phase !== "done") preparationFailed(); }
+      });
+    };
+
+    form.addEventListener("submit", event => {
+      event.preventDefault(); if (phase === "sending" || phase === "done") return;
+      if (retryPreparation) { restartPreparation(); return; }
+      clearFieldErrors();
+      const emailValid = email.value.trim() !== "" && email.checkValidity();
+      if (!emailValid || !consent.checked) {
+        if (!emailValid) { emailError.hidden = false; emailError.id ||= `waitlist-email-error-${forms.indexOf(form)}`; email.setAttribute("aria-invalid", "true"); email.setAttribute("aria-describedby", emailError.id); }
+        if (!consent.checked) consent.setAttribute("aria-invalid", "true");
+        showFailure("invalid"); (emailValid ? consent : email).focus();
+        return;
+      }
+      hideAlert();
+      if (navigator.onLine === false) { showFailure("offline"); return; }
+      if (!token) { queued = true; setButton(vi ? "Sẽ gửi ngay khi form sẵn sàng…" : "Will send as soon as the form is ready…", true); showPreparing(); return; }
+      void send();
+    });
+    email.addEventListener("input", () => { if (!emailError.hidden) clearFieldErrors(); });
+    prepRetry.addEventListener("click", restartPreparation);
+    controllers.push({ ready: render, scriptFailed: () => { if (phase === "preparing") preparationFailed(); } });
+    drawIcon(statusIcon, "clock"); button.disabled = false; startPreparation(false);
+  }
   if (forms.length) {
-    if (win.turnstile) init();
-    else { const script = document.createElement("script"); script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; script.async = true; script.onload = init; script.onerror = () => { for (const form of forms) form.querySelector<HTMLElement>(".form-status")!.textContent = form.dataset.locale === "vi" ? "Chưa tải được xác minh. Kiểm tra kết nối hoặc tải lại trang." : "Verification could not load. Check your connection or reload the page."; }; document.head.append(script); }
+    if (win.turnstile) controllers.forEach(item => item.ready());
+    else loadTurnstile();
   }
 </script>
 <style>
-.waitlist{display:grid;gap:16px;max-width:620px;min-width:0}.waitlist>label:not(.consent){display:grid;gap:7px}.waitlist label>span{font-size:.85rem;color:var(--moon)}input,select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:var(--radius);background:#0f0e0d;color:var(--ivory);padding:14px;outline:none;font-size:16px}input:focus,select:focus{border-color:var(--gold)}.consent{display:flex;align-items:flex-start;gap:10px;min-height:48px;cursor:pointer}.consent input{width:22px;min-height:22px;flex:none;margin-top:3px}.consent span{font-size:.85rem!important;line-height:1.6}.trap{position:absolute!important;left:-9999px!important}.waitlist .button{justify-self:start;min-height:48px}.waitlist .button:disabled{opacity:.65;cursor:wait}.form-assurance{margin:-7px 0 0;font-size:.8rem;color:var(--moon)}.form-status{min-height:1.5em;margin:0;color:var(--gold);font-size:.9rem}.privacy-link{color:var(--gold);font-size:.85rem;min-height:48px;display:inline-flex;align-items:center}.beta-notice{padding:28px;border:1px solid var(--line);border-radius:8px;background:rgba(14,90,90,.07)}.beta-notice h3{font:400 2rem/1.1 var(--display);margin:10px 0}.beta-notice p{max-width:52ch}.beta-notice a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold)}:global(.paper) .beta-notice{border-color:rgba(21,20,22,.2);color:var(--ink)}:global(.paper) .beta-notice a,:global(.paper) .beta-notice .eyebrow,:global(.paper) .form-status,:global(.paper) .privacy-link{color:var(--teal)}:global(.paper) .waitlist label>span,:global(.paper) .form-assurance{color:#655f59}
+.waitlist{--field-label:var(--moon);--form-muted:var(--moon);--form-link:var(--gold);--form-strong:var(--ivory);--msg-info-line:rgba(14,90,90,.9);--msg-info-ink:#bcded3;--msg-info-bg:rgba(14,90,90,.2);--msg-err-bg:var(--ink-2);--price-ink:#d0c8bb;--price-line:var(--line);--bar-track:rgba(188,222,211,.22);--bar-fill:#bcded3;display:grid;gap:16px;max-width:620px;min-width:0}
+:global(.paper) .waitlist{--field-label:#655f59;--form-muted:#655f59;--form-link:var(--teal);--form-strong:var(--ink);--msg-info-line:rgba(14,90,90,.45);--msg-info-ink:var(--teal);--msg-info-bg:rgba(14,90,90,.06);--msg-err-bg:#fffaf1;--price-ink:#4d4640;--price-line:rgba(21,20,22,.16);--bar-track:rgba(14,90,90,.18);--bar-fill:var(--teal)}
+.waitlist-fields{display:grid;gap:16px;min-width:0}.waitlist [hidden]{display:none!important}
+.field{display:grid;gap:7px}.waitlist label>span{font-size:.85rem;font-weight:500;color:var(--field-label)}
+input,select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:var(--radius);background:#0f0e0d;color:var(--ivory);padding:0 14px;outline:none;font-size:16px}input:focus,select:focus{border-color:var(--gold)}input:focus-visible,select:focus-visible{outline:2px solid var(--form-link);outline-offset:2px}
+:global(.paper) .waitlist input,:global(.paper) .waitlist select{background:#fffaf1;color:var(--ink);border-color:rgba(21,20,22,.18)}
+.waitlist input[aria-invalid="true"]{border:2px solid var(--form-strong)}
+.field-error{display:flex;gap:6px;align-items:flex-start;margin:-9px 0 0;color:var(--form-strong);font-size:.82rem;font-weight:600}.field-error svg{flex:none;margin-top:.15em}
+.consent{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;min-height:48px;cursor:pointer}.consent input{width:22px;height:22px;min-height:22px;padding:0;margin:2px 0 0;accent-color:var(--teal)}.consent span{font-size:.85rem!important;font-weight:400!important;line-height:1.6;color:var(--form-muted)}:global(.paper) .consent span{color:#4d4640}
+.trap{position:absolute!important;left:-9999px!important}
+.privacy-link{color:var(--form-link);font-size:.85rem;min-height:48px;display:inline-flex;align-items:center;justify-self:start}
+.form-msg{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;margin:0;padding:12px 14px;border-radius:var(--radius);font-size:.88rem;line-height:1.45}.form-msg :global(strong){font-weight:700}.msg-icon{display:flex;margin-top:1px}
+.form-status{border:1px solid var(--msg-info-line);color:var(--msg-info-ink);background:var(--msg-info-bg)}.form-status[data-kind="ok"]{border-color:var(--teal);background:var(--teal);color:var(--ivory)}
+.form-alert{border:2px solid var(--form-strong);background:var(--msg-err-bg);color:var(--form-strong)}
+.form-progress{height:6px;border-radius:99px;background:var(--bar-track);overflow:hidden;margin-top:8px}.form-progress i{display:block;width:38%;height:100%;border-radius:99px;background:var(--bar-fill);animation:waitlist-slide 1.6s ease-in-out infinite}
+@keyframes waitlist-slide{from{transform:translateX(-100%)}to{transform:translateX(270%)}}
+.form-status .button{margin-top:10px;min-height:44px;padding:0 14px;font-size:.85rem;color:inherit;border-color:currentColor}
+.waitlist>.button{width:100%;min-height:48px;white-space:normal;text-align:center}.waitlist>.button:disabled{opacity:.65;cursor:wait}
+.form-assurance{margin:0;font-size:.8rem;color:var(--form-muted)}
+.form-price{margin:0;padding-top:12px;border-top:1px solid var(--price-line);color:var(--price-ink);font-size:.85rem;line-height:1.5}
+.beta-notice{display:grid;gap:10px;justify-items:start;max-width:620px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(14,90,90,.07)}.beta-notice>*{margin:0}.beta-notice h3{font:500 1.7rem/1.1 var(--display)}.beta-notice p{max-width:52ch}.beta-notice>a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold);font-size:.85rem}.beta-more{font-size:.8rem;color:var(--moon)}.beta-more a{display:inline-block;padding:14px 0;color:inherit;text-underline-offset:3px}
+:global(.paper) .beta-notice{background:#fffaf1;border-color:rgba(21,19,17,.14);color:var(--ink)}:global(.paper) .beta-notice>p:not(.eyebrow):not(.beta-more){color:#4d4640}:global(.paper) .beta-notice>a,:global(.paper) .beta-notice .eyebrow{color:var(--teal)}:global(.paper) .beta-more{color:#655f59}
+@media(prefers-reduced-motion:reduce){.form-progress i{animation:none;width:60%}}
 </style>

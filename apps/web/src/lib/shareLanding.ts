@@ -260,6 +260,22 @@ export function shareArrivalAt(pathname: string, search: string): ShareArrival {
   return path ? shortArrival(path, path.code.endsWith("q")) : fromQuery;
 }
 
+/**
+ * Invite link a visitor sends from the web compare page (Owner 03/12/2026: per-channel marketing data). Same utm shape as the app's
+ * invite link (source share, medium invite, campaign astro_invite, content = a random id) plus utm_term=web so web-sent invites
+ * can be told from app-sent ones. It carries the Sun sign only: never the birth date and nothing else from the page.
+ */
+export function webInviteUrl(origin: string, locale: string, sign: ZodiacId, id: string): string {
+  const params = new URLSearchParams({ s: sign, utm_source: "share", utm_medium: "invite", utm_campaign: "astro_invite", utm_content: id, utm_term: "web" });
+  return `${origin}/${locale}/compare?${params.toString()}`;
+}
+
+/** Random 8-character id (lowercase letters and digits, like the app's) for utm_content; it identifies no person. */
+export function newInviteId(random: (bytes: Uint8Array) => Uint8Array = (bytes) => crypto.getRandomValues(bytes)): string {
+  const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
+  return Array.from(random(new Uint8Array(8)), (byte) => alphabet[byte % alphabet.length]).join("");
+}
+
 const utmKeys =["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 
 /** utm values the waitlist form forwards: from the query as before, or, for a short Tarot path, its three enumerated values. */
