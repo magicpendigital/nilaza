@@ -2,7 +2,6 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import WaitlistForm from "../../../components/WaitlistForm.astro";
 import { locales, type Locale } from "../../../lib/site";
-import ShareCta from "../../../components/share/ShareCta.astro";
 import ShareTrust from "../../../components/share/ShareTrust.astro";
 import { shareCtaOf } from "../../../lib/shareCta";
 import { zodiac } from "../../../lib/shareLanding";
@@ -20,8 +19,9 @@ const description = vi ? "Một người bạn mời bạn so hai Mặt Trời. 
   <section class="hero"><div class="shell">
     <p class="eyebrow">{vi ? "Lời mời so bản đồ sao" : "Star chart invite"}</p>
     <h1 class="display">{vi ? "Hai Mặt Trời gặp nhau thế nào?" : "How do two Suns meet?"}</h1>
-    <p class="lead" data-friend>{vi ? "Nhập ngày sinh để xem cung Mặt Trời của bạn và cách hai nhịp có thể gặp nhau." : "Enter a birth date to see your Sun sign and how two rhythms may meet."}</p>
-    <form class="date-form" data-form novalidate>
+    <p class="cmp-what">{vi ? "So cung Mặt Trời của hai người: bạn và người đã gửi lời mời." : "Compare the Sun signs of two people: you and the person who sent the invite."}</p>
+    <p class="lead" data-friend>{vi ? "Liên kết này chưa kèm cung của người gửi. Bạn vẫn xem được cung Mặt Trời của mình, rồi nhờ bạn ấy gửi lại lời mời." : "This link does not include the sender’s sign. You can still see your own Sun sign, then ask them to send the invite again."}</p>
+    <form class="date-form" data-form data-hide-sticky-cta novalidate>
       <label><span>{vi ? "Ngày sinh của bạn" : "Your birth date"}</span><input type="date" name="birth" required min="1900-01-01" /></label>
       <button class="button" type="submit">{vi ? "Xem kết quả" : "See the result"}</button>
     </form>
@@ -33,18 +33,24 @@ const description = vi ? "Một người bạn mời bạn so hai Mặt Trời. 
       <p class="pair-body" data-pair-body></p>
       <p class="note" data-note></p>
       <p class="note" data-footer></p>
+      <div class="share-box">
+        <button class="button secondary" type="button" data-invite>{vi ? "Gửi lời mời cho một người bạn" : "Send an invite to a friend"}</button>
+        <p class="note">{vi ? "Liên kết chỉ chứa cung Mặt Trời, không chứa ngày sinh." : "The link contains only a Sun sign, not a birth date."}</p>
+        <p class="invite-status" role="status" aria-live="polite" data-invite-status></p>
+      </div>
     </div>
-    <ShareCta {locale} variant="compare" />
     <ShareTrust {locale} />
   </div></section>
-  {cta.kind === "waitlist" && <section class="section" id="join"><div class="shell join">
-    <div><p class="eyebrow">{vi ? "Bản Android" : "Android app"}</p><h2 class="section-title">{vi ? "Đăng ký thử bản Android." : "Sign up to try the Android app."}</h2><p class="note">{vi ? "Trong ứng dụng, bản đồ sao được tính từ ngày, giờ và nơi sinh ngay trên điện thoại của bạn." : "In the app, your chart is calculated from your birth date, time and place on your own phone."}</p></div>
+  {cta.kind === "waitlist" && <section class="section paper" id="join"><div class="shell join">
+    <div><p class="eyebrow">{vi ? "Bản Android" : "Android app"}</p><h2 class="section-title">{vi ? "Đăng ký trước ra mắt." : "Join the waitlist."}</h2>
+      <div class="benefit"><p>{vi ? "Nhận tin qua email khi bản Android mở thử, để tự rút bài và xem bầu trời mỗi ngày trên điện thoại." : "Get an email when the Android app opens for testing, so you can draw cards and see the sky each day on your phone."}</p><p><strong>{vi ? "Đăng ký chỉ cần email. Ngày sinh bạn nhập ở trên không được gửi đi." : "Signing up only needs an email. The birth date you entered above is not sent anywhere."}</strong></p></div>
+      <p class="section-lead">{vi ? "Trong ứng dụng, bản đồ sao được tính từ ngày, giờ và nơi sinh ngay trên điện thoại của bạn." : "In the app, your chart is calculated from your birth date, time and place on your own phone."}</p></div>
     <WaitlistForm {locale} />
   </div></section>}
   <script is:inline type="application/json" id="compare-data" set:html={data}></script>
   <script>
     import { trackPublicEvent } from "../../../lib/analytics";
-    import { elementPairKey, isZodiacId, readShareArrival, sunSignFromDateInput, type ZodiacId } from "../../../lib/shareLanding";
+    import { elementPairKey, isZodiacId, newInviteId, readShareArrival, sunSignFromDateInput, webInviteUrl, type ZodiacId } from "../../../lib/shareLanding";
     type Text = { vi: string; en: string };
     type Data = {
       locale: "vi" | "en";
@@ -72,6 +78,21 @@ const description = vi ? "Một người bạn mời bạn so hai Mặt Trời. 
       const form = document.querySelector<HTMLFormElement>("[data-form]")!;
       const status = document.querySelector<HTMLElement>("[data-status]")!;
       const result = document.querySelector<HTMLElement>("[data-result]")!;
+      // The invite link carries the Sun sign only: never the date, and nothing else from this page.
+      let myLink = "";
+      const inviteStatus = document.querySelector<HTMLElement>("[data-invite-status]")!;
+      document.querySelector<HTMLButtonElement>("[data-invite]")!.addEventListener("click", async () => {
+        if (!myLink) return;
+        const title = vi ? "Lời mời so bản đồ sao — Nilaza" : "An invite to compare star charts — Nilaza";
+        try {
+          if (navigator.share) { await navigator.share({ title, url: myLink }); return; }
+          await navigator.clipboard.writeText(myLink);
+          inviteStatus.textContent = vi ? "Đã sao chép liên kết. Bạn dán vào tin nhắn để gửi." : "Link copied. Paste it into a message to send.";
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError") return;
+          inviteStatus.textContent = (vi ? "Chưa sao chép được. Liên kết của bạn: " : "Could not copy. Your link: ") + myLink;
+        }
+      });
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         const mine = sunSignFromDateInput(String(new FormData(form).get("birth") ?? ""));
@@ -95,10 +116,12 @@ const description = vi ? "Một người bạn mời bạn so hai Mặt Trời. 
         document.querySelector<HTMLElement>("[data-note]")!.textContent = (pair ? `${data.intro[lang]} ` : "") + (vi ? "Ngày gần ranh giới giữa hai cung có thể khác theo năm và giờ sinh." : "Dates near the edge between two signs can differ by year and birth time.");
         document.querySelector<HTMLElement>("[data-footer]")!.textContent = pair ? data.footer[lang] : "";
         result.hidden = false;
+        myLink = webInviteUrl(location.origin, lang, mine, newInviteId());
+        inviteStatus.textContent = "";
         // The variant only: never the date or a sign.
         trackPublicEvent("share_landing_try", { locale: lang, source: "share", variant: "compare" });
       });
     }
   </script>
 </BaseLayout>
-<style>.hero{padding:90px 0 80px;background:radial-gradient(circle at 25% 20%,rgba(14,90,90,.45),transparent 32%)}.hero h1{font-size:clamp(2.6rem,9vw,6rem);margin:14px 0}.lead{max-width:620px;color:var(--moon);margin:0 0 26px}.date-form{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;max-width:620px}.date-form label{display:grid;gap:7px;flex:1 1 220px}.date-form label span{font-size:.85rem;color:var(--moon)}.date-form input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:var(--radius);background:#0f0e0d;color:var(--ivory);padding:12px 14px;font-size:16px;color-scheme:dark}.date-form input:focus{border-color:var(--gold);outline:none}.date-form .button{min-height:48px}.privacy{max-width:620px;margin:14px 0 0;font-size:.85rem;color:var(--moon)}.status{min-height:1.5em;margin:8px 0 0;color:var(--gold);font-size:.9rem}.result{margin-top:34px;max-width:680px;border-top:1px solid var(--line);padding-top:26px}.sign-row{margin:0 0 6px;font:500 1.6rem/1.3 var(--display);color:var(--ivory)}.pair-title{font:500 clamp(1.6rem,4vw,2.3rem)/1.2 var(--display);color:var(--gold);margin:22px 0 10px}.pair-body{margin:0 0 14px}.note{max-width:62ch;color:var(--moon);font-size:.88rem;margin:0 0 10px}.join{display:grid;grid-template-columns:1fr 1fr;gap:80px}@media(max-width:760px){.join{grid-template-columns:1fr;gap:32px}.hero{padding:65px 0 56px}}</style>
+<style>.hero{padding:80px 0 60px;background:radial-gradient(circle at 80% 0%,rgba(14,90,90,.55),transparent 55%)}.hero h1{max-width:14ch;font-size:clamp(2.8rem,6vw,5rem);margin:10px 0 0}.cmp-what{max-width:620px;margin:16px 0 0;color:var(--ivory);font-size:1.05rem}.lead{max-width:620px;color:var(--moon);margin:10px 0 26px}.date-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;max-width:620px}.date-form label{display:grid;gap:7px;flex:1 1 220px}.date-form label span{font-size:.85rem;font-weight:500;color:var(--moon)}.date-form input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:var(--radius);background:#0f0e0d;color:var(--ivory);padding:12px 14px;font-size:16px;color-scheme:dark}.date-form input:focus{border-color:var(--gold);outline:none}.date-form input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.date-form .button{min-height:48px}.privacy{max-width:620px;margin:14px 0 0;font-size:.85rem;color:var(--moon)}.status{display:block;min-height:1.5em;margin:8px 0 0;padding:0;border:0;border-radius:0;color:var(--gold);font-size:.9rem}.result{margin-top:30px;max-width:680px;border-top:1px solid var(--line);padding-top:24px}.result :global(.sign-row){margin:0 0 6px;font:500 1.6rem/1.3 var(--display);color:var(--ivory)}.pair-title{font:500 clamp(1.6rem,4vw,1.9rem)/1.2 var(--display);color:var(--gold);margin:18px 0 10px}.pair-title:empty,.note:empty{display:none}.pair-body{margin:0 0 14px}.note{max-width:62ch;color:var(--moon);font-size:.88rem;margin:0 0 10px}.share-box{display:grid;gap:8px;justify-items:start;margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}.share-box .note{margin:0}.invite-status{margin:0;color:var(--ivory);font-size:.88rem;overflow-wrap:anywhere}.invite-status:empty{display:none}.join{display:grid;grid-template-columns:1fr 1fr;gap:80px}.join>*{min-width:0}.benefit{display:grid;gap:8px;margin-top:22px;padding:16px 18px;border-left:3px solid var(--teal);border-radius:0 var(--radius) var(--radius) 0;background:#fffaf1;color:#4d4640;font-size:.92rem}.benefit p{margin:0}.benefit strong{color:var(--ink);font-weight:600}@media(max-width:760px){.join{grid-template-columns:1fr;gap:32px}.hero{padding:40px 0 32px}.hero h1{font-size:2.6rem}}</style>

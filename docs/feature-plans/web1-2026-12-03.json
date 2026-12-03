@@ -19,6 +19,7 @@
   "apps/web/src/layouts/",
   "apps/web/src/styles/",
   "apps/web/src/lib/",
+  "scripts/share-landing.test.mjs",
   "apps/web/src/content/legal/vi/safety.md",
   "apps/web/src/content/legal/en/safety.md",
   "apps/web/public/brand/v1/illustrations/",
@@ -83,17 +84,17 @@
   },
   {
    "path": "apps/web/src/components/WaitlistForm.astro",
-   "sha256": "2e0268cd908484d940afcdfe9c9e18a84d25d9d60f9b37ba1eed57744d4e3649",
+   "sha256": "c1e1a5a5132121245c8da8572400d79e838b70627c771061c757ba9251cd8166",
    "reason": "Current form component."
   },
   {
    "path": "apps/web/src/components/FloatingNavigation.astro",
-   "sha256": "de9f0ff315c6fa6ce505bc8c50621af575b621e67ccf6b1a66d9a298bb6862b1",
+   "sha256": "136ce4e001cad4d0557dfe7a50fa3da18fc7dc832bd8f2b92313cb7b61f838ab",
    "reason": "Current back-to-top and sticky bar."
   },
   {
    "path": "apps/web/src/components/SiteFooter.astro",
-   "sha256": "60e10dce1c6f273bb3a576bbb954e8b35ffedeea90417f57e354f55a520ad08b",
+   "sha256": "f735ae2b9068b4aedf0bba974f231a28668a19f6c2ce8bc4cdc2c7477755af3f",
    "reason": "Current footer."
   },
   {
@@ -103,12 +104,12 @@
   },
   {
    "path": "apps/web/src/content/legal/vi/safety.md",
-   "sha256": "07df3fa1ae85809695687873d278e9755a7a459d91f9ad7a38d2746aa8c5131c",
+   "sha256": "3fff4fe201ecbb030bf08cc6a418ca4f2efc94c7a224f25c467f10253688ed0b",
    "reason": "Safety copy (vi)."
   },
   {
    "path": "apps/web/src/content/legal/en/safety.md",
-   "sha256": "328e283cf7a03cbd10c5199ee02bf2a1d9d8b8260baf3da342b39396c62c916e",
+   "sha256": "b28130e9fbc4ebc21cc47a5458e712eec90c3fa8bb98bf260925bcb0623c6a94",
    "reason": "Safety copy (en)."
   }
  ],
@@ -168,7 +169,7 @@
    "docs/customer-reviews/web1-2026-12-03.md",
    "PLAN.md"
   ],
-  "note": "Design-phase documents edited before this record (design gate output); no website source file edited yet."
+  "note": "Design-phase documents edited before this record (design gate output); website source files edited after this record was written; sourceReview hashes of the edited files were refreshed on 03/12/2026 after implementation; the build followed this record, which was merged before any website code was written."
  },
  "validationCommands": [
   "npm run design:contract-check",

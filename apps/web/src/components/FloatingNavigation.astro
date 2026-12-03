@@ -2,37 +2,47 @@
 import { waitlistConfig } from "../lib/waitlistConfig";
 import type { Locale } from "../lib/site";
 const { locale, waitlistTarget } = Astro.props as { locale: Locale; waitlistTarget?: string };
-const hasWaitlist = Boolean(waitlistTarget);
 const registrationOpen = waitlistConfig.enabled;
+const vi = locale === "vi";
 ---
-<div class:list={["floating-navigation", { "has-waitlist": hasWaitlist }]} data-floating-navigation data-waitlist-target={waitlistTarget}>
-  <button class="back-to-top" type="button" data-back-to-top hidden>
-    {locale === "vi" ? "Đầu trang" : "Back to top"}
-  </button>
-  {waitlistTarget && registrationOpen && (
-    <a
-      class="mobile-waitlist-cta"
-      href={waitlistTarget}
-      data-mobile-waitlist-cta
-      data-analytics-event="waitlist_cta_click"
-      data-analytics-target="mobile_sticky"
-      hidden
-    >
-      <span>{locale === "vi" ? "Nhận tin ra mắt Nilaza" : "Get Nilaza launch news"}</span>
-      <strong>{locale === "vi" ? "Đăng ký trước ra mắt" : "Join the waitlist"}</strong>
-    </a>
-  )}
+<!-- WEB1 (Owner decision 7): an in-flow strip between the content and the footer. It sticks to the bottom of
+     the screen mid-page and comes to rest above the footer, so it never covers the last content or footer links. -->
+<div class="floating-navigation" data-floating-navigation data-waitlist-target={waitlistTarget}>
+  <div class="shell floating-inner">
+    <div class="floating-bar" data-floating-bar>
+      {waitlistTarget && registrationOpen && (
+        <a
+          class="mobile-waitlist-cta"
+          href={waitlistTarget}
+          data-mobile-waitlist-cta
+          data-analytics-event="waitlist_cta_click"
+          data-analytics-target="mobile_sticky"
+          hidden
+        >
+          <span>{vi ? "Nhận tin ra mắt Nilaza" : "Get Nilaza launch news"}</span>
+          <strong>{vi ? "Đăng ký trước ra mắt" : "Join the waitlist"}</strong>
+        </a>
+      )}
+      <button class="back-to-top" type="button" data-back-to-top aria-label={vi ? "Về đầu trang" : "Back to top"} hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        <span class="back-label">{vi ? "Đầu trang" : "Back to top"}</span>
+      </button>
+    </div>
+  </div>
 </div>
 
 <script>
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   for (const navigation of document.querySelectorAll<HTMLElement>("[data-floating-navigation]")) {
+    const bar = navigation.querySelector<HTMLElement>("[data-floating-bar]");
     const backToTop = navigation.querySelector<HTMLButtonElement>("[data-back-to-top]");
     const mobileCta = navigation.querySelector<HTMLAnchorElement>("[data-mobile-waitlist-cta]");
     const targetSelector = navigation.dataset.waitlistTarget;
     const waitlist = targetSelector ? document.querySelector<HTMLElement>(targetSelector) : null;
-    let waitlistVisible = false;
+    // The signup text hides while the signup form, or another form marked data-hide-sticky-cta, is on screen.
+    const onScreen = new Set<Element>();
+    let typing = false;
     let frame = 0;
 
     const update = () => {
@@ -43,7 +53,10 @@ const registrationOpen = waitlistConfig.enabled;
         ? Math.max(1400, window.innerHeight * 1.6)
         : Math.max(640, window.innerHeight * 0.8));
       if (backToTop) backToTop.hidden = !pastBackThreshold;
-      if (mobileCta) mobileCta.hidden = !pastCtaThreshold || waitlistVisible;
+      if (mobileCta) mobileCta.hidden = !mobile || !pastCtaThreshold || onScreen.size > 0;
+      bar?.classList.toggle("with-cta", Boolean(mobileCta && !mobileCta.hidden));
+      // Keyboard open on a phone: the strip gets out of the way of the field being typed in.
+      navigation.classList.toggle("is-typing", typing && mobile);
     };
 
     const scheduleUpdate = () => {
@@ -55,13 +68,18 @@ const registrationOpen = waitlistConfig.enabled;
       window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
     });
 
-    if (waitlist && mobileCta && "IntersectionObserver" in window) {
+    if (mobileCta && "IntersectionObserver" in window) {
       const observer = new IntersectionObserver(entries => {
-        waitlistVisible = entries.some(entry => entry.isIntersecting);
+        for (const entry of entries) { if (entry.isIntersecting) onScreen.add(entry.target); else onScreen.delete(entry.target); }
         update();
       }, { rootMargin: "-10% 0px -10% 0px", threshold: 0.05 });
-      observer.observe(waitlist);
+      if (waitlist) observer.observe(waitlist);
+      for (const element of document.querySelectorAll("[data-hide-sticky-cta]")) observer.observe(element);
     }
+
+    const isTextField = (target: EventTarget | null) => target instanceof HTMLElement && target.matches("input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea,select");
+    document.addEventListener("focusin", event => { typing = isTextField(event.target); update(); });
+    document.addEventListener("focusout", () => { typing = false; scheduleUpdate(); });
 
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate, { passive: true });
@@ -70,7 +88,27 @@ const registrationOpen = waitlistConfig.enabled;
 </script>
 
 <style>
-  .floating-navigation{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:grid;justify-items:end;gap:10px;pointer-events:none}.floating-navigation [hidden]{display:none!important}.back-to-top,.mobile-waitlist-cta{pointer-events:auto;box-shadow:0 14px 38px rgba(0,0,0,.28)}.back-to-top{min-height:48px;padding:.62rem .8rem;border:1px solid rgba(247,241,230,.28);border-radius:var(--radius);background:rgba(21,20,22,.96);color:var(--ivory);font-size:.74rem;font-weight:600;cursor:pointer}.back-to-top:hover,.back-to-top:focus-visible{border-color:var(--gold);color:var(--gold)}.mobile-waitlist-cta{display:none;text-decoration:none}
-  @media(max-width:850px){.floating-navigation{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));grid-template-columns:1fr;align-items:end}.mobile-waitlist-cta{grid-column:1;display:grid;justify-items:center;width:100%;gap:1px;min-height:58px;padding:9px 14px;border:1px solid rgba(201,164,92,.62);border-radius:var(--radius);background:rgba(21,20,22,.98);color:var(--ivory);text-align:center}.mobile-waitlist-cta span{color:var(--moon);font-size:.67rem}.mobile-waitlist-cta strong{font-size:.84rem;line-height:1.25}.back-to-top{grid-column:1;justify-self:end}.floating-navigation:not(.has-waitlist) .back-to-top{grid-column:1}}
-  @media(prefers-reduced-motion:reduce){.back-to-top,.mobile-waitlist-cta{transition:none}}
+  .floating-navigation{position:sticky;bottom:0;z-index:40;height:76px;padding:16px 0 12px;pointer-events:none}
+  .floating-navigation [hidden]{display:none!important}
+  .floating-navigation.is-typing{visibility:hidden}
+  .floating-inner{display:flex;justify-content:flex-end;align-items:flex-end;height:100%}
+  .floating-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+  .back-to-top,.mobile-waitlist-cta{pointer-events:auto}
+  .back-to-top{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:48px;height:48px;padding:0 16px;border:1px solid rgba(247,241,230,.28);border-radius:var(--radius);background:rgba(21,20,22,.96);color:var(--ivory);font:inherit;font-size:.8rem;font-weight:600;white-space:nowrap;cursor:pointer;box-shadow:0 14px 38px rgba(0,0,0,.28);animation:floating-in .22s ease-out}
+  .back-to-top:hover,.back-to-top:focus-visible{border-color:var(--gold);color:var(--gold)}
+  .back-to-top:focus-visible,.mobile-waitlist-cta:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .mobile-waitlist-cta{display:none;text-decoration:none}
+  @keyframes floating-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media(max-width:850px){
+    .floating-bar{width:100%}
+    .floating-bar.with-cta{padding:8px 10px;border:1px solid rgba(201,164,92,.62);border-radius:var(--radius);background:rgba(21,20,22,.98);box-shadow:0 14px 38px rgba(0,0,0,.28);pointer-events:auto;animation:floating-in .22s ease-out}
+    .mobile-waitlist-cta{display:grid;flex:1 1 auto;align-content:center;gap:1px;min-width:0;min-height:48px;color:var(--ivory)}
+    .mobile-waitlist-cta span{color:var(--moon);font-size:.72rem;line-height:1.3}
+    .mobile-waitlist-cta strong{font-size:.9rem;line-height:1.25}
+    .back-to-top{width:48px;padding:0}
+    .back-label{display:none}
+    .floating-bar.with-cta .back-to-top{box-shadow:none;animation:none}
+  }
+  @media(prefers-reduced-motion:reduce){.back-to-top,.floating-bar.with-cta{animation:none}}
+  @media print{.floating-navigation{display:none}}
 </style>
