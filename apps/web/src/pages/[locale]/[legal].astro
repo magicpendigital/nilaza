@@ -13,9 +13,70 @@ export async function getStaticPaths() {
 const { entry } = Astro.props as { entry: CollectionEntry<"legal"> };
 const locale = entry.data.locale as Locale;
 const { Content } = await render(entry);
+
+// WEB1 (Owner option B): on the Safety page the first section of safety.md ("when you are not safe or not okay")
+// is lifted out of the article and shown as a highlighted block right under the page title.
+// The words stay in safety.md, so the public help corpus still reads them. Expected shape of that section:
+// heading, one warm sentence, bold-only paragraphs as row labels, a rule (***), then the closing sentences.
+type SafetyBlock = { title: string; warm: string; rows: { label: string; paragraphs: string[] }[]; limits: string[]; rest: string };
+function readSafetyBlock(html: string | undefined): SafetyBlock | null {
+  if (!html) return null;
+  const first = html.indexOf("<h2");
+  const second = first < 0 ? -1 : html.indexOf("<h2", first + 3);
+  if (first < 0 || second < 0) return null;
+  const [main, after] = html.slice(first, second).split(/<hr\s*\/?>/);
+  if (after === undefined) return null;
+  const title = main.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)?.[1];
+  const paragraphs = [...main.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(match => match[1]);
+  const limits = [...after.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(match => match[1]);
+  const warm = paragraphs.shift();
+  const rows: SafetyBlock["rows"] = [];
+  for (const paragraph of paragraphs) {
+    const label = paragraph.match(/^<strong>([^<]+)<\/strong>$/)?.[1];
+    if (label) rows.push({ label, paragraphs: [] });
+    else if (rows.length) rows[rows.length - 1].paragraphs.push(paragraph);
+    else return null;
+  }
+  if (!title || !warm || !rows.length || rows.some(row => !row.paragraphs.length) || !limits.length) return null;
+  return { title, warm, rows, limits, rest: html.slice(0, first) + html.slice(second) };
+}
+const safety = entry.data.slug === "safety" ? readSafetyBlock(entry.rendered?.html) : null;
+if (entry.data.slug === "safety" && !safety) console.warn(`[legal] ${entry.id}: safety block not recognised; the page falls back to the plain article.`);
 ---
 <BaseLayout {locale} title={`${entry.data.title} — Nilaza`} description={entry.data.description}>
-  <section class="legal-hero"><div class="shell"><p class="eyebrow">Nilaza</p><h1 class="display">{entry.data.title}</h1><p>{entry.data.description}</p></div></section>
-  <section class="section paper"><article class="shell prose"><Content /></article></section>
+  {safety ? <>
+    <section class="legal-hero tight"><div class="shell safety-top">
+      <p class="eyebrow">Nilaza</p>
+      <h1 class="display">{entry.data.title}</h1>
+      <p class="legal-description">{entry.data.description}</p>
+      <section class="safe" aria-labelledby="safe-heading">
+        <h2 id="safe-heading"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><span set:html={safety.title} /></h2>
+        <p class="warm" set:html={safety.warm} />
+        <div class="safe-rows">
+          {safety.rows.map(row => <div class="safe-row"><h3>{row.label}</h3><div>{row.paragraphs.map(paragraph => <p set:html={paragraph} />)}</div></div>)}
+        </div>
+        <div class="limits">{safety.limits.map(paragraph => <p set:html={paragraph} />)}</div>
+      </section>
+    </div></section>
+    <section class="section paper"><article class="shell prose" set:html={safety.rest} /></section>
+  </> : <>
+    <section class="legal-hero"><div class="shell"><p class="eyebrow">Nilaza</p><h1 class="display">{entry.data.title}</h1><p>{entry.data.description}</p></div></section>
+    <section class="section paper"><article class="shell prose"><Content /></article></section>
+  </>}
 </BaseLayout>
-<style>.legal-hero{padding:100px 0}.legal-hero h1{font-size:clamp(4rem,10vw,8rem);margin:10px 0}.legal-hero p:last-child{max-width:720px;color:var(--moon);font-size:1.1rem}.paper .prose{color:var(--ink)}</style>
+<style>
+.legal-hero{padding:100px 0}.legal-hero h1{font-size:clamp(4rem,10vw,8rem);margin:10px 0}.legal-hero>.shell>p:last-child{max-width:720px;color:var(--moon);font-size:1.1rem}.paper .prose{color:var(--ink)}
+.legal-hero.tight{padding:48px 0 44px}.legal-hero.tight h1{font-size:clamp(3rem,6vw,5rem)}
+.safety-top{display:flex;flex-direction:column}.safety-top .eyebrow{margin:0}.safety-top h1{margin:10px 0 0}
+.legal-description{max-width:640px;margin:16px 0 0;color:#d0c8bb}
+.safe{display:grid;gap:18px;margin-top:40px;padding:28px;border-radius:var(--radius);background:var(--teal);color:var(--ivory)}.safe :is(h2,h3,p){margin:0}
+.safe h2{display:flex;align-items:center;gap:12px;font:500 2rem/1.05 var(--display);letter-spacing:-.02em}.safe h2 svg{flex:none}
+.safe .warm{font:500 1.7rem/1.2 var(--display);letter-spacing:-.01em}
+.safe-row{display:grid;grid-template-columns:minmax(120px,160px) 1fr;gap:6px 22px;padding:16px 0;border-top:1px solid rgba(247,241,230,.3)}
+.safe-row h3{font:700 .78rem/1.6 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.safe-row p{font-size:1.05rem;line-height:1.6}.safe-row p+p{margin-top:10px}
+.limits{display:grid;gap:8px;padding-top:14px;border-top:1px solid rgba(247,241,230,.3);font-size:.85rem;line-height:1.55}
+@media(max-width:800px){.legal-hero.tight{padding:28px 0 32px}.legal-hero.tight h1{font-size:2.6rem}.safe{margin-top:28px;padding:20px 18px}.safe-row{grid-template-columns:1fr}}
+/* Phone with enlarged text (about 150%): only the title stays above the block; the description moves below it. */
+@media(max-width:20em){.legal-hero.tight{padding:14px 0 20px}.legal-hero.tight .eyebrow{display:none}.legal-hero.tight h1{margin:0;font-size:1.5rem;line-height:1.05}.safe{order:1;margin-top:12px;padding:14px;gap:10px}.safe h2{font-size:1.4rem;gap:8px}.safe-row{padding:10px 0}.safe-row p{font-size:1rem;line-height:1.45}.legal-description{order:2;margin-top:18px}}
+</style>

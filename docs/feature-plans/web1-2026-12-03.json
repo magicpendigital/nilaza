@@ -19,6 +19,7 @@
   "apps/web/src/layouts/",
   "apps/web/src/styles/",
   "apps/web/src/lib/",
+  "scripts/share-landing.test.mjs",
   "apps/web/src/content/legal/vi/safety.md",
   "apps/web/src/content/legal/en/safety.md",
   "apps/web/public/brand/v1/illustrations/",

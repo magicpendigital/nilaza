@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import fs from "node:fs";
-import { drawWebCard, elementPairKey, isShareVariant, meaningBody, parseMeaningFlag, parseOrientations, playReferrerUrl, readWebDraw, vnDateKey, quoteBooks, quoteDateKey, quoteHash, parseQuoteDate, quoteDateAgeDays, formatQuoteDate, quoteSourceLine, quoteFallback, QUOTE_LINK_MAX_AGE_DAYS, quoteItemIndex, quoteLibraryPick, isZodiacId, parseCardIds, parseSharedSky, randomIndex, parseShortPath, readShareArrival, shareArrivalAt, shareMeta, shareUtm, sharePhaseNames, shareSurfaces, shareVariants, sunSignFromDateInput, sunSignOf, variantFromSearch, zodiac } from "../apps/web/src/lib/shareLanding.ts";
+import { webInviteUrl, newInviteId, readShareArrival as readArrivalForInvite, drawWebCard, elementPairKey, isShareVariant, meaningBody, parseMeaningFlag, parseOrientations, playReferrerUrl, readWebDraw, vnDateKey, quoteBooks, quoteDateKey, quoteHash, parseQuoteDate, quoteDateAgeDays, formatQuoteDate, quoteSourceLine, quoteFallback, QUOTE_LINK_MAX_AGE_DAYS, quoteItemIndex, quoteLibraryPick, isZodiacId, parseCardIds, parseSharedSky, randomIndex, parseShortPath, readShareArrival, shareArrivalAt, shareMeta, shareUtm, sharePhaseNames, shareSurfaces, shareVariants, sunSignFromDateInput, sunSignOf, variantFromSearch, zodiac } from "../apps/web/src/lib/shareLanding.ts";
 import { shareCtaOf } from "../apps/web/src/lib/shareCta.ts";
 import { decodeShareCode, encodeShareCode } from "../packages/share-contracts/share-short-code.ts";
 
@@ -398,4 +398,14 @@ test("the quote page: approved copy, full source, fallback line from the file, n
   assert.match(page, /parseQuoteDate\(location\.search, vnDateKey\(\)\)/);
   const link = fs.readFileSync("apps/mobile/src/features/share/shareLink.ts", "utf8");
   assert.match(link, /quoteDate/);
+});
+
+test("web invite link has the app's utm shape, a web marker and only the Sun sign", () => {
+  const url = new URL(webInviteUrl("https://nilaza.example", "vi", "leo", "abcd2345"));
+  assert.equal(url.pathname, "/vi/compare");
+  assert.deepEqual(Object.fromEntries(url.searchParams), { s: "leo", utm_source: "share", utm_medium: "invite", utm_campaign: "astro_invite", utm_content: "abcd2345", utm_term: "web" });
+  assert.deepEqual(readArrivalForInvite(url.search), { fromShare: true, surface: "astro_invite", medium: "invite" });
+  const id = newInviteId((bytes) => bytes.map((_, index) => index * 37));
+  assert.match(id, /^[a-z0-9]{8}$/);
+  assert.match(newInviteId(), /^[a-z0-9]{8}$/);
 });
