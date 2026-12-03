@@ -1,5 +1,5 @@
 import React from "react";
-import { Text } from "react-native";
+import { Image, StyleSheet, Text } from "react-native";
 import { act, fireEvent, render } from "@testing-library/react-native";
 import { HomeExperience, homeGoalSuggestion, homeSubtitle } from "../HomeExperience";
 
@@ -180,4 +180,15 @@ it("every Home card has a target and a visible action label", () => {
   expect(screen.getByText("Viết →")).toBeTruthy();
   fireEvent.press(screen.getByLabelText("Viết về một mối quan hệ. Viết vào nhật ký"));
   expect(onWritePrompt).toHaveBeenCalledWith("Viết về một mối quan hệ");
+});
+
+it("shows the whole picture on the two rail picture cards: 3:2 frame, contain, no fixed height (Owner 03/12/2026, A1)", () => {
+  const screen = render(<HomeExperience {...baseProps} primaryGoal="love" />);
+  const frames = screen.UNSAFE_getAllByType(Image).filter(image => image.props.resizeMode === "contain" && StyleSheet.flatten(image.props.style)?.aspectRatio === 3 / 2);
+  expect(frames).toHaveLength(2);
+  for (const frame of frames) {
+    const style = StyleSheet.flatten(frame.props.style);
+    expect(style.height).toBeUndefined();
+    expect(style.width).toBe("100%");
+  }
 });

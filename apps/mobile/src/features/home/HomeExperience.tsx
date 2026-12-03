@@ -212,11 +212,11 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
     </View>
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.rail}>
       <Pressable accessibilityRole="button" accessibilityLabel={`${goal.title}. ${goal.detail}`} onPress={() => onGoalSuggestion(goal.topic)} style={s.railCard}>
-        <Image source={deckCover ?? getFeatureVisual("tarot")} style={s.railImage} resizeMode="cover" accessible={false} />
+        <Image source={deckCover ?? getFeatureVisual("tarot")} style={s.railImage} resizeMode="contain" accessible={false} />
         <View style={s.railCopy}><Text style={s.railTitle}>{goal.title}</Text><Text style={s.railBody}>{goal.detail}</Text><Text style={s.link}>{`${vi ? "Trải bài" : "Start reading"} →`}</Text></View>
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={`${goal.person.title}. ${goal.person.detail}`} onPress={() => onAsk(goal.person.prefill)} style={s.railCard}>
-        <Image source={getFeatureVisual("oracle")} style={s.railImage} resizeMode="cover" accessible={false} />
+        <Image source={getFeatureVisual("oracle")} style={s.railImage} resizeMode="contain" accessible={false} />
         <View style={s.railCopy}><Text style={s.railTitle}>{goal.person.title}</Text><Text style={s.railBody}>{goal.person.detail}</Text><Text style={s.link}>{`${vi ? "Hỏi Nilaza" : "Ask Nilaza"} →`}</Text></View>
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={`${goal.journalPrompt}. ${vi ? "Viết vào nhật ký" : "Write in journal"}`} onPress={() => onWritePrompt(goal.journalPrompt)} style={[s.railCard, s.railNote]}>
@@ -314,7 +314,7 @@ const s = StyleSheet.create({
   chipText: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 13 },
   rail: { gap: 12, paddingTop: 4 },
   railCard: { width: 150, borderRadius: radius.card, overflow: "hidden", backgroundColor: "#1F1C1E", borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.08)" },
-  railImage: { width: "100%", height: 118 },
+  railImage: { width: "100%", aspectRatio: 3 / 2, backgroundColor: colors.surfaceLowest },
   railCopy: { paddingHorizontal: 14, paddingTop: 12, paddingBottom: 14, gap: 6 },
   railTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 19, lineHeight: 22 },
   railBody: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17 },

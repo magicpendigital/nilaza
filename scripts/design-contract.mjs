@@ -10,6 +10,9 @@ export const contractsPath = "docs/design/SCREEN_CONTRACTS.json";
 const artifactUrlPattern = /^https:\/\/claude\.ai\/(?:code\/)?artifact\/[A-Za-z0-9_-]+$/;
 const requiredStatuses = ["done", "partial", "different", "missing", "blocked", "superseded", "unverified"];
 const requiredVerifications = ["code-read", "screenshot", "device"];
+// Owner 03/12/2026: boards replaced by a newer approved one move to the canvas page "Lưu trữ" and carry lifecycle archived.
+const knownLifecycles = ["current", "reference", "archived"];
+export const registryPath = "docs/design/ARTIFACT_REGISTRY.json";
 const gapsRequired = new Set(["partial", "different", "missing", "blocked", "superseded", "unverified"]);
 const codeRequired = new Set(["done", "partial", "different", "superseded"]);
 const repoPath = /^(?!\/)(?!.*(?:^|\/)\.\.?(?:\/|$))[A-Za-z0-9_.@\-/]+$/;
@@ -19,7 +22,7 @@ const defaultFileExists = (relative) => {
   return absolute.startsWith(`${root}${path.sep}`) && fs.existsSync(absolute) && fs.statSync(absolute).isFile();
 };
 
-export function validateContracts(data, { fileExists = defaultFileExists } = {}) {
+export function validateContracts(data, { fileExists = defaultFileExists, registryIds = null } = {}) {
   const errors = [];
   if (!data || typeof data !== "object") return ["contract file must be a JSON object"];
   if (data.schemaVersion !== 1) errors.push("schemaVersion must be 1");
@@ -38,6 +41,7 @@ export function validateContracts(data, { fileExists = defaultFileExists } = {})
     if (pages.has(page.id)) errors.push(`duplicate page id: ${page.id}`);
     pages.add(page.id);
     if (typeof page.registryEntryId !== "string" || !page.registryEntryId.trim()) errors.push(`page ${page.id} needs a registryEntryId from docs/design/ARTIFACT_REGISTRY.json`);
+    else if (registryIds && !registryIds.has(page.registryEntryId)) errors.push(`page ${page.id}: registryEntryId ${page.registryEntryId} is not an entry in ${registryPath}`);
   }
 
   const boards = new Set();
@@ -64,6 +68,11 @@ export function validateContracts(data, { fileExists = defaultFileExists } = {})
     if (!Array.isArray(screen.gaps) || !screen.gaps.every((gap) => typeof gap === "string" && gap.trim())) errors.push(`${label}: gaps must be a list of text`);
     else if (gapsRequired.has(screen.status) && !screen.gaps.length) errors.push(`${label}: status ${screen.status} must name its gaps`);
     if (screen.status !== "done" && screen.status !== "superseded" && screen.plannedStep === null) errors.push(`${label}: status ${screen.status} needs a plannedStep`);
+    if (screen.lifecycle !== undefined) {
+      if (!knownLifecycles.includes(screen.lifecycle)) errors.push(`${label}: lifecycle must be one of ${knownLifecycles.join(", ")}`);
+      else if (screen.lifecycle === "archived" && (typeof screen.supersededBy !== "string" || !screen.supersededBy.trim())) errors.push(`${label}: an archived board needs supersededBy (the board or code that replaced it)`);
+    }
+    if (screen.supersededBy !== undefined && screen.lifecycle !== "archived" && screen.lifecycle !== "reference") errors.push(`${label}: supersededBy is only for archived or reference boards`);
   }
   return errors;
 }
@@ -78,6 +87,15 @@ export function contractBoardIds(data = loadContracts()) {
   return new Set((data?.screens || []).map((screen) => screen?.board).filter((board) => typeof board === "string"));
 }
 
+export function loadRegistryIds() {
+  const absolute = path.join(root, registryPath);
+  if (!fs.existsSync(absolute)) return null;
+  try {
+    const registry = JSON.parse(fs.readFileSync(absolute, "utf8"));
+    return new Set((registry.entries || []).map((entry) => entry?.id).filter((id) => typeof id === "string"));
+  } catch { return null; }
+}
+
 export function summarizeContracts(data) {
   const byStatus = {};
   const byStep = {};
@@ -85,7 +103,9 @@ export function summarizeContracts(data) {
     byStatus[screen.status] = (byStatus[screen.status] || 0) + 1;
     if (screen.status !== "done" && screen.status !== "superseded") byStep[screen.plannedStep ?? "none"] = (byStep[screen.plannedStep ?? "none"] || 0) + 1;
   }
-  return { total: (data.screens || []).length, byStatus, byStep };
+  const byLifecycle = {};
+  for (const screen of data.screens || []) byLifecycle[screen.lifecycle || "current"] = (byLifecycle[screen.lifecycle || "current"] || 0) + 1;
+  return { total: (data.screens || []).length, byStatus, byStep, byLifecycle };
 }
 
 function main() {
@@ -94,7 +114,9 @@ function main() {
   if (unknown.length) throw new Error(`Unknown option: ${unknown.join(" ")}`);
   const data = loadContracts();
   if (!data) throw new Error(`${contractsPath} is missing or not valid JSON`);
-  const errors = validateContracts(data);
+  const registryIds = loadRegistryIds();
+  if (!registryIds) throw new Error(`${registryPath} is missing or not valid JSON`);
+  const errors = validateContracts(data, { registryIds });
   if (errors.length) {
     console.error(`Design contract check failed (${contractsPath}):`);
     for (const error of errors) console.error(`- ${error}`);
@@ -104,6 +126,7 @@ function main() {
   const summary = summarizeContracts(data);
   console.log(`Design contract passed: ${summary.total} screens, audited ${data.audit.auditedOn} against canvas ${data.audit.canvasVersion}.`);
   console.log(`By status: ${Object.entries(summary.byStatus).map(([status, count]) => `${status} ${count}`).join(", ")}`);
+  console.log(`By lifecycle: ${Object.entries(summary.byLifecycle).map(([lifecycle, count]) => `${lifecycle} ${count}`).join(", ")}`);
   console.log(`Open work by step: ${Object.entries(summary.byStep).sort().map(([step, count]) => `${step} ${count}`).join(", ")}`);
 }
 

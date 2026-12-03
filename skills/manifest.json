@@ -188,12 +188,12 @@
     },
     {
       "name": "nilaza-ux-design-gate",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "723a407cdebdcadaf741a0bbcd9fe7d53fc7243eeafb9b752b2c0d27ff0bb7ee",
-          "previousInstalledSha256": "3cd233adb113c7d4b67171681cdf4c2753bb2b1b6c43c0438e308e88ca632997"
+          "sha256": "53c54fcc96f6d27b0a95c0e1400083d397bdbda9f4c84fe8d035a80cb75b469e",
+          "previousInstalledSha256": "723a407cdebdcadaf741a0bbcd9fe7d53fc7243eeafb9b752b2c0d27ff0bb7ee"
         },
         {
           "path": "agents/openai.yaml",
@@ -202,7 +202,7 @@
         },
         {
           "path": "references/design-system-rules.md",
-          "sha256": "38e7d02c39c64fda7182022e1e6680c98b36eda8af441a0b59fe0d27fe8bfb10",
+          "sha256": "2bdd210bb214dbc67d90fa7cdf3d789e44eb0b2e885b01cb8819d1b0cff1c35b",
           "previousInstalledSha256": "38e7d02c39c64fda7182022e1e6680c98b36eda8af441a0b59fe0d27fe8bfb10"
         },
         {
