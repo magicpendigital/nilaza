@@ -35,7 +35,7 @@ import { resolveBirthInput } from "../../../../../packages/astrology-core/time.m
 import { validateChart } from "../../../../../packages/astrology-core/validate.mjs";
 import placeData from "../../../../../packages/astrology-core/places.json";
 import chapterData from "../../../../../packages/content/data/astrology-mythology-chapters.json";
-import { colors, typography } from "../../theme";
+import { colors, radius, typography } from "../../theme";
 import {
   AstrologyLanguage,
   localizeAstrologySign,
@@ -2105,7 +2105,7 @@ const s = StyleSheet.create({
   dialog: {
     backgroundColor: colors.charcoal,
     padding: 22,
-    borderRadius: 12,
+    borderRadius: radius.card,
     gap: 18,
   },
 });

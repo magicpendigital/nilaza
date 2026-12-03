@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "taskId": "palette-lot1-2026-12-03",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Mobile UI: palette fold into theme tokens and card radius 8 (Lot 1a, Owner decision 03/12/2026).",
+  "goal": "Replace three hard-coded colours in screen files with theme tokens (#9FD3CF to colors.tealOnDark, #E3B583 to colors.gold, #E7B7BE to colors.rose) and set card, panel and frame radii to radius.card (8), leaving pills, circles, chips, art frames, share cards and bottom sheets alone.",
+  "successCriteria": [
+    "No #9FD3CF, #E3B583 or #E7B7BE literal remains in apps/mobile screen files; colors.tealOnDark is added to theme.ts with the same value as before.",
+    "37 card-like borderRadius literals use radius.card; buttons, chips, circles, art frames, share cards and top-corner sheet radii are unchanged; ambiguous items are listed in the PR.",
+    "No change to layout, copy, order, data, navigation or tests.",
+    "tsc, all mobile tests, preflight and design contract pass; PLAN.md updated.",
+    "Not verified on a phone: gold and rose look and the squarer Numerology cards need the Owner's eyes."
+  ],
+  "writeScope": [
+    "apps/mobile/src/features/astrology/AiDeepRead.tsx",
+    "apps/mobile/src/features/astrology/AstrologyChartStory.tsx",
+    "apps/mobile/src/features/astrology/AstrologyExperience.tsx",
+    "apps/mobile/src/features/astrology/AstrologyHub.tsx",
+    "apps/mobile/src/features/astrology/BirthFields.tsx",
+    "apps/mobile/src/features/astrology/ChartOverviewParts.tsx",
+    "apps/mobile/src/features/astrology/DailySkyScreen.tsx",
+    "apps/mobile/src/features/astrology/SynastryViews.tsx",
+    "apps/mobile/src/features/billing/PaywallPanel.tsx",
+    "apps/mobile/src/features/home/TodayCardReflection.tsx",
+    "apps/mobile/src/features/journal/JournalHome.tsx",
+    "apps/mobile/src/features/numerology/NumerologyCompat.tsx",
+    "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+    "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+    "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+    "apps/mobile/src/features/numerology/SavedReportRow.tsx",
+    "apps/mobile/src/features/profile/DeleteAccountPanel.tsx",
+    "apps/mobile/src/features/profile/ProfileHome.tsx",
+    "apps/mobile/src/features/profile/TwoSystems.tsx",
+    "apps/mobile/src/features/profile/WhoAmI.tsx",
+    "apps/mobile/src/features/tarot/TarotAskStep.tsx",
+    "apps/mobile/src/features/tarot/TarotCardGuide.tsx",
+    "apps/mobile/src/features/tarot/TarotDrawStep.tsx",
+    "apps/mobile/src/features/tarot/TarotResultView.tsx",
+    "apps/mobile/src/theme.ts",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/ux-analysis/palette-lot1-2026-12-03.md",
+    "PLAN.md",
+    "docs/design/reviews/archive-decisions-2026-12-03.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "Share cards (features/share), tarot card art, pills, circles, chips, bottom-sheet top corners.",
+    "ThemeProvider, light theme and the remaining hard-coded colours (lot 1b).",
+    "Copy, layout, spacing, navigation, data, Admin, web, Supabase.",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "Every mobile screen that used the three colours or card radii: astrology, numerology, tarot, profile, journal, billing panel, home reflection.",
+    "dataWrite": "None; only style values change.",
+    "backendContract": "None; no API, database or Edge Function change.",
+    "adminVisibility": "None; a push to main still deploys Admin staging.",
+    "privacySafety": "No user data involved.",
+    "observability": "None; no new event or log.",
+    "rollback": "Revert the commit."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json checked by scripts/design-contract.mjs"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/design/ux-analysis/palette-lot1-2026-12-03.md",
+      "sha256": "ea57157e41d33646d23c2e8e95cf8c88919c299ace26faccfc61ea8c98159768",
+      "reason": "UX analysis for this lot."
+    },
+    {
+      "path": "apps/mobile/src/theme.ts",
+      "sha256": "8927765a65eb961bcd68a21292571822ac8b654f79fc4825d6f00af9c02e852d",
+      "reason": "Token file that gets tealOnDark and defines gold, rose, radius.card."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before commit."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Token conformance to the approved Design System; UX note with contrast table; exempt reason recorded."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable.",
+    "sensitiveData": "None; style values only, no user data.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "None; no typed or remote input is involved.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a change needs new copy, layout or a colour outside the three folded values.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/mobile/src/features/astrology/AiDeepRead.tsx",
+      "apps/mobile/src/features/astrology/AstrologyChartStory.tsx",
+      "apps/mobile/src/features/astrology/AstrologyExperience.tsx",
+      "apps/mobile/src/features/astrology/AstrologyHub.tsx",
+      "apps/mobile/src/features/astrology/BirthFields.tsx",
+      "apps/mobile/src/features/astrology/ChartOverviewParts.tsx",
+      "apps/mobile/src/features/astrology/DailySkyScreen.tsx",
+      "apps/mobile/src/features/astrology/SynastryViews.tsx",
+      "apps/mobile/src/features/billing/PaywallPanel.tsx",
+      "apps/mobile/src/features/home/TodayCardReflection.tsx",
+      "apps/mobile/src/features/journal/JournalHome.tsx",
+      "apps/mobile/src/features/numerology/NumerologyCompat.tsx",
+      "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+      "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+      "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+      "apps/mobile/src/features/numerology/SavedReportRow.tsx",
+      "apps/mobile/src/features/profile/DeleteAccountPanel.tsx",
+      "apps/mobile/src/features/profile/ProfileHome.tsx",
+      "apps/mobile/src/features/profile/TwoSystems.tsx",
+      "apps/mobile/src/features/profile/WhoAmI.tsx",
+      "apps/mobile/src/features/tarot/TarotAskStep.tsx",
+      "apps/mobile/src/features/tarot/TarotCardGuide.tsx",
+      "apps/mobile/src/features/tarot/TarotDrawStep.tsx",
+      "apps/mobile/src/features/tarot/TarotResultView.tsx",
+      "apps/mobile/src/theme.ts",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/design/ux-analysis/palette-lot1-2026-12-03.md",
+      "docs/feature-plans/palette-lot1-2026-12-03.json",
+      "PLAN.md",
+      "docs/design/reviews/archive-decisions-2026-12-03.vi.md"
+    ],
+    "note": "All files changed in worktree lot1-wt for this lot: token edits, radius edits by a sub-agent (diff and tsc and tests checked), registry and contract wording for flexible card v2, UX note."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/palette-lot1-2026-12-03.json",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "node scripts/design-contract.mjs",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở app > Bản đồ số (Numerology), Tarot hỏi và kết quả, Chiêm tinh, Hồ sơ: thẻ bo góc vuông hơn (8), màu vàng và hồng đổi nhẹ; đọc thử chữ nhỏ màu hồng; thử chữ lớn 150%.",
+  "residualRisk": "Not checked on a phone or emulator. Rose (#C9828D) has the lowest contrast (about 6.2 on surface, computed not measured). Two single-line numerology inputs, three borderline option rows and several controls were left or changed on judgement (listed in the PR).",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 03/12/2026: palette and radius decisions; \"Đồng ý làm lô 1\". Merge and push need a separate approval after the report.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Token conformance to the Owner-approved Design System (palette and card radius 8 decided 03/12/2026): colour and radius values only, no layout, flow or copy change."
+  }
+}

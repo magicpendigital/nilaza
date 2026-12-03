@@ -37,7 +37,7 @@
       ],
       "status": "draft",
       "approvedOn": null,
-      "approvalNote": "Existing reference recorded on 29/11/2026; Owner approval for the coming batches is not recorded here yet. Whole-canvas entry stays draft on purpose: approvals are recorded per page (entries whose url ends in #page-<id>), so a page counts as approved only when its own entry says so.",
+      "approvalNote": "Existing reference recorded on 29/11/2026; Owner approval for the coming batches is not recorded here yet. Whole-canvas entry stays draft on purpose: approvals are recorded per page (entries whose url ends in #page-<id>), so a page counts as approved only when its own entry says so. Board-level approvals of 03/12/2026 (Owner, in session): CouncilLibrary (with the name Hội đồng, Q6) and AstroDeepRead (with local-timezone energy reset and the energy bar), both on page thiet-ke-lai; they stay recorded here because this page has no per-board entries.",
       "featurePlans": []
     },
     {
@@ -47,9 +47,9 @@
       "screens": [
         "Result, Ritual, Home and Today states, ShareSheet and SharePreview, States, Notes (boards tarot-l1-* in docs/design/SCREEN_CONTRACTS.json)"
       ],
-      "status": "draft",
-      "approvedOn": null,
-      "approvalNote": "Page existed in docs/design/SCREEN_CONTRACTS.json (page tarot-l1-2026-11-29) but had no registry entry until 03/12/2026. Owner approval for coding this page is not recorded here: Owner to confirm before R1/R2 start. Several Owner answers of 29/11 (share inside the ⋯ menu, ritual questions) are written in docs/design/reviews/design-vs-code-2026-11-29.vi.md.",
+      "status": "owner-approved",
+      "approvedOn": "2026-12-03",
+      "approvalNote": "Owner 03/12/2026 in session approved this page WITH AMENDMENTS (docs/design/reviews/archive-decisions-2026-12-03.vi.md section 6): result layout gets the free blocks before the paid part (Q1), paid clarifying draw and reader tool-UI card (Q2), skip-ritual option (Q3), energy refresh time: Owner changed it the same day to 0:00 on the 1st of each month, GMT, one single timezone (Q5, superseded), sheet title and Remind-me button (Q7), crisis wording per web. Boards tarot-l1-Result, tarot-l1-Result-ToanTrang, tarot-l1-SheetVariants, tarot-l1-States-A, tarot-l1-States-B and tarot-l1-OracleSafe must be redrawn before their code starts. Earlier note: page existed in docs/design/SCREEN_CONTRACTS.json (page tarot-l1-2026-11-29) but had no registry entry until 03/12/2026. Several Owner answers of 29/11 (share inside the ⋯ menu, ritual questions) are written in docs/design/reviews/design-vs-code-2026-11-29.vi.md.",
       "featurePlans": []
     },
     {
@@ -61,10 +61,22 @@
       ],
       "status": "owner-approved",
       "approvedOn": "2026-12-03",
-      "approvalNote": "Owner 03/12/2026 in session: \"Duyệt, làm A1 trước\" (after boards of canvas versions 1796286344-ad14 and 1796288220-510d). Approved for coding NOW: A1 only (rail image frame 3:2, contain, surfaceLowest). Approved as a DIRECTION only, not for code: the flexible card (boards lo0-Flex-*); it needs the panel findings F4-F10 in docs/customer-reviews/home-thumbnail-a1-2026-12-03.md, a content review and its own feature plan before coding. Zodiac tile and A2 not approved.",
+      "approvalNote": "Owner 03/12/2026 in session: \"Duyệt, làm A1 trước\" (after boards of canvas versions 1796286344-ad14 and 1796288220-510d). Approved for coding NOW: A1 only (rail image frame 3:2, contain, surfaceLowest). Approved as a DIRECTION only, not for code: the flexible card (boards lo0-Flex-*); it needs the panel findings F4-F10 in docs/customer-reviews/home-thumbnail-a1-2026-12-03.md, a content review and its own feature plan before coding. Zodiac tile and A2 not approved. UPDATE 03/12/2026: Owner agreed to revise the flexible-card boards per F4-F10; boards lo0-Flex-* republished as v2 on canvas version 1796305939-5173 (all copy is sample text, not content-reviewed; not re-run past the customer panel). Owner 03/12/2026 in session then approved v2 as the direction to take to content review (nilaza-content-review); still not approved for code (needs content review, its own feature plan). Owner also agreed the zodiac tile (Chiêm tinh hôm nay) joins the thumbnail fix: it needs a board showing the fix before code.",
       "featurePlans": [
         "docs/feature-plans/home-thumbnail-a1-2026-12-03.json"
       ]
+    },
+    {
+      "id": "nil-wallet-2026-12-03",
+      "title": "Nil · ví năng lượng (nháp 03/12): quy tắc, thanh năng lượng Trang chủ và Hồ sơ, chip mức dùng, tờ xác nhận, màn hết Nil, màn Nil là gì (trang trên canvas Tarot & Chiêm tinh)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-nil-wallet-2026-12-03",
+      "screens": [
+        "Nil rules, energy bar (Home, Profile; Free and Premium; 50/20/0 states), point-of-use chip, AI confirm sheet, out-of-Nil screen, Nil explainer sheet (boards nil-* in docs/design/SCREEN_CONTRACTS.json)"
+      ],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Drawn 03/12/2026 on canvas version 1796309149-8e2b after the Owner agreed the scope (\"Đồng ý phương án đề xuất\"): draft only, no price table, no Nil amounts. NOT approved for code. Open Owner questions are listed on board nil-Rules: refill cadence (daily vs weekly/monthly), cost of a clarifying draw, bar form (percent, segments or words), whether Free sees the bar before the first AI use. All copy is sample text, not content-reviewed.",
+      "featurePlans": []
     },
     {
       "id": "ui-ux-screen-review-2026-11-22",

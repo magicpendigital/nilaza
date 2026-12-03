@@ -421,5 +421,5 @@ const s = StyleSheet.create({
   link: { minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center", paddingHorizontal: 8 },
   linkText: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 13, textDecorationLine: "underline" },
   note: { flex: 1, color: "#A8A096", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  error: { color: "#E7B7BE", fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19 },
+  error: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19 },
 });

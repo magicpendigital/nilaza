@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, typography } from "../../theme";
+import { colors, radius, typography } from "../../theme";
 import type { Language } from "../../types";
 import { BirthDateFields } from "../astrology/BirthFields";
 import { buildNumerologyMap, type NumerologyMap } from "./calc";
@@ -17,9 +17,9 @@ import type { NumerologyMessageOutcome } from "../../backendClient";
 // state: never passed to storage, an event, a share card, a link or a request. Leaving the result (or the screen)
 // unmounts this component and drops them. The event below carries no metadata at all.
 
-const teal = "#9FD3CF";
-const amber = "#E3B583";
-const rose = "#E7B7BE";
+const teal = colors.tealOnDark;
+const amber = colors.gold;
+const rose = colors.rose;
 const muted = "#8F877C";
 const body = "#E9E2D6";
 const card = "#1F1C1E";
@@ -275,20 +275,20 @@ const s = StyleSheet.create({
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
   optional: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   input: { minHeight: 54, borderRadius: 14, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", paddingHorizontal: 16, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 17, backgroundColor: "#171517" },
-  privacy: { padding: 12, borderRadius: 12, backgroundColor: "rgba(159, 211, 207, 0.1)", flexDirection: "row", gap: 10, alignItems: "flex-start" },
+  privacy: { padding: 12, borderRadius: radius.card, backgroundColor: "rgba(159, 211, 207, 0.1)", flexDirection: "row", gap: 10, alignItems: "flex-start" },
   privacyIcon: { marginTop: 1 },
   privacyText: { flex: 1, color: body, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
   primary: { minHeight: 54, borderRadius: 27, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, textAlign: "center" },
   disabled: { opacity: 0.45 },
-  panel: { padding: 16, borderRadius: 16, backgroundColor: card, gap: 10 },
+  panel: { padding: 16, borderRadius: radius.card, backgroundColor: card, gap: 10 },
   panelKicker: { color: rose, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   panelBody: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
   bold: { fontFamily: typography.bodySemiBoldFontFamily },
   pairRow: { flexDirection: "row", gap: 12 },
   who: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   number: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 38 },
-  pro: { padding: 12, borderRadius: 12, backgroundColor: "rgba(127, 181, 167, 0.12)", gap: 4 },
+  pro: { padding: 12, borderRadius: radius.card, backgroundColor: "rgba(127, 181, 167, 0.12)", gap: 4 },
   proWatch: { backgroundColor: "rgba(217, 160, 102, 0.12)" },
   proTitle: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 0.6 },
   proText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
@@ -300,9 +300,9 @@ const s = StyleSheet.create({
   cardHead: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
   cardTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 20, lineHeight: 25, flexShrink: 1 },
   badge: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 12, borderWidth: 1, overflow: "hidden", textAlign: "center" },
-  needs: { padding: 12, borderRadius: 12, backgroundColor: "rgba(231, 183, 190, 0.1)", gap: 6 },
+  needs: { padding: 12, borderRadius: radius.card, backgroundColor: "rgba(231, 183, 190, 0.1)", gap: 6 },
   needsTitle: { color: rose, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 0.6 },
-  duo: { padding: 18, borderRadius: 20, backgroundColor: card, gap: 12 },
+  duo: { padding: 18, borderRadius: radius.card, backgroundColor: card, gap: 12 },
   duoRow: { flexDirection: "row", alignItems: "center" },
   duoLink: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", marginBottom: 22 },
   duoLine: { flex: 1, height: 1, opacity: 0.6 },
@@ -310,7 +310,7 @@ const s = StyleSheet.create({
   circle: { width: 84, height: 84, borderRadius: 42, borderWidth: 2, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(201, 164, 92, 0.08)" },
   circleNumber: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, lineHeight: 42 },
   circleNumberSmall: { fontSize: 24, lineHeight: 30 },
-  soonCard: { marginTop: 12, padding: 16, borderRadius: 16, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(201, 164, 92, 0.5)", gap: 8 },
+  soonCard: { marginTop: 12, padding: 16, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(201, 164, 92, 0.5)", gap: 8 },
   soonHead: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
   soonTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 27, flexShrink: 1 },
   soonBadge: { color: colors.charcoal, backgroundColor: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11.5, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 10, overflow: "hidden" }

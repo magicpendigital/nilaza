@@ -213,7 +213,7 @@ const s = StyleSheet.create({
   body: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
   detail: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
   note: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
-  draft: { color: "#E3B583", fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
+  draft: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   section: { gap: 8 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   card: { borderRadius: radius.card, backgroundColor: "#1F1C1E", overflow: "hidden" },

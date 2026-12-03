@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, typography } from "../../theme";
+import { colors, radius, typography } from "../../theme";
 import type { Language } from "../../types";
 import { fill } from "./content";
 import { formatReportDate, SavedReportBody } from "./NumerologyReport";
@@ -54,7 +54,7 @@ const s = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   title: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   detail: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  confirm: { padding: 12, borderRadius: 12, backgroundColor: "rgba(231, 183, 190, 0.08)", gap: 8 },
+  confirm: { padding: 12, borderRadius: radius.card, backgroundColor: "rgba(231, 183, 190, 0.08)", gap: 8 },
   pair: { flexDirection: "row", gap: 10, justifyContent: "flex-end" },
   button: { minHeight: 36, paddingHorizontal: 12, borderRadius: 18, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.3)", alignItems: "center", justifyContent: "center" },
   buttonText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },

@@ -10,7 +10,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, typography } from "../../theme";
+import { colors, radius, typography } from "../../theme";
 import type { Language } from "../../types";
 import type { NumerologyReportOutcome } from "../../backendClient";
 import { buildReportPayload, reportSectionIds, type ReportPayload, type ReportSectionId } from "./aiPayload";
@@ -19,7 +19,7 @@ import { fill, kindTitle, numberBlock } from "./content";
 import { numerologyReportReviewed, reportCopyText, reportSectionHint, reportSectionTitle, type ReportCopy } from "./reportContent";
 import { loadSavedReport, reportNumbersHash, saveReport, type ReportStorage, type SavedNumerologyReport } from "./reportStore";
 
-const teal = "#9FD3CF";
+const teal = colors.tealOnDark;
 const muted = "#8F877C";
 const body = "#E9E2D6";
 const card = "#1F1C1E";
@@ -226,26 +226,26 @@ export function SavedReportBody({ report, language }: { report: SavedNumerologyR
 }
 
 const s = StyleSheet.create({
-  card: { marginTop: 12, padding: 16, borderRadius: 16, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", gap: 10 },
+  card: { marginTop: 12, padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", gap: 10 },
   head: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 27, flexShrink: 1 },
   badge: { color: colors.charcoal, backgroundColor: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11.5, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 10, overflow: "hidden" },
   body: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
   bold: { fontFamily: typography.bodySemiBoldFontFamily },
   hint: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
-  draft: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, padding: 10, borderRadius: 12, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(247, 241, 230, 0.2)" },
+  draft: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, padding: 10, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(247, 241, 230, 0.2)" },
   kicker: { color: teal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5 },
-  toc: { padding: 12, borderRadius: 12, backgroundColor: card, gap: 4 },
+  toc: { padding: 12, borderRadius: radius.card, backgroundColor: card, gap: 4 },
   tocLine: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
   dim: { opacity: 0.5 },
-  part: { padding: 14, borderRadius: 14, backgroundColor: card, gap: 8 },
+  part: { padding: 14, borderRadius: radius.card, backgroundColor: card, gap: 8 },
   partDim: { opacity: 0.55 },
   partTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 19, lineHeight: 24 },
   question: { color: colors.gold, fontFamily: typography.bodyItalicFontFamily, fontSize: 14.5, lineHeight: 21 },
   stack: { gap: 10 },
   flex: { flex: 1, minWidth: 0 },
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
-  privacy: { padding: 12, borderRadius: 12, backgroundColor: "rgba(159, 211, 207, 0.1)", flexDirection: "row", gap: 10, alignItems: "flex-start" },
+  privacy: { padding: 12, borderRadius: radius.card, backgroundColor: "rgba(159, 211, 207, 0.1)", flexDirection: "row", gap: 10, alignItems: "flex-start" },
   privacyIcon: { marginTop: 1 },
   privacyText: { flex: 1, color: body, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
   pairRow: { flexDirection: "row", gap: 12 },

@@ -137,7 +137,7 @@ export function TarotDrawStep({ language, question, slots, backImage, selectedFa
     <View style={s.root} testID="draw-root" onLayout={onRootLayout}>
       {question.trim() ? (
         <View style={s.question}>
-          <Ionicons name="sparkles-outline" size={18} color="#E7B7BE" style={s.questionIcon} />
+          <Ionicons name="sparkles-outline" size={18} color={colors.rose} style={s.questionIcon} />
           <Text style={s.questionText}>{question.trim()}</Text>
         </View>
       ) : null}
@@ -220,7 +220,7 @@ export function TarotDrawStep({ language, question, slots, backImage, selectedFa
 
 const s = StyleSheet.create({
   root: { paddingTop: 8 },
-  question: { flexDirection: "row", gap: 10, alignItems: "flex-start", padding: 14, borderRadius: 14, backgroundColor: "#1F1C1E" },
+  question: { flexDirection: "row", gap: 10, alignItems: "flex-start", padding: 14, borderRadius: radius.card, backgroundColor: "#1F1C1E" },
   questionIcon: { marginTop: 2 },
   questionText: { flex: 1, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   slots: { flexDirection: "row", justifyContent: "center", marginTop: 12 },

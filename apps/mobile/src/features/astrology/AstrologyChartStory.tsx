@@ -1631,7 +1631,7 @@ const styles = StyleSheet.create({
   storySelectionCard: {
     backgroundColor: "rgba(14, 90, 90, 0.06)",
     borderColor: "rgba(14, 90, 90, 0.18)",
-    borderRadius: 14,
+    borderRadius: radius.card,
     borderWidth: 1,
     gap: 10,
     padding: 12,
