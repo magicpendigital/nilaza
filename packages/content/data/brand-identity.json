@@ -532,13 +532,21 @@
       "id": "feature-artwork-home",
       "role": "feature-artwork",
       "path": "assets/features/open-reflection-home.png",
-      "sha256": "939df7692937f9dd6d8808cc2041b54f60a76509385d28acb4ca8fb6776857af"
+      "sha256": "939df7692937f9dd6d8808cc2041b54f60a76509385d28acb4ca8fb6776857af",
+      "provenance": {
+        "origin": "AI-generated image. Generating tool and date were not recorded when the file was added; see the git history of assets/features/open-reflection-home.png.",
+        "recordedOn": "2026-12-03"
+      }
     },
     {
       "id": "feature-artwork-welcome",
       "role": "feature-artwork",
       "path": "assets/features/open-reflection-welcome.png",
-      "sha256": "9d3cdf0f79ef1974ec25b95dc222e06a42a63a1f20f08c4ccd0bd72ac7a243a8"
+      "sha256": "9d3cdf0f79ef1974ec25b95dc222e06a42a63a1f20f08c4ccd0bd72ac7a243a8",
+      "provenance": {
+        "origin": "AI-generated image. Generating tool and date were not recorded when the file was added; see the git history of assets/features/open-reflection-welcome.png.",
+        "recordedOn": "2026-12-03"
+      }
     },
     {
       "id": "og-vi",
@@ -557,6 +565,72 @@
       "path": "assets/brand/open-reflection/v1/source/EBGaramond-Regular.ttf",
       "role": "font",
       "sha256": "a45a5040e1a328d056871d42aa70f10f7ca3bf5c447887b80720542feeead5f2"
+    },
+    {
+      "id": "illustration-oracle-svg",
+      "role": "illustration",
+      "path": "assets/brand/open-reflection/v1/illustration/oracle.svg",
+      "sha256": "3f36cf971456ad5606971940affaa51e72a255bcb7a7bf06a2a1eb1cc27abc78",
+      "provenance": {
+        "origin": "code-drawn, Nilaza original (hand-written SVG, no AI image model)",
+        "subject": "Oracle",
+        "recordedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "illustration-guides-council-svg",
+      "role": "illustration",
+      "path": "assets/brand/open-reflection/v1/illustration/guides-council.svg",
+      "sha256": "d56db02b0201d48ad8d611528efaf890a95a53e4154952c6a38e687949faf3b2",
+      "provenance": {
+        "origin": "code-drawn, Nilaza original (hand-written SVG, no AI image model)",
+        "subject": "AI Guides council",
+        "recordedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "illustration-tarot-svg",
+      "role": "illustration",
+      "path": "assets/brand/open-reflection/v1/illustration/tarot.svg",
+      "sha256": "e5e3f652ae353c6341c3f4bcf4cceae3c0dede091ba155b9165eebfd1d6ab040",
+      "provenance": {
+        "origin": "code-drawn, Nilaza original (hand-written SVG, no AI image model)",
+        "subject": "Tarot",
+        "recordedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "illustration-journal-svg",
+      "role": "illustration",
+      "path": "assets/brand/open-reflection/v1/illustration/journal.svg",
+      "sha256": "b8d18f3169457b5cf9050302a436fc623df78a83a9ff87e2f2455dd772bb3482",
+      "provenance": {
+        "origin": "code-drawn, Nilaza original (hand-written SVG, no AI image model)",
+        "subject": "Journal",
+        "recordedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "illustration-astrology-svg",
+      "role": "illustration",
+      "path": "assets/brand/open-reflection/v1/illustration/astrology.svg",
+      "sha256": "9f915f41427e07f26475fe7e472555c88c6fde3aed3e04b0ed16d83084e75c56",
+      "provenance": {
+        "origin": "code-drawn, Nilaza original (hand-written SVG, no AI image model)",
+        "subject": "Astrology",
+        "recordedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "illustration-mythology-svg",
+      "role": "illustration",
+      "path": "assets/brand/open-reflection/v1/illustration/mythology.svg",
+      "sha256": "a5212b0f3c1e4c96f9d42cc5be375c2fcb6192970365aa85d6cd93fd06be97ab",
+      "provenance": {
+        "origin": "code-drawn, Nilaza original (hand-written SVG, no AI image model)",
+        "subject": "Mythology library",
+        "recordedOn": "2026-12-03"
+      }
     }
   ],
   "outputs": [
@@ -1160,6 +1234,30 @@
     {
       "asset": "font-eb-garamond-full",
       "path": "apps/admin/assets/brand/v1/fonts/EBGaramond-Regular.ttf"
+    },
+    {
+      "asset": "illustration-oracle-svg",
+      "path": "apps/web/public/brand/v1/illustrations/oracle.svg"
+    },
+    {
+      "asset": "illustration-guides-council-svg",
+      "path": "apps/web/public/brand/v1/illustrations/guides-council.svg"
+    },
+    {
+      "asset": "illustration-tarot-svg",
+      "path": "apps/web/public/brand/v1/illustrations/tarot.svg"
+    },
+    {
+      "asset": "illustration-journal-svg",
+      "path": "apps/web/public/brand/v1/illustrations/journal.svg"
+    },
+    {
+      "asset": "illustration-astrology-svg",
+      "path": "apps/web/public/brand/v1/illustrations/astrology.svg"
+    },
+    {
+      "asset": "illustration-mythology-svg",
+      "path": "apps/web/public/brand/v1/illustrations/mythology.svg"
     }
   ],
   "domains": {

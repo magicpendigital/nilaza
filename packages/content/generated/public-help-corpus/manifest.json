@@ -261,7 +261,7 @@
       "updated_at": "2026-12-03",
       "public_url_path": "/en/safety",
       "source_path": "apps/web/src/content/legal/en/safety.md",
-      "checksum_sha256": "b28130e9fbc4ebc21cc47a5458e712eec90c3fa8bb98bf260925bcb0623c6a94",
+      "checksum_sha256": "657087ac0c6e8676ea277c0615e54ee29cbfbd7c65c9543022b440b4d321985b",
       "chunk_count": 4
     },
     {
@@ -309,7 +309,7 @@
       "updated_at": "2026-12-03",
       "public_url_path": "/vi/safety",
       "source_path": "apps/web/src/content/legal/vi/safety.md",
-      "checksum_sha256": "3fff4fe201ecbb030bf08cc6a418ca4f2efc94c7a224f25c467f10253688ed0b",
+      "checksum_sha256": "7c1b01469f5f28b0f389d500c1c5e927d9ff0a15426a6633287be614ded8b1b2",
       "chunk_count": 4
     },
     {

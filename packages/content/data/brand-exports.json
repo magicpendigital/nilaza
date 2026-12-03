@@ -472,6 +472,30 @@
     {
       "path": "apps/admin/assets/brand/v1/fonts/EBGaramond-Regular.ttf",
       "sha256": "a45a5040e1a328d056871d42aa70f10f7ca3bf5c447887b80720542feeead5f2"
+    },
+    {
+      "path": "apps/web/public/brand/v1/illustrations/oracle.svg",
+      "sha256": "3f36cf971456ad5606971940affaa51e72a255bcb7a7bf06a2a1eb1cc27abc78"
+    },
+    {
+      "path": "apps/web/public/brand/v1/illustrations/guides-council.svg",
+      "sha256": "d56db02b0201d48ad8d611528efaf890a95a53e4154952c6a38e687949faf3b2"
+    },
+    {
+      "path": "apps/web/public/brand/v1/illustrations/tarot.svg",
+      "sha256": "e5e3f652ae353c6341c3f4bcf4cceae3c0dede091ba155b9165eebfd1d6ab040"
+    },
+    {
+      "path": "apps/web/public/brand/v1/illustrations/journal.svg",
+      "sha256": "b8d18f3169457b5cf9050302a436fc623df78a83a9ff87e2f2455dd772bb3482"
+    },
+    {
+      "path": "apps/web/public/brand/v1/illustrations/astrology.svg",
+      "sha256": "9f915f41427e07f26475fe7e472555c88c6fde3aed3e04b0ed16d83084e75c56"
+    },
+    {
+      "path": "apps/web/public/brand/v1/illustrations/mythology.svg",
+      "sha256": "a5212b0f3c1e4c96f9d42cc5be375c2fcb6192970365aa85d6cd93fd06be97ab"
     }
   ]
 }
