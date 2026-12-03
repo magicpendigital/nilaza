@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "taskId": "remove-legacy-brand-assets-2026-12-01",
+  "ownerAgent": "mobile_agent",
+  "lane": "Delete two unused legacy brand images from the mobile runtime brand folder",
+  "goal": "Delete apps/mobile/assets/runtime/brand/nilaza-botanical-infinity.png and nilaza-brand-emblem.png, which no app code references, and record the change in PLAN.md.",
+  "successCriteria": [
+    "Both legacy PNG files are removed from the repository.",
+    "npm run validate:brand still passes after the removal."
+  ],
+  "writeScope": [
+    "apps/mobile/assets/runtime/brand/nilaza-botanical-infinity.png",
+    "apps/mobile/assets/runtime/brand/nilaza-brand-emblem.png"
+  ],
+  "untouchedSurfaces": [
+    "All app screens, components and the open-reflection-v1 brand assets stay unchanged.",
+    "Archived feature-plan records that mention the files are kept as history."
+  ],
+  "impact": {
+    "entryPoint": "No user or admin entry point changes; the two files were not referenced by app code.",
+    "dataWrite": "No local, seed or database data is written.",
+    "backendContract": "No API, Edge Function or provider contract changes.",
+    "adminVisibility": "No Admin page or metric changes.",
+    "privacySafety": "No personal data or secret is touched; the files are public brand images.",
+    "observability": "No events, counters or logs change.",
+    "rollback": "Restore the two files from git history at commit 618dcf5 or earlier."
+  },
+  "canonicalContracts": [
+    "packages/content/data/brand-identity.json remains the brand source; the removed files are not listed in it.",
+    "scripts/validate-brand.mjs forbids the legacy names and keeps passing."
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Owner approval boundary and branch rules for merging to main.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Routes brand asset changes to the brand validation command.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Required record shape for this change.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "scripts/validate-brand.mjs",
+      "reason": "Confirms the legacy names are forbidden and the validator still passes after removal.",
+      "sha256": "cf28787b3d489d74612c84576517d22e8dbccadea800676071dacce344b1114d"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Single-scope removal with a feature-plan record and PLAN.md update in the same PR."
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No authorization or RLS change.",
+    "sensitiveData": "No personal data; only public brand image files are deleted.",
+    "secretsLogging": "No secret values are read or written.",
+    "externalInput": "No user or external input is processed.",
+    "dependencies": "No package, lockfile or dependency is changed.",
+    "migrationRelease": "No migration; the change reaches main and deploys Admin staging as usual.",
+    "stopCondition": "Stop if any app code starts referencing the deleted files.",
+    "unresolvedHighRisks": []
+  },
+  "validationCommands": [
+    "npm run validate:brand",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Run npm run validate:brand and confirm it passes with no reference to the removed files in apps/mobile.",
+  "residualRisk": "Native Android build was not run on a device in this PR.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No dependency or external API claims."
+  },
+  "externalSourceReview": []
+}
