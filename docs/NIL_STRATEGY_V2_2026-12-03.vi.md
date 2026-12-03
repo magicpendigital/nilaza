@@ -6,7 +6,7 @@ Người nhận: Owner · Trạng thái: **Owner đồng ý đề xuất 03/12/2
 
 1. ~~Gói làm mới lúc 0:00 ngày 01 hàng tháng, giờ GMT.~~ **Đã sửa cùng ngày:** chu kỳ gói tính **từ ngày mua đến đúng ngày đó của tháng sau**; nếu lưu được giờ mua thì tính hết đúng thời gian rồi đặt lại, hoặc đặt lại vào 0:00 của ngày kế tiếp. **Khung ngày** vẫn theo một múi giờ duy nhất, GMT.
 2. Nil làm mới theo **khung ngày và khung tháng**, theo cách Claude và ChatGPT áp hạn mức.
-3. Ý tưởng tính: **1 Nil = 10.000 token; một lần chạy AI tính 3 lần giá token**. Ví dụ task 20.000 token thì tính 6 Nil. Task nhỏ hơn thì tính số lẻ (1.000 token = 0,3 Nil).
+3. ~~Ý tưởng tính: **1 Nil = 10.000 token; một lần chạy AI tính 3 lần giá token**. Ví dụ task 20.000 token thì tính 6 Nil.~~ **Đã sửa 04/12/2026 (mục 3.2a):** **1 Nil quy đổi = 1.000 token chuẩn** (để không còn số Nil nhỏ hơn 1); **giá Nil = 5 lần chi phí token thật**; chi phí thật tính theo **giá token vào và giá token ra** của model, sau khi model trả kết quả, rồi quy ra Nil. Ví dụ task 20.000 token ở hạng chuẩn thì tính 100 Nil.
 4. Số lá bài tính theo **loại trải bài** người dùng chọn.
 5. Công tắc **bật lại nghi thức rút bài** đặt trong Hồ sơ.
 6. Thanh năng lượng **hiện theo đoạn**, không ghi số, không ghi %.
@@ -48,7 +48,7 @@ Người nhận: Owner · Trạng thái: **Owner đồng ý đề xuất 03/12/2
 - Mỗi lượt cần **còn chỗ ở cả hai khung**. Đang giữa lượt thì cho làm xong (như Codex), chỉ chặn lượt kế tiếp.
 - **Hiển thị:** ngày làm mới của gói hiện theo ngày; câu về trần ngày nói "7:00 sáng mai" (giờ Việt Nam) kèm "(0:00 GMT)" nhỏ. Cách tính vẫn một múi giờ.
 
-### 3.2 Công thức tính Nil
+### 3.2 Công thức tính Nil (bản 03/12, **đã được mục 3.2a thay thế**; giữ lại để so sánh)
 
 **Bản của Owner (đơn giản):** `Nil = 3 × token ÷ 10.000`. Task 20.000 token = 6 Nil. Làm tròn **lên** đến 0,1 Nil; mỗi lần gọi AI tối thiểu 0,1 Nil. Sổ cái lưu số nguyên theo đơn vị 0,01 Nil để không sai số.
 
@@ -78,11 +78,47 @@ Giá model lấy từ trang giá hãng (✅ theo tác tử tra; bản tóm tắt
 
 **Quy tắc cấp phát an toàn:** `Nil cấp mỗi tháng × chi phí thật mỗi Nil ≤ 55% thực nhận` (thực nhận ≈ 78.000đ ⚠️ như tài liệu 15/11). Sau đó kỳ vọng thực dùng chỉ 40–60% nhờ người dùng không dùng hết.
 
+### 3.2a Công thức tính Nil, bản Owner chốt 04/12/2026 (⚠️ mọi con số là tính minh họa)
+
+**Owner chốt:** tính theo **chi phí thật sau khi model trả kết quả** (như cách Claude và ChatGPT làm); **1 Nil = 1.000 token chuẩn**; **giá Nil = 5 lần chi phí token thật**; chi phí thật tính riêng **giá token vào và giá token ra**.
+
+**Công thức tôi đề xuất (một hằng số, không còn hệ số `f`):**
+
+1. Chi phí thật của một lượt: `C = token vào × giá vào + token ra × giá ra` (cộng giá token đọc từ bộ nhớ đệm nếu route có; giá lấy từ bảng giá model do Admin giữ, có phiên bản).
+2. **Đơn vị Nil** do Admin giữ: `U = (T × P) ÷ k`, trong đó `T = 1.000` token, `k = 5`, `P` = **giá một token của hạng chuẩn** (trộn giá vào và ra theo tỉ lệ token ra điển hình, ví dụ 26%). Nghĩa là 1.000 token chuẩn tốn `T × P` và Nil tính gấp `k` lần số đó.
+3. `Nil tính cho lượt = làm tròn lên số nguyên ( C ÷ U )`, tối thiểu 1 Nil cho mỗi lần gọi AI. Đổi route sang model đắt hơn tự tốn nhiều Nil hơn nhờ giá thật, không cần bảng `f`.
+4. **Chốt sau, giữ chỗ trước:** trước lượt, giữ chỗ theo mức ước tính cao của tính năng (ví dụ p95 token của tính năng đó) để chặn lượt không đủ Nil; sau lượt chốt theo `C` thật và hoàn phần dư; lỗi thì hoàn hết.
+5. Sổ cái vẫn lưu theo **đơn vị 0,01 Nil** để chốt chính xác; người dùng không thấy số nào. Mọi cấu hình, bảng giá, bể Nil nói bằng Nil nguyên.
+
+**Điều quan trọng cần hiểu (⚠️, toán học đơn giản):** số lượt dùng được mỗi tháng là `ngân sách chi phí ÷ chi phí thật một lượt`. **Hệ số 5 và đơn vị 1.000 token tự triệt tiêu**: vì bể Nil được tính từ ngân sách, `k` lớn hơn thì mỗi Nil nhỏ hơn và bể có nhiều Nil hơn, người dùng vẫn được đúng ngần ấy lượt. Do đó `k` và `T` **chỉ quyết định cách đếm** (con số Nil trong Admin lớn hay nhỏ), **không** quyết định lãi hay cảm giác đắt. Hai thứ quyết định thật là: (1) **giá thật của route** đang chạy, và (2) **bể Nil cấp cho Premium so với doanh thu**. Vì vậy tôi đề xuất đóng khung hạng chuẩn một lần (khi đo được giá thật) rồi giữ cố định `P`, `T`, `k`.
+
+**Bể Nil cấp = ngân sách ÷ chi phí thật của một Nil.** Ví dụ với ngân sách xấu nhất 40.000đ/tháng cho một người Premium (như bảng cũ, 26.000đ/USD, 26% token ra), theo ba hạng chuẩn minh họa:
+
+| Hạng chuẩn (giá vào/ra mỗi triệu token) | Giá trộn mỗi triệu token | 1 Nil tốn mình | Bể Premium tối đa | Một phân tích sâu 20.000 token | Số phân tích sâu nếu dùng hết bể |
+|---|---|---|---|---|---|
+| Haiku 5.5 ($0,10 / $0,50) | $0,20 | ≈ 1đ | ≈ 37.700 Nil | 100 Nil (≈ 106đ) | ≈ 377 |
+| Sonnet 5.5 ($2 / $10) | $4,08 | ≈ 21đ | ≈ 1.885 Nil | 100 Nil (≈ 2.120đ) | ≈ 19 |
+| Fable 5.2 ($8 / $40) | $16,32 | ≈ 85đ | ≈ 471 Nil | 100 Nil (≈ 8.490đ) | ≈ 4,7 |
+
+Cột phân tích sâu luôn là 100 Nil vì hạng chuẩn chính là đơn vị; điều khác nhau là bể và chi phí thật. **Route thật của app (DeepSeek/Xiaomi flash qua OpenRouter) chưa có giá chuẩn trong repo (❓)**: nếu route thật rẻ hơn hạng chuẩn 10 lần thì cùng bể Nil dùng được nhiều gấp 10 lần số lượt. Các số trên **chưa đo chi phí thật** và giá model cần đối chiếu lại trước khi cấu hình.
+
+**Phương pháp tối ưu cho cả kinh doanh lẫn trải nghiệm (đề xuất):**
+
+1. **Bể do ngân sách quyết định, theo hai ràng buộc cùng lúc.**
+   - *Biên lợi nhuận:* `bể Nil × U ≤ 55% thực nhận`, và kỳ vọng thực dùng chỉ 40–60% bể.
+   - *Sàn trải nghiệm:* mục tiêu số lượt Premium **cảm thấy đủ** mỗi tháng (đề xuất đặt thử ≥ 20 phân tích sâu + ≥ 100 lượt chat người dẫn + toàn bộ lượt rút bài). Nếu hạng chuẩn quá đắt nên bể không đạt sàn này, **đổi route hoặc giảm token mỗi lượt**, đừng thu nhỏ bể trong im lặng.
+2. **Phân tầng model theo mức sâu.** Chat nhẹ và lá làm rõ dùng model nhỏ, phân tích sâu và Hội đồng dùng model chuẩn. Với tính theo chi phí thật, tầng nhẹ tự tốn ít Nil, người dùng thấy "dùng nhẹ thì còn nhiều".
+3. **Chặn mất kiểm soát:** trần token ra mỗi lần gọi, trần Nil mỗi lượt, trần ngày 15% bể (đã có). Lượt đang chạy được làm xong, chỉ chặn lượt kế tiếp.
+4. **Đảm bảo cảm giác không đắt:** người dùng không bao giờ thấy số Nil; thấy thanh nét liền, chip nhẹ/vừa/sâu và ngày làm mới. Lượt lỗi hoàn Nil. Rút bài (không gọi AI) giá cố định nhỏ, không phụ thuộc token.
+5. **Đo và điều chỉnh hàng tháng:** báo cáo trong Admin gồm chi phí thật theo model và tính năng, Nil đã dùng, tỉ lệ người trả tiền chạm trần ngày, chi phí thật ÷ thực nhận. Đổi bảng giá hoặc `P` qua bản nháp → xuất bản → nhật ký, báo trước trong app, giữ nguyên một kỳ đang trả.
+
+**Số liệu quy đổi lại cho các mục dưới (đơn vị Nil mới nhỏ hơn đơn vị cũ khoảng 16,7 lần, nên số Nil của một thao tác lớn hơn khoảng 16,7 lần):** giá một lá bài cố định đề xuất **3 Nil** (cũ 0,2); Free ví dụ **300 Nil/tháng, trần ngày 30 Nil** (cũ 20 và 2). Đây là công cụ giữ nhịp cho nội dung soạn sẵn (không tốn token), Admin chỉnh.
+
 ### 3.3 Rút bài (không gọi AI)
 
 Rút lá và đọc nội dung soạn sẵn gần như không tốn token, nên **giá là giá cố định** do Admin đặt, cốt để chống lạm dụng và giữ giá trị lượt rút, không phải để bù chi phí:
 
-- Giá rút = **số lá của loại trải bài đã chọn × giá một lá** (ví dụ 1 lá, 3 lá, 5 lá, Celtic 10 lá). Giá một lá mặc định đề xuất **0,2 Nil**; Admin chỉnh.
+- Giá rút = **số lá của loại trải bài đã chọn × giá một lá** (ví dụ 1 lá, 3 lá, 5 lá, Celtic 10 lá). Giá một lá mặc định đề xuất **3 Nil** theo đơn vị Nil mới (mục 3.2a; tương đương 0,2 Nil của đơn vị cũ); Admin chỉnh.
 - Đọc soạn sẵn đi kèm lần rút, **0 Nil thêm**; "có giới hạn" nghĩa là giới hạn bởi ví và trần ngày.
 - **Lá làm rõ (trả phí, Premium):** giá theo số lá làm rõ; đề xuất tối đa **1 lá làm rõ cho trải bài ≤ 3 lá, 2 lá cho trải bài lớn hơn** (*giả định của tôi, Owner xác nhận số lá*).
 - Bộ bài Premium: **cần tài khoản Premium mới rút được** (khóa ở máy chủ, không chỉ ẩn nút).
@@ -95,7 +131,7 @@ Rút lá và đọc nội dung soạn sẵn gần như không tốn token, nên 
 | Nil dùng cho | Chỉ mục free: rút lá bộ free, đọc soạn sẵn | Mọi mục, kể cả bộ bài Premium, phân tích sâu, Hội đồng, lá làm rõ, chat reader |
 | Cách cấp | Bể tháng nhỏ + trần ngày; mở app lần đầu mỗi kỳ (cấp lười, khóa idempotent) | Bể tháng lớn + trần ngày 15% |
 | Phụ thuộc chi phí AI | Gần như không (nội dung soạn sẵn); số Nil Free là **công cụ giữ nhịp và chống lạm dụng**, không phải ngân sách AI | Có: cấp theo quy tắc ≤ 55% thực nhận |
-| Số minh họa (Admin chỉnh, chưa phải cấu hình) | ví dụ 20 Nil/tháng, trần ngày 2 Nil (≈ 3 lần rút 3 lá mỗi ngày với giá 0,2 Nil/lá) | theo bảng 3.2 sau khi chốt hạng chuẩn |
+| Số minh họa (Admin chỉnh, chưa phải cấu hình) | ví dụ 300 Nil/tháng, trần ngày 30 Nil (≈ 3 lần rút 3 lá mỗi ngày với giá 3 Nil/lá) | theo mục 3.2a sau khi chốt hạng chuẩn |
 
 Free hết Nil: vẫn xem lại bài đã lưu, đọc kho kiến thức, Nhật ký; thanh báo ngày nhả tiếp, có lối nâng Premium **nhẹ nhàng, không dọa** (đã vẽ ở bảng `nil-Spend`; Owner cân nhắc giữ hay bỏ liên kết).
 
@@ -107,21 +143,24 @@ Free hết Nil: vẫn xem lại bài đã lưu, đọc kho kiến thức, Nhật
 - Chip nhẹ/vừa/sâu tại điểm dùng: nhẹ ≤ vài Nil, vừa và sâu theo ngưỡng Admin; không hiện số.
 - Tính năng thay đổi mức tiêu hao: báo trước trong app, giữ nguyên một kỳ đang trả (như tài liệu 15/11 mục 10).
 
-### 3.5a Lá làm rõ (Owner 03/12, bản vẽ `tarot-l1-Clarify-*` nháp)
+### 3.5a Lá làm rõ (Owner duyệt bản vẽ `tarot-l1-Clarify-*` ngày 04/12/2026)
 
-- **Giới hạn mỗi trải bài:** trải từ 3 lá trở xuống tối đa **1** lá làm rõ; trải lớn hơn 3 lá tối đa **2**; mỗi lần rút một lá. Chỉ Premium; Free chỉ thấy cửa vào khóa nhẹ "Cần Premium" (Nil Free chỉ dùng cho mục free).
-- **Giá cố định đề xuất 0,2 Nil/lá** (chưa phải cấu hình; cần đo chi phí thật của lời đọc ngắn). Không in số Nil, không bảng giá lên màn hình.
+- **Giới hạn mỗi trải bài (Owner chốt):** trải từ 3 lá trở xuống tối đa **1** lá làm rõ; trải lớn hơn 3 lá tối đa **2**; mỗi lần rút một lá. Chỉ Premium; Free chỉ thấy cửa vào khóa nhẹ "Cần Premium" (Nil Free chỉ dùng cho mục free).
+- **Chạm bộ bài (Owner chốt):** khi thanh năng lượng còn **từ 60% trở lên**, chạm bộ bài là rút ngay; khi **dưới 60%** mới hiện tờ xác nhận. Quy tắc này dùng chung cho màn kết quả và thẻ rút bài trong chat người dẫn. Mốc 60% là cấu hình Admin, không in lên màn hình.
+- **Chọn phần muốn làm rõ (Owner chốt):** tờ xác nhận cho chọn phần của báo cáo 9 phần cần làm rõ (mặc định phần người dùng đang đứng). Lá làm rõ và lời đọc ngắn được **chen vào đúng phần được chọn**, đánh dấu "Lá làm rõ"; không thêm phần mới sau phần 9 và không đánh số lại.
+- **Giá cố định đề xuất 3 Nil/lá** theo đơn vị mới (mục 3.2a), cộng chi phí thật của lời đọc ngắn tính theo token như mọi lượt AI (Owner 04/12: giá theo chi phí thật sau khi model trả kết quả). Không in số Nil lên màn hình.
 - **Trừ khi lá hiện ra.** Mất mạng trước đó: không trừ. AI lỗi sau khi lá đã hiện: **hoàn Nil và giữ lá** (không rút lá khác thay được).
-- **Lượt tính khi lời đọc về** (đề xuất, chặn việc gây lỗi để rút lại). Lá làm rõ gắn thành phần "Bổ sung" sau phần 9 của báo cáo (đề xuất, không đánh số lại 9 phần).
-- **Cùng một bộ đếm lượt** cho nút ở màn kết quả và thẻ rút bài trong khung chat người dẫn (đề xuất). Hội đồng 3 góc nhìn không rút lá làm rõ (đề xuất).
-- Câu hỏi còn mở cho Owner nằm ở bảng `tarot-l1-Clarify-Sync`. Mọi con số trên đây là đề xuất, chưa phải cấu hình và chưa có mã.
+- **Lượt chỉ tính khi lời đọc về** (Owner chốt). Hủy, mất mạng hoặc AI lỗi không tính lượt.
+- **Một bộ đếm lượt chung** cho nút ở màn kết quả và thẻ rút bài trong chat người dẫn (Owner chốt). **Hội đồng 3 góc nhìn không rút lá làm rõ** (Owner chốt).
+- Thanh năng lượng giữ **viền 1px** quanh nền thanh nét liền (Owner chấp nhận 04/12; hơi khác `TarotAISheet`).
+- Mọi con số trên đây là đề xuất hoặc giá trị mặc định Admin chỉnh, chưa phải cấu hình và chưa có mã.
 
 ### 3.6 Cách làm kỹ thuật (tóm tắt, cần Owner duyệt SQL/deploy riêng)
 
 - **Sổ cái idempotent** (đơn vị 0,01 Nil), hai khóa kỳ: `period_id` (theo kỳ của gói: mã giao dịch gốc + chỉ số tháng kể từ ngày mua, hoặc ngày tạo tài khoản với Free) và `day_key` (YYYY-MM-DD, GMT). Lưu **mốc bắt đầu và hết hạn của kỳ** do cửa hàng/RevenueCat gửi; **không cần lưu múi giờ người dùng**.
 - **Cấp lười** lúc mở app đầu kỳ + webhook RevenueCat khi gia hạn (không dùng `pg_cron`).
 - **Đặt chỗ → chốt → hoàn** (khung `runMeteredOperation` đã có trong repo, chưa nối): ước tính Nil trước, chốt theo token thật sau; lỗi thì hoàn.
-- **Một ví** cho mọi tính năng; Admin giữ bảng `f` theo model, giá rút một lá, bể và trần ngày theo gói; mọi đổi giá qua bản nháp → xuất bản → nhật ký như `ai_feature_configs`.
+- **Một ví** cho mọi tính năng; Admin giữ bảng giá token vào/ra theo model, hằng số `U` (mục 3.2a), giá rút một lá, bể và trần ngày theo gói; mọi đổi giá qua bản nháp → xuất bản → nhật ký như `ai_feature_configs`.
 - Chuyển Free lên Premium giữa chu kỳ: kỳ Premium bắt đầu từ ngày mua và nhận đủ bể; phần Nil Free chưa dùng bỏ đi.
 
 ## 4. Mâu thuẫn với tài liệu cũ cần sửa
@@ -131,15 +170,15 @@ Free hết Nil: vẫn xem lại bài đã lưu, đọc kho kiến thức, Nhật
 | Chiến lược 15/11, mục 5 | Free cấp theo tuần; Premium bể tháng nhả theo tuần; "không cấp theo ngày" | Bể theo chu kỳ từ ngày mua (Free: từ ngày tạo tài khoản) + trần ngày 0:00 GMT |
 | Chiến lược 15/11, mục 6 | "1 lá làm rõ mỗi bài, ~2 Nil" miễn phí | Lá làm rõ thuộc phần trả phí |
 | Chiến lược 15/11, mục 6 | Khóa theo ngày UTC+7 | Khóa theo ngày GMT (khung ngày); gói tính theo chu kỳ từ ngày mua |
-| Chiến lược 15/11, mục 4 và 5 | 1 Nil ≈ 50đ; 800 Nil/tháng | 1 Nil = 10.000 token, tính ×3 theo hạng model; số Nil cấp tính lại theo bảng 3.2 |
+| Chiến lược 15/11, mục 4 và 5 | 1 Nil ≈ 50đ; 800 Nil/tháng | 1 Nil = 1.000 token chuẩn, giá Nil = 5 lần chi phí thật (vào/ra tính riêng, Owner chốt 04/12); số Nil cấp tính lại theo mục 3.2a |
 | Chiến lược 15/11, mục 10 | Thanh năng lượng, cảnh báo 50/20/0% | Thanh theo đoạn, không số/% |
 | Bảng `nil-*` đã vẽ | "0:00 (giờ của bạn)"; thanh có số; "[ngày nhả]" | Ngày làm mới theo chu kỳ gói; trần ngày 7:00 sáng (0:00 GMT); thanh nét liền không số, mốc ~50% / ~25% / hết chỉ ghi trong tài liệu (đã vẽ lại) |
 | Bảng `tarot-l1-SheetVariants`, `States-A` | "0:00 giờ Việt Nam" | Giờ GMT |
 
 ## 5. Rủi ro và việc cần Owner quyết
 
-1. **Chọn hạng chuẩn** (model mặc định của phân tích chuyên sâu); số Nil của gói phụ thuộc vào đó (bảng 3.2). Chưa có giá thật của route DeepSeek/Xiaomi.
-2. **Giá một lá** (đề xuất 0,2 Nil) và **số lá làm rõ theo loại trải bài** (đề xuất 1 hoặc 2).
+1. **Chọn hạng chuẩn** (model mặc định của phân tích chuyên sâu); số Nil của gói phụ thuộc vào đó (mục 3.2a). Chưa có giá thật của route DeepSeek/Xiaomi.
+2. ~~Giá một lá và số lá làm rõ~~ **Đã giải quyết 04/12:** số lá làm rõ chốt (1 hoặc 2); giá một lá đề xuất 3 Nil theo đơn vị mới, chốt khi đo chi phí thật.
 3. **Bể và trần ngày của Free** (ví dụ 20 Nil, 2 Nil/ngày) và **trần ngày Premium** (đề xuất 15%).
 4. ~~Cấp theo tỉ lệ khi mua giữa tháng~~ **Đã giải quyết:** chu kỳ tính từ ngày mua nên không cần tính tỉ lệ.
 5. ~~Giờ hiển thị~~ **Đã giải quyết:** chu kỳ chỉ hiện ngày; câu trần ngày nói "7:00 sáng mai" kèm "(0:00 GMT)" nhỏ. **Owner chốt cách 1** (đúng mốc giờ của cửa hàng); cách 2 chỉ dùng khi không có mốc giờ.
@@ -154,5 +193,5 @@ Free hết Nil: vẫn xem lại bài đã lưu, đọc kho kiến thức, Nhật
 - Bản tóm tắt các trang chính thức đi qua mô hình nhỏ, nên chữ có thể lệch đôi chút. Giá model nên đối chiếu lại trước khi cấu hình.
 - Trang hỗ trợ Claude về Max/Pro (8324991, 11014257) trả về 404, nên chưa xem bản chi tiết; bội số hạn mức Ultra (10x hay 20x) chưa rõ.
 - Cỡ hạn mức tuần của ChatGPT Plus/Pro, mốc bắt đầu cửa sổ của Codex, múi giờ của cả hai hãng: không được công bố.
-- Các số trong bảng 3.2 và 3.4 là tính toán minh họa từ giá niêm yết; **chưa đo chi phí thật của route đang chạy**, chưa chạy mô phỏng người dùng.
+- Các số trong mục 3.2a và 3.4 là tính toán minh họa từ giá niêm yết; **chưa đo chi phí thật của route đang chạy**, chưa chạy mô phỏng người dùng.
 - Chưa có người dùng thật nào thử trần ngày và thanh đoạn.

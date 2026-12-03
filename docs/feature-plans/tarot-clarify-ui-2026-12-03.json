@@ -3,7 +3,7 @@
   "taskId": "tarot-clarify-ui-2026-12-03",
   "ownerAgent": "orchestrator_claude_session",
   "lane": "Design records: clarifying-card UI boards and the solid energy bar drawn on the canvas per Owner 03/12; registry, contract, Nil strategy section 3.5 and PLAN bookkeeping only (no app code, no database, no deploy).",
-  "goal": "Record that on canvas version 1796316208-c12e the energy bar of every tarot-l1-* and nil-* board became a solid line like TarotAISheet (no number or percent; thresholds about 50%, about 25%, out are documentation only) and that seven new boards tarot-l1-Clarify-* design the paid clarifying draw (entry, 4-state confirm sheet, shortened ritual and skip, reveal and attachment, errors with no charge or refund, limits of 1 card for spreads of 3 or fewer and 2 for larger spreads, sync with the reader chat draw card), and note status and gaps in the registry, the screen contract, the Nil strategy section 3.5 and PLAN.md.",
+  "goal": "Record that on canvas version 1796316208-c12e the energy bar of every tarot-l1-* and nil-* board became a solid line like TarotAISheet (no number or percent; thresholds about 50%, about 25%, out are documentation only) and that seven new boards tarot-l1-Clarify-* design the paid clarifying draw (entry, 4-state confirm sheet, shortened ritual and skip, reveal and attachment, errors with no charge or refund, limits of 1 card for spreads of 3 or fewer and 2 for larger spreads, sync with the reader chat draw card), and note status and gaps in the registry, the screen contract, the Nil strategy section 3.5 and PLAN.md. Update 04/12/2026: Owner approved the Clarify boards and decided the 60% tap rule, part chooser, insertion into the chosen part, turn counting, shared counter, no Council draw and the 1px bar border; new board tarot-l1-Result-SafetyFrame (draft wording) and the new Nil formula (section 3.2a) are recorded in documents only.",
   "successCriteria": [
     "Nil strategy v2 section 3.5 describes the solid bar and the documentation-only thresholds, and a new section 3.5a records the clarifying card limits and money rules as proposals.",
     "Registry entries tarot-l1-2026-11-29 and nil-wallet-2026-12-03 name canvas 1796316208-c12e and list what is still open (not approved, sample copy not content-reviewed, panel not re-run, nothing seen on a device).",
@@ -100,13 +100,13 @@
     "node scripts/design-contract.mjs",
     "node scripts/feature-preflight.mjs --ci --base origin/main"
   ],
-  "managerTestPath": "Mở canvas Nilaza Thiết kế lại Tarot (bản 1796316208-c12e), trang chính: hàng 13e (bảy bảng tarot-l1-Clarify-*) nằm bên phải tarot-l1-ReaderDraw; thanh năng lượng nét liền ở tarot-l1-Result, tarot-l1-SheetVariants và các bảng nil-*.",
-  "residualRisk": "Boards not opened in a viewer and not seen on a device; sample copy not run through nilaza-content-review; customer panel not re-run; price 0.2 Nil per card, per-card turn counting and the other open questions on tarot-l1-Clarify-Sync are proposals; a 1px hairline was added around the bar track for visibility; Owner has not approved the Clarify boards.",
+  "managerTestPath": "Mở canvas Nilaza Thiết kế lại Tarot (bản 1796322402-fefe), trang chính: hàng 13e (bảy bảng tarot-l1-Clarify-*) nằm bên phải tarot-l1-ReaderDraw; thanh năng lượng nét liền ở tarot-l1-Result, tarot-l1-SheetVariants và các bảng nil-*. Bảng mới tarot-l1-Result-SafetyFrame nằm tại x 8230, y 42160.",
+  "residualRisk": "Boards not opened in a viewer and not seen on a device; sample copy not run through nilaza-content-review; customer panel not re-run; price about 3 Nil per card (new Nil unit) and the Nil formula of section 3.2a are illustrative and not measured against real route cost; the heavy-card safety frame wording is a draft not content-reviewed; a 1px hairline was added around the bar track for visibility; Owner approved the Clarify boards on 04/12/2026 but has not yet approved the new SafetyFrame board.",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false
   },
-  "note": "Owner 03/12/2026: solid bar like TarotAISheet, at most 1 clarifying card for spreads of 3 or fewer and 2 for larger. Local commit only; merge and push need a separate approval after the report.",
+  "note": "Owner 03/12 and 04/12/2026: solid bar like TarotAISheet, 1 clarifying card for spreads of 3 or fewer and 2 for larger, 60% tap rule, part chooser, turn counted on return, new Nil formula. Local commit only; merge and push need a separate approval after the report.",
   "designReview": {
     "exempt": true,
     "exemptReason": "Bookkeeping only: records the redrawn and new canvas boards in the registry and contract; no app UI code changes in this record."
