@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "taskId": "tarot-result-redraw-2026-12-03",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Design records: Tarot result boards redrawn on the canvas per Owner Q1 and Q2 and Nil v2; registry, contract and PLAN bookkeeping only (no app code, no database, no deploy).",
+  "goal": "Record that the Tarot result boards were redrawn on canvas version 1796313845-f98c: three free blocks before the paid part (Q1), the paid clarifying draw and the reader tool-UI draw card in two variants (Q2), the energy bar as 8 segments with no number or percent and Nil v2 refresh wording (stale-text sweep), and note the status and gaps in the registry and the screen contract.",
+  "successCriteria": [
+    "Registry entry tarot-l1-2026-11-29 and the tarot-l1-* contract rows name canvas 1796313845-f98c and list what is still open (not re-approved, sample copy not content-reviewed, panel not re-run).",
+    "New contract rows exist for tarot-l1-ReaderDraw and tarot-l1-Notes; the old 50/20/0% and 0:00 gap texts are replaced.",
+    "PLAN.md section 13 says what was drawn and what is not verified.",
+    "No app code, SQL, deploy, secret or setting changed; design contract and preflight pass."
+  ],
+  "writeScope": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/*, supabase/*, packages/*",
+    "Mobile screens: TarotResultView and related code wait for Owner approval of the redrawn boards.",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "None; documentation only (the canvas boards are outside the repo).",
+    "dataWrite": "None; documentation files only.",
+    "backendContract": "None; the draw tool and clarifying draw need AI runtime and server work in a later lot with its own approvals.",
+    "adminVisibility": "None; a push to main still deploys Admin staging.",
+    "privacySafety": "No user data involved; sample copy on the boards is fictional.",
+    "observability": "None; no new event, log or metric is added by this record.",
+    "rollback": "Revert the commit; the canvas keeps its own version history."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json checked by scripts/design-contract.mjs"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/NIL_STRATEGY_V2_2026-12-03.vi.md",
+      "sha256": "578db3450f56f067fb7bd1adab9f0458872599a4a55ce7df5d0110a409ecd202",
+      "reason": "Nil v2 rules the redrawn boards follow (8-segment bar, refresh date, daily cap)."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before commit."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Boards redrawn on the canvas for Owner approval before any code; customer panel and content review are listed as not yet run."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable.",
+    "sensitiveData": "None; documentation only.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "None; no typed or remote input is involved.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a record would claim Owner approval or content review that has not happened.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "PLAN.md"
+    ],
+    "note": "Registry and contract wording plus one PLAN paragraph for the Tarot result redraw; made in worktree tarot-redraw-wt."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/tarot-result-redraw-2026-12-03.json",
+    "node scripts/design-contract.mjs",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở canvas Nilaza Thiết kế lại Tarot (bản 1796313845-f98c), tìm bảng tarot-l1-Result (có thể bấm thử: bật plan Free/Premium và trạng thái Lá làm rõ), tarot-l1-Result-ToanTrang, tarot-l1-ReaderDraw (3 khung) và tarot-l1-SheetVariants (thanh 8 đoạn).",
+  "residualRisk": "Boards not opened in a viewer and not seen on a device; sample copy not run through nilaza-content-review; customer panel not re-run; the limit of 1 clarifying card for spreads of 3 cards or fewer is an assumption; Owner has not approved the redrawn boards.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 03/12/2026 decisions Q1 and Q2 and Nil v2. Local commit only; merge and push need a separate approval after the report.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Bookkeeping only: records the redrawn canvas boards in the registry and contract; no app UI code changes in this record."
+  }
+}
