@@ -1,0 +1,224 @@
+{
+ "schemaVersion": 1,
+ "taskId": "web1-2026-12-03",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane A public website UI: home, waitlist form states, Safety page option B, compare invite page, back-to-top rules (design approved by the Owner on 03/12/2026).",
+ "goal": "Implement the Owner-approved WEB1 design on the public website (Astro): hero and plain-text features with illustrations, waitlist form states and wording, price line, Safety page option B, compare invite page, back-to-top button that never covers end-of-page content.",
+ "successCriteria": [
+  "Each implemented screen is compared side by side with its approved artboard (same state, same width, same font scale) and deviations are listed.",
+  "Waitlist form shows the 13 states of web1-Form-States with the approved wording; every failure state starts \"Bạn chưa được đăng ký\" and offers one retry action; success wording makes no promise of an immediate email.",
+  "Safety page uses option B wording with no phone number; the lock-screen line says an Emergency button on many phones lets you call without unlocking.",
+  "Back-to-top button hides at the top, rests above the footer at the page end, leaves padding so the last line is never covered, and does not overlap the mobile sticky signup bar (tap target at least 44px).",
+  "Price line matches the Premium artboard figures (99.000 đ / tháng, 799.000 đ / năm) and is reconciled with Play Console before the site goes live; no countdown, discount or urgency copy.",
+  "Illustrations are labelled as illustrations and contain no fake interface; English copy has parity and passes content review.",
+  "npm run validate:public-content, the web build and design:contract-check pass; then the customer panel is rerun on the build (evidence channel web_export)."
+ ],
+ "writeScope": [
+  "apps/web/src/pages/",
+  "apps/web/src/components/",
+  "apps/web/src/layouts/",
+  "apps/web/src/styles/",
+  "apps/web/src/lib/",
+  "apps/web/src/content/legal/vi/safety.md",
+  "apps/web/src/content/legal/en/safety.md",
+  "apps/web/public/brand/v1/illustrations/",
+  "packages/content/generated/public-help-corpus/corpus.jsonl",
+  "packages/content/generated/public-help-corpus/manifest.json",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/design/ux-analysis/web1-2026-12-03.md",
+  "docs/customer-reviews/web1-2026-12-03.md",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Mobile app, Edge Functions (marketing-waitlist behaviour), SQL migrations and AI prompts",
+  "Cloudflare Pages deployment (needs a separate Owner approval)",
+  "Mobile and AI crisis path (\"115 only\"; separate Owner decision)",
+  "Face reading (not in this release)"
+ ],
+ "impact": {
+  "entryPoint": "Public pages: home, features, compare invite, Safety, footer and sticky bar on every page.",
+  "dataWrite": "Waitlist submit behaviour unchanged; only wording and states change. No new data collected; the invite link carries only the Sun sign.",
+  "backendContract": "None; marketing-waitlist responses are mapped to the new wording on the client.",
+  "adminVisibility": "Not shown in Admin.",
+  "privacySafety": "Safety page names no number or organisation; invite link carries no birth date; no personal data in illustrations; contact address is not added to the form states.",
+  "observability": "No new events planned; existing analytics wiring untouched.",
+  "rollback": "Revert the PR and redeploy the previous Cloudflare Pages deployment 007515e5 (or the one live at the time).",
+  "surfacesUntouched": "Mobile app, backend, AI prompts, Admin."
+ },
+ "canonicalContracts": [
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "apps/web/src/content/legal/vi/safety.md",
+  "apps/web/src/content/legal/en/safety.md"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "docs/design/ux-analysis/web1-2026-12-03.md",
+   "sha256": "528c827dbe04dfc549a5390c7912f20957275149f59dc8761dcab6d2ffdc8898",
+   "reason": "UX analysis of the approved design."
+  },
+  {
+   "path": "docs/customer-reviews/web1-2026-12-03.md",
+   "sha256": "b079a5ff0f4ff3dbde15600b70438e8617c78cb2fc4ccda9809e9d44cbcfb748",
+   "reason": "Customer panel record and Owner decisions."
+  },
+  {
+   "path": "apps/web/src/components/WaitlistForm.astro",
+   "sha256": "2e0268cd908484d940afcdfe9c9e18a84d25d9d60f9b37ba1eed57744d4e3649",
+   "reason": "Current form component."
+  },
+  {
+   "path": "apps/web/src/components/FloatingNavigation.astro",
+   "sha256": "de9f0ff315c6fa6ce505bc8c50621af575b621e67ccf6b1a66d9a298bb6862b1",
+   "reason": "Current back-to-top and sticky bar."
+  },
+  {
+   "path": "apps/web/src/components/SiteFooter.astro",
+   "sha256": "60e10dce1c6f273bb3a576bbb954e8b35ffedeea90417f57e354f55a520ad08b",
+   "reason": "Current footer."
+  },
+  {
+   "path": "apps/web/src/layouts/BaseLayout.astro",
+   "sha256": "317d1ae7f53255214272ac4af0e918e1d8f138295650f6c2f4b6a527db847aab",
+   "reason": "Layout and metadata."
+  },
+  {
+   "path": "apps/web/src/content/legal/vi/safety.md",
+   "sha256": "07df3fa1ae85809695687873d278e9755a7a459d91f9ad7a38d2746aa8c5131c",
+   "reason": "Safety copy (vi)."
+  },
+  {
+   "path": "apps/web/src/content/legal/en/safety.md",
+   "sha256": "328e283cf7a03cbd10c5199ee02bf2a1d9d8b8260baf3da342b39396c62c916e",
+   "reason": "Safety copy (en)."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record written before any code; design gate, customer panel and Owner approval recorded first."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Impact review, UX analysis, prototype on the Tarot & Astrology canvas, panel and Owner approval 03/12/2026 recorded in the registry entry web1-2026-12-03."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Five synthetic personas run on the prototype; record docs/customer-reviews/web1-2026-12-03.md; rerun planned on the build."
+  },
+  {
+   "name": "nilaza-brand-experience",
+   "decision": "verified-current",
+   "evidence": "Uses existing Nilaza tokens; illustrations follow the palette and are labelled."
+  },
+  {
+   "name": "nilaza-content-review",
+   "decision": "verified-current",
+   "evidence": "New copy (hero, form wording, Safety option B, compare invite, English parity) must pass independent Safety and Language reviewers before merge; not yet run."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": true,
+  "evidence": "Lock-screen emergency behaviour checked 03/12/2026 on Apple support page HT209053: the Emergency button on the passcode screen opens a dialler, so the copy says \"call without unlocking\" and never \"without remembering the number\"; Android behaviour varies by maker and is unverified."
+ },
+ "externalSourceReview": [
+  {
+   "url": "https://support.apple.com/en-afri/HT209053",
+   "reason": "Emergency button on the iPhone passcode screen opens a dialler; Emergency SOS is the automatic path.",
+   "checkedAt": "2026-12-03"
+  }
+ ],
+ "securityReview": {
+  "authzRls": "Not applicable.",
+  "sensitiveData": "No personal data.",
+  "secretsLogging": "No secret read or set.",
+  "externalInput": "Form input behaviour unchanged; only messages change.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "No migration, deploy or release in this lot; the live website changes only after a separate Owner-approved wrangler deploy with both PUBLIC_* variables.",
+  "stopCondition": "Stop if the lot needs a path outside writeScope.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   "docs/design/ARTIFACT_REGISTRY.json",
+   "docs/design/SCREEN_CONTRACTS.json",
+   "docs/design/ux-analysis/web1-2026-12-03.md",
+   "docs/customer-reviews/web1-2026-12-03.md",
+   "PLAN.md"
+  ],
+  "note": "Design-phase documents edited before this record (design gate output); no website source file edited yet."
+ },
+ "validationCommands": [
+  "npm run design:contract-check",
+  "npm run validate:public-content",
+  "npm --prefix apps/web run build",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Sau khi Owner duyệt đưa web lên: mở trang chủ ở 390px và máy tính, thử form ở từng trạng thái, cuộn tới cuối trang để xem nút lên đầu trang, mở /vi/safety và trang lời mời so bản đồ sao.",
+ "residualRisk": "Design checked only on a prototype and temporary renders; 150% text and back-to-top spacing not measured on a real phone. Panel personas are synthetic and have not seen the revised design. Price must match Play Console. Lock-screen line unverified on Android. English copy not yet drawn or reviewed. Safety option B text supersedes the option A text committed on branch claude/web-safety-wording-2026-12-03 (not yet merged).",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "Owner approved the WEB1 design on 03/12/2026. This record covers the later coding lot; it depends on the safety wording lot being merged first.",
+ "designReview": {
+  "status": "owner-approved",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-web1-2026-12-03",
+  "screens": [
+   "Trang chủ máy tính và điện thoại",
+   "Tính năng ở 390 và chữ 150%",
+   "Form đăng ký trước 13 trạng thái",
+   "Vùng bấm và chữ nhỏ",
+   "Trạng thái cuối trang, nút lên đầu trang",
+   "Trang lời mời so bản đồ sao",
+   "An toàn phương án B (máy tính, 390, chữ 150%)"
+  ],
+  "ownerApprovalReference": "Owner 03/12/2026 trong phiên: \"Duyệt thiết kế.\" sau 12 quyết định, canvas phiên bản 1796285922-7ce6.",
+  "contractScreens": [
+   "web1-Home-Desktop",
+   "web1-Home-Mobile",
+   "web1-Features-Devices",
+   "web1-Form-States",
+   "web1-Tap-Targets",
+   "web1-Page-End",
+   "web1-Compare",
+   "web1-Safety",
+   "web1-Compare-Safety-Mobile"
+  ]
+ },
+ "customerReview": {
+  "personas": [
+   "gen_z_discovery_customer_qa_agent",
+   "emotional_reflection_customer_qa_agent",
+   "wisdom_mentor_customer_qa_agent",
+   "social_sharer_customer_qa_agent",
+   "premium_buyer_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/web1-2026-12-03.md",
+  "purchasePsychology": "Value (Tarot, astrology, AI guide) comes before the signup ask. Signup is free; the price line states the Premium prices plainly and says a free part remains; no countdown, scarcity or fake discount.",
+  "shareMotivation": "The invite to compare Sun signs with a friend; the link carries only the Sun sign, never a birth date, so the second person is not exposed."
+ }
+}
