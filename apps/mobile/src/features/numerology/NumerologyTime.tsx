@@ -30,7 +30,7 @@ import {
 // Numbers come from calc.ts on the device. The fit choice and note are kept in this device's account storage only;
 // a guest has no account storage, so the fit question is not shown to a guest.
 
-const teal = "#9FD3CF";
+const teal = colors.tealOnDark;
 const card = colors.surfaceContainer;
 const low = colors.surfaceLow;
 const goldHairline = "rgba(201, 164, 92, 0.5)";

@@ -41,7 +41,7 @@ export type ProfileHomeProps = {
 function Row({ icon, title, detail, onPress, right, danger }: { icon: keyof typeof Ionicons.glyphMap; title: string; detail?: string; onPress?: () => void; right?: ReactNode; danger?: boolean }) {
   const body = (
     <>
-      <Ionicons name={icon} size={19} color={danger ? "#E7B7BE" : colors.gold} />
+      <Ionicons name={icon} size={19} color={danger ? colors.rose : colors.gold} />
       <View style={s.flex}>
         <Text style={[s.rowTitle, danger && s.danger]}>{title}</Text>
         {detail ? <Text numberOfLines={2} style={s.rowDetail}>{detail}</Text> : null}
@@ -187,7 +187,7 @@ const s = StyleSheet.create({
   row: { minHeight: layout.minimumTouchTarget + 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: "row", alignItems: "center", gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: "rgba(247, 241, 230, 0.08)" },
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   rowDetail: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17, marginTop: 2 },
-  danger: { color: "#E7B7BE" },
+  danger: { color: colors.rose },
   times: { flexDirection: "row", flexWrap: "wrap", gap: 8, paddingHorizontal: 14, paddingVertical: 10 },
   time: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", justifyContent: "center" },
   timeActive: { backgroundColor: colors.gold, borderColor: colors.gold },

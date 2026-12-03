@@ -173,7 +173,7 @@ const s = StyleSheet.create({
   cardKicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 17 },
   cardTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 26 },
   try: { borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.1)", paddingTop: 8, gap: 4 },
-  tryLabel: { color: "#9FD3CF", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase" },
+  tryLabel: { color: colors.tealOnDark, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase" },
   consent: { padding: 18, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", backgroundColor: "#1F1C1E", gap: 12 },
   button: { minHeight: 52, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   primary: { backgroundColor: colors.ivory },

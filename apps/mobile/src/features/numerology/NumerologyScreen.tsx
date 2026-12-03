@@ -23,9 +23,9 @@ import type { ReportStorage } from "./reportStore";
 // once the page scrolls, "Sửa" on the name line, back on the result goes to Khám phá, back from the input opened by
 // "Sửa" returns to the result on the same tab. Tabs become a 2x2 grid at font scale 1.3+ or width under 360.
 
-const teal = "#9FD3CF";
-const amber = "#E3B583";
-const rose = "#E7B7BE";
+const teal = colors.tealOnDark;
+const amber = colors.gold;
+const rose = colors.rose;
 const muted = "#8F877C";
 const soft = "#B8B0A4";
 const body = "#E9E2D6";
@@ -624,23 +624,23 @@ const s = StyleSheet.create({
   segmentTextOn: { color: colors.ivory },
   linkText: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 14, textAlign: "center" },
   linkSoft: { color: soft },
-  explain: { marginTop: 4, padding: 12, borderRadius: 12, backgroundColor: card },
+  explain: { marginTop: 4, padding: 12, borderRadius: radius.card, backgroundColor: card },
   kicker: { color: teal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5 },
   section: { marginTop: 12, gap: 8 },
-  hero: { padding: 20, borderRadius: 24, backgroundColor: card, gap: 14 },
+  hero: { padding: 20, borderRadius: radius.card, backgroundColor: card, gap: 14 },
   heroHead: { flexDirection: "row", alignItems: "flex-end", gap: 16 },
   heroNumber: { color: colors.gold, fontFamily: typography.headlineRegularFontFamily, fontSize: 96, lineHeight: 96 },
   heroRoot: { color: soft, fontFamily: typography.headlineRegularFontFamily, fontSize: 40 },
   heroLabel: { color: soft, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   heroTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 26, marginTop: 2 },
   heroBody: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 24 },
-  how: { borderRadius: 16, backgroundColor: card, paddingHorizontal: 16 },
+  how: { borderRadius: radius.card, backgroundColor: card, paddingHorizontal: 16 },
   howHead: { minHeight: 48, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
   howTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
   howBody: { paddingBottom: 14, gap: 2 },
   howLine: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 23 },
   tileGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  tile: { flexBasis: "47%", flexGrow: 1, padding: 14, borderRadius: 14, backgroundColor: card, borderWidth: 1, borderColor: "transparent" },
+  tile: { flexBasis: "47%", flexGrow: 1, padding: 14, borderRadius: radius.card, backgroundColor: card, borderWidth: 1, borderColor: "transparent" },
   tileOn: { borderColor: colors.gold },
   tileFrom: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 11.5 },
   tileKind: { color: soft, fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: 4 },
@@ -648,21 +648,21 @@ const s = StyleSheet.create({
   addName: { backgroundColor: "transparent", borderStyle: "dashed", borderColor: "rgba(201, 164, 92, 0.5)", justifyContent: "center", minHeight: 44 },
   addNameText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5, lineHeight: 19 },
   twoCol: { flexDirection: "row", gap: 10 },
-  pro: { padding: 14, borderRadius: 14, backgroundColor: "rgba(127, 181, 167, 0.12)", gap: 6 },
+  pro: { padding: 14, borderRadius: radius.card, backgroundColor: "rgba(127, 181, 167, 0.12)", gap: 6 },
   proWatch: { backgroundColor: "rgba(217, 160, 102, 0.12)" },
   proTitle: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 0.6 },
   proText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
-  panel: { padding: 16, borderRadius: 16, backgroundColor: card, gap: 8 },
+  panel: { padding: 16, borderRadius: radius.card, backgroundColor: card, gap: 8 },
   panelKicker: { color: rose, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   panelBody: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
   readingTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 27 },
   bold: { fontFamily: typography.bodySemiBoldFontFamily },
   question: { color: colors.gold, fontFamily: typography.bodyItalicFontFamily, fontSize: 14.5, lineHeight: 21 },
-  arrow: { padding: 16, borderRadius: 16, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 6 },
+  arrow: { padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 6 },
   arrowKicker: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   grid: { alignSelf: "center", gap: 8 },
   gridRow: { flexDirection: "row", gap: 8 },
-  cell: { width: 82, height: 78, borderRadius: 14, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  cell: { width: 82, height: 78, borderRadius: radius.card, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   cellOn: { backgroundColor: "rgba(201, 164, 92, 0.14)", borderColor: colors.gold },
   cellOff: { borderStyle: "dashed", borderColor: "rgba(247, 241, 230, 0.22)" },
   cellPicked: { borderWidth: 2 },
@@ -670,7 +670,7 @@ const s = StyleSheet.create({
   cellDim: { color: muted },
   cellCount: { position: "absolute", top: 6, right: 8, color: colors.charcoal, backgroundColor: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11.5, paddingHorizontal: 6, paddingVertical: 1, borderRadius: 8, overflow: "hidden" },
   manyNote: { paddingLeft: 12, borderLeftWidth: 2, borderLeftColor: colors.gold },
-  summary: { padding: 16, borderRadius: 16, borderWidth: 1, borderColor: "rgba(159, 211, 207, 0.25)", gap: 6 },
+  summary: { padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(159, 211, 207, 0.25)", gap: 6 },
   summaryLine: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
   footer: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 19, textAlign: "center" }
 });

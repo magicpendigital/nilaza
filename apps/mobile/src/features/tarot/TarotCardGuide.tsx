@@ -30,9 +30,9 @@ export type TarotCardGuideProps = {
 };
 
 const topicIcon: Record<TarotGuideTopic["id"], { name: keyof typeof Ionicons.glyphMap; color: string }> = {
-  love: { name: "heart-outline", color: "#E7B7BE" },
+  love: { name: "heart-outline", color: colors.rose },
   career: { name: "briefcase-outline", color: "#E9D7AE" },
-  self: { name: "radio-button-on-outline", color: "#9FD3CF" }
+  self: { name: "radio-button-on-outline", color: colors.tealOnDark }
 };
 
 export function TarotCardGuide({ language, name, originalName, arcanaLabel, image, uprightMeaning, reversedMeaning, drawnReversed, drawnPosition, guide, practice, onOpenImage, previous, next, children }: TarotCardGuideProps) {
@@ -117,8 +117,8 @@ export function TarotCardGuide({ language, name, originalName, arcanaLabel, imag
       {guide?.supportNote ? (
         <View style={s.support} accessibilityRole="summary">
           <View style={s.topicHead}>
-            <Ionicons name="hand-left-outline" size={16} color="#9FD3CF" />
-            <Text style={[s.topicLabel, { color: "#9FD3CF" }]}>{vi ? "Khi cần thêm hỗ trợ" : "If you need more support"}</Text>
+            <Ionicons name="hand-left-outline" size={16} color={colors.tealOnDark} />
+            <Text style={[s.topicLabel, { color: colors.tealOnDark }]}>{vi ? "Khi cần thêm hỗ trợ" : "If you need more support"}</Text>
           </View>
           <Text style={s.body}>{guide.supportNote}</Text>
         </View>

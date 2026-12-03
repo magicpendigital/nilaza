@@ -22,9 +22,9 @@ export const moodColors: Record<string, string> = {
 
 const sourceStyle: Record<JournalEntry["sourceType"], { icon: keyof typeof Ionicons.glyphMap; color: string }> = {
   daily: { icon: "sunny-outline", color: colors.gold },
-  tarot: { icon: "albums-outline", color: "#E7B7BE" },
+  tarot: { icon: "albums-outline", color: colors.rose },
   manual: { icon: "create-outline", color: "#C8BDF0" },
-  chat: { icon: "chatbubble-ellipses-outline", color: "#9FD3CF" },
+  chat: { icon: "chatbubble-ellipses-outline", color: colors.tealOnDark },
   astrology: { icon: "planet-outline", color: colors.gold },
   share_card: { icon: "share-outline", color: "#B8B0A4" }
 };

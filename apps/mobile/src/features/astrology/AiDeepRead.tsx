@@ -128,5 +128,5 @@ const s = StyleSheet.create({
   stageText: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   stageCurrent: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily },
   note: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  error: { color: "#E7B7BE", fontFamily: typography.bodyFontFamily, fontSize: 13.5 }
+  error: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 13.5 }
 });

@@ -85,7 +85,7 @@ const s = StyleSheet.create({
   meta: { color: colors.gold, fontFamily: typography.bodyMediumFontFamily, fontSize: 13, letterSpacing: 0.4, textAlign: "center" },
   deck: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 14 },
   keywords: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 8, marginTop: 6 },
-  keyword: { color: "#E7B7BE", backgroundColor: "rgba(201, 130, 141, 0.16)", borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5, fontFamily: typography.bodyFontFamily, fontSize: 13 },
+  keyword: { color: colors.rose, backgroundColor: "rgba(201, 130, 141, 0.16)", borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5, fontFamily: typography.bodyFontFamily, fontSize: 13 },
   message: { borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.38)", backgroundColor: colors.surfaceContainer, padding: 18, gap: 10 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.2, textTransform: "uppercase" },
   messageText: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 29 },

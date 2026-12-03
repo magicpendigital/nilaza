@@ -4,6 +4,8 @@ export const colors = {
   ivory: "#F7F1E6",
   gold: "#C9A45C",
   teal: "#0E5A5A",
+  // Teal text and icons on dark surfaces (Owner 03/12/2026: one palette; was #9FD3CF in screen files).
+  tealOnDark: "#9FD3CF",
   rose: "#C9828D",
   moon: "#A8A3A0",
   surface: "#151416",

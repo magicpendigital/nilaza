@@ -58,7 +58,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function Row({ icon, title, detail, onPress, danger, right }: { icon: keyof typeof Ionicons.glyphMap; title: string; detail?: string; onPress?: () => void; danger?: boolean; right?: ReactNode }) {
   const body = (
     <>
-      <Ionicons name={icon} size={19} color={danger ? "#E7B7BE" : colors.gold} />
+      <Ionicons name={icon} size={19} color={danger ? colors.rose : colors.gold} />
       <View style={s.flex}>
         <Text style={[s.rowTitle, danger && s.danger]}>{title}</Text>
         {detail ? <Text style={s.detail}>{detail}</Text> : null}
@@ -261,7 +261,7 @@ const s = StyleSheet.create({
   row: { minHeight: layout.minimumTouchTarget + 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "rgba(247, 241, 230, 0.08)" },
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   detail: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, marginTop: 2 },
-  danger: { color: "#E7B7BE" },
+  danger: { color: colors.rose },
   small: { minHeight: layout.minimumTouchTarget, minWidth: layout.minimumTouchTarget, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", alignItems: "center", justifyContent: "center" },
   smallDanger: { borderColor: "rgba(231, 183, 190, 0.4)" },
   smallText: { color: "#E9E2D6", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
