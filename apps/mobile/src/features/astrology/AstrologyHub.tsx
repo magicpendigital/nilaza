@@ -127,7 +127,7 @@ export function AstrologyHub({ language, now, dateLabel, myChart, onCreateChart,
           <Text style={s.tileTitle}>{vi ? "So với một người" : "Compare with someone"}</Text>
           <Text style={s.tileMeta}>{compare.count ? (vi ? `${compare.count} người đã lưu` : `${compare.count} saved`) : vi ? "Nhịp của hai người gặp nhau ra sao" : "How two rhythms meet"}</Text>
         </View>
-        <Ionicons name="chevron-forward" size={18} color="#B8B0A4" />
+        <Ionicons name="chevron-forward" size={18} color={colors.textSoft} />
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: saved.open }} onPress={saved.onToggle} style={s.savedRow}>
         <Ionicons name="albums-outline" size={20} color={colors.gold} />
@@ -135,7 +135,7 @@ export function AstrologyHub({ language, now, dateLabel, myChart, onCreateChart,
           <Text style={s.tileTitle}>{vi ? "Lá số đã lưu" : "Saved charts"}</Text>
           <Text style={s.tileMeta}>{saved.count ? (vi ? `${saved.count} lá số trên máy này` : `${saved.count} on this device`) : vi ? "Chưa có lá số nào" : "None yet"}</Text>
         </View>
-        <Ionicons name={saved.open ? "chevron-up" : "chevron-down"} size={18} color="#B8B0A4" />
+        <Ionicons name={saved.open ? "chevron-up" : "chevron-down"} size={18} color={colors.textSoft} />
       </Pressable>
     </View>
   );
@@ -146,34 +146,34 @@ const s = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 36, marginTop: -6 },
-  bigThree: { padding: 18, borderRadius: radius.card, backgroundColor: "#1F1C1E", borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 10 },
+  bigThree: { padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 10 },
   headline: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24, lineHeight: 29 },
   bigRows: { gap: 10 },
   bigRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   glyph: { width: 22, color: colors.gold, fontSize: 18, textAlign: "center" },
-  bigLabel: { width: 92, color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 14 },
+  bigLabel: { width: 92, color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 14 },
   bigSign: { flex: 1, color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21 },
-  summary: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, marginTop: 4 },
+  summary: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, marginTop: 4 },
   links: { flexDirection: "row", flexWrap: "wrap", columnGap: 18 },
   linkButton: { minHeight: layout.minimumTouchTarget, justifyContent: "center" },
   link: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
   emptyTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22 },
-  body: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
+  body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
   primary: { minHeight: 52, borderRadius: radius.pill, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center", marginTop: 4 },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
   disabled: { opacity: 0.5 },
-  today: { padding: 18, borderRadius: radius.card, backgroundColor: "#1F1C1E", gap: 10 },
+  today: { padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 10 },
   todayTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 26 },
   columns: { flexDirection: "row", gap: 14 },
   column: { flex: 1, minWidth: 0, gap: 6 },
   columnLabel: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase" },
   doLabel: { color: colors.tealOnDark },
   avoidLabel: { color: colors.rose },
-  item: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
-  note: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
+  item: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
+  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   tiles: { flexDirection: "row", gap: 10 },
-  tile: { flex: 1, minWidth: 0, minHeight: 112, padding: 14, borderRadius: radius.card, backgroundColor: "#1F1C1E", gap: 6 },
+  tile: { flex: 1, minWidth: 0, minHeight: 112, padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 6 },
   tileTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  tileMeta: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  savedRow: { minHeight: layout.minimumTouchTarget + 16, paddingHorizontal: 14, borderRadius: radius.card, backgroundColor: "#1F1C1E", flexDirection: "row", alignItems: "center", gap: 12 }
+  tileMeta: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  savedRow: { minHeight: layout.minimumTouchTarget + 16, paddingHorizontal: 14, borderRadius: radius.card, backgroundColor: colors.cardDark, flexDirection: "row", alignItems: "center", gap: 12 }
 });

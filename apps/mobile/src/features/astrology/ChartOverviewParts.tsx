@@ -55,7 +55,7 @@ export function ChartRowLink({ title, detail, onPress, icon }: { title: string; 
         <Text style={s.rowTitle}>{title}</Text>
         <Text style={s.rowDetail}>{detail}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={18} color="#B8B0A4" />
+      <Ionicons name="chevron-forward" size={18} color={colors.textSoft} />
     </Pressable>
   );
 }
@@ -121,23 +121,23 @@ export function TopicPanel({ reading, language, onAddBirthTime }: { reading: Top
 const s = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   cards: { flexDirection: "row", gap: 8 },
-  card: { flex: 1, minWidth: 0, padding: 12, borderRadius: radius.card, backgroundColor: "#1F1C1E", gap: 4 },
+  card: { flex: 1, minWidth: 0, padding: 12, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 4 },
   glyph: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 },
   sign: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 19, lineHeight: 23 },
-  role: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 16 },
+  role: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 16 },
   summary: { gap: 8 },
   headline: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24, lineHeight: 29 },
-  summaryLine: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
-  row: { minHeight: layout.minimumTouchTarget + 16, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.card, backgroundColor: "#1F1C1E", flexDirection: "row", alignItems: "center", gap: 12 },
+  summaryLine: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
+  row: { minHeight: layout.minimumTouchTarget + 16, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.card, backgroundColor: colors.cardDark, flexDirection: "row", alignItems: "center", gap: 12 },
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  rowDetail: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 },
+  rowDetail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 },
   tabs: { flexDirection: "row", gap: 6 },
   tab: { flexGrow: 1, minHeight: layout.minimumTouchTarget, paddingHorizontal: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", alignItems: "center", justifyContent: "center" },
   tabActive: { backgroundColor: colors.ivory, borderColor: colors.ivory },
-  tabText: { color: "#E9E2D6", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
+  tabText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
   tabTextActive: { color: colors.charcoal },
   panel: { gap: 12 },
-  pointCard: { padding: 16, borderRadius: radius.card, backgroundColor: "#1F1C1E", gap: 8 },
+  pointCard: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 8 },
   pointKicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.4, textTransform: "uppercase" },
   pointTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 26 },
   columns: { flexDirection: "row", gap: 14, marginTop: 2 },
@@ -145,8 +145,8 @@ const s = StyleSheet.create({
   columnLabel: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase" },
   needsLabel: { color: colors.tealOnDark },
   watchLabel: { color: colors.rose },
-  item: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
+  item: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   invite: { minHeight: layout.minimumTouchTarget, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.gold, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   inviteText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
-  note: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 }
+  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 }
 });

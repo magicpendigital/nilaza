@@ -102,7 +102,7 @@ export function ChatHub({ language, now, recent, councilThumbnails, guides, matc
       </View>
       {searchOpen ? (
         <TextInput autoFocus value={query} onChangeText={setQuery} accessibilityLabel={vi ? "Tìm người dẫn hoặc chủ đề" : "Search guides or topics"}
-          placeholder={vi ? "Tìm người dẫn hoặc chủ đề…" : "Search guides or topics…"} placeholderTextColor="#8F877C" style={s.search} />
+          placeholder={vi ? "Tìm người dẫn hoặc chủ đề…" : "Search guides or topics…"} placeholderTextColor={colors.textFaint} style={s.search} />
       ) : null}
 
       {recent && !searchOpen ? (
@@ -145,7 +145,7 @@ export function ChatHub({ language, now, recent, councilThumbnails, guides, matc
               <Text style={s.councilTitle}>{vi ? "Hội đồng 3 góc nhìn" : "Three-view council"}</Text>
               <Text style={s.meta}>{vi ? "Ba người dẫn cùng soi một quyết định" : "Three guides look at one decision"}</Text>
             </View>
-            <Ionicons name="chevron-forward" size={18} color="#8F877C" />
+            <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
           </Pressable>
         </>
       ) : null}
@@ -206,31 +206,31 @@ const s = StyleSheet.create({
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, lineHeight: 40 },
   iconButton: { width: layout.minimumTouchTarget, height: layout.minimumTouchTarget, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.14)", alignItems: "center", justifyContent: "center" },
-  search: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", backgroundColor: "#1F1C1E", paddingHorizontal: 18, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 15 },
+  search: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", backgroundColor: colors.cardDark, paddingHorizontal: 18, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 15 },
   section: { gap: 10 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
-  meta: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17 },
-  recent: { flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: radius.card, backgroundColor: "#1F1C1E", borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.08)" },
+  meta: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17 },
+  recent: { flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.08)" },
   recentAvatar: { width: 48, height: 48, borderRadius: 24 },
   recentIcon: { backgroundColor: "rgba(201, 164, 92, 0.12)", alignItems: "center", justifyContent: "center" },
   recentTop: { flexDirection: "row", alignItems: "center", gap: 8 },
   recentTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  recentSnippet: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13.5, marginTop: 3 },
+  recentSnippet: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5, marginTop: 3 },
   oracle: { padding: 18, borderRadius: radius.card, backgroundColor: colors.ivory, gap: 8 },
   oracleTitleRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   oracleTitle: { color: colors.charcoal, fontFamily: typography.headlineRegularFontFamily, fontSize: 23 },
   oracleBody: { color: "#3A3530", fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
   oracleButton: { marginTop: 6, minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.charcoal, alignItems: "center", justifyContent: "center" },
   oracleButtonText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  council: { flexDirection: "row", alignItems: "center", gap: 14, padding: 14, borderRadius: radius.card, backgroundColor: "#1F1C1E", borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.35)" },
+  council: { flexDirection: "row", alignItems: "center", gap: 14, padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.35)" },
   avatarStack: { width: 84, height: 44 },
-  stackAvatar: { position: "absolute", top: 0, width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderColor: "#1F1C1E" },
+  stackAvatar: { position: "absolute", top: 0, width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderColor: colors.cardDark },
   councilTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
   chipScroll: { flexGrow: 0 },
   chips: { gap: 8 },
   chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", alignItems: "center", justifyContent: "center" },
   chipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
-  chipText: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
+  chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   chipTextActive: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
   grid: { flexDirection: "row", flexWrap: "wrap", rowGap: 18, marginTop: 6 },
   cell: { width: "33.333%", alignItems: "center", gap: 6, paddingHorizontal: 5 },
@@ -240,8 +240,8 @@ const s = StyleSheet.create({
   bookBadge: { position: "absolute", right: -2, bottom: -2, width: 26, height: 26, borderRadius: 13, backgroundColor: colors.charcoal, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.6)", alignItems: "center", justifyContent: "center" },
   dim: { opacity: 0.55 },
   gridName: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5, lineHeight: 17, textAlign: "center" },
-  gridTagline: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 16, textAlign: "center" },
+  gridTagline: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 16, textAlign: "center" },
   moreCell: { minHeight: 140, justifyContent: "center", borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(201, 164, 92, 0.5)", borderRadius: radius.card },
   moreTitle: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
-  note: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 18, marginTop: 8 }
+  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 18, marginTop: 8 }
 });

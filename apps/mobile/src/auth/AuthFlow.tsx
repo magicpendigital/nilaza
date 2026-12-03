@@ -203,12 +203,12 @@ const authCopy: Record<"vi" | "en", AuthCopy> = {
 // Sign-in and sign-up follow the approved SignIn board (canvas "Thiết kế lại Tarot & Astrology", row 4)
 // and its Google states (row 14, 29/11/2026): email form first, then "hoặc", then Google.
 const board = {
-  background: "#151416",
-  ivory: "#F7F1E6",
-  label: "#E9E2D6",
-  lead: "#B8B0A4",
-  faint: "#8F877C",
-  field: "#1F1C1E",
+  background: colors.charcoal,
+  ivory: colors.ivory,
+  label: colors.textBody,
+  lead: colors.textSoft,
+  faint: colors.textFaint,
+  field: colors.cardDark,
   border: "rgba(247,241,230,0.2)",
   line: "rgba(247,241,230,0.12)",
   alertBorder: "rgba(201,164,92,0.45)"
@@ -327,8 +327,8 @@ function LanguageFlag({ code, disabled = false }: { code: Language; disabled?: b
         disabled && styles.languageFlagDisabled
       ]}
     >
-      {code === "vi" ? <Ionicons name="star" size={11} color="#F8D34A" /> : null}
-      {code === "zh-Hans" ? <Ionicons name="star" size={9} color="#F8D34A" /> : null}
+      {code === "vi" ? <Ionicons name="star" size={11} color={colors.starYellow} /> : null}
+      {code === "zh-Hans" ? <Ionicons name="star" size={9} color={colors.starYellow} /> : null}
       {code === "ja" ? <View style={styles.languageFlagDot} /> : null}
       {code === "ko" ? <View style={styles.languageFlagHalfDot} /> : null}
     </View>
@@ -1056,7 +1056,7 @@ const styles = StyleSheet.create({
     width: 32
   },
   languageFlagVi: {
-    backgroundColor: "#C9282D"
+    backgroundColor: colors.crimson
   },
   languageFlagZh: {
     alignItems: "flex-start",
@@ -1064,20 +1064,20 @@ const styles = StyleSheet.create({
     paddingLeft: 6
   },
   languageFlagJa: {
-    backgroundColor: "#F7F1E6"
+    backgroundColor: colors.ivory
   },
   languageFlagKo: {
-    backgroundColor: "#F7F1E6"
+    backgroundColor: colors.ivory
   },
   languageFlagDot: {
-    backgroundColor: "#C9282D",
+    backgroundColor: colors.crimson,
     borderRadius: 999,
     height: 12,
     width: 12
   },
   languageFlagHalfDot: {
-    backgroundColor: "#C9282D",
-    borderColor: "#0E5A5A",
+    backgroundColor: colors.crimson,
+    borderColor: colors.teal,
     borderRadius: 999,
     borderTopWidth: 6,
     height: 14,

@@ -91,7 +91,7 @@ export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrolo
             <Text style={s.cardTitle}>{vi ? `Trăng ở ${skySign}` : `Moon in ${skySign}`}</Text>
             <Text style={s.cardBody}>{skyLine}</Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color="#B8B0A4" />
+          <Ionicons name="chevron-forward" size={18} color={colors.textSoft} />
         </Pressable>
       ) : null}
 
@@ -161,13 +161,13 @@ export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrolo
               <Text numberOfLines={1} style={s.rowTitle}>{guide.title}</Text>
               <Text numberOfLines={1} style={s.rowDetail}>{guide.detail}</Text>
             </View>
-            <Ionicons name="chevron-forward" size={18} color="#8F877C" />
+            <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
           </Pressable>
         ))}
       </View>
 
       <View style={[s.row, s.soon]} accessible accessibilityLabel={vi ? "Xem tướng mặt, sắp có" : "Face reading, coming soon"}>
-        <Ionicons name="happy-outline" size={22} color="#8F877C" />
+        <Ionicons name="happy-outline" size={22} color={colors.textFaint} />
         <Text style={[s.rowTitle, s.flex, s.soonText]}>{vi ? "Xem tướng mặt" : "Face reading"}</Text>
         <Text style={s.badge}>{vi ? "Sắp có" : "Soon"}</Text>
       </View>
@@ -180,32 +180,32 @@ const s = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, lineHeight: 40 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
-  tarot: { padding: 18, borderRadius: radius.card, backgroundColor: "#1F1C1E", borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 8 },
+  tarot: { padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 8 },
   cardTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24, lineHeight: 29 },
-  cardBody: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
+  cardBody: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   useFor: { marginTop: 6, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "rgba(247, 241, 230, 0.16)" },
-  useForText: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
+  useForText: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   useForLead: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily },
   actions: { flexDirection: "row", gap: 10, marginTop: 6 },
   primary: { flex: 1, minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center" },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   secondary: { flex: 1, minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)", alignItems: "center", justifyContent: "center" },
   secondaryText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  astro: { flexDirection: "row", alignItems: "center", gap: 14, padding: 18, borderRadius: radius.card, backgroundColor: "#1F1C1E" },
+  astro: { flexDirection: "row", alignItems: "center", gap: 14, padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark },
   section: { gap: 10 },
   sectionHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   link: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
   decks: { flexDirection: "row", gap: 10 },
   deck: { flex: 1, minWidth: 0, gap: 4 },
-  deckImage: { width: "100%", height: 128, borderRadius: radius.card, backgroundColor: "#1F1C1E" },
+  deckImage: { width: "100%", height: 128, borderRadius: radius.card, backgroundColor: colors.cardDark },
   deckMood: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5, marginTop: 4 },
-  deckName: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12 },
-  row: { minHeight: layout.minimumTouchTarget + 16, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.card, backgroundColor: "#1F1C1E", flexDirection: "row", alignItems: "center", gap: 12 },
+  deckName: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  row: { minHeight: layout.minimumTouchTarget + 16, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.card, backgroundColor: colors.cardDark, flexDirection: "row", alignItems: "center", gap: 12 },
   stack: { height: 44 },
-  avatar: { position: "absolute", top: 0, width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderColor: "#1F1C1E" },
+  avatar: { position: "absolute", top: 0, width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderColor: colors.cardDark },
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  rowDetail: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 },
+  rowDetail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 },
   soon: { backgroundColor: "transparent", borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(247, 241, 230, 0.16)" },
-  soonText: { color: "#8F877C" },
-  badge: { color: "#8F877C", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)" }
+  soonText: { color: colors.textFaint },
+  badge: { color: colors.textFaint, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)" }
 });

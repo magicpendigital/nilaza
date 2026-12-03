@@ -113,7 +113,7 @@ const s = StyleSheet.create({
   caption: { position: "absolute", left: 0, right: 0, alignItems: "center", gap: 4 },
   captionPosition: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   captionName: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 26, lineHeight: 30, textAlign: "center" },
-  captionOrientation: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13 },
+  captionOrientation: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13 },
   introHint: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 27, textAlign: "center", paddingHorizontal: 24 },
-  introQuestion: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19, fontStyle: "italic", textAlign: "center", paddingHorizontal: 32 }
+  introQuestion: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19, fontStyle: "italic", textAlign: "center", paddingHorizontal: 32 }
 });

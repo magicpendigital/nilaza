@@ -140,12 +140,12 @@ export function TarotCardGuide({ language, name, originalName, arcanaLabel, imag
 
       <View style={s.neighbors}>
         <Pressable accessibilityRole="button" accessibilityLabel={`${vi ? "Lá trước" : "Previous card"}: ${previous.name}`} onPress={previous.onPress} style={s.neighbor}>
-          <Ionicons name="chevron-back-outline" size={18} color="#E9E2D6" />
+          <Ionicons name="chevron-back-outline" size={18} color={colors.textBody} />
           <Text style={s.neighborText} numberOfLines={1}>{previous.name}</Text>
         </Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel={`${vi ? "Lá sau" : "Next card"}: ${next.name}`} onPress={next.onPress} style={[s.neighbor, s.neighborNext]}>
           <Text style={s.neighborText} numberOfLines={1}>{next.name}</Text>
-          <Ionicons name="chevron-forward-outline" size={18} color="#E9E2D6" />
+          <Ionicons name="chevron-forward-outline" size={18} color={colors.textBody} />
         </Pressable>
       </View>
     </View>
@@ -161,33 +161,33 @@ const s = StyleSheet.create({
   heroCopy: { flex: 1, minWidth: 0, paddingBottom: 6 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   name: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 36, marginTop: 6 },
-  original: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 14, marginTop: 4 },
+  original: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 14, marginTop: 4 },
   facts: { gap: 4, marginTop: 12 },
-  fact: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 18 },
+  fact: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 18 },
   drawn: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, marginTop: 10 },
-  tabs: { flexDirection: "row", gap: 4, padding: 4, borderRadius: radius.pill, backgroundColor: "#1F1C1E" },
+  tabs: { flexDirection: "row", gap: 4, padding: 4, borderRadius: radius.pill, backgroundColor: colors.cardDark },
   tab: { flex: 1, minHeight: 44, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },
   tabSelected: { backgroundColor: colors.ivory },
-  tabText: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 14 },
+  tabText: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 14 },
   tabTextSelected: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
   meaning: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 20, lineHeight: 27 },
   stack: { gap: 10 },
-  topicCard: { padding: 16, borderRadius: radius.card, backgroundColor: "#1F1C1E" },
+  topicCard: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark },
   topicHead: { flexDirection: "row", alignItems: "center", gap: 8 },
   topicLabel: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
-  body: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22, marginTop: 8 },
-  hint: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
+  body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22, marginTop: 8 },
+  hint: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   misreading: { padding: 16, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(247, 241, 230, 0.2)" },
   boxTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
   boxTitleGap: { marginTop: 14 },
-  muted: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21, marginTop: 6 },
+  muted: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21, marginTop: 6 },
   support: { padding: 16, borderRadius: radius.card, backgroundColor: "rgba(14, 90, 90, 0.35)", borderWidth: 1, borderColor: "rgba(127, 181, 167, 0.4)" },
   practice: { padding: 16, borderRadius: radius.card, backgroundColor: "rgba(201, 164, 92, 0.1)" },
   practiceText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, marginTop: 6 },
   notes: { gap: 6 },
-  noteText: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
+  noteText: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   neighbors: { flexDirection: "row", justifyContent: "space-between", gap: 12, borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.08)", paddingTop: 8 },
   neighbor: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 48, paddingHorizontal: 4, maxWidth: "48%" },
   neighborNext: { justifyContent: "flex-end" },
-  neighborText: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14, flexShrink: 1 }
+  neighborText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, flexShrink: 1 }
 });

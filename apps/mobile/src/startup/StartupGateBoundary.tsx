@@ -283,7 +283,7 @@ const s = StyleSheet.create({
   fullScreen: { backgroundColor: colors.charcoal },
   fullScreenInner: { flex: 1, justifyContent: "center", paddingHorizontal: 24, gap: 16 },
   title: { color: colors.ivory, fontSize: 28, lineHeight: 34, fontWeight: "500" },
-  body: { color: "#E9E2D6", fontSize: 16, lineHeight: 24 },
+  body: { color: colors.textBody, fontSize: 16, lineHeight: 24 },
   primary: {
     minHeight: layout.minimumTouchTarget, flexDirection: "row", gap: 8, justifyContent: "center", alignItems: "center",
     paddingHorizontal: 20, borderRadius: radius.pill, backgroundColor: colors.gold

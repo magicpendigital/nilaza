@@ -48,11 +48,11 @@ export function DeleteAccountPanel({ language, onDelete, notice }: {
 const s = StyleSheet.create({
   root: { gap: 12, paddingTop: 8 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 28 },
-  body: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
+  body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, marginTop: 6 },
-  input: { minHeight: 52, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(231, 183, 190, 0.5)", paddingHorizontal: 18, color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, backgroundColor: "#1F1C1E" },
+  input: { minHeight: 52, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(231, 183, 190, 0.5)", paddingHorizontal: 18, color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, backgroundColor: colors.cardDark },
   error: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
-  danger: { minHeight: 52, borderRadius: radius.pill, backgroundColor: "#C9828D", alignItems: "center", justifyContent: "center", marginTop: 6 },
+  danger: { minHeight: 52, borderRadius: radius.pill, backgroundColor: colors.rose, alignItems: "center", justifyContent: "center", marginTop: 6 },
   disabled: { opacity: 0.45 },
   dangerText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 }
 });

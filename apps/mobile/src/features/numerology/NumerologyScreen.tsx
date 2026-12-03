@@ -26,10 +26,10 @@ import type { ReportStorage } from "./reportStore";
 const teal = colors.tealOnDark;
 const amber = colors.gold;
 const rose = colors.rose;
-const muted = "#8F877C";
-const soft = "#B8B0A4";
-const body = "#E9E2D6";
-const card = "#1F1C1E";
+const muted = colors.textFaint;
+const soft = colors.textSoft;
+const body = colors.textBody;
+const card = colors.cardDark;
 
 type Props = {
   language: Language;
@@ -254,7 +254,7 @@ function Input({ language, birthDate, birthPrefilled, name, onBirthDate, onName,
           autoCapitalize="words"
           autoCorrect={false}
           placeholder={vi ? "Ví dụ: Nguyễn Khánh Linh" : "For example: Nguyen Khanh Linh"}
-          placeholderTextColor="#6E675F"
+          placeholderTextColor={colors.textDim}
           style={s.input}
         />
         {oddNameChars.test(name) ? (

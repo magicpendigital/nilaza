@@ -59,5 +59,5 @@ const s = StyleSheet.create({
   primaryText: { color: colors.ink, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
   secondary: { minHeight: 48, borderRadius: 999, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.3)", alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   secondaryText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  note: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, textAlign: "center" }
+  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, textAlign: "center" }
 });

@@ -63,7 +63,7 @@ function Row({ icon, title, detail, onPress, danger, right }: { icon: keyof type
         <Text style={[s.rowTitle, danger && s.danger]}>{title}</Text>
         {detail ? <Text style={s.detail}>{detail}</Text> : null}
       </View>
-      {right ?? (onPress ? <Ionicons name="chevron-forward" size={18} color="#8F877C" /> : null)}
+      {right ?? (onPress ? <Ionicons name="chevron-forward" size={18} color={colors.textFaint} /> : null)}
     </>
   );
   return onPress ? <Pressable accessibilityRole="button" onPress={onPress} style={s.row}>{body}</Pressable> : <View style={s.row}>{body}</View>;
@@ -239,7 +239,7 @@ export function WhoAmI(props: WhoAmIProps) {
 const s = StyleSheet.create({
   root: { gap: 16, paddingTop: 8 },
   flex: { flex: 1, minWidth: 0 },
-  identity: { padding: 16, borderRadius: radius.card, backgroundColor: "#1F1C1E", gap: 12 },
+  identity: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 12 },
   identityTop: { flexDirection: "row", alignItems: "center", gap: 14 },
   avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: "rgba(201, 164, 92, 0.18)", alignItems: "center", justifyContent: "center" },
   avatarText: { color: colors.gold, fontFamily: typography.headlineRegularFontFamily, fontSize: 26 },
@@ -248,23 +248,23 @@ const s = StyleSheet.create({
   chip: { minHeight: 32, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)" },
   chipText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
   invite: { gap: 10, alignItems: "flex-start" },
-  note: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
+  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   section: { gap: 8 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
-  card: { borderRadius: radius.card, backgroundColor: "#1F1C1E", overflow: "hidden" },
+  card: { borderRadius: radius.card, backgroundColor: colors.cardDark, overflow: "hidden" },
   pad: { padding: 14, gap: 8 },
   sentence: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 20, lineHeight: 27 },
   stats: { flexDirection: "row", gap: 8, padding: 10 },
   stat: { flex: 1, minWidth: 0, padding: 10, borderRadius: radius.card, backgroundColor: "rgba(247, 241, 230, 0.04)", gap: 2 },
   statValue: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 26 },
-  statLabel: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  statLabel: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   row: { minHeight: layout.minimumTouchTarget + 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "rgba(247, 241, 230, 0.08)" },
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  detail: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, marginTop: 2 },
+  detail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, marginTop: 2 },
   danger: { color: colors.rose },
   small: { minHeight: layout.minimumTouchTarget, minWidth: layout.minimumTouchTarget, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", alignItems: "center", justifyContent: "center" },
   smallDanger: { borderColor: "rgba(231, 183, 190, 0.4)" },
-  smallText: { color: "#E9E2D6", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
+  smallText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
   soon: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: "rgba(201, 164, 92, 0.16)" },
   soonText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 }
 });

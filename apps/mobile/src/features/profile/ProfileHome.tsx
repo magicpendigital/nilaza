@@ -46,7 +46,7 @@ function Row({ icon, title, detail, onPress, right, danger }: { icon: keyof type
         <Text style={[s.rowTitle, danger && s.danger]}>{title}</Text>
         {detail ? <Text numberOfLines={2} style={s.rowDetail}>{detail}</Text> : null}
       </View>
-      {right ?? (onPress ? <Ionicons name="chevron-forward" size={18} color="#8F877C" /> : null)}
+      {right ?? (onPress ? <Ionicons name="chevron-forward" size={18} color={colors.textFaint} /> : null)}
     </>
   );
   return onPress ? (
@@ -174,24 +174,24 @@ const s = StyleSheet.create({
   avatarText: { color: colors.gold, fontFamily: typography.headlineRegularFontFamily, fontSize: 26 },
   name: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24 },
   edit: { minHeight: 40, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", justifyContent: "center" },
-  editText: { color: "#E9E2D6", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
+  editText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
   stats: { flexDirection: "row", gap: 8 },
-  firstSteps: { padding: 14, borderRadius: radius.card, backgroundColor: "#1F1C1E", gap: 4 },
+  firstSteps: { padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 4 },
   firstStepsTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 18 },
-  stat: { flex: 1, minWidth: 0, padding: 12, borderRadius: radius.card, backgroundColor: "#1F1C1E", gap: 2 },
+  stat: { flex: 1, minWidth: 0, padding: 12, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 2 },
   statValue: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 26 },
-  statLabel: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  statLabel: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   section: { gap: 8 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
-  card: { borderRadius: radius.card, backgroundColor: "#1F1C1E", overflow: "hidden" },
+  card: { borderRadius: radius.card, backgroundColor: colors.cardDark, overflow: "hidden" },
   row: { minHeight: layout.minimumTouchTarget + 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: "row", alignItems: "center", gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: "rgba(247, 241, 230, 0.08)" },
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  rowDetail: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17, marginTop: 2 },
+  rowDetail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17, marginTop: 2 },
   danger: { color: colors.rose },
   times: { flexDirection: "row", flexWrap: "wrap", gap: 8, paddingHorizontal: 14, paddingVertical: 10 },
   time: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", justifyContent: "center" },
   timeActive: { backgroundColor: colors.gold, borderColor: colors.gold },
-  timeText: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
+  timeText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   timeTextActive: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
-  footer: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12, textAlign: "center", marginTop: 4 }
+  footer: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12, textAlign: "center", marginTop: 4 }
 });

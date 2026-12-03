@@ -179,7 +179,7 @@ export function TarotDrawStep({ language, question, slots, backImage, selectedFa
           {/* One compact row of controls above the deck, so they are seen without scrolling: spin left, pick for me, reveal the rest, spin right. */}
           <View style={s.controls}>
             <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Xoay bộ bài sang trái" : "Spin the deck left"} accessibilityHint={vi ? "Hoặc vuốt ngang trên bộ bài" : "Or swipe sideways on the deck"} onPress={() => fanRef.current?.rotateBy(-3)} style={s.spinButton}>
-              <Ionicons name="chevron-back-outline" size={22} color="#B8B0A4" />
+              <Ionicons name="chevron-back-outline" size={22} color={colors.textSoft} />
             </Pressable>
             <View style={s.controlsCentre}>
               <Pressable accessibilityRole="button" disabled={busyNow} onPress={pickRandom} style={s.link}>
@@ -192,7 +192,7 @@ export function TarotDrawStep({ language, question, slots, backImage, selectedFa
               ) : null}
             </View>
             <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Xoay bộ bài sang phải" : "Spin the deck right"} accessibilityHint={vi ? "Hoặc vuốt ngang trên bộ bài" : "Or swipe sideways on the deck"} onPress={() => fanRef.current?.rotateBy(3)} style={s.spinButton}>
-              <Ionicons name="chevron-forward-outline" size={22} color="#B8B0A4" />
+              <Ionicons name="chevron-forward-outline" size={22} color={colors.textSoft} />
             </Pressable>
           </View>
           <View testID="draw-fan" style={s.fanWrap} onLayout={(event) => { fanRect.current = event.nativeEvent.layout; }}>
@@ -220,7 +220,7 @@ export function TarotDrawStep({ language, question, slots, backImage, selectedFa
 
 const s = StyleSheet.create({
   root: { paddingTop: 8 },
-  question: { flexDirection: "row", gap: 10, alignItems: "flex-start", padding: 14, borderRadius: radius.card, backgroundColor: "#1F1C1E" },
+  question: { flexDirection: "row", gap: 10, alignItems: "flex-start", padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark },
   questionIcon: { marginTop: 2 },
   questionText: { flex: 1, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   slots: { flexDirection: "row", justifyContent: "center", marginTop: 12 },
@@ -230,19 +230,19 @@ const s = StyleSheet.create({
   reversed: { transform: [{ rotate: "180deg" }] },
   slotEmpty: { width: "100%", aspectRatio: 86 / 148, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", alignItems: "center", justifyContent: "center" },
   slotNext: { borderWidth: 1.5, borderStyle: "dashed", borderColor: colors.gold, backgroundColor: "rgba(201, 164, 92, 0.08)", shadowColor: colors.gold, shadowOpacity: 0.3, shadowRadius: 14 },
-  slotNumber: { color: "#6E675F", fontFamily: typography.headlineRegularFontFamily, fontSize: 30 },
+  slotNumber: { color: colors.textDim, fontFamily: typography.headlineRegularFontFamily, fontSize: 30 },
   slotNumberNext: { color: colors.gold },
-  slotLabel: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, textAlign: "center" },
+  slotLabel: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, textAlign: "center" },
   slotLabelNext: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily },
   slotLabelDone: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily },
   prompt: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 20, lineHeight: 26, textAlign: "center", marginTop: 14, marginHorizontal: 12 },
   promptEm: { color: colors.gold, fontStyle: "italic" },
-  status: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13, textAlign: "center", marginTop: 8 },
+  status: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, textAlign: "center", marginTop: 8 },
   fanWrap: { marginTop: 0 },
   controls: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 6 },
   controlsCentre: { flex: 1, flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", columnGap: 2 },
   spinButton: { width: layout.minimumTouchTarget, height: layout.minimumTouchTarget, alignItems: "center", justifyContent: "center" },
   link: { minHeight: layout.minimumTouchTarget, justifyContent: "center", paddingHorizontal: 6 },
   linkText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
-  linkMuted: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13.5 }
+  linkMuted: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5 }
 });

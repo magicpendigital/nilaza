@@ -51,10 +51,10 @@ export function DeleteAccountBillingNotice({ language, premiumActive, openUrl = 
 }
 
 const s = StyleSheet.create({
-  root: { gap: 8, padding: 14, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)", backgroundColor: "#1F1C1E" },
+  root: { gap: 8, padding: 14, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)", backgroundColor: colors.cardDark },
   rootStrong: { borderColor: "rgba(201, 164, 92, 0.6)" },
   row: { flexDirection: "row", gap: 10, alignItems: "flex-start" },
-  body: { flex: 1, color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
+  body: { flex: 1, color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   link: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
   linkText: { color: colors.moon, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, textDecorationLine: "underline" },
 });

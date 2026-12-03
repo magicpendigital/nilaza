@@ -20,9 +20,9 @@ import type { NumerologyMessageOutcome } from "../../backendClient";
 const teal = colors.tealOnDark;
 const amber = colors.gold;
 const rose = colors.rose;
-const muted = "#8F877C";
-const body = "#E9E2D6";
-const card = "#1F1C1E";
+const muted = colors.textFaint;
+const body = colors.textBody;
+const card = colors.cardDark;
 
 type Props = { map: NumerologyMap; language: Language; onCompared?: () => void };
 
@@ -63,7 +63,7 @@ export function NumerologyCompat({ map, language, onCompared }: Props) {
           autoCorrect={false}
           autoComplete="off"
           placeholder={vi ? "Thêm tên để so cả số linh hồn và biểu đạt" : "Add a name to compare soul urge and expression too"}
-          placeholderTextColor="#6E675F"
+          placeholderTextColor={colors.textDim}
           style={s.input}
         />
         <Pressable accessibilityRole="button" accessibilityState={{ disabled: !ready }} disabled={!ready} onPress={compare} style={[s.primary, !ready && s.disabled]}>

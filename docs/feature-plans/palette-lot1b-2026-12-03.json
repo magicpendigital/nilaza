@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "taskId": "palette-lot1b-2026-12-03",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Mobile UI: name repeated neutral colours as theme tokens (Lot 1b, same values, no visual change).",
+  "goal": "Replace repeated hard-coded hex literals in mobile screen files with named theme tokens that carry the same value (textBody, textMid, textSoft, textFaint, textDim, cardDark, crimson, starYellow, tealDeep and existing ivory, gold, charcoal, rose, teal, moon), so the light theme lot can map them.",
+  "successCriteria": [
+    "Every replaced literal equals its token value, so nothing changes on screen.",
+    "The 15 tokens exist in theme.ts; one-off colours, #000 shadows, rgba strings and share cards are untouched.",
+    "No change to layout, copy, order, data, navigation or tests.",
+    "tsc, all mobile tests, preflight and design contract pass; PLAN.md updated.",
+    "Not verified on a phone or by before and after screenshots."
+  ],
+  "writeScope": [
+    "apps/mobile/src/a2ui/index.tsx",
+    "apps/mobile/src/auth/AuthFlow.tsx",
+    "apps/mobile/src/features/access/PremiumGate.tsx",
+    "apps/mobile/src/features/astrology/AiDeepRead.tsx",
+    "apps/mobile/src/features/astrology/AstrologyChartFoundation.tsx",
+    "apps/mobile/src/features/astrology/AstrologyChartStoryPreview.tsx",
+    "apps/mobile/src/features/astrology/AstrologyHub.tsx",
+    "apps/mobile/src/features/astrology/BirthFields.tsx",
+    "apps/mobile/src/features/astrology/ChartOverviewParts.tsx",
+    "apps/mobile/src/features/astrology/DailySkyScreen.tsx",
+    "apps/mobile/src/features/astrology/MythologyPreview.tsx",
+    "apps/mobile/src/features/astrology/MythologyWorld.tsx",
+    "apps/mobile/src/features/astrology/SynastryViews.tsx",
+    "apps/mobile/src/features/astrology/ZodiacWheel.tsx",
+    "apps/mobile/src/features/billing/DeleteAccountBillingNotice.tsx",
+    "apps/mobile/src/features/billing/PaywallPanel.tsx",
+    "apps/mobile/src/features/bookQuote/BookQuoteScreen.tsx",
+    "apps/mobile/src/features/chat/ChatHub.tsx",
+    "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+    "apps/mobile/src/features/explore/ExploreHome.tsx",
+    "apps/mobile/src/features/guest/GuestPreview.tsx",
+    "apps/mobile/src/features/home/HomeExperience.tsx",
+    "apps/mobile/src/features/journal/JournalHome.tsx",
+    "apps/mobile/src/features/numerology/NumerologyCompat.tsx",
+    "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+    "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+    "apps/mobile/src/features/numerology/SavedReportRow.tsx",
+    "apps/mobile/src/features/onboarding/GoalsScreen.tsx",
+    "apps/mobile/src/features/profile/DeleteAccountPanel.tsx",
+    "apps/mobile/src/features/profile/ProfileHome.tsx",
+    "apps/mobile/src/features/profile/TwoSystems.tsx",
+    "apps/mobile/src/features/profile/WhoAmI.tsx",
+    "apps/mobile/src/features/safety/CrisisSupportCard.tsx",
+    "apps/mobile/src/features/tarot/CardLibrary.tsx",
+    "apps/mobile/src/features/tarot/GuestCarryCard.tsx",
+    "apps/mobile/src/features/tarot/ReaderMismatchSheet.tsx",
+    "apps/mobile/src/features/tarot/ReaderSuggestPanel.tsx",
+    "apps/mobile/src/features/tarot/TarotAskStep.tsx",
+    "apps/mobile/src/features/tarot/TarotCardFlight.tsx",
+    "apps/mobile/src/features/tarot/TarotCardGuide.tsx",
+    "apps/mobile/src/features/tarot/TarotDeepAnalysis.tsx",
+    "apps/mobile/src/features/tarot/TarotDrawStep.tsx",
+    "apps/mobile/src/features/tarot/TarotFreeNote.tsx",
+    "apps/mobile/src/features/tarot/TarotResultView.tsx",
+    "apps/mobile/src/startup/StartupGateBoundary.tsx",
+    "apps/mobile/src/theme.ts",
+    "docs/design/ux-analysis/palette-lot1b-2026-12-03.md"
+  ],
+  "untouchedSurfaces": [
+    "ThemeProvider and the light theme (lot 7, needs styles that depend on the theme).",
+    "Colours used once or twice, #000 shadows, rgba strings, SVG strings, share cards.",
+    "Copy, layout, navigation, data, Admin, web, Supabase.",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "Every mobile screen that used the repeated neutral colours (about 45 files across auth, a2ui, astrology, billing, home, journal, numerology, profile, tarot).",
+    "dataWrite": "None; only style values are renamed to tokens.",
+    "backendContract": "None; no API, database or Edge Function change.",
+    "adminVisibility": "None; a push to main still deploys Admin staging.",
+    "privacySafety": "No user data involved.",
+    "observability": "None; no new event or log.",
+    "rollback": "Revert the commit."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json checked by scripts/design-contract.mjs"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/design/ux-analysis/palette-lot1b-2026-12-03.md",
+      "sha256": "ba9335807af23298c56223cbfbfe8747c111cb3e63b20c9bccc3d61b4dddb095",
+      "reason": "UX note for this lot."
+    },
+    {
+      "path": "apps/mobile/src/theme.ts",
+      "sha256": "4c746e6c0fd2265ffcdf489991278033d05e1af1f65f157f4d58fc000cc734dd",
+      "reason": "Token file that gets the nine new names."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before commit."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Token conformance to the approved Design System; UX note with contrast table; exempt reason recorded."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable.",
+    "sensitiveData": "None; style values only, no user data.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "None; no typed or remote input is involved.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a change needs new copy, layout or a colour value that differs from the literal it replaces.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/mobile/src/a2ui/index.tsx",
+      "apps/mobile/src/auth/AuthFlow.tsx",
+      "apps/mobile/src/features/access/PremiumGate.tsx",
+      "apps/mobile/src/features/astrology/AiDeepRead.tsx",
+      "apps/mobile/src/features/astrology/AstrologyChartFoundation.tsx",
+      "apps/mobile/src/features/astrology/AstrologyChartStoryPreview.tsx",
+      "apps/mobile/src/features/astrology/AstrologyHub.tsx",
+      "apps/mobile/src/features/astrology/BirthFields.tsx",
+      "apps/mobile/src/features/astrology/ChartOverviewParts.tsx",
+      "apps/mobile/src/features/astrology/DailySkyScreen.tsx",
+      "apps/mobile/src/features/astrology/MythologyPreview.tsx",
+      "apps/mobile/src/features/astrology/MythologyWorld.tsx",
+      "apps/mobile/src/features/astrology/SynastryViews.tsx",
+      "apps/mobile/src/features/astrology/ZodiacWheel.tsx",
+      "apps/mobile/src/features/billing/DeleteAccountBillingNotice.tsx",
+      "apps/mobile/src/features/billing/PaywallPanel.tsx",
+      "apps/mobile/src/features/bookQuote/BookQuoteScreen.tsx",
+      "apps/mobile/src/features/chat/ChatHub.tsx",
+      "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+      "apps/mobile/src/features/explore/ExploreHome.tsx",
+      "apps/mobile/src/features/guest/GuestPreview.tsx",
+      "apps/mobile/src/features/home/HomeExperience.tsx",
+      "apps/mobile/src/features/journal/JournalHome.tsx",
+      "apps/mobile/src/features/numerology/NumerologyCompat.tsx",
+      "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+      "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+      "apps/mobile/src/features/numerology/SavedReportRow.tsx",
+      "apps/mobile/src/features/onboarding/GoalsScreen.tsx",
+      "apps/mobile/src/features/profile/DeleteAccountPanel.tsx",
+      "apps/mobile/src/features/profile/ProfileHome.tsx",
+      "apps/mobile/src/features/profile/TwoSystems.tsx",
+      "apps/mobile/src/features/profile/WhoAmI.tsx",
+      "apps/mobile/src/features/safety/CrisisSupportCard.tsx",
+      "apps/mobile/src/features/tarot/CardLibrary.tsx",
+      "apps/mobile/src/features/tarot/GuestCarryCard.tsx",
+      "apps/mobile/src/features/tarot/ReaderMismatchSheet.tsx",
+      "apps/mobile/src/features/tarot/ReaderSuggestPanel.tsx",
+      "apps/mobile/src/features/tarot/TarotAskStep.tsx",
+      "apps/mobile/src/features/tarot/TarotCardFlight.tsx",
+      "apps/mobile/src/features/tarot/TarotCardGuide.tsx",
+      "apps/mobile/src/features/tarot/TarotDeepAnalysis.tsx",
+      "apps/mobile/src/features/tarot/TarotDrawStep.tsx",
+      "apps/mobile/src/features/tarot/TarotFreeNote.tsx",
+      "apps/mobile/src/features/tarot/TarotResultView.tsx",
+      "apps/mobile/src/startup/StartupGateBoundary.tsx",
+      "apps/mobile/src/theme.ts",
+      "docs/design/ux-analysis/palette-lot1b-2026-12-03.md",
+      "docs/feature-plans/palette-lot1b-2026-12-03.json"
+    ],
+    "note": "All files changed in worktree lot1b-wt: a scripted exact-literal replacement plus theme tokens; diff, tsc and tests checked."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/palette-lot1b-2026-12-03.json",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "node scripts/design-contract.mjs",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở các màn hình Tarot, Chiêm tinh, Bản đồ số, Hồ sơ, Đăng nhập: màu chữ và nền thẻ phải giống hệt trước; nếu thấy khác là lỗi.",
+  "residualRisk": "Not checked on a phone or by screenshots; equality of values is by construction and by tsc, not by eye. About 70 one-off hex literals remain on purpose.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 03/12/2026: \"Triển khai tiếp\" after PR 143. ThemeProvider deliberately deferred to the light theme lot. Merge and push need a separate approval after the report.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Names only: replaced literals keep the same colour values; no layout, flow or copy change; palette already Owner-approved 03/12/2026."
+  }
+}

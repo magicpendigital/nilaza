@@ -210,13 +210,13 @@ const s = StyleSheet.create({
   root: { gap: 16, paddingTop: 8 },
   intro: { gap: 6 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24 },
-  body: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
-  detail: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  note: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
+  body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
+  detail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   draft: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   section: { gap: 8 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
-  card: { borderRadius: radius.card, backgroundColor: "#1F1C1E", overflow: "hidden" },
+  card: { borderRadius: radius.card, backgroundColor: colors.cardDark, overflow: "hidden" },
   pad: { padding: 14, gap: 10 },
   invite: { gap: 10, alignItems: "flex-start" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
@@ -230,5 +230,5 @@ const s = StyleSheet.create({
   lockTag: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: "rgba(201, 164, 92, 0.16)" },
   lockText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 },
   small: { minHeight: layout.minimumTouchTarget, minWidth: layout.minimumTouchTarget, paddingHorizontal: 14, paddingVertical: 6, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", alignItems: "center", justifyContent: "center", alignSelf: "flex-start" },
-  smallText: { color: "#E9E2D6", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 }
+  smallText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 }
 });

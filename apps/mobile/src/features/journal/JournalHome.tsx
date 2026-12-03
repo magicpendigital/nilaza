@@ -14,10 +14,10 @@ export type JournalFilter = "all" | "cards" | "notes" | "chat" | "astrology";
 
 export const moodColors: Record<string, string> = {
   calm: "#7FB5A7",
-  curious: "#C9828D",
+  curious: colors.rose,
   reflective: "#9C8CC9",
   hopeful: "#D9A066",
-  stuck: "#8F877C"
+  stuck: colors.textFaint
 };
 
 const sourceStyle: Record<JournalEntry["sourceType"], { icon: keyof typeof Ionicons.glyphMap; color: string }> = {
@@ -26,7 +26,7 @@ const sourceStyle: Record<JournalEntry["sourceType"], { icon: keyof typeof Ionic
   manual: { icon: "create-outline", color: "#C8BDF0" },
   chat: { icon: "chatbubble-ellipses-outline", color: colors.tealOnDark },
   astrology: { icon: "planet-outline", color: colors.gold },
-  share_card: { icon: "share-outline", color: "#B8B0A4" }
+  share_card: { icon: "share-outline", color: colors.textSoft }
 };
 
 const localDayKey = (date: Date) => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
@@ -114,7 +114,7 @@ export function JournalHome({ language, now, entries, moodLabel, sourceLabel, bo
       <Text style={s.privacy}>{vi ? "Chỉ bạn thấy · lưu trên máy này" : "Only you can see this · saved on this device"}</Text>
       {searchOpen ? (
         <TextInput autoFocus value={query} onChangeText={setQuery} accessibilityLabel={vi ? "Tìm trong Nhật ký" : "Search the journal"}
-          placeholder={vi ? "Tìm theo chữ trong mục đã lưu…" : "Search your saved entries…"} placeholderTextColor="#8F877C" style={s.search} />
+          placeholder={vi ? "Tìm theo chữ trong mục đã lưu…" : "Search your saved entries…"} placeholderTextColor={colors.textFaint} style={s.search} />
       ) : (
         <>
           <View style={s.week}>
@@ -204,39 +204,39 @@ const s = StyleSheet.create({
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, lineHeight: 40 },
   iconButton: { width: layout.minimumTouchTarget, height: layout.minimumTouchTarget, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.14)", alignItems: "center", justifyContent: "center" },
-  privacy: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: -8 },
-  search: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", backgroundColor: "#1F1C1E", paddingHorizontal: 18, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 15 },
+  privacy: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: -8 },
+  search: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", backgroundColor: colors.cardDark, paddingHorizontal: 18, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 15 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
-  week: { padding: 14, borderRadius: radius.card, backgroundColor: "#1F1C1E", gap: 12 },
+  week: { padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 12 },
   days: { flexDirection: "row" },
   day: { flex: 1, alignItems: "center", gap: 6 },
   dot: { width: 28, height: 28, borderRadius: 14 },
-  dotEmpty: { borderWidth: 1, borderStyle: "dashed", borderColor: "#6E675F" },
+  dotEmpty: { borderWidth: 1, borderStyle: "dashed", borderColor: colors.textDim },
   dotToday: { outlineWidth: 2, outlineStyle: "solid", outlineColor: colors.ivory, outlineOffset: 2 } as object,
-  dayLabel: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 11.5 },
+  dayLabel: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 11.5 },
   dayToday: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily },
-  weekLine: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
+  weekLine: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
   weekMood: { fontFamily: typography.bodySemiBoldFontFamily },
-  question: { padding: 18, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", backgroundColor: "#1F1C1E", gap: 8 },
+  question: { padding: 18, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", backgroundColor: colors.cardDark, gap: 8 },
   questionText: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 29 },
   questionActions: { flexDirection: "row", gap: 10, marginTop: 6 },
   primary: { flex: 1, minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center" },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   secondary: { minHeight: 48, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", alignItems: "center", justifyContent: "center" },
-  secondaryText: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14 },
+  secondaryText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14 },
   chipScroll: { flexGrow: 0 },
   chips: { gap: 8 },
   chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", alignItems: "center", justifyContent: "center" },
   chipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
-  chipText: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
+  chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   chipTextActive: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
   group: { gap: 10 },
-  groupLabel: { color: "#B8B0A4", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, marginTop: 6 },
-  entry: { flexDirection: "row", gap: 12, padding: 14, borderRadius: radius.card, backgroundColor: "#1F1C1E" },
+  groupLabel: { color: colors.textSoft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, marginTop: 6 },
+  entry: { flexDirection: "row", gap: 12, padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark },
   entryIcon: { width: 40, height: 40, borderRadius: radius.card, alignItems: "center", justifyContent: "center" },
   entryTop: { flexDirection: "row", alignItems: "center", gap: 8 },
   entryKicker: { flex: 1, minWidth: 0, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 },
-  time: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  time: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   entryTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15.5, marginTop: 4 },
-  entryBody: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19, marginTop: 3 }
+  entryBody: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19, marginTop: 3 }
 });

@@ -6,6 +6,7 @@ import type {
   AstrologyPlacementFact,
 } from "./contracts";
 import { localizeAstrologyLabel, localizeAstrologySign } from "./contracts";
+import { colors } from "../../theme";
 
 type Props = {
   presentation: AstrologyChartPresentation;
@@ -180,20 +181,20 @@ const styles = StyleSheet.create({
     borderColor: "rgba(201, 164, 92, 0.66)",
   },
   eyebrow: {
-    color: "#C9A45C",
+    color: colors.gold,
     fontSize: 11,
     fontWeight: "800",
     letterSpacing: 1.1,
   },
   title: {
-    color: "#F7F1E6",
+    color: colors.ivory,
     fontSize: 20,
     fontWeight: "700",
     lineHeight: 26,
     marginTop: 4,
   },
   source: {
-    color: "#A8A3A0",
+    color: colors.moon,
     fontSize: 11,
     marginTop: 4,
   },
@@ -210,7 +211,7 @@ const styles = StyleSheet.create({
     paddingTop: 12,
   },
   listTitle: {
-    color: "#C9A45C",
+    color: colors.gold,
     fontSize: 11,
     fontWeight: "800",
     letterSpacing: 0.9,
@@ -235,7 +236,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   factLabel: {
-    color: "#F7F1E6",
+    color: colors.ivory,
     fontSize: 14,
     fontWeight: "700",
   },
@@ -243,7 +244,7 @@ const styles = StyleSheet.create({
     color: "#E3C27A",
   },
   factMeta: {
-    color: "#A8A3A0",
+    color: colors.moon,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 0.8,
@@ -257,7 +258,7 @@ const styles = StyleSheet.create({
     textAlign: "right",
   },
   factValueSelected: {
-    color: "#F7F1E6",
+    color: colors.ivory,
   },
   selectionPanel: {
     backgroundColor: "rgba(21, 20, 22, 0.42)",
@@ -268,13 +269,13 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   selectionEyebrow: {
-    color: "#C9A45C",
+    color: colors.gold,
     fontSize: 10,
     fontWeight: "800",
     letterSpacing: 0.9,
   },
   selectionTitle: {
-    color: "#F7F1E6",
+    color: colors.ivory,
     fontSize: 17,
     fontWeight: "700",
     marginTop: 3,
@@ -285,13 +286,13 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   guardrail: {
-    color: "#A8A3A0",
+    color: colors.moon,
     fontSize: 12,
     lineHeight: 18,
     marginTop: 14,
   },
   queued: {
-    color: "#C9A45C",
+    color: colors.gold,
     fontSize: 12,
     fontWeight: "700",
     lineHeight: 18,

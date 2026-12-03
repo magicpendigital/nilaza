@@ -224,18 +224,18 @@ const s = StyleSheet.create({
   need: { color: colors.ivory, fontFamily: typography.headlineFontFamily, fontSize: 21, lineHeight: 28 },
   paragraph: { color: "#E3DCCF", fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 23 },
   askThem: { color: colors.ivory, fontFamily: typography.bodyItalicFontFamily, fontSize: 15, lineHeight: 23 },
-  footnote: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  footnote: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
   feedbackRow: { gap: 8, borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.1)", paddingTop: 10 },
-  feedbackQuestion: { color: "#D8D0C4", fontFamily: typography.bodyMediumFontFamily, fontSize: 14 },
+  feedbackQuestion: { color: colors.textMid, fontFamily: typography.bodyMediumFontFamily, fontSize: 14 },
   feedbackButtons: { flexDirection: "row", gap: 10 },
   feedbackButton: { minHeight: 44, minWidth: 88, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.3)", alignItems: "center", justifyContent: "center" },
   feedbackText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
-  thanks: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
+  thanks: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
   primary: { minHeight: 48, borderRadius: 999, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   primaryText: { color: colors.ink, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
   secondary: { minHeight: 44, alignSelf: "flex-start", borderRadius: 999, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.3)", alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   secondaryText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
   skeleton: { gap: 8 },
   skeletonLine: { height: 12, borderRadius: 6, backgroundColor: "rgba(247, 241, 230, 0.14)" },
-  writing: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20, marginTop: 4 }
+  writing: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20, marginTop: 4 }
 });
