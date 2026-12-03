@@ -75,17 +75,17 @@
     },
     {
       "path": "docs/design/ux-analysis/tarot-lot2a-2026-12-03.md",
-      "sha256": "c9f953d62942fb6a2a5e775404bc81165b164e07c8a767c111c37c591dcea7d5",
+      "sha256": "ee08660cdd134c9d74324c6a3f41f68ebf307eec432f01708c40c7cc215f6153",
       "reason": "UX note for this lot."
     },
     {
       "path": "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
-      "sha256": "8bb661c61149649120198dbe677429d11b1b4f2d053b5202ccd8ca075c65cf54",
+      "sha256": "807b59137b66fb5d0aaad40da98b333ee6b3cb1f61936a2b48c8121723751a7a",
       "reason": "Copy review record for the fixed strings."
     },
     {
       "path": "docs/customer-reviews/tarot-lot2a-2026-12-03.md",
-      "sha256": "0b9bfc929d36bcd06708add22471c9442f89c217411e35a346fc4b810f98ad28",
+      "sha256": "5402dd60a51c895f6040ef57c04ba2817bde6a9c777e0a4fb2bcf7cc9039a67e",
       "reason": "Customer panel status note."
     },
     {
@@ -108,7 +108,7 @@
     {
       "name": "nilaza-tarot-content-qc",
       "decision": "verified-current",
-      "evidence": "Reading-layers lines flagged by rounds 1 and 2 were softened or reworded (suit and suitTwo combinations, majorsAll, majorsHalf, element tension and harmony, mixed, reversedMajority, courtsMany, acesMany, one career step, love cups and wands steps, open wands step, decision and love journal questions, provenance originality); no card meaning copy or card id changed; the independent panel (language, safety, symbolic, sources) covered meaning, translation and reflective safety in three rounds; round 4 not run. The reversedTopics scope header was corrected (78 cards, Owner approved only the 6 samples)."
+      "evidence": "Reading-layers lines flagged by rounds 1 and 2 were softened or reworded (suit and suitTwo combinations, majorsAll, majorsHalf, element tension and harmony, mixed, reversedMajority, courtsMany, acesMany, one career step, love cups and wands steps, open wands step, decision and love journal questions, provenance originality); no card meaning copy or card id changed; the independent panel (language, safety, symbolic, sources) covered meaning, translation and reflective safety in four rounds (the fourth a light re-check, no BLOCK). The reversedTopics scope header was corrected (78 cards, Owner approved only the 6 samples)."
     },
     {
       "name": "nilaza-tarot-deck-production",
@@ -164,7 +164,7 @@
     "node scripts/feature-preflight.mjs --ci --base origin/main"
   ],
   "managerTestPath": "Rút một trải bài 3 lá và đọc kết quả: sau Lời nhắn riêng phải có ba khối 'Các lá nói gì với nhau', 'Một bước nhỏ, nếu bạn muốn', 'Câu hỏi để viết', mỗi khối có nhãn Miễn phí; đổi cỡ chữ lên 150% và kiểm không bị cắt chữ; bấm 'Viết vào Nhật ký' mở Nhật ký với câu hỏi; trải một lá thì không có khối 'Các lá nói gì với nhau'. Rút hai lá cùng bộ và kiểm dòng Bộ nói 'hai lá'; ghi chú ở trạng thái khủng hoảng, hoặc câu hỏi có dấu hiệu tự hại (khách cũng vậy), thì cả ba khối phải ẩn.",
-  "residualRisk": "Not seen on a phone or at 150% text; content-review panel rounds 1, 2 and 3 done and fixed (no BLOCK), round 4 (light re-check of the round-3 fixes) NOT run; no text-matching tool run (the sources role read all 78 reversedTopics entries in round 3); customer panel not run; library lines edited on 2026-12-03 and 2026-12-04 await the Owner's re-read, and the 72 reversed-per-topic cards added 22/11 have no recorded Owner approval of their own (scope header now says so); Owner approved the layout and (04/12) the step block title 'Một bước nhỏ, nếu bạn muốn', not the copy; the self-harm hide relies on the existing on-device keyword check and can miss unknown phrasing; heavy-card safety frame code deliberately not added (design awaits canvas approval); the board's Vietnamese-versus-English card names differ (text uses Vietnamese names).",
+  "residualRisk": "Not seen on a phone or at 150% text; content-review panel rounds 1, 2 and 3 done and fixed (no BLOCK), round 4 (light re-check of the round-3 strings) done, no BLOCK; open pre-existing safety item R4-06 (self-harm question detected only on the device: blocks hidden, no 115 card shown in their place; not fixed in Lot 2a, awaits Owner decision and a trace of the ask and draw steps); no text-matching tool run (the sources role read all 78 reversedTopics entries in round 3); customer panel not run; library lines edited on 2026-12-03 and 2026-12-04 await the Owner's re-read, and the 72 reversed-per-topic cards added 22/11 have no recorded Owner approval of their own (scope header now says so); Owner approved the layout and (04/12) the step block title 'Một bước nhỏ, nếu bạn muốn', not the copy; the self-harm hide relies on the existing on-device keyword check and can miss unknown phrasing; heavy-card safety frame code deliberately not added (design awaits canvas approval); the board's Vietnamese-versus-English card names differ (text uses Vietnamese names).",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false

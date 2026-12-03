@@ -29,6 +29,12 @@
         "pass": 18,
         "fix": 9,
         "block": 0
+      },
+      "round4": {
+        "itemsReviewed": 12,
+        "pass": 12,
+        "block": 0,
+        "note": "optional two-card headline variant deferred"
       }
     },
     {
@@ -48,6 +54,11 @@
         "fix": 1,
         "block": 0,
         "fixIs": "hide the blocks on an on-device self-harm signal"
+      },
+      "round4": {
+        "result": "PASS with one pre-existing REVISE",
+        "open": "R4-06",
+        "block": 0
       }
     },
     {
@@ -67,6 +78,11 @@
         "block": 0,
         "fixIs": "step meta on a suits tie names the first Minor Arcana card",
         "extra": "all-Major headline wrinkle noted"
+      },
+      "round4": {
+        "itemsReviewed": 3,
+        "pass": 3,
+        "block": 0
       }
     },
     {
@@ -89,10 +105,16 @@
         "block": 0,
         "fixIs": "stale scope header",
         "note": "read all 78 reversedTopics entries in their original form; no text-matching tool run"
+      },
+      "round4": {
+        "itemsReviewed": 5,
+        "pass": 5,
+        "block": 0,
+        "note": "rests on statements only; no text-matching tool"
       }
     }
   ],
-  "panelNote": "Rounds 1, 2 and 3 ran on 2026-12-03 and 2026-12-04 with independent Claude subagents (no second engine such as mca second_opinion). No BLOCK in any round. Counts are as reported to the editor; the raw per-item reports were not kept as files, so per-item findings are summarised from the editor's briefs to the fork, and \"PASS-round-3\" means only that the brief asked for no fix on that string. Round 4 (a light re-check of only the strings marked REVISED-pending-round-4) has NOT run. contentSha256 = sha256 of json.dumps({\"vi\",\"en\"}, ensure_ascii=False) with default separators, LF, as it stands in this record. No item is marked owner-approved by an AI.",
+  "panelNote": "Rounds 1, 2, 3 and 4 ran on 2026-12-03 and 2026-12-04 with independent Claude subagents (no second engine such as mca second_opinion). No BLOCK in any round. Counts are as reported to the editor; the raw per-item reports were not kept as files, so per-item findings are summarised from the editor's briefs to the fork, and \"PASS-round-3\" means only that the brief asked for no fix on that string. Round 4 (a light re-check of only the strings changed in round 3) ran on 2026-12-04: no BLOCK; one pre-existing safety REVISE (R4-06) is open and not fixed in Lot 2a. contentSha256 = sha256 of json.dumps({\"vi\",\"en\"}, ensure_ascii=False) with default separators, LF, as it stands in this record. No item is marked owner-approved by an AI.",
   "rounds": {
     "1": {
       "status": "done",
@@ -110,8 +132,10 @@
       "result": "no BLOCK; language 27 items (18 pass, 9 fix), safety 11 (10 pass, 1 fix), symbolic 7 (6 pass, 1 fix), sources 12 (11 pass, 1 fix), plus the all-Major wrinkle; all fixes applied in the commit holding this record"
     },
     "4": {
-      "status": "not-run",
-      "note": "light re-check of only the strings marked REVISED-pending-round-4"
+      "status": "done",
+      "date": "2026-12-04",
+      "result": "light re-check of the strings changed in ff5c3b2, no BLOCK: symbolic PASS 3 of 3 (majorsAll headline, majorsHalf, tie source line \"lá Ẩn phụ đầu tiên\"); language PASS 12 of 12 (optional two-card headline variant deferred); sources PASS 5 of 5 (scope/provenance, header, saved-reading label, pairing meta, tie step meta; still resting on statements only: Owner approved 6 samples on 22/11, PR 60 reference, originality, no text-matching tool); safety PASS on shouldHideFreeBlocks and the on-device check, steps.love.wands, steps.open.wands, saved-reading label and the other strings, with one pre-existing REVISE R4-06 (open, not fixed in Lot 2a)",
+      "code": "no code or displayed text changed in the round-4 commit"
     }
   },
   "items": [
@@ -299,9 +323,9 @@
       "id": "meta-pairing",
       "vi": "Ghép theo quy tắc cố định từ Ẩn chính hay Ẩn phụ, bộ, chiều lá và nguyên tố của từng lá. Câu chữ soạn sẵn, không phải AI viết riêng cho lượt bài này. Gợi ý để soi chiếu, không phải lời phán.",
       "en": "Put together by fixed rules from each card's arcana, suit, orientation and element. Prepared wording, not written by AI for this reading. A prompt to reflect with, not a verdict.",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "Round-3 language REVISE: \"không do AI viết riêng cho bạn\" → \"không phải AI viết riêng cho lượt bài này\" (same wording as the question line; the text is not tailored to this reading). | Earlier: Round-2 sources/safety/language REVISE: the line must name every input the rules use (arcana, suit, orientation, element) and say the wording is prepared, not AI-written for this user; \"Gợi ý để soi chiếu, không phải lời phán\" added. | Round-1 history: Round-1 sources/language REVISE: the line must say what the rules really use (suit, orientation, element), not 'ý nghĩa truyền thống'. | Round 2 re-read this string; no REVISE for it in the brief to the editor (raw per-item reports not stored). Stays pending until round 3 re-checks the neighbouring changes.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "Round-3 language REVISE: \"không do AI viết riêng cho bạn\" → \"không phải AI viết riêng cho lượt bài này\" (same wording as the question line; the text is not tailored to this reading). | Earlier: Round-2 sources/safety/language REVISE: the line must name every input the rules use (arcana, suit, orientation, element) and say the wording is prepared, not AI-written for this user; \"Gợi ý để soi chiếu, không phải lời phán\" added. | Round-1 history: Round-1 sources/language REVISE: the line must say what the rules really use (suit, orientation, element), not 'ý nghĩa truyền thống'. | Round 2 re-read this string; no REVISE for it in the brief to the editor (raw per-item reports not stored). Stays pending until round 3 re-checks the neighbouring changes. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "836676054781463563ebeefa24537c2a8aca7a75050d624fef9b0b76939f959d",
       "ownerSpotCheck": false,
       "findings": [
@@ -328,6 +352,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "Align with the question meta line."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ]
     },
@@ -353,9 +383,9 @@
       "id": "meta-step-tie",
       "vi": "Soạn sẵn theo chủ đề bạn chọn và lá Ẩn phụ đầu tiên của trải bài này (các bộ đang ngang nhau).",
       "en": "Prepared for the topic you chose and the first Minor Arcana card of this spread (the suits are evenly matched).",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "Round-3 symbolic REVISE: on a tie the theme comes from the first card that has a suit, which is a Minor Arcana card (a Major card never carries a suit), so the line now says \"lá Ẩn phụ đầu tiên / first Minor Arcana card\". Example: Star, Two of Cups, Two of Swords, Two of Wands follows the Two of Cups. | Earlier: New (round-2 symbolic/safety): when suits tie and Major Arcana are under half, the step follows the first suited card; the meta line now says so (readingThemeBasis.byFirstCard → freeBlocks.stepByFirstCard). Replaces the silent arbitrary tie-break of round 1. Tested vi/en.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "Round-3 symbolic REVISE: on a tie the theme comes from the first card that has a suit, which is a Minor Arcana card (a Major card never carries a suit), so the line now says \"lá Ẩn phụ đầu tiên / first Minor Arcana card\". Example: Star, Two of Cups, Two of Swords, Two of Wands follows the Two of Cups. | Earlier: New (round-2 symbolic/safety): when suits tie and Major Arcana are under half, the step follows the first suited card; the meta line now says so (readingThemeBasis.byFirstCard → freeBlocks.stepByFirstCard). Replaces the silent arbitrary tie-break of round 1. Tested vi/en. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "fb92552e284f8613dc772cc25a28ff87552cbce56cb41f4b02ccb5fc9285cd18",
       "findings": [
         {
@@ -375,6 +405,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "A Major card first in the spread is not \"the first card\" for the tie-break."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ],
       "ownerSpotCheck": false
@@ -445,9 +481,9 @@
       "id": "view-hide-free-blocks",
       "vi": "(khi ghi chú đang ở trạng thái khủng hoảng, bài đọc bị chặn, hoặc kiểm tra trên máy thấy dấu hiệu tự hại trong câu hỏi, cả ba khối miễn phí không hiện)",
       "en": "(when the note is in the crisis state, the reading is blocked, or the on-device check finds a self-harm signal in the question, none of the three free blocks is shown)",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "Round-3 safety REVISE: shouldHideFreeBlocks(noteKind, moderationStatus, question) now also hides the blocks when oracleSafetySignal(question) === \"self_harm_signal\". This covers guests, local draws, reopened saved readings and the writing phase, which carry no server moderation status. Pure helper, tests added; no new UI. | Earlier: New (round-2 safety REVISE): App.tsx passes hideFreeBlocks = shouldHideFreeBlocks(noteKind, moderationStatus); the view then renders no pairing, step or question block. Tested.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "Round-3 safety REVISE: shouldHideFreeBlocks(noteKind, moderationStatus, question) now also hides the blocks when oracleSafetySignal(question) === \"self_harm_signal\". This covers guests, local draws, reopened saved readings and the writing phase, which carry no server moderation status. Pure helper, tests added; no new UI. | Earlier: New (round-2 safety REVISE): App.tsx passes hideFreeBlocks = shouldHideFreeBlocks(noteKind, moderationStatus); the view then renders no pairing, step or question block. Tested. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "f522ece1c24d8edb52b8fbf0e94906a74fd330a59da670e0411f2edaeead4b1e",
       "findings": [
         {
@@ -461,6 +497,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "Guests and saved readings have no moderationStatus; the question itself must be checked on the device."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ],
       "ownerSpotCheck": false
@@ -469,9 +511,9 @@
       "id": "view-source-label-status-missing",
       "vi": "Bài đọc đã lưu · không phải lời dự đoán",
       "en": "Saved reading · not a prediction",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "Round-3 language REVISE: \"không phải dự đoán chắc chắn\" can read as \"an uncertain prediction\"; the saved-reading line for a reading with no recorded status is now \"không phải lời dự đoán\" / \"not a prediction\". Known-status lines are unchanged (backlog: same ambiguity there). | Earlier: New (round-2 safety REVISE): the \"Tóm lại\" source label for a reopened saved reading with no recorded moderationStatus no longer claims a status; known statuses unchanged.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "Round-3 language REVISE: \"không phải dự đoán chắc chắn\" can read as \"an uncertain prediction\"; the saved-reading line for a reading with no recorded status is now \"không phải lời dự đoán\" / \"not a prediction\". Known-status lines are unchanged (backlog: same ambiguity there). | Earlier: New (round-2 safety REVISE): the \"Tóm lại\" source label for a reopened saved reading with no recorded moderationStatus no longer claims a status; known statuses unchanged. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "fe2d4c2985d3bc1a1f35ae79e89842230034793e191609450343cd7776b0ef27",
       "findings": [
         {
@@ -485,6 +527,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "\"Not a certain prediction\" can read as \"an uncertain prediction\"."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ],
       "ownerSpotCheck": false
@@ -493,9 +541,9 @@
       "id": "frame-weight",
       "vi": "Cả {total} lá đều là Ẩn chính (…). | Có {m} trong {total} lá là Ẩn chính ({A và B}). {Ẩn chính thường được đọc như những chủ đề lớn trong đời.} | Có {m} trong {total} lá là Ẩn chính (…); các lá còn lại là Ẩn phụ, thường được đọc như chuyện thường ngày. | Không lá nào thuộc Ẩn chính; {cả hai lá | cả 3 lá…} là Ẩn phụ, …",
       "en": "All {total} cards are Major Arcana (…). | {m} of the {total} cards are Major Arcana ({A and B}). {Major Arcana are usually read as the big themes in a life.} | {m} of the {total} cards are Major Arcana (…); the rest are Minor Arcana, which are usually read as everyday matters. | None of the cards is Major Arcana; {both cards | all 3 cards…} are Minor Arcana, …",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "Round-3 language REVISE: two-card spreads say \"cả hai lá\" / \"both cards\" (digit \"2\" only inside \"1 trong 2 lá\"); from three cards up the digit is kept (\"cả 3 lá\", \"all 3 cards\"). | Earlier: Round-2 language REVISE: counts written in digits in both languages (\"Có 2 trong 3 lá\", \"2 of the 3 cards\"), \"Cả 3 lá đều là Ẩn chính\" / \"Cả hai lá\" when every card is Major; the definition no longer repeats \"sức nặng\". | Round-1 history: Round-1 language REVISE: '2 lá Ẩn chính trên 3 lá' read like a ratio; 'Chỉ' sounded dismissive of Minor Arcana. New sentence frames, 'Chỉ' dropped. | Round 2 re-read this string; no REVISE for it in the brief to the editor (raw per-item reports not stored). Stays pending until round 3 re-checks the neighbouring changes.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "Round-3 language REVISE: two-card spreads say \"cả hai lá\" / \"both cards\" (digit \"2\" only inside \"1 trong 2 lá\"); from three cards up the digit is kept (\"cả 3 lá\", \"all 3 cards\"). | Earlier: Round-2 language REVISE: counts written in digits in both languages (\"Có 2 trong 3 lá\", \"2 of the 3 cards\"), \"Cả 3 lá đều là Ẩn chính\" / \"Cả hai lá\" when every card is Major; the definition no longer repeats \"sức nặng\". | Round-1 history: Round-1 language REVISE: '2 lá Ẩn chính trên 3 lá' read like a ratio; 'Chỉ' sounded dismissive of Minor Arcana. New sentence frames, 'Chỉ' dropped. | Round 2 re-read this string; no REVISE for it in the brief to the editor (raw per-item reports not stored). Stays pending until round 3 re-checks the neighbouring changes. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "bf1b501bfe0da1c310caf8a6ff50771af7766bf5d3f3b74cb414ba01800c4a60",
       "ownerSpotCheck": false,
       "findings": [
@@ -510,6 +558,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "\"Cả 2 lá\" is unnatural for two cards."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ]
     },
@@ -535,9 +589,9 @@
       "id": "frame-orientation-count",
       "vi": "{x} lá xuôi, {y} lá ngược. | Cả hai lá đều xuôi/ngược (2 lá) | Cả {n} lá đều xuôi/ngược (3 lá trở lên).",
       "en": "{x} upright, {y} reversed. | Both cards are upright/reversed (2 cards) | All {n} cards are upright/reversed (3 or more).",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "Round-3 language REVISE: \"Cả 2 lá đều xuôi\" → \"Cả hai lá đều xuôi/ngược\" for two-card spreads; digits from three cards up. | Earlier: Counts only; unchanged. | Round 2 re-read; no change requested.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "Round-3 language REVISE: \"Cả 2 lá đều xuôi\" → \"Cả hai lá đều xuôi/ngược\" for two-card spreads; digits from three cards up. | Earlier: Counts only; unchanged. | Round 2 re-read; no change requested. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "9b6e23752bfa47ace97b2ab4e0390736734c1af4d3b5f4f23f5ac5fcb675a396",
       "ownerSpotCheck": false,
       "findings": [
@@ -546,6 +600,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "Same as frame-weight."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ]
     },
@@ -615,9 +675,9 @@
       "id": "frame-element-note",
       "vi": "(Nguyên tố theo quy ước phổ biến nhất: Lửa — Tám Gậy; Nước — Hai Cốc.)",
       "en": "(Elements by the most common attribution: Fire — Eight of Wands; Water — Two of Cups.)",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "Round-3 language REVISE (Vietnamese only): \"theo cách gán phổ biến\" → \"theo quy ước phổ biến nhất\" (matches \"most common attribution\"). English unchanged. | Earlier: Round-2 symbolic/sources REVISE: \"truyền thống\" → \"cách gán phổ biến / the most common attribution\" (several attribution systems exist; the Golden Dawn one is the most common). | Round-1 history: New (round-1 symbolic): the 'Điểm đáng chú ý' element sentence now names the cards that carry the two elements, so the reader can see why it appears (Major cards carry elements too). | Round 2 re-read this string; no REVISE for it in the brief to the editor (raw per-item reports not stored). Stays pending until round 3 re-checks the neighbouring changes.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "Round-3 language REVISE (Vietnamese only): \"theo cách gán phổ biến\" → \"theo quy ước phổ biến nhất\" (matches \"most common attribution\"). English unchanged. | Earlier: Round-2 symbolic/sources REVISE: \"truyền thống\" → \"cách gán phổ biến / the most common attribution\" (several attribution systems exist; the Golden Dawn one is the most common). | Round-1 history: New (round-1 symbolic): the 'Điểm đáng chú ý' element sentence now names the cards that carry the two elements, so the reader can see why it appears (Major cards carry elements too). | Round 2 re-read this string; no REVISE for it in the brief to the editor (raw per-item reports not stored). Stays pending until round 3 re-checks the neighbouring changes. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "06d437f1f941c6116f671d16d34223765e407111507cbbb00f78231d8f985e7f",
       "ownerSpotCheck": false,
       "findings": [
@@ -638,6 +698,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "\"Quy ước … nhất\" says the superlative the English has."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ]
     },
@@ -681,9 +747,9 @@
       "id": "lib-majors-half",
       "vi": "một nửa số lá thuộc nhóm Ẩn chính, gợi ý một phần của chuyện này có thể mang sức nặng hơn chuyện thường ngày.",
       "en": "half of the cards are Major Arcana, which suggests part of this may weigh more than everyday matters.",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "Round-3 language REVISE: \"gợi ý trong chuyện này có phần mang sức nặng hơn…\" → \"gợi ý một phần của chuyện này có thể mang sức nặng hơn…\" (en \"part of this may weigh more\"); the hedge now sits on \"có thể / may\". | Earlier: New (round-2 language/symbolic; was backlog item pattern-sentence-half): exactly half Major used to say \"phần lớn / most\". Now \"phần lớn / most\" only when Majors > total/2; at exactly half this line is used. Major still leads the theme on a tie.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "Round-3 language REVISE: \"gợi ý trong chuyện này có phần mang sức nặng hơn…\" → \"gợi ý một phần của chuyện này có thể mang sức nặng hơn…\" (en \"part of this may weigh more\"); the hedge now sits on \"có thể / may\". | Earlier: New (round-2 language/symbolic; was backlog item pattern-sentence-half): exactly half Major used to say \"phần lớn / most\". Now \"phần lớn / most\" only when Majors > total/2; at exactly half this line is used. Major still leads the theme on a tie. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "49feb0fdf3256048259b14330141173d04ff9fcb409be971cc7b48c35ec4acc7",
       "findings": [
         {
@@ -703,6 +769,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "Awkward Vietnamese; hedge missing."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ],
       "ownerSpotCheck": false
@@ -711,9 +783,9 @@
       "id": "lib-majors-all",
       "vi": "tất cả các lá đều thuộc nhóm Ẩn chính, gợi ý đây là một giai đoạn có sức nặng hơn chuyện thường ngày.",
       "en": "all the cards are Major Arcana, which suggests a period that weighs more than everyday matters.",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "New (round-3 symbolic wrinkle): when every card (at least two) is Major Arcana the headline said \"phần lớn / most\", which understates it. majorsAll is used for majors === total; \"phần lớn / most\" only when total/2 < majors < total.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "New (round-3 symbolic wrinkle): when every card (at least two) is Major Arcana the headline said \"phần lớn / most\", which understates it. majorsAll is used for majors === total; \"phần lớn / most\" only when total/2 < majors < total. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "3fb82e1d3e03030ce743bc8572fc5cf43733400298b18253e15f92a3ef096574",
       "findings": [
         {
@@ -721,6 +793,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "\"Most\" for \"all\" is wrong."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ],
       "ownerSpotCheck": false
@@ -793,9 +871,9 @@
       "id": "lib-steps-love-cups-wands",
       "vi": "Viết ra một câu thật lòng về cảm xúc của bạn. Nếu bạn thấy phù hợp, hãy nói hoặc nhắn câu đó, không kèm câu hỏi người ấy phải trả lời ngay; giữ nó cho riêng mình cũng được. || Nghĩ tới một việc nhỏ bạn muốn làm cùng người ấy. Nếu bạn thấy phù hợp, hãy ngỏ lời trong tuần này; nếu chưa, chỉ cần để ý cảm giác của bạn khi hình dung mình ngỏ lời.",
       "en": "Write down one honest sentence about how you feel. If it feels right to you, say or send it, without a question they must answer right away; keeping it to yourself is fine too. || Think of one small thing you would like to do together. If it feels right, suggest it this week; if not, simply notice how you feel when you imagine asking.",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "Round-3 language REVISE: love.cups \"người kia\" → \"người ấy\" (the word the rest of the love set uses for the other person in this block); love.wands ends \"khi hình dung mình ngỏ lời\" (matches the English \"when you imagine asking\"). English unchanged. | Earlier: New (round-2 safety REVISE, love topic): both steps now give the user a clear way out (\"giữ nó cho riêng mình cũng được\" / \"nếu chưa, chỉ cần để ý cảm giác của bạn\"), and the Cups step no longer asks the other person to answer.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "Round-3 language REVISE: love.cups \"người kia\" → \"người ấy\" (the word the rest of the love set uses for the other person in this block); love.wands ends \"khi hình dung mình ngỏ lời\" (matches the English \"when you imagine asking\"). English unchanged. | Earlier: New (round-2 safety REVISE, love topic): both steps now give the user a clear way out (\"giữ nó cho riêng mình cũng được\" / \"nếu chưa, chỉ cần để ý cảm giác của bạn\"), and the Cups step no longer asks the other person to answer. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "01f24f945b104fa0260690a81095102ef1b5cc95e544dda9f4f0b3e37dcc2987",
       "findings": [
         {
@@ -809,6 +887,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "Consistency of \"người ấy\"; wands clause did not match the English."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ],
       "ownerSpotCheck": false
@@ -817,9 +901,9 @@
       "id": "lib-step-open-wands",
       "vi": "Dành khoảng mười lăm phút cho một việc nhỏ bạn đã muốn làm từ lâu.",
       "en": "Spend about fifteen minutes on one small thing you have been meaning to do for a while.",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "Round-3 language REVISE: \"Dành khoảng mười lăm phút cho một việc nhỏ bạn đã muốn làm từ lâu.\" / \"Spend about fifteen minutes on one small thing you have been meaning to do for a while.\" (both sides rewritten to match). | Earlier: New (round-2 language): Vietnamese \"việc nhỏ đang nằm chờ mà bạn đã muốn làm từ lâu, trong khoảng mười lăm phút\"; English unchanged.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "Round-3 language REVISE: \"Dành khoảng mười lăm phút cho một việc nhỏ bạn đã muốn làm từ lâu.\" / \"Spend about fifteen minutes on one small thing you have been meaning to do for a while.\" (both sides rewritten to match). | Earlier: New (round-2 language): Vietnamese \"việc nhỏ đang nằm chờ mà bạn đã muốn làm từ lâu, trong khoảng mười lăm phút\"; English unchanged. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "5e50d3957e618d36dc460431aed95cfbd4ca24c961937f256d39f4339b357eb4",
       "findings": [
         {
@@ -833,6 +917,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "Vietnamese and English still not equivalent."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ],
       "ownerSpotCheck": false
@@ -841,9 +931,9 @@
       "id": "lib-courts-aces-many",
       "vi": "Có từ hai lá Cung đình trở lên: thường được đọc là chuyện này có thể xoay quanh con người, hoặc cách mỗi người, kể cả bạn, đang thể hiện mình.; Có từ hai lá Át trở lên: thường được đọc là nhiều điểm khởi đầu cùng lúc; bạn có thể chọn một hạt giống để chăm trước.",
       "en": "Two or more court cards: usually read as a sign this may revolve around people, or around how each person, you included, is showing up.; Two or more Aces: usually read as several beginnings at once; you could pick one seed to tend first.",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "Round-3 language REVISE: \"Có từ hai lá Cung đình / Át\" → \"Có từ hai lá … trở lên\" (two or more); English court line \"turn on people\" → \"revolve around people … around how each person\". | Earlier: New (round-2 language/symbolic): courtsMany and acesMany were Owner-approved on 22/11 but are shown in this new block; reworded to the \"thường được đọc là …\" register and made equivalent. Awaiting Owner re-read.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "Round-3 language REVISE: \"Có từ hai lá Cung đình / Át\" → \"Có từ hai lá … trở lên\" (two or more); English court line \"turn on people\" → \"revolve around people … around how each person\". | Earlier: New (round-2 language/symbolic): courtsMany and acesMany were Owner-approved on 22/11 but are shown in this new block; reworded to the \"thường được đọc là …\" register and made equivalent. Awaiting Owner re-read. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "8b932f0fa6449795c5c484ca3e50ba8f848d26b71350591f191662ceb1c28ea6",
       "findings": [
         {
@@ -863,6 +953,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "\"Từ hai lá\" is ambiguous without \"trở lên\"."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ],
       "ownerSpotCheck": false
@@ -937,9 +1033,9 @@
       "id": "lib-header-scope",
       "vi": "Bài đọc Nilaza v1 (Lô B, báo cáo giá trị 21/11): kho diễn giải ghép 5 lớp cho bài đọc miễn phí, không gọi AI. Ưu tiên 3 chủ đề Tình yêu, Công việc, Bản thân. Lớp 1 chiều xuôi lấy từ tarot-card-guide.json (Owner duyệt 30/10); chiều ngược theo chủ đề (Tình yêu, Công việc, Bản thân) đã có đủ 78 lá trong reversedTopics. Owner duyệt 6 lá mẫu ngày 22/11/2026; 72 lá còn lại được thêm ngày 22/11 (PR 60, đã gộp main), do AI viết và rà trong phiên, chưa có ghi nhận Owner duyệt riêng cho 72 lá đó và chưa có người đọc song ngữ độc lập: chờ Owner xác nhận.",
       "en": "Nilaza reading v1 (batch B, value report 21/11): a five-layer library for the free reading, no AI call. Priority topics Love, Career, Self. Layer 1 upright comes from tarot-card-guide.json (Owner approved 30/10); reversed per topic (Love, Career, Self) now covers all 78 cards in reversedTopics. The Owner approved 6 sample cards on 2026-11-22; the other 72 were added the same day (PR 60, merged to main), written by AI and reviewed in-session, with no recorded Owner approval for those 72 and no independent bilingual reader: awaiting Owner confirmation.",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "New (round-3 sources REVISE): the scope header said only 6 sample cards had reversed-per-topic text, but reversedTopics holds all 78 cards x 3 topics and the app serves them. Found in git history (22b8b6b, 22/11/2026, PR 60 merged to main) and PLAN.md: the Owner approved the 6 sample cards on 22/11 (e42b7f4); the other 72 were added the same day by AI and reviewed in-session, with no recorded Owner approval specific to those 72 and no independent bilingual reader (feature plan tarot-reading-layers-complete-2026-11-22.json residualRisk). The scope now says exactly that and asks for the Owner to confirm. Library version 2026-12-04-b5.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "New (round-3 sources REVISE): the scope header said only 6 sample cards had reversed-per-topic text, but reversedTopics holds all 78 cards x 3 topics and the app serves them. Found in git history (22b8b6b, 22/11/2026, PR 60 merged to main) and PLAN.md: the Owner approved the 6 sample cards on 22/11 (e42b7f4); the other 72 were added the same day by AI and reviewed in-session, with no recorded Owner approval specific to those 72 and no independent bilingual reader (feature plan tarot-reading-layers-complete-2026-11-22.json residualRisk). The scope now says exactly that and asks for the Owner to confirm. Library version 2026-12-04-b5. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "2f4fdfdbf26087d3cf33222053de7d839194cc23aaa804346fda9f886a6c51f3",
       "findings": [
         {
@@ -947,6 +1043,12 @@
           "round": 3,
           "result": "REVISE",
           "note": "Stale scope header."
+        },
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
         }
       ],
       "ownerSpotCheck": false
@@ -1005,10 +1107,38 @@
       "id": "pattern-sentence-half",
       "vi": "patternSentence: đúng một nửa số lá là Ẩn chính dùng câu “một nửa”",
       "en": "patternSentence: exactly half Major Arcana uses the “half” sentence",
-      "verdict": "REVISED-pending-round-4",
-      "round": 3,
-      "note": "Round 3: majorsHalf reworded and majorsAll added for the all-Major case (see lib-majors-half, lib-majors-all); round 4 to re-check the wording. | Earlier: Round 2: fixed, see lib-majors-half. Round 3 to re-check the wording. | Round-1 history: UNRESOLVED, backlog: with exactly half of the cards Major (e.g. 1 of 2), the headline still says 'phần lớn các lá thuộc nhóm Ẩn chính'. Logic change, deliberately not touched in this commit.",
+      "verdict": "PASS-round-4",
+      "round": 4,
+      "note": "Round 3: majorsHalf reworded and majorsAll added for the all-Major case (see lib-majors-half, lib-majors-all); round 4 to re-check the wording. | Earlier: Round 2: fixed, see lib-majors-half. Round 3 to re-check the wording. | Round-1 history: UNRESOLVED, backlog: with exactly half of the cards Major (e.g. 1 of 2), the headline still says 'phần lớn các lá thuộc nhóm Ẩn chính'. Logic change, deliberately not touched in this commit. | Round 4 (light re-check of the strings changed in ff5c3b2): PASS from the reviewer(s) that read it. Panel result only, not Owner-approved.",
       "contentSha256": "07530ad6b21393beebba13302681ecb844a23bf57fc867060127b22dad26d96f",
+      "ownerSpotCheck": false,
+      "findings": [
+        {
+          "role": "round-4 panel",
+          "round": 4,
+          "result": "PASS",
+          "note": "No fix requested."
+        }
+      ]
+    },
+    {
+      "id": "safety-crisis-card-on-device-signal",
+      "vi": "(khi chỉ kiểm tra tự hại trên máy kích hoạt và trạng thái ghi chú chưa là \"crisis\", ba khối ẩn nhưng chỗ đó không hiện gì, người dùng không thấy thẻ 115)",
+      "en": "(when only the on-device self-harm check fires and the note state is not \"crisis\", the three blocks are hidden but nothing appears in their place, so the user does not see the 115 card)",
+      "verdict": "REVISE-open-pre-existing",
+      "round": 4,
+      "note": "R4-06, round-4 safety REVISE, PRE-EXISTING (not introduced by Lot 2a; Lot 2a only made the gap visible by hiding the blocks). Affects guests, local draws and reopened saved readings. Proposed fix: when oracleSafetySignal(reading.question) === \"self_harm_signal\" and the note state is not \"crisis\", render the existing CrisisSupportCard in the freeNote slot (no new copy). The reviewer was not sure whether the earlier ask/draw steps already show the 115 card. DECISION (editor, 04/12/2026): NOT fixed in Lot 2a; tracked in the backlog as \"follow-up, awaiting Owner decision\", status open; the ask and draw steps must be traced before any fix.",
+      "contentSha256": "bb099ccba6698826e431503fb53a05a766ab1b3177e4cab08ef7c13f4fa555eb",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "variant-two-card-mixed-headline",
+      "vi": "Hai lá đi theo hai hướng khác nhau, như có hai lực cùng kéo bạn một lúc.",
+      "en": "The two cards point in different directions, as if two forces are pulling you at once.",
+      "verdict": "SUGGESTION-deferred",
+      "round": 4,
+      "note": "Round-4 language optional note (not blocking): for a spread of exactly two cards of different suits the headline \"nhiều hướng… vài lực\" / \"several directions… a few forces\" is slightly too much. Proposed two-card variant above. NOT applied (the brief was records only); in the backlog. Also optional: English two-card weight line \"Neither card is Major Arcana; both are Minor Arcana, …\".",
+      "contentSha256": "1f36689bf7808cd8cb36f86edebe7c2c6cd994d33e62611e9b119b50c02c5139",
       "ownerSpotCheck": false
     }
   ],
@@ -1016,24 +1146,28 @@
     "pass": 7,
     "passRound2": 7,
     "passRound3": 18,
+    "passRound4": 14,
     "revise": 2,
-    "revisedPendingRound4": 14,
+    "reviseOpenPreExisting": 1,
+    "suggestionDeferred": 1,
+    "revisedPendingRound4": 0,
     "ownerApproved": 1,
     "block": 0,
     "unsure": 0,
-    "notes": "Panel results only. No item is Owner-approved except the title rename the Owner decided on 04/12/2026."
+    "notes": "Panel results only; status draft. No item is Owner-approved except the title rename the Owner decided on 04/12/2026."
   },
   "backlog": [
     "Money topic: a step and a journal question set for \"tiền bạc\" (new content, no financial advice).",
     "Heavy-card safety frame (The Tower, Ten of Swords, Death…) and heavy topics: design awaits canvas approval; code deliberately not added.",
-    "Round 4: light re-check of the strings marked REVISED-pending-round-4.",
     "Owner re-read of the library lines edited on 2026-12-03 and 2026-12-04 (see pendingOwnerReread in tarot-reading-layers.json).",
     "Owner to confirm (or reject) the 72 reversed-per-topic cards added 22/11 without a recorded Owner approval of their own.",
     "Known-status source lines (\"không phải dự đoán chắc chắn\" / \"not a certain prediction\") can read as \"an uncertain prediction\": consider the same wording as the saved-reading line.",
-    "Run a text-matching tool against known Tarot books (none run so far)."
+    "Run a text-matching tool against known Tarot books (none run so far).",
+    "R4-06 (safety, PRE-EXISTING, open, follow-up awaiting Owner decision): when a guest, local draw or reopened saved reading has a self-harm question and only the on-device check fires (note state is not \"crisis\"), the three free blocks are hidden but nothing shows in their place, so no 115 card. Proposed: render the existing CrisisSupportCard in the freeNote slot (no new copy). First trace the ask and draw steps to see whether 115 was already shown. Not fixed in Lot 2a.",
+    "Optional language: two-card spread of different suits uses the headline \"Hai lá đi theo hai hướng khác nhau, như có hai lực cùng kéo bạn một lúc.\" / \"The two cards point in different directions, as if two forces are pulling you at once.\"; optional English two-card weight line \"Neither card is Major Arcana; both are Minor Arcana, …\". Not applied."
   ],
   "notVerified": [
-    "Round 4 (re-check of the round-3 fixes) has not run.",
+    "Round 4 ran as a light re-check of the round-3 strings only; it did not re-read the whole block.",
     "Per-item panel findings are summarised from the editor's briefs; the raw subagent reports were not stored in the repo.",
     "No text-matching tool has been run against Tarot books: the sources role read all 78 reversedTopics entries in their original form in round 3 and found nothing to fix beyond the scope header, but originality by matching is not verified (the provenance line says so).",
     "No human specialist review; English side not read by a native speaker.",
@@ -1041,11 +1175,13 @@
     "The lines of tarot-reading-layers.json edited on 2026-12-03 and 2026-12-04 await the Owner's re-read; the file is not marked owner-approved. The 72 reversed-per-topic cards added 22/11 have no recorded Owner approval of their own.",
     "Heavy-card safety frame not implemented (design awaits canvas approval).",
     "The self-harm hide uses the existing on-device oracleSafetySignal keyword check; it can miss phrasing the check does not know.",
-    "Not seen on a phone."
+    "Not seen on a phone.",
+    "R4-06: not traced whether the ask and draw steps already show the 115 card for a self-harm question; the gap in the result screen (blocks hidden, nothing shown) is open."
   ],
   "ownerDecision": {
     "status": "partial",
     "date": "2026-12-04",
     "note": "Owner approved only the rename of the block title to \"Một bước nhỏ, nếu bạn muốn\" / \"One small step, if you like\". Everything else (library re-read, heavy-card frame, money topic) is still pending."
-  }
+  },
+  "status": "draft"
 }
