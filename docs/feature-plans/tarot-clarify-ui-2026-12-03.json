@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "taskId": "tarot-clarify-ui-2026-12-03",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Design records: clarifying-card UI boards and the solid energy bar drawn on the canvas per Owner 03/12; registry, contract, Nil strategy section 3.5 and PLAN bookkeeping only (no app code, no database, no deploy).",
+  "goal": "Record that on canvas version 1796316208-c12e the energy bar of every tarot-l1-* and nil-* board became a solid line like TarotAISheet (no number or percent; thresholds about 50%, about 25%, out are documentation only) and that seven new boards tarot-l1-Clarify-* design the paid clarifying draw (entry, 4-state confirm sheet, shortened ritual and skip, reveal and attachment, errors with no charge or refund, limits of 1 card for spreads of 3 or fewer and 2 for larger spreads, sync with the reader chat draw card), and note status and gaps in the registry, the screen contract, the Nil strategy section 3.5 and PLAN.md.",
+  "successCriteria": [
+    "Nil strategy v2 section 3.5 describes the solid bar and the documentation-only thresholds, and a new section 3.5a records the clarifying card limits and money rules as proposals.",
+    "Registry entries tarot-l1-2026-11-29 and nil-wallet-2026-12-03 name canvas 1796316208-c12e and list what is still open (not approved, sample copy not content-reviewed, panel not re-run, nothing seen on a device).",
+    "Seven new contract rows tarot-l1-Clarify-* exist with status missing and plannedStep R1; the old 8-segment gap texts are replaced.",
+    "PLAN.md says what was drawn and what is not verified.",
+    "No app code, SQL, deploy, secret or setting changed; design contract and preflight pass."
+  ],
+  "writeScope": [
+    "docs/NIL_STRATEGY_V2_2026-12-03.vi.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/*, supabase/*, packages/*",
+    "Mobile screens: TarotResultView and related code wait for Owner approval of the redrawn boards.",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "None; documentation only (the canvas boards are outside the repo).",
+    "dataWrite": "None; documentation files only.",
+    "backendContract": "None; the clarifying draw, Nil charge and refund need AI runtime and server work in a later lot with its own approvals.",
+    "adminVisibility": "None; a push to main still deploys Admin staging.",
+    "privacySafety": "No user data involved; sample copy on the boards is fictional.",
+    "observability": "None; no new event, log or metric is added by this record.",
+    "rollback": "Revert the commit; the canvas keeps its own version history."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json checked by scripts/design-contract.mjs"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/design/reviews/archive-decisions-2026-12-03.vi.md",
+      "sha256": "9d27e6e2ad0e072f91b8041a8ccd83e12ffff299d9f0125b6f9949d016dab162",
+      "reason": "Owner decisions of 03/12 (clarifying card, ritual skip) that the Clarify boards follow."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before commit."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Boards drawn on the canvas for Owner approval before any code; customer panel and content review are listed as not yet run."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable.",
+    "sensitiveData": "None; documentation only.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "None; no typed or remote input is involved.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a record would claim Owner approval or content review that has not happened.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/NIL_STRATEGY_V2_2026-12-03.vi.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "PLAN.md"
+    ],
+    "note": "Strategy section, registry and contract wording plus one PLAN paragraph for the clarifying card UI and solid bar; made in worktree clarify-ui-wt."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/tarot-clarify-ui-2026-12-03.json",
+    "node scripts/design-contract.mjs",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở canvas Nilaza Thiết kế lại Tarot (bản 1796316208-c12e), trang chính: hàng 13e (bảy bảng tarot-l1-Clarify-*) nằm bên phải tarot-l1-ReaderDraw; thanh năng lượng nét liền ở tarot-l1-Result, tarot-l1-SheetVariants và các bảng nil-*.",
+  "residualRisk": "Boards not opened in a viewer and not seen on a device; sample copy not run through nilaza-content-review; customer panel not re-run; price 0.2 Nil per card, per-card turn counting and the other open questions on tarot-l1-Clarify-Sync are proposals; a 1px hairline was added around the bar track for visibility; Owner has not approved the Clarify boards.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 03/12/2026: solid bar like TarotAISheet, at most 1 clarifying card for spreads of 3 or fewer and 2 for larger. Local commit only; merge and push need a separate approval after the report.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Bookkeeping only: records the redrawn and new canvas boards in the registry and contract; no app UI code changes in this record."
+  }
+}

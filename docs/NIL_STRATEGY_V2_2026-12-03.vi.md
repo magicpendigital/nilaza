@@ -99,13 +99,22 @@ Rút lá và đọc nội dung soạn sẵn gần như không tốn token, nên 
 
 Free hết Nil: vẫn xem lại bài đã lưu, đọc kho kiến thức, Nhật ký; thanh báo ngày nhả tiếp, có lối nâng Premium **nhẹ nhàng, không dọa** (đã vẽ ở bảng `nil-Spend`; Owner cân nhắc giữ hay bỏ liên kết).
 
-### 3.5 Thanh năng lượng theo đoạn
+### 3.5 Thanh năng lượng nét liền
 
-- Bể tháng chia thành **số đoạn cố định** (đề xuất 8 đoạn); mỗi đoạn là 1/8 bể, đoạn tắt dần khi dùng. **Không ghi số, không ghi %.**
+- Bể tháng vẽ thành **một thanh nét liền**, đúng thanh của tờ xác nhận `TarotAISheet` (cao 8, bo 4, nền #2A2629, phần còn lại vàng #C9A45C, phần sắp dùng là dải sẫm #33290F ở cuối). **Không ghi số, không ghi %.** Owner 03/12 đổi từ phương án 8 đoạn sang nét liền; mọi bảng `tarot-l1-*` và `nil-*` trên canvas đã vẽ lại theo đó.
 - Trần ngày: không vẽ một thanh thứ hai; khi chạm trần ngày hiện thông báo dịu "Hôm nay bạn đã đi khá sâu. Năng lượng nhả tiếp lúc 7:00 sáng mai." (giờ theo máy, kèm GMT).
-- Ngưỡng cảnh báo cũ 50% / 20% / 0% đổi thành **4 đoạn / 2 đoạn / 0 đoạn**.
+- Ngưỡng cảnh báo cũ 50% / 20% / 0% đổi thành **khoảng 50% / khoảng 25% / hết**. Đây chỉ là mốc trong tài liệu và cấu hình (Admin chỉnh), **không in lên màn hình**: người dùng chỉ thấy thanh và câu chữ nhẹ (còn nhiều, còn ít, hôm nay đã đi khá sâu).
 - Chip nhẹ/vừa/sâu tại điểm dùng: nhẹ ≤ vài Nil, vừa và sâu theo ngưỡng Admin; không hiện số.
 - Tính năng thay đổi mức tiêu hao: báo trước trong app, giữ nguyên một kỳ đang trả (như tài liệu 15/11 mục 10).
+
+### 3.5a Lá làm rõ (Owner 03/12, bản vẽ `tarot-l1-Clarify-*` nháp)
+
+- **Giới hạn mỗi trải bài:** trải từ 3 lá trở xuống tối đa **1** lá làm rõ; trải lớn hơn 3 lá tối đa **2**; mỗi lần rút một lá. Chỉ Premium; Free chỉ thấy cửa vào khóa nhẹ "Cần Premium" (Nil Free chỉ dùng cho mục free).
+- **Giá cố định đề xuất 0,2 Nil/lá** (chưa phải cấu hình; cần đo chi phí thật của lời đọc ngắn). Không in số Nil, không bảng giá lên màn hình.
+- **Trừ khi lá hiện ra.** Mất mạng trước đó: không trừ. AI lỗi sau khi lá đã hiện: **hoàn Nil và giữ lá** (không rút lá khác thay được).
+- **Lượt tính khi lời đọc về** (đề xuất, chặn việc gây lỗi để rút lại). Lá làm rõ gắn thành phần "Bổ sung" sau phần 9 của báo cáo (đề xuất, không đánh số lại 9 phần).
+- **Cùng một bộ đếm lượt** cho nút ở màn kết quả và thẻ rút bài trong khung chat người dẫn (đề xuất). Hội đồng 3 góc nhìn không rút lá làm rõ (đề xuất).
+- Câu hỏi còn mở cho Owner nằm ở bảng `tarot-l1-Clarify-Sync`. Mọi con số trên đây là đề xuất, chưa phải cấu hình và chưa có mã.
 
 ### 3.6 Cách làm kỹ thuật (tóm tắt, cần Owner duyệt SQL/deploy riêng)
 
@@ -124,7 +133,7 @@ Free hết Nil: vẫn xem lại bài đã lưu, đọc kho kiến thức, Nhật
 | Chiến lược 15/11, mục 6 | Khóa theo ngày UTC+7 | Khóa theo ngày GMT (khung ngày); gói tính theo chu kỳ từ ngày mua |
 | Chiến lược 15/11, mục 4 và 5 | 1 Nil ≈ 50đ; 800 Nil/tháng | 1 Nil = 10.000 token, tính ×3 theo hạng model; số Nil cấp tính lại theo bảng 3.2 |
 | Chiến lược 15/11, mục 10 | Thanh năng lượng, cảnh báo 50/20/0% | Thanh theo đoạn, không số/% |
-| Bảng `nil-*` đã vẽ | "0:00 (giờ của bạn)"; thanh có số; "[ngày nhả]" | Ngày làm mới theo chu kỳ gói; trần ngày 7:00 sáng (0:00 GMT); thanh 8 đoạn không số (đang vẽ lại) |
+| Bảng `nil-*` đã vẽ | "0:00 (giờ của bạn)"; thanh có số; "[ngày nhả]" | Ngày làm mới theo chu kỳ gói; trần ngày 7:00 sáng (0:00 GMT); thanh nét liền không số, mốc ~50% / ~25% / hết chỉ ghi trong tài liệu (đã vẽ lại) |
 | Bảng `tarot-l1-SheetVariants`, `States-A` | "0:00 giờ Việt Nam" | Giờ GMT |
 
 ## 5. Rủi ro và việc cần Owner quyết
