@@ -105,7 +105,7 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
               </View>
             ))}
           </View>
-          <Text style={s.source}>{vi ? "Ghép theo quy tắc cố định từ Ẩn chính hay Ẩn phụ, bộ, chiều lá và nguyên tố của từng lá. Câu chữ soạn sẵn, không do AI viết riêng cho bạn. Gợi ý để soi chiếu, không phải lời phán." : "Put together by fixed rules from each card's arcana, suit, orientation and element. Prepared wording, not written by AI for you. A prompt to reflect with, not a verdict."}</Text>
+          <Text style={s.source}>{vi ? "Ghép theo quy tắc cố định từ Ẩn chính hay Ẩn phụ, bộ, chiều lá và nguyên tố của từng lá. Câu chữ soạn sẵn, không phải AI viết riêng cho lượt bài này. Gợi ý để soi chiếu, không phải lời phán." : "Put together by fixed rules from each card's arcana, suit, orientation and element. Prepared wording, not written by AI for this reading. A prompt to reflect with, not a verdict."}</Text>
         </View>
       ) : null}
 
@@ -117,7 +117,7 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
           </View>
           <Text style={[s.body, s.blockText]}>{freeBlocks.step.trim()}</Text>
           <Text style={s.source}>{freeBlocks.stepByFirstCard
-            ? (vi ? "Soạn sẵn theo chủ đề bạn chọn và lá đầu tiên của trải bài này (các bộ đang ngang nhau)." : "Prepared for the topic you chose and the first card of this spread (the suits are evenly matched).")
+            ? (vi ? "Soạn sẵn theo chủ đề bạn chọn và lá Ẩn phụ đầu tiên của trải bài này (các bộ đang ngang nhau)." : "Prepared for the topic you chose and the first Minor Arcana card of this spread (the suits are evenly matched).")
             : (vi ? "Soạn sẵn theo chủ đề bạn chọn và năng lượng nổi bật của trải bài này." : "Prepared for the topic you chose and the leading energy of this spread.")}</Text>
         </View>
       ) : null}

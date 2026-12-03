@@ -8685,7 +8685,7 @@ export function TarotFlow({
             reflection={reading.reflection}
             reflectionIsAi={tarotResultSource(reading.moderationStatus) === "ai"}
             reflectionSourceUnknown={reading.statusMissing === true || reading.moderationStatus === "blocked"}
-            hideFreeBlocks={shouldHideFreeBlocks(tarotNote.state?.kind, reading.moderationStatus)}
+            hideFreeBlocks={shouldHideFreeBlocks(tarotNote.state?.kind, reading.moderationStatus, reading.question ?? "")}
             freeBlocks={composeFreeBlocks({ cards: reading.selected, positions: reading.selected.map((card) => card.spread), topic: reading.topic ?? tarotTopic, language })}
             freeNote={tarotNote.state ? (
               <TarotFreeNote

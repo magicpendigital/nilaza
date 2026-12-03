@@ -49,6 +49,7 @@ type Layers = {
   deepHook: Text;
   combinations: {
     majorsMajority: Text;
+    majorsAll: Text;
     majorsHalf: Text;
     suit: Record<Suit, Text>;
     suitTwo: Record<Suit, Text>;
@@ -149,7 +150,9 @@ function patternSentence(cards: LocalReadingCard[], vi: boolean): string {
   const c = library.combinations;
   if (cards.length < 2) return "";
   const majors = cards.filter((card) => card.arcana === "major").length;
-  // "Most" only when Major Arcana are more than half; exactly half has its own wording (Major still leads the theme).
+  // "Most" only when Major Arcana are more than half but not all; all Major and exactly half have their own wording
+  // (Major still leads the theme on a tie).
+  if (majors === cards.length) return pick(c.majorsAll, vi);
   if (majors > cards.length / 2) return pick(c.majorsMajority, vi);
   if (majors === cards.length / 2) return pick(c.majorsHalf, vi);
   const counts = new Map<Suit, number>();
@@ -316,7 +319,7 @@ const blockCopy = {
     air: { vi: "Khí", en: "Air" },
     earth: { vi: "Đất", en: "Earth" }
   } as Record<string, Text>,
-  elementNote: { vi: "Nguyên tố theo cách gán phổ biến", en: "Elements by the most common attribution" },
+  elementNote: { vi: "Nguyên tố theo quy ước phổ biến nhất", en: "Elements by the most common attribution" },
   majorsDefinition: { vi: "Ẩn chính thường được đọc như những chủ đề lớn trong đời.", en: "Major Arcana are usually read as the big themes in a life." },
   minorsDefinition: { vi: "thường được đọc như chuyện thường ngày", en: "are usually read as everyday matters" },
   reversedLabel: { vi: "Lá ngược", en: "Reversed" },
@@ -366,7 +369,7 @@ export function composeFreeBlocks(input: { cards: LocalReadingCard[]; positions?
   const m = majorIdx.length;
   let weight: string;
   if (m === 0) {
-    weight = vi ? `Không lá nào thuộc Ẩn chính; cả ${total} lá là Ẩn phụ, ${pick(blockCopy.minorsDefinition, vi)}.` : `None of the cards is Major Arcana; ${total === 2 ? "both" : `all ${total}`} are Minor Arcana, which ${pick(blockCopy.minorsDefinition, vi)}.`;
+    weight = vi ? `Không lá nào thuộc Ẩn chính; ${total === 2 ? "cả hai lá" : `cả ${total} lá`} là Ẩn phụ, ${pick(blockCopy.minorsDefinition, vi)}.` : `None of the cards is Major Arcana; ${total === 2 ? "both cards" : `all ${total} cards`} are Minor Arcana, which ${pick(blockCopy.minorsDefinition, vi)}.`;
   } else if (m === total) {
     weight = vi
       ? `${total === 2 ? "Cả hai lá" : `Cả ${total} lá`} đều là Ẩn chính (${names(majorIdx)}). ${pick(blockCopy.majorsDefinition, vi)}`
@@ -398,8 +401,8 @@ export function composeFreeBlocks(input: { cards: LocalReadingCard[]; positions?
   const r = reversedIdx.length;
   const manyReversed = r >= 2 && r >= total / 2;
   let orientation: string;
-  if (r === 0) orientation = vi ? `Cả ${total} lá đều xuôi.` : (total === 2 ? "Both cards are upright." : `All ${total} cards are upright.`);
-  else if (r === total) orientation = vi ? `Cả ${total} lá đều ngược.` : (total === 2 ? "Both cards are reversed." : `All ${total} cards are reversed.`);
+  if (r === 0) orientation = vi ? `${total === 2 ? "Cả hai lá" : `Cả ${total} lá`} đều xuôi.` : (total === 2 ? "Both cards are upright." : `All ${total} cards are upright.`);
+  else if (r === total) orientation = vi ? `${total === 2 ? "Cả hai lá" : `Cả ${total} lá`} đều ngược.` : (total === 2 ? "Both cards are reversed." : `All ${total} cards are reversed.`);
   else orientation = vi ? `${total - r} lá xuôi, ${r} lá ngược.` : `${total - r} upright, ${r} reversed.`;
   if (r > 0 && r < total) {
     const themeOf = (index: number) => (vi ? `chủ đề “${plainKeyword(cards[index], vi)}”` : `the theme of “${plainKeyword(cards[index], vi)}”`);

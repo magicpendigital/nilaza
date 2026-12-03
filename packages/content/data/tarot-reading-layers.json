@@ -1,16 +1,16 @@
 {
-  "version": "2026-12-03-b4",
-  "status": "owner-approved-samples; 2026-12-03 edits pending owner re-read",
+  "version": "2026-12-04-b5",
+  "status": "owner-approved-samples; 2026-12-03 and 2026-12-04 edits pending owner re-read",
   "provenance": {
     "author": { "vi": "Nilaza (soạn có hỗ trợ AI)", "en": "Nilaza (drafted with AI assistance)" },
     "ownerSamplesApproved": "2026-11-22",
     "reviewRecord": "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
     "originality": { "vi": "Câu chữ do Nilaza viết (có AI hỗ trợ); ý nghĩa lá và nguyên tố theo truyền thống phổ biến Rider-Waite-Smith / Golden Dawn. Không cố ý trích hay diễn lại sách Tarot nào; chưa kiểm bằng công cụ đối chiếu văn bản.", "en": "Wording written by Nilaza (AI-assisted); card meanings and elements follow the common Rider-Waite-Smith / Golden Dawn tradition. No Tarot book intentionally quoted or paraphrased; not checked with a matching tool." },
-    "pendingOwnerReread": { "vi": "Các câu sửa ngày 03/12/2026 sau vòng rà 1 và 2 (combinations.majorsHalf, combinations.suit, combinations.suitTwo, combinations.mixed, combinations.reversedMajority, combinations.elementTension, combinations.elementHarmony, combinations.courtsMany, combinations.acesMany, steps.career.major, steps.love.cups, steps.love.wands, steps.open.wands, journal.decision.swords, journal.decision.major, journal.love.major) chờ Owner đọc lại; chưa đánh dấu owner-approved.", "en": "Lines edited on 2026-12-03 after review rounds 1 and 2 (combinations.majorsHalf, combinations.suit, combinations.suitTwo, combinations.mixed, combinations.reversedMajority, combinations.elementTension, combinations.elementHarmony, combinations.courtsMany, combinations.acesMany, steps.career.major, steps.love.cups, steps.love.wands, steps.open.wands, journal.decision.swords, journal.decision.major, journal.love.major) await the Owner's re-read; not marked owner-approved." }
+    "pendingOwnerReread": { "vi": "Các câu sửa ngày 03 và 04/12/2026 sau vòng rà 1, 2 và 3 (combinations.majorsAll, combinations.majorsHalf, combinations.suit, combinations.suitTwo, combinations.mixed, combinations.reversedMajority, combinations.elementTension, combinations.elementHarmony, combinations.courtsMany, combinations.acesMany, steps.career.major, steps.love.cups, steps.love.wands, steps.open.wands, journal.decision.swords, journal.decision.major, journal.love.major; và đoạn scope về 72 lá chiều ngược) chờ Owner đọc lại; chưa đánh dấu owner-approved.", "en": "Lines edited on 2026-12-03 and 2026-12-04 after review rounds 1, 2 and 3 (combinations.majorsAll, combinations.majorsHalf, combinations.suit, combinations.suitTwo, combinations.mixed, combinations.reversedMajority, combinations.elementTension, combinations.elementHarmony, combinations.courtsMany, combinations.acesMany, steps.career.major, steps.love.cups, steps.love.wands, steps.open.wands, journal.decision.swords, journal.decision.major, journal.love.major; and the scope paragraph about the 72 reversed cards) await the Owner's re-read; not marked owner-approved." }
   },
   "scope": {
-    "vi": "Bài đọc Nilaza v1 (Lô B, báo cáo giá trị 21/11): kho diễn giải ghép 5 lớp cho bài đọc miễn phí, không gọi AI. Ưu tiên 3 chủ đề Tình yêu, Công việc, Bản thân. Lớp 1 chiều xuôi lấy từ tarot-card-guide.json (Owner duyệt 30/10); chiều ngược theo chủ đề mới có 6 lá mẫu, các lá khác dùng nghĩa ngược chung cho đến khi Owner duyệt mẫu.",
-    "en": "Nilaza reading v1 (batch B, value report 21/11): a five-layer library for the free reading, no AI call. Priority topics Love, Career, Self. Layer 1 upright comes from tarot-card-guide.json (Owner approved 30/10); reversed per topic has 6 sample cards, other cards use the general reversed meaning until the Owner approves the sample."
+    "vi": "Bài đọc Nilaza v1 (Lô B, báo cáo giá trị 21/11): kho diễn giải ghép 5 lớp cho bài đọc miễn phí, không gọi AI. Ưu tiên 3 chủ đề Tình yêu, Công việc, Bản thân. Lớp 1 chiều xuôi lấy từ tarot-card-guide.json (Owner duyệt 30/10); chiều ngược theo chủ đề (Tình yêu, Công việc, Bản thân) đã có đủ 78 lá trong reversedTopics. Owner duyệt 6 lá mẫu ngày 22/11/2026; 72 lá còn lại được thêm ngày 22/11 (PR 60, đã gộp main), do AI viết và rà trong phiên, chưa có ghi nhận Owner duyệt riêng cho 72 lá đó và chưa có người đọc song ngữ độc lập: chờ Owner xác nhận.",
+    "en": "Nilaza reading v1 (batch B, value report 21/11): a five-layer library for the free reading, no AI call. Priority topics Love, Career, Self. Layer 1 upright comes from tarot-card-guide.json (Owner approved 30/10); reversed per topic (Love, Career, Self) now covers all 78 cards in reversedTopics. The Owner approved 6 sample cards on 2026-11-22; the other 72 were added the same day (PR 60, merged to main), written by AI and reviewed in-session, with no recorded Owner approval for those 72 and no independent bilingual reader: awaiting Owner confirmation."
   },
   "positionRoles": {
     "daily-one": [
@@ -257,9 +257,13 @@
       "vi": "phần lớn các lá thuộc nhóm Ẩn chính, gợi ý đây là một giai đoạn có sức nặng hơn chuyện thường ngày.",
       "en": "most cards are Major Arcana, which suggests a period that weighs more than everyday matters."
     },
+    "majorsAll": {
+      "vi": "tất cả các lá đều thuộc nhóm Ẩn chính, gợi ý đây là một giai đoạn có sức nặng hơn chuyện thường ngày.",
+      "en": "all the cards are Major Arcana, which suggests a period that weighs more than everyday matters."
+    },
     "majorsHalf": {
-      "vi": "một nửa số lá thuộc nhóm Ẩn chính, gợi ý trong chuyện này có phần mang sức nặng hơn chuyện thường ngày.",
-      "en": "half of the cards are Major Arcana, which suggests part of this weighs more than everyday matters."
+      "vi": "một nửa số lá thuộc nhóm Ẩn chính, gợi ý một phần của chuyện này có thể mang sức nặng hơn chuyện thường ngày.",
+      "en": "half of the cards are Major Arcana, which suggests part of this may weigh more than everyday matters."
     },
     "suit": {
       "cups": {
@@ -330,11 +334,11 @@
       }
     },
     "courtsMany": {
-      "vi": "Có từ hai lá Cung đình: thường được đọc là chuyện này có thể xoay quanh con người, hoặc cách mỗi người, kể cả bạn, đang thể hiện mình.",
-      "en": "Two or more court cards: usually read as a sign this may turn on people, or on how each person, you included, is showing up."
+      "vi": "Có từ hai lá Cung đình trở lên: thường được đọc là chuyện này có thể xoay quanh con người, hoặc cách mỗi người, kể cả bạn, đang thể hiện mình.",
+      "en": "Two or more court cards: usually read as a sign this may revolve around people, or around how each person, you included, is showing up."
     },
     "acesMany": {
-      "vi": "Có từ hai lá Át: thường được đọc là nhiều điểm khởi đầu cùng lúc; bạn có thể chọn một hạt giống để chăm trước.",
+      "vi": "Có từ hai lá Át trở lên: thường được đọc là nhiều điểm khởi đầu cùng lúc; bạn có thể chọn một hạt giống để chăm trước.",
       "en": "Two or more Aces: usually read as several beginnings at once; you could pick one seed to tend first."
     },
     "repeatedNumber": {
@@ -353,11 +357,11 @@
         "en": "Write down, in one sentence, one thing you truly need in this relationship, then read it aloud to yourself."
       },
       "cups": {
-        "vi": "Viết ra một câu thật lòng về cảm xúc của bạn. Nếu bạn thấy phù hợp, hãy nói hoặc nhắn câu đó, không kèm câu hỏi người kia phải trả lời ngay; giữ nó cho riêng mình cũng được.",
+        "vi": "Viết ra một câu thật lòng về cảm xúc của bạn. Nếu bạn thấy phù hợp, hãy nói hoặc nhắn câu đó, không kèm câu hỏi người ấy phải trả lời ngay; giữ nó cho riêng mình cũng được.",
         "en": "Write down one honest sentence about how you feel. If it feels right to you, say or send it, without a question they must answer right away; keeping it to yourself is fine too."
       },
       "wands": {
-        "vi": "Nghĩ tới một việc nhỏ bạn muốn làm cùng người ấy. Nếu bạn thấy phù hợp, hãy ngỏ lời trong tuần này; nếu chưa, chỉ cần để ý cảm giác của bạn khi nghĩ tới việc đó.",
+        "vi": "Nghĩ tới một việc nhỏ bạn muốn làm cùng người ấy. Nếu bạn thấy phù hợp, hãy ngỏ lời trong tuần này; nếu chưa, chỉ cần để ý cảm giác của bạn khi hình dung mình ngỏ lời.",
         "en": "Think of one small thing you would like to do together. If it feels right, suggest it this week; if not, simply notice how you feel when you imagine asking."
       },
       "swords": {
@@ -441,8 +445,8 @@
         "en": "Write one sentence that begins “What I am really asking is…”, then read it back and see whether the question has changed."
       },
       "wands": {
-        "vi": "Làm một việc nhỏ đang nằm chờ mà bạn đã muốn làm từ lâu, trong khoảng mười lăm phút.",
-        "en": "Do one small waiting task you have wanted to do for a while, for about fifteen minutes."
+        "vi": "Dành khoảng mười lăm phút cho một việc nhỏ bạn đã muốn làm từ lâu.",
+        "en": "Spend about fifteen minutes on one small thing you have been meaning to do for a while."
       },
       "cups": {
         "vi": "Nhắn cho một người bạn tin một câu thật lòng về điều bạn đang mang trong lòng hôm nay.",

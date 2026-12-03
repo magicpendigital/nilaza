@@ -47,8 +47,8 @@ test("representative teaching covers Major, numbered Minor and Court in VI/EN wi
 
 test("a saved reading with no recorded status does not assert where its text came from, and known statuses keep their lines", () => {
   const base = { hasDrawId: true, cardCount: 3 };
-  expect(tarotSourceLabel({ ...base, source: "reference", language: "vi", statusMissing: true })).toBe("Bài đọc đã lưu · không phải dự đoán chắc chắn");
-  expect(tarotSourceLabel({ ...base, source: "reference", language: "en", statusMissing: true })).toBe("Saved reading · not a certain prediction");
+  expect(tarotSourceLabel({ ...base, source: "reference", language: "vi", statusMissing: true })).toBe("Bài đọc đã lưu · không phải lời dự đoán");
+  expect(tarotSourceLabel({ ...base, source: "reference", language: "en", statusMissing: true })).toBe("Saved reading · not a prediction");
   expect(tarotSourceLabel({ ...base, source: "reference", language: "vi" })).toContain("Bài đọc Nilaza · theo ý nghĩa truyền thống");
   expect(tarotSourceLabel({ ...base, source: "ai", language: "vi" })).toContain("Diễn giải AI theo 3 lá");
   expect(tarotSourceLabel({ ...base, source: "blocked", language: "en" })).toBe("Safety response");
@@ -60,4 +60,16 @@ test("the three free blocks are hidden for the crisis note state and for a block
   expect(shouldHideFreeBlocks("note", "passed")).toBe(false);
   expect(shouldHideFreeBlocks(undefined, "fallback")).toBe(false);
   expect(shouldHideFreeBlocks(undefined, undefined)).toBe(false);
+});
+
+test("the on-device self-harm check also hides the blocks, for guests, local draws and reopened saved readings that have no server status", () => {
+  const crisis = "Mình không muốn sống nữa, có nên thử lại không?";
+  // No note state and no moderation status at all: only the question decides.
+  expect(shouldHideFreeBlocks(undefined, undefined, crisis)).toBe(true);
+  expect(shouldHideFreeBlocks("note", "passed", crisis)).toBe(true);
+  expect(shouldHideFreeBlocks(undefined, "fallback", "I want to end my life, should I try again?")).toBe(true);
+  // An ordinary question, an empty question and a missing question leave the blocks visible.
+  expect(shouldHideFreeBlocks(undefined, undefined, "Mình có nên nhắn lại cho người ấy không?")).toBe(false);
+  expect(shouldHideFreeBlocks(undefined, undefined, "")).toBe(false);
+  expect(shouldHideFreeBlocks(undefined, undefined, undefined)).toBe(false);
 });

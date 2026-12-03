@@ -143,8 +143,13 @@ describe("free blocks after the personal note", () => {
 
   it("says 'most' only above half; exactly half has its own line and Major still leads the theme", () => {
     const headline = (ids: string[], language: "vi" | "en" = "vi") => composeFreeBlocks({ cards: ids.map((id) => draw(id)), topic: "self", language }).pairing?.headline;
-    expect(headline(["major-17-star", "minor-cups-two"])).toBe("Một nửa số lá thuộc nhóm Ẩn chính, gợi ý trong chuyện này có phần mang sức nặng hơn chuyện thường ngày.");
-    expect(headline(["major-17-star", "minor-cups-two"], "en")).toBe("Half of the cards are Major Arcana, which suggests part of this weighs more than everyday matters.");
+    expect(headline(["major-17-star", "minor-cups-two"])).toBe("Một nửa số lá thuộc nhóm Ẩn chính, gợi ý một phần của chuyện này có thể mang sức nặng hơn chuyện thường ngày.");
+    expect(headline(["major-17-star", "minor-cups-two"], "en")).toBe("Half of the cards are Major Arcana, which suggests part of this may weigh more than everyday matters.");
+    // All Major has its own line; "most" is only for more than half but not all.
+    expect(headline(["major-17-star", "major-09-hermit", "major-16-tower"])).toBe("Tất cả các lá đều thuộc nhóm Ẩn chính, gợi ý đây là một giai đoạn có sức nặng hơn chuyện thường ngày.");
+    expect(headline(["major-17-star", "major-09-hermit"], "en")).toBe("All the cards are Major Arcana, which suggests a period that weighs more than everyday matters.");
+    expect(headline(["major-17-star", "major-09-hermit", "major-16-tower"], "en")).not.toMatch(/^Most/);
+    expect(headline(["major-17-star", "major-09-hermit", "major-16-tower", "minor-cups-two"])).toContain("Phần lớn các lá thuộc nhóm Ẩn chính");
     expect(headline(["major-17-star", "major-09-hermit", "minor-cups-two"])).toContain("Phần lớn các lá thuộc nhóm Ẩn chính");
     expect(headline(["major-17-star", "minor-cups-two", "minor-wands-two", "major-09-hermit"])).toContain("Một nửa số lá");
     expect(readingTheme([draw("major-17-star"), draw("minor-cups-two")])).toBe("major");
@@ -207,7 +212,7 @@ describe("free blocks after the personal note", () => {
   it("names the two cards behind an element tension", () => {
     const blocks = composeFreeBlocks({ cards: [draw("minor-wands-eight"), draw("minor-cups-two")], positions: ["A", "B"], topic: "self", language: "vi" });
     const notice = blocks.pairing?.rules.find((rule) => rule.key === "notice")?.text ?? "";
-    expect(notice).toContain("(Nguyên tố theo cách gán phổ biến: Lửa — Tám Gậy; Nước — Hai Cốc.)");
+    expect(notice).toContain("(Nguyên tố theo quy ước phổ biến nhất: Lửa — Tám Gậy; Nước — Hai Cốc.)");
   });
 
   it("adds a worth-noticing rule only when the library notices a pairing (Fire and Water here)", () => {
@@ -231,7 +236,16 @@ describe("free blocks after the personal note", () => {
     const blocks = composeFreeBlocks({ cards: [draw("minor-wands-eight"), draw("minor-cups-two")], topic: "self", language: "vi" });
     const [weight, , orientation] = blocks.pairing?.rules ?? [];
     expect(weight.text).toContain("Không lá nào thuộc Ẩn chính");
-    expect(orientation.text).toBe("Cả 2 lá đều xuôi.");
+    expect(orientation.text).toBe("Cả hai lá đều xuôi.");
+    expect(weight.text).toContain("cả hai lá là Ẩn phụ");
+    const en = composeFreeBlocks({ cards: [draw("minor-wands-eight"), draw("minor-cups-two", true)], topic: "self", language: "en" }).pairing?.rules ?? [];
+    expect(en[0].text).toContain("both cards are Minor Arcana");
+    const allReversed = composeFreeBlocks({ cards: [draw("minor-wands-eight", true), draw("minor-cups-two", true)], topic: "self", language: "vi" }).pairing?.rules ?? [];
+    expect(allReversed[2].text).toMatch(/^Cả hai lá đều ngược\./);
+    // From three cards up the digit is kept.
+    const three = composeFreeBlocks({ cards: [draw("minor-wands-eight"), draw("minor-cups-two"), draw("minor-swords-two")], topic: "self", language: "vi" }).pairing?.rules ?? [];
+    expect(three[0].text).toContain("cả 3 lá là Ẩn phụ");
+    expect(three[2].text).toBe("Cả 3 lá đều xuôi.");
     expect(blocks.pairing?.headline).toBe("Các lá trải ra nhiều hướng, như có vài lực cùng kéo bạn một lúc.");
   });
 
