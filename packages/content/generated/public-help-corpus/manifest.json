@@ -1,6 +1,6 @@
 {
   "schema_version": "nilaza.public-help-corpus.v1",
-  "content_updated_at": "2026-12-02",
+  "content_updated_at": "2026-12-03",
   "audience": "public",
   "allowed_source_roots": [
     "apps/web/src/content/help",
@@ -258,10 +258,10 @@
       "locale": "en",
       "slug": "safety",
       "title": "Safety principles",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "public_url_path": "/en/safety",
       "source_path": "apps/web/src/content/legal/en/safety.md",
-      "checksum_sha256": "328e283cf7a03cbd10c5199ee02bf2a1d9d8b8260baf3da342b39396c62c916e",
+      "checksum_sha256": "54ade1da91a3f208adea4a57d2449907ca0eb6354823e7c090e5611dc254314f",
       "chunk_count": 4
     },
     {
@@ -306,10 +306,10 @@
       "locale": "vi",
       "slug": "safety",
       "title": "Nguyên tắc an toàn",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "public_url_path": "/vi/safety",
       "source_path": "apps/web/src/content/legal/vi/safety.md",
-      "checksum_sha256": "07df3fa1ae85809695687873d278e9755a7a459d91f9ad7a38d2746aa8c5131c",
+      "checksum_sha256": "7fa78a5a74a84759d20bc4902af21cb4aabab0676366210ab46a4558d7801755",
       "chunk_count": 4
     },
     {

@@ -1,0 +1,124 @@
+{
+ "schemaVersion": 1,
+ "taskId": "web-safety-wording-2026-12-03",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane A public web copy: Safety page crisis wording (local emergency services and mental-health support, no hard-coded number).",
+ "goal": "Apply the Owner decision of 03/12/2026 to the public Safety page: replace the single Vietnam number 115 with a pointer to local emergency services (users may be abroad) and add a pointer to local mental-health support; do not add any claim about real-time monitoring.",
+ "successCriteria": [
+  "Safety page (vi, en) tells people in immediate danger to call the emergency number where they are or ask a trusted person nearby.",
+  "Safety page (vi, en) adds contacting a local mental-health helpline or professional when overwhelmed but not in immediate danger.",
+  "No phone number and no claim about monitoring is written; Nilaza is stated not to be an emergency or counselling service and not to guess location.",
+  "validate:public-content passes and the help corpus is regenerated."
+ ],
+ "writeScope": [
+  "apps/web/src/content/legal/vi/safety.md",
+  "apps/web/src/content/legal/en/safety.md",
+  "packages/content/generated/public-help-corpus/corpus.jsonl",
+  "packages/content/generated/public-help-corpus/manifest.json",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Website layout and components (.astro and .css files)",
+  "Mobile app crisis path and strings (still 115 only; separate Owner decision)",
+  "Edge Functions, SQL migrations and AI prompts",
+  "Cloudflare Pages deployment (needs a separate Owner approval)"
+ ],
+ "impact": {
+  "entryPoint": "Public web pages /vi/safety and /en/safety only.",
+  "dataWrite": "No data written; two markdown files and the regenerated help corpus.",
+  "backendContract": "None; the help corpus file is regenerated from the markdown by the repo script and no API or Edge Function changes.",
+  "adminVisibility": "Not shown in Admin.",
+  "privacySafety": "Removes the hard-coded Vietnam number from the public page because users may be abroad; points to local emergency and mental-health services; adds no number, no organisation name and no monitoring claim.",
+  "observability": "No events or counters change.",
+  "rollback": "Revert the commit and redeploy the web build.",
+  "surfacesUntouched": "Layout, mobile app, backend, AI prompts."
+ },
+ "canonicalContracts": [
+  "apps/web/src/content/legal/vi/safety.md",
+  "apps/web/src/content/legal/en/safety.md"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "apps/web/src/content/legal/vi/safety.md",
+   "sha256": "7fa78a5a74a84759d20bc4902af21cb4aabab0676366210ab46a4558d7801755",
+   "reason": "Safety page copy (vi)."
+  },
+  {
+   "path": "apps/web/src/content/legal/en/safety.md",
+   "sha256": "54ade1da91a3f208adea4a57d2449907ca0eb6354823e7c090e5611dc254314f",
+   "reason": "Safety page copy (en)."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Copy-only lot; record written after the first edit (process slip, disclosed in the handoff); no layout change so no design gate."
+  },
+  {
+   "name": "nilaza-brand-experience",
+   "decision": "verified-current",
+   "evidence": "Public web copy only; tone unchanged and calm."
+  },
+  {
+   "name": "nilaza-content-review",
+   "decision": "updated",
+   "evidence": "Independent Safety and Language reviewers run 03/12/2026 on the Owner-decided wording: both REVISE (no BLOCK). Adopted: say risk of self-harm explicitly, add 'you do not have to go through this alone', replace the unverified system claim 'Nilaza does not guess your location' by the verifiable 'does not list a specific number because you could be anywhere', 'đường dây nóng', 'dù chưa phải tình huống khẩn cấp'. Safety reviewer flagged the shared frame rule 'crisis support points only to 115': this page is an Owner-decided exception (users may be abroad); the mobile app and AI crisis path are unchanged. Owner has not yet read the final wording."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No package or vendor claim; 115 is the Vietnamese medical emergency number already named in the product rules."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Not applicable.",
+  "sensitiveData": "No personal data.",
+  "secretsLogging": "No secret read or set.",
+  "externalInput": "No new user or network input.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "No migration, deploy or release in this lot; the live website changes only after a separate Owner-approved wrangler deploy.",
+  "stopCondition": "Stop if the lot needs a path outside writeScope.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   "apps/web/src/content/legal/vi/safety.md",
+   "apps/web/src/content/legal/en/safety.md",
+   "packages/content/generated/public-help-corpus/corpus.jsonl",
+   "packages/content/generated/public-help-corpus/manifest.json",
+   "PLAN.md"
+  ],
+  "note": "Edits were made before this record was written (process slip, disclosed in the handoff). Copy and regenerated corpus only; independent Safety and Language reviewers were run before commit."
+ },
+ "validationCommands": [
+  "npm run validate:public-content",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Sau khi Owner duyệt đưa web lên: mở /vi/safety và /en/safety, mục \"Khi bạn không an toàn\" có hướng dẫn gọi số cấp cứu nơi đang ở và liên hệ hỗ trợ sức khỏe tinh thần tại địa phương, không có số điện thoại nào.",
+ "residualRisk": "Crisis wording is AI-reviewed only; Owner should read it. No hotline numbers are listed, so a person who does not know their local number must look it up; a per-country list needs sourced data and a separate decision. The mobile app and the AI crisis path still say 115 only (Owner decision pending on whether to align them). Live site not updated until a separate deploy.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "Owner decision 03/12/2026: replace 115 with local emergency services, add mental-health support, do not add the \"no real-time monitoring\" sentence."
+}
