@@ -35,6 +35,7 @@ test("cards open one at a time, missing blocks stay hidden, and the journal prom
 });
 
 const freeBlocks = {
+  stepByFirstCard: false,
   pairing: {
     headline: "Phần lớn các lá thuộc nhóm Ẩn chính.",
     rules: [{ key: "weight" as const, label: "Trọng lượng", text: "2 lá Ẩn chính trên 3 lá." }, { key: "orientation" as const, label: "Chiều lá", text: "2 lá xuôi, 1 lá ngược." }]
@@ -52,7 +53,7 @@ test("the three free blocks come after the personal note and before the paid par
       <Text>PHAN_TRA_PHI</Text>
     </TarotResultView>
   );
-  const order = ["LOI_NHAN_RIENG", "Các lá nói gì với nhau", "Một bước nhỏ tuần này", "Câu hỏi để viết", "PHAN_TRA_PHI", "Từng lá"].map((label) => label);
+  const order = ["LOI_NHAN_RIENG", "Các lá nói gì với nhau", "Một bước nhỏ, nếu bạn muốn", "Câu hỏi để viết", "PHAN_TRA_PHI", "Từng lá"].map((label) => label);
   const json = JSON.stringify(screen.toJSON());
   const positions = order.slice(0, 5).map((label) => json.indexOf(label));
   expect(positions.every((index) => index >= 0)).toBe(true);
@@ -61,9 +62,9 @@ test("the three free blocks come after the personal note and before the paid par
   expect(screen.getByText("Trọng lượng")).toBeTruthy();
   expect(screen.getByText("2 lá xuôi, 1 lá ngược.")).toBeTruthy();
   expect(screen.getByText("Viết nháp một tin nhắn, chưa gửi.")).toBeTruthy();
-  expect(screen.getByText("Soạn sẵn theo chủ đề và năng lượng nổi bật của trải bài này.")).toBeTruthy();
-  expect(screen.getByText("Ghép theo quy tắc từ bộ, chiều lá và nguyên tố truyền thống của các lá. Không dùng AI.")).toBeTruthy();
-  expect(screen.getByText("Câu hỏi soạn sẵn, không do AI viết riêng cho bạn.")).toBeTruthy();
+  expect(screen.getByText("Soạn sẵn theo chủ đề bạn chọn và năng lượng nổi bật của trải bài này.")).toBeTruthy();
+  expect(screen.getByText("Ghép theo quy tắc cố định từ Ẩn chính hay Ẩn phụ, bộ, chiều lá và nguyên tố của từng lá. Câu chữ soạn sẵn, không do AI viết riêng cho bạn. Gợi ý để soi chiếu, không phải lời phán.")).toBeTruthy();
+  expect(screen.getByText("Câu hỏi soạn sẵn trong thư viện, không phải AI viết riêng cho lượt bài này.")).toBeTruthy();
   fireEvent.press(screen.getByRole("button", { name: "Viết vào Nhật ký" }));
   expect(onWriteJournal).toHaveBeenCalledWith("Điều gì khiến mình ngại nhắn trước?");
 });
@@ -90,6 +91,27 @@ test("a reopened saved reading with no recorded status does not claim the questi
   expect(screen.getByText("Gợi ý để soi chiếu, không phải lời phán.")).toBeTruthy();
 });
 
+test("when the suits are evenly matched the step line says it follows the first card, in both languages", () => {
+  const vi = render(<TarotResultView language="vi" question="" cards={[card("a", "A", "Hai Cốc", "x")]} summary="Một câu ngắn." sourceLabel="" extraSections={[]} reflection="" freeBlocks={{ ...freeBlocks, stepByFirstCard: true }} />);
+  expect(vi.getByText("Soạn sẵn theo chủ đề bạn chọn và lá đầu tiên của trải bài này (các bộ đang ngang nhau).")).toBeTruthy();
+  expect(vi.queryByText(/năng lượng nổi bật/)).toBeNull();
+  const en = render(<TarotResultView language="en" question="" cards={[card("a", "A", "Two of Cups", "x")]} summary="Short." sourceLabel="" extraSections={[]} reflection="" freeBlocks={{ ...freeBlocks, stepByFirstCard: true }} />);
+  expect(en.getByText("Prepared for the topic you chose and the first card of this spread (the suits are evenly matched).")).toBeTruthy();
+});
+
+test("in a crisis or blocked state none of the three free blocks is rendered, so the safety card stands alone", () => {
+  const screen = render(
+    <TarotResultView language="vi" question="" cards={[card("a", "A", "Hai Cốc", "x")]} summary="Một câu ngắn." sourceLabel="" extraSections={[]} reflection="Câu hỏi?" freeBlocks={freeBlocks}
+      hideFreeBlocks onWriteJournal={jest.fn()} freeNote={<Text>THE_115</Text>} />
+  );
+  expect(screen.getByText("THE_115")).toBeTruthy();
+  expect(screen.queryByText("Các lá nói gì với nhau")).toBeNull();
+  expect(screen.queryByText("Một bước nhỏ, nếu bạn muốn")).toBeNull();
+  expect(screen.queryByText("Câu hỏi để viết")).toBeNull();
+  expect(screen.queryByText("Miễn phí")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Viết vào Nhật ký" })).toBeNull();
+});
+
 test("every action in the free blocks is at least 48 points tall and the English copy is complete", () => {
   const screen = render(
     <TarotResultView language="en" question="" cards={[card("The Star", "Message", "The Star", "AI paragraph"), card("Two of Cups", "You", "Two of Cups", "Library")]} summary="Short." sourceLabel="" extraSections={[]}
@@ -98,7 +120,7 @@ test("every action in the free blocks is at least 48 points tall and the English
   const write = screen.getByRole("button", { name: "Write in Journal" });
   expect(StyleSheet.flatten(write.props.style).minHeight).toBeGreaterThanOrEqual(48);
   expect(screen.getByText("What the cards say to each other")).toBeTruthy();
-  expect(screen.getByText("One small step this week")).toBeTruthy();
+  expect(screen.getByText("One small step, if you like")).toBeTruthy();
   expect(screen.getAllByText("Free")).toHaveLength(3);
 });
 

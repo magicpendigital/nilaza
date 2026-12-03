@@ -34,10 +34,12 @@ export type TarotResultViewProps = {
   reflection: string;
   /** The reflection was written by the AI for this question (otherwise it is the prepared library question). */
   reflectionIsAi?: boolean;
-  /** A reopened saved reading with no recorded moderation status: who wrote the question is unknown, so the source line claims nothing. */
+  /** A reopened saved reading with no recorded moderation status (or a blocked one): who wrote the question is unknown, so the source line claims nothing. */
   reflectionSourceUnknown?: boolean;
   /** Lô 2a: the three free blocks computed from the drawn cards, shown right after the personal note. */
   freeBlocks?: FreeBlocks;
+  /** Safety state (crisis note or blocked reading): the three free blocks are not rendered at all, so the safety card stands alone. */
+  hideFreeBlocks?: boolean;
   /** The personal note ("Lời nhắn riêng"); sits before the three free blocks. */
   freeNote?: ReactNode;
   onWriteJournal?: (prompt: string) => void;
@@ -55,9 +57,9 @@ function FreeBadge({ vi }: { vi: boolean }) {
   return <Text style={s.badge}>{vi ? "Miễn phí" : "Free"}</Text>;
 }
 
-export function TarotResultView({ language, question, cards, summary, sourceLabel, extraSections, reflection, reflectionIsAi, reflectionSourceUnknown, freeBlocks, freeNote, onWriteJournal, children }: TarotResultViewProps) {
+export function TarotResultView({ language, question, cards, summary, sourceLabel, extraSections, reflection, reflectionIsAi, reflectionSourceUnknown, freeBlocks, hideFreeBlocks, freeNote, onWriteJournal, children }: TarotResultViewProps) {
   const vi = language === "vi";
-  const writePrompt = reflection.trim() || freeBlocks?.question.trim() || "";
+  const writePrompt = hideFreeBlocks ? "" : reflection.trim() || freeBlocks?.question.trim() || "";
   const [open, setOpen] = useState<string | null>(cards[0]?.id ?? null);
   const { title, body } = splitSummary(summary);
   const orientation = (reversed: boolean) => (reversed ? (vi ? "Ngược" : "Reversed") : vi ? "Xuôi" : "Upright");
@@ -88,7 +90,7 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
       </View>
       {freeNote}
 
-      {freeBlocks?.pairing ? (
+      {!hideFreeBlocks && freeBlocks?.pairing ? (
         <View style={s.block} accessibilityLabel={vi ? "Các lá nói gì với nhau" : "What the cards say to each other"}>
           <View style={s.blockHead}>
             <Text style={s.kicker}>{vi ? "Các lá nói gì với nhau" : "What the cards say to each other"}</Text>
@@ -103,18 +105,20 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
               </View>
             ))}
           </View>
-          <Text style={s.source}>{vi ? "Ghép theo quy tắc từ bộ, chiều lá và nguyên tố truyền thống của các lá. Không dùng AI." : "Paired by rules from the cards' traditional suits, orientation and elements. No AI."}</Text>
+          <Text style={s.source}>{vi ? "Ghép theo quy tắc cố định từ Ẩn chính hay Ẩn phụ, bộ, chiều lá và nguyên tố của từng lá. Câu chữ soạn sẵn, không do AI viết riêng cho bạn. Gợi ý để soi chiếu, không phải lời phán." : "Put together by fixed rules from each card's arcana, suit, orientation and element. Prepared wording, not written by AI for you. A prompt to reflect with, not a verdict."}</Text>
         </View>
       ) : null}
 
-      {freeBlocks?.step.trim() ? (
-        <View style={s.block} accessibilityLabel={vi ? "Một bước nhỏ tuần này" : "One small step this week"}>
+      {!hideFreeBlocks && freeBlocks?.step.trim() ? (
+        <View style={s.block} accessibilityLabel={vi ? "Một bước nhỏ, nếu bạn muốn" : "One small step, if you like"}>
           <View style={s.blockHead}>
-            <Text style={s.kicker}>{vi ? "Một bước nhỏ tuần này" : "One small step this week"}</Text>
+            <Text style={s.kicker}>{vi ? "Một bước nhỏ, nếu bạn muốn" : "One small step, if you like"}</Text>
             <FreeBadge vi={vi} />
           </View>
           <Text style={[s.body, s.blockText]}>{freeBlocks.step.trim()}</Text>
-          <Text style={s.source}>{vi ? "Soạn sẵn theo chủ đề và năng lượng nổi bật của trải bài này." : "Prepared for your topic and the leading energy of this spread."}</Text>
+          <Text style={s.source}>{freeBlocks.stepByFirstCard
+            ? (vi ? "Soạn sẵn theo chủ đề bạn chọn và lá đầu tiên của trải bài này (các bộ đang ngang nhau)." : "Prepared for the topic you chose and the first card of this spread (the suits are evenly matched).")
+            : (vi ? "Soạn sẵn theo chủ đề bạn chọn và năng lượng nổi bật của trải bài này." : "Prepared for the topic you chose and the leading energy of this spread.")}</Text>
         </View>
       ) : null}
 
@@ -135,7 +139,7 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
               ? (vi ? "AI viết riêng cho câu hỏi này · gợi ý để soi chiếu, không phải lời phán" : "Written by AI for this question · a prompt to reflect with, not a verdict")
               : reflectionSourceUnknown
                 ? (vi ? "Gợi ý để soi chiếu, không phải lời phán." : "A prompt to reflect with, not a verdict.")
-                : (vi ? "Câu hỏi soạn sẵn, không do AI viết riêng cho bạn." : "A prepared question, not written by AI for you.")}
+                : (vi ? "Câu hỏi soạn sẵn trong thư viện, không phải AI viết riêng cho lượt bài này." : "A prepared question from the library, not written by AI for this reading.")}
           </Text>
         </View>
       ) : null}

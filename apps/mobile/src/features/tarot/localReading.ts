@@ -49,7 +49,9 @@ type Layers = {
   deepHook: Text;
   combinations: {
     majorsMajority: Text;
+    majorsHalf: Text;
     suit: Record<Suit, Text>;
+    suitTwo: Record<Suit, Text>;
     mixed: Text;
     single: Text;
     reversedMajority: Text;
@@ -120,32 +122,43 @@ function keywordPair(card: LocalReadingCard, vi: boolean): string {
   return `${words[0]} ${vi ? "và" : "and"} ${words[1]}`;
 }
 
-/** The energy that leads the spread: Major Arcana when they are at least half, otherwise the one dominant suit. */
-export function readingTheme(cards: LocalReadingCard[]): Theme {
-  if (cards.length === 0) return "major";
+/**
+ * The energy that leads the spread: Major Arcana when they are at least half (Major leads on a tie), otherwise the
+ * one dominant suit. When the suits are evenly matched and Majors are under half, the first suited card decides and
+ * `byFirstCard` is true, so the screen can say so instead of claiming a leading energy.
+ */
+export function readingThemeBasis(cards: LocalReadingCard[]): { theme: Theme; byFirstCard: boolean } {
+  if (cards.length === 0) return { theme: "major", byFirstCard: false };
   const majors = cards.filter((card) => card.arcana === "major").length;
-  if (majors >= cards.length / 2) return "major";
+  if (majors >= cards.length / 2) return { theme: "major", byFirstCard: false };
   const counts = new Map<Suit, number>();
   for (const card of cards) if (isSuit(card.suit)) counts.set(card.suit, (counts.get(card.suit) ?? 0) + 1);
   const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
   const [topSuit, topCount] = sorted[0] ?? [undefined, 0];
   const tie = sorted.filter(([, count]) => count === topCount).length > 1;
-  if (topSuit && !tie) return topSuit;
+  if (topSuit && !tie) return { theme: topSuit, byFirstCard: false };
   const first = cards.find((card) => isSuit(card.suit));
-  return first && isSuit(first.suit) ? first.suit : "major";
+  return first && isSuit(first.suit) ? { theme: first.suit, byFirstCard: true } : { theme: "major", byFirstCard: false };
+}
+
+export function readingTheme(cards: LocalReadingCard[]): Theme {
+  return readingThemeBasis(cards).theme;
 }
 
 function patternSentence(cards: LocalReadingCard[], vi: boolean): string {
   const c = library.combinations;
   if (cards.length < 2) return "";
   const majors = cards.filter((card) => card.arcana === "major").length;
-  if (majors >= cards.length / 2) return pick(c.majorsMajority, vi);
+  // "Most" only when Major Arcana are more than half; exactly half has its own wording (Major still leads the theme).
+  if (majors > cards.length / 2) return pick(c.majorsMajority, vi);
+  if (majors === cards.length / 2) return pick(c.majorsHalf, vi);
   const counts = new Map<Suit, number>();
   for (const card of cards) if (isSuit(card.suit)) counts.set(card.suit, (counts.get(card.suit) ?? 0) + 1);
   const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
   const [topSuit, topCount] = sorted[0] ?? [undefined, 0];
   const tie = sorted.filter(([, count]) => count === topCount).length > 1;
-  if (topSuit && topCount >= 2 && !tie) return pick(c.suit[topSuit], vi);
+  // "Several" from three cards up; exactly two cards of one suit read "two … appear together".
+  if (topSuit && topCount >= 2 && !tie) return pick(topCount === 2 ? c.suitTwo[topSuit] : c.suit[topSuit], vi);
   return pick(c.mixed, vi);
 }
 
@@ -275,7 +288,8 @@ export function composeLocalReading(input: {
 // Lô 2a (Owner approved the redrawn result screen 2026-12-03): the three free blocks after "Lời nhắn riêng".
 // The four rules are counted from the drawn cards (Major or Minor, suit, orientation, elements) and the existing
 // layers. Only the rule labels, the suit names, the short definitions and a few pre-chosen library sentences are
-// fixed text (reviewed in docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json). Nothing here predicts an outcome.
+// fixed text (review record: docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json; round 3 and Owner
+// decision pending). Nothing here predicts an outcome.
 const blockCopy = {
   label: {
     weight: { vi: "Trọng lượng", en: "Weight" },
@@ -292,35 +306,35 @@ const blockCopy = {
   suitDomain: {
     wands: { vi: "thường nói về hành động, đam mê và sáng tạo (nguyên tố Lửa)", en: "usually speaks of action, passion and creativity (the element Fire)" },
     cups: { vi: "thường nói về cảm xúc và các mối quan hệ (nguyên tố Nước)", en: "usually speaks of feelings and relationships (the element Water)" },
-    swords: { vi: "thường nói về suy nghĩ, lời nói, những quyết định và cả xung đột (nguyên tố Khí)", en: "usually speaks of thoughts, words, decisions and also conflict (the element Air)" },
+    swords: { vi: "thường nói về suy nghĩ, lời nói, quyết định và cả xung đột (nguyên tố Khí)", en: "usually speaks of thoughts, words, decisions and sometimes conflict (the element Air)" },
     pentacles: { vi: "thường nói về tiền bạc, công việc, cơ thể và những điều cụ thể (nguyên tố Đất)", en: "usually speaks of money, work, the body and concrete matters (the element Earth)" }
   } satisfies Record<Suit, Text>,
+  suitLead: { vi: "Bộ này", en: "This suit" },
   elementName: {
     fire: { vi: "Lửa", en: "Fire" },
     water: { vi: "Nước", en: "Water" },
     air: { vi: "Khí", en: "Air" },
     earth: { vi: "Đất", en: "Earth" }
   } as Record<string, Text>,
-  elementNote: { vi: "Theo nguyên tố truyền thống", en: "By traditional element" },
-  majorsDefinition: { vi: "Ẩn chính thường được đọc như những chủ đề lớn, có sức nặng.", en: "Major Arcana are usually read as big, weighty themes." },
+  elementNote: { vi: "Nguyên tố theo cách gán phổ biến", en: "Elements by the most common attribution" },
+  majorsDefinition: { vi: "Ẩn chính thường được đọc như những chủ đề lớn trong đời.", en: "Major Arcana are usually read as the big themes in a life." },
   minorsDefinition: { vi: "thường được đọc như chuyện thường ngày", en: "are usually read as everyday matters" },
   reversedLabel: { vi: "Lá ngược", en: "Reversed" },
-  reversedGloss: { vi: "thường được đọc là đi vào trong, chậm lại hoặc đang dịu đi", en: "usually read as turned inward, slowed down or easing" },
-  reversedConvention: { vi: "Lá ngược là một cách đọc không phải ai cũng dùng.", en: "Reversals are a reading convention not every reader uses." }
+  reversedGloss: { vi: "Khi ngược, chủ đề của lá thường được đọc là quay vào trong, chậm lại hoặc chưa bộc lộ trọn vẹn.", en: "Reversed, a card's theme is often read as turned inward, slowed down or not fully expressed." },
+  reversedConvention: { vi: "Đọc lá ngược là một quy ước không phải người đọc bài nào cũng dùng.", en: "Reversals are a reading convention not every reader uses." }
 };
 
 export type PairingRule = { key: "weight" | "suit" | "orientation" | "notice"; label: string; text: string };
 export type FreeBlocks = {
   /** "Các lá nói gì với nhau": null when there is nothing to pair (a single card). */
   pairing: { headline: string; rules: PairingRule[] } | null;
-  /** "Một bước nhỏ tuần này": the prepared step for the topic and the leading energy. */
+  /** "Một bước nhỏ, nếu bạn muốn": the prepared step for the topic and the leading energy. */
   step: string;
+  /** True when the suits are evenly matched and Major Arcana are under half, so the step follows the first card, not a leading energy. */
+  stepByFirstCard: boolean;
   /** "Câu hỏi để viết": the prepared journal question. */
   question: string;
 };
-
-const numberWords = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-const numberWord = (n: number) => numberWords[n] ?? String(n);
 
 function joinList(items: string[], vi: boolean): string {
   if (items.length <= 1) return items.join("");
@@ -330,10 +344,10 @@ function joinList(items: string[], vi: boolean): string {
 export function composeFreeBlocks(input: { cards: LocalReadingCard[]; positions?: string[]; topic: string; language: Language }): FreeBlocks {
   const { cards, topic, language } = input;
   const vi = language === "vi";
-  const theme = readingTheme(cards);
+  const { theme, byFirstCard } = readingThemeBasis(cards);
   const step = pick(library.steps[stepTopic(topic)][theme], vi);
   const question = pick(library.journal[stepTopic(topic)][theme], vi);
-  if (cards.length < 2) return { pairing: null, step, question };
+  if (cards.length < 2) return { pairing: null, step, stepByFirstCard: false, question };
 
   const total = cards.length;
   const positions = input.positions ?? [];
@@ -347,14 +361,21 @@ export function composeFreeBlocks(input: { cards: LocalReadingCard[]; positions?
   };
   const rules: PairingRule[] = [];
 
-  // 1. Weight: Major against Minor Arcana.
+  // 1. Weight: Major against Minor Arcana (digits in both languages).
   const majorIdx = cards.map((card, index) => (card.arcana === "major" ? index : -1)).filter((index) => index >= 0);
   const m = majorIdx.length;
-  const weight = m === 0
-    ? (vi ? `Không lá nào thuộc Ẩn chính; cả ${total} lá là Ẩn phụ, ${pick(blockCopy.minorsDefinition, vi)}.` : `None of the cards is Major Arcana; ${total === 2 ? "both" : `all ${total}`} are Minor Arcana, which ${pick(blockCopy.minorsDefinition, vi)}.`)
-    : m >= total / 2
-      ? (vi ? `Có ${m} trong ${total} lá là Ẩn chính (${names(majorIdx)}). ${pick(blockCopy.majorsDefinition, vi)}` : `${numberWord(m)} of the ${total} cards ${m === 1 ? "is" : "are"} Major Arcana (${names(majorIdx)}). ${pick(blockCopy.majorsDefinition, vi)}`)
-      : (vi ? `Có ${m} trong ${total} lá là Ẩn chính (${names(majorIdx)}); các lá còn lại là Ẩn phụ, ${pick(blockCopy.minorsDefinition, vi)}.` : `${m} of the ${total} cards ${m === 1 ? "is" : "are"} Major Arcana (${names(majorIdx)}); the rest are Minor Arcana, which ${pick(blockCopy.minorsDefinition, vi)}.`);
+  let weight: string;
+  if (m === 0) {
+    weight = vi ? `Không lá nào thuộc Ẩn chính; cả ${total} lá là Ẩn phụ, ${pick(blockCopy.minorsDefinition, vi)}.` : `None of the cards is Major Arcana; ${total === 2 ? "both" : `all ${total}`} are Minor Arcana, which ${pick(blockCopy.minorsDefinition, vi)}.`;
+  } else if (m === total) {
+    weight = vi
+      ? `${total === 2 ? "Cả hai lá" : `Cả ${total} lá`} đều là Ẩn chính (${names(majorIdx)}). ${pick(blockCopy.majorsDefinition, vi)}`
+      : `${total === 2 ? "Both cards are" : `All ${total} cards are`} Major Arcana (${names(majorIdx)}). ${pick(blockCopy.majorsDefinition, vi)}`;
+  } else if (m >= total / 2) {
+    weight = vi ? `Có ${m} trong ${total} lá là Ẩn chính (${names(majorIdx)}). ${pick(blockCopy.majorsDefinition, vi)}` : `${m} of the ${total} cards ${m === 1 ? "is" : "are"} Major Arcana (${names(majorIdx)}). ${pick(blockCopy.majorsDefinition, vi)}`;
+  } else {
+    weight = vi ? `Có ${m} trong ${total} lá là Ẩn chính (${names(majorIdx)}); các lá còn lại là Ẩn phụ, ${pick(blockCopy.minorsDefinition, vi)}.` : `${m} of the ${total} cards ${m === 1 ? "is" : "are"} Major Arcana (${names(majorIdx)}); the rest are Minor Arcana, which ${pick(blockCopy.minorsDefinition, vi)}.`;
+  }
   rules.push({ key: "weight", label: pick(blockCopy.label.weight, vi), text: weight });
 
   // 2. Suit: every suit present, in the order of its first card in the spread, with the positions it sits in.
@@ -366,8 +387,8 @@ export function composeFreeBlocks(input: { cards: LocalReadingCard[]; positions?
     const text = groups.map((group) => {
       const count = group.indexes.length;
       const suitLabel = pick(blockCopy.suitName[group.suit], vi);
-      const head = vi ? `${count === 1 ? "Một" : count} lá thuộc Bộ ${suitLabel}` : `${count === 1 ? "One" : count} ${count === 1 ? "card" : "cards"} from ${suitLabel}`;
-      return `${head} (${names(group.indexes)})${where(group.indexes)}: ${pick(blockCopy.suitDomain[group.suit], vi)}.`;
+      const head = vi ? `Bộ ${suitLabel} — ${count} lá` : `${suitLabel} — ${count} ${count === 1 ? "card" : "cards"}`;
+      return `${head} (${names(group.indexes)})${where(group.indexes)}. ${pick(blockCopy.suitLead, vi)} ${pick(blockCopy.suitDomain[group.suit], vi)}.`;
     }).join(" ");
     rules.push({ key: "suit", label: pick(blockCopy.label.suit, vi), text });
   }
@@ -375,23 +396,20 @@ export function composeFreeBlocks(input: { cards: LocalReadingCard[]; positions?
   // 3. Orientation: how many are upright or reversed, and which cards are reversed (a reading convention, not a fact).
   const reversedIdx = cards.map((card, index) => (card.reversed ? index : -1)).filter((index) => index >= 0);
   const r = reversedIdx.length;
+  const manyReversed = r >= 2 && r >= total / 2;
   let orientation: string;
   if (r === 0) orientation = vi ? `Cả ${total} lá đều xuôi.` : (total === 2 ? "Both cards are upright." : `All ${total} cards are upright.`);
   else if (r === total) orientation = vi ? `Cả ${total} lá đều ngược.` : (total === 2 ? "Both cards are reversed." : `All ${total} cards are reversed.`);
   else orientation = vi ? `${total - r} lá xuôi, ${r} lá ngược.` : `${total - r} upright, ${r} reversed.`;
   if (r > 0 && r < total) {
-    const listed = reversedIdx.slice(0, 2);
     const themeOf = (index: number) => (vi ? `chủ đề “${plainKeyword(cards[index], vi)}”` : `the theme of “${plainKeyword(cards[index], vi)}”`);
-    const gloss = pick(blockCopy.reversedGloss, vi);
-    if (listed.length === 1) {
-      orientation += ` ${pick(blockCopy.reversedLabel, vi)}: ${name(listed[0])}${where(listed)} (${themeOf(listed[0])} — ${gloss}).`;
-    } else {
-      const items = listed.map((index) => `${name(index)}${where([index])} (${themeOf(index)})`);
-      orientation += ` ${pick(blockCopy.reversedLabel, vi)}: ${items.join(vi ? " và " : " and ")}. ${vi ? `Lá ngược ${gloss}.` : `Reversed cards are ${gloss}.`}`;
-    }
+    const items = reversedIdx.map((index) => `${name(index)}${where([index])} (${themeOf(index)})`);
+    orientation += ` ${pick(blockCopy.reversedLabel, vi)}: ${items.join("; ")}.`;
+    // The "many reversed" sentence says the same thing in the same register, so the gloss is shown only without it.
+    if (!manyReversed) orientation += ` ${pick(blockCopy.reversedGloss, vi)}`;
   }
   if (r >= 1) orientation += ` ${pick(blockCopy.reversedConvention, vi)}`;
-  if (r >= 2 && r >= total / 2) orientation += ` ${pick(library.combinations.reversedMajority, vi)}`;
+  if (manyReversed) orientation += ` ${pick(library.combinations.reversedMajority, vi)}`;
   rules.push({ key: "orientation", label: pick(blockCopy.label.orientation, vi), text: orientation });
 
   // 4. Anything else the existing library notices (element tension, court cards, aces, a repeated number);
@@ -404,7 +422,7 @@ export function composeFreeBlocks(input: { cards: LocalReadingCard[]; positions?
   const facts = combinationFacts(cards, vi, elementNote).map(capitalize);
   if (facts.length) rules.push({ key: "notice", label: pick(blockCopy.label.notice, vi), text: facts.join(" ") });
 
-  return { pairing: { headline: capitalize(patternSentence(cards, vi)), rules }, step, question };
+  return { pairing: { headline: capitalize(patternSentence(cards, vi)), rules }, step, stepByFirstCard: byFirstCard, question };
 }
 
 /**

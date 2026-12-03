@@ -1,12 +1,12 @@
 {
-  "version": "2026-11-22-b3",
-  "status": "owner-approved-samples",
+  "version": "2026-12-03-b4",
+  "status": "owner-approved-samples; 2026-12-03 edits pending owner re-read",
   "provenance": {
     "author": { "vi": "Nilaza (soạn có hỗ trợ AI)", "en": "Nilaza (drafted with AI assistance)" },
     "ownerSamplesApproved": "2026-11-22",
     "reviewRecord": "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
-    "originality": { "vi": "Không sao chép từ sách Tarot nào.", "en": "No text copied from any Tarot book." },
-    "pendingOwnerReread": { "vi": "Các câu sửa ngày 03/12/2026 sau vòng rà 1 (combinations.suit, elementTension, elementHarmony, reversedMajority, mixed, steps.career.major, journal.decision.swords, journal.decision.major) chờ Owner đọc lại; chưa đánh dấu owner-approved.", "en": "Lines edited on 2026-12-03 after review round 1 (combinations.suit, elementTension, elementHarmony, reversedMajority, mixed, steps.career.major, journal.decision.swords, journal.decision.major) await the Owner's re-read; not marked owner-approved." }
+    "originality": { "vi": "Câu chữ do Nilaza viết (có AI hỗ trợ); ý nghĩa lá và nguyên tố theo truyền thống phổ biến Rider-Waite-Smith / Golden Dawn. Không cố ý trích hay diễn lại sách Tarot nào; chưa kiểm bằng công cụ đối chiếu văn bản.", "en": "Wording written by Nilaza (AI-assisted); card meanings and elements follow the common Rider-Waite-Smith / Golden Dawn tradition. No Tarot book intentionally quoted or paraphrased; not checked with a matching tool." },
+    "pendingOwnerReread": { "vi": "Các câu sửa ngày 03/12/2026 sau vòng rà 1 và 2 (combinations.majorsHalf, combinations.suit, combinations.suitTwo, combinations.mixed, combinations.reversedMajority, combinations.elementTension, combinations.elementHarmony, combinations.courtsMany, combinations.acesMany, steps.career.major, steps.love.cups, steps.love.wands, steps.open.wands, journal.decision.swords, journal.decision.major, journal.love.major) chờ Owner đọc lại; chưa đánh dấu owner-approved.", "en": "Lines edited on 2026-12-03 after review rounds 1 and 2 (combinations.majorsHalf, combinations.suit, combinations.suitTwo, combinations.mixed, combinations.reversedMajority, combinations.elementTension, combinations.elementHarmony, combinations.courtsMany, combinations.acesMany, steps.career.major, steps.love.cups, steps.love.wands, steps.open.wands, journal.decision.swords, journal.decision.major, journal.love.major) await the Owner's re-read; not marked owner-approved." }
   },
   "scope": {
     "vi": "Bài đọc Nilaza v1 (Lô B, báo cáo giá trị 21/11): kho diễn giải ghép 5 lớp cho bài đọc miễn phí, không gọi AI. Ưu tiên 3 chủ đề Tình yêu, Công việc, Bản thân. Lớp 1 chiều xuôi lấy từ tarot-card-guide.json (Owner duyệt 30/10); chiều ngược theo chủ đề mới có 6 lá mẫu, các lá khác dùng nghĩa ngược chung cho đến khi Owner duyệt mẫu.",
@@ -257,22 +257,44 @@
       "vi": "phần lớn các lá thuộc nhóm Ẩn chính, gợi ý đây là một giai đoạn có sức nặng hơn chuyện thường ngày.",
       "en": "most cards are Major Arcana, which suggests a period that weighs more than everyday matters."
     },
+    "majorsHalf": {
+      "vi": "một nửa số lá thuộc nhóm Ẩn chính, gợi ý trong chuyện này có phần mang sức nặng hơn chuyện thường ngày.",
+      "en": "half of the cards are Major Arcana, which suggests part of this weighs more than everyday matters."
+    },
     "suit": {
       "cups": {
-        "vi": "nhiều lá Cốc gợi ý chuyện này có thể nằm ở cảm xúc và sự kết nối nhiều hơn là chuyện đúng sai.",
+        "vi": "nhiều lá Cốc gợi ý rằng chuyện này có thể nằm ở cảm xúc và sự kết nối nhiều hơn là chuyện đúng sai.",
         "en": "several Cups suggest this may lie more in feelings and connection than in right or wrong."
       },
       "wands": {
-        "vi": "nhiều lá Gậy gợi ý có thể đang có một thôi thúc muốn hành động, muốn bắt đầu điều gì đó.",
+        "vi": "nhiều lá Gậy gợi ý rằng có thể bạn đang có một thôi thúc muốn hành động, muốn bắt đầu điều gì đó.",
         "en": "several Wands suggest there may be an urge to act and to start something."
       },
       "swords": {
-        "vi": "nhiều lá Kiếm gợi ý suy nghĩ, những điều chưa nói ra và nhu cầu nhìn rõ có thể đang chiếm chỗ lớn.",
+        "vi": "nhiều lá Kiếm gợi ý rằng suy nghĩ, những điều chưa nói ra và nhu cầu nhìn rõ có thể đang chiếm nhiều chỗ.",
         "en": "several Swords suggest thoughts, things left unsaid and a need for clarity may be taking up a lot of room."
       },
       "pentacles": {
-        "vi": "nhiều lá Tiền gợi ý chuyện này có thể gắn với những điều cụ thể: thời gian, tiền bạc, sức lực.",
+        "vi": "nhiều lá Tiền gợi ý rằng chuyện này có thể gắn với những điều cụ thể: thời gian, tiền bạc, sức lực.",
         "en": "several Pentacles suggest this may be tied to concrete things: time, money and energy."
+      }
+    },
+    "suitTwo": {
+      "cups": {
+        "vi": "hai lá Cốc cùng xuất hiện, gợi ý rằng chuyện này có thể nằm ở cảm xúc và sự kết nối nhiều hơn là chuyện đúng sai.",
+        "en": "two Cups appear together, which suggests this may lie more in feelings and connection than in right or wrong."
+      },
+      "wands": {
+        "vi": "hai lá Gậy cùng xuất hiện, gợi ý rằng có thể bạn đang có một thôi thúc muốn hành động, muốn bắt đầu điều gì đó.",
+        "en": "two Wands appear together, which suggests there may be an urge to act and to start something."
+      },
+      "swords": {
+        "vi": "hai lá Kiếm cùng xuất hiện, gợi ý rằng suy nghĩ, những điều chưa nói ra và nhu cầu nhìn rõ có thể đang chiếm nhiều chỗ.",
+        "en": "two Swords appear together, which suggests thoughts, things left unsaid and a need for clarity may be taking up a lot of room."
+      },
+      "pentacles": {
+        "vi": "hai lá Tiền cùng xuất hiện, gợi ý rằng chuyện này có thể gắn với những điều cụ thể: thời gian, tiền bạc, sức lực.",
+        "en": "two Pentacles appear together, which suggests this may be tied to concrete things: time, money and energy."
       }
     },
     "mixed": {
@@ -284,8 +306,8 @@
       "en": "the card you drew today is a prompt to look at yourself."
     },
     "reversedMajority": {
-      "vi": "Khi nhiều lá ngược, người ta thường đọc là năng lượng đang quay vào bên trong hoặc đi chậm lại; chỉ bạn biết điều đó đúng với mình đến đâu.",
-      "en": "When many cards are reversed, it is usually read as energy turning inward or slowing down; only you know how much of that fits you."
+      "vi": "Khi nhiều lá cùng ngược, người ta thường đọc là năng lượng đang quay vào bên trong hoặc đi chậm lại; chỉ bạn biết điều đó đúng với mình đến đâu.",
+      "en": "When several cards are reversed, it is usually read as energy turning inward or slowing down; only you know how much of that fits you."
     },
     "elementTension": {
       "fire-water": {
@@ -293,8 +315,8 @@
         "en": "Fire and Water appear together: what you want to do and what you feel may pull against each other."
       },
       "air-earth": {
-        "vi": "Khí và Đất cùng xuất hiện: điều bạn nghĩ và điều thực tế có thể chưa khớp nhau.",
-        "en": "Air and Earth appear together: what you think and what is practical may not match yet."
+        "vi": "Khí và Đất cùng xuất hiện: điều bạn nghĩ và điều làm được trong thực tế có thể chưa khớp nhau.",
+        "en": "Air and Earth appear together: what you think and what can be done in practice may not match yet."
       }
     },
     "elementHarmony": {
@@ -303,17 +325,17 @@
         "en": "Fire and Air go together: ideas and drive may be feeding each other."
       },
       "water-earth": {
-        "vi": "Nước và Đất đi cùng nhau: cảm xúc có thể có chỗ dựa vào điều cụ thể.",
+        "vi": "Nước và Đất đi cùng nhau: cảm xúc có thể đang có điều cụ thể để dựa vào.",
         "en": "Water and Earth go together: feelings may have something concrete to rest on."
       }
     },
     "courtsMany": {
-      "vi": "Có nhiều lá Cung đình: chuyện này xoay quanh con người, cách mỗi người đang thể hiện mình.",
-      "en": "Several court cards: this turns on people and how each is showing up."
+      "vi": "Có từ hai lá Cung đình: thường được đọc là chuyện này có thể xoay quanh con người, hoặc cách mỗi người, kể cả bạn, đang thể hiện mình.",
+      "en": "Two or more court cards: usually read as a sign this may turn on people, or on how each person, you included, is showing up."
     },
     "acesMany": {
-      "vi": "Có nhiều lá Át: nhiều điểm khởi đầu cùng lúc; chọn một hạt giống để chăm trước.",
-      "en": "Several Aces: many beginnings at once; pick one seed to tend first."
+      "vi": "Có từ hai lá Át: thường được đọc là nhiều điểm khởi đầu cùng lúc; bạn có thể chọn một hạt giống để chăm trước.",
+      "en": "Two or more Aces: usually read as several beginnings at once; you could pick one seed to tend first."
     },
     "repeatedNumber": {
       "vi": "Số {number} lặp lại giữa các lá, như một chủ đề muốn được bạn để ý.",
@@ -331,12 +353,12 @@
         "en": "Write down, in one sentence, one thing you truly need in this relationship, then read it aloud to yourself."
       },
       "cups": {
-        "vi": "Nói hoặc nhắn một câu thật lòng về cảm xúc của bạn, không kèm câu hỏi người kia phải trả lời ngay.",
-        "en": "Say or send one honest sentence about how you feel, without a question they must answer right away."
+        "vi": "Viết ra một câu thật lòng về cảm xúc của bạn. Nếu bạn thấy phù hợp, hãy nói hoặc nhắn câu đó, không kèm câu hỏi người kia phải trả lời ngay; giữ nó cho riêng mình cũng được.",
+        "en": "Write down one honest sentence about how you feel. If it feels right to you, say or send it, without a question they must answer right away; keeping it to yourself is fine too."
       },
       "wands": {
-        "vi": "Rủ người ấy làm một việc nhỏ cùng nhau trong tuần này, rồi để ý bạn thấy thế nào khi đề nghị.",
-        "en": "Suggest one small thing to do together this week, and notice how it feels to ask."
+        "vi": "Nghĩ tới một việc nhỏ bạn muốn làm cùng người ấy. Nếu bạn thấy phù hợp, hãy ngỏ lời trong tuần này; nếu chưa, chỉ cần để ý cảm giác của bạn khi nghĩ tới việc đó.",
+        "en": "Think of one small thing you would like to do together. If it feels right, suggest it this week; if not, simply notice how you feel when you imagine asking."
       },
       "swords": {
         "vi": "Viết ra điều bạn chưa nói, rồi chọn một câu trong đó bạn sẵn sàng nói ra một cách bình tĩnh.",
@@ -419,7 +441,7 @@
         "en": "Write one sentence that begins “What I am really asking is…”, then read it back and see whether the question has changed."
       },
       "wands": {
-        "vi": "Làm ngay một việc nhỏ đang nằm chờ mà bạn đã muốn làm từ lâu, trong khoảng mười lăm phút.",
+        "vi": "Làm một việc nhỏ đang nằm chờ mà bạn đã muốn làm từ lâu, trong khoảng mười lăm phút.",
         "en": "Do one small waiting task you have wanted to do for a while, for about fifteen minutes."
       },
       "cups": {
@@ -439,8 +461,8 @@
   "journal": {
     "love": {
       "major": {
-        "vi": "Mối quan hệ này đang dạy bạn điều gì về chính mình?",
-        "en": "What is this relationship teaching you about yourself?"
+        "vi": "Trong mối quan hệ này, bạn đang nhận ra điều gì về chính mình?",
+        "en": "In this relationship, what are you noticing about yourself?"
       },
       "cups": {
         "vi": "Bạn cảm thấy được lắng nghe nhất vào lúc nào, và điều gì làm nên khoảnh khắc đó?",

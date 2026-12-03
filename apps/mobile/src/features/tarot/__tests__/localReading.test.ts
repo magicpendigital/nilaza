@@ -1,6 +1,6 @@
 import cards from "../../../../../../packages/content/data/tarot-cards.json";
 import layers from "../../../../../../packages/content/data/tarot-reading-layers.json";
-import { composeFreeBlocks, composeLocalReading, deepReadingHook, readingTheme, type LocalReadingCard } from "../localReading";
+import { composeFreeBlocks, composeLocalReading, deepReadingHook, readingTheme, readingThemeBasis, type LocalReadingCard } from "../localReading";
 
 type RawCard = (typeof cards)[number];
 const byId = new Map((cards as RawCard[]).map((card) => [card.id, card]));
@@ -19,7 +19,7 @@ describe("local Tarot reading (five layers)", () => {
     });
     expect(reading.summary.startsWith("Với câu hỏi “Mình có nên nhắn lại cho bạn ấy không?”, bạn đang mang vào mối quan hệ đáp lại (Hai Cốc)")).toBe(true);
     expect(reading.summary).toContain("đau lòng đang bị kìm lại (Ba Kiếm)");
-    expect(reading.summary).toContain("Nhiều lá Cốc");
+    expect(reading.summary).toContain("Hai lá Cốc cùng xuất hiện, gợi ý rằng");
     expect(reading.summary).toContain("Điều đáng chú ý nhất: bạn mang đáp lại, còn phía người ấy hiện lên với đau lòng đang bị kìm lại.");
     expect(reading.sections).toEqual([{ key: "small_step", title: layers.stepTitle, body: layers.steps.love.cups }]);
     expect(reading.reflection).toBe(layers.journal.love.cups.vi);
@@ -45,7 +45,7 @@ describe("local Tarot reading (five layers)", () => {
     });
     expect(reading.cardInterpretations[0].vi).toContain(layers.reversedTopics["major-00-fool"].love.vi);
     expect(reading.cardInterpretations[1].vi).toContain(byId.get("major-01-magician")!.intro.vi.split("The Magician").join(byId.get("major-01-magician")!.name.vi));
-    expect(reading.summary).toContain("Khi nhiều lá ngược");
+    expect(reading.summary).toContain("Khi nhiều lá cùng ngược");
     expect(reading.summary).toContain("Ẩn chính");
     expect(reading.cardInterpretations[1].vi).not.toContain("The Magician");
     expect(reading.cardInterpretations[1].vi).toContain(byId.get("major-01-magician")!.name.vi);
@@ -112,13 +112,15 @@ describe("free blocks after the personal note", () => {
     expect(blocks.pairing?.rules.map((rule) => rule.key)).toEqual(["weight", "suit", "orientation"]);
     const [weight, suit, orientation] = blocks.pairing?.rules ?? [];
     expect(weight.label).toBe("Trọng lượng");
-    expect(weight.text).toBe("Có 2 trong 3 lá là Ẩn chính (Ẩn Sĩ và Ngôi Sao). Ẩn chính thường được đọc như những chủ đề lớn, có sức nặng.");
+    expect(weight.text).toBe("Có 2 trong 3 lá là Ẩn chính (Ẩn Sĩ và Ngôi Sao). Ẩn chính thường được đọc như những chủ đề lớn trong đời.");
+    expect(weight.text).not.toContain("sức nặng");
     expect(suit.label).toBe("Bộ");
-    expect(suit.text).toBe("Một lá thuộc Bộ Cốc (Hai Cốc), ở vị trí “Điều đang diễn ra”: thường nói về cảm xúc và các mối quan hệ (nguyên tố Nước).");
+    expect(suit.text).toBe("Bộ Cốc — 1 lá (Hai Cốc), ở vị trí “Điều đang diễn ra”. Bộ này thường nói về cảm xúc và các mối quan hệ (nguyên tố Nước).");
     expect(orientation.label).toBe("Chiều lá");
     expect(orientation.text).toContain("2 lá xuôi, 1 lá ngược.");
     expect(orientation.text).toContain("Lá ngược: Ẩn Sĩ, ở vị trí “Điều đang cản” (chủ đề “");
-    expect(orientation.text).toContain("— thường được đọc là đi vào trong, chậm lại hoặc đang dịu đi).");
+    expect(orientation.text).toContain("”). Khi ngược, chủ đề của lá thường được đọc là quay vào trong, chậm lại hoặc chưa bộc lộ trọn vẹn.");
+    expect(orientation.text).toContain("Đọc lá ngược là một quy ước không phải người đọc bài nào cũng dùng.");
     expect(orientation.text).not.toContain("đang bị kìm lại");
   });
 
@@ -130,29 +132,72 @@ describe("free blocks after the personal note", () => {
     expect(en).toBe("2 of the 5 cards are Major Arcana (The Star and The Hermit); the rest are Minor Arcana, which are usually read as everyday matters.");
   });
 
+  it("says 'all' when every card is Major, with digits, and the definition without repeating 'weighty'", () => {
+    const text = (ids: string[], language: "vi" | "en") => composeFreeBlocks({ cards: ids.map((id) => draw(id)), topic: "self", language }).pairing?.rules[0].text;
+    expect(text(["major-17-star", "major-09-hermit", "major-16-tower"], "vi")).toBe("Cả 3 lá đều là Ẩn chính (Ngôi Sao, Ẩn Sĩ và Tòa Tháp). Ẩn chính thường được đọc như những chủ đề lớn trong đời.");
+    expect(text(["major-17-star", "major-09-hermit"], "vi")).toBe("Cả hai lá đều là Ẩn chính (Ngôi Sao và Ẩn Sĩ). Ẩn chính thường được đọc như những chủ đề lớn trong đời.");
+    expect(text(["major-17-star", "major-09-hermit", "major-16-tower"], "en")).toBe("All 3 cards are Major Arcana (The Star, The Hermit and The Tower). Major Arcana are usually read as the big themes in a life.");
+    expect(text(["major-17-star", "major-09-hermit"], "en")).toContain("Both cards are Major Arcana (The Star and The Hermit).");
+    expect(text(["major-17-star", "minor-cups-two", "major-09-hermit"], "en")).toContain("2 of the 3 cards are Major Arcana");
+  });
+
+  it("says 'most' only above half; exactly half has its own line and Major still leads the theme", () => {
+    const headline = (ids: string[], language: "vi" | "en" = "vi") => composeFreeBlocks({ cards: ids.map((id) => draw(id)), topic: "self", language }).pairing?.headline;
+    expect(headline(["major-17-star", "minor-cups-two"])).toBe("Một nửa số lá thuộc nhóm Ẩn chính, gợi ý trong chuyện này có phần mang sức nặng hơn chuyện thường ngày.");
+    expect(headline(["major-17-star", "minor-cups-two"], "en")).toBe("Half of the cards are Major Arcana, which suggests part of this weighs more than everyday matters.");
+    expect(headline(["major-17-star", "major-09-hermit", "minor-cups-two"])).toContain("Phần lớn các lá thuộc nhóm Ẩn chính");
+    expect(headline(["major-17-star", "minor-cups-two", "minor-wands-two", "major-09-hermit"])).toContain("Một nửa số lá");
+    expect(readingTheme([draw("major-17-star"), draw("minor-cups-two")])).toBe("major");
+  });
+
+  it("reads exactly two cards of a suit as 'two appear together' and three or more as 'several'", () => {
+    const headline = (ids: string[], language: "vi" | "en" = "vi") => composeFreeBlocks({ cards: ids.map((id) => draw(id)), topic: "self", language }).pairing?.headline ?? "";
+    expect(headline(["minor-swords-two", "minor-swords-three", "minor-cups-two"])).toBe(`Hai lá Kiếm cùng xuất hiện, gợi ý rằng suy nghĩ, những điều chưa nói ra và nhu cầu nhìn rõ có thể đang chiếm nhiều chỗ.`);
+    expect(headline(["minor-swords-two", "minor-swords-three", "minor-cups-two"], "en")).toBe("Two Swords appear together, which suggests thoughts, things left unsaid and a need for clarity may be taking up a lot of room.");
+    expect(headline(["minor-cups-two", "minor-cups-three", "minor-cups-four"])).toBe("Nhiều lá Cốc gợi ý rằng chuyện này có thể nằm ở cảm xúc và sự kết nối nhiều hơn là chuyện đúng sai.");
+    expect(headline(["minor-wands-two", "minor-wands-three", "minor-wands-four"])).toContain("gợi ý rằng có thể bạn đang có một thôi thúc");
+    for (const suit of ["wands", "cups", "swords", "pentacles"] as const) {
+      expect(layers.combinations.suit[suit].vi).toContain("gợi ý rằng");
+      expect(layers.combinations.suitTwo[suit].vi.startsWith("hai lá ")).toBe(true);
+    }
+  });
+
+  it("exposes when the step follows the first card because the suits tie", () => {
+    expect(readingThemeBasis([draw("minor-cups-two"), draw("minor-swords-two"), draw("minor-wands-two")])).toEqual({ theme: "cups", byFirstCard: true });
+    expect(readingThemeBasis([draw("minor-cups-two"), draw("minor-cups-three"), draw("minor-swords-two")])).toEqual({ theme: "cups", byFirstCard: false });
+    expect(readingThemeBasis([draw("major-17-star"), draw("major-09-hermit"), draw("minor-cups-two"), draw("minor-swords-two")])).toEqual({ theme: "major", byFirstCard: false });
+    const tie = composeFreeBlocks({ cards: [draw("minor-cups-two"), draw("minor-swords-two"), draw("minor-wands-two")], topic: "self", language: "vi" });
+    expect(tie.stepByFirstCard).toBe(true);
+    expect(tie.step).toBe(layers.steps.self.cups.vi);
+    expect(composeFreeBlocks({ cards: [draw("minor-cups-two"), draw("minor-cups-three")], topic: "self", language: "vi" }).stepByFirstCard).toBe(false);
+  });
+
   it("lists every suit present in spread order, with the word Bộ and curly-quoted positions", () => {
     const three = [draw("minor-swords-three"), draw("minor-pentacles-four"), draw("minor-cups-two")];
     const blocks = composeFreeBlocks({ cards: three, positions, topic: "self", language: "vi" });
     const suit = blocks.pairing?.rules.find((rule) => rule.key === "suit")?.text ?? "";
-    expect(suit).toContain("Bộ Kiếm");
-    expect(suit).toContain("Bộ Tiền");
-    expect(suit).toContain("Bộ Cốc");
+    expect(suit).toContain("Bộ Kiếm — 1 lá");
+    expect(suit).toContain("Bộ Tiền — 1 lá");
+    expect(suit).toContain("Bộ Cốc — 1 lá");
     expect(suit.indexOf("Bộ Kiếm")).toBeLessThan(suit.indexOf("Bộ Tiền"));
     expect(suit.indexOf("Bộ Tiền")).toBeLessThan(suit.indexOf("Bộ Cốc"));
+    expect(suit).toContain("thường nói về suy nghĩ, lời nói, quyết định và cả xung đột (nguyên tố Khí)");
+    expect(suit).toContain("Bộ này thường nói về");
     expect(suit).toContain("nguyên tố Khí");
     expect(suit).toContain("nguyên tố Đất");
     expect(suit).toContain("nguyên tố Nước");
     expect(suit).not.toContain("Nhóm");
     const en = composeFreeBlocks({ cards: three, positions: ["What is happening", "What blocks", "Direction"], topic: "self", language: "en" }).pairing?.rules.find((rule) => rule.key === "suit")?.text ?? "";
-    expect(en).toContain("One card from Cups (Two of Cups), in the position “Direction”: usually speaks of feelings and relationships (the element Water).");
-    expect(en).toContain("from Pentacles");
+    expect(en).toContain("Cups — 1 card (Two of Cups), in the position “Direction”. This suit usually speaks of feelings and relationships (the element Water).");
+    expect(en).toContain("Pentacles — 1 card");
+    expect(en).toContain("usually speaks of thoughts, words, decisions and sometimes conflict (the element Air)");
   });
 
   it("joins several positions of one suit with 'và' / 'and' and never cuts a suit", () => {
     const four = [draw("minor-cups-two"), draw("minor-cups-six"), draw("minor-wands-eight"), draw("minor-swords-three")];
     const labels = ["Quá khứ", "Hiện tại", "Điều cản", "Hướng đi"];
     const vi = composeFreeBlocks({ cards: four, positions: labels, topic: "self", language: "vi" }).pairing?.rules.find((rule) => rule.key === "suit")?.text ?? "";
-    expect(vi).toContain("2 lá thuộc Bộ Cốc (Hai Cốc và Sáu Cốc), ở các vị trí “Quá khứ” và “Hiện tại”");
+    expect(vi).toContain("Bộ Cốc — 2 lá (Hai Cốc và Sáu Cốc), ở các vị trí “Quá khứ” và “Hiện tại”. Bộ này thường nói về cảm xúc");
     expect(vi).toContain("Bộ Gậy");
     expect(vi).toContain("Bộ Kiếm");
     const en = composeFreeBlocks({ cards: four, positions: ["Past", "Present", "Block", "Way"], topic: "self", language: "en" }).pairing?.rules.find((rule) => rule.key === "suit")?.text ?? "";
@@ -162,7 +207,7 @@ describe("free blocks after the personal note", () => {
   it("names the two cards behind an element tension", () => {
     const blocks = composeFreeBlocks({ cards: [draw("minor-wands-eight"), draw("minor-cups-two")], positions: ["A", "B"], topic: "self", language: "vi" });
     const notice = blocks.pairing?.rules.find((rule) => rule.key === "notice")?.text ?? "";
-    expect(notice).toContain("Theo nguyên tố truyền thống: Lửa — Tám Gậy; Nước — Hai Cốc.");
+    expect(notice).toContain("(Nguyên tố theo cách gán phổ biến: Lửa — Tám Gậy; Nước — Hai Cốc.)");
   });
 
   it("adds a worth-noticing rule only when the library notices a pairing (Fire and Water here)", () => {
@@ -176,7 +221,7 @@ describe("free blocks after the personal note", () => {
     const blocks = composeFreeBlocks({ cards: [draw("minor-cups-two"), draw("minor-cups-six"), draw("minor-swords-three", true)], positions, topic: "love", language: "vi" });
     expect(blocks.step).toBe(layers.steps.love.cups.vi);
     expect(blocks.question).toBe(layers.journal.love.cups.vi);
-    expect(blocks.pairing?.rules.find((rule) => rule.key === "suit")?.text).toContain("2 lá thuộc Bộ Cốc");
+    expect(blocks.pairing?.rules.find((rule) => rule.key === "suit")?.text).toContain("Bộ Cốc — 2 lá");
     const english = composeFreeBlocks({ cards: [draw("minor-cups-two"), draw("minor-cups-six")], positions, topic: "career", language: "en" });
     expect(english.step).toBe(layers.steps.career.cups.en);
     expect(english.pairing?.rules[0].label).toBe("Weight");
@@ -193,24 +238,37 @@ describe("free blocks after the personal note", () => {
   it("describes reversed cards as a convention and adds the many-reversed note only from two reversed cards (r >= 2 and half or more)", () => {
     const text = (cards: LocalReadingCard[], language: "vi" | "en" = "vi") =>
       composeFreeBlocks({ cards, positions: language === "en" ? ["What is happening", "What blocks", "Direction"] : positions, topic: "open", language }).pairing?.rules.find((rule) => rule.key === "orientation")?.text ?? "";
+    const gloss = "Khi ngược, chủ đề của lá thường được đọc là quay vào trong, chậm lại hoặc chưa bộc lộ trọn vẹn.";
+    const convention = "Đọc lá ngược là một quy ước không phải người đọc bài nào cũng dùng.";
     const many = text([draw("major-16-tower", true), draw("minor-cups-two", true), draw("major-17-star")]);
     expect(many).not.toContain("đang bị kìm lại");
-    expect(many).toContain("Lá ngược là một cách đọc không phải ai cũng dùng.");
+    expect(many).toContain(convention);
     expect(many).toContain(layers.combinations.reversedMajority.vi);
-    expect(layers.combinations.reversedMajority.vi.startsWith("Khi nhiều lá ngược, người ta thường đọc là")).toBe(true);
-    // One reversed card out of two is half, but not "many": no majority note, still the convention line.
+    // The many-reversed sentence repeats the gloss, so the gloss is dropped when it is shown.
+    expect(many).not.toContain(gloss);
+    expect(layers.combinations.reversedMajority.vi.startsWith("Khi nhiều lá cùng ngược, người ta thường đọc là")).toBe(true);
+    // Every reversed card is listed, joined with "; ", under one "Lá ngược:".
+    expect(many).toContain("Lá ngược: Tòa Tháp, ở vị trí “Điều đang diễn ra” (chủ đề “");
+    expect(many).toContain("; Hai Cốc, ở vị trí “Điều đang cản” (chủ đề “");
+    expect(many).not.toContain(" và Hai Cốc, ở vị trí");
+    // One reversed card out of two is half, but not "many": no majority note, gloss and convention shown.
     const one = text([draw("major-16-tower", true), draw("minor-cups-two")]);
-    expect(one).toContain("Lá ngược là một cách đọc không phải ai cũng dùng.");
+    expect(one).toContain(convention);
+    expect(one).toContain(gloss);
     expect(one).not.toContain(layers.combinations.reversedMajority.vi);
     // No reversed card: neither line.
     const none = text([draw("major-16-tower"), draw("minor-cups-two")]);
     expect(none).not.toContain("Lá ngược");
     expect(none).not.toContain(layers.combinations.reversedMajority.vi);
-    // Two of three reversed: the note appears.
+    // Two reversed of five is below half: the gloss is shown once, the majority note is not.
+    const fewOfFive = text([draw("major-16-tower", true), draw("minor-cups-two", true), draw("minor-wands-two"), draw("minor-swords-two"), draw("minor-cups-three")]);
+    expect(fewOfFive).toContain(gloss);
+    expect(fewOfFive).not.toContain(layers.combinations.reversedMajority.vi);
+    expect(fewOfFive.split(gloss).length).toBe(2);
     expect(text([draw("major-16-tower", true), draw("minor-cups-two", true), draw("minor-wands-two")])).toContain(layers.combinations.reversedMajority.vi);
     const english = text([draw("minor-cups-two"), draw("major-09-hermit", true), draw("major-17-star")], "en");
-    expect(english).toContain("Reversed: The Hermit, in the position “What blocks”");
-    expect(english).toContain("usually read as turned inward, slowed down or easing");
+    expect(english).toContain("Reversed: The Hermit, in the position “What blocks” (the theme of “solitude”).");
+    expect(english).toContain("Reversed, a card's theme is often read as turned inward, slowed down or not fully expressed.");
     expect(english).toContain("Reversals are a reading convention not every reader uses.");
   });
 

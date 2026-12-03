@@ -3,7 +3,7 @@
   "taskId": "tarot-lot2a-2026-12-03",
   "ownerAgent": "claude_fork_lot2a",
   "lane": "Mobile UI: Tarot result screen shows the three free blocks (pairing, small step, question to write) before the paid part, per the Owner-approved redraw (Lot 2a, no backend, no AI).",
-  "goal": "After the personal note on the Tarot result screen, show 'Các lá nói gì với nhau' (computed from the drawn cards: Major vs Minor weight, leading suits with positions, upright vs reversed, plus any pairing the library notices), 'Một bước nhỏ tuần này' and 'Câu hỏi để viết', each marked free with a line saying how it was made, using only the existing reading-layers library.",
+  "goal": "After the personal note on the Tarot result screen, show 'Các lá nói gì với nhau' (computed from the drawn cards: Major vs Minor weight, leading suits with positions, upright vs reversed, plus any pairing the library notices), 'Một bước nhỏ, nếu bạn muốn' and 'Câu hỏi để viết', each marked free with a line saying how it was made, using only the existing reading-layers library.",
   "successCriteria": [
     "composeFreeBlocks returns the pairing headline and rules, the prepared step and the prepared question from drawn-card data and tarot-reading-layers.json only; a single card has no pairing block.",
     "The result screen order is summary, personal note, three free blocks, paid hook (children), then per-card accordions; the old bottom question and the small step inside 'Đọc thêm diễn giải' are gone, so nothing is shown twice.",
@@ -17,6 +17,8 @@
     "apps/mobile/App.tsx",
     "apps/mobile/src/features/tarot/TarotResultView.tsx",
     "apps/mobile/src/features/tarot/localReading.ts",
+    "apps/mobile/src/features/tarot/__tests__/readingPresentation.test.tsx",
+    "apps/mobile/src/features/tarot/readingPresentation.ts",
     "apps/mobile/src/features/tarot/__tests__/localReading.test.ts",
     "apps/mobile/src/features/tarot/__tests__/TarotResultView.test.tsx",
     "docs/design/SCREEN_CONTRACTS.json",
@@ -73,22 +75,22 @@
     },
     {
       "path": "docs/design/ux-analysis/tarot-lot2a-2026-12-03.md",
-      "sha256": "edff344179417a94fb543b190e0de96c10195d292891bef7200ee0fa821b0191",
+      "sha256": "8e449f8c3511cb3570561a4cd35e478f8ab9b9bec1bcdc46cbad2a4fac37ca64",
       "reason": "UX note for this lot."
     },
     {
       "path": "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
-      "sha256": "cdb25df119e56c10d10700c172e83e6134ee052d44e7658294dae3723c22219a",
+      "sha256": "4efdb6e6bed7c8b0026f61371d9a08aed27f53467ce6d5ee79094439f1c8a217",
       "reason": "Copy review record for the fixed strings."
     },
     {
       "path": "docs/customer-reviews/tarot-lot2a-2026-12-03.md",
-      "sha256": "e691827f09ec92a546adffd3f8c07182d63e6ff29223c540e9570dc727679e55",
+      "sha256": "b641fb264d815bc8f8692c11ffd8928e9c4e3859b8c595f240300dee1ed74745",
       "reason": "Customer panel status note."
     },
     {
       "path": "apps/mobile/src/features/tarot/localReading.ts",
-      "sha256": "20aa6e0242a2ee13da31188c8d9513c1ba0c0eef9e5aa0a457461971714000ce",
+      "sha256": "986a4c8ab9f6bc0c56c544801a1876af48f825e6848628a1b0cbe4d7aeadfe7c",
       "reason": "Library composition the new function extends."
     }
   ],
@@ -101,12 +103,12 @@
     {
       "name": "nilaza-ux-design-gate",
       "decision": "verified-current",
-      "evidence": "Owner-approved redraw cited; UX note lists every deviation from the board; no prototype changes."
+      "evidence": "Owner-approved redraw cited; Owner approved the step-block rename on 04/12/2026; UX note lists every deviation from the board; no prototype changes."
     },
     {
       "name": "nilaza-tarot-content-qc",
       "decision": "verified-current",
-      "evidence": "Only the reading-layers lines flagged by round 1 (suit combinations, element tension and harmony, mixed, reversedMajority, one career step, two decision questions) were softened; no card meaning copy or card id changed; the independent panel covered meaning, translation and reflective safety."
+      "evidence": "Reading-layers lines flagged by rounds 1 and 2 were softened or reworded (suit and suitTwo combinations, majorsHalf, element tension and harmony, mixed, reversedMajority, courtsMany, acesMany, one career step, love cups and wands steps, open wands step, decision and love journal questions, provenance originality); no card meaning copy or card id changed; the independent panel (language, safety, symbolic, sources) covered meaning, translation and reflective safety in two rounds; round 3 not run."
     },
     {
       "name": "nilaza-tarot-deck-production",
@@ -139,6 +141,8 @@
       "apps/mobile/App.tsx",
       "apps/mobile/src/features/tarot/TarotResultView.tsx",
       "apps/mobile/src/features/tarot/localReading.ts",
+      "apps/mobile/src/features/tarot/__tests__/readingPresentation.test.tsx",
+      "apps/mobile/src/features/tarot/readingPresentation.ts",
       "apps/mobile/src/features/tarot/__tests__/localReading.test.ts",
       "apps/mobile/src/features/tarot/__tests__/TarotResultView.test.tsx",
       "docs/design/SCREEN_CONTRACTS.json",
@@ -159,13 +163,13 @@
     "node scripts/design-contract.mjs",
     "node scripts/feature-preflight.mjs --ci --base origin/main"
   ],
-  "managerTestPath": "Rút một trải bài 3 lá và đọc kết quả: sau Lời nhắn riêng phải có ba khối 'Các lá nói gì với nhau', 'Một bước nhỏ tuần này', 'Câu hỏi để viết', mỗi khối có nhãn Miễn phí; đổi cỡ chữ lên 150% và kiểm không bị cắt chữ; bấm 'Viết vào Nhật ký' mở Nhật ký với câu hỏi; trải một lá thì không có khối 'Các lá nói gì với nhau'.",
-  "residualRisk": "Not seen on a phone or at 150% text; content-review panel round 1 done and fixed, round 2 not run, customer panel not run; library lines edited on 2026-12-03 await the Owner's re-read; Owner has approved the layout but not the copy; the board's Vietnamese-versus-English card names differ (text uses Vietnamese names).",
+  "managerTestPath": "Rút một trải bài 3 lá và đọc kết quả: sau Lời nhắn riêng phải có ba khối 'Các lá nói gì với nhau', 'Một bước nhỏ, nếu bạn muốn', 'Câu hỏi để viết', mỗi khối có nhãn Miễn phí; đổi cỡ chữ lên 150% và kiểm không bị cắt chữ; bấm 'Viết vào Nhật ký' mở Nhật ký với câu hỏi; trải một lá thì không có khối 'Các lá nói gì với nhau'. Rút hai lá cùng bộ và kiểm dòng Bộ nói 'hai lá'; ghi chú ở trạng thái khủng hoảng thì cả ba khối phải ẩn.",
+  "residualRisk": "Not seen on a phone or at 150% text; content-review panel rounds 1 and 2 done and fixed (no BLOCK), round 3 (re-check of the round-2 strings) NOT run, sources role UNSURE in round 2 (reversedTopics lines 1170-1646 unread, no text-matching tool run), customer panel not run; library lines edited on 2026-12-03 await the Owner's re-read; Owner approved the layout and (04/12) the step block title 'Một bước nhỏ, nếu bạn muốn', not the copy; heavy-card safety frame code deliberately not added (design awaits canvas approval); the board's Vietnamese-versus-English card names differ (text uses Vietnamese names).",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false
   },
-  "note": "Owner 03/12/2026: 'Bản vẽ lại rất ok… còn lại hãy triển khai theo thiết kế'. Commit is local only; merge and push need a separate approval after the report.",
+  "note": "Owner 03/12/2026: 'Bản vẽ lại rất ok… còn lại hãy triển khai theo thiết kế'. Commit is local only; merge and push need a separate approval after the report. Round 2 fixes (04/12/2026) are a second local commit; still no push, PR or merge.",
   "designReview": {
     "status": "owner-approved",
     "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-tarot-l1-2026-11-29",

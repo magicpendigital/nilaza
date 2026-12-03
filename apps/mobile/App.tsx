@@ -128,7 +128,7 @@ import { AdaptiveNavigation, type NavigationChrome } from "./src/a2ui/AdaptiveNa
 import { playTarotRevealHaptic } from "./src/features/tarot/interactions";
 import { TarotArtworkButton } from "./src/features/tarot/TarotArtworkButton";
 import { ReadingDetails } from "./src/a2ui/ReadingDetails";
-import { normalizeTarotSections, tarotSnapshotMeaning, tarotResultSource, tarotSourceLabel } from "./src/features/tarot/readingPresentation";
+import { normalizeTarotSections, tarotSnapshotMeaning, tarotResultSource, tarotSourceLabel, shouldHideFreeBlocks } from "./src/features/tarot/readingPresentation";
 import { TarotDeepAnalysis } from "./src/features/tarot/TarotDeepAnalysis";
 import { GuestCarryCard } from "./src/features/tarot/GuestCarryCard";
 import { clearGuestDraw, loadGuestDraw, loadOrCreateGuestDeviceId, saveGuestDraw, type StoredGuestDraw } from "./src/features/tarot/guestDraw";
@@ -8677,14 +8677,15 @@ export function TarotFlow({
               };
             })}
             summary={reading.summary}
-            sourceLabel={tarotSourceLabel({ source: tarotResultSource(reading.moderationStatus), hasDrawId: Boolean(reading.drawId), cardCount: reading.selected.length, language })}
+            sourceLabel={tarotSourceLabel({ source: tarotResultSource(reading.moderationStatus), hasDrawId: Boolean(reading.drawId), cardCount: reading.selected.length, language, statusMissing: reading.statusMissing === true })}
             extraSections={reading.sections
               .filter((section) => !section.cardIds?.length && section.key !== "small_step")
               .map((section, index) => ({ id: `${section.key}-${index}`, title: localizedText(section.title, language), body: localizedText(section.body, language) }))
               .filter((section) => section.body)}
             reflection={reading.reflection}
             reflectionIsAi={tarotResultSource(reading.moderationStatus) === "ai"}
-            reflectionSourceUnknown={reading.statusMissing === true}
+            reflectionSourceUnknown={reading.statusMissing === true || reading.moderationStatus === "blocked"}
+            hideFreeBlocks={shouldHideFreeBlocks(tarotNote.state?.kind, reading.moderationStatus)}
             freeBlocks={composeFreeBlocks({ cards: reading.selected, positions: reading.selected.map((card) => card.spread), topic: reading.topic ?? tarotTopic, language })}
             freeNote={tarotNote.state ? (
               <TarotFreeNote
