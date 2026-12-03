@@ -5,26 +5,58 @@
   "dataFiles": [
     "apps/mobile/src/features/tarot/localReading.ts (blockCopy, composeFreeBlocks)",
     "apps/mobile/src/features/tarot/TarotResultView.tsx (labels and meta lines)",
-    "packages/content/data/tarot-reading-layers.json (read only, reused)"
+    "apps/mobile/App.tsx (statusMissing for reopened saved readings)",
+    "packages/content/data/tarot-reading-layers.json (edited 2026-12-03 after round 1; provenance block added)"
   ],
   "reviewedAt": "2026-12-03",
-  "editor": "implementing agent (Claude Code fork), single reviewer",
-  "drafter": "AI (this session) for the frames and English; Owner-approved board for Vietnamese labels and meta lines",
+  "editor": "editor-in-chief agent (Claude Code); round-1 fixes applied by a fork of the editor",
+  "drafter": "AI (this session) for the frames and English; Owner-approved board for the layout; Owner approved the library samples on 2026-11-22",
   "panel": [
     {
       "role": "language-translation",
-      "engine": "self-review by the implementing agent, NOT an independent sub-agent"
+      "engine": "claude-subagent (independent, round 1)",
+      "round1": {
+        "pass": 14,
+        "revise": 11
+      }
     },
     {
       "role": "safety-ethics",
-      "engine": "self-review by the implementing agent, NOT an independent sub-agent"
+      "engine": "claude-subagent (independent, round 1)",
+      "round1": {
+        "pass": 13,
+        "revise": 9
+      }
     },
     {
       "role": "symbolic-systems",
-      "engine": "self-review by the implementing agent, NOT an independent sub-agent"
+      "engine": "claude-subagent (independent, round 1)",
+      "round1": {
+        "overall": "REVISE",
+        "revise": "suit domains, suit template (Pentacles dropped), reversed 'held back' gloss, reversed-majority threshold, element tension, missing money topic"
+      }
+    },
+    {
+      "role": "sources-rights",
+      "engine": "claude-subagent (independent, round 1)",
+      "round1": {
+        "pass": 6,
+        "revise": 5
+      }
     }
   ],
-  "panelNote": "Forks may not spawn sub-agents, so the multi-agent panel of nilaza-content-review was not run. The same three roles were applied as a checklist by one agent; this lowers but does not remove the risk. Sources-rights not needed: no quotes. Run the independent panel on these strings before the Owner accepts the copy.",
+  "panelNote": "Round 1 ran on 2026-12-03 with four independent Claude subagents (no second engine such as mca second_opinion). No BLOCK. Counts per role are as reported to the editor; the raw per-item reports were not kept as files, so per-item findings below are summarised from the editor's brief to the fork. Round 2 has NOT run: the editor will run an independent round 2 on the strings of this record after this commit. Until then every item marked REVISED-pending-round-2 is unreviewed in its new form.",
+  "rounds": {
+    "1": {
+      "status": "done",
+      "date": "2026-12-03",
+      "result": "no BLOCK; many REVISE"
+    },
+    "2": {
+      "status": "not-run",
+      "note": "to be run independently by the editor after the round-1 fixes commit"
+    }
+  },
   "items": [
     {
       "id": "label-weight",
@@ -32,18 +64,30 @@
       "en": "Weight",
       "verdict": "PASS",
       "round": 1,
-      "note": "Label from the Owner-approved board.",
+      "note": "Unchanged since the Owner-approved board; not among the REVISE items of the round-1 panel as handed to the editor. Round 2 re-reads all strings.",
       "contentSha256": "33bf9db54e8a4b34e7217a8cf887c93b995e926439276817d2da59731b9b8d86",
       "ownerSpotCheck": false
     },
     {
       "id": "label-suit",
-      "vi": "Nhóm lá",
+      "vi": "Bộ",
       "en": "Suit",
-      "verdict": "PASS",
+      "verdict": "REVISED-pending-round-2",
       "round": 1,
-      "note": "Label from the approved board; Vietnamese 'nhóm' used for the suit group, as the library does.",
-      "contentSha256": "4b8fefb241a3533bd1dfc3ce9bb6f7169ca9dccd400c38e8a7354a329db6bd43",
+      "note": "Round-1 language and symbolic REVISE: 'Nhóm lá' is not the Vietnamese Tarot term and clashes with the library; the app already says 'Bộ' for suit (Bộ Gậy/Cốc/Kiếm/Tiền). Changed to 'Bộ'.",
+      "contentSha256": "fb49adfd7a51f1e4c972836931415f072a228677dd48acff78f80100ddb58328",
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'Nhóm lá' → 'Bộ'; 'Tiền' alone reads as money, so it always appears as 'Bộ Tiền'."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Suit is the unit of the tradition; call it Bộ."
+        }
+      ],
       "ownerSpotCheck": false
     },
     {
@@ -52,7 +96,7 @@
       "en": "Orientation",
       "verdict": "PASS",
       "round": 1,
-      "note": "Label from the approved board.",
+      "note": "Unchanged; not among the round-1 REVISE items handed to the editor.",
       "contentSha256": "f809e3f122ed180df0ff8af471708bc0a48631fd84e9efce5a8e046aa3c08243",
       "ownerSpotCheck": false
     },
@@ -62,7 +106,7 @@
       "en": "Worth noticing",
       "verdict": "PASS",
       "round": 1,
-      "note": "New 4th label, shown only when the existing library notices a pairing.",
+      "note": "Unchanged; not among the round-1 REVISE items handed to the editor.",
       "contentSha256": "fbc548d9d663071f281ff004974c95770ccd791bd84eba918ab85080e974af53",
       "ownerSpotCheck": false
     },
@@ -71,8 +115,8 @@
       "vi": "Ẩn chính thường được đọc như những chủ đề lớn, có sức nặng.",
       "en": "Major Arcana are usually read as big, weighty themes.",
       "verdict": "PASS",
-      "round": 2,
-      "note": "R1 REVISE (safety/symbolic): 'ít khi về chuyện của một ngày' is too absolute (a Major in a daily draw is normal) → softened to 'được đọc như'. R2 PASS.",
+      "round": 1,
+      "note": "Text unchanged; now follows the new lead-in 'Có 2 trong 3 lá là Ẩn chính (A và B).' (see frame-weight).",
       "contentSha256": "d979153ea03cee5de79beea108a3fd3abf25cfcf3fcb1f48351e6fb669c0227c",
       "ownerSpotCheck": false
     },
@@ -81,79 +125,127 @@
       "vi": "thường được đọc như chuyện thường ngày",
       "en": "are usually read as everyday matters",
       "verdict": "PASS",
-      "round": 2,
-      "note": "R1 'thường nói về' read as a claim about the cards → 'được đọc như'. R2 PASS.",
+      "round": 1,
+      "note": "Text unchanged; now follows 'các lá còn lại là Ẩn phụ, …'.",
       "contentSha256": "bc7b4f94b63c8089380aab1badfeedde7072a587e1039cc403f3959e37bacb07",
       "ownerSpotCheck": false
     },
     {
       "id": "suit-wands",
-      "vi": "chuyện của hành động và những khởi đầu",
-      "en": "about action and new beginnings",
-      "verdict": "PASS",
+      "vi": "thường nói về hành động, đam mê và sáng tạo (nguyên tố Lửa)",
+      "en": "usually speaks of action, passion and creativity (the element Fire)",
+      "verdict": "REVISED-pending-round-2",
       "round": 1,
-      "note": "Matches library suit.wands. Suit name in Vietnamese: Gậy.",
-      "contentSha256": "bff7aef26a9a3083095d8134ce1217edda8c98b69b85af669305f8931dc2d561",
+      "note": "Round-1 symbolic REVISE: the old domain was too narrow and stated as fact ('chuyện của …'); now 'thường nói về …' with the traditional element named (Lửa; Wands=Fire, Cups=Water, Swords=Air, Pentacles=Earth after Golden Dawn / Rider-Waite-Smith). Swords gain 'lời nói, quyết định và cả xung đột'; Pentacles gain 'công việc, cơ thể'.",
+      "contentSha256": "289a648f1fcad9fa0988c008426410e62ce27b78ec74c9f1293f440b2a8d00ed",
+      "findings": [
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Domains too thin; element attribution missing."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Register must be 'usually', not 'is'."
+        }
+      ],
       "ownerSpotCheck": false
     },
     {
       "id": "suit-cups",
-      "vi": "chuyện của cảm xúc và mối quan hệ",
-      "en": "about feelings and relationships",
-      "verdict": "PASS",
+      "vi": "thường nói về cảm xúc và các mối quan hệ (nguyên tố Nước)",
+      "en": "usually speaks of feelings and relationships (the element Water)",
+      "verdict": "REVISED-pending-round-2",
       "round": 1,
-      "note": "Matches library suit.cups. Suit name in Vietnamese: Cốc.",
-      "contentSha256": "231c6fe462a594a178352d245987ab116279d0cc5d49835d7775823efedfa267",
+      "note": "Round-1 symbolic REVISE: the old domain was too narrow and stated as fact ('chuyện của …'); now 'thường nói về …' with the traditional element named (Nước; Wands=Fire, Cups=Water, Swords=Air, Pentacles=Earth after Golden Dawn / Rider-Waite-Smith). Swords gain 'lời nói, quyết định và cả xung đột'; Pentacles gain 'công việc, cơ thể'.",
+      "contentSha256": "353626831318b416f7b25bf5db547dd2422076d7b3ae50e2765058587b3792d7",
+      "findings": [
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Domains too thin; element attribution missing."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Register must be 'usually', not 'is'."
+        }
+      ],
       "ownerSpotCheck": false
     },
     {
       "id": "suit-swords",
-      "vi": "chuyện của suy nghĩ và những điều chưa nói",
-      "en": "about thoughts and what is left unsaid",
-      "verdict": "PASS",
+      "vi": "thường nói về suy nghĩ, lời nói, những quyết định và cả xung đột (nguyên tố Khí)",
+      "en": "usually speaks of thoughts, words, decisions and also conflict (the element Air)",
+      "verdict": "REVISED-pending-round-2",
       "round": 1,
-      "note": "Matches library suit.swords. Suit name in Vietnamese: Kiếm.",
-      "contentSha256": "753ddc36b093855c83a52002fc745f5b6ff8f80e5b178e397d9a6cd27b9b8cae",
+      "note": "Round-1 symbolic REVISE: the old domain was too narrow and stated as fact ('chuyện của …'); now 'thường nói về …' with the traditional element named (Khí; Wands=Fire, Cups=Water, Swords=Air, Pentacles=Earth after Golden Dawn / Rider-Waite-Smith). Swords gain 'lời nói, quyết định và cả xung đột'; Pentacles gain 'công việc, cơ thể'.",
+      "contentSha256": "e58af96353d9d1055317c99d09a2d37b631c0f1026a318d4a5fd209ea4471add",
+      "findings": [
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Domains too thin; element attribution missing."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Register must be 'usually', not 'is'."
+        }
+      ],
       "ownerSpotCheck": false
     },
     {
       "id": "suit-pentacles",
-      "vi": "chuyện của thời gian, tiền bạc và sức lực",
-      "en": "about time, money and energy",
-      "verdict": "PASS",
-      "round": 2,
-      "note": "R1 language REVISE: 'chuyện của những điều cụ thể: thời gian…' double-colon and heavy → R2 aligned with library suit.pentacles. PASS. Suit name in Vietnamese: Tiền.",
-      "contentSha256": "10fc73470d0981ea9719c41996ab41116ecba3ed2f9d5bbe28a018ec0b0eeeed",
+      "vi": "thường nói về tiền bạc, công việc, cơ thể và những điều cụ thể (nguyên tố Đất)",
+      "en": "usually speaks of money, work, the body and concrete matters (the element Earth)",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "Round-1 symbolic REVISE: the old domain was too narrow and stated as fact ('chuyện của …'); now 'thường nói về …' with the traditional element named (Đất; Wands=Fire, Cups=Water, Swords=Air, Pentacles=Earth after Golden Dawn / Rider-Waite-Smith). Swords gain 'lời nói, quyết định và cả xung đột'; Pentacles gain 'công việc, cơ thể'.",
+      "contentSha256": "36f698fd06fac494caf0947a0a3aa6fb2e3230fd7a195426f4ff9958e15c139b",
+      "findings": [
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Domains too thin; element attribution missing."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Register must be 'usually', not 'is'."
+        }
+      ],
       "ownerSpotCheck": false
     },
     {
       "id": "meta-pairing",
-      "vi": "Ghép theo quy tắc từ ý nghĩa truyền thống của các lá. Không dùng AI.",
-      "en": "Paired by rules from the cards' traditional meanings. No AI.",
-      "verdict": "PASS",
-      "round": 2,
-      "note": "R1 REVISE (language): the board's '…không tốn năng lượng' points at an energy bar that is not in the app yet → dropped until it ships (Owner informed). R2 PASS.",
-      "contentSha256": "e63b129f90922bc7ef8fab9f1331e33305c64026fe93442736da5d99365b4df0",
+      "vi": "Ghép theo quy tắc từ bộ, chiều lá và nguyên tố truyền thống của các lá. Không dùng AI.",
+      "en": "Paired by rules from the cards' traditional suits, orientation and elements. No AI.",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "Round-1 sources/language REVISE: the line must say what the rules really use (suit, orientation, element), not 'ý nghĩa truyền thống'.",
+      "contentSha256": "d077bc8baea11af959d4f0f4675c27c08d431cd0753f5e79abf3f8a0655af363",
       "ownerSpotCheck": false
     },
     {
       "id": "meta-step",
-      "vi": "Soạn sẵn theo nhóm lá của trải bài này.",
-      "en": "Prepared from the main group of cards in this spread.",
-      "verdict": "PASS",
+      "vi": "Soạn sẵn theo chủ đề và năng lượng nổi bật của trải bài này.",
+      "en": "Prepared for your topic and the leading energy of this spread.",
+      "verdict": "REVISED-pending-round-2",
       "round": 1,
-      "note": "Vietnamese verbatim from the board. English by the implementing agent.",
-      "contentSha256": "b2029b152c508c24e95038ced057eb60cb17767910c6fe090dc7c6e9d7b3f3f3",
+      "note": "Round-1 language REVISE: 'nhóm lá' did not match what the code does (topic + leading energy via readingTheme).",
+      "contentSha256": "666657cd6181f0d329488a395a6fecdad2025acf2ff28702bacaccc0eda3c99b",
       "ownerSpotCheck": false
     },
     {
       "id": "meta-question-prepared",
-      "vi": "Câu hỏi soạn sẵn, không dùng AI.",
-      "en": "A prepared question, no AI.",
-      "verdict": "PASS",
+      "vi": "Câu hỏi soạn sẵn, không do AI viết riêng cho bạn.",
+      "en": "A prepared question, not written by AI for you.",
+      "verdict": "REVISED-pending-round-2",
       "round": 1,
-      "note": "Verbatim from the board. English by the implementing agent.",
-      "contentSha256": "494af09c7fac55d8827a2b0f9080a60d7977bb00fb7e24b100d2e73acda8eb08",
+      "note": "Round-1 safety REVISE: 'không dùng AI' is too absolute; says what is true (a prepared question, not written by AI for you). Shown only when the reading's status is known to be a prepared/reference reading.",
+      "contentSha256": "c45673c878ae22b4a6d9af3fcb1dd5ba2f81c93b4be77ec15041421acc256b4b",
       "ownerSpotCheck": false
     },
     {
@@ -162,8 +254,18 @@
       "en": "Written by AI for this question · a prompt to reflect with, not a verdict",
       "verdict": "PASS",
       "round": 1,
-      "note": "Verbatim from the board's AI meta line; shown only when the reflection came from the AI.",
+      "note": "Unchanged; shown only when the reflection came from the AI.",
       "contentSha256": "c2f9f44f5fba5c6cd7bda35a2725273ff32659f9f6c9ad5fa1f4d499a180b1c0",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "meta-question-unknown",
+      "vi": "Gợi ý để soi chiếu, không phải lời phán.",
+      "en": "A prompt to reflect with, not a verdict.",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "New. A reopened saved reading with no recorded moderationStatus no longer claims 'không do AI viết'; the status is treated as unknown and the source line is neutral (App.tsx restore passes statusMissing; TarotResultView prop reflectionSourceUnknown). Round-1 safety REVISE.",
+      "contentSha256": "1362b3b53373e5250ca9ef93f1cb78f4fffbd6fc79d5514ecbd74fc184294db0",
       "ownerSpotCheck": false
     },
     {
@@ -172,62 +274,243 @@
       "en": "Free",
       "verdict": "PASS",
       "round": 1,
-      "note": "Badge from the board ('Miễn phí'); the board's personal-note badge 'Miễn phí hôm nay' is a separate existing component.",
+      "note": "Unchanged.",
       "contentSha256": "a11b806bbc995e89c08ef1c98f2dd519dd6dfaae0d340dfa6b6fd4d375a8a77c",
       "ownerSpotCheck": false
     },
     {
       "id": "frame-weight",
-      "vi": "{m} lá Ẩn chính trên {total} lá ({tên lá}). | Chỉ {m} lá Ẩn chính trên {total} lá ({tên lá}); các lá còn lại là Ẩn phụ, … | Không lá nào thuộc Ẩn chính; cả {total} lá là Ẩn phụ, …",
-      "en": "{m} of {total} cards are Major Arcana (…). | Only {m} of {total} … | None of the cards is Major Arcana; both/all … are Minor Arcana, …",
-      "verdict": "PASS",
+      "vi": "Có {m} trong {total} lá là Ẩn chính ({A và B}). {định nghĩa Ẩn chính} | Có {m} trong {total} lá là Ẩn chính (…); các lá còn lại là Ẩn phụ, thường được đọc như chuyện thường ngày. | Không lá nào thuộc Ẩn chính; cả {total} lá là Ẩn phụ, …",
+      "en": "{Two} of the {total} cards are Major Arcana (…). | {m} of the {total} cards are Major Arcana (…); the rest are Minor Arcana, which are usually read as everyday matters. | None of the cards is Major Arcana; both/all … are Minor Arcana, …",
+      "verdict": "REVISED-pending-round-2",
       "round": 1,
-      "note": "Counts only; no claim beyond the definitions above.",
-      "contentSha256": "3326138fd214c83dbb08ba8a8d50bd82dabf71c2baad81a39906e6285d2c70da",
+      "note": "Round-1 language REVISE: '2 lá Ẩn chính trên 3 lá' read like a ratio; 'Chỉ' sounded dismissive of Minor Arcana. New sentence frames, 'Chỉ' dropped.",
+      "contentSha256": "ea0f75d9dd5ddedcc95fc84b77d7b53681992ff6a8d5d62c660db1ad94270957",
       "ownerSpotCheck": false
     },
     {
       "id": "frame-suit",
-      "vi": "{Một|n} lá {Bộ} ({tên lá}) ở vị trí {vị trí}: {mô tả bộ}.",
-      "en": "{One|n} {Suit} card(s) ({names}) in {positions}: {suit description}.",
+      "vi": "{Một|n} lá thuộc Bộ {tên bộ} ({tên lá}), ở vị trí “{vị trí}”: {thường nói về …}. | 2 lá thuộc Bộ X (A và B), ở các vị trí “P” và “Q”: …",
+      "en": "One card from {Suit} ({name}), in the position “{position}”: {usually speaks of …}. | 2 cards from X (A and B), in the positions “P” and “Q”: …",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "Round-1 symbolic REVISE: the old rule cut the list to the two largest suits, so a third suit (often Pentacles) vanished and the element-tension line could name an element the screen never showed. Now EVERY suit present is listed, ordered by its first position in the spread; positions in curly quotes joined with 'và'/'and'; 'Bộ' always written ('Bộ Tiền').",
+      "contentSha256": "bc3ffbd114607fa87313d7c34b41b250b7a196816be0c95074a212760fa783f5",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "frame-orientation-count",
+      "vi": "{x} lá xuôi, {y} lá ngược. | Cả {n} lá đều xuôi/ngược.",
+      "en": "{x} upright, {y} reversed. | All/Both … upright/reversed.",
       "verdict": "PASS",
       "round": 1,
-      "note": "At most the two largest suits; names and positions come from the draw.",
-      "contentSha256": "1a3fd6d089eaf601e854af7a811d82656382d5468a1ca76101abb70f25d31fb9",
+      "note": "Counts only; unchanged.",
+      "contentSha256": "4ef2a29c179f37baa27fb6da64e7c74f52577e3669c51308103cc4b35628309f",
       "ownerSpotCheck": false
     },
     {
-      "id": "frame-orientation",
-      "vi": "{x} lá xuôi, {y} lá ngược. Lá ngược: {tên lá} ở vị trí {vị trí} ({từ khóa} đang bị kìm lại). | Cả {n} lá đều xuôi/ngược.",
-      "en": "{x} upright, {y} reversed. Reversed: {name} in {position} ({keyword} held back). | All/Both … upright/reversed.",
-      "verdict": "PASS",
-      "round": 2,
-      "note": "R1 REVISE (language): em dash before the keyword → parentheses. Keyword phrase 'đang bị kìm lại' is the library's reversedMark. R2 PASS.",
-      "contentSha256": "0e0408e2e43738eb90d7e7ea1f082fc9574697231e545a9ed64920137abf74b5",
+      "id": "frame-reversed-list",
+      "vi": "Lá ngược: {tên lá}, ở vị trí “{vị trí}” (chủ đề “{từ khóa}” — thường được đọc là đi vào trong, chậm lại hoặc đang dịu đi). | (two cards) Lá ngược: A, … (chủ đề “k1”) và B, … (chủ đề “k2”). Lá ngược thường được đọc là …",
+      "en": "Reversed: {name}, in the position “{position}” (the theme of “{keyword}” — usually read as turned inward, slowed down or easing). | …",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "Round-1 symbolic and safety REVISE: the shared reversedMark ('{kw} đang bị kìm lại' / 'held back') stated a fixed gloss as fact and is not the tradition's reading of reversals. This block now has its own template: plain keyword as a theme, gloss in the 'usually read as' register. The library reversedMark is unchanged and is still used by the card story in 'Tóm lại'.",
+      "contentSha256": "1bf041eadb4de5dc351cae0da9b754105e66dc877e9bc48a1da4952c5fd03caf",
+      "findings": [
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "'Held back' is one reading; reversals are also read as internal, slowed or softening."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Do not state the gloss as fact."
+        }
+      ],
       "ownerSpotCheck": false
     },
     {
-      "id": "reused-library",
-      "vi": "Câu tiêu đề, 'Nhiều lá ngược cho thấy…', 'Điểm đáng chú ý' (Lửa–Nước, Khí–Đất, Cung đình, Át, số lặp), bước nhỏ, câu hỏi nhật ký",
+      "id": "frame-reversed-convention",
+      "vi": "Lá ngược là một cách đọc không phải ai cũng dùng.",
+      "en": "Reversals are a reading convention not every reader uses.",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "New (round-1 symbolic/sources): reversed cards are a later optional convention, not part of the original tradition; shown whenever at least one card is reversed.",
+      "contentSha256": "62f63ba3388fe6749eafb671538ea11f3176563c2b3d68715675048330b6b682",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "frame-element-note",
+      "vi": "(Theo nguyên tố truyền thống: Lửa — Tám Gậy; Nước — Hai Cốc.)",
+      "en": "(By traditional element: Fire — Eight of Wands; Water — Two of Cups.)",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "New (round-1 symbolic): the 'Điểm đáng chú ý' element sentence now names the cards that carry the two elements, so the reader can see why it appears (Major cards carry elements too).",
+      "contentSha256": "363e7cf9bc445e0bbf696624ebefe7b0ec6da1012304db76d15ed46c26bf2d81",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "lib-combinations-suit",
+      "vi": "nhiều lá Cốc gợi ý chuyện này có thể nằm ở cảm xúc và sự kết nối nhiều hơn là chuyện đúng sai.; nhiều lá Gậy gợi ý có thể đang có một thôi thúc muốn hành động, muốn bắt đầu điều gì đó.; nhiều lá Kiếm gợi ý suy nghĩ, những điều chưa nói ra và nhu cầu nhìn rõ có thể đang chiếm chỗ lớn.; nhiều lá Tiền gợi ý chuyện này có thể gắn với những điều cụ thể: thời gian, tiền bạc, sức lực.",
+      "en": "several Cups suggest this may lie more in feelings and connection than in right or wrong.; several Wands suggest there may be an urge to act and to start something.; several Swords suggest thoughts, things left unsaid and a need for clarity may be taking up a lot of room.; several Pentacles suggest this may be tied to concrete things: time, money and energy.",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "Round-1 safety/language REVISE: 'cho thấy chuyện này nằm ở…' → 'gợi ý chuyện này có thể nằm ở…' (and 'may' in English); same softening for the four suits. Used in the pairing headline.",
+      "contentSha256": "ba634bb6815370ea8781ef1fdf2b58de29e6e1253e98fb8634feaf381ab8e56e",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "lib-element-tension",
+      "vi": "Lửa và Nước cùng xuất hiện: điều bạn muốn làm và điều bạn đang cảm thấy có thể kéo ngược nhau.; Khí và Đất cùng xuất hiện: điều bạn nghĩ và điều thực tế có thể chưa khớp nhau.",
+      "en": "Fire and Water appear together: what you want to do and what you feel may pull against each other.; Air and Earth appear together: what you think and what is practical may not match yet.",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "Round-1 language REVISE: 'điều bạn đang cảm' → 'điều bạn đang cảm thấy'; Khí–Đất vi/en made equivalent ('what you think and what is practical may not match yet').",
+      "contentSha256": "4ca8ba380a3d9ad25a93a60acc2f330981ea7aa1975159461a5b01f545013a41",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "lib-element-harmony",
+      "vi": "Lửa và Khí đi cùng nhau: ý tưởng và động lực có thể đang tiếp sức cho nhau.; Nước và Đất đi cùng nhau: cảm xúc có thể có chỗ dựa vào điều cụ thể.",
+      "en": "Fire and Air go together: ideas and drive may be feeding each other.; Water and Earth go together: feelings may have something concrete to rest on.",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "Round-1 safety REVISE: added 'có thể' / 'may' so the pairing is a possibility, not a fact.",
+      "contentSha256": "0277245a16548f64ffd5500e9746b36801000d22ec8e7e8ccc29d1e1cf766302",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "lib-mixed",
+      "vi": "các lá trải ra nhiều hướng, như có vài lực cùng kéo bạn một lúc.",
+      "en": "the cards spread in several directions, as if a few forces are pulling you at once.",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "Round-1 language REVISE: English now matches Vietnamese ('…pulling you at once').",
+      "contentSha256": "74b8c00043079a56de267f8684fc58f206fc23787aafc4ffea3f4d9df5b4d84b",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "lib-reversed-majority",
+      "vi": "Khi nhiều lá ngược, người ta thường đọc là năng lượng đang quay vào bên trong hoặc đi chậm lại; chỉ bạn biết điều đó đúng với mình đến đâu.",
+      "en": "When many cards are reversed, it is usually read as energy turning inward or slowing down; only you know how much of that fits you.",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "Round-1 symbolic/safety REVISE: 'Nhiều lá ngược cho thấy … bị chặn lại' → 'Khi nhiều lá ngược, người ta thường đọc là …; chỉ bạn biết điều đó đúng với mình đến đâu.' The condition is now r >= 2 and r >= half of the cards, the same in the free block and in the 'Tóm lại' summary (a single reversed card out of two no longer counts as 'many').",
+      "contentSha256": "fec6e4cb01727aad8323c38cfb425f934a55377811169e9fc729a1ead9f8b3cc",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "lib-step-career-major",
+      "vi": "Viết ra một quyết định công việc bạn đang cân nhắc, và một dữ kiện bạn còn thiếu để quyết.",
+      "en": "Write down one work decision you are weighing, and one fact you still need to make it.",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "Round-1 language/safety REVISE: 'đang trì hoãn' assumed the user is procrastinating → 'đang cân nhắc'.",
+      "contentSha256": "91e1d26bb90ed75b35bc0a6dde8b7dffc98334feb03c91c444141b90d73efc7d",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "lib-journal-decision-swords",
+      "vi": "Có điều gì bạn đã biết về lựa chọn này mà chưa nói ra không?",
+      "en": "Is there something you already know about this choice that you have not said out loud?",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "Round-1 safety REVISE: 'không muốn thừa nhận' presumed denial → a neutral open question.",
+      "contentSha256": "8cad078abf5950c58df2eebb1ba27ad2305c06f4ab3abfd9722665b837547e35",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "lib-journal-decision-major",
+      "vi": "Một năm nữa nhìn lại, bạn muốn lựa chọn của mình đã dựa vào điều gì?",
+      "en": "Looking back a year from now, what do you want your choice to have been based on?",
+      "verdict": "REVISED-pending-round-2",
+      "round": 1,
+      "note": "Round-1 safety REVISE: 'nỗi sợ, hay điều bạn coi trọng?' set up a fear-versus-values binary → open question.",
+      "contentSha256": "708332ab238735079ea603dd86c7a6a088d3714749e81de36fe76ad7588921ab",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "reused-library-other",
+      "vi": "Câu tiêu đề (majorsMajority), các câu Cung đình, Át, số lặp, các bước nhỏ và câu hỏi nhật ký còn lại",
       "en": "(same, English side)",
       "verdict": "PASS",
       "round": 1,
-      "note": "Not new: taken verbatim from packages/content/data/tarot-reading-layers.json (version 2026-11-22-b3), already reviewed under docs/feature-plans/tarot-reading-layers-complete-2026-11-22.json. Only the selection logic is new.",
-      "contentSha256": "0df772071a6ba2ca4dcb28fa9619d4a279c957bfe8fb57f0c7b7deab67889cc0",
+      "note": "Not edited here: taken from packages/content/data/tarot-reading-layers.json (2026-11-22-b3, Owner approved the samples 22/11/2026). Round 2 re-reads them in the context of the new block.",
+      "contentSha256": "1219bdad5e16bc750da0f52813f7e8a8d05c5d84001fc9460527a8c5130bb039",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "title-step-this-week",
+      "vi": "Một bước nhỏ tuần này",
+      "en": "One small step this week",
+      "verdict": "REVISE",
+      "round": 1,
+      "note": "UNRESOLVED, left for the Owner: the title is from the Owner-approved board, but two reviewers flag a contradiction with the library steps, which say 'hôm nay' / 'in the next 24 hours' (stepTitle: 'Một việc nhỏ trong 24 giờ'). Not changed in code. Owner decides: keep 'tuần này', or switch to the 24-hour wording, or rewrite the steps.",
+      "contentSha256": "e8b807abe0a71455e4d2e7da2b392562a1eb3f5914d5ffa4a3af02574a32d567",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "topic-money",
+      "vi": "(chủ đề “tiền bạc” chưa có bộ bước nhỏ và câu hỏi riêng)",
+      "en": "(no step / question set for a money topic)",
+      "verdict": "REVISE",
+      "round": 1,
+      "note": "UNRESOLVED, left for the Owner: Pentacles now says 'tiền bạc' in the suit domain, but there is no money-topic step or journal question; the 'open' set is used. A money set is new content (safety: no financial advice) and needs its own review.",
+      "contentSha256": "5d053408a7085d82eeffaefc3d99f094977c99540efadc8062084f94b5952184",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "safety-frame-heavy-cards",
+      "vi": "(chưa có khung an toàn riêng cho lá nặng: Tòa Tháp, Mười Kiếm, Thần Chết…)",
+      "en": "(no dedicated safety frame for heavy cards: The Tower, Ten of Swords, Death…)",
+      "verdict": "REVISE",
+      "round": 1,
+      "note": "UNRESOLVED, left for the Owner: the block states the weight of Major Arcana but offers no gentle frame for heavy cards or a heavy topic. Needs an Owner decision on wording and trigger.",
+      "contentSha256": "38d4a885cc0fe859502d2b7462b7b0c6f4a3d8a08e3a369c8d490387bb895d3f",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "tiebreak-reading-theme",
+      "vi": "readingTheme: khi hai bộ bằng nhau lấy bộ của lá xuất hiện trước",
+      "en": "readingTheme: on a suit tie, the suit of the earliest card wins",
+      "verdict": "REVISE",
+      "round": 1,
+      "note": "UNRESOLVED, backlog: the tie-break is arbitrary (position-dependent) and drives which step and question appear. Logic change, deliberately not touched in this commit.",
+      "contentSha256": "e753985385eead59b31bb39423c4ebf77606612a7ff261435e51b7ac1e675e70",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "pattern-sentence-half",
+      "vi": "patternSentence: đúng một nửa số lá là Ẩn chính vẫn đọc là 'phần lớn'",
+      "en": "patternSentence: exactly half Major Arcana is read as 'most'",
+      "verdict": "REVISE",
+      "round": 1,
+      "note": "UNRESOLVED, backlog: with exactly half of the cards Major (e.g. 1 of 2), the headline still says 'phần lớn các lá thuộc nhóm Ẩn chính'. Logic change, deliberately not touched in this commit.",
+      "contentSha256": "99f722cdb32069bd51fa15eaee9dd0bb69a17bc4ddd0d28f6cd78ecc95a34ae3",
       "ownerSpotCheck": false
     }
   ],
   "summary": {
-    "pass": 19,
-    "revise": 0,
+    "pass": 9,
+    "revise": 5,
+    "revisedPendingRound2": 22,
     "block": 0,
-    "unsure": 0,
-    "revisedBeforeFinal": 5
+    "unsure": 0
   },
+  "backlog": [
+    "Money topic: a step and a journal question set for 'tiền bạc' (new content, no financial advice).",
+    "readingTheme tie-break (arbitrary on equal suits).",
+    "patternSentence when exactly half of the cards are Major Arcana.",
+    "Safety frame for heavy cards and heavy topics.",
+    "Owner decision on the block title 'Một bước nhỏ tuần này' versus 24-hour steps."
+  ],
   "notVerified": [
-    "No independent reviewer agents; no human specialist review.",
-    "English side written by the implementing agent and not read by a native speaker.",
-    "Tarot meaning claims reuse the library; the new Major/Minor and suit descriptions are standard but not checked against a second source.",
+    "Round 2 (independent re-review of the changed strings) has not run.",
+    "Per-item panel findings are summarised from the editor's brief; the raw subagent reports were not stored in the repo.",
+    "No human specialist review; English side not read by a native speaker.",
+    "Element attributions (Wands=Fire, Cups=Water, Swords=Air, Pentacles=Earth) follow the Golden Dawn / Rider-Waite-Smith tradition as reported by the symbolic reviewer; not checked against a printed source by this fork.",
+    "The lines of tarot-reading-layers.json edited on 2026-12-03 await the Owner's re-read; the file is not marked owner-approved.",
     "Not seen on a phone."
   ],
   "ownerDecision": {

@@ -34,6 +34,8 @@ export type TarotResultViewProps = {
   reflection: string;
   /** The reflection was written by the AI for this question (otherwise it is the prepared library question). */
   reflectionIsAi?: boolean;
+  /** A reopened saved reading with no recorded moderation status: who wrote the question is unknown, so the source line claims nothing. */
+  reflectionSourceUnknown?: boolean;
   /** Lô 2a: the three free blocks computed from the drawn cards, shown right after the personal note. */
   freeBlocks?: FreeBlocks;
   /** The personal note ("Lời nhắn riêng"); sits before the three free blocks. */
@@ -53,7 +55,7 @@ function FreeBadge({ vi }: { vi: boolean }) {
   return <Text style={s.badge}>{vi ? "Miễn phí" : "Free"}</Text>;
 }
 
-export function TarotResultView({ language, question, cards, summary, sourceLabel, extraSections, reflection, reflectionIsAi, freeBlocks, freeNote, onWriteJournal, children }: TarotResultViewProps) {
+export function TarotResultView({ language, question, cards, summary, sourceLabel, extraSections, reflection, reflectionIsAi, reflectionSourceUnknown, freeBlocks, freeNote, onWriteJournal, children }: TarotResultViewProps) {
   const vi = language === "vi";
   const writePrompt = reflection.trim() || freeBlocks?.question.trim() || "";
   const [open, setOpen] = useState<string | null>(cards[0]?.id ?? null);
@@ -101,7 +103,7 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
               </View>
             ))}
           </View>
-          <Text style={s.source}>{vi ? "Ghép theo quy tắc từ ý nghĩa truyền thống của các lá. Không dùng AI." : "Paired by rules from the cards' traditional meanings. No AI."}</Text>
+          <Text style={s.source}>{vi ? "Ghép theo quy tắc từ bộ, chiều lá và nguyên tố truyền thống của các lá. Không dùng AI." : "Paired by rules from the cards' traditional suits, orientation and elements. No AI."}</Text>
         </View>
       ) : null}
 
@@ -112,7 +114,7 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
             <FreeBadge vi={vi} />
           </View>
           <Text style={[s.body, s.blockText]}>{freeBlocks.step.trim()}</Text>
-          <Text style={s.source}>{vi ? "Soạn sẵn theo nhóm lá của trải bài này." : "Prepared from the main group of cards in this spread."}</Text>
+          <Text style={s.source}>{vi ? "Soạn sẵn theo chủ đề và năng lượng nổi bật của trải bài này." : "Prepared for your topic and the leading energy of this spread."}</Text>
         </View>
       ) : null}
 
@@ -131,7 +133,9 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
           <Text style={s.source}>
             {reflectionIsAi
               ? (vi ? "AI viết riêng cho câu hỏi này · gợi ý để soi chiếu, không phải lời phán" : "Written by AI for this question · a prompt to reflect with, not a verdict")
-              : (vi ? "Câu hỏi soạn sẵn, không dùng AI." : "A prepared question, no AI.")}
+              : reflectionSourceUnknown
+                ? (vi ? "Gợi ý để soi chiếu, không phải lời phán." : "A prompt to reflect with, not a verdict.")
+                : (vi ? "Câu hỏi soạn sẵn, không do AI viết riêng cho bạn." : "A prepared question, not written by AI for you.")}
           </Text>
         </View>
       ) : null}

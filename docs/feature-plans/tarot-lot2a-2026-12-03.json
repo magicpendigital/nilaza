@@ -24,11 +24,12 @@
     "docs/design/ux-analysis/tarot-lot2a-2026-12-03.md",
     "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
     "docs/customer-reviews/tarot-lot2a-2026-12-03.md",
+    "packages/content/data/tarot-reading-layers.json",
     "PLAN.md"
   ],
   "untouchedSurfaces": [
     "Supabase SQL, Edge Functions, secrets, Admin, web, EAS and Play settings.",
-    "packages/content/data/tarot-reading-layers.json and all card data (read only).",
+    "All card data (read only); tarot-reading-layers.json changes only the lines flagged by content-review round 1 (no key or structure change) plus a provenance block.",
     "The clarifying card UI and the canvas boards tarot-l1-Clarify-* (another session).",
     "TarotFreeNote, TarotDeepAnalysis, the dock, the reader suggestion panel and guest-only screens.",
     ".claude/ stays local."
@@ -72,22 +73,22 @@
     },
     {
       "path": "docs/design/ux-analysis/tarot-lot2a-2026-12-03.md",
-      "sha256": "9df50f77df92ad735801ff7d977096072375a930b31dffcecbdf33bfa7203642",
+      "sha256": "edff344179417a94fb543b190e0de96c10195d292891bef7200ee0fa821b0191",
       "reason": "UX note for this lot."
     },
     {
       "path": "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
-      "sha256": "f394b7986f375e006a4c4643f3b197042da06db2defe780d876d547b56931e3d",
+      "sha256": "cdb25df119e56c10d10700c172e83e6134ee052d44e7658294dae3723c22219a",
       "reason": "Copy review record for the fixed strings."
     },
     {
       "path": "docs/customer-reviews/tarot-lot2a-2026-12-03.md",
-      "sha256": "55211cb2433f52ff881e531ffe29a36319c1932b0f13dcd757b80c6dd3cf1db6",
+      "sha256": "e691827f09ec92a546adffd3f8c07182d63e6ff29223c540e9570dc727679e55",
       "reason": "Customer panel status note."
     },
     {
       "path": "apps/mobile/src/features/tarot/localReading.ts",
-      "sha256": "c9e5ecd56c6192c68fff8140948007795a777b8feec9f95031ec0e62def52783",
+      "sha256": "20aa6e0242a2ee13da31188c8d9513c1ba0c0eef9e5aa0a457461971714000ce",
       "reason": "Library composition the new function extends."
     }
   ],
@@ -103,9 +104,19 @@
       "evidence": "Owner-approved redraw cited; UX note lists every deviation from the board; no prototype changes."
     },
     {
+      "name": "nilaza-tarot-content-qc",
+      "decision": "verified-current",
+      "evidence": "Only the reading-layers lines flagged by round 1 (suit combinations, element tension and harmony, mixed, reversedMajority, one career step, two decision questions) were softened; no card meaning copy or card id changed; the independent panel covered meaning, translation and reflective safety."
+    },
+    {
+      "name": "nilaza-tarot-deck-production",
+      "decision": "verified-current",
+      "evidence": "No deck, card image or card copy produced or changed; the reading-layers file is edited only as a content-review fix and its keys and structure are unchanged."
+    },
+    {
       "name": "nilaza-content-review",
       "decision": "verified-current",
-      "evidence": "New fixed strings recorded in docs/content-reviews; run by a single reviewer because forks cannot spawn agents, stated in the record."
+      "evidence": "Round 1 of the independent four-role panel (language, safety, symbolic, sources; Claude subagents) ran 2026-12-03 with no BLOCK; REVISE items fixed and recorded in docs/content-reviews as REVISED-pending-round-2. Round 2 has not run."
     }
   ],
   "dependencyReview": {
@@ -135,6 +146,7 @@
       "docs/design/ux-analysis/tarot-lot2a-2026-12-03.md",
       "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
       "docs/customer-reviews/tarot-lot2a-2026-12-03.md",
+      "packages/content/data/tarot-reading-layers.json",
       "PLAN.md",
       "docs/feature-plans/tarot-lot2a-2026-12-03.json"
     ],
@@ -148,7 +160,7 @@
     "node scripts/feature-preflight.mjs --ci --base origin/main"
   ],
   "managerTestPath": "Rút một trải bài 3 lá và đọc kết quả: sau Lời nhắn riêng phải có ba khối 'Các lá nói gì với nhau', 'Một bước nhỏ tuần này', 'Câu hỏi để viết', mỗi khối có nhãn Miễn phí; đổi cỡ chữ lên 150% và kiểm không bị cắt chữ; bấm 'Viết vào Nhật ký' mở Nhật ký với câu hỏi; trải một lá thì không có khối 'Các lá nói gì với nhau'.",
-  "residualRisk": "Not seen on a phone or at 150% text; copy of the new strings reviewed by one agent only and the customer panel was not run; Owner has approved the layout but not the copy; the board's Vietnamese-versus-English card names differ (text uses Vietnamese names).",
+  "residualRisk": "Not seen on a phone or at 150% text; content-review panel round 1 done and fixed, round 2 not run, customer panel not run; library lines edited on 2026-12-03 await the Owner's re-read; Owner has approved the layout but not the copy; the board's Vietnamese-versus-English card names differ (text uses Vietnamese names).",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false

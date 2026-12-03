@@ -1,6 +1,13 @@
 {
   "version": "2026-11-22-b3",
   "status": "owner-approved-samples",
+  "provenance": {
+    "author": { "vi": "Nilaza (soạn có hỗ trợ AI)", "en": "Nilaza (drafted with AI assistance)" },
+    "ownerSamplesApproved": "2026-11-22",
+    "reviewRecord": "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
+    "originality": { "vi": "Không sao chép từ sách Tarot nào.", "en": "No text copied from any Tarot book." },
+    "pendingOwnerReread": { "vi": "Các câu sửa ngày 03/12/2026 sau vòng rà 1 (combinations.suit, elementTension, elementHarmony, reversedMajority, mixed, steps.career.major, journal.decision.swords, journal.decision.major) chờ Owner đọc lại; chưa đánh dấu owner-approved.", "en": "Lines edited on 2026-12-03 after review round 1 (combinations.suit, elementTension, elementHarmony, reversedMajority, mixed, steps.career.major, journal.decision.swords, journal.decision.major) await the Owner's re-read; not marked owner-approved." }
+  },
   "scope": {
     "vi": "Bài đọc Nilaza v1 (Lô B, báo cáo giá trị 21/11): kho diễn giải ghép 5 lớp cho bài đọc miễn phí, không gọi AI. Ưu tiên 3 chủ đề Tình yêu, Công việc, Bản thân. Lớp 1 chiều xuôi lấy từ tarot-card-guide.json (Owner duyệt 30/10); chiều ngược theo chủ đề mới có 6 lá mẫu, các lá khác dùng nghĩa ngược chung cho đến khi Owner duyệt mẫu.",
     "en": "Nilaza reading v1 (batch B, value report 21/11): a five-layer library for the free reading, no AI call. Priority topics Love, Career, Self. Layer 1 upright comes from tarot-card-guide.json (Owner approved 30/10); reversed per topic has 6 sample cards, other cards use the general reversed meaning until the Owner approves the sample."
@@ -252,52 +259,52 @@
     },
     "suit": {
       "cups": {
-        "vi": "nhiều lá Cốc cho thấy chuyện này nằm ở cảm xúc và sự kết nối nhiều hơn là chuyện đúng sai.",
-        "en": "several Cups suggest this is more about feelings and connection than about right or wrong."
+        "vi": "nhiều lá Cốc gợi ý chuyện này có thể nằm ở cảm xúc và sự kết nối nhiều hơn là chuyện đúng sai.",
+        "en": "several Cups suggest this may lie more in feelings and connection than in right or wrong."
       },
       "wands": {
-        "vi": "nhiều lá Gậy cho thấy một thôi thúc muốn hành động, muốn bắt đầu điều gì đó.",
-        "en": "several Wands point to an urge to act and to start something."
+        "vi": "nhiều lá Gậy gợi ý có thể đang có một thôi thúc muốn hành động, muốn bắt đầu điều gì đó.",
+        "en": "several Wands suggest there may be an urge to act and to start something."
       },
       "swords": {
-        "vi": "nhiều lá Kiếm cho thấy suy nghĩ, những điều chưa nói ra và nhu cầu nhìn rõ đang chiếm chỗ lớn.",
-        "en": "several Swords point to thoughts, things left unsaid and a need for clarity."
+        "vi": "nhiều lá Kiếm gợi ý suy nghĩ, những điều chưa nói ra và nhu cầu nhìn rõ có thể đang chiếm chỗ lớn.",
+        "en": "several Swords suggest thoughts, things left unsaid and a need for clarity may be taking up a lot of room."
       },
       "pentacles": {
-        "vi": "nhiều lá Tiền cho thấy chuyện này gắn với những điều cụ thể: thời gian, tiền bạc, sức lực.",
-        "en": "several Pentacles tie this to concrete things: time, money and energy."
+        "vi": "nhiều lá Tiền gợi ý chuyện này có thể gắn với những điều cụ thể: thời gian, tiền bạc, sức lực.",
+        "en": "several Pentacles suggest this may be tied to concrete things: time, money and energy."
       }
     },
     "mixed": {
       "vi": "các lá trải ra nhiều hướng, như có vài lực cùng kéo bạn một lúc.",
-      "en": "the cards spread in several directions, as if a few forces are pulling at once."
+      "en": "the cards spread in several directions, as if a few forces are pulling you at once."
     },
     "single": {
       "vi": "lá bạn rút hôm nay là một gợi ý để soi lại chính mình.",
       "en": "the card you drew today is a prompt to look at yourself."
     },
     "reversedMajority": {
-      "vi": "Nhiều lá ngược cho thấy năng lượng đang quay vào bên trong hoặc bị chặn lại.",
-      "en": "Several reversed cards show energy turning inward or held back."
+      "vi": "Khi nhiều lá ngược, người ta thường đọc là năng lượng đang quay vào bên trong hoặc đi chậm lại; chỉ bạn biết điều đó đúng với mình đến đâu.",
+      "en": "When many cards are reversed, it is usually read as energy turning inward or slowing down; only you know how much of that fits you."
     },
     "elementTension": {
       "fire-water": {
-        "vi": "Lửa và Nước cùng xuất hiện: điều bạn muốn làm và điều bạn đang cảm có thể kéo ngược nhau.",
+        "vi": "Lửa và Nước cùng xuất hiện: điều bạn muốn làm và điều bạn đang cảm thấy có thể kéo ngược nhau.",
         "en": "Fire and Water appear together: what you want to do and what you feel may pull against each other."
       },
       "air-earth": {
-        "vi": "Khí và Đất cùng xuất hiện: điều bạn nghĩ ra và điều thực tế cho phép có thể chưa khớp.",
-        "en": "Air and Earth appear together: what you think through and what is practical may not match yet."
+        "vi": "Khí và Đất cùng xuất hiện: điều bạn nghĩ và điều thực tế có thể chưa khớp nhau.",
+        "en": "Air and Earth appear together: what you think and what is practical may not match yet."
       }
     },
     "elementHarmony": {
       "fire-air": {
-        "vi": "Lửa và Khí đi cùng nhau: ý tưởng và động lực đang tiếp sức cho nhau.",
-        "en": "Fire and Air go together: ideas and drive are feeding each other."
+        "vi": "Lửa và Khí đi cùng nhau: ý tưởng và động lực có thể đang tiếp sức cho nhau.",
+        "en": "Fire and Air go together: ideas and drive may be feeding each other."
       },
       "water-earth": {
-        "vi": "Nước và Đất đi cùng nhau: cảm xúc có chỗ dựa vào điều cụ thể.",
-        "en": "Water and Earth go together: feelings have something concrete to rest on."
+        "vi": "Nước và Đất đi cùng nhau: cảm xúc có thể có chỗ dựa vào điều cụ thể.",
+        "en": "Water and Earth go together: feelings may have something concrete to rest on."
       }
     },
     "courtsMany": {
@@ -342,8 +349,8 @@
     },
     "career": {
       "major": {
-        "vi": "Viết ra một quyết định công việc bạn đang trì hoãn, và một dữ kiện bạn còn thiếu để quyết.",
-        "en": "Write down one work decision you are putting off, and one fact you still need to make it."
+        "vi": "Viết ra một quyết định công việc bạn đang cân nhắc, và một dữ kiện bạn còn thiếu để quyết.",
+        "en": "Write down one work decision you are weighing, and one fact you still need to make it."
       },
       "cups": {
         "vi": "Cảm ơn hoặc hỏi han một người cùng làm trong hôm nay, thật lòng và ngắn gọn.",
@@ -498,8 +505,8 @@
     },
     "decision": {
       "major": {
-        "vi": "Một năm nữa nhìn lại, bạn muốn mình đã chọn theo điều gì: nỗi sợ, hay điều bạn coi trọng?",
-        "en": "Looking back a year from now, what do you want to have chosen by: fear, or what you value?"
+        "vi": "Một năm nữa nhìn lại, bạn muốn lựa chọn của mình đã dựa vào điều gì?",
+        "en": "Looking back a year from now, what do you want your choice to have been based on?"
       },
       "wands": {
         "vi": "Nếu không ai đánh giá, bạn sẽ chọn hướng nào ngay lúc này?",
@@ -510,8 +517,8 @@
         "en": "Which option leaves you feeling lighter when you imagine having chosen it?"
       },
       "swords": {
-        "vi": "Điều gì bạn đang biết nhưng chưa muốn thừa nhận về lựa chọn này?",
-        "en": "What do you already know about this choice but don't want to admit yet?"
+        "vi": "Có điều gì bạn đã biết về lựa chọn này mà chưa nói ra không?",
+        "en": "Is there something you already know about this choice that you have not said out loud?"
       },
       "pentacles": {
         "vi": "Lựa chọn nào bạn có thể duy trì được, chứ không chỉ bắt đầu được?",

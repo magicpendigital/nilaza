@@ -2593,6 +2593,8 @@ export function buildTarotReadingResult(
   question: string,
   selected: DrawnTarotCard[],
   interpretation: { summary: string; reflection: string; provenance?: AnswerProvenance; sections?: unknown; promptVersionId?: string; moderationStatus?: "passed" | "blocked" | "fallback";
+    /** A reopened saved reading that recorded no moderation status (shown with a neutral source line). */
+    statusMissing?: boolean;
     drawId?: string; replayed?: boolean; nextDrawAt?: string; clarifier?: TarotClarifier; cardInterpretations?: Array<{ vi: string; en: string }> },
   language: Language = "vi"
 ) {
@@ -2648,6 +2650,7 @@ export function buildTarotReadingResult(
     provenance: parseAnswerProvenance(interpretation.provenance, { feature: "tarot_reading", locale: provenanceLocale }),
     promptVersionId: interpretation.promptVersionId,
     moderationStatus: interpretation.moderationStatus ?? "fallback",
+    statusMissing: interpretation.statusMissing === true,
     createdAt: new Date().toISOString()
   };
 }
@@ -5048,7 +5051,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       sections: snapshot.sections,
       provenance: parseAnswerProvenance(snapshot.provenance),
       promptVersionId: snapshot.promptVersionId,
-      moderationStatus: snapshot.moderationStatus ?? "fallback"
+      moderationStatus: snapshot.moderationStatus ?? "fallback",
+      statusMissing: !snapshot.moderationStatus
     }, snapshot.language ?? language);
     const nextReading: ReturnType<typeof drawReading> = {
       ...restoredReading,
@@ -8680,6 +8684,7 @@ export function TarotFlow({
               .filter((section) => section.body)}
             reflection={reading.reflection}
             reflectionIsAi={tarotResultSource(reading.moderationStatus) === "ai"}
+            reflectionSourceUnknown={reading.statusMissing === true}
             freeBlocks={composeFreeBlocks({ cards: reading.selected, positions: reading.selected.map((card) => card.spread), topic: reading.topic ?? tarotTopic, language })}
             freeNote={tarotNote.state ? (
               <TarotFreeNote

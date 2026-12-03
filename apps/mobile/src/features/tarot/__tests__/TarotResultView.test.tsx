@@ -61,8 +61,9 @@ test("the three free blocks come after the personal note and before the paid par
   expect(screen.getByText("Trọng lượng")).toBeTruthy();
   expect(screen.getByText("2 lá xuôi, 1 lá ngược.")).toBeTruthy();
   expect(screen.getByText("Viết nháp một tin nhắn, chưa gửi.")).toBeTruthy();
-  expect(screen.getByText("Soạn sẵn theo nhóm lá của trải bài này.")).toBeTruthy();
-  expect(screen.getByText("Câu hỏi soạn sẵn, không dùng AI.")).toBeTruthy();
+  expect(screen.getByText("Soạn sẵn theo chủ đề và năng lượng nổi bật của trải bài này.")).toBeTruthy();
+  expect(screen.getByText("Ghép theo quy tắc từ bộ, chiều lá và nguyên tố truyền thống của các lá. Không dùng AI.")).toBeTruthy();
+  expect(screen.getByText("Câu hỏi soạn sẵn, không do AI viết riêng cho bạn.")).toBeTruthy();
   fireEvent.press(screen.getByRole("button", { name: "Viết vào Nhật ký" }));
   expect(onWriteJournal).toHaveBeenCalledWith("Điều gì khiến mình ngại nhắn trước?");
 });
@@ -76,6 +77,17 @@ test("an AI-written reflection is kept and labelled as AI, and a single card hid
   expect(screen.getByText("“Câu hỏi do AI viết?”")).toBeTruthy();
   expect(screen.getByText(/AI viết riêng cho câu hỏi này/)).toBeTruthy();
   expect(screen.getAllByText("Miễn phí")).toHaveLength(2);
+});
+
+test("a reopened saved reading with no recorded status does not claim the question was not written by AI", () => {
+  const screen = render(
+    <TarotResultView language="vi" question="" cards={[card("The Star", "Thông điệp", "Ngôi Sao", "Đoạn AI")]} summary="Một câu ngắn." sourceLabel="" extraSections={[]}
+      reflection="Điều gì còn đọng lại?" reflectionSourceUnknown freeBlocks={{ ...freeBlocks, pairing: null }} />
+  );
+  expect(screen.getByText("“Điều gì còn đọng lại?”")).toBeTruthy();
+  expect(screen.queryByText(/không do AI/)).toBeNull();
+  expect(screen.queryByText(/không dùng AI/)).toBeNull();
+  expect(screen.getByText("Gợi ý để soi chiếu, không phải lời phán.")).toBeTruthy();
 });
 
 test("every action in the free blocks is at least 48 points tall and the English copy is complete", () => {
