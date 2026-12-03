@@ -6,10 +6,24 @@
     "owner-approved": "The Owner approved this prototype for coding; approvedOn and approvalNote say when and where.",
     "superseded": "Replaced by a newer entry; do not code from it."
   },
+  "lifecycle": {
+    "rule": "Owner 03/12/2026: the main pages of a design canvas hold only the approved, latest screens. A board replaced by a newer approved one moves, with its id kept, to the canvas page 'Lưu trữ' and is tagged lifecycle archived with supersededBy in docs/design/SCREEN_CONTRACTS.json. Only the Owner decides an archive when the old board has points the new one lacks (analysis first). Every canvas change (new page, archive, approval) is followed in the same PR by this registry and the screen contract.",
+    "values": {
+      "current": "Approved or in-design latest screen; code is compared with it.",
+      "reference": "Kept for context (logic, content, history); not a screen to build from.",
+      "archived": "Replaced by a newer approved screen; shown only on the Lưu trữ page."
+    }
+  },
   "designSystem": {
-    "url": null,
-    "status": "missing",
-    "note": "The Nilaza Design System artifact is created in batch L1 of docs/proposals/CONTENT_UX_QUALITY_PLAN_2026-11-29.vi.md from apps/mobile/src/theme.ts and docs/BRAND_GUIDELINES.md."
+    "url": "https://claude.ai/artifact/7Y2T8XXnCQ391J5C231Ccb",
+    "status": "owner-approved",
+    "approvedOn": "2026-12-03",
+    "approvalNote": "Owner 03/12/2026: every Nilaza design (app, website, future communications) must follow this Design System artifact; its dark and light themes are the single source for tokens, colours, radii and components. apps/mobile/src/theme.ts and docs/BRAND_GUIDELINES.md mirror it and must be brought in line with it (single palette, Owner decisions 03/12: teal-on-dark, amber and light pink folded into gold and rose, card radius 8).",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "note": "Read README and tokens.json of the artifact before any prototype. Dark stays the product default; the light theme is added alongside it."
   },
   "entries": [
     {
@@ -23,8 +37,34 @@
       ],
       "status": "draft",
       "approvedOn": null,
-      "approvalNote": "Existing reference recorded on 29/11/2026; Owner approval for the coming batches is not recorded here yet.",
+      "approvalNote": "Existing reference recorded on 29/11/2026; Owner approval for the coming batches is not recorded here yet. Whole-canvas entry stays draft on purpose: approvals are recorded per page (entries whose url ends in #page-<id>), so a page counts as approved only when its own entry says so.",
       "featurePlans": []
+    },
+    {
+      "id": "tarot-l1-2026-11-29",
+      "title": "Tarot L1 (29/11): kết quả, nghi thức rút bài, Lá bài hôm nay, chia sẻ, trạng thái (trang trên canvas Tarot & Chiêm tinh)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-tarot-l1-2026-11-29",
+      "screens": [
+        "Result, Ritual, Home and Today states, ShareSheet and SharePreview, States, Notes (boards tarot-l1-* in docs/design/SCREEN_CONTRACTS.json)"
+      ],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Page existed in docs/design/SCREEN_CONTRACTS.json (page tarot-l1-2026-11-29) but had no registry entry until 03/12/2026. Owner approval for coding this page is not recorded here: Owner to confirm before R1/R2 start. Several Owner answers of 29/11 (share inside the ⋯ menu, ritual questions) are written in docs/design/reviews/design-vs-code-2026-11-29.vi.md.",
+      "featurePlans": []
+    },
+    {
+      "id": "lo0-thumbnail-2026-12-03",
+      "title": "Lô 0 · Thumbnail Trang chủ (03/12): trước/sau, phương án A1 vs A2, dải 360 ở chữ 100% và 150% (trang trên canvas Tarot & Chiêm tinh)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-lo0-thumbnail-2026-12-03",
+      "screens": [
+        "Home rail 'Dành cho bạn': thumbnail khung 3:2, ảnh dọc; thẻ linh hoạt (5 biến thể, hàng trộn, trạng thái) (boards lo0-* in docs/design/SCREEN_CONTRACTS.json)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-03",
+      "approvalNote": "Owner 03/12/2026 in session: \"Duyệt, làm A1 trước\" (after boards of canvas versions 1796286344-ad14 and 1796288220-510d). Approved for coding NOW: A1 only (rail image frame 3:2, contain, surfaceLowest). Approved as a DIRECTION only, not for code: the flexible card (boards lo0-Flex-*); it needs the panel findings F4-F10 in docs/customer-reviews/home-thumbnail-a1-2026-12-03.md, a content review and its own feature plan before coding. Zodiac tile and A2 not approved.",
+      "featurePlans": [
+        "docs/feature-plans/home-thumbnail-a1-2026-12-03.json"
+      ]
     },
     {
       "id": "ui-ux-screen-review-2026-11-22",
