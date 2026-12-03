@@ -36,7 +36,7 @@ Người nhận: Owner · Trạng thái: **Owner đồng ý đề xuất 03/12/2
 ### 3.1 Hai khung, một ví
 
 - **Khung tháng (bể) tính từ ngày mua:** mỗi chu kỳ gói cấp một bể Nil. Chu kỳ chạy **từ ngày mua đến đúng ngày đó của tháng sau** (mua 12/01 thì làm mới 12/02, rồi 12/03). Không dồn sang chu kỳ sau lúc ra mắt (Admin có công tắc dồn tối đa X% để bật sau nếu cần).
-- **Đặt lại lúc nào trong ngày (Owner cho hai cách, tôi chọn cách 1):**
+- **Đặt lại lúc nào trong ngày (Owner chốt cách 1 ngày 03/12/2026; cách 2 chỉ là dự phòng khi thiếu mốc giờ của cửa hàng):**
   1. **Đúng thời điểm kết thúc của cửa hàng.** Google Play và RevenueCat đều gửi mốc giờ bắt đầu và hết hạn của kỳ (✅ có trong dữ liệu webhook); ta lưu mốc đó và đặt lại đúng lúc kỳ mới bắt đầu. Khớp với ngày gia hạn người dùng thấy trong Play, không có kẽ hở và không cần tính tỉ lệ.
   2. **Đặt lại 0:00 GMT của ngày kế tiếp** (dự phòng khi không có mốc giờ, hoặc nếu muốn đơn giản). Người dùng có thể được thêm tối đa một ngày.
   - Người dùng **chỉ thấy ngày**: "Nil làm mới ngày 12/02", không ghi giờ.
@@ -133,7 +133,7 @@ Free hết Nil: vẫn xem lại bài đã lưu, đọc kho kiến thức, Nhật
 2. **Giá một lá** (đề xuất 0,2 Nil) và **số lá làm rõ theo loại trải bài** (đề xuất 1 hoặc 2).
 3. **Bể và trần ngày của Free** (ví dụ 20 Nil, 2 Nil/ngày) và **trần ngày Premium** (đề xuất 15%).
 4. ~~Cấp theo tỉ lệ khi mua giữa tháng~~ **Đã giải quyết:** chu kỳ tính từ ngày mua nên không cần tính tỉ lệ.
-5. ~~Giờ hiển thị~~ **Đã giải quyết:** chu kỳ chỉ hiện ngày; câu trần ngày nói "7:00 sáng mai" kèm "(0:00 GMT)" nhỏ. *Còn một câu nhỏ:* chọn cách 1 (đúng mốc giờ của cửa hàng) hay cách 2 (0:00 GMT ngày kế tiếp)?
+5. ~~Giờ hiển thị~~ **Đã giải quyết:** chu kỳ chỉ hiện ngày; câu trần ngày nói "7:00 sáng mai" kèm "(0:00 GMT)" nhỏ. **Owner chốt cách 1** (đúng mốc giờ của cửa hàng); cách 2 chỉ dùng khi không có mốc giờ.
 6. **Trần ngày làm dư người dùng Premium bực** nếu gặp khi đang dùng dở: cần đo (mục tiêu 10–25% người trả tiền chạm trần trước hết kỳ).
 7. **Pháp lý/Play:** mô tả rõ quyền lợi và chu kỳ trong màn mua; "Nil" không có giá trị tiền, không hoàn, không dồn kỳ (đã khớp thực tế hai hãng).
 
