@@ -10,7 +10,7 @@ const featuresHref = onLanding ? "#features" : `/${locale}#features`;
 const featuresLabel = vi ? "Xem các tính năng" : "See the features";
 const cta = vi ? "Đăng ký trước ra mắt" : "Join the waitlist";
 ---
-{enabled ? <form class="waitlist" data-waitlist data-endpoint={endpoint} data-locale={locale} data-turnstile-key={siteKey} aria-label={cta} novalidate>
+{enabled ? <form class="waitlist" data-waitlist data-endpoint={endpoint} data-locale={locale} data-turnstile-key={siteKey} aria-label={cta} method="post" novalidate>
   <div class="waitlist-fields" data-fields>
     <label class="field"><span>{vi ? "Email của bạn" : "Your email"}</span><input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="254" required placeholder="you@example.com" /></label>
     <p class="field-error" data-email-error hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><span>{vi ? "Email chưa đúng dạng. Ví dụ: ten@example.com" : "This email does not look right. Example: name@example.com"}</span></p>
@@ -24,7 +24,7 @@ const cta = vi ? "Đăng ký trước ra mắt" : "Join the waitlist";
   </div>
   <div class="form-status form-msg" role="status" aria-live="polite" data-kind="info">
     <span class="msg-icon" data-status-icon aria-hidden="true"></span>
-    <div><span data-status-text><strong>{vi ? "Đang chuẩn bị form, khoảng vài giây." : "Getting the form ready, a few seconds."}</strong> {vi ? "Bạn cứ điền email trước." : "You can type your email meanwhile."}</span><div class="form-progress" data-progress aria-hidden="true"><i></i></div><button class="button secondary compact" type="button" data-prep-retry hidden>{vi ? "Thử lại" : "Try again"}</button></div>
+    <div><span data-status-text><strong>{vi ? "Đang chuẩn bị biểu mẫu, mất vài giây." : "Getting the form ready, a few seconds."}</strong> {vi ? "Bạn cứ điền email trước." : "You can type your email meanwhile."}</span><div class="form-progress" data-progress aria-hidden="true"><i></i></div><button class="button secondary compact" type="button" data-prep-retry hidden>{vi ? "Thử lại" : "Try again"}</button></div>
   </div>
   <div class="form-alert form-msg" role="alert" data-alert hidden>
     <span class="msg-icon" data-alert-icon aria-hidden="true"></span>
@@ -32,7 +32,7 @@ const cta = vi ? "Đăng ký trước ra mắt" : "Join the waitlist";
   </div>
   <button class="button wide" type="submit" disabled>{cta}</button>
   <a class="privacy-link after-link" href={featuresHref} data-after hidden>{featuresLabel} →</a>
-  <p class="form-assurance" data-assurance>{vi ? "Đăng ký miễn phí · Không cần thanh toán · Chưa phải tài khoản ứng dụng · Ngày mời chưa được đảm bảo." : "Signup is free · No payment required · This does not create an app account · Invitation timing is not guaranteed."}</p>
+  <p class="form-assurance" data-assurance>{vi ? "Đăng ký miễn phí · Không cần thanh toán · Chưa phải tài khoản ứng dụng · Chưa đảm bảo thời điểm được mời." : "Signup is free · No payment required · This does not create an app account · Invitation timing is not guaranteed."}</p>
   {showPrice && <p class="form-price" data-price>{vi ? "Đăng ký trước là miễn phí. Trong ứng dụng có phần dùng miễn phí và gói Premium: 99.000 ₫ / tháng hoặc 799.000 ₫ / năm, thanh toán qua Google Play." : "Signing up is free. The app has a free part and a Premium plan: 99,000 ₫ / month or 799,000 ₫ / year, paid through Google Play."}</p>}
   <noscript><p>{vi ? "Bật JavaScript để gửi đăng ký an toàn." : "Enable JavaScript to submit your signup securely."}</p></noscript>
 </form> : <aside class="beta-notice"><p class="eyebrow">{vi ? "Đăng ký trước ra mắt" : "Prelaunch waitlist"}</p><h3>{vi ? "Kết nối đăng ký đang được hoàn thiện." : "Signup is being connected."}</h3><p>{vi ? "Nilaza chưa ra mắt công khai. Biểu mẫu hiện chưa sẵn sàng nhận email; bạn vui lòng quay lại sau." : "Nilaza has not launched publicly. The form is not ready to accept emails yet; please check back soon."}</p><a href={featuresHref}>{featuresLabel} →</a><p class="beta-more">{vi ? <>Cần hỏi thêm? Xem <a href={`/${locale}/privacy`}>Quyền riêng tư</a> hoặc <a href={`/${locale}/terms`}>Điều khoản</a> ở cuối trang.</> : <>More questions? See <a href={`/${locale}/privacy`}>Privacy</a> or <a href={`/${locale}/terms`}>Terms</a> at the bottom of the page.</>}</p></aside>}
@@ -90,7 +90,7 @@ const cta = vi ? "Đăng ký trước ra mắt" : "Join the waitlist";
     const vi = form.dataset.locale === "vi";
     const submitLabel = button.textContent ?? "";
     const retryLabel = vi ? "Thử lại" : "Try again";
-    const notSignedUp = vi ? "Bạn chưa được đăng ký." : "You are not signed up yet.";
+    const notSignedUp = vi ? "Đăng ký của bạn chưa được ghi nhận." : "You are not signed up yet.";
     const kept = vi ? " Email bạn điền vẫn còn trong ô phía trên." : " The email you entered is still in the field above.";
     let token = ""; let widget: string | null = null;
     let phase: "preparing" | "ready" | "sending" | "done" = "preparing";
@@ -106,8 +106,8 @@ const cta = vi ? "Đăng ký trước ra mắt" : "Join the waitlist";
     const hideAlert = () => { alert.hidden = true; alertText.replaceChildren(); errorShown = false; };
     const clearFieldErrors = () => { emailError.hidden = true; email.removeAttribute("aria-invalid"); email.removeAttribute("aria-describedby"); consent.removeAttribute("aria-invalid"); };
     const showPreparing = () => {
-      if (queued) showStatus("info", "clock", vi ? "Đang chuẩn bị form, khoảng vài giây." : "Getting the form ready, a few seconds.", vi ? "Bạn không cần bấm lại." : "No need to press again.", { bar: true });
-      else showStatus("info", "clock", vi ? "Đang chuẩn bị form, khoảng vài giây." : "Getting the form ready, a few seconds.", vi ? "Bạn cứ điền email trước." : "You can type your email meanwhile.", { bar: true });
+      if (queued) showStatus("info", "clock", vi ? "Đang chuẩn bị biểu mẫu, mất vài giây." : "Getting the form ready, a few seconds.", vi ? "Bạn không cần bấm lại." : "No need to press again.", { bar: true });
+      else showStatus("info", "clock", vi ? "Đang chuẩn bị biểu mẫu, mất vài giây." : "Getting the form ready, a few seconds.", vi ? "Bạn cứ điền email trước." : "You can type your email meanwhile.", { bar: true });
     };
     const showFailure = (kind: Failure) => {
       hideStatus(); errorShown = true;
@@ -115,7 +115,7 @@ const cta = vi ? "Đăng ký trước ra mắt" : "Join the waitlist";
       if (kind === "invalid") write(alertText, "", vi ? "Kiểm tra email và sự đồng ý nhận tin rồi thử lại." : "Check your email and consent, then try again.");
       else if (kind === "rate_limited") write(alertText, notSignedUp, (vi ? "Đang có quá nhiều lượt đăng ký từ cùng một mạng, ví dụ Wi-Fi dùng chung. Vui lòng thử lại sau khoảng một giờ." : "There are too many signups from the same network right now, for example shared Wi-Fi. Please try again in about an hour.") + kept);
       else if (kind === "challenge") write(alertText, notSignedUp, (vi ? "Bước kiểm tra chống spam chưa xong. Kiểm tra kết nối rồi bấm Thử lại." : "The anti-spam check did not finish. Check your connection, then press Try again.") + kept);
-      else if (kind === "offline") write(alertText, notSignedUp, (vi ? "Máy đang không có kết nối mạng. Kết nối lại rồi bấm Thử lại." : "This device has no network connection. Reconnect, then press Try again.") + kept);
+      else if (kind === "offline") write(alertText, notSignedUp, (vi ? "Thiết bị của bạn đang không có kết nối mạng. Kết nối lại rồi bấm Thử lại." : "This device has no network connection. Reconnect, then press Try again.") + kept);
       else write(alertText, notSignedUp, (vi ? "Hệ thống đang gặp lỗi, không phải do bạn. Bấm Thử lại hoặc quay lại sau." : "Our system hit an error; it is not your fault. Press Try again or come back later.") + kept);
       alert.hidden = false;
       setButton(kind === "invalid" || kind === "rate_limited" ? submitLabel : retryLabel, false);
@@ -130,7 +130,7 @@ const cta = vi ? "Đăng ký trước ra mắt" : "Join the waitlist";
       if (!silent) showPreparing();
       slowTimer = window.setTimeout(() => {
         if (phase !== "preparing" || errorShown) return;
-        showStatus("info", "clock", vi ? "Lâu hơn thường lệ." : "Taking longer than usual.", vi ? "Bạn có thể chờ thêm hoặc bấm Thử lại." : "You can keep waiting or press Try again.", { bar: true, retry: true });
+        showStatus("info", "clock", vi ? "Lâu hơn bình thường." : "Taking longer than usual.", vi ? "Bạn có thể chờ thêm hoặc bấm Thử lại." : "You can keep waiting or press Try again.", { bar: true, retry: true });
       }, 10000);
       failTimer = window.setTimeout(() => { if (phase === "preparing") preparationFailed(); }, 30000);
     };
@@ -189,7 +189,7 @@ const cta = vi ? "Đăng ký trước ra mắt" : "Join the waitlist";
       }
       hideAlert();
       if (navigator.onLine === false) { showFailure("offline"); return; }
-      if (!token) { queued = true; setButton(vi ? "Sẽ gửi ngay khi form sẵn sàng…" : "Will send as soon as the form is ready…", true); showPreparing(); return; }
+      if (!token) { queued = true; setButton(vi ? "Sẽ gửi ngay khi biểu mẫu sẵn sàng…" : "Will send as soon as the form is ready…", true); showPreparing(); return; }
       void send();
     });
     email.addEventListener("input", () => { if (!emailError.hidden) clearFieldErrors(); });

@@ -21,7 +21,7 @@ const featureArt = {
   oracle: { file: "oracle", link: { vi: "Xem Oracle", en: "See Oracle" }, alt: { vi: "Hình minh họa: vầng trăng, một ngôi sao và các vòng quỹ đạo", en: "Illustration: a moon, a star and orbit rings" } },
   "ai-council": { file: "guides-council", link: { vi: "Xem Người dẫn đường AI", en: "See AI Guides" }, alt: { vi: "Hình minh họa: hai ngọn nến đối diện nhau dưới ba ngôi sao", en: "Illustration: two candles facing each other under three stars" } },
   tarot: { file: "tarot", link: { vi: "Xem Tarot", en: "See Tarot" }, alt: { vi: "Hình minh họa: ba lá bài xòe ra dưới vầng trăng khuyết", en: "Illustration: three cards fanned out under a crescent moon" } },
-  journal: { file: "journal", link: { vi: "Xem Nhật ký", en: "See Journal" }, alt: { vi: "Hình minh họa: quyển sổ mở, cây bút lông và vầng trăng khuyết", en: "Illustration: an open notebook, a quill and a crescent moon" } },
+  journal: { file: "journal", link: { vi: "Xem Nhật ký", en: "See Journal" }, alt: { vi: "Hình minh họa: quyển sổ mở, cây bút lông chim và vầng trăng khuyết", en: "Illustration: an open notebook, a quill and a crescent moon" } },
   astrology: { file: null, link: { vi: "Xem Chiêm tinh cá nhân", en: "See Personal astrology" }, alt: { vi: "Ảnh màn hình ứng dụng Nilaza: mục Chiêm tinh", en: "Nilaza app screenshot: the Astrology section (Vietnamese interface)" } }
 } as const;
 const vi = locale === "vi";
@@ -61,7 +61,7 @@ const description = vi ? "Khám phá bản thân qua Nilaza Oracle, người d�
     <div class="shell intention-grid">
       <div><p class="eyebrow">{vi ? "Bắt đầu từ điều đang thật sự xảy ra" : "Start with what is actually happening"}</p><h2 class="section-title">{vi ? "Hôm nay, bạn cần điều gì?" : "What do you need today?"}</h2><p class="section-lead">{vi ? "Nilaza không ép mọi câu hỏi vào một câu trả lời. Bạn chọn nhịp, giọng và người đồng hành phù hợp với khoảnh khắc." : "Nilaza does not force every question into one answer. You choose the pace, voice, and companion that fits the moment."}</p></div>
       <div class="oracle-demo" data-oracle-demo>
-        <p class="demo-note">{vi ? "Ví dụ tương tác · Nội dung soạn sẵn, không gửi yêu cầu AI" : "Interactive example · Prewritten content, no AI request"}</p>
+        <p class="demo-note">{vi ? "Ví dụ tương tác · Nội dung soạn sẵn, không gửi gì đến AI" : "Interactive example · Prewritten content, no AI request"}</p>
         <div class="demo-tabs" role="group" aria-label={vi ? "Chọn tình huống minh họa" : "Choose an example situation"}>
           {moments.map((item, index) => <button class:list={["demo-tab", { active: index === 0 }]} data-index={index} aria-pressed={index === 0} type="button">{item.label}</button>)}
         </div>
@@ -75,7 +75,7 @@ const description = vi ? "Khám phá bản thân qua Nilaza Oracle, người d�
   </section>
 
   <section class="section" id="features">
-    <div class="shell"><p class="eyebrow">{vi ? "Một hệ sinh thái chiêm nghiệm" : "A reflection ecosystem"}</p><h2 class="section-title">{vi ? "Năm cách để nhìn lại mình." : "Five ways to look back at yourself."}</h2>
+    <div class="shell"><p class="eyebrow">{vi ? "Năm cách chiêm nghiệm trong một ứng dụng" : "Five ways to reflect, in one app"}</p><h2 class="section-title">{vi ? "Năm cách để nhìn lại mình." : "Five ways to look inward."}</h2>
       <p class="shared-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>{vi ? "Năm tính năng dưới đây đã có trong bản thử nghiệm. Bản này chưa phát hành công khai." : "The five features below are in the beta build. This build is not publicly released."}</span></p>
       <div class="feature-list">
         {features.map((feature, index) => { const art = featureArt[feature.slug]; return <article class="feature-row" id={`feature-${feature.slug}`} data-language-anchor>
@@ -123,7 +123,7 @@ const description = vi ? "Khám phá bản thân qua Nilaza Oracle, người d�
   </section>
 
   <section class="section trust-section" id="principles">
-    <div class="shell trust-grid"><div><p class="eyebrow">{vi ? "Ranh giới tạo nên sự tin cậy" : "Boundaries create trust"}</p><h2 class="section-title">{vi ? "Huyền nhiệm, nhưng không mơ hồ về trách nhiệm." : "Mystical, never vague about responsibility."}</h2></div><div class="trust-points"><p>{vi ? "Nội dung tâm linh được trình bày như biểu tượng để tự chiêm nghiệm, không phải lời tiên đoán chắc chắn." : "Spiritual content is framed as symbolic reflection, never certain prediction."}</p><p>{vi ? "Nilaza không thay thế bác sĩ, luật sư, chuyên gia tài chính hay chuyên gia sức khỏe tâm thần." : "Nilaza does not replace medical, legal, financial, or mental-health professionals."}</p><p>{vi ? "Thông tin sinh là tùy chọn; thư viện thần thoại không yêu cầu hồ sơ sinh. Bản đồ cục bộ và dữ liệu đồng bộ có phạm vi khác nhau — hãy kiểm tra trạng thái trong ứng dụng." : "Birth information is optional; the mythology library needs no birth profile. Local charts and synced data have different scopes — check the status shown in your app."}</p><a href={`/${locale}/privacy`}>{vi ? "Quyền riêng tư & dữ liệu" : "Privacy & data"} ↗</a><br/><a href={`/${locale}/safety`}>{vi ? "Đọc nguyên tắc an toàn" : "Read our safety principles"} →</a></div></div>
+    <div class="shell trust-grid"><div><p class="eyebrow">{vi ? "Ranh giới tạo nên sự tin cậy" : "Boundaries create trust"}</p><h2 class="section-title">{vi ? "Huyền bí, nhưng không mơ hồ về trách nhiệm." : "Mystical, never vague about responsibility."}</h2></div><div class="trust-points"><p>{vi ? "Nội dung tâm linh được trình bày như biểu tượng để tự chiêm nghiệm, không phải lời tiên đoán chắc chắn." : "Spiritual content is framed as symbolic reflection, never certain prediction."}</p><p>{vi ? "Nilaza không thay thế bác sĩ, luật sư, chuyên gia tài chính hay chuyên gia sức khỏe tâm thần." : "Nilaza does not replace medical, legal, financial, or mental-health professionals."}</p><p>{vi ? "Thông tin sinh là tùy chọn; thư viện thần thoại không yêu cầu hồ sơ sinh. Bản đồ cục bộ và dữ liệu đồng bộ có phạm vi khác nhau — hãy kiểm tra trạng thái trong ứng dụng." : "Birth information is optional; the mythology library needs no birth profile. Local charts and synced data have different scopes — check the status shown in your app."}</p><a href={`/${locale}/privacy`}>{vi ? "Quyền riêng tư & dữ liệu" : "Privacy & data"} ↗</a><br/><a href={`/${locale}/safety`}>{vi ? "Đọc nguyên tắc an toàn" : "Read our safety principles"} →</a></div></div>
   </section>
 
   <section class="section paper waitlist-section" id="waitlist">

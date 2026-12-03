@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 1,
+ "taskId": "web1-followups-2026-12-03",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane A public website: WEB1 follow-ups after merge (no-JS form hardening, wording fixes from content review).",
+ "goal": "Close WEB1 cleanup: stop birth dates and emails from ever reaching the URL when a form is submitted before the script runs, and apply the mechanical wording fixes the three content reviewers raised; hold policy items for the Owner.",
+ "successCriteria": [
+  "The three forms (waitlist, compare, ShareLanding) declare method=\"post\", so a submit before the script loads sends nothing in the URL.",
+  "Only wording fixes that change no meaning or policy are applied; price line, 115 wording, iPhone line, council portraits and privacy text stay untouched and are listed as Owner decisions in docs/content-reviews/web1-copy-2026-12-03.json.",
+  "Web build, public-content validation, share-landing tests and design:contract-check pass."
+ ],
+ "writeScope": [
+  "apps/web/src/components/WaitlistForm.astro",
+  "apps/web/src/components/share/ShareLanding.astro",
+  "apps/web/src/pages/",
+  "apps/web/src/lib/site.ts",
+  "docs/content-reviews/web1-copy-2026-12-03.json",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Mobile app, Edge Functions (marketing-waitlist behaviour), SQL migrations and AI prompts",
+  "Cloudflare Pages deployment (needs a separate Owner approval)",
+  "Mobile and AI crisis path (\"115 only\"; separate Owner decision)",
+  "Face reading (not in this release)"
+ ],
+ "impact": {
+  "entryPoint": "Public home, compare invite page, share landing, waitlist form.",
+  "dataWrite": "None; forms still make no request without the script.",
+  "backendContract": "None; waitlist endpoint contract unchanged.",
+  "adminVisibility": "Not shown in Admin; no Admin field involved.",
+  "privacySafety": "Removes a path where a birth date could appear in the URL; no new data.",
+  "observability": "No new events; analytics wiring unchanged.",
+  "rollback": "Revert the PR and redeploy the previous Cloudflare Pages deployment.",
+  "surfacesUntouched": "Mobile, backend, AI, Admin, legal pages, safety page."
+ },
+ "canonicalContracts": [
+  "docs/content-reviews/web1-copy-2026-12-03.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "PLAN.md",
+   "sha256": "ff61788f7a17d22c2f8786d627cb3f697fe641cf7331d0d2065b1b48458ed46f",
+   "reason": "Reviewed before editing: file changed by this lot."
+  },
+  {
+   "path": "apps/web/src/components/WaitlistForm.astro",
+   "sha256": "0061dca50764acb3f722168f2cb6524b0294ee521a32e8283190b9acf1acba16",
+   "reason": "Reviewed before editing: file changed by this lot."
+  },
+  {
+   "path": "apps/web/src/components/share/ShareLanding.astro",
+   "sha256": "b6d6000123135c95025ad09b3c805208988f3c72491d702a9b4a7955a085b592",
+   "reason": "Reviewed before editing: file changed by this lot."
+  },
+  {
+   "path": "apps/web/src/lib/site.ts",
+   "sha256": "91d3b1a685df9a59b96c9d9897dac8eac616b3d66fa6bb64619e805b869afe37",
+   "reason": "Reviewed before editing: file changed by this lot."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record written before any code; design gate, customer panel and Owner approval recorded first."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Impact review, UX analysis, prototype on the Tarot & Astrology canvas, panel and Owner approval 03/12/2026 recorded in the registry entry web1-2026-12-03."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Five synthetic personas run on the prototype; record docs/customer-reviews/web1-2026-12-03.md; rerun planned on the build."
+  },
+  {
+   "name": "nilaza-brand-experience",
+   "decision": "verified-current",
+   "evidence": "Uses existing Nilaza tokens; illustrations follow the palette and are labelled."
+  },
+  {
+   "name": "nilaza-content-review",
+   "decision": "verified-current",
+   "evidence": "New copy (hero, form wording, Safety option B, compare invite, English parity) must pass independent Safety and Language reviewers before merge; not yet run."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": true,
+  "evidence": "Lock-screen emergency behaviour checked 03/12/2026 on Apple support page HT209053: the Emergency button on the passcode screen opens a dialler, so the copy says \"call without unlocking\" and never \"without remembering the number\"; Android behaviour varies by maker and is unverified."
+ },
+ "externalSourceReview": [
+  {
+   "url": "https://support.apple.com/en-afri/HT209053",
+   "reason": "Emergency button on the iPhone passcode screen opens a dialler; Emergency SOS is the automatic path.",
+   "checkedAt": "2026-12-03"
+  }
+ ],
+ "securityReview": {
+  "authzRls": "Not applicable.",
+  "sensitiveData": "No personal data.",
+  "secretsLogging": "No secret read or set.",
+  "externalInput": "Form input behaviour unchanged; only messages change.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "No migration, deploy or release in this lot; the live website changes only after a separate Owner-approved wrangler deploy with both PUBLIC_* variables.",
+  "stopCondition": "Stop if the lot needs a path outside writeScope.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   "PLAN.md",
+   "apps/web/src/components/WaitlistForm.astro",
+   "apps/web/src/components/share/ShareLanding.astro",
+   "apps/web/src/lib/site.ts",
+   "apps/web/src/pages/[locale]/compare/index.astro",
+   "apps/web/src/pages/[locale]/index.astro",
+   "docs/content-reviews/web1-copy-2026-12-03.json"
+  ],
+  "note": "Edited in the short-lived worktree before this record was written; the record was then written and preflight run."
+ },
+ "validationCommands": [
+  "npm run design:contract-check",
+  "npm run validate:public-content",
+  "npm --prefix apps/web run build",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Mở /vi và /vi/compare, kiểm các câu chữ đã đổi; tắt JavaScript rồi thử bấm gửi form, địa chỉ trang không được có email hay ngày sinh.",
+ "residualRisk": "Wording fixes were not re-reviewed by a second reviewer round. Items in the content-review record marked held are Owner decisions. Not tested on a real phone.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "Follow-up to WEB1 (PR 140). Content reviewers: language, safety, sources (03/12/2026).",
+ "designReview": {
+  "exempt": true,
+  "exemptReason": "Wording changes and a form method attribute only; no layout, component or flow change."
+ },
+ "customerReview": {
+  "personas": [
+   "gen_z_discovery_customer_qa_agent",
+   "emotional_reflection_customer_qa_agent",
+   "wisdom_mentor_customer_qa_agent",
+   "social_sharer_customer_qa_agent",
+   "premium_buyer_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/web1-2026-12-03.md",
+  "purchasePsychology": "Value (Tarot, astrology, AI guide) comes before the signup ask. Signup is free; the price line states the Premium prices plainly and says a free part remains; no countdown, scarcity or fake discount.",
+  "shareMotivation": "The invite to compare Sun signs with a friend; the link carries only the Sun sign, never a birth date, so the second person is not exposed."
+ }
+}

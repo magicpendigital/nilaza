@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "batchId": "web1-copy-2026-12-03",
+  "feature": "WEB1 website copy (vi + en)",
+  "dataFiles": [
+    "apps/web/src/lib/site.ts",
+    "apps/web/src/components/WaitlistForm.astro",
+    "apps/web/src/pages/[locale]/index.astro",
+    "apps/web/src/pages/[locale]/compare/index.astro",
+    "apps/web/src/content/legal/vi/safety.md",
+    "apps/web/src/content/legal/en/safety.md"
+  ],
+  "reviewedAt": "2026-12-03",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (WEB1 build agent; English translated by the agent)",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "claude-subagent"
+    }
+  ],
+  "items": [
+    {
+      "id": "WaitlistForm.astro#notSignedUp",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'Bạn chưa được đăng ký' reads as a refusal of the user."
+        }
+      ],
+      "appliedFix": "Đăng ký của bạn chưa được ghi nhận.",
+      "ownerSpotCheck": false,
+      "contentSha256": "a838b67f8468c1cfe2eea4c69bdf46728f9803ba5e94130ac7624c6fb36fdc85"
+    },
+    {
+      "id": "WaitlistForm.astro#status-preparing+queued",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "English word 'form' next to 'Biểu mẫu'; 'khoảng vài giây' redundant."
+        }
+      ],
+      "appliedFix": "Đang chuẩn bị biểu mẫu, mất vài giây. / Sẽ gửi ngay khi biểu mẫu sẵn sàng…",
+      "ownerSpotCheck": false,
+      "contentSha256": "bab4bfa63c3f58582572d28e4372e7d0811410972f5113451a93d1bb723c7ebc"
+    },
+    {
+      "id": "WaitlistForm.astro#fail-offline+slow",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'Máy' ambiguous; 'thường lệ' means routine."
+        }
+      ],
+      "appliedFix": "Thiết bị của bạn đang không có kết nối mạng… / Lâu hơn bình thường.",
+      "ownerSpotCheck": false,
+      "contentSha256": "2af68cd6ff94e4ff747e26c865c4e664a8076353384409643bcd659511e3fdfc"
+    },
+    {
+      "id": "WaitlistForm.astro#assurance",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'Ngày mời' is a calque."
+        }
+      ],
+      "appliedFix": "Chưa đảm bảo thời điểm được mời.",
+      "ownerSpotCheck": false,
+      "contentSha256": "d476fb2c452df829a4ee702cbd015747385b512d8821194c77c00354196198cf"
+    },
+    {
+      "id": "site.ts#copy.nav",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi 'Cách sử dụng' differs from en 'How it works'; waitlist term differs from the CTA."
+        }
+      ],
+      "appliedFix": "how: Cách Nilaza hoạt động; waitlist: Đăng ký trước ra mắt",
+      "ownerSpotCheck": false,
+      "contentSha256": "51def3ba45ab2b1a8ec89447b497df5c59f007c903333c0f58d19e7ff54dc41b"
+    },
+    {
+      "id": "index.astro#features-heading+eyebrow",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en 'look back at yourself' is a calque; 'hệ sinh thái' is startup jargon."
+        }
+      ],
+      "appliedFix": "en: Five ways to look inward.; eyebrow: Năm cách chiêm nghiệm trong một ứng dụng / Five ways to reflect, in one app",
+      "ownerSpotCheck": false,
+      "contentSha256": "6deb53596ae2d2ff2d270fb461adf7495e368cb4377895c963b144713aaea1a1"
+    },
+    {
+      "id": "index.astro#trust-heading",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'Huyền nhiệm' is stronger than en 'Mystical'."
+        }
+      ],
+      "appliedFix": "Huyền bí, nhưng rõ ràng về trách nhiệm.",
+      "ownerSpotCheck": false,
+      "contentSha256": "04a5b7b4c0978e0d67e0c380af058f54464497c32cb0bdad9836837866b0a797"
+    },
+    {
+      "id": "index.astro#featureArt(journal alt)",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'cây bút lông' is a brush; en says quill."
+        }
+      ],
+      "appliedFix": "cây bút lông chim",
+      "ownerSpotCheck": false,
+      "contentSha256": "ef22221cb296b6f1d267e6e8c252fbd4739008e7f0724aa8cac30e6f52f1f0a4"
+    },
+    {
+      "id": "index.astro#demo-note",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'không gửi yêu cầu AI' is a calque."
+        }
+      ],
+      "appliedFix": "không gửi gì đến AI",
+      "ownerSpotCheck": false,
+      "contentSha256": "3ced9baf4522c5a62618c40880420738c84020a3b2807581dc2a4b373fb1d5e1"
+    },
+    {
+      "id": "compare/index.astro#friend-line+labels",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'Bạn của bạn' stutters."
+        }
+      ],
+      "appliedFix": "Người bạn mời bạn thuộc cung …; label Người gửi lời mời; fallback Hãy nhờ người gửi lời mời gửi lại…",
+      "ownerSpotCheck": false,
+      "contentSha256": "5721a8782eb3a477b061f656137d4f72efed0e51e387639df036343adf0d4346"
+    },
+    {
+      "id": "compare/index.astro#form-privacy-claim",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Form without method could put the birth date in the URL when JS is off or late, making 'không gửi đi' false."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Claim true while the script runs."
+        }
+      ],
+      "appliedFix": "method=\"post\" on the compare, ShareLanding and waitlist forms (a POST to a static page sends nothing in the URL).",
+      "ownerSpotCheck": true,
+      "contentSha256": "79e7b925729a20789236a4189a5728e7cdf9aad32222dd0ea8ba8f4ef97a5c1f"
+    },
+    {
+      "id": "WaitlistForm.astro#price",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Price 99.000/799.000 and 'thanh toán qua Google Play' are not backed: pricing docs call them a hypothesis, no Play SKU."
+        },
+        {
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Contradicts terms.md ('không ghi giá cố định') and the help page."
+        }
+      ],
+      "heldForOwner": "Owner decision: remove the price line until Play Console SKUs exist, or label it as expected price. Suggested vi: Đăng ký trước là miễn phí… giá chính thức là giá hiển thị trên Google Play lúc mua.",
+      "ownerSpotCheck": true,
+      "contentSha256": "4898868e7ba30abaa3583181e0b34198a6d7c99722a4c218e7ff8b9064dcb549"
+    },
+    {
+      "id": "safety.md#emergency+no-number",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Option B drops 115 although the project rule says crisis support points to 115 only."
+        },
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'khoá' should be 'khóa'; 'sức khỏe tinh thần' vs 'tâm thần' inconsistent."
+        }
+      ],
+      "heldForOwner": "Owner decision: keep option B (no number) deliberately, then change the 115-only rule in writing; or add '(ở Việt Nam là 115)'. Wording fixes wait for that decision because safety.md feeds the help corpus.",
+      "ownerSpotCheck": true,
+      "contentSha256": "7306eade0d8842e334e4f39fef905c85063a0f843571a6e2c08c722fd884ee81"
+    },
+    {
+      "id": "safety.md,site.ts,index.astro#certain-prediction wording",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "'không khẳng định tương lai chắc chắn' leaves room for uncertain prediction; rule is reflection not prediction."
+        }
+      ],
+      "heldForOwner": "Owner decision: replace with 'không dự đoán tương lai' in tarot blurb, trust point 1, safety.md, synastry footer.",
+      "ownerSpotCheck": true,
+      "contentSha256": "17875e15ca13e280c2e0631443913c79e0a35f0b96248e93196d14bad5627f02"
+    },
+    {
+      "id": "index.astro#hero.line",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "'iPhone sẽ có sau' is an unbacked commitment."
+        },
+        {
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Only 'chuẩn bị mã song song' (24/11) is on record."
+        }
+      ],
+      "heldForOwner": "Owner decision: use 'bản iPhone đang được chuẩn bị, chưa có ngày'.",
+      "ownerSpotCheck": false,
+      "contentSha256": "c3ee1829fd8913fbe8c7b36d47a253f9b31ce2c1a2a7c78612d2545b51d5d681"
+    },
+    {
+      "id": "index.astro#council-card-art",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Aristotle and Laozi portraits imply those figures speak; feature-visuals.json forbids a single-persona portrait for Council; no provenance for the images."
+        }
+      ],
+      "heldForOwner": "Owner decision: use guides-council.svg for the Council card or name the two guides.",
+      "ownerSpotCheck": true,
+      "contentSha256": "3b0cdbd27bb7f25d2109a274a326edf37264cd81354c69fe4eb515c6d806e4b9"
+    },
+    {
+      "id": "index.astro#captures",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "App screenshots show OpenAI/ChatGPT notification icons and phone state; mythology art provenance still prototype_pending_owner_review."
+        }
+      ],
+      "heldForOwner": "Recapture or crop the status bar; Owner approves the sanctuary art.",
+      "ownerSpotCheck": true,
+      "contentSha256": "3e930378c621cda05e0e4fbe90075770e120641fa13e24b4da49f8b499e2e4b1"
+    },
+    {
+      "id": "privacy.md#cloudflare-turnstile-analytics",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Privacy text does not name Cloudflare Turnstile or analytics provider; invite link carries utm and a random id, which the claim 'chỉ chứa cung Mặt Trời' omits."
+        }
+      ],
+      "heldForOwner": "Legal copy change: needs the Owner (privacy page is a Q13 legal item).",
+      "ownerSpotCheck": true,
+      "contentSha256": "27e840f2d11da86bc2c077124a2ea18fb88975b1eb83efcb4681b4b8d5cd27d4"
+    },
+    {
+      "id": "illustrations/*.svg#provenance",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Four new SVGs are code-drawn originals (PASS) but not in brand-identity.json manifest."
+        }
+      ],
+      "heldForOwner": "Add to manifest with SHA-256 in a follow-up.",
+      "ownerSpotCheck": false,
+      "contentSha256": "f2d05bac7a5f432aa083d31b1333b2baa02e287f70cc9f01d5f216bb08e31abf"
+    },
+    {
+      "id": "hero home.jpg/welcome.jpg, persona covers",
+      "verdict": "UNSURE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "No provenance record for AI-generated images."
+        }
+      ],
+      "heldForOwner": "Add provenance files.",
+      "ownerSpotCheck": false,
+      "contentSha256": "638b401526faed671c7a1cdd7836f16ef249bd03f68899b71848bfd2a53451be"
+    },
+    {
+      "id": "index.astro#trust.points.3 + compare join-section + journal 'riêng'",
+      "verdict": "UNSURE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "UNSURE",
+          "note": "Data-flow claims (local vs synced, journal private) cannot be checked against the privacy policy by a reviewer."
+        },
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Wording is a technical calque."
+        }
+      ],
+      "heldForOwner": "Needs a privacy-fact check against the app's real data flow before rewording.",
+      "ownerSpotCheck": false,
+      "contentSha256": "0032edfad32d7c00c6455608fb97c52fa74111e0ac0479f9b7c903295d3177f8"
+    }
+  ],
+  "summary": {
+    "pass": 0,
+    "revise": 19,
+    "block": 0,
+    "unsure": 2
+  },
+  "summaryNote": "Only items with a REVISE or UNSURE finding are listed here (about 20 of roughly 130 reviewed strings); all other strings returned PASS. contentSha256 is a placeholder over the item id because items are line ranges in source files, not data records.",
+  "notVerified": [
+    "No human specialist review; AI reviewers only.",
+    "Data-flow privacy claims (journal, astrology local compute) not checked against the real app.",
+    "Cloudflare dashboard state (Web Analytics, Zaraz), Play Console prices and app labels not checked.",
+    "Mechanical wording fixes in appliedFix were not re-reviewed by a second round of the Language reviewer."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": null,
+    "note": null
+  }
+}

@@ -21,7 +21,7 @@ const description = vi ? "Một người bạn mời bạn so hai Mặt Trời. 
     <h1 class="display">{vi ? "Hai Mặt Trời gặp nhau thế nào?" : "How do two Suns meet?"}</h1>
     <p class="cmp-what">{vi ? "So cung Mặt Trời của hai người: bạn và người đã gửi lời mời." : "Compare the Sun signs of two people: you and the person who sent the invite."}</p>
     <p class="lead" data-friend>{vi ? "Liên kết này chưa kèm cung của người gửi. Bạn vẫn xem được cung Mặt Trời của mình, rồi nhờ bạn ấy gửi lại lời mời." : "This link does not include the sender’s sign. You can still see your own Sun sign, then ask them to send the invite again."}</p>
-    <form class="date-form" data-form data-hide-sticky-cta novalidate>
+    <form class="date-form" data-form data-hide-sticky-cta method="post" novalidate>
       <label><span>{vi ? "Ngày sinh của bạn" : "Your birth date"}</span><input type="date" name="birth" required min="1900-01-01" /></label>
       <button class="button" type="submit">{vi ? "Xem kết quả" : "See the result"}</button>
     </form>
@@ -71,7 +71,7 @@ const description = vi ? "Một người bạn mời bạn so hai Mặt Trời. 
       const friendParam = params.get("s");
       const friend: ZodiacId | null = isZodiacId(friendParam) ? friendParam : null;
       const friendLine = document.querySelector<HTMLElement>("[data-friend]");
-      if (friend && friendLine) friendLine.textContent = vi ? `Bạn của bạn là ${sign(friend).vi}. Nhập ngày sinh của bạn để xem hai nhịp có thể gặp nhau ra sao.` : `Your friend is ${sign(friend).en}. Enter your birth date to see how your two rhythms may meet.`;
+      if (friend && friendLine) friendLine.textContent = vi ? `Người bạn mời bạn thuộc cung ${sign(friend).vi}. Nhập ngày sinh của bạn để xem hai nhịp có thể gặp nhau ra sao.` : `Your friend is ${sign(friend).en}. Enter your birth date to see how your two rhythms may meet.`;
       const arrival = readShareArrival(location.search);
       if (arrival.fromShare) trackPublicEvent("share_link_opened", { locale: lang, source: "share", surface: arrival.surface, medium: arrival.medium });
 
@@ -104,7 +104,7 @@ const description = vi ? "Một người bạn mời bạn so hai Mặt Trời. 
         status.textContent = "";
         const signs = document.querySelector<HTMLElement>("[data-signs]")!;
         // Text only: every value shown comes from the published tables, never from the address or the input.
-        signs.replaceChildren(...[[vi ? "Bạn" : "You", mine], ...(friend ? [[vi ? "Bạn của bạn" : "Your friend", friend]] : [])].map(([who, id]) => {
+        signs.replaceChildren(...[[vi ? "Bạn" : "You", mine], ...(friend ? [[vi ? "Người gửi lời mời" : "Your friend", friend]] : [])].map(([who, id]) => {
           const row = document.createElement("p");
           row.className = "sign-row";
           row.textContent = `${who as string} · ${label(id as ZodiacId)}`;
@@ -112,7 +112,7 @@ const description = vi ? "Một người bạn mời bạn so hai Mặt Trời. 
         }));
         const pair = friend ? data.pairs[elementPairKey(mine, friend)] : null;
         document.querySelector<HTMLElement>("[data-pair-title]")!.textContent = pair ? pair.title[lang] : "";
-        document.querySelector<HTMLElement>("[data-pair-body]")!.textContent = pair ? pair.body[lang] : (vi ? "Hãy nhờ bạn của bạn gửi lại lời mời để so hai cung với nhau." : "Ask your friend to send the invite again to compare the two signs.");
+        document.querySelector<HTMLElement>("[data-pair-body]")!.textContent = pair ? pair.body[lang] : (vi ? "Hãy nhờ người gửi lời mời gửi lại để so hai cung với nhau." : "Ask your friend to send the invite again to compare the two signs.");
         document.querySelector<HTMLElement>("[data-note]")!.textContent = (pair ? `${data.intro[lang]} ` : "") + (vi ? "Ngày gần ranh giới giữa hai cung có thể khác theo năm và giờ sinh." : "Dates near the edge between two signs can differ by year and birth time.");
         document.querySelector<HTMLElement>("[data-footer]")!.textContent = pair ? data.footer[lang] : "";
         result.hidden = false;

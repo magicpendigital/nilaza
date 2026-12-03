@@ -94,7 +94,7 @@ const heading = {
     <div class="panel" data-panel="numbers" hidden={!show("numbers")}>
       <h1 class="display">{heading.numbers}</h1>
       <p class="lead">{vi ? "Một người bạn vừa xem bản đồ số của họ trên Nilaza. Nhập ngày sinh để xem con số chủ đạo của bạn và một gợi ý để tự soi." : "A friend just looked at their number map on Nilaza. Enter a birth date to see your life path number and one thing to reflect on."}</p>
-      <form class="date-form" data-numbers-form novalidate>
+      <form class="date-form" data-numbers-form method="post" novalidate>
         <label><span>{vi ? "Ngày sinh của bạn" : "Your birth date"}</span><input type="date" name="birth" required min="1900-01-01" autocomplete="off" /></label>
         <button class="button" type="submit">{vi ? "Xem con số của bạn" : "See your number"}</button>
       </form>
