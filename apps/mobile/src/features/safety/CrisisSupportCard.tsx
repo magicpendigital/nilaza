@@ -37,8 +37,8 @@ export function CrisisSupportCard({ language }: { language: Language }) {
 const s = StyleSheet.create({
   card: { marginTop: 8, padding: 16, borderRadius: radius.card, backgroundColor: "#2A1F22", borderWidth: 1, borderColor: "rgba(231, 183, 190, 0.45)", gap: 10 },
   title: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15.5 },
-  body: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
+  body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
   button: { minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   buttonText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  note: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 }
+  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 }
 });

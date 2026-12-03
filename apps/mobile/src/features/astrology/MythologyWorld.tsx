@@ -605,7 +605,7 @@ const s = StyleSheet.create({
     height: "auto",
     aspectRatio: 2 / 3,
     borderRadius: 8,
-    backgroundColor: "#102222",
+    backgroundColor: colors.tealDeep,
   },
   card: { padding: 16, gap: 12, borderRadius: 8, backgroundColor: "#1B2928" },
   question: {

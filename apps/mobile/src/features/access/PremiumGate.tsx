@@ -76,9 +76,9 @@ const s = StyleSheet.create({
     paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.gold
   },
   badgeText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 0.3 },
-  root: { gap: 10, padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.6)", backgroundColor: "#1F1C1E" },
+  root: { gap: 10, padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.6)", backgroundColor: colors.cardDark },
   title: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, lineHeight: 22 },
-  body: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
+  body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   button: {
     minHeight: layout.minimumTouchTarget, justifyContent: "center", alignItems: "center", alignSelf: "flex-start",
     paddingHorizontal: 18, borderRadius: radius.pill, backgroundColor: colors.gold

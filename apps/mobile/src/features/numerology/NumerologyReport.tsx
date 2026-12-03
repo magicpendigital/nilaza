@@ -20,9 +20,9 @@ import { numerologyReportReviewed, reportCopyText, reportSectionHint, reportSect
 import { loadSavedReport, reportNumbersHash, saveReport, type ReportStorage, type SavedNumerologyReport } from "./reportStore";
 
 const teal = colors.tealOnDark;
-const muted = "#8F877C";
-const body = "#E9E2D6";
-const card = "#1F1C1E";
+const muted = colors.textFaint;
+const body = colors.textBody;
+const card = colors.cardDark;
 
 type RequestState =
   | { kind: "idle" } | { kind: "consent" } | { kind: "loading" } | { kind: "soon" } | { kind: "premium" }

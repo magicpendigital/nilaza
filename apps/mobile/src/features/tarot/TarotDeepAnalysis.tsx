@@ -31,11 +31,11 @@ export function TarotDeepAnalysis({ language, busy, busyLabel, onPress, hook }: 
 const s = StyleSheet.create({
   panel: { gap: 10, marginTop: 16 },
   title: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15, lineHeight: 22 },
-  hook: { color: "#D8D0C4", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
+  hook: { color: colors.textMid, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
   list: { gap: 4 },
-  point: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
+  point: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
   button: { minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   disabled: { opacity: 0.5 },
   buttonText: { color: colors.ink, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  note: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, textAlign: "center" }
+  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, textAlign: "center" }
 });

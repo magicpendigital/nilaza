@@ -53,7 +53,7 @@ const s = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 10 },
   flex: { flex: 1, minWidth: 0 },
   title: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  detail: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  detail: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
   confirm: { padding: 12, borderRadius: radius.card, backgroundColor: "rgba(231, 183, 190, 0.08)", gap: 8 },
   pair: { flexDirection: "row", gap: 10, justifyContent: "flex-end" },
   button: { minHeight: 36, paddingHorizontal: 12, borderRadius: 18, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.3)", alignItems: "center", justifyContent: "center" },

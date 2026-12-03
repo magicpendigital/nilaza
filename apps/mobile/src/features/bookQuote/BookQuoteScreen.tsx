@@ -25,8 +25,8 @@ import { PremiumGate, useFeatureAccess, type FeatureAccessService } from "../acc
 // "Chia sẻ" pill, "Lời bình", "Câu hỏi cho bạn", three actions, saved quotes (always readable offline), footnote.
 // Without a line it shows one calm state (loading with a skeleton, offline, error or empty); Back always works.
 
-const soft = "#B8B0A4";
-const body = "#E9E2D6";
+const soft = colors.textSoft;
+const body = colors.textBody;
 
 type Props = {
   language: Language;

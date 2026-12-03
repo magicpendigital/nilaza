@@ -315,7 +315,7 @@ export function ZodiacWheel({
               r="192"
               stroke={colors.gold}
               strokeOpacity="0.45"
-              fill="#102222"
+              fill={colors.tealDeep}
               strokeWidth="0.6"
             />
             <Circle
@@ -426,7 +426,7 @@ export function ZodiacWheel({
                     cy={label.y}
                     r="12"
                     fill={
-                      focus === `house:${h.house}` ? colors.teal : "#102222"
+                      focus === `house:${h.house}` ? colors.teal : colors.tealDeep
                     }
                   />
                   <SvgText
@@ -533,7 +533,7 @@ export function ZodiacWheel({
                     cy={label.y}
                     r={focused ? 15 : 12}
                     fill={
-                      focused ? colors.teal : "#102222"
+                      focused ? colors.teal : colors.tealDeep
                     }
                     stroke={focused ? colors.gold : "#3C473F"}
                     strokeOpacity={focused ? 1 : 0.52}

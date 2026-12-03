@@ -298,8 +298,8 @@ function LanguageFlag({ code, disabled = false }: { code: Language; disabled?: b
         disabled && styles.languageFlagDisabled
       ]}
     >
-      {code === "vi" ? <Ionicons name="star" size={12} color="#F8D34A" /> : null}
-      {code === "zh-Hans" ? <Ionicons name="star" size={10} color="#F8D34A" /> : null}
+      {code === "vi" ? <Ionicons name="star" size={12} color={colors.starYellow} /> : null}
+      {code === "zh-Hans" ? <Ionicons name="star" size={10} color={colors.starYellow} /> : null}
       {code === "ja" ? <View style={styles.languageFlagDot} /> : null}
       {code === "ko" ? <View style={styles.languageFlagHalfDot} /> : null}
     </View>
@@ -915,7 +915,7 @@ const styles = StyleSheet.create({
     width: 34
   },
   languageFlagVi: {
-    backgroundColor: "#C9282D"
+    backgroundColor: colors.crimson
   },
   languageFlagZh: {
     alignItems: "flex-start",
@@ -923,20 +923,20 @@ const styles = StyleSheet.create({
     paddingLeft: 6
   },
   languageFlagJa: {
-    backgroundColor: "#F7F1E6"
+    backgroundColor: colors.ivory
   },
   languageFlagKo: {
-    backgroundColor: "#F7F1E6"
+    backgroundColor: colors.ivory
   },
   languageFlagDot: {
-    backgroundColor: "#C9282D",
+    backgroundColor: colors.crimson,
     borderRadius: 999,
     height: 13,
     width: 13
   },
   languageFlagHalfDot: {
-    backgroundColor: "#C9282D",
-    borderColor: "#0E5A5A",
+    backgroundColor: colors.crimson,
+    borderColor: colors.teal,
     borderRadius: 999,
     borderTopWidth: 7,
     height: 15,

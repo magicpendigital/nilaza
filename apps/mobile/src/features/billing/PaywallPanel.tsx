@@ -394,11 +394,11 @@ export function PaywallPanel({ language, userId, premium, onSignIn, openUrl = (u
 }
 
 const s = StyleSheet.create({
-  card: { padding: 16, borderRadius: radius.card, backgroundColor: "#1F1C1E", borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 12 },
+  card: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 12 },
   head: { flexDirection: "row", alignItems: "center", gap: 8 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 26 },
-  body: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
-  benefit: { flex: 1, color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
+  body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
+  benefit: { flex: 1, color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   soon: { gap: 8, padding: 12, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.12)", opacity: 0.85 },
   soonHead: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
   soonPill: { color: colors.charcoal, backgroundColor: colors.moon, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 16, paddingHorizontal: 10, paddingVertical: 2, borderRadius: radius.pill, overflow: "hidden" },
@@ -410,7 +410,7 @@ const s = StyleSheet.create({
   optionSelected: { borderColor: colors.gold, backgroundColor: "rgba(201, 164, 92, 0.08)" },
   optionCopy: { flex: 1, gap: 2 },
   optionName: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  optionPrice: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14 },
+  optionPrice: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14 },
   saving: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5 },
   primary: { minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5, textAlign: "center" },

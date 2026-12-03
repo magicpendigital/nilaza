@@ -22,12 +22,12 @@ export function GuestCarryCard({ language, cardName, image, reversed, busy, onPr
 }
 
 const s = StyleSheet.create({
-  card: { flexDirection: "row", alignItems: "center", gap: 14, minHeight: 96, marginTop: 14, padding: 14, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", backgroundColor: "#1F1C1E" },
+  card: { flexDirection: "row", alignItems: "center", gap: 14, minHeight: 96, marginTop: 14, padding: 14, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", backgroundColor: colors.cardDark },
   busy: { opacity: 0.6 },
   image: { width: 52, height: 90, borderRadius: 6 },
   reversed: { transform: [{ rotate: "180deg" }] },
   copy: { flex: 1, gap: 2 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.4 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 26 },
-  body: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19 }
+  body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19 }
 });

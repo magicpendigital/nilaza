@@ -153,7 +153,7 @@ function Box({ label, value, onChange, max, width, invalid }: { label: string; v
     <View style={{ width }}>
       <Text style={s.boxLabel}>{label}</Text>
       <TextInput accessibilityLabel={label} value={value} onChangeText={(text) => onChange(digits(text, max))} keyboardType="number-pad" maxLength={max}
-        placeholderTextColor="#6E675F" style={[s.box, invalid && s.boxInvalid]} />
+        placeholderTextColor={colors.textDim} style={[s.box, invalid && s.boxInvalid]} />
     </View>
   );
 }
@@ -242,16 +242,16 @@ export function BirthTimeFields({ language, value, onChange }: { language: Langu
 const s = StyleSheet.create({
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, marginBottom: 8 },
   row: { flexDirection: "row", alignItems: "flex-end", gap: 10, flexWrap: "wrap" },
-  boxLabel: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12, marginBottom: 4 },
-  box: { minHeight: layout.minimumTouchTarget + 4, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", backgroundColor: "#1F1C1E", color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 18, textAlign: "center" },
+  boxLabel: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12, marginBottom: 4 },
+  box: { minHeight: layout.minimumTouchTarget + 4, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", backgroundColor: colors.cardDark, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 18, textAlign: "center" },
   boxInvalid: { borderColor: colors.gold, borderWidth: 1.5 },
   colon: { color: colors.ivory, fontSize: 20, paddingBottom: 12 },
   issue: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: 8 },
   pickerButton: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 8, minHeight: layout.minimumTouchTarget, marginTop: 10, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)" },
   pickerText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
-  ampm: { flexDirection: "row", padding: 4, borderRadius: radius.pill, backgroundColor: "#1F1C1E", marginLeft: 4 },
+  ampm: { flexDirection: "row", padding: 4, borderRadius: radius.pill, backgroundColor: colors.cardDark, marginLeft: 4 },
   ampmOption: { minHeight: 44, minWidth: 64, paddingHorizontal: 12, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },
   ampmSelected: { backgroundColor: colors.ivory },
-  ampmText: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 14 },
+  ampmText: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 14 },
   ampmTextSelected: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily }
 });

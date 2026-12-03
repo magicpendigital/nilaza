@@ -132,7 +132,7 @@ export function TarotAskStep({ language, question, onQuestionChange, topic, topi
         value={question}
         onChangeText={changeQuestion}
         placeholder={vi ? "Ví dụ: Mình cần chú ý điều gì trong tuần này?" : "For example: What should I pay attention to this week?"}
-        placeholderTextColor="#8F877C"
+        placeholderTextColor={colors.textFaint}
         multiline
         textAlignVertical="top"
         style={s.input}
@@ -268,8 +268,8 @@ export function TarotAskStep({ language, question, onQuestionChange, topic, topi
 const s = StyleSheet.create({
   root: { paddingTop: 8 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 36 },
-  label: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: 16 },
-  input: { marginTop: 8, minHeight: 96, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", backgroundColor: "#1F1C1E", color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 16, lineHeight: 24, paddingHorizontal: 16, paddingVertical: 14 },
+  label: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: 16 },
+  input: { marginTop: 8, minHeight: 96, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", backgroundColor: colors.cardDark, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 16, lineHeight: 24, paddingHorizontal: 16, paddingVertical: 14 },
   row: { flexDirection: "row", alignItems: "center", gap: 8 },
   suggestion: { marginTop: 12, padding: 16, borderRadius: radius.card, backgroundColor: "rgba(201, 130, 141, 0.12)", borderWidth: 1, borderColor: "rgba(201, 130, 141, 0.35)" },
   suggestionKicker: { color: colors.rose, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5 },
@@ -287,7 +287,7 @@ const s = StyleSheet.create({
   nudgeHead: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
   nudgeIcon: { marginTop: 2 },
   nudgeHeading: { flex: 1, color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15, lineHeight: 22 },
-  nudgeWhy: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
+  nudgeWhy: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
   nudgeOption: { gap: 6 },
   nudgeButton: { minHeight: layout.minimumTouchTarget, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)" },
   nudgeButtonText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, textAlign: "center", flexShrink: 1 },
@@ -295,31 +295,31 @@ const s = StyleSheet.create({
   nudgeAlt: { gap: 8, paddingTop: 12, borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.1)" },
   nudgeAltLead: { color: colors.muted, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 20 },
   nudgeAltQuestion: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontStyle: "italic", fontSize: 17, lineHeight: 25 },
-  note: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 18, marginTop: 10 },
+  note: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 18, marginTop: 10 },
   examples: { marginTop: 12, gap: 8 },
   example: { minHeight: layout.minimumTouchTarget, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.14)", justifyContent: "center" },
-  exampleText: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
+  exampleText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   section: { marginTop: 22 },
   sectionHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap" },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
-  sectionHint: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  sectionHint: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
   chip: { minHeight: 40, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", justifyContent: "center" },
   chipSelected: { backgroundColor: colors.gold, borderColor: colors.gold },
-  chipText: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
+  chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   chipTextSelected: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
   // Five spreads wrap into rows of three; every tile keeps the same width.
   spreads: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 10 },
-  spread: { flexBasis: "31%", flexGrow: 0, flexShrink: 0, minWidth: 0, minHeight: 132, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.14)", backgroundColor: "#1F1C1E", paddingHorizontal: 8, paddingVertical: 12, alignItems: "center", gap: 8 },
+  spread: { flexBasis: "31%", flexGrow: 0, flexShrink: 0, minWidth: 0, minHeight: 132, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.14)", backgroundColor: colors.cardDark, paddingHorizontal: 8, paddingVertical: 12, alignItems: "center", gap: 8 },
   spreadSelected: { borderWidth: 1.5, borderColor: colors.gold, backgroundColor: "rgba(201, 164, 92, 0.14)" },
   glyph: { height: 46, flexDirection: "row", alignItems: "center", gap: 4 },
-  glyphCard: { width: 16, height: 28, borderRadius: 3, borderWidth: 1.5, borderColor: "#8F877C" },
-  glyphCardLarge: { width: 24, height: 40, borderRadius: 4, borderWidth: 1.5, borderColor: "#8F877C" },
+  glyphCard: { width: 16, height: 28, borderRadius: 3, borderWidth: 1.5, borderColor: colors.textFaint },
+  glyphCardLarge: { width: 24, height: 40, borderRadius: 4, borderWidth: 1.5, borderColor: colors.textFaint },
   glyphCardSelected: { backgroundColor: colors.gold, borderColor: colors.gold },
   spreadTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, textAlign: "center" },
-  spreadDetail: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 11.5, lineHeight: 15, textAlign: "center" },
-  spreadDetailSelected: { color: "#E9E2D6" },
-  deck: { marginTop: 10, flexDirection: "row", alignItems: "center", gap: 14, padding: 10, borderRadius: radius.card, backgroundColor: "#1F1C1E" },
+  spreadDetail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 11.5, lineHeight: 15, textAlign: "center" },
+  spreadDetailSelected: { color: colors.textBody },
+  deck: { marginTop: 10, flexDirection: "row", alignItems: "center", gap: 14, padding: 10, borderRadius: radius.card, backgroundColor: colors.cardDark },
   deckCover: { width: 56, height: 72, borderRadius: radius.card },
   deckCopy: { flex: 1, minWidth: 0 },
   deckName: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 19 },

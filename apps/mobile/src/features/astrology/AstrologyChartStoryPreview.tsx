@@ -14,6 +14,7 @@ import {
 import { AstrologyChartStory } from "./AstrologyChartStory";
 import { buildAstrologyChartSelectionModel } from "./chartSelection";
 import { toAstrologyChartPresentation } from "./contracts";
+import { colors } from "../../theme";
 
 const syntheticReviewInput: BirthInput = {
   revision: 1,
@@ -54,7 +55,7 @@ export default function AstrologyChartStoryPreview() {
     <View
       style={{
         alignSelf: "center",
-        backgroundColor: "#151416",
+        backgroundColor: colors.charcoal,
         flex: 1,
         maxWidth: 440,
         minHeight: 0,

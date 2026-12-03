@@ -7,6 +7,16 @@ export const colors = {
   // Teal text and icons on dark surfaces (Owner 03/12/2026: one palette; was #9FD3CF in screen files).
   tealOnDark: "#9FD3CF",
   rose: "#C9828D",
+  // Warm neutrals used across screens (Lot 1b 03/12/2026: named, same values as before, no visual change).
+  textBody: "#E9E2D6",
+  textMid: "#D8D0C4",
+  textSoft: "#B8B0A4",
+  textFaint: "#8F877C",
+  textDim: "#6E675F",
+  cardDark: "#1F1C1E",
+  crimson: "#C9282D",
+  starYellow: "#F8D34A",
+  tealDeep: "#102222",
   moon: "#A8A3A0",
   surface: "#151416",
   surfaceLowest: "#100E0C",

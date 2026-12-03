@@ -9,6 +9,7 @@ import {
 } from "@expo-google-fonts/hanken-grotesk";
 import { AstrologyExperience } from "./AstrologyExperience";
 import { AstrologyPersistence } from "./persistence";
+import { colors } from "../../theme";
 
 // Dev-only isolated namespace. Never reuses a signed-in account or calls the backend.
 const previewStorage: AstrologyPersistence = {
@@ -41,7 +42,7 @@ export default function MythologyPreview() {
         flex: 1,
         minHeight: 0,
         height: "100%",
-        backgroundColor: "#151416",
+        backgroundColor: colors.charcoal,
         maxWidth: 440,
         width: "100%",
         alignSelf: "center",
@@ -52,7 +53,7 @@ export default function MythologyPreview() {
         onPress={() => setLanguage(language === "vi" ? "en" : "vi")}
         style={{ padding: 14, minHeight: 48 }}
       >
-        <Text style={{ color: "#F7F1E6" }}>
+        <Text style={{ color: colors.ivory }}>
           LOCAL PREVIEW ·{" "}
           {language === "vi" ? "Switch to English" : "Chuyển sang tiếng Việt"}
         </Text>

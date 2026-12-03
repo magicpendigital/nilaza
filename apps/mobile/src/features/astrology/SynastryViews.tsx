@@ -44,7 +44,7 @@ export function PeopleList({ language, people, hasOwnChart, onAdd, onOpen, onCre
                 <Text style={s.personName}>{person.name}</Text>
                 <Text style={s.meta}>{relationshipLabel(person.relationship, language)}</Text>
               </View>
-              <Ionicons name="chevron-forward" size={18} color="#B8B0A4" />
+              <Ionicons name="chevron-forward" size={18} color={colors.textSoft} />
             </Pressable>
           )) : (
             <Text style={s.body}>{vi ? "Chưa có ai. Thêm một người để xem nhịp của hai bạn gặp nhau ra sao." : "No one yet. Add someone to see how your rhythms meet."}</Text>
@@ -68,7 +68,7 @@ export function PersonFields({ language, name, onName, relationship, onRelations
     <View style={s.fields}>
       <Text style={s.label}>{vi ? "Tên hoặc biệt danh" : "Name or nickname"}</Text>
       <TextInput accessibilityLabel={vi ? "Tên hoặc biệt danh" : "Name or nickname"} value={name} onChangeText={onName} maxLength={personNameMaxLength}
-        placeholder={vi ? "Ví dụ: Minh" : "For example: Sam"} placeholderTextColor="#8F877C" style={s.input} />
+        placeholder={vi ? "Ví dụ: Minh" : "For example: Sam"} placeholderTextColor={colors.textFaint} style={s.input} />
       <Text style={s.label}>{vi ? "Quan hệ" : "Relationship"}</Text>
       <View style={s.chips} accessibilityRole="radiogroup">
         {relationshipTypes.map((type) => {
@@ -156,25 +156,25 @@ const s = StyleSheet.create({
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 36, marginTop: -6 },
   section: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 27, marginTop: 6 },
-  body: { color: "#E9E2D6", fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
-  meta: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 },
-  note: { color: "#8F877C", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
+  meta: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 },
+  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
   fields: { gap: 8 },
-  input: { minHeight: 52, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", borderRadius: radius.pill, paddingHorizontal: 18, backgroundColor: "#1F1C1E", color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 16 },
+  input: { minHeight: 52, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", borderRadius: radius.pill, paddingHorizontal: 18, backgroundColor: colors.cardDark, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 16 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   chip: { minHeight: layout.minimumTouchTarget, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", alignItems: "center", justifyContent: "center" },
   chipSelected: { backgroundColor: colors.ivory, borderColor: colors.ivory },
-  chipText: { color: "#E9E2D6", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
+  chipText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
   chipTextSelected: { color: colors.charcoal },
-  personRow: { minHeight: layout.minimumTouchTarget + 16, paddingHorizontal: 14, borderRadius: radius.card, backgroundColor: "#1F1C1E", flexDirection: "row", alignItems: "center", gap: 12 },
+  personRow: { minHeight: layout.minimumTouchTarget + 16, paddingHorizontal: 14, borderRadius: radius.card, backgroundColor: colors.cardDark, flexDirection: "row", alignItems: "center", gap: 12 },
   personName: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  card: { padding: 16, borderRadius: radius.card, backgroundColor: "#1F1C1E", gap: 8 },
+  card: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 8 },
   cardKicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 17 },
   cardTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 26 },
   try: { borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.1)", paddingTop: 8, gap: 4 },
   tryLabel: { color: colors.tealOnDark, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase" },
-  consent: { padding: 18, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", backgroundColor: "#1F1C1E", gap: 12 },
+  consent: { padding: 18, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", backgroundColor: colors.cardDark, gap: 12 },
   button: { minHeight: 52, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   primary: { backgroundColor: colors.ivory },
   secondary: { borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.22)" },
