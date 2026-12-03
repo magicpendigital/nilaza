@@ -1,6 +1,6 @@
 ---
 title: "Safety principles"
-description: "Warmth does not mean certainty or a replacement for professional care."
+description: "Nilaza speaks warmly, but it does not predict the future or replace professional care."
 locale: en
 slug: safety
 updatedAt: 2026-12-03
@@ -28,7 +28,7 @@ Nilaza does not list a specific phone number here because you could be anywhere.
 
 ## Reflection, not destiny
 
-Tarot and astrology are used as symbolic language. Nilaza avoids claims that an event will certainly happen.
+Tarot and astrology are used as symbolic language. Nilaza does not predict the future; its readings are symbolic prompts for reflection.
 
 ## Professional boundaries
 

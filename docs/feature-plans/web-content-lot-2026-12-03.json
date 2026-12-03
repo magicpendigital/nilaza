@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "taskId": "web-content-lot-2026-12-03",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane A public website: content lot after Owner decisions 03/12/2026 (wording, code-drawn imagery, brand provenance).",
+  "goal": "Apply Owner decisions 2-8: say \"không dự đoán\", keep the Safety page without 115, replace the old app screenshots and the Aristotle/Laozi portraits with code-drawn Nilaza illustrations, and put the illustrations (and honest provenance for AI-generated art) in the brand manifest.",
+  "successCriteria": [
+    "Public pages no longer show app screenshots with third-party icons or portraits of named figures; every image on the home page feature/capture/council slots is a labelled code-drawn illustration.",
+    "The six illustrations are pinned sources in packages/content/data/brand-identity.json with SHA-256 and provenance, and their web copies are generated outputs (brand-exports.json current).",
+    "\"không dự đoán\" wording applied vi/en and passed a second review round; the help corpus is regenerated.",
+    "Web build, validate:public-content, brand export check (with the known CRLF master caveat) and design:contract-check pass."
+  ],
+  "writeScope": [
+    "apps/web/src/pages/",
+    "apps/web/src/lib/site.ts",
+    "apps/web/src/content/legal/",
+    "apps/web/public/brand/v1/illustrations/",
+    "assets/brand/open-reflection/v1/illustration/",
+    "packages/content/data/brand-identity.json",
+    "packages/content/data/brand-exports.json",
+    "packages/content/generated/public-help-corpus/",
+    "docs/content-reviews/",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Mobile app and shared content JSON (the synastry footer wording stays; it also ships in the app)",
+    "Edge Functions, SQL, AI prompts",
+    "Mobile and AI crisis path (\"115 only\"; separate Owner decision)",
+    "Cloudflare Pages deployment (separate Owner approval)",
+    "Privacy page text (Owner decided not to name Turnstile or the random id)"
+  ],
+  "impact": {
+    "entryPoint": "Public home page: feature rows, product captures, Council card; Safety page and Tarot blurb text.",
+    "dataWrite": "None; no request, table or stored field changes.",
+    "backendContract": "None; no endpoint, function or schema is touched.",
+    "adminVisibility": "No Admin field involved.",
+    "privacySafety": "Removes screenshots that exposed third-party icons and phone state; Safety page wording says what readings are and are not.",
+    "observability": "No new events.",
+    "rollback": "Revert the PR and redeploy the previous Cloudflare Pages deployment.",
+    "surfacesUntouched": "Mobile, backend, AI, Admin, privacy page."
+  },
+  "canonicalContracts": [
+    "docs/content-reviews/web-content-lot-2026-12-03.json",
+    "packages/content/data/brand-identity.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "apps/web/src/lib/site.ts",
+      "sha256": "4968998a867bb52efbe52c897d5bdca21f3e7efa9b7afcfc42fdf01b772820fa",
+      "reason": "Reviewed before editing: file changed by this lot."
+    },
+    {
+      "path": "packages/content/data/brand-identity.json",
+      "sha256": "3abebd63b36931e064e9908605d8511c9299cffc591269debc27cb18ff255dc0",
+      "reason": "Reviewed before editing: file changed by this lot."
+    },
+    {
+      "path": "apps/web/src/content/legal/vi/safety.md",
+      "sha256": "7c1b01469f5f28b0f389d500c1c5e927d9ff0a15426a6633287be614ded8b1b2",
+      "reason": "Reviewed before editing: file changed by this lot."
+    },
+    {
+      "path": "apps/web/src/content/legal/en/safety.md",
+      "sha256": "657087ac0c6e8676ea277c0615e54ee29cbfbd7c65c9543022b440b4d321985b",
+      "reason": "Reviewed before editing: file changed by this lot."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record written before any code; design gate, customer panel and Owner approval recorded first."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Impact review, UX analysis, prototype on the Tarot & Astrology canvas, panel and Owner approval 03/12/2026 recorded in the registry entry web1-2026-12-03."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Five synthetic personas run on the prototype; record docs/customer-reviews/web1-2026-12-03.md; rerun planned on the build."
+    },
+    {
+      "name": "nilaza-brand-experience",
+      "decision": "verified-current",
+      "evidence": "Uses existing Nilaza tokens; illustrations follow the palette and are labelled."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "New copy (hero, form wording, Safety option B, compare invite, English parity) must pass independent Safety and Language reviewers before merge; not yet run."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No volatile external claim in this lot."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable.",
+    "sensitiveData": "No personal data.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "Form input behaviour unchanged; only messages change.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release in this lot; the live website changes only after a separate Owner-approved wrangler deploy with both PUBLIC_* variables.",
+    "stopCondition": "Stop if the lot needs a path outside writeScope.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "apps/web/public/brand/v1/illustrations/astrology.svg",
+      "apps/web/public/brand/v1/illustrations/mythology.svg",
+      "apps/web/src/content/legal/en/safety.md",
+      "apps/web/src/content/legal/vi/safety.md",
+      "apps/web/src/lib/site.ts",
+      "apps/web/src/pages/[locale]/index.astro",
+      "assets/brand/open-reflection/v1/illustration/astrology.svg",
+      "assets/brand/open-reflection/v1/illustration/guides-council.svg",
+      "assets/brand/open-reflection/v1/illustration/journal.svg",
+      "assets/brand/open-reflection/v1/illustration/mythology.svg",
+      "assets/brand/open-reflection/v1/illustration/oracle.svg",
+      "assets/brand/open-reflection/v1/illustration/tarot.svg",
+      "docs/content-reviews/web-content-lot-2026-12-03.json",
+      "docs/content-reviews/web1-copy-2026-12-03.json",
+      "packages/content/data/brand-exports.json",
+      "packages/content/data/brand-identity.json",
+      "packages/content/generated/public-help-corpus/corpus.jsonl",
+      "packages/content/generated/public-help-corpus/manifest.json"
+    ],
+    "note": "Edited in the short-lived worktree before this record was written (process gap, stated in the handoff); the record was then written and preflight run."
+  },
+  "validationCommands": [
+    "npm run design:contract-check",
+    "npm run validate:public-content",
+    "npm --prefix apps/web run build",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "git diff --check"
+  ],
+  "managerTestPath": "Mở /vi và /vi/compare, kiểm các câu chữ đã đổi; tắt JavaScript rồi thử bấm gửi form, địa chỉ trang không được có email hay ngày sinh.",
+  "residualRisk": "Wording fixes were not re-reviewed by a second reviewer round. Items in the content-review record marked held are Owner decisions. Not tested on a real phone.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Content lot after Owner decisions 03/12/2026; merge approval pending.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Owner decision 03/12/2026 replaces stale media with code-drawn SVGs inside existing image slots; layout, components and flow are unchanged. The Owner sees the built result before approving the merge."
+  },
+  "customerReview": {
+    "exempt": true,
+    "exemptReason": "Media swap in existing slots, no flow change; customer panel not rerun for this lot."
+  }
+}

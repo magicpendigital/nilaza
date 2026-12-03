@@ -383,8 +383,8 @@
     "Mechanical wording fixes in appliedFix were not re-reviewed by a second round of the Language reviewer."
   ],
   "ownerDecision": {
-    "status": "pending",
-    "date": null,
-    "note": null
+    "status": "decided-in-follow-up-lot",
+    "date": "2026-12-03",
+    "note": "Decisions 2-8 of 03/12/2026 are applied and recorded in docs/content-reviews/web-content-lot-2026-12-03.json; the price line stays pending until the Play subscription is activated and RevenueCat is connected."
   }
 }

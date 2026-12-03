@@ -1,6 +1,6 @@
 ---
 title: "Nguyên tắc an toàn"
-description: "Sự ấm áp không đồng nghĩa với khẳng định chắc chắn hay thay thế chuyên gia."
+description: "Nilaza nói chuyện ấm áp, nhưng không dự đoán tương lai và không thay thế chuyên gia."
 locale: vi
 slug: safety
 updatedAt: 2026-12-03
@@ -28,7 +28,7 @@ Nilaza không ghi số điện thoại cụ thể ở đây vì bạn có thể 
 
 ## Chiêm nghiệm, không định mệnh
 
-Tarot và chiêm tinh được dùng như ngôn ngữ biểu tượng. Nilaza không đưa ra lời cam kết về kết quả tương lai.
+Tarot và chiêm tinh được dùng như ngôn ngữ biểu tượng. Nilaza không dự đoán tương lai; những gợi ý chỉ là biểu tượng để bạn suy ngẫm.
 
 ## Ranh giới chuyên môn
 

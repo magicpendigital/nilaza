@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "batchId": "web-content-lot-2026-12-03",
+  "feature": "WEB content lot after Owner decisions 03/12/2026 (wording, imagery, provenance)",
+  "dataFiles": [
+    "apps/web/src/lib/site.ts",
+    "apps/web/src/pages/[locale]/index.astro",
+    "apps/web/src/content/legal/vi/safety.md",
+    "apps/web/src/content/legal/en/safety.md",
+    "packages/content/data/brand-identity.json"
+  ],
+  "reviewedAt": "2026-12-03",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (this session)",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "editor-in-chief check (no separate sources agent was run for this small lot)"
+    }
+  ],
+  "items": [
+    {
+      "id": "site.ts#tarot-blurb + index.astro#trust-point-1",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Round 2: natural, vi/en parity."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Round 1 flagged the absolute wording as a mild over-claim; Owner chose 'không dự đoán' on 03/12/2026 and round 2 found no problem."
+        }
+      ],
+      "appliedFix": "vi: không dự đoán tương lai / không phải lời dự đoán; en: without predicting the future / never a prediction.",
+      "ownerSpotCheck": false,
+      "contentSha256": "2ecb13eb7ded3d76397475c5c0ce0b254e5bcd1ab2fcdf5c23136ed97355eaf4"
+    },
+    {
+      "id": "safety.md(vi,en)#description+reflection-section",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Round 1: 'Warmth does not mean prediction' read as an odd pairing; reworded."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Round 1 asked to say what readings are, not only what they are not; added 'symbolic prompts for reflection'."
+        }
+      ],
+      "appliedFix": "vi: Nilaza nói chuyện ấm áp, nhưng không dự đoán tương lai và không thay thế chuyên gia. / ...những gợi ý chỉ là biểu tượng để bạn suy ngẫm. en parity.",
+      "ownerSpotCheck": false,
+      "contentSha256": "44e16ae97ca043beacc51a424793dcce2b875970db30c99703f6646a015123d8"
+    },
+    {
+      "id": "safety.md#no-number (Owner decision 03/12/2026)",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Owner: no 115 on the public page because the app targets a global audience; page still says to call the local emergency number. Residual gap noted by the reviewer."
+        }
+      ],
+      "heldForOwner": "Optional, Owner call: name 112/911 as examples and link a maintained helpline directory (findahelpline.com). Not applied. The mobile/AI crisis path still says 115 only; that rule is unchanged and separate.",
+      "ownerSpotCheck": false,
+      "contentSha256": "54dd264e81a7549d5bbbeb94995a16e1be623ae3d14fa9465137f05ca50689bb"
+    },
+    {
+      "id": "index.astro#council-card-art",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Aristotle/Laozi portraits replaced by the code-drawn guides-council illustration (Nilaza original); no portrait of a real figure remains on the card."
+        }
+      ],
+      "ownerSpotCheck": false,
+      "contentSha256": "3b0cdbd27bb7f25d2109a274a326edf37264cd81354c69fe4eb515c6d806e4b9"
+    },
+    {
+      "id": "index.astro#captures + feature row 05",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Old app screenshots (ChatGPT icons, old build) removed; astrology.svg and mythology.svg are code-drawn Nilaza originals and each carries a visible 'Hình minh họa / Illustration' tag."
+        },
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Alt text and captions reviewed: natural; optional 'Không cần ngày giờ sinh'."
+        }
+      ],
+      "ownerSpotCheck": false,
+      "contentSha256": "8c36fb1519b64c9fdaa0efcdbdfe81c3d755674eea988ecd27fb85ffd73573ae"
+    },
+    {
+      "id": "brand-identity.json#illustration-provenance",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Six SVGs added as sources with SHA-256 and provenance 'code-drawn, Nilaza original'; home.jpg and welcome.jpg carry an honest 'AI-generated, tool and date not recorded' note."
+        }
+      ],
+      "heldForOwner": "Persona cover JPGs (assets/personas/covers) still have no provenance note; the home page still uses communication-mentor-v2.jpg.",
+      "ownerSpotCheck": false,
+      "contentSha256": "f17adda4d7a600ce5ae6d9db5163f27c75f82b99e9222bb53e08c04cfcc47938"
+    }
+  ],
+  "summary": {
+    "pass": 6,
+    "revise": 0,
+    "block": 0,
+    "unsure": 0
+  },
+  "summaryNote": "Round 1 (Language, Safety) returned REVISE on the Safety page description and the absolute wording; fixes applied and round 2 passed. Sources/rights for the imagery was checked by the editor only.",
+  "notVerified": [
+    "No human specialist review; AI reviewers only.",
+    "The mobile app and shared packages/content JSON still contain 'không phải dự đoán chắc chắn' style wording (for example the synastry footer); not changed here because it also ships in the app.",
+    "The 'Safety page without 115' decision is the Owner's; the global-helpline suggestion is left open.",
+    "Persona cover images still lack a provenance note."
+  ],
+  "ownerDecision": {
+    "status": "owner-decided-partly",
+    "date": "2026-12-03",
+    "note": "Owner decided: no 115 on the public Safety page (global vision); use 'không dự đoán'; keep 'iPhone sẽ có sau'; replace portraits and old screenshots with code-drawn art; no Turnstile/random-id mention in the privacy page; add SVGs to the manifest with provenance. Merge approval for this lot is still pending."
+  }
+}
