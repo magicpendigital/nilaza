@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "taskId": "design-lifecycle-lot0-2026-12-03",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Agent governance and design records (Lot 0 of the design review the Owner approved 03/12/2026). No app, web, Admin or backend behaviour changes.",
+  "goal": "Make the Nilaza Design System artifact the registered single source of design truth (dark and light themes), add a board lifecycle (current, reference, archived with supersededBy) to the screen contract, fix registry and contract rows that the 03/12 design-vs-code review found stale, and update the nilaza-ux-design-gate skill so every later design lot keeps the canvas, registry and contract in sync.",
+  "successCriteria": [
+    "docs/design/ARTIFACT_REGISTRY.json registers the Design System artifact (owner-approved 03/12/2026, themes dark and light), documents the board lifecycle, and has an entry for the tarot-l1-2026-11-29 page (draft) that the contract already referenced.",
+    "docs/design/SCREEN_CONTRACTS.json knows the lifecycles current, reference and archived; TarotDraw, TarotCard and TarotContentLibrary rows match the 03/12 review.",
+    "scripts/design-contract.mjs rejects unknown lifecycles, an archived row without supersededBy, and a page whose registryEntryId is not a registry entry; design:contract:test covers it and design:contract-check passes.",
+    "nilaza-ux-design-gate SKILL.md and design-system-rules.md state the Design System as authority, the light theme, the single palette decisions and Step 7 (canvas, registry, contract sync); skills/manifest.json hashes match and skills:validate passes.",
+    "PLAN.md records Lot 0 and the Owner answers of 03/12."
+  ],
+  "writeScope": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/reviews/",
+    "scripts/design-contract.mjs",
+    "scripts/design-contract.test.mjs",
+    "skills/nilaza-ux-design-gate/",
+    "skills/manifest.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Mobile app, web, Admin, Supabase: no screen, logic, SQL or Edge Function change. The Home thumbnail fix is a UI change and waits for its own Owner-approved prototype.",
+    "The design canvas artifact is not edited by this record; canvas changes (new pages, archive page) are separate steps that need the Owner's decisions.",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "Agents and the Owner: ARTIFACT_REGISTRY.json, SCREEN_CONTRACTS.json, npm run design:contract-check, the ux-design-gate skill.",
+    "dataWrite": "Repository files only; no database, storage or device data.",
+    "backendContract": "None. Only the JSON shape checked by scripts/design-contract.mjs gains optional lifecycle and supersededBy.",
+    "adminVisibility": "None; a push to main still deploys Admin staging with no Admin change.",
+    "privacySafety": "No user data; ids, file paths and Vietnamese gap notes only.",
+    "observability": "design:contract-check prints counts by status, lifecycle and step; CI fails on an invalid row.",
+    "rollback": "Revert the commit."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json checked by scripts/design-contract.mjs",
+    "skills/manifest.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Approval boundaries and skill list.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Lane routing for design records.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Gates this record follows.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/design/reviews/design-vs-code-2026-11-29.vi.md",
+      "reason": "Prior design-vs-code review whose stale rows are corrected here.",
+      "sha256": "605244c6f4f9710f30ebe1a66e788636edd0e04469c1e2c38359bb27078c0d21"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Plan record and preflight followed; no change to the skill in this lot (model routing and gates stay as in 1.8.0)."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "updated",
+      "evidence": "Version 1.2.0: Design System artifact as authority with dark and light themes, single-palette decisions, Step 7 canvas, registry and contract sync with the archive page rule."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No access change.",
+    "sensitiveData": "No user data.",
+    "secretsLogging": "No secret read or written; .env not read.",
+    "externalInput": "Artifact URLs are string-checked only; nothing is fetched by scripts.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No SQL, deploy or release.",
+    "stopCondition": "Stop if design:contract:test, feature:preflight:test or skills:validate fail for reasons outside this scope.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Worktree lot0-wt cut from origin/main 738c2cc; only the listed paths are edited. The shared repo folder holds another session's uncommitted PLAN.md and registry edits (WEB1), which are not touched here.",
+    "paths": [
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "scripts/design-contract.mjs",
+      "scripts/design-contract.test.mjs",
+      "skills/nilaza-ux-design-gate/SKILL.md",
+      "skills/nilaza-ux-design-gate/references/design-system-rules.md",
+      "skills/manifest.json",
+      "PLAN.md",
+      "docs/design/reviews/archive-decisions-2026-12-03.vi.md"
+    ]
+  },
+  "validationCommands": [
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run feature:preflight:test",
+    "npm run skills:validate",
+    "npm run feature:preflight -- --record docs/feature-plans/design-lifecycle-lot0-2026-12-03.json"
+  ],
+  "managerTestPath": "Owner mở docs/design/ARTIFACT_REGISTRY.json (mục designSystem và lifecycle) và skill nilaza-ux-design-gate mục Step 7; chạy npm run design:contract-check: báo 73 màn hình, chỉ số theo lifecycle.",
+  "residualRisk": "Lifecycle values are all current until the Owner decides the contested old-vs-new pairs; the canvas is not yet restructured. skills:sync (install to ~/.claude) still has to run from a checkout with dependencies after merge.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}

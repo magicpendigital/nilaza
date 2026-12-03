@@ -22,7 +22,7 @@ function contracts() {
 test("a well-formed contract passes and summarizes by status and step", () => {
   const data = contracts();
   assert.deepEqual(validateContracts(data, { fileExists }), []);
-  assert.deepEqual(summarizeContracts(data), { total: 2, byStatus: { different: 1, missing: 1 }, byStep: { R1: 2 } });
+  assert.deepEqual(summarizeContracts(data), { total: 2, byStatus: { different: 1, missing: 1 }, byStep: { R1: 2 }, byLifecycle: { current: 2 } });
   assert.deepEqual([...contractBoardIds(data)], ["TarotFreeNote", "TarotAISheet"]);
 });
 
@@ -62,4 +62,21 @@ test("the repository contract file is valid", () => {
   assert.ok(data, "docs/design/SCREEN_CONTRACTS.json must exist");
   assert.deepEqual(validateContracts(data), []);
   for (const board of ["TarotFreeNote", "ReaderSuggest", "TarotNoteStates", "TarotAISheet", "AdminModelCampaigns"]) assert.ok(contractBoardIds(data).has(board), board);
+});
+
+test("lifecycle must be known and an archived board needs supersededBy", () => {
+  const data = contracts();
+  data.screens[0].lifecycle = "retired";
+  data.screens[1].lifecycle = "archived";
+  const errors = validateContracts(data, { fileExists }).join("\n");
+  assert.match(errors, /lifecycle must be one of current, reference, archived/);
+  assert.match(errors, /TarotAISheet: an archived board needs supersededBy/);
+  data.screens[0].lifecycle = "current";
+  data.screens[1].supersededBy = "TarotFreeNote";
+  assert.deepEqual(validateContracts(data, { fileExists }), []);
+});
+
+test("a page registryEntryId missing from the registry is rejected when registryIds is given", () => {
+  const errors = validateContracts(contracts(), { fileExists, registryIds: new Set(["other"]) }).join("\n");
+  assert.match(errors, /registryEntryId entry-a is not an entry/);
 });

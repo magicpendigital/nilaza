@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "taskId": "home-thumbnail-a1-2026-12-03",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Mobile UI: Home rail 'Dành cho bạn' image frame (A1, approved by the Owner 03/12/2026).",
+  "goal": "Show the whole illustration on the two picture cards of the Home rail: frame aspect ratio 3/2, resizeMode contain, dark frame background from tokens, instead of a fixed 150x118 cover that cropped landscape art by 16-22% and portrait art by about 47%.",
+  "successCriteria": [
+    "railImage uses aspectRatio 3/2 with resizeMode contain and the surfaceLowest token; no fixed height 118.",
+    "Card width 150, gap 12, radius, border, copy, order, journal card and accessibility labels are unchanged; images stay accessible={false}.",
+    "signImage (zodiac tile), thumbs and card back are NOT changed.",
+    "tsc, mobile tests, preflight and design contract pass; PLAN.md updated.",
+    "Not verified on a phone (rendering, 150% font, TalkBack); the record says so."
+  ],
+  "writeScope": [
+    "apps/mobile/src/features/home/HomeExperience.tsx",
+    "apps/mobile/src/features/home/__tests__/",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/ux-analysis/home-thumbnail-a1-2026-12-03.md",
+    "docs/customer-reviews/home-thumbnail-a1-2026-12-03.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Zodiac tile (signImage), last-reading thumbs, fan card back and modal card back.",
+    "Flexible card (boards lo0-Flex-*): direction approved, no code in this lot.",
+    "Copy, colours, radii, card order, navigation, data, Admin, web, Supabase.",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "Home > rail 'Dành cho bạn' (two picture cards).",
+    "dataWrite": "None; the change only sets the image frame style, nothing is stored.",
+    "backendContract": "None; no API, database or Edge Function change.",
+    "adminVisibility": "None; a push to main still deploys Admin staging.",
+    "privacySafety": "No user data involved; local art only.",
+    "observability": "None; no new event or log.",
+    "rollback": "Revert the commit."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json checked by scripts/design-contract.mjs"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/design/ux-analysis/home-thumbnail-a1-2026-12-03.md",
+      "sha256": "4e1503f066f1fd37d9c8dc9fa730aa59b21702d3ec6d025c3059b5010cc8751c",
+      "reason": "UX analysis for this lot."
+    },
+    {
+      "path": "docs/customer-reviews/home-thumbnail-a1-2026-12-03.md",
+      "sha256": "6f18365ffd0f927de32b20ed35f67796432cf89f777c0f6d2ddf48c307b652a4",
+      "reason": "Panel findings and decisions."
+    },
+    {
+      "path": "apps/mobile/src/features/home/HomeExperience.tsx",
+      "sha256": "1d447e3c1ba48d3a4673e822575aa7a0f92833b009e42c4833845ecf29037478",
+      "reason": "Home rail that gets the new image frame."
+    },
+    {
+      "path": "apps/mobile/src/features/home/__tests__/HomeExperience.test.tsx",
+      "sha256": "2040f5b8ce713a656a9b004b3a390a55680376a3b864e84dd02fee1e7ea1865a",
+      "reason": "Existing Home tests."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before the first code edit."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "UX analysis, prototype page lo0-thumbnail-2026-12-03, panel, Owner approval 03/12/2026 recorded in the registry."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Three personas on the prototype; record docs/customer-reviews/home-thumbnail-a1-2026-12-03.md."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable.",
+    "sensitiveData": "None; bundled local artwork only, no user data.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "None; no typed or remote input is involved.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if the change needs new copy, a new card kind or a change outside the two rail images.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/mobile/src/features/home/HomeExperience.tsx",
+      "apps/mobile/src/features/home/__tests__/HomeExperience.test.tsx",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/design/ux-analysis/home-thumbnail-a1-2026-12-03.md",
+      "docs/customer-reviews/home-thumbnail-a1-2026-12-03.md",
+      "PLAN.md"
+    ],
+    "note": "Same worktree lot0-wt as design-lifecycle-lot0-2026-12-03 (its documentation changes are listed in that record). Design-gate documents were written before this record."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/home-thumbnail-a1-2026-12-03.json",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "node scripts/design-contract.mjs",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở app > Trang chủ > phần 'Dành cho bạn': hai thẻ có tranh phải hiện trọn bức tranh, không bị cắt; thử đổi bộ bài sang Astral Pop Atelier (tranh dọc: hiện trọn nhưng nhỏ) và chữ lớn 150%.",
+  "residualRisk": "Portrait art (Astral Pop Atelier) is whole but small until the flexible card or a landscape cover exists. Not checked on a phone (rendering, 150% font, TalkBack). Home side padding of 20px was assumed in the prototype.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 03/12/2026: \"Duyệt, làm A1 trước\". A1 only; zodiac tile and A2 not approved.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-lo0-thumbnail-2026-12-03",
+    "screens": [
+      "Home rail Dành cho bạn: thumbnail khung 3:2 (A1)",
+      "Strip 360 ở chữ 100% và 150%"
+    ],
+    "ownerApprovalReference": "Owner 03/12/2026 trong phiên: \"Duyệt, làm A1 trước\", canvas phiên bản 1796288220-510d.",
+    "contractScreens": [
+      "lo0-After",
+      "lo0-Strip"
+    ]
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/home-thumbnail-a1-2026-12-03.md",
+    "purchasePsychology": "No money flow and no paid surface in this lot.",
+    "shareMotivation": "None; the rail is not shared."
+  }
+}
