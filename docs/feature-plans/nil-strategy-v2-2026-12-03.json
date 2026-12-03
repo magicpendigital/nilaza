@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "taskId": "nil-strategy-v2-2026-12-03",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Documentation: Nil strategy v2 and design records (no code, no database, no deploy).",
+  "goal": "Record the Owner's Nil decisions of 03/12/2026 (3x token rule with model-class factor, billing-period pool counted from purchase date, daily limit at 0:00 GMT, Free and Premium rules, 8-segment bar) in a strategy document, link it from the 15/11 document, and register the revised Nil boards.",
+  "successCriteria": [
+    "docs/NIL_STRATEGY_V2_2026-12-03.vi.md exists with decisions, comparison of Claude and ChatGPT limits, formula, worked cost table, open questions and verified/unverified lists.",
+    "The 15/11 strategy points to v2; PLAN.md, registry and contract rows name the revised boards.",
+    "No code, SQL, deploy, secret or setting changed.",
+    "Design contract and preflight pass."
+  ],
+  "writeScope": [
+    "docs/NIL_STRATEGY_V2_2026-12-03.vi.md",
+    "docs/NIL_PRICING_STRATEGY_2026-11-15.vi.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/*, supabase/*, packages/*",
+    "Edge Functions, migrations, RevenueCat and Play configuration",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "None; documentation only.",
+    "dataWrite": "None; documentation files only, no database or user data written.",
+    "backendContract": "None; a later lot (P2) will need SQL and deploy approval from the Owner.",
+    "adminVisibility": "None; a push to main still deploys Admin staging.",
+    "privacySafety": "No user data involved.",
+    "observability": "None; no logging or metric changes, the Nil ledger events are only described in the document.",
+    "rollback": "Revert the commit."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json checked by scripts/design-contract.mjs"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/NIL_PRICING_STRATEGY_2026-11-15.vi.md",
+      "sha256": "b147bac74be7bad3db51a9c957c9501c85fa84176dc486adc9ef62cb230eab8e",
+      "reason": "Strategy being superseded in part."
+    },
+    {
+      "path": "docs/NIL_STRATEGY_V2_2026-12-03.vi.md",
+      "sha256": "578db3450f56f067fb7bd1adab9f0458872599a4a55ce7df5d0110a409ecd202",
+      "reason": "New strategy document."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before commit."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Claude and ChatGPT usage limits and API prices read from official vendor pages on 03/12/2026 via a research sub-agent; summaries came from a small model and are marked unverified where needed."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+      "reason": "Claude usage limits (5-hour window, weekly cap, shared pool) compared in the Nil v2 metering analysis.",
+      "checkedAt": "2026-12-03"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+      "reason": "ChatGPT/Codex usage windows and credits compared in the Nil v2 metering analysis; prices re-checked before configuration.",
+      "checkedAt": "2026-12-03"
+    }
+  ],
+  "securityReview": {
+    "authzRls": "Not applicable; documentation only.",
+    "sensitiveData": "None; no user data.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "Public vendor pages only, treated as data.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if the work needs SQL, a deploy, a store or RevenueCat setting, or a number written into configuration.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/NIL_PRICING_STRATEGY_2026-11-15.vi.md",
+      "docs/NIL_STRATEGY_V2_2026-12-03.vi.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/feature-plans/nil-strategy-v2-2026-12-03.json"
+    ],
+    "note": "Documentation and record files changed in worktree nil-wt for this task."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/nil-strategy-v2-2026-12-03.json",
+    "node scripts/design-contract.mjs",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Đọc docs/NIL_STRATEGY_V2_2026-12-03.vi.md; kiểm các con số trong mục 3.2 và 3.4 với số liệu chi phí thật khi có.",
+  "residualRisk": "All numbers are illustrative from list prices, not measured on the running route; reference model class and Free/Premium sizes are not decided; vendor summaries came from a small model.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 03/12/2026: agreed the Nil v2 proposals and changed the pool period to count from the purchase date. Merge and push need a separate approval.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Documentation and design-record update only; no UI source changes in this task."
+  }
+}

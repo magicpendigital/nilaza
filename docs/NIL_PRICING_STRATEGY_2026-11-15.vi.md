@@ -4,6 +4,8 @@ Ngày: 15/11/2026 · Người nhận: Owner · Trạng thái: **Owner duyệt h�
 
 ---
 
+> **Cập nhật 03/12/2026:** các mục 4, 5, 6 (nhịp cấp, đơn vị Nil, lá làm rõ, khóa ngày) và mục 10 (thanh năng lượng) đã được thay bằng [NIL_STRATEGY_V2_2026-12-03.vi.md](NIL_STRATEGY_V2_2026-12-03.vi.md) theo quyết định của Owner. Phần còn lại giữ nguyên.
+
 ## 0. Tóm tắt điều hành
 
 1. **Ý tưởng Nil là đúng hướng và nên làm**: một ví năng lượng duy nhất, cấp theo gói, trừ khi dùng tính năng AI, giá từng tính năng cấu hình ở Admin. Nó giải quyết ba việc thật: (a) chặn rủi ro lỗ ở nhóm dùng nhiều, (b) thêm/đổi tính năng mà không phải tạo SKU mới, (c) tách giá bán khỏi giá token để đổi model/route không làm vỡ gói.
