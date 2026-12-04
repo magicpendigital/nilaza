@@ -2,7 +2,7 @@ import React from "react";
 import { fireEvent, render } from "@testing-library/react-native";
 import cards from "../../../../../../packages/content/data/tarot-cards.json";
 import { ReadingDetails } from "../../../a2ui/ReadingDetails";
-import { normalizeTarotSections, tarotSnapshotMeaning, tarotResultSource } from "../readingPresentation";
+import { normalizeTarotSections, tarotSnapshotMeaning, tarotResultSource, tarotSourceLabel, shouldHideFreeBlocks } from "../readingPresentation";
 import { getTarotLearningSections } from "../learning";
 
 test("three distinct AI sections survive a JSON save/reopen and remain accessible beyond the summary", () => {
@@ -43,4 +43,33 @@ test("representative teaching covers Major, numbered Minor and Court in VI/EN wi
     expect(vi.every(section => section.body && section.body !== en.find(other => other.id === section.id)?.body)).toBe(true);
   }
   expect(getTarotLearningSections("missing-card", "vi")).toEqual([]);
+});
+
+test("a saved reading with no recorded status does not assert where its text came from, and known statuses keep their lines", () => {
+  const base = { hasDrawId: true, cardCount: 3 };
+  expect(tarotSourceLabel({ ...base, source: "reference", language: "vi", statusMissing: true })).toBe("Bài đọc đã lưu · không phải lời dự đoán");
+  expect(tarotSourceLabel({ ...base, source: "reference", language: "en", statusMissing: true })).toBe("Saved reading · not a prediction");
+  expect(tarotSourceLabel({ ...base, source: "reference", language: "vi" })).toContain("Bài đọc Nilaza · theo ý nghĩa truyền thống");
+  expect(tarotSourceLabel({ ...base, source: "ai", language: "vi" })).toContain("Diễn giải AI theo 3 lá");
+  expect(tarotSourceLabel({ ...base, source: "blocked", language: "en" })).toBe("Safety response");
+});
+
+test("the three free blocks are hidden for the crisis note state and for a blocked reading only", () => {
+  expect(shouldHideFreeBlocks("crisis", "passed")).toBe(true);
+  expect(shouldHideFreeBlocks(undefined, "blocked")).toBe(true);
+  expect(shouldHideFreeBlocks("note", "passed")).toBe(false);
+  expect(shouldHideFreeBlocks(undefined, "fallback")).toBe(false);
+  expect(shouldHideFreeBlocks(undefined, undefined)).toBe(false);
+});
+
+test("the on-device self-harm check also hides the blocks, for guests, local draws and reopened saved readings that have no server status", () => {
+  const crisis = "Mình không muốn sống nữa, có nên thử lại không?";
+  // No note state and no moderation status at all: only the question decides.
+  expect(shouldHideFreeBlocks(undefined, undefined, crisis)).toBe(true);
+  expect(shouldHideFreeBlocks("note", "passed", crisis)).toBe(true);
+  expect(shouldHideFreeBlocks(undefined, "fallback", "I want to end my life, should I try again?")).toBe(true);
+  // An ordinary question, an empty question and a missing question leave the blocks visible.
+  expect(shouldHideFreeBlocks(undefined, undefined, "Mình có nên nhắn lại cho người ấy không?")).toBe(false);
+  expect(shouldHideFreeBlocks(undefined, undefined, "")).toBe(false);
+  expect(shouldHideFreeBlocks(undefined, undefined, undefined)).toBe(false);
 });
