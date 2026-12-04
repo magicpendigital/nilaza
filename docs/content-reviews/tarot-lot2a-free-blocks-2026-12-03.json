@@ -1154,13 +1154,13 @@
     "ownerApproved": 1,
     "block": 0,
     "unsure": 0,
-    "notes": "Panel results only; status draft. No item is Owner-approved except the title rename the Owner decided on 04/12/2026."
+    "notes": "Panel results only; status draft. Owner decisions of 04/12/2026: title rename and the content of all 78 reversed-per-topic cards; no other item is Owner-approved."
   },
   "backlog": [
     "Money topic: a step and a journal question set for \"tiền bạc\" (new content, no financial advice).",
     "Heavy-card safety frame (The Tower, Ten of Swords, Death…) and heavy topics: design awaits canvas approval; code deliberately not added.",
     "Owner re-read of the library lines edited on 2026-12-03 and 2026-12-04 (see pendingOwnerReread in tarot-reading-layers.json).",
-    "Owner to confirm (or reject) the 72 reversed-per-topic cards added 22/11 without a recorded Owner approval of their own.",
+    "RESOLVED 2026-12-04: the Owner approved the content of all 78 reversed-per-topic cards in chat; recorded in tarot-reading-layers.json provenance.ownerCardsApproved. Still open: independent bilingual reader and text-matching check.",
     "Known-status source lines (\"không phải dự đoán chắc chắn\" / \"not a certain prediction\") can read as \"an uncertain prediction\": consider the same wording as the saved-reading line.",
     "Run a text-matching tool against known Tarot books (none run so far).",
     "R4-06 (safety, PRE-EXISTING, open, follow-up awaiting Owner decision): when a guest, local draw or reopened saved reading has a self-harm question and only the on-device check fires (note state is not \"crisis\"), the three free blocks are hidden but nothing shows in their place, so no 115 card. Proposed: render the existing CrisisSupportCard in the freeNote slot (no new copy). First trace the ask and draw steps to see whether 115 was already shown. Not fixed in Lot 2a.",
@@ -1172,7 +1172,7 @@
     "No text-matching tool has been run against Tarot books: the sources role read all 78 reversedTopics entries in their original form in round 3 and found nothing to fix beyond the scope header, but originality by matching is not verified (the provenance line says so).",
     "No human specialist review; English side not read by a native speaker.",
     "Element attributions (Wands=Fire, Cups=Water, Swords=Air, Pentacles=Earth) follow the most common Golden Dawn / Rider-Waite-Smith attribution as reported by the symbolic reviewer; not checked against a printed source by this fork.",
-    "The lines of tarot-reading-layers.json edited on 2026-12-03 and 2026-12-04 await the Owner's re-read; the file is not marked owner-approved. The 72 reversed-per-topic cards added 22/11 have no recorded Owner approval of their own.",
+    "The library lines of tarot-reading-layers.json edited on 2026-12-03 and 2026-12-04 await the Owner's re-read. The Owner approved the content of all 78 reversed-per-topic cards on 2026-12-04; that approval is the Owner's decision recorded from chat and is not a human-specialist or independent bilingual review.",
     "Heavy-card safety frame not implemented (design awaits canvas approval).",
     "The self-harm hide uses the existing on-device oracleSafetySignal keyword check; it can miss phrasing the check does not know.",
     "Not seen on a phone.",
@@ -1181,7 +1181,8 @@
   "ownerDecision": {
     "status": "partial",
     "date": "2026-12-04",
-    "note": "Owner approved only the rename of the block title to \"Một bước nhỏ, nếu bạn muốn\" / \"One small step, if you like\". Everything else (library re-read, heavy-card frame, money topic) is still pending."
+    "note": "Owner approved (1) the rename of the block title to \"Một bước nhỏ, nếu bạn muốn\" / \"One small step, if you like\"; (2) the content of all 78 reversed-per-topic cards (chat, 2026-12-04; recorded in tarot-reading-layers.json provenance.ownerCardsApproved). Everything else (re-read of the edited library lines, heavy-card frame, money topic) is still pending.",
+    "cardsApproved": { "date": "2026-12-04", "scope": "reversedTopics, 78 cards x 3 topics", "display": "Already shown to users: composeLocalReading reads reversedTopics for every card id and the test 'has a reversed meaning for every card and topic' covers all 78; no card is gated." }
   },
   "status": "draft"
 }
