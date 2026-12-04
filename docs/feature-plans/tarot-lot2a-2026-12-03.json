@@ -15,6 +15,7 @@
   ],
   "writeScope": [
     "apps/mobile/App.tsx",
+    "apps/admin/workflow-catalog.js",
     "apps/mobile/src/features/tarot/TarotResultView.tsx",
     "apps/mobile/src/features/tarot/localReading.ts",
     "apps/mobile/src/features/tarot/__tests__/readingPresentation.test.tsx",
@@ -53,6 +54,11 @@
     "sanitized_project_context"
   ],
   "sourceReview": [
+    {
+      "path": "apps/admin/workflow-catalog.js",
+      "sha256": "312ae19271c4af5ce1eeb24d313d947e1e0f9b6b54b4c7c407925cdc28c44854",
+      "reason": "CI fix: refresh the App.tsx source digest after the Lot 2a edit of App.tsx; the diff does not touch the Face Reading card the catalog cites."
+    },
     {
       "path": "AGENTS.md",
       "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
@@ -139,6 +145,7 @@
   "workingTreeReview": {
     "paths": [
       "apps/mobile/App.tsx",
+      "apps/admin/workflow-catalog.js",
       "apps/mobile/src/features/tarot/TarotResultView.tsx",
       "apps/mobile/src/features/tarot/localReading.ts",
       "apps/mobile/src/features/tarot/__tests__/readingPresentation.test.tsx",
