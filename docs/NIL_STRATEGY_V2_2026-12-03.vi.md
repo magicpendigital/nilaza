@@ -102,6 +102,8 @@ Giá model lấy từ trang giá hãng (✅ theo tác tử tra; bản tóm tắt
 
 Cột phân tích sâu luôn là 100 Nil vì hạng chuẩn chính là đơn vị; điều khác nhau là bể và chi phí thật. **Route thật của app (DeepSeek/Xiaomi flash qua OpenRouter) chưa có giá chuẩn trong repo (❓)**: nếu route thật rẻ hơn hạng chuẩn 10 lần thì cùng bể Nil dùng được nhiều gấp 10 lần số lượt. Các số trên **chưa đo chi phí thật** và giá model cần đối chiếu lại trước khi cấu hình.
 
+Ước tính chi phí của route đang chạy (giá OpenRouter 04/12/2026, chưa đo được từ cơ sở dữ liệu) và đề xuất bể Nil, giá lá làm rõ nằm ở `docs/NIL_COST_MEASUREMENT_2026-12-04.vi.md`.
+
 **Phương pháp tối ưu cho cả kinh doanh lẫn trải nghiệm (đề xuất):**
 
 1. **Bể do ngân sách quyết định, theo hai ràng buộc cùng lúc.**
