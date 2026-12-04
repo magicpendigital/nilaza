@@ -43,6 +43,16 @@ export function shouldHideFreeBlocks(noteKind: string | undefined, moderationSta
   return noteKind === "crisis" || moderationStatus === "blocked" || oracleSafetySignal(question ?? "") === "self_harm_signal";
 }
 
+/**
+ * R4-06: when only the on-device check finds a self-harm signal in the question (the personal note is not in its
+ * "crisis" state: guest, local draw without a drawId, reopened saved reading, a note still writing or already
+ * written), the note slot shows the existing 115 support card instead, so hiding the three free blocks never
+ * leaves the person with nothing. The "crisis" note state already renders that card itself.
+ */
+export function shouldShowOnDeviceCrisisCard(noteKind: string | undefined, question?: string): boolean {
+  return noteKind !== "crisis" && oracleSafetySignal(question ?? "") === "self_harm_signal";
+}
+
 /** The source line under the summary. A server draw not yet analysed is Nilaza's own reference reading, not an AI failure. */
 export function tarotSourceLabel(input: { source: "ai" | "reference" | "blocked"; hasDrawId: boolean; cardCount: number; language: string; statusMissing?: boolean }): string {
   const vi = input.language === "vi";

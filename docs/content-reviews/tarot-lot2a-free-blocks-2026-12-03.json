@@ -57,7 +57,7 @@
       },
       "round4": {
         "result": "PASS with one pre-existing REVISE",
-        "open": "R4-06",
+        "open": "R4-06 (handled in the local commit on claude/tarot-crisis-card-2026-12-04; not merged)",
         "block": 0
       }
     },
@@ -1125,9 +1125,9 @@
       "id": "safety-crisis-card-on-device-signal",
       "vi": "(khi chỉ kiểm tra tự hại trên máy kích hoạt và trạng thái ghi chú chưa là \"crisis\", ba khối ẩn nhưng chỗ đó không hiện gì, người dùng không thấy thẻ 115)",
       "en": "(when only the on-device self-harm check fires and the note state is not \"crisis\", the three blocks are hidden but nothing appears in their place, so the user does not see the 115 card)",
-      "verdict": "REVISE-open-pre-existing",
+      "verdict": "REVISE-handled-by-commit-pending-owner-merge",
       "round": 4,
-      "note": "R4-06, round-4 safety REVISE, PRE-EXISTING (not introduced by Lot 2a; Lot 2a only made the gap visible by hiding the blocks). Affects guests, local draws and reopened saved readings. Proposed fix: when oracleSafetySignal(reading.question) === \"self_harm_signal\" and the note state is not \"crisis\", render the existing CrisisSupportCard in the freeNote slot (no new copy). The reviewer was not sure whether the earlier ask/draw steps already show the 115 card. DECISION (editor, 04/12/2026): NOT fixed in Lot 2a; tracked in the backlog as \"follow-up, awaiting Owner decision\", status open; the ask and draw steps must be traced before any fix.",
+      "note": "R4-06, round-4 safety REVISE, PRE-EXISTING (not introduced by Lot 2a; Lot 2a only made the gap visible by hiding the blocks). Affects guests, local draws and reopened saved readings. Proposed fix: when oracleSafetySignal(reading.question) === \"self_harm_signal\" and the note state is not \"crisis\", render the existing CrisisSupportCard in the freeNote slot (no new copy). The reviewer was not sure whether the earlier ask/draw steps already show the 115 card. DECISION (editor, 04/12/2026): NOT fixed in Lot 2a; tracked in the backlog as \"follow-up, awaiting Owner decision\", status open; the ask and draw steps must be traced before any fix. UPDATE (2026-12-04, branch claude/tarot-crisis-card-2026-12-04, local commit, plan docs/feature-plans/tarot-crisis-card-2026-12-04.json): TRACED, then HANDLED by that commit. Trace: TarotAskStep only uses oracleSafetySignal to suppress the far-span card (TarotAskStep.tsx:47) and the draw step shows no 115 card; on the result screen 115 appeared only through the server note state \"crisis\" (TarotFreeNote.tsx), so guest, saved, local-draw and already-written-note cases had hidden blocks and no card. Fix: shouldShowOnDeviceCrisisCard in readingPresentation.ts renders the existing CrisisSupportCard in the freeNote slot (App.tsx), no new copy, blocks still hidden, no duplicate when the note state is \"crisis\". Jest covers vi and en, guest, saved and local draws. Not owner-approved; not merged or pushed; not seen on a phone; the on-device keyword check can still miss phrasings.",
       "contentSha256": "bb099ccba6698826e431503fb53a05a766ab1b3177e4cab08ef7c13f4fa555eb",
       "ownerSpotCheck": false
     },
@@ -1163,7 +1163,7 @@
     "RESOLVED 2026-12-04: the Owner approved the content of all 78 reversed-per-topic cards in chat; recorded in tarot-reading-layers.json provenance.ownerCardsApproved. Still open: independent bilingual reader and text-matching check.",
     "Known-status source lines (\"không phải dự đoán chắc chắn\" / \"not a certain prediction\") can read as \"an uncertain prediction\": consider the same wording as the saved-reading line.",
     "Run a text-matching tool against known Tarot books (none run so far).",
-    "R4-06 (safety, PRE-EXISTING, open, follow-up awaiting Owner decision): when a guest, local draw or reopened saved reading has a self-harm question and only the on-device check fires (note state is not \"crisis\"), the three free blocks are hidden but nothing shows in their place, so no 115 card. Proposed: render the existing CrisisSupportCard in the freeNote slot (no new copy). First trace the ask and draw steps to see whether 115 was already shown. Not fixed in Lot 2a.",
+    "R4-06 (safety, PRE-EXISTING, HANDLED by the local commit on claude/tarot-crisis-card-2026-12-04 on 2026-12-04, awaiting Owner approval to merge; was: follow-up awaiting Owner decision): when a guest, local draw or reopened saved reading has a self-harm question and only the on-device check fires (note state is not \"crisis\"), the three free blocks are hidden but nothing shows in their place, so no 115 card. Proposed: render the existing CrisisSupportCard in the freeNote slot (no new copy). First trace the ask and draw steps to see whether 115 was already shown. Not fixed in Lot 2a. Traced and fixed by tarot-crisis-card-2026-12-04: the ask and draw steps show no 115 card, the result screen now shows the existing CrisisSupportCard in the note slot for an on-device-only self-harm signal.",
     "Optional language: two-card spread of different suits uses the headline \"Hai lá đi theo hai hướng khác nhau, như có hai lực cùng kéo bạn một lúc.\" / \"The two cards point in different directions, as if two forces are pulling you at once.\"; optional English two-card weight line \"Neither card is Major Arcana; both are Minor Arcana, …\". Not applied."
   ],
   "notVerified": [
@@ -1176,7 +1176,7 @@
     "Heavy-card safety frame not implemented (design awaits canvas approval).",
     "The self-harm hide uses the existing on-device oracleSafetySignal keyword check; it can miss phrasing the check does not know.",
     "Not seen on a phone.",
-    "R4-06: not traced whether the ask and draw steps already show the 115 card for a self-harm question; the gap in the result screen (blocks hidden, nothing shown) is open."
+    "R4-06: traced and handled in the local commit on claude/tarot-crisis-card-2026-12-04 (the existing 115 card now shows in the note slot when only the on-device check fires). Not merged, not pushed, not seen on a phone; the on-device keyword check can miss phrasings, so a missed phrasing still shows no card. Not owner-approved."
   ],
   "ownerDecision": {
     "status": "partial",

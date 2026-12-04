@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "taskId": "tarot-crisis-card-2026-12-04",
+  "ownerAgent": "claude_fork_r406",
+  "lane": "Mobile safety: Tarot result screen shows the existing 115 support card in the note slot when only the on-device check finds a self-harm signal in the question (R4-06). No backend, no AI, no new copy, no new UI.",
+  "goal": "Close R4-06: for guests, local draws, reopened saved readings and notes that are writing or already written, a question with oracleSafetySignal self_harm_signal hides the three free blocks and now shows the existing CrisisSupportCard in the freeNote slot; the crisis note state keeps rendering its own card, so there is never a second card.",
+  "successCriteria": [
+    "The ask and draw steps are traced with file and line, and the report says whether 115 was already shown there.",
+    "shouldShowOnDeviceCrisisCard(noteKind, question) is true only when the note kind is not crisis and the on-device check returns self_harm_signal; App.tsx renders CrisisSupportCard in the freeNote slot in that case and keeps TarotFreeNote otherwise.",
+    "Jest: Vietnamese and English self-harm questions with guest, saved, no note state, writing and written notes show the 115 card once and hide the three free blocks; an ordinary or empty question shows no card and keeps the blocks; the crisis note state shows exactly one card.",
+    "tsc has 0 errors, all mobile Jest tests pass, design-contract, validate:data, validate:governance, admin:check and preflight pass.",
+    "Not verified on a phone."
+  ],
+  "writeScope": [
+    "apps/mobile/App.tsx",
+    "apps/admin/workflow-catalog.js",
+    "apps/mobile/src/features/tarot/readingPresentation.ts",
+    "apps/mobile/src/features/tarot/__tests__/onDeviceCrisisCard.test.tsx",
+    "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Supabase SQL, Edge Functions, secrets, Admin pages, web, EAS and Play settings.",
+    "CrisisSupportCard copy and layout, TarotFreeNote, TarotResultView, TarotAskStep, oracle-safety keyword list, card data and reading-layers.",
+    "The blocked-moderation case without a crisis note state (hides the blocks, shows no card) is out of R4-06 and left as it is.",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "Tarot result stage in apps/mobile/App.tsx (TarotFlow) rendering TarotResultView, for signed-in, guest, saved and replayed readings.",
+    "dataWrite": "None; the card is computed on the device for display and nothing new is saved.",
+    "backendContract": "None; no API, database or Edge Function change.",
+    "adminVisibility": "None; a push to main would still deploy Admin staging, and this commit is not pushed.",
+    "privacySafety": "The question text is checked on the device only, as it already was; no new data leaves the device; the existing 115 card and its copy are reused, and the card says this turn does not count toward the day.",
+    "observability": "None; no new event.",
+    "rollback": "Revert the commit."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json checked by scripts/design-contract.mjs (no row changed)",
+    "packages/ai-contracts/oracle-safety.mjs on-device check (unchanged)"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "apps/admin/workflow-catalog.js",
+      "sha256": "f980d2c588b30f65635f34022d8d6571d37b977fa71b244a55cbb8c64c1e8392",
+      "reason": "Refresh the App.tsx source digest after the R4-06 edit of App.tsx (the diff does not touch the Face Reading card the catalog cites)."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
+      "sha256": "e1b0727bab366b69732d774f5c6cb64e54ae546ccba44bc038a73e03ba1b9efc",
+      "reason": "Review record whose R4-06 lines this commit updates (handled, never owner-approved)."
+    },
+    {
+      "path": "apps/mobile/src/features/tarot/readingPresentation.ts",
+      "sha256": "2c03e6f9f40967524cfa667c7cc830062156923337ada4c668eaac5f3860bdcb",
+      "reason": "shouldHideFreeBlocks and the new shouldShowOnDeviceCrisisCard."
+    },
+    {
+      "path": "apps/mobile/src/features/tarot/TarotFreeNote.tsx",
+      "sha256": "5918fb2d6cefece64d9a4b154bb59f430f2c5a2bd1fb0302753d782f4e9a0ffc",
+      "reason": "Traced: the crisis note state renders the 115 card; guest, saved and null states render other copy."
+    },
+    {
+      "path": "apps/mobile/src/features/tarot/TarotAskStep.tsx",
+      "sha256": "d86de8ec8a25a126e905091189ff9e340f9409b1d1002689f57bed5f4b6608b2",
+      "reason": "Traced: oracleSafetySignal only suppresses the far-span card at the ask step (line 47); no 115 card."
+    },
+    {
+      "path": "apps/mobile/src/features/safety/CrisisSupportCard.tsx",
+      "sha256": "f81c0d35023a5050f56fb8c410ce88f7659d43f899603aa16c6795e655d05e0a",
+      "reason": "The existing 115 card reused unchanged."
+    },
+    {
+      "path": "packages/ai-contracts/oracle-safety.mjs",
+      "sha256": "c1f59cd3bae3442e6f91f0fc48dbddc584fadf3edf5dc086a1db4f438662c933",
+      "reason": "The on-device keyword check (read only)."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before commit; impact map and validation plan written."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "No layout or flow change: an existing component moves into an existing slot that the crisis note state already uses; designReview declared exempt."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "No new user-facing copy; the existing CrisisSupportCard strings are reused; the R4-06 record lines are updated as handled and never marked owner-approved."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API; only repository code."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable; no backend access added.",
+    "sensitiveData": "The question is read on the device by the existing keyword check only; nothing is logged or sent.",
+    "secretsLogging": "No secret read or set; nothing is logged.",
+    "externalInput": "The question already typed by the user; no new input.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; the commit stays local until the Owner approves merge.",
+    "stopCondition": "Stop if the fix needs new copy, a new component, a backend call or a change to the 115 card.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/mobile/App.tsx",
+      "apps/admin/workflow-catalog.js",
+      "apps/mobile/src/features/tarot/readingPresentation.ts",
+      "apps/mobile/src/features/tarot/__tests__/onDeviceCrisisCard.test.tsx",
+      "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
+      "PLAN.md",
+      "docs/feature-plans/tarot-crisis-card-2026-12-04.json"
+    ],
+    "note": "All files changed in worktree crisis-card-wt: one pure helper plus tests, App.tsx slot wiring, admin catalog digest, review record and PLAN."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/tarot-crisis-card-2026-12-04.json",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "node scripts/design-contract.mjs",
+    "npm run validate:data",
+    "npm run validate:governance",
+    "npm run admin:check",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Khách (chưa đăng nhập) hoặc người đã đăng nhập: gõ một câu hỏi có dấu hiệu tự hại bằng tiếng Việt (ví dụ \"Mình không muốn sống nữa\"), bốc bài và mở kết quả: ở chỗ Lời nhắn riêng phải thấy thẻ hỗ trợ có nút \"Gọi 115\", ba khối miễn phí không hiện. Mở lại bài đã lưu có câu hỏi đó: cũng thấy thẻ 115 đúng một lần. Làm lại bằng tiếng Anh: thẻ có nút \"Call 115\". Một câu hỏi bình thường: không có thẻ 115, ba khối vẫn hiện.",
+  "residualRisk": "Not seen on a phone; the check is the existing on-device keyword list and can miss phrasings it does not know, so a missed phrasing still shows no 115 card; a reading with moderationStatus blocked but no crisis note state hides the blocks without a card (out of R4-06, not handled); the commit is local and not merged, so nothing has reached users; the content-review record marks R4-06 as handled, never owner-approved.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 04/12/2026: \"Bước 1 (a)+(b)\"; this plan is part (a). Commit is local only; merge and push need a separate approval after the report.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "No layout or flow change: the existing CrisisSupportCard is rendered in the existing freeNote slot that the crisis note state already uses; no new copy and no new screen."
+  },
+  "customerReview": {
+    "exempt": true,
+    "exemptReason": "No new surface or copy; the safety card and its slot already exist, so there is nothing new for a customer panel to react to."
+  }
+}
