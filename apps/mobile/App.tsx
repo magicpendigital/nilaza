@@ -128,7 +128,7 @@ import { AdaptiveNavigation, type NavigationChrome } from "./src/a2ui/AdaptiveNa
 import { playTarotRevealHaptic } from "./src/features/tarot/interactions";
 import { TarotArtworkButton } from "./src/features/tarot/TarotArtworkButton";
 import { ReadingDetails } from "./src/a2ui/ReadingDetails";
-import { normalizeTarotSections, tarotSnapshotMeaning, tarotResultSource, tarotSourceLabel } from "./src/features/tarot/readingPresentation";
+import { normalizeTarotSections, tarotSnapshotMeaning, tarotResultSource, tarotSourceLabel, shouldHideFreeBlocks } from "./src/features/tarot/readingPresentation";
 import { TarotDeepAnalysis } from "./src/features/tarot/TarotDeepAnalysis";
 import { GuestCarryCard } from "./src/features/tarot/GuestCarryCard";
 import { clearGuestDraw, loadGuestDraw, loadOrCreateGuestDeviceId, saveGuestDraw, type StoredGuestDraw } from "./src/features/tarot/guestDraw";
@@ -157,7 +157,7 @@ import { ChatHub } from "./src/features/chat/ChatHub";
 import { JournalHome } from "./src/features/journal/JournalHome";
 import { savedReadingCards } from "./src/features/journal/savedReading";
 import { cardInline, cardSubtitle, cardTitle } from "./src/features/tarot/cardName";
-import { composeLocalReading, deepReadingHook } from "./src/features/tarot/localReading";
+import { composeLocalReading, composeFreeBlocks, deepReadingHook } from "./src/features/tarot/localReading";
 import { requestNumerologyMessage, requestNumerologyReport, requestTarotNote, requestTarotReaderSuggestion, sendProductEvent, type ProductEventName } from "./src/backendClient";
 import { ReaderSuggestPanel, useReaderSuggestion, type ReaderOption, type ReaderSuggestReading } from "./src/features/tarot/ReaderSuggestPanel";
 import { markReaderMismatchShown, ReaderMismatchSheet, readerMismatchAlreadyShown } from "./src/features/tarot/ReaderMismatchSheet";
@@ -2593,6 +2593,8 @@ export function buildTarotReadingResult(
   question: string,
   selected: DrawnTarotCard[],
   interpretation: { summary: string; reflection: string; provenance?: AnswerProvenance; sections?: unknown; promptVersionId?: string; moderationStatus?: "passed" | "blocked" | "fallback";
+    /** A reopened saved reading that recorded no moderation status (shown with a neutral source line). */
+    statusMissing?: boolean;
     drawId?: string; replayed?: boolean; nextDrawAt?: string; clarifier?: TarotClarifier; cardInterpretations?: Array<{ vi: string; en: string }> },
   language: Language = "vi"
 ) {
@@ -2648,6 +2650,7 @@ export function buildTarotReadingResult(
     provenance: parseAnswerProvenance(interpretation.provenance, { feature: "tarot_reading", locale: provenanceLocale }),
     promptVersionId: interpretation.promptVersionId,
     moderationStatus: interpretation.moderationStatus ?? "fallback",
+    statusMissing: interpretation.statusMissing === true,
     createdAt: new Date().toISOString()
   };
 }
@@ -5048,7 +5051,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       sections: snapshot.sections,
       provenance: parseAnswerProvenance(snapshot.provenance),
       promptVersionId: snapshot.promptVersionId,
-      moderationStatus: snapshot.moderationStatus ?? "fallback"
+      moderationStatus: snapshot.moderationStatus ?? "fallback",
+      statusMissing: !snapshot.moderationStatus
     }, snapshot.language ?? language);
     const nextReading: ReturnType<typeof drawReading> = {
       ...restoredReading,
@@ -8673,15 +8677,17 @@ export function TarotFlow({
               };
             })}
             summary={reading.summary}
-            sourceLabel={tarotSourceLabel({ source: tarotResultSource(reading.moderationStatus), hasDrawId: Boolean(reading.drawId), cardCount: reading.selected.length, language })}
+            sourceLabel={tarotSourceLabel({ source: tarotResultSource(reading.moderationStatus), hasDrawId: Boolean(reading.drawId), cardCount: reading.selected.length, language, statusMissing: reading.statusMissing === true })}
             extraSections={reading.sections
-              .filter((section) => !section.cardIds?.length)
+              .filter((section) => !section.cardIds?.length && section.key !== "small_step")
               .map((section, index) => ({ id: `${section.key}-${index}`, title: localizedText(section.title, language), body: localizedText(section.body, language) }))
               .filter((section) => section.body)}
             reflection={reading.reflection}
-            onWriteJournal={onWriteJournal}
-          >
-            {tarotNote.state ? (
+            reflectionIsAi={tarotResultSource(reading.moderationStatus) === "ai"}
+            reflectionSourceUnknown={reading.statusMissing === true || reading.moderationStatus === "blocked"}
+            hideFreeBlocks={shouldHideFreeBlocks(tarotNote.state?.kind, reading.moderationStatus, reading.question ?? "")}
+            freeBlocks={composeFreeBlocks({ cards: reading.selected, positions: reading.selected.map((card) => card.spread), topic: reading.topic ?? tarotTopic, language })}
+            freeNote={tarotNote.state ? (
               <TarotFreeNote
                 language={language}
                 state={tarotNote.state}
@@ -8694,6 +8700,8 @@ export function TarotFlow({
                 }}
               />
             ) : null}
+            onWriteJournal={onWriteJournal}
+          >
             {reading.language && reading.language !== language ? <Text style={styles.muted}>{language === "vi" ? "Đang giữ nguyên ngôn ngữ của bài đọc đã lưu." : "Showing the original language of this saved reading."}</Text> : null}
             {reading.drawId && reading.replayed ? (
               <Text accessibilityLiveRegion="polite" style={styles.muted}>{tarotLockedNote(language === "en" ? "en" : "vi", reading.nextDrawAt)}</Text>

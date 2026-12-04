@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "taskId": "tarot-lot2a-2026-12-03",
+  "ownerAgent": "claude_fork_lot2a",
+  "lane": "Mobile UI: Tarot result screen shows the three free blocks (pairing, small step, question to write) before the paid part, per the Owner-approved redraw (Lot 2a, no backend, no AI).",
+  "goal": "After the personal note on the Tarot result screen, show 'Các lá nói gì với nhau' (computed from the drawn cards: Major vs Minor weight, leading suits with positions, upright vs reversed, plus any pairing the library notices), 'Một bước nhỏ, nếu bạn muốn' and 'Câu hỏi để viết', each marked free with a line saying how it was made, using only the existing reading-layers library.",
+  "successCriteria": [
+    "composeFreeBlocks returns the pairing headline and rules, the prepared step and the prepared question from drawn-card data and tarot-reading-layers.json only; a single card has no pairing block.",
+    "The result screen order is summary, personal note, three free blocks, paid hook (children), then per-card accordions; the old bottom question and the small step inside 'Đọc thêm diễn giải' are gone, so nothing is shown twice.",
+    "An AI-written reflection is kept and labelled as AI; otherwise the prepared question is labelled as prepared.",
+    "'Viết vào Nhật ký' is at least 48 points tall; header rows wrap so 150% text only makes blocks taller.",
+    "No 'Lá làm rõ' Premium block, reader draw card, energy bar or AI confirmation sheet is coded and no fake button is shown; the existing live clarifier button is unchanged.",
+    "tsc has 0 errors, all mobile Jest tests pass, design-contract and preflight pass; PLAN.md, SCREEN_CONTRACTS and registry updated.",
+    "Not verified on a phone."
+  ],
+  "writeScope": [
+    "apps/mobile/App.tsx",
+    "apps/admin/workflow-catalog.js",
+    "apps/mobile/src/features/tarot/TarotResultView.tsx",
+    "apps/mobile/src/features/tarot/localReading.ts",
+    "apps/mobile/src/features/tarot/__tests__/readingPresentation.test.tsx",
+    "apps/mobile/src/features/tarot/readingPresentation.ts",
+    "apps/mobile/src/features/tarot/__tests__/localReading.test.ts",
+    "apps/mobile/src/features/tarot/__tests__/TarotResultView.test.tsx",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/ux-analysis/tarot-lot2a-2026-12-03.md",
+    "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
+    "docs/customer-reviews/tarot-lot2a-2026-12-03.md",
+    "packages/content/data/tarot-reading-layers.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Supabase SQL, Edge Functions, secrets, Admin, web, EAS and Play settings.",
+    "All card data (read only); tarot-reading-layers.json changes only the lines flagged by content-review round 1 (no key or structure change) plus a provenance block.",
+    "The clarifying card UI and the canvas boards tarot-l1-Clarify-* (another session).",
+    "TarotFreeNote, TarotDeepAnalysis, the dock, the reader suggestion panel and guest-only screens.",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "Tarot result stage in apps/mobile/App.tsx (TarotFlow) rendering TarotResultView, for signed-in, guest, saved and replayed readings.",
+    "dataWrite": "None; the blocks are computed on the device for display and nothing new is saved.",
+    "backendContract": "None; no API, database or Edge Function change; AI reading shape unchanged (only the local small_step section is no longer listed under 'Đọc thêm diễn giải').",
+    "adminVisibility": "None; a push to main still deploys Admin staging, and this lot is not pushed.",
+    "privacySafety": "No new data leaves the device; copy is reflective, names no outcome and says what is prepared and what is AI.",
+    "observability": "None; no new event.",
+    "rollback": "Revert the commit."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json checked by scripts/design-contract.mjs",
+    "docs/design/ARTIFACT_REGISTRY.json entry tarot-l1-2026-11-29"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "apps/admin/workflow-catalog.js",
+      "sha256": "312ae19271c4af5ce1eeb24d313d947e1e0f9b6b54b4c7c407925cdc28c44854",
+      "reason": "CI fix: refresh the App.tsx source digest after the Lot 2a edit of App.tsx; the diff does not touch the Face Reading card the catalog cites."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/design/reviews/archive-decisions-2026-12-03.vi.md",
+      "sha256": "9d27e6e2ad0e072f91b8041a8ccd83e12ffff299d9f0125b6f9949d016dab162",
+      "reason": "Owner decision Q1: the three free blocks before the paid part (section 6)."
+    },
+    {
+      "path": "docs/design/ux-analysis/tarot-lot2a-2026-12-03.md",
+      "sha256": "ee08660cdd134c9d74324c6a3f41f68ebf307eec432f01708c40c7cc215f6153",
+      "reason": "UX note for this lot."
+    },
+    {
+      "path": "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
+      "sha256": "b438867c16d1c44aaa554852479dd3467a3a97181bcaa98928a54b3d8fc1c2d0",
+      "reason": "Copy review record for the fixed strings."
+    },
+    {
+      "path": "docs/customer-reviews/tarot-lot2a-2026-12-03.md",
+      "sha256": "5402dd60a51c895f6040ef57c04ba2817bde6a9c777e0a4fb2bcf7cc9039a67e",
+      "reason": "Customer panel status note."
+    },
+    {
+      "path": "apps/mobile/src/features/tarot/localReading.ts",
+      "sha256": "bb9b6e49d071423de4d3f85fdd3f973eaabdf9ffdeff3f8318984814fc87c2c9",
+      "reason": "Library composition the new function extends."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before commit; impact map and validation plan written."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Owner-approved redraw cited; Owner approved the step-block rename on 04/12/2026; UX note lists every deviation from the board; no prototype changes."
+    },
+    {
+      "name": "nilaza-tarot-content-qc",
+      "decision": "verified-current",
+      "evidence": "Reading-layers lines flagged by rounds 1 and 2 were softened or reworded (suit and suitTwo combinations, majorsAll, majorsHalf, element tension and harmony, mixed, reversedMajority, courtsMany, acesMany, one career step, love cups and wands steps, open wands step, decision and love journal questions, provenance originality); no card meaning copy or card id changed; the independent panel (language, safety, symbolic, sources) covered meaning, translation and reflective safety in four rounds (the fourth a light re-check, no BLOCK). The reversedTopics scope header was corrected (78 cards, Owner approved only the 6 samples)."
+    },
+    {
+      "name": "nilaza-tarot-deck-production",
+      "decision": "verified-current",
+      "evidence": "No deck, card image or card copy produced or changed; the reading-layers file is edited only as a content-review fix and its keys and structure are unchanged."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Round 1 of the independent four-role panel (language, safety, symbolic, sources; Claude subagents) ran 2026-12-03 with no BLOCK; REVISE items fixed and recorded in docs/content-reviews as REVISED-pending-round-2. Round 2 has not run."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or external API; only the repository's own library JSON."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable; no backend access added.",
+    "sensitiveData": "The question text is not read by the new blocks; they use card ids, suits, positions and topic only.",
+    "secretsLogging": "No secret read or set; nothing is logged.",
+    "externalInput": "The card data and topic come from the existing draw; no new typed or remote input.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; the commit stays local until the Owner approves merge.",
+    "stopCondition": "Stop if a block needs an outcome claim, a new backend call, new card data not in the library, or a fake paid button.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/mobile/App.tsx",
+      "apps/admin/workflow-catalog.js",
+      "apps/mobile/src/features/tarot/TarotResultView.tsx",
+      "apps/mobile/src/features/tarot/localReading.ts",
+      "apps/mobile/src/features/tarot/__tests__/readingPresentation.test.tsx",
+      "apps/mobile/src/features/tarot/readingPresentation.ts",
+      "apps/mobile/src/features/tarot/__tests__/localReading.test.ts",
+      "apps/mobile/src/features/tarot/__tests__/TarotResultView.test.tsx",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/ux-analysis/tarot-lot2a-2026-12-03.md",
+      "docs/content-reviews/tarot-lot2a-free-blocks-2026-12-03.json",
+      "docs/customer-reviews/tarot-lot2a-2026-12-03.md",
+      "packages/content/data/tarot-reading-layers.json",
+      "PLAN.md",
+      "docs/feature-plans/tarot-lot2a-2026-12-03.json"
+    ],
+    "note": "All files changed in worktree tarot-l2a-wt: pure function plus tests, view slot and blocks, App wiring, docs and ledgers."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/tarot-lot2a-2026-12-03.json",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "node scripts/design-contract.mjs",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Rút một trải bài 3 lá và đọc kết quả: sau Lời nhắn riêng phải có ba khối 'Các lá nói gì với nhau', 'Một bước nhỏ, nếu bạn muốn', 'Câu hỏi để viết', mỗi khối có nhãn Miễn phí; đổi cỡ chữ lên 150% và kiểm không bị cắt chữ; bấm 'Viết vào Nhật ký' mở Nhật ký với câu hỏi; trải một lá thì không có khối 'Các lá nói gì với nhau'. Rút hai lá cùng bộ và kiểm dòng Bộ nói 'hai lá'; ghi chú ở trạng thái khủng hoảng, hoặc câu hỏi có dấu hiệu tự hại (khách cũng vậy), thì cả ba khối phải ẩn.",
+  "residualRisk": "Not seen on a phone or at 150% text; content-review panel rounds 1, 2 and 3 done and fixed (no BLOCK), round 4 (light re-check of the round-3 strings) done, no BLOCK; open pre-existing safety item R4-06 (self-harm question detected only on the device: blocks hidden, no 115 card shown in their place; not fixed in Lot 2a, awaits Owner decision and a trace of the ask and draw steps); no text-matching tool run (the sources role read all 78 reversedTopics entries in round 3); customer panel not run; library lines edited on 2026-12-03 and 2026-12-04 await the Owner's re-read, the Owner approved the content of all 78 reversed-per-topic cards on 2026-12-04 (recorded in provenance.ownerCardsApproved; no independent bilingual reader yet); Owner approved the layout and (04/12) the step block title 'Một bước nhỏ, nếu bạn muốn', not the copy; the self-harm hide relies on the existing on-device keyword check and can miss unknown phrasing; heavy-card safety frame code deliberately not added (design awaits canvas approval); the board's Vietnamese-versus-English card names differ (text uses Vietnamese names).",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner 03/12/2026: 'Bản vẽ lại rất ok… còn lại hãy triển khai theo thiết kế'. Commit is local only; merge and push need a separate approval after the report. Round 2 fixes (04/12/2026) are a second local commit; still no push, PR or merge. Round 3 fixes (04/12/2026) are a third local commit; still no push, PR or merge.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-tarot-l1-2026-11-29",
+    "screens": [
+      "tarot-l1-Result: three free blocks after the personal note",
+      "tarot-l1-Result-ToanTrang: top of page only (free blocks)"
+    ],
+    "ownerApprovalReference": "Owner 03/12/2026 in session: 'Bản vẽ lại rất ok… còn lại hãy triển khai theo thiết kế' (canvas 1796313845-f98c); decision Q1 in docs/design/reviews/archive-decisions-2026-12-03.vi.md section 6.",
+    "contractScreens": [
+      "tarot-l1-Result",
+      "tarot-l1-Result-ToanTrang"
+    ]
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/tarot-lot2a-2026-12-03.md",
+    "purchasePsychology": "No new paid surface or lock in this lot; the three blocks are free and the paid hook is left empty, so there is nothing to sell yet. Panel NOT run (see record).",
+    "shareMotivation": "None; sharing is not changed by this lot."
+  }
+}
