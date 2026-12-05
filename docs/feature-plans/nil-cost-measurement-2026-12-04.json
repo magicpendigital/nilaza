@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "taskId": "nil-cost-measurement-2026-12-04",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Docs only: report of the AI route cost measurement attempt and estimate for the Nil price table and the clarifying card price; one pointer sentence in the Nil strategy section 3.2a (no app code, no database write, no deploy).",
+  "goal": "Record what could be measured (public OpenRouter prices of the configured routes on 04/12/2026, prompt sizes and token caps from code, row counts of the AI trace tables) and what could not (the cost view is service-role only and was denied to the read-only role), estimate per-call cost and Nil charge for light chat, clarifying reading, 9-part deep analysis and Council with the section 3.2a formula, and propose Nil pool sizes and the clarifying card price for Owner decision without changing the formula.",
+  "successCriteria": [
+    "docs/NIL_COST_MEASUREMENT_2026-12-04.vi.md opens with five conclusion lines and labels every number as DA DO, UOC TINH or CHUA BIET.",
+    "The report states the project, date range and row counts of the read-only queries, that the cost view query was denied and no workaround was used, and the source and date of each public price.",
+    "Section 3.2a of the Nil strategy gets exactly one pointer sentence; its formula, k, T and prices are unchanged.",
+    "No Nil number is shown to users; no app code, SQL, deploy, secret or setting changed; preflight and governance checks pass."
+  ],
+  "writeScope": [
+    "docs/NIL_COST_MEASUREMENT_2026-12-04.vi.md",
+    "docs/NIL_STRATEGY_V2_2026-12-03.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/*, supabase/*, packages/*",
+    "PLAN.md (the orchestrator updates it in a separate step)",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "None; documentation only.",
+    "dataWrite": "None; documentation files only. The two read-only SELECT queries on the Nilaza Singapore project wrote nothing.",
+    "backendContract": "None; the Nil wallet, charge and refund remain future server work with their own approvals.",
+    "adminVisibility": "None; a push to main still deploys Admin staging.",
+    "privacySafety": "Only aggregate counts were read; no prompt, question, answer, journal, user id, email or key was selected; the report holds no personal data.",
+    "observability": "None added; the report lists what Admin cost reporting (ai.read) should show to replace the estimate.",
+    "rollback": "Revert the commit."
+  },
+  "canonicalContracts": [
+    "docs/NIL_STRATEGY_V2_2026-12-03.vi.md section 3.2a (formula unchanged)"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "packages/agent-config/model-routing.json",
+      "sha256": "a2cc12332251e13448d9f650bc0590d51c5aa24779f4b307b7add0bcc2f9f568",
+      "reason": "Configured routes and maxOutputTokens per feature used for the estimate."
+    },
+    {
+      "path": "packages/agent-config/persona-model-tiers.json",
+      "sha256": "60ee747c50ebfb18f797f7b26b4ae7fb07d4e19080a18bdb1ad2522f443efd5b",
+      "reason": "Deep tier output, reasoning and history limits used for the heavy scenario."
+    },
+    {
+      "path": "supabase/migrations/20261115120000_ai_cost_by_feature_view.sql",
+      "sha256": "1525e18937ca9e65e07794ef606e5c165eeea5f46ad39b3ec01e1f6df449f4cd",
+      "reason": "Defines the cost view and summary function whose access was denied to the read-only role."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before commit."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Routes, token caps and trace cost view read from the runtime config and migration; no runtime change."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Model prices come from the public OpenRouter model list fetched on 04/12/2026; no package or API is added to the repo."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://openrouter.ai/api/v1/models",
+      "checkedAt": "2026-12-04",
+      "reason": "Public prices per million tokens of deepseek/deepseek-v4.1-flash and xiaomi/mimo-v2.6-flash, the configured primary and fallback routes."
+    }
+  ],
+  "securityReview": {
+    "authzRls": "The read-only role was refused on the service-role-only cost view (42501); no privilege change, no workaround through base tables, RPC or other projects.",
+    "sensitiveData": "Aggregate counts only; no content column or identifier selected.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Public price list only.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a query would select content or identifier columns, write, or need a permission the Owner has not given.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/NIL_COST_MEASUREMENT_2026-12-04.vi.md",
+      "docs/NIL_STRATEGY_V2_2026-12-03.vi.md"
+    ],
+    "note": "New report plus one pointer sentence in section 3.2a; made in worktree nil-cost-wt."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/nil-cost-measurement-2026-12-04.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở docs/NIL_COST_MEASUREMENT_2026-12-04.vi.md: năm dòng kết luận ở đầu, mỗi số có nhãn ĐÃ ĐO, ƯỚC TÍNH hoặc CHƯA BIẾT; mục 3.2a của tài liệu Nil có một câu trỏ tới báo cáo.",
+  "residualRisk": "No real cost was measured: the cost view was denied to the read-only role and the trace tables hold only 116 spans and 54 runs (likely QA). All costs are estimates from public prices and prompt sizes (assumed 3 characters per token, no cache, 26,000 VND per USD) and may be off by tens of percent; the 9-part deep analysis does not exist yet; reasoning-token billing, cache share and fallback share are unknown; pool sizes and the clarifying card price are proposals for Owner.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "Read-only aggregate SELECT via the Supabase MCP on project etfajmrwyywokgafzxsb (Nilaza Singapore) with Owner approval of 04/12/2026: one count of ai_trace_spans and ai_trace_runs with date range succeeded (116 spans, 54 runs, 09/11 to 02/12/2026); one aggregate on nilaza_private.ai_cost_calls was denied (42501) and not retried. Project mcy-staging was not queried."
+  },
+  "note": "Owner 04/12/2026 approved read-only aggregate queries for cost measurement. Local commit only; merge and push need a separate approval after the report.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Documentation only: no screen, flow or copy shown to users changes."
+  }
+}
