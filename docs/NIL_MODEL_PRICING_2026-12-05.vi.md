@@ -433,14 +433,14 @@ Câu nguyên văn của Owner: «Duyệt thiết kế.», kèm bảy câu trả 
 
 | # | Quyết định | Cách đã làm trong thiết kế |
 |---|---|---|
-| 1 | Người dẫn Premium do admin cấu hình trong trang admin. | Cần thêm một chỗ chọn «Người dẫn nào là Premium» ở Admin (mở rộng màn Miễn phí và Premium theo tính năng). **Chưa vẽ**; phải có bản vẽ và Owner duyệt trước khi code (cổng thiết kế). |
+| 1 | Người dẫn Premium do admin cấu hình trong trang admin. Owner nhớ Admin đã có tùy chọn Free/Premium cho Người dẫn. | **Đã kiểm trong mã: đúng.** Admin → Nội dung → Người dẫn có ô «Gói truy cập» cho từng Người dẫn với ba giá trị `free`, `premium-preview`, `premium` (`apps/admin/content.js`). Không cần vẽ màn Admin mới. Hiện cả dữ liệu mẫu đều là `free`. **Chưa kiểm chứng:** app và máy chủ đã khóa chat Người dẫn `premium` với tài khoản Free đúng như thiết kế chưa (bộ gợi ý người dẫn ở máy chủ chỉ lấy `free`), và `premium-preview` được hiểu thế nào khi chat; việc này nằm ở bước làm ví (N2/N3). |
 | 2 | Free hết năng lượng theo F3; trần Nhẹ 3 tin mỗi ngày. | Giữ như đề xuất 12.3; mọi số vẫn là ƯỚC TÍNH, Admin chỉnh. |
 | 3 | Agent chấm theo mô hình ra quyết định, dùng Gemini Decision. | Xem bên dưới. |
 | 4 | Trình bày gói theo đề xuất. | Gói tháng là thẻ chính; gói năm nằm dưới nhãn «Hoặc trả theo năm», viền nhạt hơn. (Tôi hiểu câu 4 theo cách này; nếu Owner muốn khác, nói lại.) |
 | 5 | Bỏ dòng chữ Hoàn tiền. | Đã bỏ khỏi màn mua; chỉ còn «Google Play hiển thị số cuối cùng, kể cả thuế nếu có». |
 | 6 | Gói thêm theo đề xuất. | Giữ «một ít, kha khá, nhiều nhất», không quy ra «khoảng N lần». |
 | 7 | Không ẩn dòng «Premium Plus sắp ra mắt» với người đang trả. | Giữ nguyên. |
-| — | Hạn gói thêm: Owner chưa trả lời. | Dùng mặc định đề xuất **12 tháng**; hỏi lại khi làm hàm ví (N2). |
+| — | Hạn gói thêm: Owner xác nhận «theo mặc định 12 tháng». | 12 tháng kể từ ngày mua; ghi vào sổ cái khi làm hàm ví (N2). Khi quy định của Google Play về hạn dùng thay đổi thì xem lại. |
 
 **Gemini Decision 1 (đã kiểm tài liệu aistudio.google.com ngày 05/12/2026 qua tác nhân đọc trang; chưa gọi thử):**
 - Mã mô hình `gemini-decision-1`. Trả **xác suất đã hiệu chỉnh**, không sinh chữ: câu hỏi kiểu có/không cho xác suất 0,01 đến 0,99 kèm độ tin cậy, kiểu chọn cho xác suất từng lựa chọn, kiểu điểm. Một yêu cầu gửi 1 đến 1.000 câu hỏi.
@@ -456,4 +456,4 @@ Hệ quả thiết kế, thay cho bản đề xuất ở 12.2:
 4. Gửi câu hỏi và câu trả lời của người dùng sang Google là **bên nhận dữ liệu mới**: cần Owner duyệt riêng, cập nhật chính sách riêng tư, khai báo dữ liệu trên Google Play, công tắc đồng ý; chưa làm.
 5. Admin có khối «Gợi ý nhìn sâu» (mô hình chấm, ngưỡng, tần suất, thời gian chờ, bảng kết quả hiện/bấm/mua), đã vẽ ở bảng Admin Giá và Nil.
 
-**Chưa kiểm chứng (bổ sung):** mọi số ở 12.3 là ƯỚC TÍNH; chưa đo chi phí và độ lệch của Agent chấm; prototype vòng 2 đã qua hội đồng khách hàng vòng 2 (giả định, xem `docs/customer-reviews/nil-pricing-admin-2026-12-05.md`); Owner đã duyệt thiết kế 05/12 (xem 12.6, canvas `1796465706-80d6`), chưa có mã.
+**Chưa kiểm chứng (bổ sung):** mọi số ở 12.3 là ƯỚC TÍNH; chưa đo chi phí và độ lệch của Agent chấm; prototype vòng 2 đã qua hội đồng khách hàng vòng 2 (giả định, xem `docs/customer-reviews/nil-pricing-admin-2026-12-05.md`); Owner đã duyệt thiết kế 05/12 (xem 12.6, canvas `1796466869-db3e`), chưa có mã.

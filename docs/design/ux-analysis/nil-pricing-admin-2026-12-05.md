@@ -1,6 +1,6 @@
 # Phân tích UX: Premium chọn gói (có Plus "sắp ra mắt"), Giá và Nil, Thu chi (05/12/2026)
 
-Theo mẫu của `nilaza-ux-design-gate`. Đặc tả đầy đủ: [NIL_ADMIN_PRICING_FINANCE_2026-12-05.vi.md](../../NIL_ADMIN_PRICING_FINANCE_2026-12-05.vi.md). Trạng thái: **Owner đã duyệt thiết kế 05/12/2026** (sau hai vòng hội đồng khách hàng giả định); chưa có mã giao diện. Màn Admin chọn Người dẫn Premium chưa vẽ.
+Theo mẫu của `nilaza-ux-design-gate`. Đặc tả đầy đủ: [NIL_ADMIN_PRICING_FINANCE_2026-12-05.vi.md](../../NIL_ADMIN_PRICING_FINANCE_2026-12-05.vi.md). Trạng thái: **Owner đã duyệt thiết kế 05/12/2026** (sau hai vòng hội đồng khách hàng giả định); chưa có mã giao diện. Admin đã có ô «Gói truy cập» cho từng Người dẫn, không cần vẽ thêm.
 
 ## 0. Tiêu đề
 
