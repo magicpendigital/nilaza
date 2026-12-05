@@ -68,7 +68,7 @@
     },
     {
       "path": "docs/design/ARTIFACT_REGISTRY.json",
-      "sha256": "c60b5a5b812cc02e13a493b00945726accb3ce6dff7366fb91b2c00bc7f94e91",
+      "sha256": "3dbe3e04166950baa23d7c1e5dd305bf374a9a60f82cd833230dcbb51ea06865",
       "reason": "Registry entry theme-switch-2026-12-05 is owner-approved"
     },
     {
@@ -78,7 +78,7 @@
     },
     {
       "path": "docs/feature-plans/theme-switch-design-2026-12-05.json",
-      "sha256": "8b707ef90b482a8704d9451336b00e920f459f8aeb14be74b74ac24640b41a65",
+      "sha256": "c4b8c2eb1ed19e90c7d1a549ee0266b96d86cf50c2e283239b08bfc65dd9f761",
       "reason": "Design-step record this code lot follows"
     },
     {

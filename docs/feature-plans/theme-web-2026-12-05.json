@@ -81,17 +81,17 @@
     },
     {
       "path": "docs/feature-plans/theme-switch-design-2026-12-05.json",
-      "sha256": "652082ee0e9fb928710d23adf08928ab5cabd165ba6cbfb0d51d295dfd1ecbc1",
+      "sha256": "c4b8c2eb1ed19e90c7d1a549ee0266b96d86cf50c2e283239b08bfc65dd9f761",
       "reason": "Design-lot record and Owner approval reference."
     },
     {
       "path": "docs/design/SCREEN_CONTRACTS.json",
-      "sha256": "3220cf65d7b0d5140c271535a9f8f6382d16a3f8042aa5ca18b2ecab6712bc80",
+      "sha256": "b9a68381ba7ff0e9c55f404e6e402f8ec7944e27f4f54529f817c59e768753b9",
       "reason": "theme-sw board rows (Web-Desktop, Web-Mobile, Contrast)."
     },
     {
       "path": "docs/design/ARTIFACT_REGISTRY.json",
-      "sha256": "c60b5a5b812cc02e13a493b00945726accb3ce6dff7366fb91b2c00bc7f94e91",
+      "sha256": "3dbe3e04166950baa23d7c1e5dd305bf374a9a60f82cd833230dcbb51ea06865",
       "reason": "Registry entry theme-switch-2026-12-05 (owner-approved)."
     },
     {

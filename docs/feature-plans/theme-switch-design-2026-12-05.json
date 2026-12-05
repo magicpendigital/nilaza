@@ -55,7 +55,7 @@
     },
     {
       "path": "apps/mobile/src/theme.ts",
-      "sha256": "4c746e6c0fd2265ffcdf489991278033d05e1af1f65f157f4d58fc000cc734dd",
+      "sha256": "ff0ab5126725ea211aeb2885948982b8776fe1816c2a921500582f94e639f2ef",
       "reason": "App colour tokens read for the contrast table (not edited)."
     },
     {
@@ -65,7 +65,7 @@
     },
     {
       "path": "apps/mobile/src/features/profile/ProfileHome.tsx",
-      "sha256": "e1960953954f221db047d7ef327336921b4015a94da79d7aa97939b088c526f7",
+      "sha256": "9209dc387e6223bceabe7a97a86e92ce26afcd70434c6e3c4e5065f397ee3065",
       "reason": "Tôi screen structure read to place the Giao diện row (not edited)."
     }
   ],
