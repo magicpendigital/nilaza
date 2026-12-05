@@ -276,7 +276,7 @@
     },
     {
       "id": "theme-switch-2026-12-05",
-      "title": "Nút chuyển giao diện Sáng / Tối / Theo thiết bị cho website và ứng dụng, kèm bảng độ tương phản chữ trước/sau (nháp 05/12 vòng 2; trang trên canvas Tarot & Chiêm tinh)",
+      "title": "Nút chuyển giao diện Sáng / Tối / Theo thiết bị cho website và ứng dụng, kèm bảng độ tương phản chữ trước/sau (Owner duyệt 05/12 trên bản vòng 2; trang trên canvas Tarot & Chiêm tinh)",
       "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-theme-switch-2026-12-05",
       "screens": [
         "Ghi chú: quy tắc website và ứng dụng, phạm vi theo giai đoạn, câu hỏi Owner, trả lời góp ý nhóm khách hàng vòng 2, phần chưa kiểm chứng (board theme-sw-Notes)",
@@ -288,9 +288,9 @@
         "Ứng dụng: bước chia sẻ lá bài, xem trước ảnh luôn nền tối trong app sáng và tối, khổ dọc 9:16 và vuông (board theme-sw-Share)",
         "Ứng dụng chữ lớn: bản sáng 150% cho Giao diện, Nhật ký, Trò chuyện kèm thanh điều hướng; 200% cho màn Giao diện ở sáng và tối (board theme-sw-App-LargeText)"
       ],
-      "status": "draft",
-      "approvedOn": null,
-      "approvalNote": "Drawn 05/12/2026 for the Owner request of 05/12/2026: a light / dark / system switch on web and app and fixing low-contrast text. Round 2 (canvas version 1796440653-93a2, eight boards) revises round 1 (1796439329-7bc4) after the orchestrator ran the synthetic customer panel (4 personas, no P0; record and designer answers in docs/customer-reviews/theme-switch-2026-12-05.md); the panel has not re-read round 2. NOT approved for code: the Owner has not reviewed it. New Owner questions from round 2: third option label (Theo thiết bị on the boards vs the Owner's Theo hệ thống), a light share card, a light website hero, a 7:1 target for small text with new value #55504C, the one-time hint on Hôm nay. Open Owner questions are on board theme-sw-Notes (default when unset, app scope by phase, three new brand colour variants #E6CC96, #75531C, #8F4653, lighter secondary text, stronger control borders, header button label, Admin). Contrast ratios are computed by the WCAG formula from token values, not measured on a screen; app screens are simplified layouts for colour review only; sample copy is not content-reviewed. UX analysis: docs/design/ux-analysis/theme-switch-2026-12-05.md.",
+      "status": "owner-approved",
+      "approvedOn": "2026-12-05",
+      "approvalNote": "Owner approved on 05/12/2026 (Owner chat message of 05/12/2026 (Vietnamese), relayed to the design agent by the coordinator session; the design agent did not read the original message.) on round 2 of the page (canvas version 1796440653-93a2, eight boards theme-sw-*). Owner answers as relayed: (1) the third option is named “Theo thiết bị”, not “Theo hệ thống”; (2) the share-image plan is fine as drawn, no light share image; (3) the website hero keeps its dark background in the light theme; (4) text below 14px targets 7:1, with #55504C (light) and #B8B0A4 (dark) as a rule; (5) a one-time notice on Hôm nay after the update is agreed; (6) default when nothing is chosen = “Theo thiết bị” (follow the device), with a migration rule: a user who already used the dark app stays on Tối until they choose themselves; (7) website and app are built in parallel, not website first; (8) new colour variants: NOT decided, the Owner asked for an analysis and a proposal (section 16 of the UX analysis is an agent proposal). Limits of this approval: the synthetic customer panel (4 personas, no P0, record in docs/customer-reviews/theme-switch-2026-12-05.md) saw round 1 only and has not re-read round 2; contrast ratios are computed by the WCAG formula, not measured on a screen; app screens are simplified layouts for colour review; sample copy is not content-reviewed; the Notes board on the canvas still lists the questions as open (the answers are recorded here and in section 15 of the UX analysis). UX analysis and implementation split: docs/design/ux-analysis/theme-switch-2026-12-05.md.",
       "featurePlans": [
         "docs/feature-plans/theme-switch-design-2026-12-05.json"
       ]

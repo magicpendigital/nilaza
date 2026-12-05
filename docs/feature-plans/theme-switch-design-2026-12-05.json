@@ -3,12 +3,12 @@
   "taskId": "theme-switch-design-2026-12-05",
   "ownerAgent": "ui_ux_designer_claude_subagent",
   "lane": "Design records only: theme switch (light, dark, follow system) for the public website and the mobile app, plus a contrast review with proposed token fixes; canvas page, registry, screen contract, UX analysis and PLAN bookkeeping (no UI code, no database, no deploy).",
-  "goal": "Answer the Owner request of 05/12/2026 (a light / dark / system switch on web and app, and fixing low-contrast text) with a design step: system impact review, UX analysis, a formula-computed WCAG contrast table with proposed token values for the dark and the light theme, and a draft prototype page theme-switch-2026-12-05 on the existing Nilaza Tarot & Astrology canvas. The page stays draft until the customer panel has run and the Owner approves.",
+  "goal": "Answer the Owner request of 05/12/2026 (a light / dark / system switch on web and app, and fixing low-contrast text) with a design step: system impact review, UX analysis, a formula-computed WCAG contrast table with proposed token values for the dark and the light theme, and a draft prototype page theme-switch-2026-12-05 on the existing Nilaza Tarot & Astrology canvas. The page stayed draft until the customer panel had run and the Owner answered; the Owner approval of 05/12/2026 is recorded in round 3 of this record.",
   "successCriteria": [
     "docs/design/ux-analysis/theme-switch-2026-12-05.md holds the impact review, the UX analysis by the gate template, the contrast table (before and after, marked as formula-computed and not measured on a screen), the phased scope for the app and the open Owner questions.",
     "A new page theme-switch-2026-12-05 exists on the canvas with web boards (1440 and 390, header and footer switch, three states, dark and light), app boards (Tôi → Giao diện, five main screens dark and light, font 150%) and a contrast board; no existing board is edited or removed.",
-    "The registry has a draft entry for the page and the screen contract has a pages row and board rows with status missing; design:contract-check and preflight pass.",
-    "No app or website code, SQL, deploy, secret or setting changed; nothing is recorded as owner-approved."
+    "The registry has an entry for the page (draft until the Owner answered on 05/12/2026, then owner-approved with the answers quoted) and the screen contract has a pages row and board rows with status missing; design:contract-check and preflight pass.",
+    "No app or website code, SQL, deploy, secret or setting changed; owner-approved is recorded only after the Owner answered (05/12/2026, relayed by the coordinator), with the limits of that approval written in the registry note."
   ],
   "writeScope": [
     "docs/design/ARTIFACT_REGISTRY.json",
@@ -78,7 +78,7 @@
     {
       "name": "nilaza-ux-design-gate",
       "decision": "verified-current",
-      "evidence": "Steps 1 to 4 and 7 done here (impact review, design lookup, UX analysis, prototype page on the existing canvas, registry and contract sync); Step 5 (customer panel) was run by the orchestrator on round 1 with 4 personas; this agent answered each finding and republished round 2 (canvas 1796440653-93a2). Step 6 (Owner approval) is not done."
+      "evidence": "Steps 1 to 4 and 7 done here (impact review, design lookup, UX analysis, prototype page on the existing canvas, registry and contract sync); Step 5 (customer panel) was run by the orchestrator on round 1 with 4 personas; this agent answered each finding and republished round 2 (canvas 1796440653-93a2). Step 6: the Owner answered the design questions in chat on 05/12/2026; the coordinator relayed the answers and this agent recorded them (registry, UX analysis sections 15 to 17)."
     }
   ],
   "dependencyReview": {
@@ -112,14 +112,36 @@
     "npm run design:contract:test"
   ],
   "managerTestPath": "Mở canvas Nilaza Tarot & Chiêm tinh, trang \"Nút chuyển giao diện (nháp 05/12)\" (https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-theme-switch-2026-12-05): xem bảng ghi chú, bảng website 1440 và 390, bảng ứng dụng Tôi → Giao diện, năm màn chính tối và sáng, và bảng độ tương phản trước/sau.",
-  "residualRisk": "Contrast ratios are computed by formula from token values, not measured on a real screen; the per-use audit of teal text in the app (36 uses) is not done; boards were not opened in a viewer by this agent and nothing was seen on a device; the customer panel (run by the orchestrator, 4 personas, no P0) has seen round 1 only and has not re-read round 2; sample copy is not content-reviewed; the app effort estimate (3 to 4 weeks for a ThemeProvider) is unmeasured; proposed token values need Owner approval because they add brand colour variants.",
+  "residualRisk": "Contrast ratios are computed by formula from token values, not measured on a real screen; the per-use audit of teal text in the app (36 uses) is not done; boards were not opened in a viewer by this agent and nothing was seen on a device; the customer panel (run by the orchestrator, 4 personas, no P0) has seen round 1 only and has not re-read round 2; sample copy is not content-reviewed; the app effort estimate (3 to 4 weeks for a ThemeProvider) is unmeasured; the Owner has not decided the new colour variants (UX analysis section 16 is an agent proposal); the Owner approval was relayed by the coordinator, this agent did not read the original chat message; the canvas Notes board still shows the questions as open; file lists in the implementation split come from reading the tree, not from a build.",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false
   },
-  "note": "Design step, round 2 after the customer panel (run independently by the orchestrator), awaiting Owner approval. NOT owner-approved; no UI code may start from this record. The panel findings as relayed and the designer answers are in docs/customer-reviews/theme-switch-2026-12-05.md; this docs-only record carries no customerReview block because it changes no UI. When the design is approved a separate code lot needs its own record with designReview status owner-approved and a customerReview record path.",
+  "note": "Design step, round 3: the Owner answered the design questions on 05/12/2026 (relayed by the coordinator) and the registry entry is owner-approved. This record still writes documents only; each code lot (W website, A app GĐ1, A app GĐ2; see section 17 of the UX analysis) needs its own record with its own write scope, designReview and customerReview. The customer review is synthetic and the panel has NOT re-reviewed round 2.",
   "designReview": {
-    "exempt": true,
-    "exemptReason": "Design step only: this record writes documents and registers a DRAFT canvas page; it changes no UI source. The design is NOT owner-approved and awaits the customer panel and the Owner; the exemption does not allow any UI code."
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-theme-switch-2026-12-05",
+    "screens": [
+      "theme-sw-Notes",
+      "theme-sw-Web-Desktop",
+      "theme-sw-Web-Mobile",
+      "theme-sw-App-Settings",
+      "theme-sw-App-Screens",
+      "theme-sw-Contrast",
+      "theme-sw-Share",
+      "theme-sw-App-LargeText"
+    ],
+    "ownerApprovalReference": "Owner chat message of 05/12/2026 (Vietnamese), relayed to the design agent by the coordinator session; the design agent did not read the original message. Answers quoted in the approvalNote of registry entry theme-switch-2026-12-05."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/theme-switch-2026-12-05.md",
+    "purchasePsychology": "Not applicable: the flow has no payment step and premium_buyer was skipped; the light theme is not tied to Premium, no countdown and no offer.",
+    "shareMotivation": "Synthetic P1 from social_sharer: people want to see the image they will send. Round 2 adds a Chia sẻ button on the Tarot result and a share preview (always dark background, 9:16 and square). Hypothesis only: the panel is synthetic, was run by the orchestrator on round 1 and has NOT re-reviewed round 2."
   }
 }

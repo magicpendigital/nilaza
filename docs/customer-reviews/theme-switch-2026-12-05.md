@@ -54,5 +54,5 @@ Góp ý mức P1 của social_sharer: người dùng muốn thấy trước tấ
 ## Outcome
 - Bản vòng 2 đã đăng lại cùng trang canvas (canvas 1796440653-93a2, tám bảng `theme-sw-*`).
 - Nhóm khách hàng **chưa xem lại** bản vòng 2.
-- Vẫn là bản nháp: chưa được Owner duyệt, chưa có mã.
-- Câu hỏi mới cho Owner: tên lựa chọn thứ ba; ảnh chia sẻ nền sáng; phần mở đầu website ở bản sáng; mục tiêu 7:1 cho chữ nhỏ; dòng báo một lần ở Hôm nay.
+- Cập nhật 05/12/2026: Owner đã trả lời qua chat (người điều phối chuyển lại) và duyệt bản vòng 2; chưa có mã. Tên lựa chọn thứ ba là “Theo thiết bị”; không làm ảnh chia sẻ nền sáng; phần mở đầu website giữ nền tối; mục tiêu 7:1 cho chữ nhỏ thành quy tắc; có dòng báo một lần ở Hôm nay. Chi tiết ở mục 15 của `docs/design/ux-analysis/theme-switch-2026-12-05.md`.
+- Việc Owner duyệt không thay cho việc nhóm khách hàng xem lại: các góp ý ở trên vẫn là giả thuyết tổng hợp, chưa thử với người dùng thật.
