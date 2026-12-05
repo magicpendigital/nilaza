@@ -19,7 +19,6 @@
     "apps/mobile/src/",
     "apps/mobile/android/app/src/main/res/",
     "docs/design/SCREEN_CONTRACTS.json",
-    "docs/feature-plans/theme-app-gd1-2026-12-05.json",
     "PLAN.md"
   ],
   "untouchedSurfaces": [
