@@ -36,3 +36,72 @@
 .paper .status.available{color:#165848;background:rgba(14,90,90,.08);border-color:#165848}.paper .status.beta{color:#75531c;background:rgba(201,164,92,.12);border-color:#75531c}.paper .eyebrow{color:var(--teal)}
 #how-it-works,#principles,#reflection,#guides,[data-language-anchor]{scroll-margin-top:88px}button{touch-action:manipulation}
 @media(max-width:850px){#how-it-works,#principles,#reflection,#guides,[data-language-anchor]{scroll-margin-top:80px}}
+
+/* ── Theme switch lot (Owner-approved 05/12/2026) ─────────────────────────────────────────────────────────
+   Tokens for both themes (the light values are in theme-light.css):
+   --edge  edges of inputs, secondary buttons and small controls (3:1 against the surface);
+   --tiny  muted text below 14px (7:1); --soft-text secondary text of the switch; --sel selected option.
+   Overrides carry html:not(#_) to outrank Astro-scoped component styles without !important. */
+:root{--edge:#938f94;--tiny:#b8b0a4;--soft-text:#d0c8bb;--sel:rgba(247,241,230,.12)}
+.paper{--edge:#655f59;--tiny:#55504c;--soft-text:#4a4648;--sel:rgba(21,19,17,.08)}
+
+/* Contrast table rows 3, 4 and 8: control edges were ivory 17% (1.6:1) or ink 18% (1.5:1). */
+html:not(#_) .button.secondary,
+html:not(#_) .language-picker summary,
+html:not(#_) .mobile-menu-toggle,
+html:not(#_) .back-to-top,
+html:not(#_) .waitlist :is(input,select),
+html:not(#_) .date-form input{border-color:var(--edge)}
+html:not(#_) .button.secondary:hover,
+html:not(#_) .language-picker[open] summary,
+html:not(#_) .mobile-menu-toggle:hover,
+html:not(#_) .mobile-menu-toggle:focus-visible,
+html:not(#_) .back-to-top:hover,
+html:not(#_) .back-to-top:focus-visible,
+html:not(#_) .waitlist :is(input,select):focus,
+html:not(#_) .date-form input:focus{border-color:var(--gold)}
+html:not(#_) .waitlist input[aria-invalid="true"]{border-color:var(--form-strong)}
+html:not(#_) .form-status .button{border-color:currentColor}
+
+/* Rows 1 and 2: no gold or moon text on teal (3.4:1 and 3.2:1). Ivory instead (7.1:1); links keep an underline. */
+html:not(#_) .trust-section :is(.eyebrow,.section-lead,a),
+html:not(#_) .safe :is(.eyebrow,a){color:var(--ivory)}
+html:not(#_) .trust-points a{text-decoration:underline;text-underline-offset:3px}
+
+/* Rows 5 to 7 and the Owner rule for text below 14px: muted small text uses --tiny. */
+html:not(#_) .waitlist{--field-label:var(--tiny);--form-muted:var(--tiny)}
+html:not(#_) .category,
+html:not(#_) .guide-note,
+html:not(#_) .demo-note,
+html:not(#_) .demo-tab:not(.active),
+html:not(#_) .status:not(.available):not(.beta),
+html:not(#_) .menu-group-label,
+html:not(#_) .mobile-waitlist-cta span,
+html:not(#_) footer .note,
+html:not(#_) footer .links a:not(:hover),
+html:not(#_) .share-cta-privacy,
+html:not(#_) .keywords li,
+html:not(#_) .date-form label span,
+html:not(#_) .privacy,
+html:not(#_) .share-trust :is(li,p),
+html:not(#_) .beta-more,
+html:not(#_) .back:not(:hover),
+html:not(#_) .astrology-proof figcaption,
+html:not(#_) .astrology-proof .eyebrow,
+html:not(#_) .feature-cap,
+html:not(#_) .capture-note,
+html:not(#_) .example-label,
+html:not(#_) .article-hero a:not(:hover),
+html:not(#_) .article-hero time{color:var(--tiny)}
+/* On a selected row (tinted surface) --tiny drops below 7:1, so the small line uses the secondary text colour. */
+html:not(#_) .language-option small{color:var(--soft-text)}
+/* Secondary button on paper: its text was ivory on ivory in the dark theme (found while measuring). */
+html:not(#_) .paper .button.secondary{color:#151416}
+/* Row 9 also holds for paper blocks inside the dark theme: gold text on ivory is 2.1:1, teal is 7.1:1. */
+html:not(#_) .paper .prose a,
+html:not(#_) .paper .steps span,
+html:not(#_) .paper .arrow{color:var(--teal)}
+
+/* Theme change: fade of about 200 ms (class set by ThemeSwitch for the moment of the change only). */
+html.theme-fade,html.theme-fade *,html.theme-fade *:before,html.theme-fade *:after{transition:background-color .2s ease,color .2s ease,border-color .2s ease,fill .2s ease,stroke .2s ease,box-shadow .2s ease!important}
+@media(prefers-reduced-motion:reduce){html.theme-fade,html.theme-fade *,html.theme-fade *:before,html.theme-fade *:after{transition:none!important}}

@@ -1,0 +1,263 @@
+{
+ "schemaVersion": 1,
+ "taskId": "theme-web-2026-12-05",
+ "ownerAgent": "lot_w_web_subagent_claude",
+ "lane": "Lane A public website UI: Lot W of the Owner-approved light/dark/device theme switch (website only).",
+ "goal": "Give the public website (Astro) the Owner-approved theme switch: a 'Giao diện' button in the header, a three-button strip (Sáng · Tối · Theo thiết bị) in the footer and at the top of the mobile menu, a light palette for all existing pages, the choice remembered in this browser, no flash on load, and the contrast fixes of the table in the UX analysis.",
+ "successCriteria": [
+  "Default follows the device (prefers-color-scheme); choosing Sáng or Tối overrides it and is remembered in localStorage; choosing Theo thiết bị removes the override.",
+  "Order everywhere is Sáng · Tối · Theo thiết bị; English label of the third option is Device; a status line (role=status) says which theme is in use.",
+  "No flash on load: a tiny inline script in <head> applies the stored choice before first paint; without JavaScript the page follows the device and the control is not shown.",
+  "The home hero, illustration frames, the teal trust section and the Safety block keep their dark or teal look in the light theme.",
+  "Contrast rows 1-10 of the table: no gold or moon text on teal (ivory underlined instead), control borders #938F94 in dark and #655F59 in light, Help category labels and guide note fixed, text below 14px uses #B8B0A4 (dark) / #55504C (light). No new colour variant is introduced.",
+  "Theme change fades in about 200 ms and is instant under prefers-reduced-motion.",
+  "The strip is keyboard operable (arrow keys move the choice, Tab leaves), has a visible focus ring and 48px targets, and stacks vertically at 390px with 150% text.",
+  "The 'Xóa tài khoản ứng dụng' link stays apart from the Giao diện control in the footer.",
+  "themePreference unit tests, astro check, astro build with the compatibility check, validate:brand, validate:governance, design:contract-check and feature-preflight --ci pass.",
+  "Rendered pages are compared side by side with the approved boards in light, dark and device mode at desktop and 390px; deviations are listed; real contrast of key pairs is measured in the rendered page."
+ ],
+ "writeScope": [
+  "apps/web/src/styles/",
+  "apps/web/src/layouts/BaseLayout.astro",
+  "apps/web/src/components/",
+  "apps/web/src/lib/themePreference.ts",
+  "apps/web/src/lib/site.ts",
+  "apps/web/src/pages/",
+  "apps/web/tests/",
+  "apps/web/package.json",
+  "apps/web/astro.config.mjs",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "apps/web/public/_headers and every security header (read only)",
+  "Website marketing copy, waitlist form markup and logic, analytics wiring",
+  "Mobile app (Lot A), Admin, Edge Functions, SQL migrations and AI prompts",
+  "Cloudflare Pages / Vercel deployment (needs a separate Owner approval)",
+  "New colour variants (#E6CC96, #8F4653 and similar stay deferred)"
+ ],
+ "impact": {
+  "entryPoint": "Every public page: header button (desktop), strip at the top of the mobile menu, strip in the footer.",
+  "dataWrite": "One localStorage key in the visitor's browser holding 'light' or 'dark' (removed when the visitor picks Theo thiết bị). Nothing is sent to a server.",
+  "backendContract": "None: no request, response or Edge Function contract changes.",
+  "adminVisibility": "Not shown in Admin.",
+  "privacySafety": "The stored value is a display preference only, kept on the device; no personal data, no cookie, no network request.",
+  "observability": "No new events.",
+  "rollback": "Revert the commit(s) of this lot and redeploy the previous website build.",
+  "surfacesUntouched": "Mobile app, backend, AI prompts, Admin, security headers."
+ },
+ "canonicalContracts": [
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/design/ARTIFACT_REGISTRY.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "docs/design/ux-analysis/theme-switch-2026-12-05.md",
+   "sha256": "5d9faffb218ab82c18d3697990db2b6ae469a238214fd902f4e47dd248dfcdf7",
+   "reason": "Source of truth: UX analysis, contrast table (section 10), Owner answers and Lot W file split (sections 14-17)."
+  },
+  {
+   "path": "docs/customer-reviews/theme-switch-2026-12-05.md",
+   "sha256": "8b27126aa1c0a9ea32d5b867916073bd99df93d64442afd4706c850fb98de9a7",
+   "reason": "Synthetic customer panel record for the theme switch."
+  },
+  {
+   "path": "docs/feature-plans/theme-switch-design-2026-12-05.json",
+   "sha256": "8b707ef90b482a8704d9451336b00e920f459f8aeb14be74b74ac24640b41a65",
+   "reason": "Design-lot record and Owner approval reference."
+  },
+  {
+   "path": "docs/design/SCREEN_CONTRACTS.json",
+   "sha256": "3220cf65d7b0d5140c271535a9f8f6382d16a3f8042aa5ca18b2ecab6712bc80",
+   "reason": "theme-sw board rows (Web-Desktop, Web-Mobile, Contrast)."
+  },
+  {
+   "path": "docs/design/ARTIFACT_REGISTRY.json",
+   "sha256": "c60b5a5b812cc02e13a493b00945726accb3ce6dff7366fb91b2c00bc7f94e91",
+   "reason": "Registry entry theme-switch-2026-12-05 (owner-approved)."
+  },
+  {
+   "path": "apps/web/public/_headers",
+   "sha256": "889d52c10c98c6d98b8351a8a9e7e470935d2c9d58b7f35b230754c3f8d14742",
+   "reason": "Read only: CSP allows inline scripts ('unsafe-inline'), so the pre-paint script needs no header change."
+  },
+  {
+   "path": "apps/web/src/styles/global.css",
+   "sha256": "30f54c12ab5f308ce697e66fed5fecf1699bb1b5c0ea04cb62c5bd28e697af18",
+   "reason": "Dark palette tokens and global rules."
+  },
+  {
+   "path": "apps/web/src/styles/responsive.css",
+   "sha256": "366b819d2a390e04938ae43741d701da3cbba6becabe9a6b19c1b4107c7163c9",
+   "reason": "Breakpoints."
+  },
+  {
+   "path": "apps/web/src/layouts/BaseLayout.astro",
+   "sha256": "e5c5357ec3a85e39e471d1c385bd2f9bff4e43ec47b9ece925cc79d1f1c30927",
+   "reason": "Head, theme-color meta, stylesheet imports."
+  },
+  {
+   "path": "apps/web/src/components/Brand.astro",
+   "sha256": "469295075feea744e81d51b0bd72ce5d0b2f85bfd7aa253ad34378f47d2b1810",
+   "reason": "Logo tone selection."
+  },
+  {
+   "path": "apps/web/src/components/SiteHeader.astro",
+   "sha256": "0024b78e91768b25f2e4a016102abda5f1f1dbdc4e36870d8263492fdb6c020a",
+   "reason": "Header bar, language picker, mobile menu."
+  },
+  {
+   "path": "apps/web/src/components/SiteFooter.astro",
+   "sha256": "6cc8e826ca092ea7d28ccf4ba6455d299ad72a017aee543dc32ed67a4e071ea0",
+   "reason": "Footer links including the account-deletion link."
+  },
+  {
+   "path": "apps/web/src/components/FloatingNavigation.astro",
+   "sha256": "136ce4e001cad4d0557dfe7a50fa3da18fc7dc832bd8f2b92313cb7b61f838ab",
+   "reason": "Hard-coded bar colours."
+  },
+  {
+   "path": "apps/web/src/components/WaitlistForm.astro",
+   "sha256": "0061dca50764acb3f722168f2cb6524b0294ee521a32e8283190b9acf1acba16",
+   "reason": "Form colour variables (styled through CSS only; markup and logic untouched)."
+  },
+  {
+   "path": "apps/web/src/components/share/ShareLanding.astro",
+   "sha256": "b6d6000123135c95025ad09b3c805208988f3c72491d702a9b4a7955a085b592",
+   "reason": "Hard-coded input colours."
+  },
+  {
+   "path": "apps/web/src/lib/site.ts",
+   "sha256": "174d48b6620b0d81c1b69181e41cd77ba1cb6affec36e2ed15ec7251da2cd6f0",
+   "reason": "vi/en interface copy."
+  },
+  {
+   "path": "apps/web/package.json",
+   "sha256": "d09ea112c9da7bd18f3ed7422174cc20e82efc55d3548eeab9077c60932c5ce8",
+   "reason": "Scripts; a test script is added."
+  },
+  {
+   "path": "apps/web/astro.config.mjs",
+   "sha256": "6caaf22b8aff968b80cc036b859b55be8747a09540ea58d1b5d284abf0ba7b98",
+   "reason": "Build config; a small Vite plugin appends the follow-the-device copy of the light stylesheet."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record written and preflight run before any website source edit."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Registry entry theme-switch-2026-12-05 is owner-approved (Owner 05/12/2026); this lot implements the Web-Desktop and Web-Mobile boards and the web rows of the Contrast board, with the Owner answers recorded in sections 14-17 of the UX analysis."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Panel record docs/customer-reviews/theme-switch-2026-12-05.md used; rerun on the build stays open and is listed as residual risk."
+  },
+  {
+   "name": "nilaza-brand-experience",
+   "decision": "verified-current",
+   "evidence": "Only existing Design System tokens and the colours named in the approved contrast table are used; charcoal logo masters already exist in apps/web/public/brand/v1/logo; npm run validate:brand is part of the checks."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "Standard web platform only (prefers-color-scheme, matchMedia, localStorage, color-scheme, theme-color meta); no package added. Tests use node --test already used by the repo."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Not applicable.",
+  "sensitiveData": "No personal data; a display preference in localStorage only.",
+  "secretsLogging": "No secret read or set; .env not read.",
+  "externalInput": "The stored value is read from localStorage and accepted only when it is exactly 'light' or 'dark'; anything else is ignored. It is written to a data attribute, never to HTML.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "No migration, deploy or release. The inline pre-paint script is allowed by the existing CSP (script-src includes 'unsafe-inline'); _headers is not changed.",
+  "stopCondition": "Stop and ask if the lot needs a security-header change, a path outside writeScope, a new colour variant or a change to WaitlistForm markup or logic.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   "apps/web/astro.config.mjs",
+   "apps/web/package.json",
+   "apps/web/src/components/Brand.astro",
+   "apps/web/src/components/SiteFooter.astro",
+   "apps/web/src/components/SiteHeader.astro",
+   "apps/web/src/components/ThemeSwitch.astro",
+   "apps/web/src/layouts/BaseLayout.astro",
+   "apps/web/src/lib/site.ts",
+   "apps/web/src/lib/themePreference.ts",
+   "apps/web/src/styles/global.css",
+   "apps/web/src/styles/theme-light.css",
+   "apps/web/tests/themePreference.test.mjs",
+   "docs/design/SCREEN_CONTRACTS.json",
+   "PLAN.md"
+  ],
+  "note": "All listed paths are this lot's own edits, made after the record first passed preflight on a clean worktree cut from 1df6ed1. The record was regenerated when astro.config.mjs joined the scope (before that file was edited); the preflight rerun at that moment was blocked only by the not-yet-acknowledged local edits listed here."
+ },
+ "validationCommands": [
+  "npm --prefix apps/web run check",
+  "npm --prefix apps/web run test",
+  "npm --prefix apps/web run build",
+  "npm run web:share:test",
+  "npm run validate:brand",
+  "npm run validate:governance",
+  "npm run design:contract-check",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Sau khi Owner duyệt đưa lên web: mở trang chủ trên máy tính, bấm nút 'Giao diện' ở thanh trên, chọn Sáng rồi Tối rồi Theo thiết bị; tải lại trang để thấy lựa chọn được nhớ. Trên điện thoại: mở menu, dùng dải ba nút ở đầu menu; kéo xuống cuối trang để thấy dải ba nút ở chân trang, tách khỏi liên kết 'Xóa tài khoản ứng dụng'.",
+ "residualRisk": "Checked on emulated Chromium only (1440, 390 and 260px; light, dark and follow-device); not on a real phone, Safari or Firefox, nor with the real 150% text setting. Customer panel not rerun on the build. Pages without their own board follow the same tokens by extension. Three small-text pairs stay between 6.1 and 6.6:1 because no new colour was allowed (teal eyebrow on the #EEE4D2 strip, the two status chips on light cards). npm run validate:brand fails on a checksum of assets/brand/open-reflection/v1/source/geometry.json: the committed file at HEAD already differs from the manifest hash and this lot does not touch it. Not merged, not deployed.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "Owner decisions (05/12/2026, relayed by the coordinator): third option 'Theo thiết bị' / 'Device'; default follows the device; hero keeps its dark background in the light theme; text below 14px uses #55504C (light) and #B8B0A4 (dark); order Sáng · Tối · Theo thiết bị; fade about 200 ms, instant under reduced motion; no new colour variants. Light palette starts from the uncommitted W2 work (read only).",
+ "designReview": {
+  "status": "owner-approved",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-theme-switch-2026-12-05",
+  "screens": [
+   "Giao diện · website 1440: nút ở thanh trên và dải ba nút ở chân trang, tối và sáng, ba trạng thái",
+   "Giao diện · website 390: dải ba nút trong menu và chân trang, chữ 150%",
+   "Bảng tương phản (các dòng của website)"
+  ],
+  "ownerApprovalReference": "Owner chat message of 05/12/2026 (Vietnamese), relayed to the design agent by the coordinator session; the design agent did not read the original message. Answers quoted in the approvalNote of registry entry theme-switch-2026-12-05.",
+  "contractScreens": [
+   "theme-sw-Web-Desktop",
+   "theme-sw-Web-Mobile",
+   "theme-sw-Contrast"
+  ]
+ },
+ "customerReview": {
+  "personas": [
+   "gen_z_discovery_customer_qa_agent",
+   "emotional_reflection_customer_qa_agent",
+   "wisdom_mentor_customer_qa_agent",
+   "social_sharer_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/theme-switch-2026-12-05.md",
+  "purchasePsychology": "Not applicable: the flow has no payment step and premium_buyer was skipped; the light theme is not tied to Premium, no countdown and no offer.",
+  "shareMotivation": "Synthetic P1 from social_sharer: people want to see the image they will send. Round 2 adds a Chia sẻ button on the Tarot result and a share preview (always dark background, 9:16 and square). Hypothesis only: the panel is synthetic, was run by the orchestrator on round 1 and has NOT re-reviewed round 2."
+ }
+}

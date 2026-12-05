@@ -1,10 +1,12 @@
 ---
 import "../styles/global.css";
 import "../styles/responsive.css";
+import "../styles/theme-light.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import FloatingNavigation from "../components/FloatingNavigation.astro";
 import { locales, type Locale } from "../lib/site";
+import { prePaintScript, themeColors } from "../lib/themePreference";
 const { locale, title, description, image, waitlistTarget } = Astro.props as { locale: Locale; title: string; description: string; image?: string; waitlistTarget?: string };
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -13,7 +15,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="theme-color" content="#151416" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content={themeColors.light} />
+    <meta name="theme-color" content={themeColors.dark} />
+    <!-- Applies a remembered theme before the first paint (no flash). Allowed by the existing CSP; see lib/themePreference.ts. -->
+    <script is:inline set:html={prePaintScript} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />

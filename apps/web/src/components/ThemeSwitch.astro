@@ -1,0 +1,239 @@
+---
+// Theme switch (Owner-approved boards theme-sw-Web-Desktop / theme-sw-Web-Mobile, 05/12/2026).
+// variant "menu": the "Giao diện" button of the header with a small panel of three choices.
+// variant "strip": the row of three buttons used at the top of the mobile menu and in the footer.
+// Order everywhere: Sáng · Tối · Theo thiết bị. Without JavaScript the control is not shown and the
+// page follows the device. All instances on a page stay in sync through the script below.
+import { copy, type Locale } from "../lib/site";
+import { themeChoices } from "../lib/themePreference";
+type Props = { locale: Locale; variant: "menu" | "strip"; place: "header" | "mobile-menu" | "footer" };
+const { locale, variant, place } = Astro.props;
+const t = copy[locale].theme;
+const id = `theme-${place}`;
+const icons = {
+  light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  dark: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  system: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'
+};
+const data = {
+  "data-theme-switch": variant,
+  "data-place": place,
+  "data-label": t.label,
+  "data-using": t.using,
+  "data-following": t.following,
+  "data-remembered": t.remembered,
+  "data-hero-note": t.heroNote,
+  "data-name-light": t.options.light.name,
+  "data-name-dark": t.options.dark.name,
+  "data-name-system": t.options.system.name,
+  "data-device-light": t.options.light.device,
+  "data-device-dark": t.options.dark.device
+};
+---
+{variant === "menu" ? (
+  <div class="theme-switch theme-menu" {...data}>
+    <button class="theme-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls={`${id}-panel`} aria-label={`${t.label}: ${t.options.system.name}`} data-theme-button>
+      <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      <span class="theme-button-text" aria-hidden="true">{t.label} · <span data-theme-current>{t.options.system.name}</span></span>
+      <svg class="theme-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="theme-panel" id={`${id}-panel`} data-theme-panel hidden>
+      <p class="theme-panel-title" id={`${id}-title`}>{t.label}</p>
+      <div role="menu" aria-labelledby={`${id}-title`}>
+        {themeChoices.map(choice => (
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked={choice === "system" ? "true" : "false"} tabindex="-1" data-theme-option={choice}>
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[choice]} />
+            <span>{t.options[choice].name}<small>{t.options[choice].hint}</small></span>
+            <svg class="theme-icon theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </button>
+        ))}
+      </div>
+      <p class="theme-status" role="status" data-theme-status></p>
+    </div>
+  </div>
+) : (
+  <div class="theme-switch theme-strip" {...data}>
+    <span class="theme-strip-label" id={`${id}-label`}>{t.label}</span>
+    <div class="theme-seg" role="radiogroup" aria-labelledby={`${id}-label`}>
+      {themeChoices.map(choice => (
+        <button type="button" role="radio" aria-checked={choice === "system" ? "true" : "false"} tabindex={choice === "system" ? "0" : "-1"} data-theme-option={choice}>
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[choice]} />
+          <span>{t.options[choice].name}</span>
+          <svg class="theme-icon theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        </button>
+      ))}
+    </div>
+    <p class="theme-status" role="status" data-theme-status></p>
+  </div>
+)}
+
+<script>
+  import {
+    LIGHT_QUERY, THEME_STORAGE_KEY, applyThemeChoice, choiceForKey, parseThemeChoice, readThemeChoice,
+    resolveTheme, themeColors, writeThemeChoice, type ThemeChoice
+  } from "../lib/themePreference";
+
+  const root = document.documentElement;
+  const device = window.matchMedia(LIGHT_QUERY);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const switches = [...document.querySelectorAll<HTMLElement>("[data-theme-switch]")];
+  let choice = readThemeChoice();
+  let remembered = choice !== "system";
+  let fadeTimer = 0;
+
+  const optionsOf = (element: HTMLElement) => [...element.querySelectorAll<HTMLButtonElement>("[data-theme-option]")];
+
+  function render() {
+    const resolved = resolveTheme(choice, device.matches);
+    for (const element of switches) {
+      const text = element.dataset;
+      const name = text[`name${choice[0].toUpperCase()}${choice.slice(1)}`] || "";
+      const isMenu = text.themeSwitch === "menu";
+      for (const option of optionsOf(element)) {
+        const checked = option.dataset.themeOption === choice;
+        option.setAttribute("aria-checked", String(checked));
+        if (!isMenu) option.tabIndex = checked ? 0 : -1;
+      }
+      let status = choice === "system"
+        ? (text.following || "").replace("{name}", (resolved === "light" ? text.deviceLight : text.deviceDark) || "")
+        : (text.using || "").replace("{name}", name);
+      if (!isMenu && remembered && choice !== "system") status += ` ${text.remembered}`;
+      if (isMenu && resolved === "light" && document.querySelector("#intro.hero")) status += ` ${text.heroNote}`;
+      const statusLine = element.querySelector<HTMLElement>("[data-theme-status]");
+      if (statusLine && statusLine.textContent !== status) statusLine.textContent = status;
+      const current = element.querySelector<HTMLElement>("[data-theme-current]");
+      if (current) current.textContent = name;
+      element.querySelector("[data-theme-button]")?.setAttribute("aria-label", `${text.label}: ${name}`);
+    }
+    // Browser bar colour: both tags carry the chosen colour, or go back to one per device scheme.
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(meta => {
+      meta.content = choice === "system" ? (meta.media ? themeColors.light : themeColors.dark) : themeColors[resolved];
+    });
+  }
+
+  function choose(next: ThemeChoice) {
+    if (next === choice) return;
+    // Owner decision: fade of about 200 ms, instant when the visitor asks for reduced motion.
+    if (!reducedMotion.matches) {
+      root.classList.add("theme-fade");
+      window.clearTimeout(fadeTimer);
+      fadeTimer = window.setTimeout(() => root.classList.remove("theme-fade"), 260);
+    }
+    choice = next;
+    applyThemeChoice(choice, root);
+    remembered = writeThemeChoice(choice);
+    render();
+  }
+
+  for (const element of switches) {
+    const isMenu = element.dataset.themeSwitch === "menu";
+    const options = optionsOf(element);
+    const button = element.querySelector<HTMLButtonElement>("[data-theme-button]");
+    const panel = element.querySelector<HTMLElement>("[data-theme-panel]");
+    const setOpen = (open: boolean, returnFocus = false) => {
+      if (!button || !panel || panel.hidden === !open) return;
+      panel.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      if (open) {
+        const picker = document.querySelector<HTMLDetailsElement>(".language-picker");
+        if (picker) picker.open = false;
+        (options.find(option => option.dataset.themeOption === choice) || options[0])?.focus({ preventScroll: true });
+      } else if (returnFocus) button.focus({ preventScroll: true });
+    };
+
+    for (const option of options) {
+      option.addEventListener("click", () => choose(parseThemeChoice(option.dataset.themeOption)));
+      option.addEventListener("keydown", event => {
+        const next = choiceForKey(parseThemeChoice(option.dataset.themeOption), event.key);
+        if (!next) return;
+        event.preventDefault();
+        // Row of three (radio group): the arrow keys move the choice itself. Header panel (menu): they move
+        // focus only, and Enter or Space picks.
+        if (!isMenu) choose(next);
+        options.find(candidate => candidate.dataset.themeOption === next)?.focus({ preventScroll: true });
+      });
+    }
+
+    if (button && panel) {
+      button.addEventListener("click", () => setOpen(panel.hidden));
+      button.addEventListener("keydown", event => {
+        if (event.key === "ArrowDown" && panel.hidden) { event.preventDefault(); setOpen(true); }
+      });
+      element.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !panel.hidden) { event.stopPropagation(); setOpen(false, true); }
+        if (event.key === "Tab") setOpen(false);
+      });
+      document.addEventListener("click", event => {
+        if (event.target instanceof Node && !element.contains(event.target)) setOpen(false);
+      });
+      document.querySelector(".language-picker")?.addEventListener("toggle", event => {
+        if ((event.currentTarget as HTMLDetailsElement).open) setOpen(false);
+      });
+    }
+  }
+
+  // Following the device: the status line and the browser bar colour move with it.
+  device.addEventListener("change", () => render());
+  // Another tab of this site changed the choice.
+  window.addEventListener("storage", event => {
+    if (event.key !== null && event.key !== THEME_STORAGE_KEY) return;
+    choice = readThemeChoice();
+    remembered = choice !== "system";
+    applyThemeChoice(choice, root);
+    render();
+  });
+  render();
+</script>
+
+<style>
+  /* Shown only when the pre-paint script ran (JavaScript available). */
+  .theme-switch{display:none}
+  :global(html[data-theme-ready]) .theme-switch{display:block}
+  .theme-icon{flex:none;width:20px;height:20px}
+  .theme-check{display:none;width:16px;height:16px}
+  [aria-checked="true"] .theme-check{display:block}
+  .theme-status{margin:10px 0 0;color:var(--soft-text);font-size:.875rem;line-height:1.45}
+  .theme-status:empty{display:none}
+
+  /* Header button and panel. */
+  .theme-menu{position:relative;flex-shrink:0}
+  .theme-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;min-height:48px;padding:0 12px;border:1px solid var(--edge);border-radius:var(--radius);background:transparent;color:var(--ivory);font:inherit;font-size:.85rem;font-weight:500;white-space:nowrap;cursor:pointer}
+  .theme-button[aria-expanded="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+  .theme-button-text{display:none}
+  .theme-chevron{flex:none;width:16px;height:16px}
+  .theme-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:3;width:300px;max-width:calc(100vw - 28px);padding:8px;border:1px solid var(--edge);border-radius:16px;background:var(--ink-2);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .theme-panel[hidden]{display:none}
+  .theme-panel-title{margin:8px 12px 6px;color:var(--tiny);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .theme-option{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 12px;border:2px solid transparent;border-radius:12px;background:transparent;color:var(--ivory);font:inherit;font-size:1rem;line-height:1.35;text-align:left;cursor:pointer}
+  .theme-option small{display:block;color:var(--soft-text);font-size:.8rem;font-weight:400}
+  .theme-option:hover{background:var(--sel)}
+  .theme-option[aria-checked="true"]{border-color:var(--gold);background:var(--sel);font-weight:700}
+  .theme-option .theme-check{display:block;margin-left:auto;color:var(--gold);visibility:hidden}
+  .theme-option[aria-checked="true"] .theme-check{visibility:visible}
+  .theme-panel .theme-status{margin:8px 12px 6px}
+
+  /* Row of three. */
+  .theme-strip-label{display:block;margin:0 0 8px;color:var(--soft-text);font-size:.875rem;font-weight:600}
+  .theme-seg{display:inline-flex;flex-wrap:wrap;gap:2px;max-width:100%;padding:3px;border:1px solid var(--edge);border-radius:28px}
+  .theme-seg button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:2px solid transparent;border-radius:999px;background:transparent;color:var(--soft-text);font:inherit;font-size:.94rem;font-weight:500;white-space:nowrap;cursor:pointer}
+  .theme-seg button:hover{color:var(--ivory)}
+  .theme-seg button[aria-checked="true"]{border-color:var(--gold);background:var(--sel);color:var(--ivory);font-weight:700}
+  .theme-button:focus-visible,.theme-option:focus-visible,.theme-seg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  /* Places. */
+  .theme-switch[data-place="mobile-menu"]{margin:4px 10px 10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  :global(html[data-theme-ready]) .theme-switch[data-place="header"]{display:block}
+  @media(min-width:1280px){.theme-button-text{display:inline}}
+  @media(max-width:850px){
+    :global(html[data-theme-ready]) .theme-switch[data-place="header"]{display:none}
+    .theme-seg{display:flex;width:100%}
+    .theme-seg button{flex:1 1 auto;justify-content:center;gap:6px;padding:0 8px}
+  }
+  /* Narrow phones and large text: the row would not fit, so the three buttons stack (board theme-sw-Web-Mobile, 150%). */
+  /* em in a media query follows the text size set in the browser: 22.4em is 358px at 100% and 538px at 150%. */
+  @media(max-width:22.4em){
+    .theme-seg{flex-direction:column;border-radius:20px}
+    .theme-seg button{flex:none;justify-content:flex-start;min-height:56px;padding:6px 16px;border-radius:16px;white-space:normal;text-align:left}
+    .theme-seg .theme-check{margin-left:auto}
+  }
+</style>
