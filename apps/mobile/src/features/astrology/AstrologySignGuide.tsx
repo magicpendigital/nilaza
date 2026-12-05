@@ -2,7 +2,8 @@ import React from "react";
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import signGuides from "../../../../../packages/content/data/astrology-zodiac-guides.json";
 import chapterData from "../../../../../packages/content/data/astrology-mythology-chapters.json";
-import { colors, radius, spacing, typography } from "../../theme";
+import { alpha, radius, spacing, typography, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 import type { AstrologyLanguage, AstrologySignId } from "./contracts";
 import { ReadingDetails } from "../../a2ui/ReadingDetails";
 
@@ -24,6 +25,7 @@ export function AstrologySignGuide({
   placementLabel?: string;
   onReflection?: (title: string, prompt: string) => void;
 }) {
+  const styles = useThemedStyles(makeStyles);
   const guide = signGuides.signs.find((item) => item.id === signId);
   if (!guide) return null;
 
@@ -154,10 +156,10 @@ export function AstrologySignGuide({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   container: {
-    backgroundColor: "rgba(14, 90, 90, 0.10)",
-    borderColor: "rgba(201, 164, 92, 0.24)",
+    backgroundColor: alpha(colors.teal, 0.1),
+    borderColor: alpha(colors.gold, 0.24),
     borderRadius: radius.card,
     borderWidth: 1,
     gap: spacing.sm,
@@ -167,11 +169,11 @@ const styles = StyleSheet.create({
     // Chart Story places this card on an ivory sheet. The detail/library
     // palette intentionally stays dark, but reusing it here made the copy
     // nearly disappear into the light parchment surface.
-    backgroundColor: "rgba(14, 90, 90, 0.08)",
-    borderColor: "rgba(14, 90, 90, 0.28)",
+    backgroundColor: alpha(colors.teal, 0.08),
+    borderColor: alpha(colors.teal, 0.28),
   },
   detailContainer: {
-    backgroundColor: "rgba(14, 90, 90, 0.14)",
+    backgroundColor: alpha(colors.teal, 0.14),
     gap: spacing.md,
     padding: spacing.lg,
   },
@@ -201,7 +203,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   metaText: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 13,
     lineHeight: 20,
@@ -219,7 +221,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   note: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 13,
     lineHeight: 21,
@@ -235,8 +237,8 @@ const styles = StyleSheet.create({
     lineHeight: 17,
   },
   reflection: {
-    backgroundColor: "rgba(201, 164, 92, 0.08)",
-    borderColor: "rgba(201, 164, 92, 0.22)",
+    backgroundColor: alpha(colors.gold, 0.08),
+    borderColor: alpha(colors.gold, 0.22),
     borderRadius: radius.card,
     borderWidth: 1,
     gap: spacing.sm,
@@ -267,7 +269,7 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.72 },
   disclaimer: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     lineHeight: 19,

@@ -9,7 +9,7 @@ import {
 } from "@expo-google-fonts/hanken-grotesk";
 import { AstrologyExperience } from "./AstrologyExperience";
 import { AstrologyPersistence } from "./persistence";
-import { colors } from "../../theme";
+import { useTheme } from "../../themeContext";
 
 // Dev-only isolated namespace. Never reuses a signed-in account or calls the backend.
 const previewStorage: AstrologyPersistence = {
@@ -29,6 +29,7 @@ const previewStorage: AstrologyPersistence = {
 
 /** Dev-only full feature review. Use synthetic inputs; storage is isolated from accounts. */
 export default function MythologyPreview() {
+  const { colors } = useTheme();
   const [language, setLanguage] = useState<"vi" | "en">("vi");
   const [loaded, error] = useFonts({
     EBGaramond_400Regular,

@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, layout, radius, typography } from "../../theme";
+import { layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { dailyReminderTimes, reminderTimeLabel, type DailyReminder } from "./dailyReminder";
 
@@ -16,6 +17,9 @@ export type ProfileHomeProps = {
   tone: string;
   birth: string;
   languageLabel: string;
+  /** Appearance row (theme switch): current choice as text, e.g. "Tối". The row is hidden when onAppearance is missing. */
+  appearanceLabel?: string;
+  onAppearance?: () => void;
   reminder: DailyReminder;
   onReminderChange: (next: DailyReminder) => void;
   onEdit: () => void;
@@ -38,10 +42,12 @@ export type ProfileHomeProps = {
   version: string;
 };
 
-function Row({ icon, title, detail, onPress, right, danger }: { icon: keyof typeof Ionicons.glyphMap; title: string; detail?: string; onPress?: () => void; right?: ReactNode; danger?: boolean }) {
+function Row({ icon, title, detail, onPress, right, danger, testID }: { icon: keyof typeof Ionicons.glyphMap; title: string; detail?: string; onPress?: () => void; right?: ReactNode; danger?: boolean; testID?: string }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const body = (
     <>
-      <Ionicons name={icon} size={19} color={danger ? colors.rose : colors.gold} />
+      <Ionicons name={icon} size={19} color={danger ? colors.errorText : colors.gold} />
       <View style={s.flex}>
         <Text style={[s.rowTitle, danger && s.danger]}>{title}</Text>
         {detail ? <Text numberOfLines={2} style={s.rowDetail}>{detail}</Text> : null}
@@ -50,13 +56,14 @@ function Row({ icon, title, detail, onPress, right, danger }: { icon: keyof type
     </>
   );
   return onPress ? (
-    <Pressable accessibilityRole="button" onPress={onPress} style={s.row}>{body}</Pressable>
+    <Pressable accessibilityRole="button" testID={testID} onPress={onPress} style={s.row}>{body}</Pressable>
   ) : (
     <View style={s.row}>{body}</View>
   );
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <View style={s.section}>
       <Text style={s.kicker}>{title}</Text>
@@ -67,6 +74,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export function ProfileHome(props: ProfileHomeProps) {
   const { language, reminder } = props;
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [timesOpen, setTimesOpen] = useState(false);
   const subtitle = [props.signLabel, props.memberSince ? (vi ? `bạn đồng hành từ ${props.memberSince}` : `with Nilaza since ${props.memberSince}`) : undefined].filter(Boolean).join(" · ");
@@ -116,16 +125,19 @@ export function ProfileHome(props: ProfileHomeProps) {
       <Section title={vi ? "Cá nhân hóa" : "Personalisation"}>
         <Row icon="sparkles-outline" title={vi ? "Mục tiêu" : "Goals"} detail={props.goals} onPress={props.onPreferences} />
         <Row icon="chatbubble-ellipses-outline" title={vi ? "Giọng trò chuyện" : "Conversation tone"} detail={props.tone} onPress={props.onPreferences} />
-        <Row icon="planet-outline" title={vi ? "Ngày sinh, tên & bản đồ" : "Birth date, name & maps"} detail={props.birth} onPress={props.onBirth} />
+        <Row icon="calendar-outline" title={vi ? "Ngày sinh, tên & bản đồ" : "Birth date, name & maps"} detail={props.birth} onPress={props.onBirth} />
         <Row icon="language-outline" title={vi ? "Ngôn ngữ" : "Language"} detail={props.languageLabel} onPress={props.onEdit} />
+        {props.onAppearance ? (
+          <Row icon="contrast-outline" testID="profile-appearance-row" title={vi ? "Giao diện" : "Appearance"} detail={props.appearanceLabel} onPress={props.onAppearance} />
+        ) : null}
       </Section>
 
       <Section title={vi ? "Thông báo" : "Notifications"}>
-        <Row icon="sunny-outline" title={vi ? "Nhắc lá bài hôm nay" : "Today's card reminder"}
+        <Row icon="notifications-outline" title={vi ? "Nhắc lá bài hôm nay" : "Today's card reminder"}
           detail={vi ? `Mỗi ngày lúc ${reminderTimeLabel(reminder)}` : `Every day at ${reminderTimeLabel(reminder)}`}
           onPress={() => setTimesOpen((open) => !open)}
           right={<Switch accessibilityLabel={vi ? "Nhắc lá bài hôm nay" : "Today's card reminder"} value={reminder.enabled}
-            onValueChange={(enabled) => props.onReminderChange({ ...reminder, enabled })} trackColor={{ true: colors.gold, false: "#3A3533" }} thumbColor={colors.ivory} />} />
+            onValueChange={(enabled) => props.onReminderChange({ ...reminder, enabled })} trackColor={{ true: colors.gold, false: colors.trackOff }} thumbColor={colors.onTeal} />} />
         {timesOpen ? (
           <View style={s.times} accessibilityRole="radiogroup">
             {dailyReminderTimes.map((time) => {
@@ -139,7 +151,7 @@ export function ProfileHome(props: ProfileHomeProps) {
             })}
           </View>
         ) : null}
-        <Row icon="notifications-outline" title={vi ? "Thông báo khác" : "Other notifications"} onPress={props.onNotifications} />
+        <Row icon="options-outline" title={vi ? "Thông báo khác" : "Other notifications"} onPress={props.onNotifications} />
       </Section>
 
       <Section title={vi ? "Riêng tư & dữ liệu" : "Privacy & data"}>
@@ -163,35 +175,35 @@ export function ProfileHome(props: ProfileHomeProps) {
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { gap: 16, paddingTop: 8 },
   flex: { flex: 1, minWidth: 0 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, lineHeight: 40 },
   identity: { flexDirection: "row", alignItems: "center", gap: 14 },
   identityCard: { flex: 1, minWidth: 0, minHeight: layout.minimumTouchTarget, flexDirection: "row", alignItems: "center", gap: 14 },
-  whoAmI: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5, marginTop: 4 },
-  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: "rgba(201, 164, 92, 0.18)", alignItems: "center", justifyContent: "center" },
+  whoAmI: { color: colors.link, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5, marginTop: 4 },
+  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.accentSoft, alignItems: "center", justifyContent: "center" },
   avatarText: { color: colors.gold, fontFamily: typography.headlineRegularFontFamily, fontSize: 26 },
   name: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24 },
-  edit: { minHeight: 40, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", justifyContent: "center" },
+  edit: { minHeight: 40, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, justifyContent: "center" },
   editText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
   stats: { flexDirection: "row", gap: 8 },
   firstSteps: { padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 4 },
   firstStepsTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 18 },
   stat: { flex: 1, minWidth: 0, padding: 12, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 2 },
   statValue: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 26 },
-  statLabel: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  statLabel: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   section: { gap: 8 },
-  kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
+  kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   card: { borderRadius: radius.card, backgroundColor: colors.cardDark, overflow: "hidden" },
-  row: { minHeight: layout.minimumTouchTarget + 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: "row", alignItems: "center", gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: "rgba(247, 241, 230, 0.08)" },
+  row: { minHeight: layout.minimumTouchTarget + 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: "row", alignItems: "center", gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.hairline },
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  rowDetail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17, marginTop: 2 },
-  danger: { color: colors.rose },
+  rowDetail: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17, marginTop: 2 },
+  danger: { color: colors.errorText },
   times: { flexDirection: "row", flexWrap: "wrap", gap: 8, paddingHorizontal: 14, paddingVertical: 10 },
-  time: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", justifyContent: "center" },
+  time: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, justifyContent: "center" },
   timeActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   timeText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   timeTextActive: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
-  footer: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12, textAlign: "center", marginTop: 4 }
+  footer: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, textAlign: "center", marginTop: 4 }
 });

@@ -13,7 +13,8 @@ import {
 import chaptersData from "../../../../../packages/content/data/astrology-mythology-chapters.json";
 import depthData from "../../../../../packages/content/data/astrology-mythology-depth.json";
 import fixtureData from "../../../../../packages/content/data/astrology-chart-fixtures.json";
-import { colors, typography } from "../../theme";
+import { typography, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 import { FeatureVisualId, getFeatureVisual } from "../../visualAssets";
 import {
   AstrologyChartPresentation,
@@ -89,6 +90,7 @@ export function MythologyWorld({
   aiUnlockLabel?: string;
   aiCrisis?: boolean;
 }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [selected, setSelected] = useState(
     Math.max(
@@ -549,7 +551,7 @@ export function MythologyWorld({
     </View>
   );
 }
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { flex: 1, minHeight: 0, backgroundColor: colors.charcoal },
   top: {
     flexDirection: "row",
@@ -595,7 +597,7 @@ const s = StyleSheet.create({
   },
   note: {
     fontFamily: typography.bodyFontFamily,
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 13,
     lineHeight: 21,
     marginVertical: 10,
@@ -607,7 +609,7 @@ const s = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: colors.tealDeep,
   },
-  card: { padding: 16, gap: 12, borderRadius: 8, backgroundColor: "#1B2928" },
+  card: { padding: 16, gap: 12, borderRadius: 8, backgroundColor: colors.tealDeep },
   question: {
     fontFamily: typography.headlineRegularFontFamily,
     color: colors.ivory,

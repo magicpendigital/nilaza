@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 
 // Account deletion (Google Play requirement). The person types the phrase themselves; the app then
@@ -13,6 +14,7 @@ export function DeleteAccountPanel({ language, onDelete, notice }: {
   /** Optional extra explanation shown under the main text (e.g. the Google Play subscription notice). */
   notice?: ReactNode;
 }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const phrase = vi ? deletePhrase.vi : deletePhrase.en;
   const [typed, setTyped] = useState("");
@@ -45,12 +47,12 @@ export function DeleteAccountPanel({ language, onDelete, notice }: {
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { gap: 12, paddingTop: 8 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 28 },
   body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, marginTop: 6 },
-  input: { minHeight: 52, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(231, 183, 190, 0.5)", paddingHorizontal: 18, color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, backgroundColor: colors.cardDark },
+  input: { minHeight: 52, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.errorText, 0.5), paddingHorizontal: 18, color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, backgroundColor: colors.cardDark },
   error: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   danger: { minHeight: 52, borderRadius: radius.pill, backgroundColor: colors.rose, alignItems: "center", justifyContent: "center", marginTop: 6 },
   disabled: { opacity: 0.45 },

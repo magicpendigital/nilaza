@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { CrisisSupportCard } from "../safety/CrisisSupportCard";
 import type { TarotNote, TarotNoteExperiment, TarotNoteOutcome } from "./tarotNote";
@@ -103,6 +104,7 @@ export type TarotFreeNoteProps = {
 };
 
 export function TarotFreeNote({ language, state, reduceMotion = false, onRetry, onReveal, onSignIn, onFeedback }: TarotFreeNoteProps) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [feedback, setFeedback] = useState<TarotNoteFeedback | null>(null);
 
@@ -196,6 +198,7 @@ export function TarotFreeNote({ language, state, reduceMotion = false, onRetry, 
 }
 
 function NoteSkeleton({ language, reduceMotion }: { language: Language; reduceMotion: boolean }) {
+  const s = useThemedStyles(makeStyles);
   const pulse = useRef(new Animated.Value(0.5)).current;
   useEffect(() => {
     if (reduceMotion) return;
@@ -216,26 +219,26 @@ function NoteSkeleton({ language, reduceMotion }: { language: Language; reduceMo
   );
 }
 
-const s = StyleSheet.create({
-  box: { marginTop: 16, padding: 16, gap: 10, borderRadius: radius.card, backgroundColor: "#1F1B17", borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.35)" },
+const makeStyles = (colors: Palette) => StyleSheet.create({
+  box: { marginTop: 16, padding: 16, gap: 10, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: alpha(colors.gold, 0.35) },
   head: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 },
   label: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.2 },
   badge: { color: colors.ink, backgroundColor: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 0.8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
   need: { color: colors.ivory, fontFamily: typography.headlineFontFamily, fontSize: 21, lineHeight: 28 },
-  paragraph: { color: "#E3DCCF", fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 23 },
+  paragraph: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 23 },
   askThem: { color: colors.ivory, fontFamily: typography.bodyItalicFontFamily, fontSize: 15, lineHeight: 23 },
-  footnote: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  feedbackRow: { gap: 8, borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.1)", paddingTop: 10 },
+  footnote: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  feedbackRow: { gap: 8, borderTopWidth: 1, borderTopColor: alpha(colors.ivory, 0.1), paddingTop: 10 },
   feedbackQuestion: { color: colors.textMid, fontFamily: typography.bodyMediumFontFamily, fontSize: 14 },
   feedbackButtons: { flexDirection: "row", gap: 10 },
-  feedbackButton: { minHeight: 44, minWidth: 88, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.3)", alignItems: "center", justifyContent: "center" },
+  feedbackButton: { minHeight: 44, minWidth: 88, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   feedbackText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
   thanks: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
   primary: { minHeight: 48, borderRadius: 999, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   primaryText: { color: colors.ink, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  secondary: { minHeight: 44, alignSelf: "flex-start", borderRadius: 999, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.3)", alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
+  secondary: { minHeight: 44, alignSelf: "flex-start", borderRadius: 999, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   secondaryText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
   skeleton: { gap: 8 },
-  skeletonLine: { height: 12, borderRadius: 6, backgroundColor: "rgba(247, 241, 230, 0.14)" },
+  skeletonLine: { height: 12, borderRadius: 6, backgroundColor: alpha(colors.ivory, 0.14) },
   writing: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20, marginTop: 4 }
 });

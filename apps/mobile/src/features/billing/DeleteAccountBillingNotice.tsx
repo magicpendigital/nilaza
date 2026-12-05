@@ -1,6 +1,7 @@
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { playSubscriptionsUrl } from "./PaywallPanel";
 
@@ -29,6 +30,8 @@ export function DeleteAccountBillingNotice({ language, premiumActive, openUrl = 
   premiumActive: boolean;
   openUrl?: (url: string) => Promise<unknown>;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const t = language === "vi" ? deleteAccountBillingCopy.vi : deleteAccountBillingCopy.en;
   return (
     <View testID={premiumActive ? "delete-billing-notice-premium" : "delete-billing-notice"} style={[s.root, premiumActive && s.rootStrong]}>
@@ -50,9 +53,9 @@ export function DeleteAccountBillingNotice({ language, premiumActive, openUrl = 
   );
 }
 
-const s = StyleSheet.create({
-  root: { gap: 8, padding: 14, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)", backgroundColor: colors.cardDark },
-  rootStrong: { borderColor: "rgba(201, 164, 92, 0.6)" },
+const makeStyles = (colors: Palette) => StyleSheet.create({
+  root: { gap: 8, padding: 14, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.ivory, 0.2), backgroundColor: colors.cardDark },
+  rootStrong: { borderColor: alpha(colors.gold, 0.6) },
   row: { flexDirection: "row", gap: 10, alignItems: "flex-start" },
   body: { flex: 1, color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   link: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },

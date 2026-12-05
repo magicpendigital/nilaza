@@ -6,7 +6,8 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Brand } from "../../a2ui/Brand";
 import { brandCopy, notificationLabel } from "../../brand/copy";
 import { getFeatureVisual, type FeatureVisualId } from "../../visualAssets";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { moonPhaseLabel } from "./moonPhase";
 import { MoonGlyph } from "./MoonGlyph";
@@ -97,7 +98,7 @@ function signVisual(signId?: string): ImageSourcePropType {
   return (signId && getFeatureVisual(`astrology-${signId}-v2` as FeatureVisualId)) || getFeatureVisual("astrology-sanctuary");
 }
 
-export function HomeExperience({ language, greeting, now, revealed, streak, onReveal, onAsk, onAstrology, onSky, onGoalSuggestion, onWritePrompt, primaryGoal, zodiac, onJournal, onOpenRecent, onNotifications, unread, reflection, reflectionActions, preRevealHint, cardBack, deckCover, latest, continuation, nextStep, bookQuote }: {
+export function HomeExperience({ language, greeting, now, revealed, streak, onReveal, onAsk, onAstrology, onSky, onGoalSuggestion, onWritePrompt, primaryGoal, zodiac, onJournal, onOpenRecent, onNotifications, unread, reflection, reflectionActions, preRevealHint, cardBack, deckCover, latest, continuation, nextStep, bookQuote, notice }: {
   language: Language; greeting: string; now: Date; revealed: boolean; streak: number; onReveal: () => void;
   onAsk: (text: string) => void; onAstrology: () => void;
   /** Opens "Bầu trời hôm nay"; without it the sky tile opens Astrology. */
@@ -106,6 +107,8 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
   onJournal: () => void; onOpenRecent?: (id: string) => void; onNotifications: () => void; unread: number;
   reflection: ReactNode; reflectionActions?: ReactNode; preRevealHint?: string; cardBack: ImageSourcePropType; deckCover?: ImageSourcePropType;
   latest?: HomeLatest; continuation?: ReactNode;
+  /** One-time product notice shown under the header (theme switch). */
+  notice?: ReactNode;
   /** The one suggested next step after today's card is revealed (analysis HO-05). */
   nextStep?: { title: string; body: string; cta: string; onPress: () => void };
   /** "Lời người xưa": the one line of the day from the whole library and its book; the whole card opens the quote screen. */
@@ -115,6 +118,8 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
    */
   bookQuote?: { onPress: () => void; load?: BookQuoteLoader; now?: () => number };
 }) {
+  const { colors, scheme } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const [open, setOpen] = useState(false);
   const [cardOpened, setCardOpened] = useState(false);
   const [askText, setAskText] = useState("");
@@ -137,12 +142,13 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
 
   return <View style={s.root}>
     <View style={s.header}>
-      <Brand variant="horizontal" width={150} />
+      <Brand variant="horizontal" width={150} tone={scheme === "light" ? "charcoal" : "ivory"} />
       <Pressable accessibilityRole="button" accessibilityLabel={notificationLabel(language, unread)} onPress={onNotifications} style={s.bell}>
         <Ionicons name="notifications-outline" size={20} color={colors.ivory} />
         {unread > 0 ? <View style={s.badge}><Text style={s.badgeText}>{unread > 9 ? "9+" : unread}</Text></View> : null}
       </Pressable>
     </View>
+    {notice}
     <Text style={s.kicker}>{`${dateLabel} · ${moon.name}`}</Text>
     <Text accessibilityRole="header" style={s.greeting}>{greeting}</Text>
     <Text style={s.subtitle}>{homeSubtitle(now, language)}</Text>
@@ -196,7 +202,7 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
 
     <Text style={[s.kicker, s.sectionGap]}>{copy.askLabel}</Text>
     <View style={s.askRow}>
-      <TextInput value={askText} onChangeText={setAskText} placeholder={copy.askPlaceholder} placeholderTextColor="#6B645C" accessibilityLabel={copy.askLabel}
+      <TextInput value={askText} onChangeText={setAskText} placeholder={copy.askPlaceholder} placeholderTextColor={colors.onFillMuted} accessibilityLabel={copy.askLabel}
         returnKeyType="send" onSubmitEditing={() => ask(askText)} style={s.askInput} />
       <Pressable accessibilityRole="button" accessibilityLabel={copy.askSend} onPress={() => ask(askText)} style={s.askSend}>
         <Ionicons name="arrow-forward" size={18} color={colors.ivory} />
@@ -263,44 +269,44 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
   </View>;
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { width: "100%", maxWidth: 760, alignSelf: "center", paddingBottom: 30 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 18 },
   iconButton: { minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" },
-  bell: { width: 48, height: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.14)", alignItems: "center", justifyContent: "center" },
+  bell: { width: 48, height: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   badge: { position: "absolute", top: 4, right: 2, minWidth: 18, height: 18, borderRadius: radius.pill, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 },
   badgeText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11 },
-  kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
+  kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   greeting: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, includeFontPadding: false, lineHeight: 42, marginTop: 8 },
   subtitle: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, marginTop: 8, marginBottom: 20 },
-  nextStep: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 12, minHeight: 48, padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.08)" },
+  nextStep: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 12, minHeight: 48, padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
   nextStepTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 19, lineHeight: 23, marginTop: 4, marginBottom: 2 },
   flexOne: { flex: 1 },
-  hero: { flexDirection: "row", gap: 18, alignItems: "center", padding: 18, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.35)", backgroundColor: colors.cardDark },
+  hero: { flexDirection: "row", gap: 18, alignItems: "center", padding: 18, borderRadius: radius.card, borderWidth: 1, borderColor: colors.accentBorder, backgroundColor: colors.cardDark },
   fan: { width: 108, height: 178 },
-  fanBack: { position: "absolute", left: 10, top: 6, width: 96, height: 166, borderRadius: 8, backgroundColor: "#2A2528", borderWidth: 1, borderColor: "rgba(201, 130, 141, 0.35)", transform: [{ rotate: "7deg" }] },
+  fanBack: { position: "absolute", left: 10, top: 6, width: 96, height: 166, borderRadius: 8, backgroundColor: colors.ink, borderWidth: 1, borderColor: alpha(colors.rose, 0.35), transform: [{ rotate: "7deg" }] },
   fanFront: { position: "absolute", left: 0, top: 0, width: 100, height: 172, borderRadius: 8, transform: [{ rotate: "-4deg" }],
     shadowColor: "#000", shadowOpacity: 0.55, shadowRadius: 14, shadowOffset: { width: 0, height: 10 }, elevation: 8 },
   heroCopy: { flex: 1, minWidth: 0, gap: 8 },
   heroTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 25, lineHeight: 29 },
-  heroHint: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
+  heroHint: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   heroButton: { marginTop: 4, minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center", paddingHorizontal: 12 },
   streakRow: { flexDirection: "row", alignItems: "center", gap: 5, marginTop: 2, flexWrap: "wrap" },
-  streakText: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12, marginLeft: 4 },
+  streakText: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, marginLeft: 4 },
   dot: { width: 8, height: 8, borderRadius: 4, borderWidth: 1, borderColor: colors.outline },
   dotFilled: { backgroundColor: colors.gold, borderColor: colors.gold },
   tileRow: { flexDirection: "row", gap: 12, marginTop: 14 },
-  tile: { flex: 1, minHeight: 48, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.08)", padding: 16, gap: 8 },
-  tileKicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 10.5, letterSpacing: 1.4, textTransform: "uppercase" },
+  tile: { flex: 1, minHeight: 48, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline, padding: 16, gap: 8 },
+  tileKicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 10.5, letterSpacing: 1.4, textTransform: "uppercase" },
   tileTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 20, lineHeight: 23 },
-  tileBody: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
+  tileBody: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   tileBodyBright: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   mediaTile: { padding: 0, overflow: "hidden", gap: 0 },
   signImage: { width: "100%", height: 70 },
   mediaCopy: { paddingHorizontal: 14, paddingTop: 12, paddingBottom: 14, gap: 6 },
-  quoteQuiet: { marginTop: 12, paddingVertical: 4, paddingHorizontal: 16, color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
-  quoteCard: { marginTop: 12, minHeight: 48, padding: 16, gap: 8, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.08)" },
-  quoteBook: { color: colors.textSoft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5, lineHeight: 18 },
+  quoteQuiet: { marginTop: 12, paddingVertical: 4, paddingHorizontal: 16, color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
+  quoteCard: { marginTop: 12, minHeight: 48, padding: 16, gap: 8, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
+  quoteBook: { color: colors.textSmall, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5, lineHeight: 18 },
   quoteText: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontStyle: "italic", fontSize: 20, lineHeight: 27 },
   link: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, lineHeight: 19 },
   linkButton: { minHeight: 48, justifyContent: "center", paddingLeft: 12 },
@@ -310,25 +316,25 @@ const s = StyleSheet.create({
   askInput: { flex: 1, minHeight: 48, color: colors.charcoal, fontFamily: typography.bodyFontFamily, fontSize: 15 },
   askSend: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: colors.charcoal, alignItems: "center", justifyContent: "center" },
   chipRow: { gap: 8, paddingTop: 12 },
-  chip: { minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)" },
+  chip: { minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline },
   chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13 },
   rail: { gap: 12, paddingTop: 4 },
-  railCard: { width: 150, borderRadius: radius.card, overflow: "hidden", backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.08)" },
-  railImage: { width: "100%", aspectRatio: 3 / 2, backgroundColor: colors.surfaceLowest },
+  railCard: { width: 150, borderRadius: radius.card, overflow: "hidden", backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
+  railImage: { width: "100%", aspectRatio: 3 / 2, backgroundColor: colors.artWell },
   railCopy: { paddingHorizontal: 14, paddingTop: 12, paddingBottom: 14, gap: 6 },
   railTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 19, lineHeight: 22 },
-  railBody: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17 },
+  railBody: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17 },
   railNote: { padding: 16, justifyContent: "space-between", minHeight: 190 },
-  latest: { flexDirection: "row", alignItems: "center", gap: 14, padding: 12, marginTop: 4, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.08)" },
+  latest: { flexDirection: "row", alignItems: "center", gap: 14, padding: 12, marginTop: 4, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
   thumbs: { width: 62, height: 60 },
   thumb: { position: "absolute", width: 32, height: 54, borderRadius: 4 },
   latestIcon: { width: 48, height: 48, borderRadius: radius.card, backgroundColor: colors.surfaceHigh, alignItems: "center", justifyContent: "center" },
   latestTitle: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 20 },
-  meta: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 4 },
+  meta: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 4 },
   empty: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, marginTop: 4 },
   primary: { minHeight: 56, backgroundColor: colors.ivory, borderRadius: radius.pill, padding: 16, alignItems: "center", justifyContent: "center" },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 20, textAlign: "center" },
-  secondary: { minHeight: 52, borderWidth: 1, borderColor: colors.outlineVariant, borderRadius: radius.pill, padding: 12, alignItems: "center", justifyContent: "center" },
+  secondary: { minHeight: 52, borderWidth: 1, borderColor: colors.outline, borderRadius: radius.pill, padding: 12, alignItems: "center", justifyContent: "center" },
   secondaryText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 16, lineHeight: 24, textAlign: "center" },
   modal: { flex: 1, backgroundColor: colors.charcoal },
   modalHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 20, paddingVertical: 8, maxWidth: 760, width: "100%", alignSelf: "center" },
@@ -339,6 +345,7 @@ const s = StyleSheet.create({
 
 // Prototype v4 Home card: kicker, the first whole sentence of the line, "Author · Title · Ref", "Đọc lời bình".
 function HomeBookQuote({ language, onPress, load, now }: { language: Language; onPress: () => void; load?: BookQuoteLoader; now?: () => number }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const { state } = useBookQuoteOfDay({ load, now });
   if (state.status === "offline" || state.status === "error") {

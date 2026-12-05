@@ -1,4 +1,4 @@
-import { colors } from "../../theme";
+import { colors as darkColors, type Palette } from "../../theme";
 import type { AstrologyAspectFact } from "./contracts";
 
 export type AstrologyAspectEmphasis =
@@ -38,7 +38,7 @@ export function getAstrologyAspectEmphasis(
   return "quiet";
 }
 
-export function getAstrologyAspectLineStyle(type: string): {
+export function getAstrologyAspectLineStyle(type: string, colors: Palette = darkColors): {
   color: string;
   dashArray?: string;
 } {

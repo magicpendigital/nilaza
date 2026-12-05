@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, layout, radius, typography } from "../../theme";
+import { layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { localizeAstrologySign, type AstrologySignId } from "./contracts";
 import type { BigThree } from "./sky";
@@ -19,6 +20,7 @@ export function signList(signs: AstrologySignId[], language: Language) {
 }
 
 export function BigThreeCards({ big3, language }: { big3: BigThree; language: Language }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const cards = [
     { glyph: "☉", label: vi ? "Mặt Trời" : "Sun", sign: signList(big3.sun, language), role: vi ? "Bạn là ai" : "Who you are" },
@@ -39,6 +41,7 @@ export function BigThreeCards({ big3, language }: { big3: BigThree; language: La
 }
 
 export function Big3Summary({ story }: { story: Big3Story }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <View style={s.summary}>
       {story.headline ? <Text style={s.headline} accessibilityRole="header">{story.headline}</Text> : null}
@@ -48,6 +51,8 @@ export function Big3Summary({ story }: { story: Big3Story }) {
 }
 
 export function ChartRowLink({ title, detail, onPress, icon }: { title: string; detail: string; onPress: () => void; icon: keyof typeof Ionicons.glyphMap }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={s.row}>
       <Ionicons name={icon} size={20} color={colors.gold} />
@@ -61,6 +66,7 @@ export function ChartRowLink({ title, detail, onPress, icon }: { title: string; 
 }
 
 export function SkyTabs<T extends string>({ tabs, active, onChange }: { tabs: { id: T; label: string }[]; active: T; onChange: (id: T) => void }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <View style={s.tabs} accessibilityRole="tablist">
       {tabs.map((tab) => {
@@ -76,6 +82,7 @@ export function SkyTabs<T extends string>({ tabs, active, onChange }: { tabs: { 
 }
 
 export function TopicPanel({ reading, language, onAddBirthTime }: { reading: TopicReading; language: Language; onAddBirthTime: () => void }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   return (
     <View style={s.panel}>
@@ -118,7 +125,7 @@ export function TopicPanel({ reading, language, onAddBirthTime }: { reading: Top
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   cards: { flexDirection: "row", gap: 8 },
   card: { flex: 1, minWidth: 0, padding: 12, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 4 },
@@ -132,7 +139,7 @@ const s = StyleSheet.create({
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   rowDetail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 },
   tabs: { flexDirection: "row", gap: 6 },
-  tab: { flexGrow: 1, minHeight: layout.minimumTouchTarget, paddingHorizontal: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", alignItems: "center", justifyContent: "center" },
+  tab: { flexGrow: 1, minHeight: layout.minimumTouchTarget, paddingHorizontal: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   tabActive: { backgroundColor: colors.ivory, borderColor: colors.ivory },
   tabText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
   tabTextActive: { color: colors.charcoal },
@@ -148,5 +155,5 @@ const s = StyleSheet.create({
   item: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   invite: { minHeight: layout.minimumTouchTarget, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.gold, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   inviteText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
-  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 }
+  note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 }
 });

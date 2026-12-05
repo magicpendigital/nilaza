@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { ActivityIndicator, AppState, Linking, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, AppState, Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as SplashScreen from "expo-splash-screen";
 import appConfig from "../../app.json";
@@ -11,7 +11,8 @@ import {
   isSupabaseAuthConfigured, nilazaBackendBaseUrl, onlineModeRequired, onlineRuntimeReady, supabaseAnonKey, supabaseUrl
 } from "../runtimeConfig";
 import { loadJson, saveJson } from "../storage";
-import { colors, layout, radius } from "../theme";
+import { alpha, layout, radius, type Palette } from "../theme";
+import { ThemedStatusBar, useTheme, useThemedStyles } from "../themeContext";
 import type { Language } from "../types";
 import {
   BOOTSTRAP_STORAGE_KEY, BOOTSTRAP_TIMEOUT_MS, decideStartupState, isBlockingState, parseAppBootstrap, parseStoredBootstrap,
@@ -127,6 +128,8 @@ export function StartupGate({
   children, enabled = defaultEnabled, fetchBootstrap = defaultFetch, appVersion = appConfig.expo.version, now = Date.now,
   featureAccess, language: fixedLanguage, openUrl, timeoutMs = BOOTSTRAP_TIMEOUT_MS
 }: StartupGateProps) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const [view, setView] = useState<GateView>(() => ({ state: enabled ? "checking" : "online", deadline: null }));
   const [retrying, setRetrying] = useState(false);
   const [reminderDismissed, setReminderDismissed] = useState(false);
@@ -220,7 +223,7 @@ export function StartupGate({
 
   const fullScreen = blocking ? (
     <View testID={`startup-gate-${view.state}`} style={[StyleSheet.absoluteFill, s.fullScreen]}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.charcoal} />
+      <ThemedStatusBar />
       <SafeAreaView style={s.fullScreenInner}>
         <Text accessibilityRole="header" style={s.title}>{view.state === "update-required" ? t.updateTitle : t.offlineTitle}</Text>
         <Text style={s.body}>{view.state === "update-required" ? t.updateBody : t.offlineBody}</Text>
@@ -278,7 +281,7 @@ export function StartupGate({
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   flex: { flex: 1 },
   fullScreen: { backgroundColor: colors.charcoal },
   fullScreenInner: { flex: 1, justifyContent: "center", paddingHorizontal: 24, gap: 16 },
@@ -299,7 +302,7 @@ const s = StyleSheet.create({
   offlineBanner: { paddingHorizontal: 16, paddingVertical: 6, backgroundColor: colors.surfaceHigh },
   reminder: {
     flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 8,
-    backgroundColor: colors.surfaceHigh, borderBottomWidth: 1, borderBottomColor: "rgba(201, 164, 92, 0.6)"
+    backgroundColor: colors.surfaceHigh, borderBottomWidth: 1, borderBottomColor: alpha(colors.gold, 0.6)
   },
   bannerText: { color: colors.ivory, fontSize: 13, lineHeight: 18 },
   smallButton: {

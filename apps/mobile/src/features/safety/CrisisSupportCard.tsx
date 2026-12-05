@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 
 // Canonical crisis copy, shared by the card and by screens that also need it as text (Astrology,
@@ -20,6 +21,8 @@ export function crisisSupportCopy(language: Language) {
 
 // Support card under a crisis safety reply in chat, Council, Oracle and Astrology.
 export function CrisisSupportCard({ language }: { language: Language }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const copy = crisisSupportCopy(language);
   return (
     <View accessibilityRole="summary" style={s.card}>
@@ -34,11 +37,11 @@ export function CrisisSupportCard({ language }: { language: Language }) {
   );
 }
 
-const s = StyleSheet.create({
-  card: { marginTop: 8, padding: 16, borderRadius: radius.card, backgroundColor: "#2A1F22", borderWidth: 1, borderColor: "rgba(231, 183, 190, 0.45)", gap: 10 },
+const makeStyles = (colors: Palette) => StyleSheet.create({
+  card: { marginTop: 8, padding: 16, borderRadius: radius.card, backgroundColor: alpha(colors.rose, 0.12), borderWidth: 1, borderColor: alpha(colors.errorText, 0.45), gap: 10 },
   title: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15.5 },
   body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
   button: { minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   buttonText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 }
+  note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 }
 });

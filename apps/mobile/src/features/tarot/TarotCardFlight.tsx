@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Animated, Easing, Image, ImageSourcePropType, Platform, Pressable, StyleSheet, Text, View } from "react-native";
-import { colors, typography } from "../../theme";
+import { alpha, typography, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 import { CARD_ASPECT, FLIGHT_STAGES } from "./ritualLayout";
 
 // One drawn card: it leaves the deck and comes to the centre face down, waits there while the person
@@ -34,6 +35,7 @@ const ASPECT = CARD_ASPECT;
 const useNative = Platform.OS !== "web";
 
 export function TarotCardFlight({ flight, area, skipLabel, onDone }: TarotCardFlightProps) {
+  const s = useThemedStyles(makeStyles);
   const t = useRef(new Animated.Value(0)).current;
   const doneRef = useRef(false);
   const finish = () => {
@@ -102,11 +104,11 @@ export function TarotCardFlight({ flight, area, skipLabel, onDone }: TarotCardFl
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   layer: { position: "absolute", top: 0, left: 0, zIndex: 50 },
   scrimHit: { position: "absolute", top: -200, left: -24, right: -24, bottom: -400 },
-  scrim: { flex: 1, backgroundColor: "rgba(21, 20, 22, 0.86)" },
-  card: { position: "absolute", borderRadius: 10, backgroundColor: "#1C1A1D" },
+  scrim: { flex: 1, backgroundColor: alpha(colors.charcoal, 0.86) },
+  card: { position: "absolute", borderRadius: 10, backgroundColor: colors.cardDark },
   face: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
   image: { width: "100%", height: "100%", borderRadius: 10 },
   reversed: { transform: [{ rotate: "180deg" }] },

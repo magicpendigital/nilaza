@@ -1,6 +1,8 @@
 import React, { useMemo, useRef, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { shareAlwaysDarkNote } from "../../i18n";
 import { colors, layout } from "../../theme";
+import { useTheme } from "../../themeContext";
 import type { Language } from "../../types";
 import { copyShareText, shareCardImage, shareLinkText, type ShareOutcome } from "./captureShareCard";
 import type { ShareCardModel } from "./shareCardContent";
@@ -25,6 +27,8 @@ type Props = {
 
 export function ShareCardSheet({ visible, language, model, link, primary = "image", onClose, onEvent }: Props) {
   const vi = language === "vi";
+  // The share screen and the image are dark in both themes (Owner decision 05/12/2026); one line says so.
+  const { appScheme, enabled: themeSwitchEnabled } = useTheme();
   const cardRef = useRef<View>(null);
   const { width } = useWindowDimensions();
   const [status, setStatus] = useState("");
@@ -127,6 +131,7 @@ export function ShareCardSheet({ visible, language, model, link, primary = "imag
           <View style={styles.cardWrap}>
             <ShareCardView ref={cardRef} model={shownModel} width={cardWidth} format={format} qrUrl={qrUrl} />
           </View>
+          {themeSwitchEnabled ? <Text testID="share-always-dark-note" style={styles.darkNote}>{shareAlwaysDarkNote(appScheme === "light", language)}</Text> : null}
           <Text style={styles.privacy}>
             {vi
               ? "Thẻ chỉ có nội dung công khai của thư viện. Câu hỏi, ghi chú, tâm trạng và thông tin sinh của bạn không được gửi đi."
@@ -168,6 +173,7 @@ const styles = StyleSheet.create({
   formatActive: { backgroundColor: colors.ivory, borderColor: colors.ivory },
   formatText: { color: colors.ivory, fontFamily: "HankenGrotesk_500Medium", fontSize: 14 },
   formatTextActive: { color: colors.charcoal, fontFamily: "HankenGrotesk_600SemiBold" },
+  darkNote: { color: colors.textBody, fontFamily: "HankenGrotesk_400Regular", fontSize: 15, lineHeight: 22, textAlign: "center" },
   privacy: { color: colors.muted, fontFamily: "HankenGrotesk_400Regular", fontSize: 13, lineHeight: 19, textAlign: "center" },
   primary: { minHeight: layout.minimumTouchTarget, alignSelf: "stretch", borderRadius: 8, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center" },
   primaryText: { color: colors.charcoal, fontFamily: "HankenGrotesk_600SemiBold", fontSize: 16 },

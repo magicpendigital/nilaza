@@ -87,3 +87,56 @@ export function localizedList(value: LocalizedList | undefined, language: Langua
 
   return [];
 }
+
+// Appearance (light / dark / follow the phone). Wording from the Owner-approved design
+// theme-switch-2026-12-05; the website uses the same three names in the same order.
+export type AppearanceOption = "light" | "dark" | "system";
+export const appearanceOptionOrder: readonly AppearanceOption[] = ["light", "dark", "system"];
+
+export function appearanceCopy(language: Language) {
+  const vi = language === "vi";
+  return {
+    title: vi ? "Giao diện" : "Appearance",
+    back: vi ? "Quay lại Tôi" : "Back to Me",
+    groupLabel: vi ? "Chọn giao diện" : "Choose appearance",
+    options: {
+      light: { title: vi ? "Sáng" : "Light", description: vi ? "Nền sáng, chữ đậm" : "Light background, dark text" },
+      dark: { title: vi ? "Tối" : "Dark", description: vi ? "Nền tối, chữ sáng" : "Dark background, light text" },
+      system: { title: vi ? "Theo thiết bị" : "Device", description: vi ? "Theo điện thoại của bạn, sáng hay tối" : "Follows your phone, light or dark" }
+    },
+    alwaysDarkNote: vi ? "Lá bài và ảnh chia sẻ luôn nền tối." : "Cards and share images always have a dark background.",
+    deviceOnlyNote: vi ? "Lựa chọn chỉ lưu trên điện thoại này." : "Your choice is saved on this phone only.",
+    noticeLead: vi ? "Mới:" : "New:",
+    noticeBody: vi ? "Nilaza có thêm giao diện Sáng." : "Nilaza now has a Light appearance.",
+    noticeTry: vi ? "Xem thử" : "Take a look",
+    noticeLater: vi ? "Để sau" : "Later",
+    cardsDarkHint: vi ? "Lá bài luôn hiện trên nền tối, kể cả khi bạn chọn Sáng." : "Cards always show on a dark background, even when you choose Light.",
+    understood: vi ? "Đã hiểu" : "Got it"
+  };
+}
+
+export function appearanceOptionLabel(option: AppearanceOption, language: Language): string {
+  return appearanceCopy(language).options[option].title;
+}
+
+/** "Đang dùng: Tối." for a fixed choice, "Đang theo điện thoại: tối." when following the phone. */
+export function appearanceStatus(option: AppearanceOption, shown: "light" | "dark", language: Language): string {
+  const vi = language === "vi";
+  if (option === "system") {
+    return vi ? `Đang theo điện thoại: ${shown === "light" ? "sáng" : "tối"}.` : `Following your phone: ${shown}.`;
+  }
+  return vi ? `Đang dùng: ${option === "light" ? "Sáng" : "Tối"}.` : `Now using: ${option === "light" ? "Light" : "Dark"}.`;
+}
+
+/** Line under the share preview: the image is always dark, and says so when the app is light. */
+export function shareAlwaysDarkNote(appIsLight: boolean, language: Language): string {
+  const vi = language === "vi";
+  if (appIsLight) {
+    return vi
+      ? "Ảnh chia sẻ luôn nền tối, dù bạn đang dùng giao diện Sáng. Người nhận sẽ thấy đúng như ảnh xem trước này."
+      : "Share images always have a dark background, even while you use the Light appearance. The recipient sees exactly this preview.";
+  }
+  return vi
+    ? "Ảnh chia sẻ luôn nền tối. Người nhận sẽ thấy đúng như ảnh xem trước này."
+    : "Share images always have a dark background. The recipient sees exactly this preview.";
+}

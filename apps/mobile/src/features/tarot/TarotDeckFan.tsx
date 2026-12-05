@@ -1,6 +1,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { Animated, Easing, Image, ImageSourcePropType, LayoutChangeEvent, PanResponder, Platform, Pressable, StyleSheet, View } from "react-native";
-import { colors } from "../../theme";
+import { alpha, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 
 // A fanned deck the person can spin left and right. Every card is the same back image; the
@@ -68,6 +69,7 @@ export const TarotDeckFan = forwardRef<TarotDeckFanHandle, TarotDeckFanProps>(fu
   { language, backImage, deckSize = 78, hidden, selectedIndex, disabled = false, reduceMotion = false, initialOffset, onSelect, onSpin, onLayout },
   ref
 ) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const remaining = useMemo(() => {
     const gone = new Set(hidden ?? []);
@@ -200,13 +202,13 @@ export const TarotDeckFan = forwardRef<TarotDeckFanHandle, TarotDeckFanProps>(fu
 
 const nativeShadow = Platform.OS === "android" ? { elevation: 0 } : { shadowColor: "#000", shadowOpacity: 0.5, shadowRadius: 10, shadowOffset: { width: 0, height: 6 } };
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   fan: { height: FAN_HEIGHT },
-  card: { position: "absolute", top: FAN_TOP, left: "50%", marginLeft: -FAN_CARD_W / 2, width: FAN_CARD_W, height: FAN_CARD_H, borderRadius: 6, backgroundColor: "#1C1A1D", transformOrigin: "50% 320%", ...nativeShadow },
+  card: { position: "absolute", top: FAN_TOP, left: "50%", marginLeft: -FAN_CARD_W / 2, width: FAN_CARD_W, height: FAN_CARD_H, borderRadius: 6, backgroundColor: colors.cardDark, transformOrigin: "50% 320%", ...nativeShadow },
   hit: { width: FAN_CARD_W, height: FAN_CARD_H, borderRadius: 6 },
   image: { width: FAN_CARD_W, height: FAN_CARD_H, borderRadius: 6 },
   ring: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, borderRadius: 6, borderWidth: 2, borderColor: "transparent" },
   ringOn: { borderColor: colors.gold },
-  glow: { position: "absolute", top: -6, left: -6, right: -6, bottom: -6, borderRadius: 12, backgroundColor: "rgba(201, 164, 92, 0.28)", opacity: 0 },
+  glow: { position: "absolute", top: -6, left: -6, right: -6, bottom: -6, borderRadius: 12, backgroundColor: alpha(colors.gold, 0.28), opacity: 0 },
   glowOn: { opacity: 1 }
 });

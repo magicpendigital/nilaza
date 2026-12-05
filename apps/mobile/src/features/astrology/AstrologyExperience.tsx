@@ -35,7 +35,8 @@ import { resolveBirthInput } from "../../../../../packages/astrology-core/time.m
 import { validateChart } from "../../../../../packages/astrology-core/validate.mjs";
 import placeData from "../../../../../packages/astrology-core/places.json";
 import chapterData from "../../../../../packages/content/data/astrology-mythology-chapters.json";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import {
   AstrologyLanguage,
   localizeAstrologySign,
@@ -190,6 +191,8 @@ export function AstrologyExperience({
   /** Opens Journal with the day's question prefilled. */
   onWriteJournal?: (prompt: string) => void;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [stage, setStage] = useState<Stage>(initialStage ?? "home");
   const enteredOnSky = useRef(initialStage === "sky");
@@ -1896,6 +1899,8 @@ function Field({
   placeholder?: string;
   multiline?: boolean;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   return (
     <View style={{ gap: 8 }}>
       <Text style={s.body}>{label}</Text>
@@ -1926,6 +1931,7 @@ function Action({
   onPress: () => void;
   disabled?: boolean;
 }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -1938,7 +1944,7 @@ function Action({
     </Pressable>
   );
 }
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { flex: 1, minHeight: 0, backgroundColor: colors.charcoal },
   page: {
     padding: 22,
@@ -1994,7 +2000,7 @@ const s = StyleSheet.create({
   },
   error: {
     fontFamily: typography.bodyFontFamily,
-    color: "#F0BAC3",
+    color: colors.errorText,
     fontSize: 15,
     lineHeight: 24,
     padding: 12,
@@ -2009,7 +2015,7 @@ const s = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: 8,
     padding: 14,
-    backgroundColor: "#211F22",
+    backgroundColor: colors.panel,
   },
   action: {
     minHeight: 52,
@@ -2034,8 +2040,8 @@ const s = StyleSheet.create({
     gap: 12,
   },
   disclosure: {
-    backgroundColor: "rgba(255, 255, 255, 0.045)",
-    borderColor: "rgba(201, 164, 92, 0.22)",
+    backgroundColor: alpha(colors.ivory, 0.045),
+    borderColor: alpha(colors.gold, 0.22),
     borderRadius: 8,
     borderWidth: 1,
     gap: 10,
@@ -2043,7 +2049,7 @@ const s = StyleSheet.create({
   },
   homeSection: { gap: 12, paddingHorizontal: 2 },
   rangeCard: {
-    backgroundColor: "rgba(247, 241, 230, 0.045)",
+    backgroundColor: alpha(colors.ivory, 0.045),
     gap: 12,
   },
   rangeHeader: { alignItems: "center", flexDirection: "row", gap: 14 },
@@ -2063,7 +2069,7 @@ const s = StyleSheet.create({
     lineHeight: 30,
   },
   rangeHint: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     lineHeight: 18,
@@ -2071,8 +2077,8 @@ const s = StyleSheet.create({
   rangeSigns: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   rangeSignChip: {
     alignItems: "center",
-    backgroundColor: "rgba(201, 164, 92, 0.10)",
-    borderColor: "rgba(201, 164, 92, 0.38)",
+    backgroundColor: alpha(colors.gold, 0.1),
+    borderColor: alpha(colors.gold, 0.38),
     borderRadius: 18,
     borderWidth: 1,
     flexDirection: "row",
@@ -2091,7 +2097,7 @@ const s = StyleSheet.create({
     fontSize: 13,
   },
   rangeMeaning: {
-    color: "#DCD8D0",
+    color: colors.textMid,
     fontFamily: typography.bodyFontFamily,
     fontSize: 14,
     lineHeight: 22,

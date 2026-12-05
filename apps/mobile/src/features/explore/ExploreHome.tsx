@@ -1,6 +1,7 @@
 import { Image, type ImageSourcePropType, Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, layout, radius, typography } from "../../theme";
+import { alpha, layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { localizeAstrologySign } from "../astrology/contracts";
 import { skyGlanceAt } from "../astrology/dailySky";
@@ -28,6 +29,7 @@ export function exploreUseFor(id: ExploreUseFor, language: Language) {
 }
 
 function UseFor({ id, language }: { id: ExploreUseFor; language: Language }) {
+  const s = useThemedStyles(makeStyles);
   const { lead, text } = exploreUseFor(id, language);
   return (
     <View testID={`explore-use-for-${id}`} style={s.useFor}>
@@ -53,6 +55,8 @@ export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrolo
   /** Opens "Lời người xưa" (one line a day from the whole library); the "Soi chiếu" group is hidden when no row has a target. */
   onBookQuote?: () => void;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const sky = onSky ? skyGlanceAt(now ?? new Date()) : null;
   const skySign = sky ? localizeAstrologySign(sky.sign, language) : "";
@@ -175,21 +179,21 @@ export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrolo
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { gap: 16, paddingTop: 8 },
   flex: { flex: 1, minWidth: 0 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, lineHeight: 40 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
-  tarot: { padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 8 },
+  tarot: { padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: alpha(colors.gold, 0.4), gap: 8 },
   cardTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24, lineHeight: 29 },
   cardBody: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
-  useFor: { marginTop: 6, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "rgba(247, 241, 230, 0.16)" },
+  useFor: { marginTop: 6, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: alpha(colors.ivory, 0.16) },
   useForText: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   useForLead: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily },
   actions: { flexDirection: "row", gap: 10, marginTop: 6 },
   primary: { flex: 1, minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center" },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  secondary: { flex: 1, minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)", alignItems: "center", justifyContent: "center" },
+  secondary: { flex: 1, minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   secondaryText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   astro: { flexDirection: "row", alignItems: "center", gap: 14, padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark },
   section: { gap: 10 },
@@ -205,7 +209,7 @@ const s = StyleSheet.create({
   avatar: { position: "absolute", top: 0, width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderColor: colors.cardDark },
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
   rowDetail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 },
-  soon: { backgroundColor: "transparent", borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(247, 241, 230, 0.16)" },
+  soon: { backgroundColor: "transparent", borderWidth: 1, borderStyle: "dashed", borderColor: alpha(colors.ivory, 0.16) },
   soonText: { color: colors.textFaint },
-  badge: { color: colors.textFaint, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)" }
+  badge: { color: colors.textSmall, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.ivory, 0.16) }
 });

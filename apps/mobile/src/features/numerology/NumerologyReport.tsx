@@ -10,7 +10,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useThemedStyles, useTheme } from "../../themeContext";
 import type { Language } from "../../types";
 import type { NumerologyReportOutcome } from "../../backendClient";
 import { buildReportPayload, reportSectionIds, type ReportPayload, type ReportSectionId } from "./aiPayload";
@@ -18,11 +19,6 @@ import { localToday, type NumerologyMap } from "./calc";
 import { fill, kindTitle, numberBlock } from "./content";
 import { numerologyReportReviewed, reportCopyText, reportSectionHint, reportSectionTitle, type ReportCopy } from "./reportContent";
 import { loadSavedReport, reportNumbersHash, saveReport, type ReportStorage, type SavedNumerologyReport } from "./reportStore";
-
-const teal = colors.tealOnDark;
-const muted = colors.textFaint;
-const body = colors.textBody;
-const card = colors.cardDark;
 
 type RequestState =
   | { kind: "idle" } | { kind: "consent" } | { kind: "loading" } | { kind: "soon" } | { kind: "premium" }
@@ -42,6 +38,8 @@ export const formatReportDate = (iso: string, language: Language) => {
 };
 
 export function NumerologyReport({ map, language, storage, onRequestReport }: Props) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const text = reportCopyText(language);
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState<SavedNumerologyReport | null>(null);
@@ -157,7 +155,7 @@ export function NumerologyReport({ map, language, storage, onRequestReport }: Pr
       ) : null}
       {live && state.kind === "consent" ? (
         <View testID="numerology-report-consent" style={s.privacy}>
-          <Ionicons name="lock-closed-outline" size={16} color={teal} style={s.privacyIcon} />
+          <Ionicons name="lock-closed-outline" size={16} color={colors.tealOnDark} style={s.privacyIcon} />
           <View style={[s.flex, s.stack]}>
             <Text style={s.label}>{text.consentTitle}</Text>
             <Text style={s.privacyText}>{text.consentBody}</Text>
@@ -174,7 +172,7 @@ export function NumerologyReport({ map, language, storage, onRequestReport }: Pr
       ) : null}
       {state.kind === "loading" ? (
         <View testID="numerology-report-loading" style={s.loadingRow} accessibilityLiveRegion="polite">
-          <ActivityIndicator color={teal} />
+          <ActivityIndicator color={colors.tealOnDark} />
           <Text style={[s.hint, s.flex]}>{text.loading}</Text>
         </View>
       ) : null}
@@ -196,6 +194,7 @@ export function NumerologyReport({ map, language, storage, onRequestReport }: Pr
 }
 
 function Part({ index, id, language, text, dim, children }: { index: number; id: ReportSectionId; language: Language; text: ReportCopy; dim?: boolean; children: React.ReactNode }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <View testID={`numerology-report-part-${id}`} style={[s.part, dim && s.partDim]}>
       <Text style={s.kicker}>{fill(text.partLabel, { n: index + 1 }).toUpperCase()}</Text>
@@ -207,6 +206,7 @@ function Part({ index, id, language, text, dim, children }: { index: number; id:
 
 /** Read-only view of a saved report (WhoAmI "Xem lại"): the AI parts in order, then the three questions. */
 export function SavedReportBody({ report, language }: { report: SavedNumerologyReport; language: Language }) {
+  const s = useThemedStyles(makeStyles);
   const text = reportCopyText(language);
   return (
     <View testID="saved-report-body" style={s.stack}>
@@ -225,33 +225,33 @@ export function SavedReportBody({ report, language }: { report: SavedNumerologyR
   );
 }
 
-const s = StyleSheet.create({
-  card: { marginTop: 12, padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", gap: 10 },
+const makeStyles = (colors: Palette) => StyleSheet.create({
+  card: { marginTop: 12, padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.5), gap: 10 },
   head: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 27, flexShrink: 1 },
   badge: { color: colors.charcoal, backgroundColor: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11.5, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 10, overflow: "hidden" },
-  body: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
+  body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
   bold: { fontFamily: typography.bodySemiBoldFontFamily },
-  hint: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
-  draft: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, padding: 10, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(247, 241, 230, 0.2)" },
-  kicker: { color: teal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5 },
-  toc: { padding: 12, borderRadius: radius.card, backgroundColor: card, gap: 4 },
+  hint: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
+  draft: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, padding: 10, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: alpha(colors.ivory, 0.2) },
+  kicker: { color: colors.tealOnDark, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5 },
+  toc: { padding: 12, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 4 },
   tocLine: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
   dim: { opacity: 0.5 },
-  part: { padding: 14, borderRadius: radius.card, backgroundColor: card, gap: 8 },
+  part: { padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 8 },
   partDim: { opacity: 0.55 },
   partTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 19, lineHeight: 24 },
   question: { color: colors.gold, fontFamily: typography.bodyItalicFontFamily, fontSize: 14.5, lineHeight: 21 },
   stack: { gap: 10 },
   flex: { flex: 1, minWidth: 0 },
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
-  privacy: { padding: 12, borderRadius: radius.card, backgroundColor: "rgba(159, 211, 207, 0.1)", flexDirection: "row", gap: 10, alignItems: "flex-start" },
+  privacy: { padding: 12, borderRadius: radius.card, backgroundColor: alpha(colors.tealOnDark, 0.1), flexDirection: "row", gap: 10, alignItems: "flex-start" },
   privacyIcon: { marginTop: 1 },
-  privacyText: { flex: 1, color: body, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
+  privacyText: { flex: 1, color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
   pairRow: { flexDirection: "row", gap: 12 },
   primary: { minHeight: 54, borderRadius: 27, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, textAlign: "center" },
-  secondary: { minHeight: 48, borderRadius: 24, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.3)", alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
+  secondary: { minHeight: 48, borderRadius: 24, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   secondaryText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15, textAlign: "center" },
   loadingRow: { flexDirection: "row", alignItems: "center", gap: 10 }
 });

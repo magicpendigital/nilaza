@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { colors, layout, radius, spacing, typography } from "../theme";
+import { layout, radius, spacing, typography, type Palette } from "../theme";
+import { useTheme, useThemedStyles } from "../themeContext";
 
 export type ReadingDetailSection = {
   id: string;
@@ -19,6 +20,8 @@ export function ReadingDetails({ sections, label, collapseLabel, tone = "dark", 
   tone?: "dark" | "light";
   onEvidencePress?: (id: string) => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const [expanded, setExpanded] = useState(false);
   if (!sections.length) return null;
   const ink = tone === "light" ? colors.ink : colors.ivory;
@@ -48,7 +51,7 @@ export function ReadingDetails({ sections, label, collapseLabel, tone = "dark", 
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   container: { gap: spacing.md },
   toggle: { minHeight: layout.minimumTouchTarget, borderWidth: 1, borderRadius: radius.control,
     padding: spacing.md, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },

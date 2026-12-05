@@ -14,7 +14,7 @@ import {
 import { AstrologyChartStory } from "./AstrologyChartStory";
 import { buildAstrologyChartSelectionModel } from "./chartSelection";
 import { toAstrologyChartPresentation } from "./contracts";
-import { colors } from "../../theme";
+import { useTheme } from "../../themeContext";
 
 const syntheticReviewInput: BirthInput = {
   revision: 1,
@@ -33,6 +33,7 @@ const syntheticReviewInput: BirthInput = {
 
 /** Dev-only visual review. The deterministic input is synthetic and never persisted or sent. */
 export default function AstrologyChartStoryPreview() {
+  const { colors } = useTheme();
   const [saved, setSaved] = useState(false);
   const [loaded, error] = useFonts({
     EBGaramond_400Regular,

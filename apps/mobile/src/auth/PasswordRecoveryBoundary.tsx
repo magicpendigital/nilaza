@@ -3,7 +3,8 @@ import React, { ReactNode, useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { ScreenShell, RitualButton, SecondaryButton } from "../a2ui";
-import { colors } from "../theme";
+import { type Palette } from "../theme";
+import { useThemedStyles } from "../themeContext";
 import { createPasswordRecovery, isRecoveryUrl } from "./passwordRecovery";
 
 const copy = {
@@ -12,6 +13,7 @@ const copy = {
 };
 
 export function PasswordRecoveryBoundary({ children }: { children: ReactNode }) {
+  const styles = useThemedStyles(makeStyles);
   const [initialized, setInitialized] = useState(false);
   const [active, setActive] = useState(false);
   const [locale, setLocale] = useState<"vi" | "en">("vi");
@@ -91,7 +93,7 @@ export function PasswordRecoveryBoundary({ children }: { children: ReactNode }) 
     </KeyboardAvoidingView>
   </ScreenShell></SafeAreaView></SafeAreaProvider>;
 }
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   fill: { flex: 1, backgroundColor: colors.charcoal },
   content: { flexGrow: 1, padding: 20, justifyContent: "center" },
   form: { width: "100%", maxWidth: 680, alignSelf: "center", gap: 16 },
