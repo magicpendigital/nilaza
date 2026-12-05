@@ -1,7 +1,8 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { BackHandler, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { CardLibrary, type LibraryCard } from "../tarot/CardLibrary";
 import { drawRandomCards, type RandomSource } from "../tarot/randomDraw";
@@ -30,6 +31,8 @@ export function GuestPreview({ language, deckName, cards, renderCard, signs, ren
   /** Test seam for the local preview draw. */
   random?: RandomSource;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [tab, setTab] = useState<Tab>("cards");
   const [cardId, setCardId] = useState<string | null>(null);
@@ -167,13 +170,13 @@ export function GuestPreview({ language, deckName, cards, renderCard, signs, ren
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.charcoal },
   top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, paddingTop: 12, paddingBottom: 4 },
   iconButton: { width: 48, height: 48, alignItems: "center", justifyContent: "center" },
   topTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16 },
   tabs: { flexDirection: "row", gap: 8, paddingHorizontal: 16, paddingBottom: 8 },
-  tab: { minHeight: 40, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)", alignItems: "center", justifyContent: "center" },
+  tab: { minHeight: 40, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   tabActive: { backgroundColor: colors.ivory, borderColor: colors.ivory },
   tabText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
   tabTextActive: { color: colors.charcoal },
@@ -186,24 +189,24 @@ const s = StyleSheet.create({
   drawImageReversed: { transform: [{ rotate: "180deg" }] },
   drawName: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 28, lineHeight: 32, textAlign: "center" },
   drawSub: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5, textAlign: "center" },
-  lockPanel: { alignSelf: "stretch", gap: 8, padding: 16, marginTop: 8, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", backgroundColor: colors.cardDark },
+  lockPanel: { alignSelf: "stretch", gap: 8, padding: 16, marginTop: 8, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.45), backgroundColor: colors.cardDark },
   lockTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15.5 },
   lockBody: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
   drawButton: { minHeight: 52, borderRadius: radius.pill, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center", marginTop: 8 },
-  drawButtonQuiet: { backgroundColor: "transparent", borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.25)" },
+  drawButtonQuiet: { backgroundColor: "transparent", borderWidth: 1, borderColor: colors.outline },
   drawNote: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20, textAlign: "center" },
   drawBusy: { opacity: 0.6 },
   drawButtonText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15.5 },
   drawButtonTextQuiet: { color: colors.ivory },
   signGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10, paddingTop: 8 },
-  signChip: { minHeight: 48, minWidth: "30%", flexGrow: 1, paddingHorizontal: 14, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", alignItems: "center", justifyContent: "center", backgroundColor: colors.cardDark },
+  signChip: { minHeight: 48, minWidth: "30%", flexGrow: 1, paddingHorizontal: 14, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.4), alignItems: "center", justifyContent: "center", backgroundColor: colors.cardDark },
   signText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  dock: { padding: 16, gap: 10, borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.12)", backgroundColor: "#1A1719" },
+  dock: { padding: 16, gap: 10, borderTopWidth: 1, borderTopColor: alpha(colors.ivory, 0.12), backgroundColor: colors.cardDark },
   dockText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19 },
   dockRow: { flexDirection: "row", gap: 10 },
   dockButton: { flex: 1, minHeight: 48, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },
   dockPrimary: { backgroundColor: colors.ivory },
   dockPrimaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  dockSecondary: { borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.25)" },
+  dockSecondary: { borderWidth: 1, borderColor: colors.outline },
   dockSecondaryText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 }
 });

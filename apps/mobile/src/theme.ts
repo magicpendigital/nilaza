@@ -140,6 +140,22 @@ export const lightColors: Palette = {
 
 export type ThemeScheme = "light" | "dark";
 
+const alphaCache = new Map<string, string>();
+
+/**
+ * A palette colour at the given opacity, for washes and soft borders. Takes a "#RRGGBB" token so the
+ * tint follows the theme (ivory at 12% on dark becomes ink at 12% on paper); any other value is returned as is.
+ */
+export function alpha(color: string, opacity: number): string {
+  const key = `${color}|${opacity}`;
+  const cached = alphaCache.get(key);
+  if (cached) return cached;
+  const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color);
+  const value = match ? `rgba(${parseInt(match[1], 16)}, ${parseInt(match[2], 16)}, ${parseInt(match[3], 16)}, ${opacity})` : color;
+  alphaCache.set(key, value);
+  return value;
+}
+
 export const spacing = {
   xs: 6,
   sm: 10,

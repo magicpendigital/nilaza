@@ -23,7 +23,7 @@ export function AdaptiveNavigation<T extends string>({ items, selected, mode, on
   chrome?: NavigationChrome;
 }) {
   const insets = useSafeAreaInsets();
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   const styles = useThemedStyles(makeStyles);
   const rail = mode === "rail";
   const reduceMotion = useMotionPreference();
@@ -55,10 +55,10 @@ export function AdaptiveNavigation<T extends string>({ items, selected, mode, on
     >
       <Ionicons name={item.icon} size={22} color={item.id === selected ? colors.gold : colors.textSmall} />
       {rail ? (
-        <Text style={[styles.label, item.id === selected && styles.selectedLabel]}>{item.label}</Text>
+        <Text style={[styles.label, item.id === selected && styles.selectedLabel, item.id === selected && scheme === "light" && styles.selectedLabelOnPaper]}>{item.label}</Text>
       ) : (
         <Animated.View style={[styles.labelWrap, { height: labelVisibility.interpolate({ inputRange: [0, 1], outputRange: [0, 14] }), opacity: labelVisibility }]}>
-          <Text numberOfLines={1} style={[styles.label, item.id === selected && styles.selectedLabel]}>{item.label}</Text>
+          <Text numberOfLines={1} style={[styles.label, item.id === selected && styles.selectedLabel, item.id === selected && scheme === "light" && styles.selectedLabelOnPaper]}>{item.label}</Text>
         </Animated.View>
       )}
     </Pressable>
@@ -83,5 +83,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   selected: { backgroundColor: colors.accentSoft },
   label: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, color: colors.textSmall, textAlign: "center", flexShrink: 1 },
   labelWrap: { alignItems: "center", justifyContent: "flex-end", overflow: "hidden", width: "100%" },
-  selectedLabel: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, textDecorationLine: "underline" }
+  selectedLabel: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, textDecorationLine: "underline" },
+  // 11px label on the tinted selected pill: teal reaches only 6.1:1 on paper, ink keeps it above 7:1.
+  selectedLabelOnPaper: { color: colors.ivory }
 });

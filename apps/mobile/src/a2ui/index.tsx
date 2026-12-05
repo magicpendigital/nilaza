@@ -3,7 +3,7 @@ import { ReactNode, useEffect, useRef, useMemo, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View, Animated, Easing } from "react-native";
 
 import { languageOptions } from "../i18n";
-import { layout, radius, spacing, typography, type Palette } from "../theme";
+import { alpha, layout, radius, spacing, typography, type Palette } from "../theme";
 import { useTheme, useThemedStyles } from "../themeContext";
 import { Language } from "../types";
 
@@ -715,7 +715,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     paddingHorizontal: spacing.xs
   },
   iconAction: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 13,
     fontWeight: "800"
   },
@@ -851,7 +851,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     paddingVertical: spacing.sm
   },
   activeChip: {
-    backgroundColor: "rgba(201, 164, 92, 0.18)",
+    backgroundColor: alpha(colors.gold, 0.18),
     borderColor: colors.gold
   },
   chipText: {
@@ -870,7 +870,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   },
   languageTrigger: {
     alignItems: "center",
-    backgroundColor: "rgba(247, 241, 230, 0.05)",
+    backgroundColor: alpha(colors.ivory, 0.05),
     borderColor: colors.border,
     borderRadius: radius.control,
     borderWidth: 1,
@@ -889,13 +889,13 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     fontSize: 14
   },
   languageTriggerMeta: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     marginTop: 2
   },
   languageDropdown: {
-    backgroundColor: "#211D1F",
+    backgroundColor: colors.panel,
     borderColor: colors.border,
     borderRadius: radius.card,
     borderWidth: 1,
@@ -904,7 +904,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   },
   languageDropdownItem: {
     alignItems: "center",
-    borderBottomColor: "rgba(247, 241, 230, 0.08)",
+    borderBottomColor: alpha(colors.ivory, 0.08),
     borderBottomWidth: StyleSheet.hairlineWidth,
     flexDirection: "row",
     gap: spacing.sm,
@@ -913,7 +913,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     paddingVertical: spacing.sm
   },
   languageDropdownItemActive: {
-    backgroundColor: "rgba(201, 164, 92, 0.10)"
+    backgroundColor: alpha(colors.gold, 0.1)
   },
   disabledLanguageDropdownItem: {
     opacity: 0.48
@@ -922,7 +922,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     color: colors.moon
   },
   languageSoon: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     marginTop: 2
@@ -933,15 +933,15 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     fontSize: 14
   },
   languageEnglishText: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     marginTop: 2
   },
   languageFlag: {
     alignItems: "center",
-    backgroundColor: "rgba(21, 20, 22, 0.84)",
-    borderColor: "rgba(247, 241, 230, 0.22)",
+    backgroundColor: alpha(colors.charcoal, 0.84),
+    borderColor: alpha(colors.ivory, 0.22),
     borderRadius: 5,
     borderWidth: 1,
     height: 26,
@@ -949,8 +949,9 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     overflow: "hidden",
     width: 34
   },
+  // Flags are pictures of real flags: fixed colours in both themes.
   languageFlagVi: {
-    backgroundColor: colors.crimson
+    backgroundColor: "#C9282D"
   },
   languageFlagZh: {
     alignItems: "flex-start",
@@ -958,20 +959,20 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     paddingLeft: 6
   },
   languageFlagJa: {
-    backgroundColor: colors.ivory
+    backgroundColor: "#F7F1E6"
   },
   languageFlagKo: {
-    backgroundColor: colors.ivory
+    backgroundColor: "#F7F1E6"
   },
   languageFlagDot: {
-    backgroundColor: colors.crimson,
+    backgroundColor: "#C9282D",
     borderRadius: 999,
     height: 13,
     width: 13
   },
   languageFlagHalfDot: {
-    backgroundColor: colors.crimson,
-    borderColor: colors.teal,
+    backgroundColor: "#C9282D",
+    borderColor: "#0E5A5A",
     borderRadius: 999,
     borderTopWidth: 7,
     height: 15,
@@ -1037,7 +1038,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     padding: spacing.lg
   },
   featureWideMuted: {
-    backgroundColor: "rgba(201, 130, 141, 0.11)"
+    backgroundColor: alpha(colors.rose, 0.11)
   },
   featureTile: {
     borderColor: colors.border,
@@ -1049,10 +1050,10 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     padding: spacing.md
   },
   featureTileTeal: {
-    backgroundColor: "rgba(14, 90, 90, 0.18)"
+    backgroundColor: alpha(colors.teal, 0.18)
   },
   featureTileRose: {
-    backgroundColor: "rgba(201, 130, 141, 0.15)"
+    backgroundColor: alpha(colors.rose, 0.15)
   },
   featureTileNeutral: {
     backgroundColor: colors.panel
@@ -1085,8 +1086,8 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   },
   selectedDateField: {
     alignItems: "center",
-    backgroundColor: "rgba(247, 241, 230, 0.04)",
-    borderColor: "rgba(201, 164, 92, 0.28)",
+    backgroundColor: alpha(colors.ivory, 0.04),
+    borderColor: alpha(colors.gold, 0.28),
     borderRadius: radius.control,
     borderWidth: 1,
     flexDirection: "row",
@@ -1134,7 +1135,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     marginTop: spacing.md
   },
   calendarWeekday: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodySemiBoldFontFamily,
     fontSize: 11,
     textAlign: "center",
@@ -1191,7 +1192,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radius.control,
     borderWidth: 1,
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 11,
     fontWeight: "800",
     overflow: "hidden",
@@ -1254,7 +1255,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     padding: spacing.xl
   },
   ritualLoadingTitle: {
-    color: "#E8C176",
+    color: colors.gold,
     fontFamily: typography.headlineFontFamily,
     fontSize: 40,
     fontWeight: "600",
@@ -1275,7 +1276,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     width: 110,
     height: 110,
     borderRadius: 55,
-    backgroundColor: "rgba(201, 164, 92, 0.2)"
+    backgroundColor: alpha(colors.gold, 0.2)
   },
   ritualInfinity: {
     color: colors.gold,
@@ -1288,7 +1289,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     height: 104
   },
   ritualLoadingLabel: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 13,
     fontWeight: "600",
     letterSpacing: 2,
@@ -1297,7 +1298,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     textAlign: "center"
   },
   ritualLine: {
-    backgroundColor: "rgba(201, 164, 92, 0.18)",
+    backgroundColor: alpha(colors.gold, 0.18),
     height: 1,
     marginTop: spacing.xl,
     width: 180,

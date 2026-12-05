@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Image, ImageSourcePropType, LayoutAnimation, LayoutChangeEvent, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, layout, radius, typography } from "../../theme";
+import { alpha, layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { FAN_CARD_W, TarotDeckFan, type TarotDeckFanHandle } from "./TarotDeckFan";
 import { TarotCardFlight, type CardFlight } from "./TarotCardFlight";
@@ -38,6 +39,8 @@ export type TarotDrawStepProps = {
 type Rect = { x: number; y: number; width: number; height: number };
 
 export function TarotDrawStep({ language, question, slots, backImage, selectedFanIndex, onSelectFan, onClearSelection, onOpenCard, busy, status, onDrawRest, reduceMotion = false, onFlightChange, animate = true, deckSize = 78, fanStart, children }: TarotDrawStepProps) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const filled = slots.filter((slot) => slot.card).length;
   // A drawn card shows in its slot only once its flight has landed.
@@ -218,7 +221,7 @@ export function TarotDrawStep({ language, question, slots, backImage, selectedFa
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { paddingTop: 8 },
   question: { flexDirection: "row", gap: 10, alignItems: "flex-start", padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark },
   questionIcon: { marginTop: 2 },
@@ -228,8 +231,8 @@ const s = StyleSheet.create({
   slotCard: { width: "100%", aspectRatio: 86 / 148, borderRadius: radius.card, overflow: "hidden" },
   slotImage: { width: "100%", height: "100%" },
   reversed: { transform: [{ rotate: "180deg" }] },
-  slotEmpty: { width: "100%", aspectRatio: 86 / 148, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", alignItems: "center", justifyContent: "center" },
-  slotNext: { borderWidth: 1.5, borderStyle: "dashed", borderColor: colors.gold, backgroundColor: "rgba(201, 164, 92, 0.08)", shadowColor: colors.gold, shadowOpacity: 0.3, shadowRadius: 14 },
+  slotEmpty: { width: "100%", aspectRatio: 86 / 148, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.ivory, 0.16), alignItems: "center", justifyContent: "center" },
+  slotNext: { borderWidth: 1.5, borderStyle: "dashed", borderColor: colors.gold, backgroundColor: alpha(colors.gold, 0.08), shadowColor: colors.gold, shadowOpacity: 0.3, shadowRadius: 14 },
   slotNumber: { color: colors.textDim, fontFamily: typography.headlineRegularFontFamily, fontSize: 30 },
   slotNumberNext: { color: colors.gold },
   slotLabel: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, textAlign: "center" },

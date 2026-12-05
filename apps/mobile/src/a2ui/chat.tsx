@@ -15,7 +15,7 @@ import {
 } from "react-native";
 import type { ImageSourcePropType, NativeScrollEvent, NativeSyntheticEvent, TextStyle } from "react-native";
 
-import { layout, radius, spacing, typography, type Palette } from "../theme";
+import { alpha, layout, radius, spacing, typography, type Palette } from "../theme";
 import { useTheme, useThemedStyles } from "../themeContext";
 import { useMotionPreference } from "./useMotionPreference";
 
@@ -692,7 +692,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
   },
   thinkingRow: { alignItems: "center", flexDirection: "row", gap: 5, paddingVertical: 2 },
   thinkingDot: { backgroundColor: colors.gold, borderRadius: 4, height: 5, width: 5 },
-  thinkingLabel: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 12, marginLeft: spacing.xs },
+  thinkingLabel: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, marginLeft: spacing.xs },
   roomHeaderBlock: {
     backgroundColor: colors.surface,
     borderBottomColor: colors.hairline,
@@ -717,7 +717,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     width: layout.minimumTouchTarget
   },
   roomHeaderAvatar: {
-    borderColor: "rgba(201, 164, 92, 0.26)",
+    borderColor: alpha(colors.gold, 0.26),
     borderRadius: radius.control,
     borderWidth: 1,
     height: 34,
@@ -725,8 +725,8 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
   },
   roomHeaderAvatarFallback: {
     alignItems: "center",
-    backgroundColor: "rgba(201, 164, 92, 0.14)",
-    borderColor: "rgba(201, 164, 92, 0.28)",
+    backgroundColor: alpha(colors.gold, 0.14),
+    borderColor: alpha(colors.gold, 0.28),
     borderRadius: radius.control,
     borderWidth: 1,
     height: 34,
@@ -744,7 +744,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     lineHeight: 20
   },
   roomHeaderSubtitle: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     marginTop: 1
@@ -853,7 +853,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     paddingVertical: 2
   },
   contextNoticeText: {
-    color: colors.moon,
+    color: colors.textSmall,
     flexShrink: 1,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
@@ -867,7 +867,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
   },
   contextNoticeDetail: {
     alignSelf: "center",
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     lineHeight: 18,
@@ -918,7 +918,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     width: 132
   },
   participantPillSelected: {
-    backgroundColor: "rgba(201, 164, 92, 0.12)",
+    backgroundColor: alpha(colors.gold, 0.12),
     borderColor: colors.gold
   },
   participantCopy: {
@@ -930,7 +930,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     fontSize: 13
   },
   participantRole: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     marginTop: 2
@@ -1047,7 +1047,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     marginTop: spacing.sm
   },
   bubbleMeta: {
-    color: colors.moon,
+    color: colors.textSmall,
     flexShrink: 1,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11
@@ -1057,8 +1057,8 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
   },
   systemMessage: {
     alignSelf: "center",
-    backgroundColor: "rgba(201, 164, 92, 0.10)",
-    borderColor: "rgba(201, 164, 92, 0.24)",
+    backgroundColor: alpha(colors.gold, 0.1),
+    borderColor: alpha(colors.gold, 0.24),
     borderRadius: radius.control,
     borderWidth: 1,
     maxWidth: "92%",
@@ -1144,7 +1144,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
   },
   sessionActionButton: {
     alignItems: "center",
-    borderColor: "rgba(201, 164, 92, 0.32)",
+    borderColor: alpha(colors.gold, 0.32),
     borderRadius: radius.control,
     borderWidth: 1,
     flexDirection: "row",
@@ -1171,7 +1171,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     minWidth: 0
   },
   sessionEmpty: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 13,
     lineHeight: 18
@@ -1191,7 +1191,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     textTransform: "uppercase"
   },
   sessionMeta: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     lineHeight: 16,
@@ -1209,7 +1209,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     paddingVertical: spacing.sm
   },
   sessionRowActive: {
-    backgroundColor: "rgba(201, 164, 92, 0.10)",
+    backgroundColor: alpha(colors.gold, 0.1),
     borderColor: colors.gold
   },
   sessionTitle: {

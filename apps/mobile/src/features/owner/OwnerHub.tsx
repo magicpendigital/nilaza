@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { AppState, Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import { getAdminAccess, getOwnerOverview, type BackendOptions } from "../../backendClient";
-import { colors, radius, spacing, typography } from "../../theme";
+import { radius, spacing, typography, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 import { adminWorkspaceUrl, type AdminAccess, adminRoleLabel } from "./access";
 
 export function OwnerHub({ options, consoleUrl, onBack }: { options: BackendOptions; consoleUrl?: string; onBack: () => void }) {
+  const styles = useThemedStyles(makeStyles);
   const [access, setAccess] = useState<AdminAccess | null>(null);
   const [overview, setOverview] = useState<Record<string, number> | null>(null);
   const [error, setError] = useState("");
@@ -62,7 +64,7 @@ export function OwnerHub({ options, consoleUrl, onBack }: { options: BackendOpti
     <Pressable accessibilityRole="button" disabled={loading} accessibilityState={{ disabled: loading }} onPress={() => setRevision(value => value + 1)} style={styles.button}><Text style={styles.buttonText}>Xác minh lại quyền</Text></Pressable>
   </View>;
 }
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   hub: { gap: spacing.md, paddingVertical: spacing.lg },
   title: { color: colors.ivory, fontFamily: typography.headlineFontFamily, fontSize: 28 },
   body: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 23, flexShrink: 1 },

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, layout, radius, typography } from "../../theme";
+import { alpha, layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { JournalEntry, Language } from "../../types";
 import type { SavedChart } from "../astrology/persistence";
 import type { SavedChartsState } from "./useSavedCharts";
@@ -47,6 +48,7 @@ const chipIcons: Record<IdentityChip["key"], keyof typeof Ionicons.glyphMap> = {
 };
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <View style={s.section}>
       <Text style={s.kicker} accessibilityRole="header">{title}</Text>
@@ -56,6 +58,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function Row({ icon, title, detail, onPress, danger, right }: { icon: keyof typeof Ionicons.glyphMap; title: string; detail?: string; onPress?: () => void; danger?: boolean; right?: ReactNode }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const body = (
     <>
       <Ionicons name={icon} size={19} color={danger ? colors.rose : colors.gold} />
@@ -70,6 +74,7 @@ function Row({ icon, title, detail, onPress, danger, right }: { icon: keyof type
 }
 
 function SmallButton({ label, accessibilityLabel, onPress, danger }: { label: string; accessibilityLabel?: string; onPress: () => void; danger?: boolean }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} onPress={onPress} style={[s.small, danger && s.smallDanger]}>
       <Text style={[s.smallText, danger && s.danger]}>{label}</Text>
@@ -78,6 +83,8 @@ function SmallButton({ label, accessibilityLabel, onPress, danger }: { label: st
 }
 
 export function WhoAmI(props: WhoAmIProps) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const { language } = props;
   const vi = language === "vi";
   const numerologyReport = useSavedNumerologyReport(props.reportStorage);
@@ -236,35 +243,35 @@ export function WhoAmI(props: WhoAmIProps) {
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { gap: 16, paddingTop: 8 },
   flex: { flex: 1, minWidth: 0 },
   identity: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 12 },
   identityTop: { flexDirection: "row", alignItems: "center", gap: 14 },
-  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: "rgba(201, 164, 92, 0.18)", alignItems: "center", justifyContent: "center" },
+  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: alpha(colors.gold, 0.18), alignItems: "center", justifyContent: "center" },
   avatarText: { color: colors.gold, fontFamily: typography.headlineRegularFontFamily, fontSize: 26 },
   name: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: { minHeight: 32, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)" },
+  chip: { minHeight: 32, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.gold, 0.4) },
   chipText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
   invite: { gap: 10, alignItems: "flex-start" },
-  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
+  note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   section: { gap: 8 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   card: { borderRadius: radius.card, backgroundColor: colors.cardDark, overflow: "hidden" },
   pad: { padding: 14, gap: 8 },
   sentence: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 20, lineHeight: 27 },
   stats: { flexDirection: "row", gap: 8, padding: 10 },
-  stat: { flex: 1, minWidth: 0, padding: 10, borderRadius: radius.card, backgroundColor: "rgba(247, 241, 230, 0.04)", gap: 2 },
+  stat: { flex: 1, minWidth: 0, padding: 10, borderRadius: radius.card, backgroundColor: alpha(colors.ivory, 0.04), gap: 2 },
   statValue: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 26 },
   statLabel: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12 },
-  row: { minHeight: layout.minimumTouchTarget + 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "rgba(247, 241, 230, 0.08)" },
+  row: { minHeight: layout.minimumTouchTarget + 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: alpha(colors.ivory, 0.08) },
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   detail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, marginTop: 2 },
   danger: { color: colors.rose },
-  small: { minHeight: layout.minimumTouchTarget, minWidth: layout.minimumTouchTarget, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", alignItems: "center", justifyContent: "center" },
-  smallDanger: { borderColor: "rgba(231, 183, 190, 0.4)" },
+  small: { minHeight: layout.minimumTouchTarget, minWidth: layout.minimumTouchTarget, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.ivory, 0.18), alignItems: "center", justifyContent: "center" },
+  smallDanger: { borderColor: alpha(colors.errorText, 0.4) },
   smallText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
-  soon: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: "rgba(201, 164, 92, 0.16)" },
+  soon: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: alpha(colors.gold, 0.16) },
   soonText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 }
 });

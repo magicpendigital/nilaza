@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { fill } from "./content";
 import { formatReportDate, SavedReportBody } from "./NumerologyReport";
@@ -11,6 +12,8 @@ import { reportCopyText } from "./reportContent";
 import type { SavedNumerologyReport } from "./reportStore";
 
 export function SavedNumerologyReportRow({ report, language, onDelete }: { report: SavedNumerologyReport; language: Language; onDelete: () => Promise<void> | void }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const text = reportCopyText(language);
   const [shown, setShown] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -41,6 +44,7 @@ export function SavedNumerologyReportRow({ report, language, onDelete }: { repor
 }
 
 function Button({ testID, label, accessibilityLabel, onPress, danger }: { testID: string; label: string; accessibilityLabel?: string; onPress: () => void; danger?: boolean }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} onPress={onPress} hitSlop={6} style={[s.button, danger && s.danger]}>
       <Text style={[s.buttonText, danger && s.dangerText]}>{label}</Text>
@@ -48,16 +52,16 @@ function Button({ testID, label, accessibilityLabel, onPress, danger }: { testID
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   wrap: { gap: 10, paddingVertical: 10 },
   row: { flexDirection: "row", alignItems: "center", gap: 10 },
   flex: { flex: 1, minWidth: 0 },
   title: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  detail: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  confirm: { padding: 12, borderRadius: radius.card, backgroundColor: "rgba(231, 183, 190, 0.08)", gap: 8 },
+  detail: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  confirm: { padding: 12, borderRadius: radius.card, backgroundColor: alpha(colors.errorText, 0.08), gap: 8 },
   pair: { flexDirection: "row", gap: 10, justifyContent: "flex-end" },
-  button: { minHeight: 36, paddingHorizontal: 12, borderRadius: 18, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.3)", alignItems: "center", justifyContent: "center" },
+  button: { minHeight: 36, paddingHorizontal: 12, borderRadius: 18, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   buttonText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
-  danger: { borderColor: "rgba(231, 140, 140, 0.6)" },
-  dangerText: { color: "#E7A0A0" }
+  danger: { borderColor: alpha(colors.errorText, 0.6) },
+  dangerText: { color: colors.errorText }
 });

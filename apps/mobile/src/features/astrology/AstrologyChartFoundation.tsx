@@ -6,7 +6,8 @@ import type {
   AstrologyPlacementFact,
 } from "./contracts";
 import { localizeAstrologyLabel, localizeAstrologySign } from "./contracts";
-import { colors } from "../../theme";
+import { alpha, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 
 type Props = {
   presentation: AstrologyChartPresentation;
@@ -68,6 +69,7 @@ export function AstrologyChartFoundation({
   language,
   sourceLabel,
 }: Props) {
+  const styles = useThemedStyles(makeStyles);
   const [selectedFactId, setSelectedFactId] = useState<string | null>(null);
   const strings = copy(language);
   const selectedFact = useMemo(
@@ -165,7 +167,7 @@ export function AstrologyChartFoundation({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   shell: {
     borderRadius: 8,
     borderWidth: 1,
@@ -173,12 +175,12 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   limitedShell: {
-    backgroundColor: "rgba(247, 241, 230, 0.035)",
-    borderColor: "rgba(201, 164, 92, 0.38)",
+    backgroundColor: alpha(colors.ivory, 0.035),
+    borderColor: alpha(colors.gold, 0.38),
   },
   readyShell: {
-    backgroundColor: "rgba(14, 90, 90, 0.16)",
-    borderColor: "rgba(201, 164, 92, 0.66)",
+    backgroundColor: alpha(colors.teal, 0.16),
+    borderColor: alpha(colors.gold, 0.66),
   },
   eyebrow: {
     color: colors.gold,
@@ -194,18 +196,18 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   source: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 11,
     marginTop: 4,
   },
   body: {
-    color: "#D2CDC4",
+    color: colors.textMid,
     fontSize: 13,
     lineHeight: 19,
     marginTop: 10,
   },
   factList: {
-    borderTopColor: "rgba(247, 241, 230, 0.13)",
+    borderTopColor: alpha(colors.ivory, 0.13),
     borderTopWidth: StyleSheet.hairlineWidth,
     marginTop: 14,
     paddingTop: 12,
@@ -219,7 +221,7 @@ const styles = StyleSheet.create({
   },
   factRow: {
     alignItems: "center",
-    borderBottomColor: "rgba(247, 241, 230, 0.1)",
+    borderBottomColor: alpha(colors.ivory, 0.1),
     borderBottomWidth: StyleSheet.hairlineWidth,
     flexDirection: "row",
     justifyContent: "space-between",
@@ -227,7 +229,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   factRowSelected: {
-    backgroundColor: "rgba(201, 164, 92, 0.11)",
+    backgroundColor: alpha(colors.gold, 0.11),
     marginHorizontal: -6,
     paddingHorizontal: 6,
   },
@@ -241,17 +243,17 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   factLabelSelected: {
-    color: "#E3C27A",
+    color: colors.gold,
   },
   factMeta: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 0.8,
     marginTop: 2,
   },
   factValue: {
-    color: "#D2CDC4",
+    color: colors.textMid,
     flexShrink: 1,
     fontSize: 13,
     marginLeft: 12,
@@ -261,8 +263,8 @@ const styles = StyleSheet.create({
     color: colors.ivory,
   },
   selectionPanel: {
-    backgroundColor: "rgba(21, 20, 22, 0.42)",
-    borderColor: "rgba(201, 164, 92, 0.24)",
+    backgroundColor: alpha(colors.charcoal, 0.42),
+    borderColor: alpha(colors.gold, 0.24),
     borderRadius: 6,
     borderWidth: 1,
     marginTop: 14,
@@ -281,12 +283,12 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   selectionBody: {
-    color: "#D2CDC4",
+    color: colors.textMid,
     fontSize: 13,
     marginTop: 3,
   },
   guardrail: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 12,
     lineHeight: 18,
     marginTop: 14,

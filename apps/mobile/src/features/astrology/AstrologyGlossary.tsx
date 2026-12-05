@@ -1,6 +1,7 @@
 import React from "react";
 import { ScrollView, Text, StyleSheet } from "react-native";
-import { colors, typography } from "../../theme";
+import { typography, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 type Lang = string;
 const bodies: Record<string, [string, string]> = {
   sun: [
@@ -113,6 +114,7 @@ export function AstrologyGlossary({
   language: Lang;
   id?: string;
 }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   return (
     <ScrollView contentContainerStyle={{ padding: 24, gap: 18 }}>
@@ -147,7 +149,7 @@ export function AstrologyGlossary({
     </ScrollView>
   );
 }
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   heading: {
     color: colors.ivory,
     fontFamily: typography.headlineRegularFontFamily,

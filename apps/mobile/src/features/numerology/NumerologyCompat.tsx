@@ -1,7 +1,8 @@
 import React, { useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { BirthDateFields } from "../astrology/BirthFields";
 import { buildNumerologyMap, type NumerologyMap } from "./calc";
@@ -10,23 +11,11 @@ import { fill, kindTitle, privateMessageCard, relationBadge, relationQuestion, r
 import { cleanName, nameMaxLength } from "./store";
 import type { NumerologyMessageOutcome } from "../../backendClient";
 
-// Lô 5, lớp 4 "Hợp số" and the "Lời nhắn riêng · Sắp có" card.
-//
-// PRIVACY: the other person's birth date and name are another person's data. (The on-screen "only on this phone"
-// notice was removed at the Owner's request on 26/11/2026; the behaviour described here is unchanged and tested.) They live ONLY in this component's
-// state: never passed to storage, an event, a share card, a link or a request. Leaving the result (or the screen)
-// unmounts this component and drops them. The event below carries no metadata at all.
-
-const teal = colors.tealOnDark;
-const amber = colors.gold;
-const rose = colors.rose;
-const muted = colors.textFaint;
-const body = colors.textBody;
-const card = colors.cardDark;
-
 type Props = { map: NumerologyMap; language: Language; onCompared?: () => void };
 
 export function NumerologyCompat({ map, language, onCompared }: Props) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [otherDate, setOtherDate] = useState("");
   const [otherName, setOtherName] = useState("");
@@ -90,10 +79,13 @@ export function NumerologyCompat({ map, language, onCompared }: Props) {
 }
 
 const relationOrder: CompatRelation[] = ["same", "sameParity", "differentParity"];
-const relationColor: Record<CompatRelation, string> = { same: colors.gold, sameParity: teal, differentParity: rose };
+const relationColorFor = (colors: Palette): Record<CompatRelation, string> => ({ same: colors.gold, sameParity: colors.tealOnDark, differentParity: colors.rose });
 
 /** Two circles (you, them) joined by the life-path relation, and a one-line count of the compared pairs. */
 function Duo({ rows, language }: { rows: CompatRow[]; language: Language }) {
+  const { colors } = useTheme();
+  const relationColor = relationColorFor(colors);
+  const s = useThemedStyles(makeStyles);
   const copy = relationshipExtra(language);
   const row = rows[0];
   const items = relationOrder
@@ -112,7 +104,7 @@ function Duo({ rows, language }: { rows: CompatRow[]; language: Language }) {
           <Text testID="compat-duo-badge" style={[s.badge, { borderColor: tone, color: tone }]}>{relationBadge(row.relation, language)}</Text>
           <View style={[s.duoLine, { backgroundColor: tone }]} />
         </View>
-        <Person label={copy.other} number={row.b.label} accent={rose} />
+        <Person label={copy.other} number={row.b.label} accent={colors.rose} />
       </View>
       <Text style={[s.panelBody, s.center]}>{fill(copy.summary, { total: rows.length, items })}</Text>
     </View>
@@ -120,6 +112,7 @@ function Duo({ rows, language }: { rows: CompatRow[]; language: Language }) {
 }
 
 function Person({ label, number, accent }: { label: string; number: string; accent: string }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <View style={s.person} accessible accessibilityLabel={`${label}: ${number}`}>
       <View style={[s.circle, { borderColor: accent }]}>
@@ -131,6 +124,9 @@ function Person({ label, number, accent }: { label: string; number: string; acce
 }
 
 function CompatCard({ row, language }: { row: CompatRow; language: Language }) {
+  const { colors } = useTheme();
+  const relationColor = relationColorFor(colors);
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const copy = relationshipExtra(language);
   const pair = relationshipPair(row.relation, language);
@@ -160,11 +156,11 @@ function CompatCard({ row, language }: { row: CompatRow; language: Language }) {
         {row.a.root !== row.b.root ? <Text style={s.proText}>{relationshipNeed(row.b, language)}</Text> : null}
       </View>
       <View style={s.pro}>
-        <Text style={[s.proTitle, { color: teal }]}>{vi ? "Điểm chung" : "Common ground"}</Text>
+        <Text style={[s.proTitle, { color: colors.tealOnDark }]}>{vi ? "Điểm chung" : "Common ground"}</Text>
         <Text style={s.proText}>{pair.common}</Text>
       </View>
       <View style={[s.pro, s.proWatch]}>
-        <Text style={[s.proTitle, { color: amber }]}>{vi ? "Còn căng" : "Still tense"}</Text>
+        <Text style={[s.proTitle, { color: colors.gold }]}>{vi ? "Còn căng" : "Still tense"}</Text>
         <Text style={s.proText}>{pair.tension}</Text>
       </View>
       <Text style={s.who}>{copy.questionTitle}</Text>
@@ -184,6 +180,8 @@ type MessageState =
  * and the card goes back to "Sắp có". The message is shown once and kept nowhere.
  */
 export function PrivateMessageSoon({ language, onRequestMessage }: { language: Language; onRequestMessage?: () => Promise<NumerologyMessageOutcome> }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const text = privateMessageCard(language);
   const [state, setState] = useState<MessageState>({ kind: "idle" });
   const busy = useRef(false);
@@ -229,7 +227,7 @@ export function PrivateMessageSoon({ language, onRequestMessage }: { language: L
       ) : null}
       {live && state.kind === "consent" ? (
         <View testID="private-message-consent" style={s.privacy}>
-          <Ionicons name="lock-closed-outline" size={16} color={teal} style={s.privacyIcon} />
+          <Ionicons name="lock-closed-outline" size={16} color={colors.tealOnDark} style={s.privacyIcon} />
           <View style={[s.flex, s.stack]}>
             <Text style={s.label}>{text.consentTitle}</Text>
             <Text style={s.privacyText}>{text.consentBody}</Text>
@@ -246,7 +244,7 @@ export function PrivateMessageSoon({ language, onRequestMessage }: { language: L
       ) : null}
       {state.kind === "loading" ? (
         <View testID="private-message-loading" style={s.loadingRow} accessibilityLiveRegion="polite">
-          <ActivityIndicator color={teal} />
+          <ActivityIndicator color={colors.tealOnDark} />
           <Text style={s.hint}>{text.loading}</Text>
         </View>
       ) : null}
@@ -263,36 +261,36 @@ export function PrivateMessageSoon({ language, onRequestMessage }: { language: L
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   stack: { gap: 12 },
   section: { marginTop: 12, gap: 8 },
   flex: { flex: 1, minWidth: 0 },
   center: { textAlign: "center" },
-  kicker: { color: teal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5 },
+  kicker: { color: colors.tealOnDark, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5 },
   h2: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 26, lineHeight: 31 },
-  hint: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
+  hint: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
   labelRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: 8, marginTop: 8 },
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
-  optional: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 12 },
-  input: { minHeight: 54, borderRadius: 14, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", paddingHorizontal: 16, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 17, backgroundColor: "#171517" },
-  privacy: { padding: 12, borderRadius: radius.card, backgroundColor: "rgba(159, 211, 207, 0.1)", flexDirection: "row", gap: 10, alignItems: "flex-start" },
+  optional: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  input: { minHeight: 54, borderRadius: 14, borderWidth: 1, borderColor: colors.outline, paddingHorizontal: 16, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 17, backgroundColor: colors.charcoal },
+  privacy: { padding: 12, borderRadius: radius.card, backgroundColor: alpha(colors.tealOnDark, 0.1), flexDirection: "row", gap: 10, alignItems: "flex-start" },
   privacyIcon: { marginTop: 1 },
-  privacyText: { flex: 1, color: body, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
+  privacyText: { flex: 1, color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
   primary: { minHeight: 54, borderRadius: 27, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, textAlign: "center" },
   disabled: { opacity: 0.45 },
-  panel: { padding: 16, borderRadius: radius.card, backgroundColor: card, gap: 10 },
-  panelKicker: { color: rose, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
-  panelBody: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
+  panel: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 10 },
+  panelKicker: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
+  panelBody: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
   bold: { fontFamily: typography.bodySemiBoldFontFamily },
   pairRow: { flexDirection: "row", gap: 12 },
-  who: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  who: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   number: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 38 },
-  pro: { padding: 12, borderRadius: radius.card, backgroundColor: "rgba(127, 181, 167, 0.12)", gap: 4 },
-  proWatch: { backgroundColor: "rgba(217, 160, 102, 0.12)" },
+  pro: { padding: 12, borderRadius: radius.card, backgroundColor: alpha(colors.tealOnDark, 0.12), gap: 4 },
+  proWatch: { backgroundColor: alpha(colors.labelGold, 0.12) },
   proTitle: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 0.6 },
   proText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
-  secondary: { minHeight: 48, borderRadius: 24, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.3)", alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
+  secondary: { minHeight: 48, borderRadius: 24, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   secondaryText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15, textAlign: "center" },
   loadingRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   question: { color: colors.gold, fontFamily: typography.bodyItalicFontFamily, fontSize: 14.5, lineHeight: 21 },
@@ -300,17 +298,17 @@ const s = StyleSheet.create({
   cardHead: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
   cardTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 20, lineHeight: 25, flexShrink: 1 },
   badge: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 12, borderWidth: 1, overflow: "hidden", textAlign: "center" },
-  needs: { padding: 12, borderRadius: radius.card, backgroundColor: "rgba(231, 183, 190, 0.1)", gap: 6 },
-  needsTitle: { color: rose, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 0.6 },
-  duo: { padding: 18, borderRadius: radius.card, backgroundColor: card, gap: 12 },
+  needs: { padding: 12, borderRadius: radius.card, backgroundColor: alpha(colors.errorText, 0.1), gap: 6 },
+  needsTitle: { color: colors.rose, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 0.6 },
+  duo: { padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 12 },
   duoRow: { flexDirection: "row", alignItems: "center" },
   duoLink: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", marginBottom: 22 },
   duoLine: { flex: 1, height: 1, opacity: 0.6 },
   person: { alignItems: "center", gap: 6 },
-  circle: { width: 84, height: 84, borderRadius: 42, borderWidth: 2, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(201, 164, 92, 0.08)" },
+  circle: { width: 84, height: 84, borderRadius: 42, borderWidth: 2, alignItems: "center", justifyContent: "center", backgroundColor: alpha(colors.gold, 0.08) },
   circleNumber: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, lineHeight: 42 },
   circleNumberSmall: { fontSize: 24, lineHeight: 30 },
-  soonCard: { marginTop: 12, padding: 16, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(201, 164, 92, 0.5)", gap: 8 },
+  soonCard: { marginTop: 12, padding: 16, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: alpha(colors.gold, 0.5), gap: 8 },
   soonHead: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
   soonTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 27, flexShrink: 1 },
   soonBadge: { color: colors.charcoal, backgroundColor: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11.5, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 10, overflow: "hidden" }

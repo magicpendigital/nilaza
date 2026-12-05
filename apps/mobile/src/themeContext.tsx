@@ -56,8 +56,8 @@ export function paletteFor(scheme: ThemeScheme): Palette {
 }
 
 /**
- * Holds the choice for the whole app. Children still get the DARK palette: only a ThemeScope with
- * lightReady hands out the light one, so a screen that was not converted can never be half light.
+ * Holds the choice for the whole app and hands the matching palette to every screen (phase 2: all
+ * screens have a light version). A part that must stay dark sits in <ThemeScope lightReady={false}>.
  */
 export function ThemeProvider({ children, initialPreference }: { children: React.ReactNode; initialPreference?: ThemePreference | null }) {
   const reported = useColorScheme();
@@ -91,8 +91,8 @@ export function ThemeProvider({ children, initialPreference }: { children: React
 
   const appScheme = resolveThemeScheme(stored, deviceScheme);
   const value = useMemo<ThemeValue>(() => ({
-    colors: darkColors,
-    scheme: "dark",
+    colors: paletteFor(appScheme),
+    scheme: appScheme,
     appScheme,
     deviceScheme,
     preference: stored ?? THEME_DEFAULT_PREFERENCE,
@@ -106,8 +106,8 @@ export function ThemeProvider({ children, initialPreference }: { children: React
 }
 
 /**
- * Marks a part of the tree as having a light version. Inside it the palette follows the user's
- * choice; with lightReady false it stays dark. The shared scaffold renders ThemeFade for the change of scheme.
+ * With lightReady false the part of the tree inside stays dark whatever the user chose (share card
+ * screens); with true it follows the choice. The shared scaffold renders ThemeFade for the change of scheme.
  */
 export function ThemeScope({ lightReady, children }: { lightReady: boolean; children: React.ReactNode }) {
   const parent = useContext(ThemeContext);
@@ -119,9 +119,8 @@ export function ThemeScope({ lightReady, children }: { lightReady: boolean; chil
 const LightBlockContext = createContext<(delta: 1 | -1) => void>(noop);
 
 /**
- * ThemeScope for the main scaffold. `base` says whether the current tab has a light version; a part
- * of that tab that was not converted yet (a sub-screen) calls useBlockLight(true) and the whole
- * scaffold stays dark while it is shown.
+ * ThemeScope that a descendant can force dark with useBlockLight(true). Not used by the app since
+ * phase 2 (every screen has a light version); kept for a future screen that must stay dark as a whole.
  */
 export function LightReadyGate({ base, children }: { base: boolean; children: React.ReactNode }) {
   const [blockers, setBlockers] = useState(0);

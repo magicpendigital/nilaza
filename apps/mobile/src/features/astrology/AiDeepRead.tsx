@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { CrisisSupportCard } from "../safety/CrisisSupportCard";
 
@@ -47,6 +48,8 @@ export function AiDeepRead({ language, available, premiumOnSale, signInRequired 
   onWrite: () => void;
   onOpenFull: () => void;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [premiumHint, setPremiumHint] = useState(false);
   const elapsed = useElapsedSeconds(status === "loading");
@@ -113,20 +116,20 @@ export function AiDeepRead({ language, available, premiumOnSale, signInRequired 
   );
 }
 
-const s = StyleSheet.create({
-  card: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 10 },
+const makeStyles = (colors: Palette) => StyleSheet.create({
+  card: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: alpha(colors.gold, 0.4), gap: 10 },
   head: { flexDirection: "row", alignItems: "center", gap: 8 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 26 },
   body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
   primary: { minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  secondary: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)", alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
+  secondary: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   secondaryText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   stages: { gap: 6 },
   stageRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  stageText: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
+  stageText: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   stageCurrent: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily },
-  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
   error: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 13.5 }
 });

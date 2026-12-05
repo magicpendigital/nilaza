@@ -2,51 +2,41 @@
   "schemaVersion": 1,
   "taskId": "theme-app-gd1-2026-12-05",
   "ownerAgent": "orchestrator_claude_session",
-  "lane": "Mobile UI: theme provider, light palette, Appearance setting and conversion of the five main screens (Lot A, phase GD1; design approved by the Owner on 05/12/2026).",
-  "goal": "Lot A phase GD1: light / dark / follow-device theme for the mobile app. Add a theme provider, a light palette, a device-only preference with the migration rule, the Appearance screen under Me, a one-time notice on Today, and convert only the five main screens listed in section 15 of the approved UX analysis. All other screens stay dark until GD2.",
+  "lane": "Mobile UI: theme provider, light palette, Appearance setting and conversion of every app screen to the palette (Lot A, phases GD1 and GD2; design approved by the Owner on 05/12/2026, GD2 approved by the Owner on 05/12/2026).",
+  "goal": "Lot A: light / dark / follow-device theme for the mobile app. GD1 added the theme provider, light palette, device-only preference with the migration rule, the Appearance screen under Me and the one-time notice on Today, and converted the five main screens. GD2 converts the remaining screens and the colours in App.tsx, removes the 'screen has no light version yet' blocks and turns on the one-time 'cards always show on a dark background' hint. The interim default stays Dark.",
   "successCriteria": [
-    "A ThemeProvider exposes the active palette; unconverted screens keep rendering with the existing dark colors export unchanged in layout.",
-    "Me > Personalisation shows an Appearance row below Language that opens a screen with Light, Dark, Follow device as a radio group with a status line and the two notes.",
-    "The preference is stored only on the device; existing installs with no stored value are kept on Dark; a single named constant keeps the interim default Dark until GD2 completes.",
-    "Today, Chat list and room, Journal home and composer, Me and the tab bar follow the palette; the Tarot result components are converted but the Tarot screen stays dark until its surrounding parts are converted in GD2; share card screens stay dark with the one-line note.",
-    "Mobile tsc, jest, validate:data, validate:governance and feature-preflight --ci pass."
+    "A ThemeProvider hands the chosen palette to every screen; no screen forces the whole app back to dark any more.",
+    "Me > Personalisation > Appearance offers Light, Dark, Follow device; the choice is stored only on the device; THEME_DEFAULT_PREFERENCE stays \"dark\" until the Owner approves the switch to Follow device.",
+    "Tarot, Astrology, Numerology, sign-in, guest preview, Explore, Oracle, Council, billing, profile sections and the remaining screens follow the palette; no new colour variant is added; text under 14px uses the 7:1 small-text colour where the design token allows.",
+    "Deliberately dark in both appearances: share card screens (ShareCardSheet, ShareCardView, ShareQr), the chart story stage, the zodiac wheel drawing, the mythology entry card and the full-screen card viewer.",
+    "The one-time hint under the drawn cards appears only in Light and is remembered on the device after 'Got it'.",
+    "Mobile tsc, jest, validate:data, validate:governance, design:contract-check and feature-preflight --ci pass (apart from the design-step record's stale hashes, which belong to the design branch)."
   ],
   "writeScope": [
     "apps/mobile/App.tsx",
     "apps/mobile/app.json",
     "apps/mobile/jest.setup.js",
-    "apps/mobile/src/theme.ts",
-    "apps/mobile/src/themeContext.tsx",
-    "apps/mobile/src/themePreference.ts",
-    "apps/mobile/src/i18n.ts",
-    "apps/mobile/src/__tests__/",
-    "apps/mobile/src/a2ui/",
-    "apps/mobile/src/features/profile/",
-    "apps/mobile/src/features/home/",
-    "apps/mobile/src/features/tarot/",
-    "apps/mobile/src/features/chat/",
-    "apps/mobile/src/features/persona/",
-    "apps/mobile/src/features/journal/",
-    "apps/mobile/src/features/share/",
+    "apps/mobile/src/",
     "apps/mobile/android/app/src/main/res/",
     "docs/design/SCREEN_CONTRACTS.json",
+    "docs/feature-plans/theme-app-gd1-2026-12-05.json",
     "PLAN.md"
   ],
   "untouchedSurfaces": [
     "Website (apps/web) and Admin (apps/admin): separate lot W, not touched here.",
     "Backend, Supabase, Edge Functions, prompts and seed content: no change.",
-    "GD2 mobile screens (auth, onboarding, guest, startup, astrology, numerology, billing, notifications, explore, oracle, council and the rest): stay dark, listed in the handoff.",
-    "Share card renderer (ShareCardView, ShareQr) and Tarot draw screen: always dark by Owner decision.",
+    "Share card renderer and preview (ShareCardSheet, ShareCardView, ShareQr): always dark by Owner decision, not converted.",
+    "THEME_DEFAULT_PREFERENCE stays \"dark\"; switching to Follow device is a separate Owner-approved step.",
     "package.json and lockfiles: no dependency added (expo-system-ui is not installed in this lot)."
   ],
   "impact": {
-    "entryPoint": "Me tab > Personalisation > Appearance row opens the Appearance screen; a one-time notice on Today links to it. Back returns to Me.",
-    "dataWrite": "One AsyncStorage key for the theme preference and one for the dismissed notice, both device-only; nothing is sent to Supabase and nothing joins export/delete flows beyond local storage.",
+    "entryPoint": "Me tab > Personalisation > Appearance row opens the Appearance screen; a one-time notice on Today links to it; a one-time hint sits under the drawn cards on the Tarot result in Light. Back returns to the previous screen.",
+    "dataWrite": "Three AsyncStorage keys, all device-only: the theme preference, the dismissed Today notice and the dismissed cards hint; nothing is sent to Supabase.",
     "backendContract": "No backend contract, Edge Function, API path or provider boundary changes in this lot.",
     "adminVisibility": "No Admin field, metric or audit record is added; the choice is not visible to Admin by design.",
     "privacySafety": "The preference is a non-sensitive display setting kept on the device; no birth data, journal or chat content is involved.",
-    "observability": "No analytics event is added in GD1; failures to read or write the preference fall back silently to the default theme.",
-    "rollback": "Set the single feature constant to false to hide the Appearance row and force Dark everywhere, or revert the commit; stored keys are harmless."
+    "observability": "No analytics event is added; failures to read or write the preference or the hint flag fall back silently.",
+    "rollback": "Set THEME_SWITCH_ENABLED to false to hide the Appearance row and force Dark everywhere, or revert the GD2 commit to return to the GD1 state; stored keys are harmless."
   },
   "canonicalContracts": [
     "docs/design/ux-analysis/theme-switch-2026-12-05.md sections 14-17",
@@ -94,12 +84,12 @@
     },
     {
       "path": "apps/mobile/src/theme.ts",
-      "sha256": "5287d73ba6dede7c4cd644a4ea618b83706289d307b879476755e394319be555",
+      "sha256": "ff0ab5126725ea211aeb2885948982b8776fe1816c2a921500582f94e639f2ef",
       "reason": "Current dark palette that stays the default export"
     },
     {
       "path": "apps/mobile/App.tsx",
-      "sha256": "c2841b527069f48a6d8034d335bc06634f80a5ebe8ada54690f1ada98ec0c403",
+      "sha256": "52f819b56faad63b0048731e323056e3ad16521c4c753e442971dbd41c093f9c",
       "reason": "Root composition, status bars, profile sections and main screens"
     },
     {
@@ -119,7 +109,7 @@
     },
     {
       "path": "apps/mobile/src/a2ui/AdaptiveNavigation.tsx",
-      "sha256": "ebe910b790c5f8e37298b52d1992089b337276c322378230ea3ed17defe4dbbc",
+      "sha256": "818dc08fd5330577636cbb96ec6625679704867b5390d78107135de130482007",
       "reason": "Tab bar converted to theme-aware styles"
     },
     {
@@ -178,22 +168,23 @@
   },
   "workingTreeReview": {
     "paths": [],
-    "note": "Clean worktree on branch claude/theme-app-gd1-2026-12-05 cut from origin/claude/theme-design-2026-12-05; no pre-existing local edits in scope."
+    "note": "Worktree on branch claude/theme-app-gd1-2026-12-05; GD1 is commit 62ed7fc, GD2 is committed separately on top; no unrelated local edits in scope."
   },
   "validationCommands": [
     "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
     "npm --prefix apps/mobile test -- --silent",
     "npm run validate:data",
     "npm run validate:governance",
+    "npm run design:contract-check",
     "node scripts/feature-preflight.mjs --ci --base origin/main"
   ],
-  "managerTestPath": "Open the app > Me > Personalisation > Appearance; choose Light, Dark and Follow device and check Today, Chat (list and a guide room), Journal (list and composer) and Me in each; open a Me sub-section or a Tarot reading and confirm the whole app stays dark there; open a share preview and confirm it stays dark with the note.",
-  "residualRisk": "Not verified on a phone (Back, TalkBack, large text, real device theme change). Screens outside GD1 stay dark, so a user on Light sees dark screens when leaving the five main screens until GD2. The interim default stays Dark through one named constant.",
+  "managerTestPath": "Open the app > Me > Personalisation > Appearance; choose Light, then walk Today, Explore, a Tarot reading (ask, draw, result with the one-time hint), the card library, Astrology (hub, 12 signs, create a chart, chart overview), Numerology, Chat, Journal, Me and its sections, sign out and check the welcome, sign-in and create-account screens; confirm the chart story, share preview and full-screen card stay dark; repeat quickly in Dark and Follow device.",
+  "residualRisk": "Not verified on a phone (Back, TalkBack, large text 150%/200%, real device theme change, Android status and navigation bars). Light was checked on the local web build at 375px only; some states were not reached there (guest carry card and Council card on Today, toasts, paywall purchase states, email confirmation and password recovery screens). Small gold labels on paper measure 6.2-6.7:1 and small text on teal-tinted boxes 5.1-5.7:1, below the 7:1 target. The interim default stays Dark.",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false
   },
-  "note": "Code lot A / GD1 of the Owner-approved theme switch. No EAS build, no PR, no merge in this lot; branch push only.",
+  "note": "Code lot A (GD1 + GD2) of the Owner-approved theme switch. No EAS build, no PR, no merge in this lot; branch push only.",
   "designReview": {
     "status": "owner-approved",
     "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-theme-switch-2026-12-05",

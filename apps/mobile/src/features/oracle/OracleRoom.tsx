@@ -4,7 +4,8 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text
 
 import { ChatComposer, ChatMessageBubble, ChatSurface, ChatThinkingIndicator, IconButton, QuickReplyRail } from "../../a2ui";
 import { localizedText } from "../../i18n";
-import { colors, radius, spacing, typography } from "../../theme";
+import { alpha, radius, spacing, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import { Language, OracleActionCard, OracleTurn } from "../../types";
 import { useAdaptiveLayout } from "../../responsive";
 import { CrisisSupportCard } from "../safety/CrisisSupportCard";
@@ -45,6 +46,8 @@ export function OracleRoom({
   onToggleMemory,
   turns
 }: OracleRoomProps) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const adaptiveLayout = useAdaptiveLayout();
   const scrollRef = useRef<ScrollView>(null);
   const starterPrompts = [
@@ -179,6 +182,8 @@ function OracleActionRail({
   language: Language;
   onAction: (action: OracleActionCard) => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   // Compact one-line chips (Owner 2026-11-11): the first tool is the suggested one; the detail is the hint.
   return (
     <View style={styles.actionRail}>
@@ -200,10 +205,10 @@ function OracleActionRail({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   actionChip: {
     alignItems: "center",
-    borderColor: "rgba(201, 164, 92, 0.45)",
+    borderColor: alpha(colors.gold, 0.45),
     borderRadius: 999,
     borderWidth: 1,
     flexDirection: "row",
@@ -269,8 +274,8 @@ const styles = StyleSheet.create({
     fontSize: 24
   },
   errorPanel: {
-    backgroundColor: "rgba(201, 130, 141, 0.12)",
-    borderColor: "rgba(201, 130, 141, 0.34)",
+    backgroundColor: alpha(colors.rose, 0.12),
+    borderColor: alpha(colors.rose, 0.34),
     borderRadius: radius.card,
     borderWidth: 1,
     marginHorizontal: spacing.md,
@@ -318,8 +323,8 @@ const styles = StyleSheet.create({
   },
   oracleMark: {
     alignItems: "center",
-    backgroundColor: "rgba(201, 164, 92, 0.14)",
-    borderColor: "rgba(201, 164, 92, 0.34)",
+    backgroundColor: alpha(colors.gold, 0.14),
+    borderColor: alpha(colors.gold, 0.34),
     borderRadius: radius.control,
     borderWidth: 1,
     height: 38,
@@ -328,8 +333,8 @@ const styles = StyleSheet.create({
   },
   privacyPanel: {
     alignItems: "center",
-    backgroundColor: "rgba(14, 90, 90, 0.16)",
-    borderColor: "rgba(14, 90, 90, 0.38)",
+    backgroundColor: alpha(colors.teal, 0.16),
+    borderColor: alpha(colors.teal, 0.38),
     borderRadius: radius.card,
     borderWidth: 1,
     flexDirection: "row",
@@ -350,7 +355,7 @@ const styles = StyleSheet.create({
     flex: 1
   },
   subtitle: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     marginTop: 2

@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { AccountScope } from "../../auth/accountScope";
 import type { AccountStorage } from "../../auth/accountStorage";
-import { colors, layout, radius, typography } from "../../theme";
+import { layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import { isOpaqueAnswerId, type AnswerProvenance } from "../../../../../packages/ai-contracts/answer-provenance";
 import { FEEDBACK_CATEGORIES, type FeedbackCategory, type FeedbackFeature, type FeedbackSubmission, type FeedbackReceipt } from "../../../../../packages/ai-contracts/feedback";
 import { createFeedbackQueue, FeedbackQueueError, type FeedbackQueueItem } from "./feedbackQueue";
@@ -26,6 +27,8 @@ const categories: Record<FeedbackCategory, [string, string]> = {
 const conversationFacts: [string, string] = ["Sai sự thật hoặc hiểu sai ý mình", "Wrong facts or misunderstood me"];
 
 export function FeedbackPanel({ target, storage, scope, ready, send, onClose, onExportServer, onDeleteServer }: FeedbackPanelProps) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const vi = target.language === "vi";
   const conversation = target.feature === "persona_chat" || target.feature === "ai_council";
   const sendRef = useRef(send); sendRef.current = send;
@@ -151,7 +154,7 @@ export function FeedbackPanel({ target, storage, scope, ready, send, onClose, on
         </View> : null}
         <Pressable accessibilityRole="button" accessibilityState={{ disabled: busy || !loaded || !scope.active || current?.status === "sent" }}
           disabled={busy || !loaded || !scope.active || current?.status === "sent"} onPress={() => void submit()} style={[styles.button, styles.primary, busy && styles.disabled]}>
-          <Text style={styles.buttonText}>{current?.status === "sent" ? (vi ? "Đã gửi" : "Sent") : current ? (vi ? "Thử gửi lại" : "Retry sending") : (vi ? "Gửi phản hồi" : "Send feedback")}</Text>
+          <Text style={[styles.buttonText, styles.primaryText]}>{current?.status === "sent" ? (vi ? "Đã gửi" : "Sent") : current ? (vi ? "Thử gửi lại" : "Retry sending") : (vi ? "Gửi phản hồi" : "Send feedback")}</Text>
         </Pressable>
         <Text style={styles.note}>{vi ? "Khi bạn mở bảng này, bản lưu trên thiết bị quá 30 ngày sẽ được dọn dẹp. Bạn có thể xuất phản hồi cùng dữ liệu tài khoản." : "Opening this panel removes device records older than 30 days. Feedback is included in your account data export."}</Text>
         {onExportServer ? <Pressable accessibilityRole="button" disabled={busy || !ready} onPress={() => void manage("export")} style={styles.button}><Text style={styles.buttonText}>{vi ? "Xuất phản hồi trên tài khoản" : "Export account feedback"}</Text></Pressable> : null}
@@ -166,7 +169,7 @@ export function FeedbackPanel({ target, storage, scope, ready, send, onClose, on
     </View></View>
   </Modal>;
 }
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   overlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.7)", justifyContent: "center", padding: 16 },
   panel: { maxHeight: "92%", width: "100%", maxWidth: 560, alignSelf: "center", backgroundColor: colors.charcoal, borderRadius: radius.card, borderWidth: 1, borderColor: colors.border },
   content: { padding: 20, gap: 12 }, title: { color: colors.ivory, fontFamily: typography.headlineFontFamily, fontSize: 28, lineHeight: 34 },
@@ -175,7 +178,7 @@ const styles = StyleSheet.create({
   option: { minHeight: layout.minimumTouchTarget, justifyContent: "center", borderWidth: 1, borderColor: colors.border, padding: 12, borderRadius: radius.control },
   selected: { borderColor: colors.gold, backgroundColor: colors.surfaceHigh },
   button: { minHeight: layout.minimumTouchTarget, justifyContent: "center", alignItems: "center", padding: 12, borderWidth: 1, borderColor: colors.border, borderRadius: radius.control },
-  primary: { backgroundColor: colors.teal }, buttonText: { color: colors.ivory, textAlign: "center", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, lineHeight: 24 },
+  primary: { backgroundColor: colors.teal }, primaryText: { color: colors.onTeal }, buttonText: { color: colors.ivory, textAlign: "center", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, lineHeight: 24 },
   status: { color: colors.ivory, fontFamily: typography.bodyMediumFontFamily, fontSize: 16, lineHeight: 24 },
   note: { color: colors.onSurfaceVariant, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
   disabled: { opacity: 0.6 }, confirm: { gap: 10, padding: 12, borderWidth: 1, borderColor: colors.gold, borderRadius: radius.card },

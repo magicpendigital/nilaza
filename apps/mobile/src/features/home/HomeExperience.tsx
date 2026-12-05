@@ -6,7 +6,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Brand } from "../../a2ui/Brand";
 import { brandCopy, notificationLabel } from "../../brand/copy";
 import { getFeatureVisual, type FeatureVisualId } from "../../visualAssets";
-import { radius, typography, type Palette } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { moonPhaseLabel } from "./moonPhase";
@@ -284,7 +284,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   flexOne: { flex: 1 },
   hero: { flexDirection: "row", gap: 18, alignItems: "center", padding: 18, borderRadius: radius.card, borderWidth: 1, borderColor: colors.accentBorder, backgroundColor: colors.cardDark },
   fan: { width: 108, height: 178 },
-  fanBack: { position: "absolute", left: 10, top: 6, width: 96, height: 166, borderRadius: 8, backgroundColor: "#2A2528", borderWidth: 1, borderColor: "rgba(201, 130, 141, 0.35)", transform: [{ rotate: "7deg" }] },
+  fanBack: { position: "absolute", left: 10, top: 6, width: 96, height: 166, borderRadius: 8, backgroundColor: colors.ink, borderWidth: 1, borderColor: alpha(colors.rose, 0.35), transform: [{ rotate: "7deg" }] },
   fanFront: { position: "absolute", left: 0, top: 0, width: 100, height: 172, borderRadius: 8, transform: [{ rotate: "-4deg" }],
     shadowColor: "#000", shadowOpacity: 0.55, shadowRadius: 14, shadowOffset: { width: 0, height: 10 }, elevation: 8 },
   heroCopy: { flex: 1, minWidth: 0, gap: 8 },

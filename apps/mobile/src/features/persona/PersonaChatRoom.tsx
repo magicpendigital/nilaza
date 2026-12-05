@@ -4,7 +4,7 @@ import { ImageSourcePropType, KeyboardAvoidingView, Platform, Pressable, ScrollV
 import type { NativeScrollEvent, NativeSyntheticEvent } from "react-native";
 
 import { ChatComposer, ChatContextNotice, ChatMessageBubble, ChatRoomHeader, ChatSessionSummary, ChatSurface, ChatThinkingIndicator, QuickReplyRail } from "../../a2ui";
-import { layout, radius, spacing, typography, type Palette } from "../../theme";
+import { alpha, layout, radius, spacing, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import { CrisisSupportCard } from "../safety/CrisisSupportCard";
 import { ChatHandoffContext, Language } from "../../types";
@@ -432,8 +432,8 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     gap: spacing.sm
   },
   errorPanel: {
-    backgroundColor: "rgba(201, 130, 141, 0.14)",
-    borderColor: "rgba(201, 130, 141, 0.3)",
+    backgroundColor: alpha(colors.rose, 0.14),
+    borderColor: alpha(colors.rose, 0.3),
     borderRadius: radius.card,
     borderWidth: 1,
     gap: spacing.sm,
@@ -454,8 +454,8 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   },
   handoffPanel: {
     alignItems: "flex-start",
-    backgroundColor: "rgba(14, 90, 90, 0.28)",
-    borderColor: "rgba(201, 164, 92, 0.22)",
+    backgroundColor: alpha(colors.teal, 0.28),
+    borderColor: alpha(colors.gold, 0.22),
     borderRadius: radius.card,
     borderWidth: 1,
     flexDirection: "row",

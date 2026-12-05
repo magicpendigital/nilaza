@@ -37,12 +37,12 @@ describe("theme context", () => {
     expect(textOf(view)).toBe(`dark|dark|dark|${darkColors.charcoal}`);
   });
 
-  it("keeps a screen outside a light-ready scope dark even when Light is chosen", () => {
+  it("hands the chosen palette to every screen (phase 2: no dark-only screens left)", () => {
     const view = render(<ThemeProvider initialPreference="light"><Probe /></ThemeProvider>);
-    expect(textOf(view)).toBe(`dark|light|light|${darkColors.charcoal}`);
+    expect(textOf(view)).toBe(`light|light|light|${lightColors.charcoal}`);
   });
 
-  it("hands the light palette to a light-ready scope only", () => {
+  it("keeps a part wrapped in a dark-only scope dark (share card screens)", () => {
     const view = render(
       <ThemeProvider initialPreference="light">
         <ThemeScope lightReady><Probe id="ready" /></ThemeScope>
@@ -62,7 +62,7 @@ describe("theme context", () => {
     await expect(AsyncStorage.getItem(deviceThemeKey)).resolves.toBe("light");
   });
 
-  it("keeps the scaffold dark while a sub-screen without a light version is shown", () => {
+  it("can still force a gated part dark while a blocker is mounted", () => {
     const tree = (blocked: boolean, base = true) => (
       <ThemeProvider initialPreference="light">
         <LightReadyGate base={base}><Probe /><Blocker active={blocked} /></LightReadyGate>

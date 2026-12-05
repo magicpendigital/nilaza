@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Image, type ImageSourcePropType, Pressable, StyleSheet, Text, View } from "react-native";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { readerTopicChip, suggestTarotReader, type ReaderCardInput, type ReaderGuideInput, type ReaderSuggestion } from "./readerSuggest";
 import type { ReaderAiSuggestion, TarotNoteExperiment } from "./tarotNote";
@@ -135,6 +136,8 @@ export type ReaderSuggestPanelProps = {
 };
 
 export function ReaderSuggestPanel({ language, suggestion, readers, selectedSlug, onSelect, onAsk }: ReaderSuggestPanelProps) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [showAll, setShowAll] = useState(false);
   const bySlug = (slug: string) => readers.find((reader) => reader.slug === slug);
@@ -248,38 +251,38 @@ export function ReaderSuggestPanel({ language, suggestion, readers, selectedSlug
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   panel: { marginTop: 18, gap: 12 },
   flex: { flex: 1 },
   chipRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 6 },
   chipLead: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
-  chip: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", overflow: "hidden" },
+  chip: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, borderWidth: 1, borderColor: alpha(colors.gold, 0.5), overflow: "hidden" },
   linkTarget: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
   link: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, textDecorationLine: "underline" },
-  card: { padding: 16, gap: 10, borderRadius: radius.card, backgroundColor: "#1F1B17", borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.35)" },
+  card: { padding: 16, gap: 10, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: alpha(colors.gold, 0.35) },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.2 },
   who: { flexDirection: "row", alignItems: "center", gap: 12 },
   avatar: { width: 56, height: 56, borderRadius: 28, borderWidth: 2, overflow: "hidden" },
   avatarImage: { width: "100%", height: "100%" },
   name: { color: colors.ivory, fontFamily: typography.headlineFontFamily, fontSize: 21, lineHeight: 26 },
   role: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19 },
-  reason: { color: "#E3DCCF", fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
+  reason: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
   match: { color: colors.textMid, fontFamily: typography.bodyMediumFontFamily, fontSize: 13.5, lineHeight: 19 },
   openers: { gap: 8 },
-  opener: { minHeight: 44, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.25)", justifyContent: "center" },
+  opener: { minHeight: 44, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.ivory, 0.25), justifyContent: "center" },
   openerText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 20 },
   primary: { minHeight: 48, borderRadius: 999, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   primaryText: { color: colors.ink, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
   alts: { gap: 8 },
-  alt: { minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, padding: 10, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.15)" },
+  alt: { minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, padding: 10, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.ivory, 0.15) },
   altImage: { width: 40, height: 40, borderRadius: 20 },
   altName: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
   altReason: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19 },
   all: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  allItem: { minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)" },
-  allItemActive: { borderColor: colors.gold, backgroundColor: "rgba(201, 164, 92, 0.15)" },
+  allItem: { minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: alpha(colors.ivory, 0.2) },
+  allItemActive: { borderColor: colors.gold, backgroundColor: alpha(colors.gold, 0.15) },
   allImage: { width: 28, height: 28, borderRadius: 14 },
   allName: { color: colors.textMid, fontFamily: typography.bodyMediumFontFamily, fontSize: 14 },
   allNameActive: { color: colors.ivory },
-  footnote: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 }
+  footnote: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 }
 });

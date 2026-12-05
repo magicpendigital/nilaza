@@ -4,7 +4,8 @@ import {
   type StyleProp, type ViewStyle
 } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, layout, radius, typography } from "../../theme";
+import { layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { useMotionPreference } from "../../a2ui/useMotionPreference";
 import {
@@ -18,15 +19,6 @@ import {
   type BookQuoteStorage, type SavedBookQuote
 } from "./savedQuotes";
 import { PremiumGate, useFeatureAccess, type FeatureAccessService } from "../access";
-
-// "Lời người xưa" (book_quote): one line a day drawn from the whole library, picked by the server for the Vietnam day
-// (bookQuoteService: server first, 24 h device cache). Layout and copy: prototype v4
-// (docs/design/ux-analysis/book-quote-server-2026-11-29.md §11): date, ref, serif quote, attribution, source line,
-// "Chia sẻ" pill, "Lời bình", "Câu hỏi cho bạn", three actions, saved quotes (always readable offline), footnote.
-// Without a line it shows one calm state (loading with a skeleton, offline, error or empty); Back always works.
-
-const soft = colors.textSoft;
-const body = colors.textBody;
 
 type Props = {
   language: Language;
@@ -56,6 +48,8 @@ type Props = {
 };
 
 export function BookQuoteScreen({ language, book, storage, personaName, onAskPersona, onWriteJournal, onOpenShare, onEvent, onBack, contentContainerStyle, isPremium = false, onOpenPremium, featureAccessService, loadQuote, now }: Props) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   // Free / Premium switch (Admin, Owner publishes). Default config: Free for everyone, so nothing changes until a
   // Premium setting is published. Saved quotes stay outside the gate: what a user saved is never hidden.
@@ -238,6 +232,8 @@ function retryAnnouncement(state: BookQuoteViewState, language: Language): strin
 function QuoteState({ state, language, retrying, onRetry, onReadSaved }: {
   state: BookQuoteViewState; language: Language; retrying: boolean; onRetry: () => void; onReadSaved: () => void;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   if (state.status === "loading") {
     return (
@@ -311,6 +307,8 @@ export function bookQuoteShareRequest(quote: BookQuoteOfDay, language: Language)
 }
 
 function Header({ language, onBack }: { language: Language; onBack: () => void }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   return (
     <View style={s.header}>
@@ -337,26 +335,26 @@ export function formatBookQuoteDate(dateKey: string, language: Language): string
 }
 const formatDateKey = formatBookQuoteDate;
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   screen: { width: "100%", maxWidth: 760, alignSelf: "center", paddingBottom: 48 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 4 },
   iconButton: { minWidth: layout.minimumTouchTarget, minHeight: layout.minimumTouchTarget, alignItems: "center", justifyContent: "center" },
   headerKicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 38, marginTop: 4 },
-  date: { color: soft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19, marginTop: 24 },
+  date: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19, marginTop: 24 },
   cachedNote: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 6 },
-  cachedNoteText: { flexShrink: 1, color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  cachedNoteText: { flexShrink: 1, color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
   ref: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 18, letterSpacing: 1, marginTop: 6, textTransform: "uppercase" },
   quote: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontStyle: "italic", fontSize: 22, lineHeight: 31, marginTop: 12 },
-  attribution: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20, marginTop: 14 },
-  translator: { color: soft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, marginTop: 2 },
+  attribution: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20, marginTop: 14 },
+  translator: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, marginTop: 2 },
   sharePill: { alignSelf: "flex-start", minHeight: layout.minimumTouchTarget, flexDirection: "row", gap: 8, alignItems: "center", borderRadius: radius.pill, borderWidth: 1, borderColor: colors.gold, paddingHorizontal: 18, paddingVertical: 10, marginTop: 14 },
   sharePillText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 20 },
   section: { marginTop: 24, paddingTop: 20, gap: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
   sectionTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 20, lineHeight: 26 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, lineHeight: 16, letterSpacing: 1.5 },
-  body: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 16, lineHeight: 24 },
+  body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 16, lineHeight: 24 },
   question: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 28 },
   actions: { marginTop: 28, gap: 10 },
   primary: { minHeight: 52, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", borderRadius: radius.pill, backgroundColor: colors.ivory, paddingHorizontal: 18, paddingVertical: 12 },
@@ -365,18 +363,18 @@ const s = StyleSheet.create({
   secondaryText: { flexShrink: 1, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 20, textAlign: "center" },
   busy: { opacity: 0.6 },
   loading: { marginTop: 24, gap: 12 },
-  loadingText: { color: soft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
+  loadingText: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   bar: { backgroundColor: colors.surfaceHigh, borderRadius: radius.card },
   messageCard: { marginTop: 24, gap: 12, backgroundColor: colors.surfaceContainer, borderWidth: 1, borderColor: colors.border, borderRadius: radius.card, paddingVertical: 24, paddingHorizontal: 16 },
   messageTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 28 },
-  messageBody: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, marginBottom: 4 },
+  messageBody: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, marginBottom: 4 },
   savedSection: { marginTop: 32, gap: 10 },
   savedCard: { flexDirection: "row", alignItems: "flex-start", gap: 8, backgroundColor: colors.surfaceContainer, borderRadius: radius.card, paddingVertical: 12, paddingLeft: 14, paddingRight: 4 },
-  savedMeta: { color: soft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 17 },
-  savedQuote: { color: body, fontFamily: typography.headlineRegularFontFamily, fontSize: 17, lineHeight: 24, marginTop: 4 },
+  savedMeta: { color: colors.textSoft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 17 },
+  savedQuote: { color: colors.textBody, fontFamily: typography.headlineRegularFontFamily, fontSize: 17, lineHeight: 24, marginTop: 4 },
   savedEmpty: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
-  note: { color: soft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  footnote: { color: soft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, marginTop: 32, textAlign: "center" },
-  boundary: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17, marginTop: 10, textAlign: "center" },
+  note: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  footnote: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, marginTop: 32, textAlign: "center" },
+  boundary: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17, marginTop: 10, textAlign: "center" },
   empty: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, marginTop: 24 }
 });

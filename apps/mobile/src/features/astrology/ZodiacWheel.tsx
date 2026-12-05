@@ -16,7 +16,8 @@ import {
 import Svg, { Circle, G, Line, Path, Text as SvgText } from "react-native-svg";
 import chaptersData from "../../../../../packages/content/data/astrology-mythology-chapters.json";
 import fixtureData from "../../../../../packages/content/data/astrology-chart-fixtures.json";
-import { colors, typography } from "../../theme";
+import { alpha, colors as darkColors, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import { getFeatureVisual } from "../../visualAssets";
 import {
   AstrologyLanguage,
@@ -81,6 +82,7 @@ export function MythologyEntry({
   onOpen: () => void;
   compact?: boolean;
 }) {
+  const s = darkStyles; // picture with a dark caption: the same in both appearances
   return (
     <Pressable
       onPress={onOpen}
@@ -147,6 +149,8 @@ export function ZodiacWheel({
   onSelectionChange?: (selectionId: string | null) => void;
   maxSize?: number;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const windowSize = useWindowDimensions();
   const canvasMode = mode === "canvas" || mode === "immersive";
   const wheelSize = Math.min(
@@ -313,16 +317,16 @@ export function ZodiacWheel({
               cx="200"
               cy="200"
               r="192"
-              stroke={colors.gold}
+              stroke={darkColors.gold}
               strokeOpacity="0.45"
-              fill={colors.tealDeep}
+              fill={darkColors.tealDeep}
               strokeWidth="0.6"
             />
             <Circle
               cx="200"
               cy="200"
               r="182"
-              stroke={colors.gold}
+              stroke={darkColors.gold}
               strokeOpacity="0.35"
               fill="none"
               strokeWidth="0.6"
@@ -331,7 +335,7 @@ export function ZodiacWheel({
               cx="200"
               cy="200"
               r="139"
-              stroke={colors.gold}
+              stroke={darkColors.gold}
               strokeOpacity="0.55"
               fill="#101B1C"
               strokeWidth="0.7"
@@ -340,7 +344,7 @@ export function ZodiacWheel({
               cx="200"
               cy="200"
               r="102"
-              stroke={colors.gold}
+              stroke={darkColors.gold}
               strokeOpacity="0.15"
               fill="none"
               strokeWidth="0.6"
@@ -355,7 +359,7 @@ export function ZodiacWheel({
                   y1={a.y}
                   x2={b.x}
                   y2={b.y}
-                  stroke={colors.gold}
+                  stroke={darkColors.gold}
                   strokeOpacity="0.5"
                   strokeWidth="0.7"
                 />
@@ -385,7 +389,7 @@ export function ZodiacWheel({
                     y1={a.y}
                     x2={b.x}
                     y2={b.y}
-                    stroke={colors.gold}
+                    stroke={darkColors.gold}
                     strokeOpacity="0.45"
                     strokeWidth="0.6"
                   />
@@ -393,7 +397,7 @@ export function ZodiacWheel({
                     d={zodiacGlyphPaths[i]}
                     transform={`translate(${glyph.x - 10} ${glyph.y - 10}) scale(0.84)`}
                     fill="none"
-                    stroke={selected === i ? colors.ivory : colors.gold}
+                    stroke={selected === i ? darkColors.ivory : darkColors.gold}
                     strokeWidth="1.6"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -418,7 +422,7 @@ export function ZodiacWheel({
                     y1={a.y}
                     x2={b.x}
                     y2={b.y}
-                    stroke={colors.gold}
+                    stroke={darkColors.gold}
                     strokeOpacity="0.3"
                   />
                   <Circle
@@ -426,14 +430,14 @@ export function ZodiacWheel({
                     cy={label.y}
                     r="12"
                     fill={
-                      focus === `house:${h.house}` ? colors.teal : colors.tealDeep
+                      focus === `house:${h.house}` ? darkColors.teal : darkColors.tealDeep
                     }
                   />
                   <SvgText
                     x={label.x}
                     y={label.y + 4}
                     fontSize="10"
-                    fill={colors.ivory}
+                    fill={darkColors.ivory}
                     textAnchor="middle"
                   >
                     {h.house}
@@ -507,7 +511,7 @@ export function ZodiacWheel({
                     y1={p.y}
                     x2={label.x}
                     y2={label.y}
-                    stroke={colors.gold}
+                    stroke={darkColors.gold}
                     strokeOpacity={focused ? 0.9 : focus ? 0.18 : 0.4}
                     strokeWidth={focused ? 1.35 : 0.7}
                   />
@@ -517,7 +521,7 @@ export function ZodiacWheel({
                       cy={p.y}
                       r="7"
                       fill="none"
-                      stroke={colors.gold}
+                      stroke={darkColors.gold}
                       strokeOpacity="0.9"
                       strokeWidth="1.4"
                     />
@@ -526,23 +530,23 @@ export function ZodiacWheel({
                     cx={p.x}
                     cy={p.y}
                     r={focused ? 4 : 3}
-                    fill={focused ? colors.ivory : colors.gold}
+                    fill={focused ? darkColors.ivory : darkColors.gold}
                   />
                   <Circle
                     cx={label.x}
                     cy={label.y}
                     r={focused ? 15 : 12}
                     fill={
-                      focused ? colors.teal : colors.tealDeep
+                      focused ? darkColors.teal : darkColors.tealDeep
                     }
-                    stroke={focused ? colors.gold : "#3C473F"}
+                    stroke={focused ? darkColors.gold : "#3C473F"}
                     strokeOpacity={focused ? 1 : 0.52}
                     strokeWidth={focused ? 1.6 : 0.7}
                   />
                   <SvgText
                     x={label.x}
                     y={label.y + 4}
-                    fill={colors.ivory}
+                    fill={darkColors.ivory}
                     fontSize="13"
                     textAnchor="middle"
                   >
@@ -557,7 +561,7 @@ export function ZodiacWheel({
                   cx="200"
                   cy="200"
                   r="55"
-                  stroke={colors.gold}
+                  stroke={darkColors.gold}
                   strokeOpacity="0.5"
                   strokeWidth="0.7"
                   fill="none"
@@ -566,7 +570,7 @@ export function ZodiacWheel({
                   d={zodiacGlyphPaths[selected]}
                   transform="translate(174 174) scale(2.2)"
                   fill="none"
-                  stroke={colors.gold}
+                  stroke={darkColors.gold}
                   strokeWidth="0.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -815,6 +819,7 @@ export function Control({
   onPress: () => void;
   active?: boolean;
 }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -828,14 +833,14 @@ export function Control({
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette, dark = colors.charcoal === darkColors.charcoal) => StyleSheet.create({
   world: { flex: 1, minHeight: 0, backgroundColor: colors.charcoal },
   worldContent: { paddingBottom: 48 },
   entry: { marginBottom: 28, borderRadius: 8, overflow: "hidden" },
   entryCompact: {
     alignItems: "center",
     backgroundColor: "rgba(16,22,23,0.86)",
-    borderColor: "rgba(201,164,92,0.32)",
+    borderColor: alpha(colors.gold, 0.32),
     borderWidth: 1,
     flexDirection: "row",
     marginBottom: 8,
@@ -931,19 +936,19 @@ const s = StyleSheet.create({
   },
   body: {
     fontFamily: typography.bodyFontFamily,
-    color: "#DCD8D0",
+    color: colors.textMid,
     fontSize: 16,
     lineHeight: 26,
   },
   small: {
     fontFamily: typography.bodyFontFamily,
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 12,
     lineHeight: 19,
   },
   canvasHint: {
     alignSelf: "center",
-    color: "rgba(247, 241, 230, 0.8)",
+    color: alpha(colors.ivory, 0.8),
     fontFamily: typography.bodyFontFamily,
     fontSize: 13,
     lineHeight: 19,
@@ -975,8 +980,8 @@ const s = StyleSheet.create({
   },
   immersiveControl: {
     alignItems: "center",
-    backgroundColor: "rgba(21, 20, 22, 0.88)",
-    borderColor: "rgba(201, 164, 92, 0.6)",
+    backgroundColor: alpha(colors.charcoal, 0.88),
+    borderColor: alpha(colors.gold, 0.6),
     borderRadius: 22,
     borderWidth: 1,
     height: 44,
@@ -1004,9 +1009,9 @@ const s = StyleSheet.create({
     paddingVertical: 12,
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "rgba(201,164,92,0.27)",
+    borderColor: dark ? alpha(colors.gold, 0.27) : colors.outline,
     borderRadius: 8,
-    backgroundColor: "#172323",
+    backgroundColor: dark ? "#172323" : colors.surfaceLow,
   },
   controlText: {
     fontFamily: typography.bodyFontFamily,
@@ -1014,7 +1019,7 @@ const s = StyleSheet.create({
     fontSize: 13,
     lineHeight: 20,
   },
-  active: { borderColor: colors.gold, backgroundColor: "#35534D" },
+  active: { borderColor: colors.gold, backgroundColor: dark ? "#35534D" : alpha(colors.teal, 0.16) },
   signs: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   chapter: {
     paddingTop: 28,
@@ -1051,7 +1056,9 @@ const s = StyleSheet.create({
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     lineHeight: 20,
-    color: colors.moon,
+    color: colors.textSmall,
   },
   factList: { gap: 12, marginVertical: 16 },
 });
+
+const darkStyles = makeStyles(darkColors);

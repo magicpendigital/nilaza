@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import type { CandidateChart } from "../../../../../packages/astrology-core/calculator.mjs";
-import { colors, layout, radius, typography } from "../../theme";
+import { alpha, layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { MoonGlyph } from "../home/MoonGlyph";
 import { moonPhaseLabel } from "../home/moonPhase";
@@ -67,6 +68,8 @@ export function DailySkyScreen({ language, now, zone = deviceZone, chart, ready 
   /** Opens the share sheet with today's public sky only. */
   onShare?: (request: ShareRequest) => void;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [at] = useState(() => now ?? new Date());
   const [topic, setTopic] = useState<SkyTopic>("love");
@@ -210,17 +213,17 @@ export function DailySkyScreen({ language, now, zone = deviceZone, chart, ready 
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { gap: 14 },
   flex: { flex: 1, minWidth: 0, gap: 4 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
-  moonCard: { flexDirection: "row", alignItems: "center", gap: 16, padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)" },
+  moonCard: { flexDirection: "row", alignItems: "center", gap: 16, padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: alpha(colors.gold, 0.4) },
   moonTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 26, lineHeight: 31 },
   meta: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   ingress: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, lineHeight: 19 },
-  sourceChip: { alignSelf: "flex-start", paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.pill, backgroundColor: "rgba(201, 164, 92, 0.12)" },
-  sourceText: { color: "#E9DFC9", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  notice: { padding: 14, borderRadius: radius.card, backgroundColor: "rgba(231, 183, 190, 0.1)", gap: 6 },
+  sourceChip: { alignSelf: "flex-start", paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.pill, backgroundColor: alpha(colors.gold, 0.12) },
+  sourceText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  notice: { padding: 14, borderRadius: radius.card, backgroundColor: alpha(colors.errorText, 0.1), gap: 6 },
   headline: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 23, lineHeight: 29 },
   body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
   columns: { flexDirection: "row", gap: 14 },
@@ -233,23 +236,23 @@ const s = StyleSheet.create({
   cardTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 20, lineHeight: 26 },
   cardTitleSmall: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   tabs: { flexDirection: "row", gap: 8, flexWrap: "wrap" },
-  tab: { minHeight: layout.minimumTouchTarget, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", justifyContent: "center" },
+  tab: { minHeight: layout.minimumTouchTarget, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, justifyContent: "center" },
   tabActive: { backgroundColor: colors.ivory, borderColor: colors.ivory },
   tabText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
   tabTextActive: { color: colors.charcoal },
-  invite: { padding: 14, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(201, 164, 92, 0.5)", gap: 4 },
+  invite: { padding: 14, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: alpha(colors.gold, 0.5), gap: 4 },
   links: { flexDirection: "row", flexWrap: "wrap", columnGap: 18 },
   linkButton: { minHeight: layout.minimumTouchTarget, justifyContent: "center" },
   link: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
   week: { gap: 8, paddingRight: 8 },
   day: { width: 76, paddingVertical: 10, paddingHorizontal: 6, borderRadius: radius.card, backgroundColor: colors.cardDark, alignItems: "center", gap: 6 },
-  dayToday: { borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.6)" },
+  dayToday: { borderWidth: 1, borderColor: alpha(colors.gold, 0.6) },
   dayName: { color: colors.textSoft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 },
   daySign: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 12.5, textAlign: "center" },
   dayChange: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11.5 },
-  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
   primary: { minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center" },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  secondary: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center" },
+  secondary: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.gold, 0.5), flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center" },
   howRow: { minHeight: layout.minimumTouchTarget, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }
 });

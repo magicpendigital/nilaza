@@ -7,6 +7,7 @@ import { layout, radius, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import type { FreeBlocks } from "./localReading";
+import { CardsDarkHint } from "./CardsDarkHint";
 
 export type ResultCard = {
   id: string;
@@ -85,6 +86,7 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
           </View>
         ))}
       </View>
+      <CardsDarkHint language={language} />
 
       <View style={s.summary}>
         <Text style={s.kicker}>{vi ? "Tóm lại" : "In short"}</Text>

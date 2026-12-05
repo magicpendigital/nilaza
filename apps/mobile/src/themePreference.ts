@@ -14,10 +14,10 @@ export const themePreferences: readonly ThemePreference[] = ["light", "dark", "s
 export const THEME_SWITCH_ENABLED = true;
 
 /**
- * INTERIM DEFAULT (Owner confirmed 05/12/2026). The Owner chose "follow the device" as the default,
- * but while only the main screens have a light version (phase GD1) a new install on a light phone
- * would see dark welcome and sign-in screens and then a light Today. Until phase GD2 is done the
- * app therefore starts Dark when nothing was chosen. Change this to "system" when GD2 is complete.
+ * INTERIM DEFAULT (Owner confirmed 05/12/2026). The Owner chose "follow the device" as the default.
+ * Phase GD2 gave every screen a light version, but the Owner wants to see Light on a real phone
+ * first: the app still starts Dark when nothing was chosen. Changing this to "system" is a separate
+ * step that needs the Owner's approval.
  */
 export const THEME_DEFAULT_PREFERENCE: ThemePreference = "dark";
 
