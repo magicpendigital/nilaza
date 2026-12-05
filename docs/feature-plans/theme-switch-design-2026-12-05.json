@@ -60,7 +60,7 @@
     },
     {
       "path": "apps/web/src/styles/global.css",
-      "sha256": "7c058b61790cf8cc8b4a97643453ad2c8cb59d49f05eddb3c651aae8fdfbad20",
+      "sha256": "30f54c12ab5f308ce697e66fed5fecf1699bb1b5c0ea04cb62c5bd28e697af18",
       "reason": "Website colour variables read for the contrast table (not edited)."
     },
     {
