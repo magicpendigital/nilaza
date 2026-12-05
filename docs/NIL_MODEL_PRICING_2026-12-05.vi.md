@@ -373,3 +373,58 @@ So với mục 10 (3.600 và 3.000), bể giảm 2,8% và 3,3%: người điển
 **Đã kiểm chứng:** các phép tính ở 11.2 và 11.3 chạy bằng mã, khớp mục 10 khi chọn kịch bản công ty, giá đã gồm VAT (72.540đ, 3.627 Nil).
 
 **Chưa kiểm chứng:** giá hiển thị cho khách ở Việt Nam đã gồm hay chưa gồm VAT (phải xem Play Console); cách Play khấu trừ 2% cho cá nhân và cách quyết toán thuế thu nhập cá nhân; Owner có cần mã số thuế cá nhân trước khi Play trả tiền (trang Play nói cần mã số thuế Việt Nam); tên hạng model Owner chưa chọn; không có số đo chi phí AI thật.
+
+## 12. Owner trả lời vòng hai (05/12/2026, sau prototype và hội đồng khách hàng)
+
+### 12.1 Quyết định đã ghi nhận
+
+| # | Quyết định của Owner | Hệ quả thiết kế |
+|---|---|---|
+| 1 | **Free được trò chuyện với Người dẫn Free; mỗi lượt trừ Nil trong tài khoản.** Người dẫn Premium không trò chuyện được với tài khoản Free. | Đổi quy tắc cũ "Nil Free chỉ dùng cho mục free" (NIL_STRATEGY mục 3.4): Nil Free nay trả cả chat Người dẫn Free. Cần vẽ Người dẫn Premium bị khóa với tài khoản Free (CTA nhẹ). Số Nil Free phải tính lại (12.3). |
+| 2 | **Không chia ba tên hạng ở giao diện thường.** Mặc định chạy đúng theo thiết kế ứng dụng. Chỉ khi câu hỏi cần nhìn sâu hoặc câu trả lời chưa thuyết phục mới hiện **popup CTA «nhìn sâu hơn»**; popup chỉ nói **giá trị của phương pháp**, không ước lượng một tháng dùng mấy lần, không số Nil. Câu trả lời tốt thì **không hiện**. Một **Agent độc lập** chấm câu trả lời để quyết định có hiện hay không. Hết hạn mức thì tự bật **chế độ nhẹ**, giao diện có nhãn «Nhẹ» và biểu tượng chú thích; bấm vào thì giải thích. | Bỏ tên Tỏ/Thấu/Nhẹ khỏi giao diện (tên hạng chỉ còn ở Admin). Bỏ dòng chi phí và «khoảng N lần» khỏi popup. Thêm Agent chấm (12.2). Vẽ nhãn «Nhẹ» và tờ giải thích. |
+| 4 | **Gói thêm còn dùng sau khi hủy Premium.** Tính năng cần Premium trừ vào gói thêm đến khi hết; tính năng Free trừ vào Nil Free của người dùng. Nếu phức tạp: khóa tính năng Free hoặc cho mọi thứ trừ vào một ví. | Đề xuất ngăn ví ở 12.4 (không cần đơn giản hóa thêm). |
+| 5 | **Không cần bài mẫu cho người Free xem trước**; chỉ hiện form CTA giới thiệu giá trị và lợi ích. | Bỏ đường dẫn «Xem một bài nhìn sâu mẫu» và màn mẫu khỏi màn mua. |
+| 6 | **Không làm dùng thử, không hoàn tiền** (nút trong app). | Bỏ dùng thử 750 Nil (mục 11.3) và mọi nút hoàn tiền trong app. «Tăng tốc đầu kỳ» +1.000 Nil trong 30 ngày đã chốt ở mục 11 vẫn giữ (đó là quà đầu kỳ cho người đã mua, không phải dùng thử). Việc hoàn tiền nếu có do Google Play xử lý. |
+| 7 | Đồng ý các điểm còn lại theo đề xuất (ngưỡng ×2,5 / ×2 / 15% trong 20 ngày, kịch bản thuế B làm mặc định, vị trí màn Admin, nút «Báo cho tôi» của Plus trong Cài đặt → Thông báo). | Giữ như bản nháp. |
+
+### 12.2 Agent chấm «có nên hiện nhìn sâu hơn không» (đề xuất, cần Owner duyệt từng điểm nhạy)
+
+- **Việc làm:** sau mỗi câu trả lời của Người dẫn, một lượt chấm rất ngắn trả về `{hiện: có/không, lý do: mã}`; không sinh chữ cho người dùng. Chạy trên máy chủ, cùng hàm đang trả câu trả lời.
+- **Dùng mô hình nào:** Owner nêu «Typesafe AI Jev», «OpenAI Decision», «Gemini decision»; **tôi không tìm thấy tên sản phẩm nào khớp** (CHƯA BIẾT). Đề xuất: một **mô hình nhỏ cấu hình ở Admin như mọi tuyến model khác**, ưu tiên cùng nhà cung cấp đang chạy chat để không thêm bên nhận dữ liệu. Thêm nhà cung cấp mới nghĩa là gửi câu hỏi của người dùng cho bên thứ ba: cần Owner duyệt riêng, cập nhật chính sách riêng tư, khai báo dữ liệu trên Google Play và công tắc đồng ý.
+- **Chi phí:** một lượt chấm ≈ vài đồng (CHƯA ĐO; ước lượng khoảng 1.500 token vào, 50 token ra trên mô hình nhỏ). Nilaza chịu, tính vào chi phí thật của lượt chat (đã nằm trong hệ số ×3), **không trừ Nil người dùng**.
+- **Lớp bảo vệ bắt buộc:** không bao giờ hiện khi có tín hiệu khủng hoảng (chỉ 115); giới hạn tần suất (ví dụ tối đa 1 lần hiện mỗi 5 câu trả lời và 1 lần mỗi phiên hội thoại, Admin chỉnh); tín hiệu từ người dùng (hỏi lại cùng một ý, bấm «chưa đúng») cũng có thể bật; nếu Agent chấm lỗi hoặc quá thời gian thì **mặc định không hiện**. **Thêm sau hội đồng khách hàng vòng 2 (giả thuyết, chưa đo):** không hiện khi câu hỏi mang tín hiệu cảm xúc nặng nhưng chưa tới mức khủng hoảng (người kể lể lúc đang yếu dễ đọc thẻ như «câu trả lời chưa đủ»); trên tài khoản Free thẻ phải ghi rõ «Premium»; lời mời nhắc đúng một từ trong câu hỏi thay vì một câu chung.
+- **Đo:** Admin hiện tỉ lệ hiện, tỉ lệ bấm, tỉ lệ mua sau khi bấm, và cho chạy thử A/B ngưỡng. **Giả thuyết chưa kiểm chứng:** mô hình tự chấm câu trả lời của chính hệ thống có đáng tin không; cần mẻ thử có người đọc.
+
+### 12.3 Số Nil Free phải tính lại (Owner quyết)
+
+Hiện tại: Free 300 Nil/tháng, trần ngày 30 Nil (chiến lược Nil v2), một lượt chat 24 Nil (route chuẩn).
+
+| Cách | Chat Free chạy bằng | Nil mỗi lượt | Số lượt/tháng | Chi phí thật tối đa/người Free dùng hết | Nhận xét |
+|---|---|---|---|---|---|
+| F1 | Route chuẩn (cùng Premium) | 24 | 12 (trần ngày: 1 lượt/ngày) | ≈ 1.900đ | Chất lượng bằng Premium, nhưng chỉ 12 lượt: dễ gây ức chế |
+| F2 | Route nhẹ (như «chế độ nhẹ») | ≈ 2 (sàn) | ≈ 150 (trần ngày ≈ 15) | ≈ 1.050đ | Nhiều lượt, văn phong kém hơn; Nhãn «Nhẹ» hiện từ đầu cho Free |
+| F3 | Tách: vài lượt đầu route chuẩn rồi route nhẹ | 24 rồi ≈ 2 | tùy | ≈ 1.500đ | Trải nghiệm đầu tốt, phức tạp hơn |
+
+Tất cả là ƯỚC TÍNH từ giá niêm yết (mục 10.5: chat Sonnet ≈ 160đ chi phí thật, route nhẹ ≈ 7đ). **Đề xuất: F3 hoặc F2**, số khởi tạo do Admin cấu hình; **khi Free hết Nil thì vẫn có «chế độ nhẹ» nhưng với trần thấp hơn Premium** (đề xuất 3 tin/ngày ≈ 630đ/tháng so với 10 tin/ngày của Premium ≈ 2.100đ). Free không có doanh thu: đây là chi phí marketing, cần Owner cân nhắc.
+
+### 12.4 Quy tắc ví nhiều ngăn (đề xuất, thay cho «một ví chung»)
+
+Một sổ cái, ba ngăn, mỗi giao dịch ghi rõ ngăn bị trừ:
+1. **Ngăn Free**: cấp theo kỳ tài khoản; chỉ trả tính năng Free và chat Người dẫn Free. Không chuyển sang trả tính năng Premium.
+2. **Ngăn Premium**: cấp theo kỳ gói; hết hạn khi gói hết; trả tính năng Premium và chat Người dẫn Premium.
+3. **Ngăn gói thêm**: mua một lần, **không hết hạn theo Premium**; trả tính năng Premium sau khi ngăn Premium hết (hoặc khi không còn Premium).
+
+Thứ tự trừ cho một tính năng Premium: ngăn Premium → ngăn gói thêm. Sau khi hủy Premium: tính năng Premium chỉ trừ ngăn gói thêm; hết gói thêm thì hiện CTA Premium nhẹ nhàng. Tính năng Free luôn trừ ngăn Free; hết thì chế độ nhẹ (trần thấp). **Không cần khóa tính năng Free**, nên không phải dùng phương án đơn giản hóa Owner nêu. Gói thêm **hết hạn sau bao lâu** (đề xuất 12 tháng, Play có thể có quy định) là điểm còn mở.
+
+### 12.5 Câu hỏi còn mở sau vòng hai
+1. Những Người dẫn nào là Premium (bị khóa với Free)? Danh sách này cần cho prototype.
+2. Chọn F1, F2 hay F3 cho chat Free và trần chế độ nhẹ của Free (12.3).
+3. Duyệt mô hình và nhà cung cấp cho Agent chấm (12.2); gói thêm hết hạn sau bao lâu (12.4).
+4. Màn mua Premium vẫn ghi «khoảng 5 lần nhìn sâu mỗi tháng» để khách biết mình mua gì; Owner đã bảo popup không ước lượng, nên cần xác nhận có giữ dòng này ở màn mua không.
+5. Giá đã gồm VAT trên Google Play (vẫn CHƯA BIẾT, phải xem Play Console).
+6. Không bài mẫu và không dùng thử (Owner đã chốt): 3 trong 4 người dùng giả định nói họ không dám mua gói năm 999.000đ khi chưa thấy chiều sâu, gói tháng thì chấp nhận. Giữ nguyên, hay để gói tháng làm gói chính và gói năm xuống dưới?
+7. Màn mua có một dòng chữ «Hoàn tiền (nếu có) theo chính sách của Google Play», không nút: giữ hay bỏ?
+8. Premium Plus «Sắp ra mắt» có ẩn với người đang trả Premium không (một người dùng giả định thấy như gói mình trả là hạng dưới)?
+9. Gói thêm: giữ «một ít, kha khá, nhiều nhất» hay quy ra một câu so với một tháng Premium (hai người dùng giả định không so được giá trị)?
+
+**Chưa kiểm chứng (bổ sung):** mọi số ở 12.3 là ƯỚC TÍNH; chưa có tên sản phẩm nào của Owner ở 12.2 khớp thật; chưa đo chi phí Agent chấm; prototype vòng 2 (canvas `1796464456-3b07`) đã có Người dẫn Premium bị khóa, nhãn «Nhẹ» và thẻ có điều kiện, đã qua hội đồng khách hàng vòng 2 (giả định, xem `docs/customer-reviews/nil-pricing-admin-2026-12-05.md`); Owner chưa duyệt thiết kế.

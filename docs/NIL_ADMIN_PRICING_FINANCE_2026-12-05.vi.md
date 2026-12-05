@@ -79,10 +79,10 @@ Chế độ "khóa số Nil của gói" cho Owner giữ cố định 3.500 Nil k
 
 1. **Hàng đầu (kỳ chọn được: 7 ngày, tháng này, tháng trước):** Thực nhận · Chi AI · Lãi gộp · **Hệ số thực** (kèm mục tiêu ×3) · Người trả tiền đang hoạt động. Mỗi thẻ có nhãn nguồn (ĐO / ƯỚC TÍNH / NHẬP TAY).
 2. **Bảng lãi lỗ theo hoạt động:** Nil tiêu · doanh thu ghi nhận · chi AI · lãi · hệ số thực · xu hướng; sắp xếp được; hoạt động dưới ngưỡng tô màu và có dòng giải thích bằng chữ ("Phân tích sâu: hệ số 2,1, thấp hơn mục tiêu 3").
-3. **Theo gói và nhóm người dùng:** Premium tháng, năm, dùng thử, người mới 30 ngày đầu; chi AI bình quân và phân vị (giữa, 90%, 99%) mỗi người mỗi tháng; chỉ hiện nhóm từ 5 người trở lên.
+3. **Theo gói và nhóm người dùng:** Free, Premium tháng, năm, người mới 30 ngày đầu (không còn nhóm dùng thử: Owner 05/12 vòng 2 bỏ nút dùng thử); chi AI bình quân và phân vị (giữa, 90%, 99%) mỗi người mỗi tháng; chỉ hiện nhóm từ 5 người trở lên.
 4. **Theo hạng model:** chi theo hạng Tiêu chuẩn / Chuyên sâu / Nhẹ; số lượt; chi phí trung bình mỗi lượt so với bảng Nil mỗi lượt.
 5. **Dòng Nil:** đã cấp, đã bán (gói thêm), đã tiêu, hết hạn, **số dư treo** (nợ phải cung cấp dịch vụ); tỉ lệ hết bể trong 20 ngày đầu (điều kiện mở Premium Plus, ngưỡng 15% Owner chỉnh); doanh thu gói thêm.
-6. **Cảnh báo (hộp riêng, chữ rõ):** hệ số thực dưới ngưỡng; tỷ giá nhập tay lệch quá 5% hoặc quá 90 ngày chưa xem lại; phần vượt lượt cuối Nilaza gánh quá ngưỡng; chi AI dùng thử vượt trần; chuyển đổi dùng thử dưới 9,4%; hoàn tiền thực tế vượt giả định; **dữ liệu cũ** (nguồn nào chưa cập nhật bao lâu).
+6. **Cảnh báo (hộp riêng, chữ rõ):** hệ số thực dưới ngưỡng; tỷ giá nhập tay lệch quá 5% hoặc quá 90 ngày chưa xem lại; phần vượt lượt cuối Nilaza gánh quá ngưỡng; chi AI của người dùng Free (chat Free trừ Nil từ ngăn Free) vượt trần; tỉ lệ thẻ «nhìn sâu hơn» được hiện / bấm / mua bất thường; hoàn tiền thực tế (do Google Play xử lý) vượt giả định; **dữ liệu cũ** (nguồn nào chưa cập nhật bao lâu).
 7. **Đối soát (nhập tay hàng tháng):** ô nhập thực nhận thật theo báo cáo thu nhập Google Play và hóa đơn nhà cung cấp AI; dashboard so với ước tính và hiện chênh lệch; từ đó Owner chỉnh phí nền tảng trong cấu hình.
 
 ### 3.3 Riêng tư
@@ -127,14 +127,14 @@ Chỉ số tổng hợp; **không** hiện định danh người dùng, không h
 
 ## 7. Màn chọn gói cho người dùng (có thay đổi)
 
-Prototype cùng bản này vẽ màn **Premium · Chọn gói** với: thẻ Premium tháng và năm (giá lấy từ Google Play), thẻ **Premium Plus "sắp ra mắt"** không giá, không nút mua, không đồng hồ đếm ngược; thanh "năng lượng" bằng chữ và hình (không số Nil); lựa chọn **"Muốn nhìn sâu hơn?"** với tên hạng của Nilaza; chế độ nhẹ khi hết năng lượng; mua thêm năng lượng chỉ cho người đang có Premium. Tất cả các trạng thái và chữ 150% có trong prototype.
+Prototype cùng bản này vẽ màn **Premium · Chọn gói** với: thẻ Premium tháng và năm (giá lấy từ Google Play), thẻ **Premium Plus "sắp ra mắt"** không giá, không nút mua, không đồng hồ đếm ngược; thanh "năng lượng" bằng chữ và hình (không số Nil); thẻ **«Muốn nhìn sâu hơn?»** chỉ hiện có điều kiện (câu hỏi cần chiều sâu hoặc câu trả lời chưa thuyết phục, do tác nhân độc lập chấm; câu trả lời tốt thì không hiện; không tên hạng, không số lần, không số Nil); hết hạn mức thì tự chuyển chế độ Nhẹ có nhãn «Nhẹ» và biểu tượng giải thích; gói thêm vẫn dùng được sau khi hủy Premium; Free chat được với người dẫn Free (trừ Nil), người dẫn Premium bị khóa; không bài mẫu, không nút dùng thử, không nút hoàn tiền (vòng 2, Owner 05/12). Tất cả các trạng thái và chữ 150% có trong prototype.
 
 ## 8. Câu hỏi cho Owner
 
 | # | Câu hỏi | Chặn việc? |
 |---|---|---|
 | 1 | Duyệt vị trí hai màn (AI Studio và Tăng trưởng) hay muốn gom thành một khu "Tài chính"? | Không |
-| 2 | Chọn **tên hạng model** cho khách (đề xuất Tỏ / Thấu / Nhẹ, hoặc tên khác) | Chặn màn Premium |
+| 2 | ~~Tên hạng model cho khách~~ **Đã đóng (Owner 05/12 vòng 2):** không hiện tên hạng ở giao diện thường; tên hạng chỉ ở Admin. Còn mở: chọn mô hình/nhà cung cấp cho tác nhân chấm «có nên hiện nhìn sâu hơn» (xem mục 12.2 tài liệu giá Nil) | Không chặn thiết kế; chặn bật tính năng |
 | 3 | Có thêm "Báo cho tôi khi Plus ra mắt" không (thu thập quan tâm, cần đồng ý rõ)? | Không |
 | 4 | Ngưỡng cảnh báo hệ số thực (đề xuất cảnh báo dưới 2,5, chặn dưới 2) và ngưỡng mở Plus (15% hết bể trong 20 ngày) | Không |
 | 5 | Xác nhận kịch bản thuế thật (Play Console + tư vấn thuế) để chuyển từ "bảo thủ" sang số thật | Không chặn thiết kế; chặn con số cuối |

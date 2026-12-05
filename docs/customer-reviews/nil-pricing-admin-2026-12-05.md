@@ -86,3 +86,43 @@ Ghi chú: gen_z, wisdom và premium_buyer chỉ thấy đường dẫn «Xem m�
 - Giữ nguyên, ghi bất đồng: F8 (giá cho sinh viên).
 - Còn mở (Owner quyết): F10–F12, bài mẫu cho người Free xem trước, có hứa «dùng bản đồ/nhật ký» hay không.
 - Không có P0; không có P1 còn mở nơi persona nói «still_blocking».
+
+---
+
+# Vòng 2 (05/12/2026, sau quyết định Owner vòng hai)
+
+Prototype: canvas Nilaza, trang `nil-pricing-2026-12-05`, bảng nilp-Premium và nilp-Deep (Admin chỉ lướt). Bốn persona cũ (gen_z, emotional, wisdom_mentor, premium_buyer) được hỏi lại về các luồng đã đổi, độc lập, không thấy bài của nhau. **Tất cả là giả thuyết tổng hợp, không phải nghiên cứu người dùng thật.** Bản dựng sau chỉnh: canvas `1796464456-3b07`.
+
+Luồng đã đổi so với vòng 1: Free trò chuyện được với Người dẫn Free (mỗi lượt trừ năng lượng); Người dẫn Premium bị khóa với Free; không còn tên ba hạng ở giao diện thường; thẻ «nhìn sâu hơn» chỉ hiện có điều kiện (agent chấm); hết hạn mức thì tự vào chế độ Nhẹ có nhãn và biểu tượng giải thích; gói thêm dùng được sau khi hủy Premium; không bài mẫu; không nút dùng thử và hoàn tiền.
+
+## Phát hiện gộp vòng 2
+| ID | Phát hiện | Nêu bởi | Mức | Quyết định |
+|---|---|---|---|---|
+| G1 | Thẻ nhìn sâu ở tài khoản Free không nói là phần Premium: chạm xong mới gặp tờ khóa, cảm giác bị dẫn dụ; câu «Câu hỏi này có nhiều lớp» đọc như «câu trả lời chưa đủ» | gen_z, emotional, premium_buyer (wisdom nghi lời mời là chiêu bán) | P2 (3 persona) | **Nhận**: đổi thành câu hỏi mở «Muốn nhìn câu hỏi này theo ba lớp không?», thêm nhãn «Premium» trên thẻ khi là tài khoản Free |
+| G2 | Màn Người dẫn Premium bị khóa là ngõ cụt: không đường về Người dẫn Free, không thấy giọng hay nguồn | gen_z, emotional, wisdom | P2 (3) | **Nhận**: nút «Trò chuyện với Minh Tâm», lời chào mẫu, câu nói Người dẫn ghi nguồn khi dẫn văn bản cổ (chữ mẫu, chờ rà nội dung) |
+| G3 | «Trò chuyện không giới hạn chủ đề» đọc thành Free bị giới hạn chủ đề hoặc không giới hạn lượt | cả 4 | P2 | **Nhận**: bỏ, thay «trò chuyện chậm và sâu, theo nhịp của bạn» |
+| G4 | «Nhiều buổi trò chuyện hơn mỗi tháng» và gói thêm «một ít, kha khá, nhiều nhất» không so được | gen_z, wisdom, premium_buyer | P2 | **Nhận một phần**: câu so với phần miễn phí bằng lời («dài hơn và nhiều buổi hơn so với phần miễn phí»). **Không nhận** quy ra số lần hay «so với một tháng Premium» vì Owner chọn không ước lượng số lần; đưa lại thành câu hỏi Owner |
+| G5 | Tin Free hết lượt: «Minh Tâm nghỉ… ngày mai bạn quay lại» như bị cắt giữa lúc tâm sự | emotional (P1), gen_z, premium_buyer | P1 (emotional) / P2 | **Nhận chữ**: «lượt trò chuyện Nhẹ đã hết, Minh Tâm vẫn ở đây, mai mình tiếp tục». **Không nhận** bỏ giới hạn: phương án F1/F2/F3 và số tin Nhẹ mỗi ngày vẫn chờ Owner |
+| G6 | Nhắc «số 115 luôn mở» trong tin hết năng lượng thường nghe như bị coi là khủng hoảng | gen_z, emotional | P2 | **Nhận**: bỏ khỏi tin hạn mức; 115 chỉ ở luồng khủng hoảng thật |
+| G7 | Tờ xác nhận Premium không nói mức tốn; còn có chữ nội bộ «do Admin cấu hình» ở chú thích | emotional, premium_buyer | P2 | **Nhận**: «một lần nhìn sâu dùng nhiều năng lượng hơn một lượt trò chuyện thường», không số |
+| G8 | Dòng giá «Giá và thuế do Google Play hiển thị» không nói rõ giá hiển thị đã gồm thuế hay chưa | premium_buyer | P1 (1 persona) | **Nhận chữ**: «giá niêm yết của Nilaza; Google Play hiển thị số cuối cùng, kể cả thuế nếu có, trước khi bạn xác nhận». Việc Play hiển thị VAT thế nào **CHƯA BIẾT** (câu hỏi Owner) |
+| G9 | Không dòng nào nói hoàn tiền | premium_buyer | P2 (giả thuyết) | **Thêm một dòng chữ** «Hoàn tiền (nếu có) theo chính sách của Google Play», không nút (khớp quyết định Owner không làm nút hoàn tiền). Hỏi Owner giữ hay bỏ |
+| G10 | Không bài mẫu và không dùng thử: không kiểm chứng được chiều sâu trước khi trả; không dám mua gói năm 999.000đ (gói tháng thì chấp nhận) | gen_z (P1), wisdom (P1), premium_buyer | P1 (2 persona) | **Không nhận, ghi bất đồng**: Owner đã chốt không bài mẫu, không dùng thử. Đưa cho Owner chọn: giữ nguyên, hoặc để gói tháng làm gói chính và gói năm thấp xuống |
+| G11 | Nhãn «Nhẹ» cố định cạnh tên Người dẫn như bị gắn mác «hết»; «nhẹ» cạnh chuyện nặng bị đọc là chuyện mình nhẹ; «như thường» nghe như không mất gì | emotional, wisdom, gen_z (P3) | P2 / P3 | **Nhận chữ** trong tờ giải thích («với câu trả lời ngắn hơn», «từ ngày … trả lời đầy đủ hơn»). **Không nhận** đổi tên nhãn: Owner chọn nhãn «Nhẹ» kèm biểu tượng |
+| G12 | Lời mời do agent chấm có thể rơi đúng lúc người dùng đang yếu; lời mời gắn từ cụ thể hơn | emotional (P2, giả thuyết), wisdom (P2, giả thuyết) | P2 | **Nhận làm quy tắc** cho agent chấm (tài liệu giá Nil mục 12.2): không hiện khi câu hỏi mang tín hiệu cảm xúc nặng; lời mời nhắc từ cụ thể trong câu hỏi là việc của prompt, chưa làm |
+| G13 | Premium Plus «Sắp ra mắt» vẫn hiện cho người đang trả Premium, như gói mình trả là hạng dưới | premium_buyer | P3 (giả thuyết) | Hoãn: chưa quyết, ghi vào câu hỏi Owner |
+| G14 | Mẫu kết quả ba lớp: lớp ngoài lặp lời khách, lớp trong chung chung | wisdom | P2 | Chuyển sang rà nội dung (`nilaza-content-review`) và prompt máy chủ; không sửa bằng chữ trên màn |
+| G15 | Free còn ít năng lượng hiện ngay dưới lời tâm sự | emotional | P2 | **Không đổi**: dòng đó đã nằm sau câu trả lời; nếu thật sự thấy sát lời tâm sự thì kiểm trên bản dựng |
+| G16 | «Năng lượng», «Nil là gì?» chỉ có ở màn Premium | gen_z | P3 | Còn mở: kiểm khi dựng |
+
+## Tranh luận và quyết định (orchestrator, thay cho designer vì chỉ chỉnh chữ)
+- Điểm nhiều persona trùng (G1, G2, G3, G4) đều là chữ và liên kết, không đụng quyết định của Owner: đã sửa trong prototype.
+- Điểm đụng quyết định Owner (G5, G10, G11): giữ nguyên quyết định, chỉ sửa câu chữ, ghi bất đồng; không đổi phạm vi.
+- Không persona nào nêu P0. P1 còn lại: G10 (không bài mẫu/dùng thử với gói năm) là bất đồng có chủ ý với Owner; G8 (thuế) chờ xác nhận từ Play Console. Hai điểm này chặn việc chốt chữ cuối cùng, không chặn việc duyệt hướng thiết kế.
+
+## Bất đồng còn lại (không làm trung bình)
+- gen_z, wisdom, premium_buyer: sẽ từ chối hoặc chỉ mua gói tháng khi chưa thấy chiều sâu thật. Owner đã chọn bỏ bài mẫu và dùng thử; rủi ro chuyển đổi là giả thuyết, đo bằng bảng Thu chi sau khi ra mắt.
+- emotional: muốn Free không bị dừng giữa lúc tâm sự; phương án cuối chờ Owner chọn F1/F2/F3.
+
+## Chưa kiểm chứng
+Mọi điều trên là ý kiến nhóm giả định đọc chữ và cấu trúc trên prototype, chưa chạm thử, chưa trên máy thật; chưa có người dùng thật; chưa rà nội dung theo `nilaza-content-review`; thuế hiển thị trên Google Play chưa kiểm chứng.

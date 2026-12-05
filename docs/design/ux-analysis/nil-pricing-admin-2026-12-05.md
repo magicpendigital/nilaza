@@ -83,7 +83,7 @@ Màn giá và Admin không có khoảnh khắc chia sẻ; N/A (không thiết k�
 
 ## 9. Câu hỏi cho Owner
 
-1. Tên hạng model cho khách (đề xuất Tỏ / Thấu / Nhẹ): **chặn** hoàn thiện chữ trên màn.
+1. ~~Tên hạng model cho khách~~ **Đã đóng (Owner 05/12 vòng 2):** không còn tên hạng ở giao diện thường; chỉ còn thẻ «nhìn sâu hơn» có điều kiện, nhãn «Nhẹ» khi hết hạn mức, Free không bài mẫu và không dùng thử/hoàn tiền. Câu hỏi còn mở ở mục 12.5 của tài liệu giá Nil.
 2. Có "Báo cho tôi khi Plus ra mắt" không (cần đồng ý rõ, thu thập quan tâm): không chặn.
 3. Vị trí hai màn Admin: không chặn.
 4. Kịch bản thuế thật: không chặn thiết kế.
