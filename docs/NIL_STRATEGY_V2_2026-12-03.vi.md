@@ -104,7 +104,7 @@ Cột phân tích sâu luôn là 100 Nil vì hạng chuẩn chính là đơn v�
 
 Ước tính chi phí của route đang chạy (giá OpenRouter 04/12/2026, chưa đo được từ cơ sở dữ liệu) và đề xuất bể Nil, giá lá làm rõ nằm ở `docs/NIL_COST_MEASUREMENT_2026-12-04.vi.md`.
 
-Khi chạy model production (Sonnet 5.5, Opus 5.5, DeepSeek Pro), mỏ neo của Nil, quy tắc lượt cuối vượt số dư, bể Premium và Free, gói mua thành Nil và lựa chọn model theo tính năng được phân tích riêng ở `docs/NIL_MODEL_PRICING_2026-12-05.vi.md` (đề xuất chờ Owner review; công thức và `k`, `T`, `P` ở trên chưa đổi).
+Khi chạy model production (Sonnet 5.5, Opus 5.5, DeepSeek Pro), mỏ neo của Nil, quy tắc lượt cuối vượt số dư, bể Premium và Free, gói mua thành Nil và lựa chọn model theo tính năng được phân tích riêng ở `docs/NIL_MODEL_PRICING_2026-12-05.vi.md` (đề xuất chờ Owner review; công thức và `k`, `T`, `P` ở trên chưa đổi). Mục 10 của tài liệu đó (bản 2, 05/12) đề xuất thêm hệ số ×3 trên thực nhận sau phí nền tảng, thay quy tắc "bể × U ≤ 55% thực nhận" ở mục 3.2a; chưa là cấu hình.
 
 **Phương pháp tối ưu cho cả kinh doanh lẫn trải nghiệm (đề xuất):**
 

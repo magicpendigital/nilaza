@@ -3,8 +3,9 @@
   "taskId": "nil-model-pricing-2026-12-05",
   "ownerAgent": "orchestrator_claude_session",
   "lane": "Docs only: analysis of how to convert purchased plans into Nil and how to charge per AI call when production runs on Claude Sonnet 5.5, Claude Opus 5.5 and DeepSeek Pro, plus the re-ordered roadmap with parallel branches in PLAN.md (no app code, no database write, no deploy).",
-  "goal": "Give the Owner a reviewable proposal for the Nil anchor, the per-model Nil rate card, the rule for a last call that exceeds the balance, monthly Nil pools per plan, optional top-up packs and the model choice per feature, with every number labeled as looked-up price, estimate or unknown, and re-order the delivery plan so the Nil wallet becomes the critical path for Premium while Tarot, content, Play and heavy-AI specs run in parallel.",
+  "goal": "Give the Owner a reviewable proposal for the Nil anchor, the per-model Nil rate card, the rule for a last call that exceeds the balance, monthly Nil pools per plan, optional top-up packs and the model choice per feature, with every number labeled as looked-up price, estimate or unknown, and re-order the delivery plan so the Nil wallet becomes the critical path for Premium while Tarot, content, Play and heavy-AI specs run in parallel. Version 2 (same day, after Owner feedback): apply the Owner's rule that Nil charged equals token cost times 3, rebuild net revenue after VAT, Google Play fee, RevenueCat, exchange and refunds, and re-size pools, annual price, top-up packs, trial and a low-cost fallback so that early heavy users are not cut off abruptly.",
   "successCriteria": [
+    "Section 10 of the analysis states that the version 1 formula had no times-3 factor (about 1.8 times at full burn), defines Nil = ceil(3 x real cost / 20 VND) with real cost = list price x FX x 1.10, shows the revenue waterfall from list price to net revenue with each platform cost labeled, and compares three plan options with persona coverage.",
     "docs/NIL_MODEL_PRICING_2026-12-05.vi.md opens with six conclusion lines, labels each number GIA DA TRA, UOC TINH or CHUA BIET, lists the official DeepSeek price page and the Anthropic price sources with their disagreements, and ends with seven Owner decisions and an explicit not-verified list.",
     "The overshoot rule states hold amount, one in-flight call, clamp to zero and the maximum absorbed overshoot per cycle with its arithmetic.",
     "PLAN.md gets a roadmap that names the critical path (N0 to N4, P), the parallel branches (G, T, C, A), the shared files that force queueing and the priority order; R4-06 and the cost report are marked merged.",
@@ -85,6 +86,26 @@
       "reason": "Official DeepSeek prices per million tokens, peak and off-peak, for V4-Pro-0813 and Flash V4.1."
     },
     {
+      "url": "https://support.google.com/googleplay/android-developer/answer/112622",
+      "checkedAt": "2026-12-05",
+      "reason": "Google Play service fee for subscriptions (15%, and the 2026 10% plus 5% model); Vietnam-specific application is not confirmed."
+    },
+    {
+      "url": "https://support.google.com/googleplay/android-developer/answer/9384608",
+      "checkedAt": "2026-12-05",
+      "reason": "Google Play Vietnam tax information: withholding of 2% for individual developers; whether Vietnam prices include VAT remains unconfirmed."
+    },
+    {
+      "url": "https://www.revenuecat.com/pricing",
+      "checkedAt": "2026-12-05",
+      "reason": "RevenueCat charges 1% of tracked revenue once monthly tracked revenue reaches 2,500 USD."
+    },
+    {
+      "url": "https://openrouter.ai/docs/faq",
+      "checkedAt": "2026-12-05",
+      "reason": "OpenRouter charges 5.5% (0.80 USD minimum) when credits are purchased."
+    },
+    {
       "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
       "checkedAt": "2026-12-05",
       "reason": "Anthropic price page surfaced by web search; third-party pages disagree on the cache read price, so the figure is flagged for re-check before configuration."
@@ -114,7 +135,7 @@
     "npm run validate:governance"
   ],
   "managerTestPath": "Mở docs/NIL_MODEL_PRICING_2026-12-05.vi.md: sáu dòng kết luận ở đầu, bảng chi phí một lượt theo model, bảng bể theo gói, bảng bốn cách tính tiền và bảy quyết định ở mục 8; mở PLAN.md cuối mục 13: lộ trình mới có chuỗi N0 đến N4 và P, các nhánh G, T, C, A.",
-  "residualRisk": "No real cost of the production models was measured. Every cost is an estimate from list prices and prompt sizes (3 characters per token, 60% cache on chat, Opus output doubled for reasoning, 26,000 VND per USD, hold-out of peak DeepSeek prices) and the Opus deep-analysis line may be off between 2,400 and 8,000 VND. Sonnet and Opus cache read prices disagree between sources. The name DeepSeek V4.1 Pro was not found on the official page (only V4-Pro-0813). Net revenue per plan is the 15/11 assumption not confirmed by accounting. Pools, floors, the 20 VND anchor and the overshoot rule are proposals for Owner.",
+  "residualRisk": "No real cost of the production models was measured. Every cost is an estimate from list prices and prompt sizes (3 characters per token, 60% cache on chat, Opus output doubled for reasoning, 26,000 VND per USD, hold-out of peak DeepSeek prices) and the Opus deep-analysis line may be off between 2,400 and 8,000 VND. Sonnet and Opus cache read prices disagree between sources. The name DeepSeek V4.1 Pro was not found on the official page (only V4-Pro-0813). Net revenue per plan is the 15/11 assumption not confirmed by accounting. Pools, floors, the 20 VND anchor and the overshoot rule are proposals for Owner. Version 2 adds assumptions not confirmed by accounting: Google Play Vietnam prices include 10% VAT, the Play fee is 15% in Vietnam, exchange cost about 1%, refunds about 3%, card and foreign-exchange cost about 3% on AI invoices, no foreign contractor tax on AI invoices (it could add up to 10%), seller is a company (an individual would lose 2%), exchange rate 26,000 VND per USD (no December 2026 rate found). Net revenue could range from about 68,700 to 79,800 VND for the 99,000 VND plan.",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false,

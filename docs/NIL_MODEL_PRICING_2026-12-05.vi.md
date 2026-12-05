@@ -1,6 +1,6 @@
 # Nil khi chạy model production (Sonnet 5.5, Opus 5.5, DeepSeek Pro): cách quy đổi và cách tính tiền (05/12/2026)
 
-**Người nhận:** Owner · **Trạng thái:** đề xuất để Owner review, **chưa** thành cấu hình, chưa có mã · Bổ sung (không thay) mục 3.2a của [NIL_STRATEGY_V2_2026-12-03.vi.md](NIL_STRATEGY_V2_2026-12-03.vi.md) và [NIL_COST_MEASUREMENT_2026-12-04.vi.md](NIL_COST_MEASUREMENT_2026-12-04.vi.md).
+**Người nhận:** Owner · **Trạng thái:** đề xuất để Owner review, **chưa** thành cấu hình, chưa có mã · **Bản 2 (05/12, sau phản hồi Owner): thêm hệ số ×3, phí nền tảng, VAT, tỷ giá và phương án gói, xem mục 10; mục 10 thay các số Nil, bể và gói ở mục 4.2–4.3, 5 và 8.** · Bổ sung (không thay) mục 3.2a của [NIL_STRATEGY_V2_2026-12-03.vi.md](NIL_STRATEGY_V2_2026-12-03.vi.md) và [NIL_COST_MEASUREMENT_2026-12-04.vi.md](NIL_COST_MEASUREMENT_2026-12-04.vi.md).
 
 **Nhãn:** **GIÁ ĐÃ TRA** = lấy từ trang giá hoặc nguồn có thể mở lại, ngày 05/12/2026; **ƯỚC TÍNH** = tôi tính từ giá đó và kích thước prompt trong mã (chưa có số đo thật); **CHƯA BIẾT** = chưa có dữ liệu. Người dùng không bao giờ thấy số Nil; mọi số Nil dưới đây chỉ cho Owner và Admin.
 
@@ -9,9 +9,10 @@
 1. **Chi phí một lượt tăng mạnh, nên Nil phải có "mỏ neo bằng đồng", không neo vào một model.** Một lượt chat với Sonnet 5.5 ≈ 145đ (route staging hiện tại ≈ 6đ, chênh khoảng 24 lần); một phân tích sâu bằng Opus 5.5 ≈ 4.100đ (route hiện tại ≈ 50đ, chênh khoảng 80 lần). Đề xuất đóng đinh **1 Nil = 20đ chi phí AI thật** (ƯỚC TÍNH, ≈ đúng công thức 1.000 token chuẩn ÷ 5 của Owner khi chuẩn là Sonnet 5.5). Đổi model về sau không đổi giá trị Nil, chỉ đổi số Nil mỗi lượt tốn.
 2. **Phương pháp tính tiền đề xuất: trừ theo token thật sau khi model trả kết quả** (đúng ý Owner), qua **một bảng giá Nil theo từng model** (token vào, token đọc từ bộ nhớ đệm, token ra) do Admin giữ có phiên bản; thêm **mức tối thiểu mỗi lượt**, **trần token mỗi lượt** và **giữ chỗ nhẹ** trước lượt.
 3. **Chấp nhận lượt cuối vượt số dư là ổn, nếu có ba ràng buộc:** (a) chỉ cho bắt đầu khi số dư còn đủ mức giữ chỗ (≈ chi phí trung vị của tính năng đó); (b) mỗi người chỉ có **một lượt AI đang chạy** cùng lúc; (c) phần vượt **xóa về 0, không ghi nợ**, không hiện số âm. Khi đó chi phí xấu nhất mỗi người mỗi kỳ = bể + **tối đa một phần vượt** (≈ 4% thực nhận với Opus, ≈ 1% với Sonnet).
-4. **Bể Nil đề xuất:** Premium tháng **2.000 Nil** (chi phí xấu nhất 40.000đ ≈ 51% thực nhận), Premium năm **1.300 Nil/tháng**, Free **300 Nil** (không gọi AI nên chi phí gần 0). Người dùng điển hình dùng khoảng 60% bể (ƯỚC TÍNH, hành vi thật CHƯA BIẾT).
-5. **Với model production, "sàn trải nghiệm" cũ (≥ 20 phân tích sâu mỗi tháng) không còn khả thi nếu phân tích sâu chạy Opus 5.5:** 20 lượt × 4.100đ ≈ 82.000đ, vượt cả thực nhận. Bể 2.000 Nil mua được khoảng 9 phân tích sâu Opus, hoặc khoảng 275 tin chat Sonnet. Owner cần chọn mô hình cho phân tích sâu (mục 6).
-6. **Chưa đo chi phí thật của các model này.** Cần một mẻ thử có giám sát (ước khoảng 1 đến 2,5 USD) để biết token thật, **token suy luận có tính vào token ra không** (Opus 5.5 không tắt được suy luận), tỉ lệ dùng bộ nhớ đệm và cách đếm token tiếng Việt, trước khi khóa số.
+4. **[Bản 1, đã thay bằng dòng 6 và mục 10]** Bể Nil đề xuất ban đầu: Premium tháng 2.000 Nil, năm 1.300 Nil/tháng, Free 300 Nil. Bản đó chỉ nhân lãi khoảng **1,8 lần** ở mức dùng hết bể, chưa phải ×3 (mục 10.1).
+5. **Với model production, "sàn trải nghiệm" cũ (≥ 20 phân tích sâu mỗi tháng) không còn khả thi nếu phân tích sâu chạy Opus 5.5:** 20 lượt × 4.100đ ≈ 82.000đ, vượt cả thực nhận. Với hệ số ×3, bể Premium tháng mua được khoảng **5 phân tích sâu Opus**, hoặc 18 phân tích sâu Sonnet. Owner cần chọn mô hình cho phân tích sâu (mục 6 và 10.8).
+6. **Bản 2 (hệ số ×3 sau phí nền tảng):** Nil tính = ⌈ 3 × chi phí thật ÷ 20đ ⌉; bể = thực nhận ÷ 20. Thực nhận của gói 99.000đ chỉ còn **≈ 72.500đ** (không phải 78.000đ) sau VAT, phí Google Play, RevenueCat, đổi tiền và hoàn tiền (ƯỚC TÍNH). Bể Premium tháng **3.600 Nil** (ngân sách AI ≈ 24.200đ, đúng 1/3 thực nhận). Giữ phương án mô hình "Sonnet cho mọi tính năng, Opus chỉ là tùy chọn" thì người điển hình dùng khoảng 70% bể; người khám phá đầu kỳ cần gấp 1,6 lần bể nên cần gói thêm. Chi tiết và các phương án gói ở mục 10.
+7. **Chưa đo chi phí thật của các model này.** Cần một mẻ thử có giám sát (ước khoảng 1 đến 2,5 USD) để biết token thật, **token suy luận có tính vào token ra không** (Opus 5.5 không tắt được suy luận), tỉ lệ dùng bộ nhớ đệm và cách đếm token tiếng Việt, trước khi khóa số.
 
 ## 1. Giá các model (GIÁ ĐÃ TRA ngày 05/12/2026)
 
@@ -73,6 +74,8 @@ Hai chân dung giả định (CHƯA BIẾT hành vi thật): **điển hình** =
 
 ### 4.2 Công thức đề xuất
 
+> **Bản 1.** Công thức dưới đây tính Nil = chi phí ÷ 20đ (hệ số 1×). Bản hiện hành (hệ số ×3, chi phí thật gồm phí mua token) ở mục 10.2; các số sàn và mức giữ chỗ bằng Nil ở mục này và 4.3 phải nhân khoảng 3 (mục 10.5).
+
 1. **Mỏ neo:** `U = 20đ` chi phí AI thật cho 1 Nil (Admin giữ, đổi qua bản nháp → xuất bản → nhật ký). Tương thích công thức mục 3.2a: `U = T × P ÷ k` với `T = 1.000`, `k = 5`, `P` = giá trộn của Sonnet 5.5 (26% token ra) ≈ 21,2đ; đề xuất **làm tròn và đóng đinh 20đ** để không đổi theo giá Sonnet. Hệ số 5 của Owner giữ nguyên nghĩa: nếu bán Nil rời, giá bán gợi ý **≥ 5 × 20đ = 100đ/Nil** (mục 5.2).
 2. **Chi phí tính Nil của một lượt** `C = vào × r_vào + đệm_đọc × r_đệm + đệm_ghi × r_ghi + ra × r_ra`, trong đó `r` là **giá trong bảng giá Nil của model đó** = giá niêm yết × tỉ giá × **hệ số đệm an toàn 1,10** (bù tỉ giá, đếm token lệch, thử lại). Token ra **gồm token suy luận**.
 3. `Nil tính = max( sàn của tính năng, ⌈ C ÷ U ⌉ )`. Sàn đề xuất: chat 2 Nil, lá làm rõ 3 Nil, Hội đồng 5 Nil, phân tích sâu 30 Nil (tránh lượt "gần như 0" và giữ nhịp).
@@ -99,6 +102,8 @@ Hai chân dung giả định (CHƯA BIẾT hành vi thật): **điển hình** =
 - **Khung ngày 15% bể:** phần vượt cuối ngày cũng trừ vào bể tháng, nên không thành lối thoát.
 
 ## 5. Gói mua thành Nil
+
+> **Bản 1, đã được thay bởi mục 10.** Các bảng 5.1 và 5.2 dùng thực nhận 78.000đ và hệ số 1×; giữ lại để so sánh.
 
 ### 5.1 Gói đăng ký (đề xuất)
 
@@ -146,6 +151,8 @@ Chênh với gói đăng ký (2.000 Nil cho 99.000đ, gấp đôi) là có chủ
 
 ## 8. Quyết định cần Owner
 
+> **Bản 1.** Danh sách quyết định hiện hành nằm ở mục 10.11; các điểm 1, 2, 3, 6, 7 dưới đây vẫn đúng, điểm 4 và 5 được thay.
+
 1. **Mỏ neo:** đóng đinh 1 Nil = 20đ chi phí thật (thay vì neo vào một model)? Hay giữ nguyên "hạng chuẩn = Sonnet 5.5 và theo giá hiện hành"?
 2. **Bảng giá Nil và hệ số đệm 1,10**; sàn mỗi lượt (chat 2, lá làm rõ 3, Hội đồng 5, phân tích sâu 30).
 3. **Quy tắc lượt cuối:** giữ chỗ trung vị, xóa phần vượt về 0, một lượt chạy cùng lúc, trần token gồm suy luận (mục 4.3).
@@ -164,3 +171,138 @@ Chênh với gói đăng ký (2.000 Nil cho 99.000đ, gấp đôi) là có chủ
 - Tên và giá "DeepSeek Pro v4.1" chưa khớp trang chính thức (chỉ thấy V4-Pro-0813).
 - Chất lượng nội dung của từng model chưa được so sánh; phương án "hai bước" chưa thử.
 - Chưa có mã, SQL hay cấu hình nào; mọi con số là đề xuất cho Owner.
+- Phần phí nền tảng, VAT và tỷ giá bổ sung ở mục 10.12.
+
+## 10. Rà soát giá sau phản hồi Owner: hệ số ×3, phí nền tảng, gói (05/12/2026)
+
+Owner yêu cầu: (1) Nil tính phải bằng chi phí token ×3; (2) tính cả tỷ giá, phí Google Play và các khoản nền tảng; (3) nếu sau khi trừ mà bể chỉ đủ dùng ít thì chỉnh giá hoặc thêm gói cho nhóm cần dùng nhiều ở giai đoạn đầu, để trải nghiệm liền mạch, không gây ức chế. Mục này trả lời ba ý đó và **thay** các số Nil, bể và gói ở mục 4.2–4.3, 5 và 8. Số liệu tính bằng một đoạn mã (không lưu trong repo); toàn bộ là ƯỚC TÍNH trừ khi ghi GIÁ ĐÃ TRA.
+
+### 10.1 Công thức bản 1 đã có hệ số ×3 chưa? Chưa
+
+- Bản 1 tính **Nil = chi phí ÷ 20đ** (hệ số 1×) rồi cộng hệ số đệm 1,10. Hệ số 1,10 là **bù chi phí** (tỷ giá, phí mua token), **không phải lãi**.
+- Lãi của bản 1 chỉ nằm gián tiếp ở **cỡ bể**: 2.000 Nil × 20đ = 40.000đ chi phí tối đa trên 99.000đ. Trên thực nhận 78.000đ (giả định 15/11) là **×1,95**; trên thực nhận đã trừ đủ phí ở mục 10.3 (≈ 72.500đ) chỉ còn **×1,8**. Tức bản 1 chưa đạt mong muốn ×3.
+- Giả định thực nhận 78.000đ của chiến lược 15/11 cũng hơi lạc quan: tính lại đủ các khoản còn ≈ **72.500đ**.
+
+### 10.2 Quy tắc bản 2 (đề xuất)
+
+1. **Chi phí thật của một lượt** `C = giá niêm yết × tỷ giá 26.000đ × 1,10`, trong đó 1,10 là **phí mua token** (OpenRouter thu 5,5% khi nạp tiền, cộng phí thẻ và đổi ngoại tệ khoảng 3 đến 5%; nếu gọi thẳng nhà cung cấp thì thấp hơn, xem 10.10). Đây là "chi phí token" theo ý Owner.
+2. **Nil tính = max( sàn, ⌈ 3 × C ÷ 20đ ⌉ )**. Nghĩa là mỗi Nil là **20đ giá trị ghi sổ** và chỉ chứa **6,67đ chi phí thật**.
+3. **Bể mỗi kỳ = thực nhận ÷ 20đ** (làm tròn xuống số đẹp). Ở mức dùng hết bể, chi phí AI = đúng 1/3 thực nhận; còn 2/3 để trả cho phần cố định (Supabase, Vercel, Resend, hỗ trợ), thuế thu nhập doanh nghiệp (trên lợi nhuận, không tính ở đây) và lợi nhuận.
+4. **Tính trên thực nhận, không tính trên giá niêm yết 99.000đ.** Nếu tính ×3 trên giá niêm yết, ngân sách AI là 33.000đ thay vì 24.200đ và chỉ còn ×2,2 trên thực nhận; tôi đề xuất tính trên thực nhận cho an toàn.
+5. Các phần khác của bản 1 **giữ nguyên**: giữ chỗ trung vị, một lượt AI mỗi người, trần token ra gồm suy luận, xóa phần vượt về 0, khung ngày 15%, hoàn khi lỗi hệ thống. Phần vượt tối đa tính bằng **đồng thật** không đổi (≈ 580đ Sonnet; ≈ 3.200đ Opus, khoảng 4,4% thực nhận); chỉ số Nil nhân khoảng 3.
+
+### 10.3 Từ giá bán đến thực nhận (ƯỚC TÍNH, mỗi tháng)
+
+| Khoản | 99.000đ/tháng | 799.000đ/năm (÷12) | 999.000đ/năm (÷12) |
+|---|---|---|---|
+| Giá khách trả | 99.000 | 66.583 | 83.250 |
+| − VAT 10% (giả định giá đã gồm VAT) | −9.000 | −6.053 | −7.568 |
+| − Phí Google Play 15% | −13.500 | −9.080 | −11.352 |
+| − RevenueCat 1% | −900 | −605 | −757 |
+| − Đổi tiền/chuyển tiền ~1% | −765 | −515 | −643 |
+| − Hoàn tiền, chargeback ~3% | −2.295 | −1.544 | −1.930 |
+| **Thực nhận** | **≈ 72.500** | **≈ 48.800** | **≈ 61.000** |
+| Ngân sách AI thật (÷3) | **≈ 24.200** | ≈ 16.300 | ≈ 20.300 |
+| Bể Nil (÷20) | **3.627, làm tròn 3.600** | 2.439, làm tròn 2.400 | 3.050, làm tròn 3.000 |
+
+Kịch bản lệch (99.000đ): VAT **cộng thêm** chứ không nằm trong giá → thực nhận ≈ **79.800đ**; người bán là cá nhân hoặc hộ kinh doanh bị Google khấu trừ 2% → ≈ **70.700đ**; hoàn tiền 8% thay vì 3% → ≈ **68.700đ** (ngân sách AI ≈ 22.900đ). **Đề xuất cấu hình theo mức bảo thủ 72.500đ**; nếu kế toán xác nhận cao hơn thì tăng bể sau, không giảm quyền lợi của người đã mua.
+
+### 10.4 Các khoản nền tảng và rủi ro đã rà
+
+| Khoản | Mức | Nhãn | Ghi chú |
+|---|---|---|---|
+| Phí Google Play cho thuê bao | **15%** | GIÁ ĐÃ TRA (trang trợ giúp Play) | Mô hình mới từ 2026 ở Mỹ, Anh, EEA là 10% + 5% phí thanh toán = vẫn 15%. Mức áp dụng riêng cho Việt Nam CHƯA XÁC NHẬN trong Play Console. Gói nạp (không phải thuê bao) 15% cho 1 triệu USD đầu mỗi năm, sau đó 30%: còn rất xa |
+| VAT dịch vụ số Việt Nam | **10%** | GIÁ ĐÃ TRA (Luật 48/2024, hiệu lực 01/07/2025) | Một trang Google cũ nói 5%. **CHƯA BIẾT** giá Play Việt Nam đã gồm VAT hay cộng thêm: cần xem cài đặt thuế trong Play Console và hỏi kế toán |
+| Khấu trừ thuế người bán | 2% (cá nhân/hộ kinh doanh bán cho người dùng Việt Nam) | GIÁ ĐÃ TRA (trang Play) | Không áp dụng nếu bán dưới tên công ty; CHƯA BIẾT hình thức pháp lý bên phát hành |
+| RevenueCat | **1%** doanh thu theo dõi, **trên toàn bộ** tháng, khi vượt 2.500 USD/tháng (≈ 65 triệu đồng, khoảng 700 người đăng ký); dưới ngưỡng miễn phí | GIÁ ĐÃ TRA (trang giá, tài liệu chính thức) | Một bài bên thứ ba nói "chỉ phần vượt"; tài liệu chính thức nói toàn bộ |
+| OpenRouter | **5,5%** khi nạp (tối thiểu 0,80 USD), không hoàn | GIÁ ĐÃ TRA (FAQ chính thức) | Gọi thẳng Anthropic/DeepSeek bỏ khoản này nhưng cần khóa API mới (Owner duyệt riêng) |
+| Phí thẻ và đổi ngoại tệ khi trả hóa đơn AI bằng USD | ~3% | ƯỚC TÍNH | Tùy ngân hàng/thẻ |
+| Thuế nhà thầu nước ngoài với hóa đơn AI | 0 đến 10% | **CHƯA BIẾT** | Nhà cung cấp nước ngoài không đăng ký thuế ở Việt Nam có thể khiến bên mua phải khấu trừ; hỏi kế toán |
+| Tỷ giá | Tỷ giá trung tâm 25.617đ/USD (15/09/2026, không tìm được số tháng 12); tôi dùng 26.000đ | GIÁ ĐÃ TRA (tin báo chí) / ƯỚC TÍNH | Google đổi tiền theo tỷ giá lúc khách mua; giá bán bằng đồng cố định còn hóa đơn AI bằng USD |
+| Ngưỡng chi trả Play | tối thiểu 100 USD | GIÁ ĐÃ TRA | Không ảnh hưởng giá |
+
+### 10.5 Nil mỗi lượt theo bản 2 (hệ số ×3, chi phí thật gồm 1,10)
+
+| Loại lượt | Sonnet 5.5 (đồng thật → Nil) | DeepSeek Pro | Opus 5.5 | Route rẻ hiện tại ("chế độ nhẹ") |
+|---|---|---|---|---|
+| Chat nhẹ | 159đ → **24** | 78đ → 12 | 518đ → 78 | 7đ → 2 |
+| Lá làm rõ | 179đ → **27** | 94đ → 15 | 530đ → 80 | 7đ → 2 |
+| Hội đồng | 377đ → **57** | 172đ → 26 | 1.326đ → 199 | 17đ → 3 |
+| Phân tích sâu 9 phần | 1.327đ → **200** | 627đ → 95 | **4.542đ → 682** | 55đ → 9 |
+
+Sàn mỗi lượt (nhân ≈ 3 so với bản 1): chat 6, lá làm rõ 9, Hội đồng 15, phân tích sâu 90. Mức giữ chỗ trung vị: chat 24, lá làm rõ 27, Hội đồng 57, phân tích sâu Sonnet 200, phân tích sâu Opus 680.
+
+### 10.6 Bể Premium tháng 99.000đ (3.600 Nil) mua được gì
+
+Nếu dồn hết vào một loại (mô hình Sonnet): **150 tin chat**, hoặc **133 lá làm rõ**, hoặc **63 Hội đồng**, hoặc **18 phân tích sâu Sonnet** (**5 phân tích sâu Opus**). Bản 1 cho gấp khoảng 1,8 lần (275 tin chat): hệ số ×3, thực nhận thấp hơn và phí mua token 1,10 làm bể nhỏ đi khoảng 45% (ngân sách AI thật giảm từ 40.000đ xuống 24.200đ).
+
+### 10.7 Bể này có đủ cho người dùng thật không (chân dung giả định)
+
+Chi phí thật mỗi tháng so với bể 99.000đ (ngân sách 24.200đ). Điển hình = 60 chat, 10 lá làm rõ, 4 Hội đồng, 3 phân tích sâu; **khám phá đầu kỳ** = 150, 20, 8, 6; nặng = 400, 40, 20, 15. Hành vi thật **CHƯA BIẾT**.
+
+| Bản đồ model | Điển hình | Khám phá đầu kỳ | Nặng |
+|---|---|---|---|
+| A. Sonnet; phân tích sâu = Opus | 26.500đ = **109%** | 57.700đ = 239% | 146.500đ = 606% |
+| **S. Sonnet cho mọi tính năng, phân tích sâu = Sonnet** | 16.800đ = **70%** | 38.400đ = **159%** | 98.300đ = 406% |
+| H. Chat = Sonnet; lá làm rõ và phân tích sâu = DeepSeek Pro | 13.900đ = 57% | 32.500đ = 135% | 84.400đ = 349% |
+| C. Mọi thứ = DeepSeek Pro | 8.200đ = 34% | 18.700đ = 77% | 47.700đ = 197% |
+
+**Kết luận:** (a) Phương án A (phân tích sâu Opus) **không còn khả thi** trong gói 99.000đ: người điển hình đã dùng hết bể. (b) Phương án S vừa đủ cho người điển hình (còn 30% dư) nhưng người khám phá đầu kỳ cần gấp 1,6 lần. (c) Người nặng cần gấp 4 lần: không thể phục vụ bằng gói 99.000đ ở mọi mô hình; phải bằng gói thêm hoặc gói cao hơn, hoặc chấp nhận hết bể (kèm chế độ nhẹ, 10.9).
+
+### 10.8 Phương án gói (đề xuất để Owner chọn)
+
+| | **P1. Một gói + gói thêm (đề xuất khởi đầu)** | P2. Thêm gói cao "Premium Plus" | P3. Một gói giá cao hơn |
+|---|---|---|---|
+| Premium tháng | 99.000đ, **3.600 Nil** | 99.000đ, 3.600 Nil | 149.000đ, **5.400 Nil** (thực nhận ≈ 109.000đ) |
+| Gói cao | không | 199.000đ, **7.200 Nil** (thực nhận ≈ 145.800đ) | không |
+| Premium năm | **999.000đ, 3.000 Nil/tháng** (thay 799.000đ) | như P1 | 1.490.000đ gợi ý, ≈ 4.500 Nil/tháng (thực nhận ≈ 91.000đ/tháng) |
+| Gói thêm (chỉ người đang có Premium) | 49.000đ → **1.600**; 99.000đ → **3.300**; 199.000đ → **6.600** Nil | như P1 | như P1 |
+| Người khám phá (cần 5.800 Nil) | 99.000đ + 1 gói thêm 99.000đ (6.900) | Plus 199.000đ (7.200 đủ) | 5.400 (thiếu 6%) |
+| Rủi ro | Người mới có thể thấy "mua thêm" là phí phụ | Hai tầng giá, giải thích phức tạp hơn | Giá cao hơn gấp rưỡi, rủi ro chuyển đổi (CHƯA BIẾT) |
+
+Chi tiết cần biết:
+
+- **Gói năm 799.000đ không đủ:** thực nhận chỉ ≈ 48.800đ/tháng, bể 2.400 Nil, ngân sách AI 16.300đ, trong khi người điển hình (bản đồ S) tốn 16.800đ: dùng hết bể ngay. Đề xuất **999.000đ** (rẻ hơn mua tháng ≈ 16%, bể 3.000 Nil, người điển hình dùng ≈ 83%). Nếu Owner giữ 799.000đ thì phải chấp nhận bể 2.400 Nil.
+- **Gói thêm** định giá hệ số ×3,3 (cao hơn nhẹ hệ số của gói đăng ký) để gói đăng ký vẫn có lợi hơn: gộp ≈ **30đ/Nil**, gói đăng ký 99.000đ ≈ 27,5đ/Nil. Thay cho gợi ý "≥ 100đ/Nil" ở bản 1 (Nil bản 2 lớn gấp khoảng 3 lần số Nil lượt tương ứng). Hết hạn sau 12 tháng, dùng sau bể tháng. **Chỉ bán cho người đang có Premium** để không ai mua Nil rồi bỏ gói.
+- **Nên bán gói thêm nào trước khi Premium Plus?** Đề xuất P1; chỉ mở Plus khi số liệu closed test cho thấy ≥ 15% người trả tiền hết bể trong 20 ngày đầu (ngưỡng tôi tự đặt, Owner chỉnh).
+- **Tăng tốc đầu kỳ (tùy chọn):** tặng thêm **1.000 Nil** trong 30 ngày đầu của mỗi người mới đăng ký Premium, trong 3 tháng đầu ra mắt. Chi phí tối đa ≈ 6.700đ mỗi người (≈ 9% thực nhận); tháng đầu hệ số ×3 xuống ≈ ×2,35 ở mức dùng hết bể. Là chi phí thu hút, Owner quyết có bật không.
+- **Dùng thử (nếu có):** **750 Nil** cho cả kỳ thử (chi phí thật tối đa ≈ 5.000đ ≈ 30 tin chat Sonnet). Hòa vốn khi **≥ 9,4%** người thử chuyển sang trả tiền (tính theo lãi tháng đầu khi dùng hết bể ≈ 48.300đ); tỉ lệ chuyển đổi thật CHƯA BIẾT.
+- **Free:** Nil của Free chỉ dùng cho việc không gọi AI (rút lá, thư viện), nên chi phí AI gần 0; giữ số như chiến lược, nhưng bảng Nil cho hành động không-AI trong NIL_STRATEGY cần rà lại cùng lúc khi đưa bể mới vào.
+- **Mô hình cho phân tích sâu:** đề xuất **mặc định Sonnet** (200 Nil); Opus chỉ là tùy chọn "Phân tích chuyên sâu" tốn **682 Nil** (19% bể), có thể mở sau khi có số đo thật. Hai bước (Opus lập dàn ý, DeepSeek Pro viết) khoảng 2.800đ ≈ 420 Nil, chưa đo.
+
+### 10.9 Để người dùng không thấy bị cắt cụt (cần prototype và hội đồng khách hàng trước khi code)
+
+- **Không bao giờ hiện số Nil.** Thanh "năng lượng" bằng chữ và hình; cảnh báo nhẹ khi còn khoảng 20%, nói bằng ngôn ngữ đời thường.
+- **Không cắt giữa chừng một lượt đang chạy**; lượt cuối vượt thì Nilaza chịu (xóa về 0).
+- **Chế độ nhẹ khi hết bể:** chat với người dẫn vẫn tiếp tục bằng route rẻ hiện tại (7đ mỗi lượt), tối đa **10 tin mỗi ngày** (chi phí tối đa ≈ 2.100đ mỗi tháng ≈ 3% thực nhận); văn phong kém hơn Sonnet, hiện đúng tên "chế độ nhẹ". Quyền lợi không tốn Nil (rút lá, thư viện, nhật ký) vẫn dùng bình thường. Là quyết định sản phẩm: cần Owner duyệt.
+- **Gợi ý gói thêm** đúng lúc người dùng vừa dùng hết, không chặn bằng màn hình toàn trang; với gói năm, nói rõ còn bao nhiêu ngày đến kỳ cấp tiếp theo.
+- Theo cổng thiết kế: màn thanh năng lượng, xác nhận trước lượt tốn nhiều, mua gói thêm phải có prototype trên Artifact, được hội đồng khách hàng phản biện và Owner duyệt **trước** khi viết mã giao diện (bước N4).
+
+### 10.10 Độ nhạy: tỷ giá, phí mua token, hoàn tiền
+
+| Thay đổi | Tác động ở mức dùng hết bể (nền: AI = 33,3% thực nhận) |
+|---|---|
+| VND mất giá 10% | 36,6% |
+| VND mất giá 20% | 40,0% |
+| Phí mua token 1,10 lên 1,19 (thêm thuế nhà thầu nước ngoài) | ≈ 36% |
+| Hoàn tiền 8% (thay vì 3%) | thực nhận ≈ 68.700đ; AI ≈ 35% |
+| Gọi thẳng nhà cung cấp (bỏ 5,5% OpenRouter) | phí mua token ≈ 1,03 đến 1,05; AI ≈ 31% |
+
+Hệ số ×3 là **bộ đệm tự nhiên**: VND mất 20% thì thực nhận vẫn gấp 2,5 lần chi phí AI. Vì vậy **không cần đổi bảng giá Nil mỗi lần tỷ giá nhúc nhích**: đặt tỷ giá tham chiếu 26.000đ, chỉ xem lại khi lệch quá ±5% hoặc mỗi quý, và đổi bảng giá qua bản nháp có phiên bản (người dùng không thấy số Nil, nhưng không đổi âm thầm giữa chu kỳ đã mua: áp từ chu kỳ mới).
+
+### 10.11 Quyết định cần Owner (thay mục 8, điểm 4 và 5)
+
+1. Xác nhận quy tắc **×3 tính trên thực nhận** (sau VAT, phí Play, RevenueCat, đổi tiền, hoàn tiền), chi phí thật gồm hệ số 1,10 (mục 10.2).
+2. **Mô hình:** phân tích sâu mặc định Sonnet, Opus chỉ là tùy chọn trả nhiều Nil (hay vẫn muốn Opus mặc định và chấp nhận gói đắt hơn).
+3. **Bể và giá:** P1 (99.000đ = 3.600 Nil; năm 999.000đ = 3.000 Nil/tháng) hay P2 hoặc P3; có giữ 799.000đ cho gói năm không (bể 2.400).
+4. **Gói thêm** chỉ cho người có Premium, hệ số ×3,3 (49.000đ → 1.600, 99.000đ → 3.300, 199.000đ → 6.600 Nil); cần sản phẩm trên Play Console, Owner duyệt riêng.
+5. **Chế độ nhẹ** khi hết bể (10 tin mỗi ngày).
+6. **Tăng tốc đầu kỳ** +1.000 Nil trong 30 ngày đầu, 3 tháng đầu ra mắt: bật hay không; và **dùng thử** 750 Nil.
+7. **Kế toán** xác nhận: giá Play Việt Nam đã gồm VAT chưa; hình thức pháp lý người bán (khấu trừ 2%); thuế nhà thầu nước ngoài với hóa đơn Anthropic, DeepSeek, OpenRouter.
+8. Các điểm 1, 3, 6, 7 ở mục 8 (mỏ neo, quy tắc lượt cuối, đường gọi model, mẻ thử đo chi phí) vẫn như cũ; mỏ neo nay đọc là "1 Nil = 20đ giá trị ghi sổ, 6,67đ chi phí thật".
+
+### 10.12 Đã kiểm chứng / chưa kiểm chứng (bổ sung)
+
+**Đã kiểm chứng (đọc nguồn ngày 05/12/2026 qua công cụ tìm kiếm, có thể lệch chữ):** phí Play 15% cho thuê bao (và mô hình mới 10% + 5%); VAT dịch vụ số Việt Nam 10% từ 01/07/2025; khấu trừ 2% cá nhân theo trang Play; RevenueCat 1% khi MTR ≥ 2.500 USD; OpenRouter 5,5% khi nạp; tỷ giá trung tâm 25.617đ (15/09/2026). Phép tính thác nước và bảng 10.5 đến 10.10 chạy bằng mã.
+
+**Chưa kiểm chứng:** phí Play áp dụng riêng cho Việt Nam; giá Play Việt Nam đã gồm VAT chưa; hình thức pháp lý người bán; thuế nhà thầu nước ngoài; phí thẻ/đổi tiền ~3%, đổi tiền/chuyển tiền Play ~1% và hoàn tiền ~3% (giả định); tỷ giá tháng 12/2026 (không tìm thấy); mọi chi phí AI vẫn là ƯỚC TÍNH, chưa có số đo thật; chân dung người dùng và tỉ lệ chuyển đổi dùng thử là giả định; ngưỡng mở Premium Plus (15% hết bể trong 20 ngày) do tôi tự đặt; chưa có prototype hay hội đồng khách hàng cho bất kỳ màn hình nào ở mục 10.9.
