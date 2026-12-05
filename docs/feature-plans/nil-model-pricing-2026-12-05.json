@@ -14,7 +14,12 @@
   ],
   "writeScope": [
     "docs/NIL_MODEL_PRICING_2026-12-05.vi.md",
+    "docs/NIL_ADMIN_PRICING_FINANCE_2026-12-05.vi.md",
     "docs/NIL_STRATEGY_V2_2026-12-03.vi.md",
+    "docs/design/ux-analysis/nil-pricing-admin-2026-12-05.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/customer-reviews/nil-pricing-admin-2026-12-05.md",
     "PLAN.md"
   ],
   "untouchedSurfaces": [
@@ -124,10 +129,15 @@
   "workingTreeReview": {
     "paths": [
       "docs/NIL_MODEL_PRICING_2026-12-05.vi.md",
+      "docs/NIL_ADMIN_PRICING_FINANCE_2026-12-05.vi.md",
       "docs/NIL_STRATEGY_V2_2026-12-03.vi.md",
+      "docs/design/ux-analysis/nil-pricing-admin-2026-12-05.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/customer-reviews/nil-pricing-admin-2026-12-05.md",
       "PLAN.md"
     ],
-    "note": "New analysis, one pointer sentence in section 3.2a, and the rewritten roadmap in PLAN.md; made in worktree nil-pricing-wt."
+    "note": "New analysis, Admin pricing and finance specification, UX analysis, draft design registry entry and screen-contract rows for the prototype page, customer-panel record, one pointer sentence in section 3.2a, and the rewritten roadmap in PLAN.md; made in worktree nil-pricing-wt."
   },
   "validationCommands": [
     "npm run feature:preflight -- --record docs/feature-plans/nil-model-pricing-2026-12-05.json",
@@ -144,6 +154,17 @@
   "note": "Owner 05/12/2026 asked for this analysis and the re-ordered plan, and to review before implementation continues. Local commit only; merge and push need a separate approval after the review.",
   "designReview": {
     "exempt": true,
-    "exemptReason": "Documentation only: no screen, flow or copy shown to users changes."
+    "exemptReason": "Documentation and a draft prototype only: no app or Admin UI code is written in this task. The prototype page nil-pricing-2026-12-05 stays draft in the design registry until the Owner approves it; a later implementation record must carry an owner-approved designReview."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/nil-pricing-admin-2026-12-05.md",
+    "purchasePsychology": "Value before the paid ask: the Premium screen states what Premium adds over Free and that what is free stays free, before any price. No countdown, no crossed-out price, no pre-selected plan; auto-renewal, where to cancel, use until end of period and tax shown by Google Play stay beside the buy button. Out-of-energy screen says the guide is still there; top-up packs are collapsed. No upsell on a crisis signal (115 only).",
+    "shareMotivation": "Sharing the deep result was judged not worth building now: the result can expose a private question. Deferred until a privacy decision (hide the question by default, as in the Tarot share preview); recorded as finding F19 in the review record. The purchase screens have no share card."
   }
 }

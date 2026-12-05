@@ -306,3 +306,70 @@ Hệ số ×3 là **bộ đệm tự nhiên**: VND mất 20% thì thực nhận 
 **Đã kiểm chứng (đọc nguồn ngày 05/12/2026 qua công cụ tìm kiếm, có thể lệch chữ):** phí Play 15% cho thuê bao (và mô hình mới 10% + 5%); VAT dịch vụ số Việt Nam 10% từ 01/07/2025; khấu trừ 2% cá nhân theo trang Play; RevenueCat 1% khi MTR ≥ 2.500 USD; OpenRouter 5,5% khi nạp; tỷ giá trung tâm 25.617đ (15/09/2026). Phép tính thác nước và bảng 10.5 đến 10.10 chạy bằng mã.
 
 **Chưa kiểm chứng:** phí Play áp dụng riêng cho Việt Nam; giá Play Việt Nam đã gồm VAT chưa; hình thức pháp lý người bán; thuế nhà thầu nước ngoài; phí thẻ/đổi tiền ~3%, đổi tiền/chuyển tiền Play ~1% và hoàn tiền ~3% (giả định); tỷ giá tháng 12/2026 (không tìm thấy); mọi chi phí AI vẫn là ƯỚC TÍNH, chưa có số đo thật; chân dung người dùng và tỉ lệ chuyển đổi dùng thử là giả định; ngưỡng mở Premium Plus (15% hết bể trong 20 ngày) do tôi tự đặt; chưa có prototype hay hội đồng khách hàng cho bất kỳ màn hình nào ở mục 10.9.
+
+## 11. Owner đã chốt (05/12/2026) và số tính lại cho người bán cá nhân
+
+### 11.1 Các câu trả lời của Owner cho mục 10.11 (đã ghi nhận)
+
+| # | Quyết định | Ghi nhận |
+|---|---|---|
+| 1 | Quy tắc ×3 tính trên **thực nhận** | Chốt. Công thức mục 10.2 giữ nguyên. |
+| 2 | Chọn model do Owner **tự thử và cấu hình trên Admin**; Opus chỉ là tùy chọn; mặc định chạy theo cấu hình Admin; khi người dùng chưa hài lòng có lựa chọn "phân tích sâu hơn" | Chốt. Tên hiển thị cho người dùng là **tên riêng của Nilaza**, không dùng tên Opus hay nhà cung cấp (mục 11.4). |
+| 3 | Gói **P1**; thêm **Premium Plus "sắp ra mắt", không hiện giá** | Chốt (mục 11.5). |
+| 4 | Gói thêm theo đề xuất | Chốt, số Nil tính lại ở 11.3. |
+| 5 | Chế độ nhẹ (10 tin mỗi ngày) | Chốt. |
+| 6 | Tăng tốc đầu kỳ +1.000 Nil, 30 ngày | Chốt. |
+| 7 | **Giá chưa bao gồm VAT; giai đoạn đầu bán dưới hình thức cá nhân**, đăng ký doanh nghiệp và mã số thuế sau khi có doanh thu | Chốt dữ kiện; **cần kiểm chứng trên Play Console** (11.2). |
+| 8 | Các điểm còn lại ở mục 8 | Đồng ý. |
+| mới | Dashboard thu chi lỗ lãi trên Admin; **giá mỏ neo do Owner cấu hình**, đổi cấu hình thì mọi công thức tự cập nhật | Thiết kế ở [NIL_ADMIN_PRICING_FINANCE_2026-12-05.vi.md](NIL_ADMIN_PRICING_FINANCE_2026-12-05.vi.md). |
+
+### 11.2 Thực nhận mỗi tháng theo từng kịch bản thuế (ƯỚC TÍNH, mã nil_ind.py)
+
+"Giá chưa bao gồm VAT" có hai cách hiểu, và **Google Play, không phải Nilaza, quyết định người mua nhìn thấy giá nào**. Phải mở Play Console, mục thuế cho Việt Nam, để xem giá đặt 99.000đ sẽ hiện cho khách là 99.000đ (đã gồm VAT) hay 108.900đ (VAT cộng thêm). Tôi chưa xác nhận được điều này (CHƯA BIẾT).
+
+| Thực nhận/tháng (đ) | **B. Cá nhân, giá đã gồm VAT** (bảo thủ nhất) | C. Cá nhân, VAT cộng thêm | A. Công ty, đã gồm VAT | D. Công ty, VAT cộng thêm |
+|---|---|---|---|---|
+| Premium tháng 99.000đ | **70.700** | 77.800 | 72.500 | 79.800 |
+| Premium năm 999.000đ (÷12) | 59.500 | 65.400 | 61.000 | 67.100 |
+| Premium năm 799.000đ (÷12) | 47.600 | 52.300 | 48.800 | 53.700 |
+| Gói cao 199.000đ | 142.200 | 156.400 | 145.800 | 160.400 |
+
+Cách tính cá nhân: Play giữ 2% trên phần doanh thu trước phí (≈ 1.800đ cho gói 99.000đ), nên tôi trừ thẳng vào thực nhận; khoản này sau đó có thể được khấu trừ vào thuế thu nhập cá nhân phải nộp, nhưng ở giai đoạn này coi là chi phí để an toàn (CHƯA BIẾT cách quyết toán).
+
+**Hệ quả:** chênh lệch giữa kịch bản thấp nhất (B) và cao nhất (D) chỉ khoảng 12%, nằm trong biên độ mà hệ số ×3 chịu được. **Đề xuất: cấu hình ban đầu theo kịch bản B**; khi Owner xác nhận kịch bản thật (Play Console và tư vấn thuế), Admin tự tính lại thực nhận; Owner chọn "giữ bể, lãi cao hơn" hoặc "tăng bể cho khách".
+
+### 11.3 Số khởi tạo trong cấu hình (tính theo kịch bản B, làm tròn xuống)
+
+| Hạng mục | Số khởi tạo | Cách ra |
+|---|---|---|
+| Premium tháng 99.000đ | **3.500 Nil**/tháng | 70.740 ÷ 20 = 3.537 |
+| Premium năm 999.000đ | **2.900 Nil**/tháng | 59.486 ÷ 20 = 2.974 |
+| Gói thêm 49.000đ / 99.000đ / 199.000đ | **1.550 / 3.200 / 6.450** Nil (hệ số ×3,3) | 35.013, 70.740, 142.195 ÷ 20 ÷ 1,1 |
+| Dùng thử | **750 Nil** | trần chi phí thật ≈ 5.000đ, không phụ thuộc thuế |
+| Tăng tốc đầu kỳ | **+1.000 Nil**, 30 ngày | như mục 10.8 |
+| Số Nil mỗi lượt (chat 24, làm rõ 27, hội đồng 57, sâu Sonnet 200, sâu Opus 680) | không đổi | phụ thuộc chi phí token, không phụ thuộc doanh thu |
+
+So với mục 10 (3.600 và 3.000), bể giảm 2,8% và 3,3%: người điển hình dùng ≈ 72% bể (trước đó 70%), người khám phá cần ≈ 1,66 lần bể. Kết luận mục 10.7 không đổi.
+
+**Quan trọng:** đây là các *giá trị khởi tạo*. Theo yêu cầu của Owner, mọi con số trong bảng trên là **kết quả tính tự động** từ cấu hình trong Admin (mỏ neo, hệ số, phí nền tảng, chế độ thuế); Owner không gõ tay số Nil của gói.
+
+### 11.4 Tên model dành cho người dùng (Nilaza đặt, không theo nhà cung cấp)
+
+- Người dùng chỉ thấy **hạng** do Nilaza đặt tên, chẳng hạn *Tiêu chuẩn* (mặc định), *Chuyên sâu* (khi bấm "phân tích sâu hơn"), và *Chế độ nhẹ*. Không bao giờ hiện chữ Claude, Opus, Sonnet, DeepSeek, hay tên nhà cung cấp.
+- Admin giữ ánh xạ **hạng → model thật** (có bản nháp, phiên bản, nhật ký). Đổi model sau mỗi lần Owner thử nghiệm **không đổi tên hạng mà người dùng đã quen**; chỉ đổi bảng Nil mỗi lượt của hạng đó, áp từ chu kỳ mới (mục 10.10).
+- Tên đề xuất để Owner chọn khi duyệt thiết kế (ví dụ): *Nilaza Tỏ* (tiêu chuẩn), *Nilaza Thấu* (chuyên sâu), *Nilaza Nhẹ* (chế độ nhẹ). Tên cuối cùng do Owner chọn, lưu ở Admin, có tiếng Việt và tiếng Anh.
+- Hạng "Chuyên sâu" hiện ra như một lựa chọn **sau** khi người dùng đã nhận câu trả lời ("Muốn nhìn sâu hơn?"), kèm mức "tốn nhiều năng lượng hơn" bằng chữ, không hiện số Nil (đúng quy tắc 10.9). Đây là phần thiết kế giao diện, đi qua cổng thiết kế.
+
+### 11.5 Premium Plus "sắp ra mắt", không hiện giá
+
+- **Làm được và nên làm:** thẻ thứ hai ở màn chọn gói, ghi "Premium Plus — sắp ra mắt", mô tả quyền lợi hướng tới (nhiều năng lượng hơn mỗi tháng, ưu tiên phân tích chuyên sâu), **không giá, không đồng hồ đếm ngược, không nút mua**.
+- Tùy chọn "Báo cho tôi khi có": chỉ thêm nếu Owner muốn đo nhu cầu; đây là thu thập dữ liệu (email hoặc cờ quan tâm) nên cần quyết riêng và phải có đồng ý rõ.
+- Nội bộ vẫn tính sẵn giá tham chiếu Plus 199.000đ ≈ **6.900 Nil**/tháng (kịch bản B) trong Admin để Owner thấy biên lãi; người dùng không thấy.
+- **Điều kiện mở Plus:** Admin dashboard hiện chỉ số "tỉ lệ người trả tiền hết bể trong 20 ngày đầu" (ngưỡng ban đầu 15%, Owner chỉnh) và "gói thêm bán ra"; khi vượt ngưỡng thì Admin báo "nên mở Plus".
+- Cần Play Console thêm sản phẩm khi mở thật: việc riêng, Owner duyệt riêng.
+
+### 11.6 Đã kiểm chứng / chưa kiểm chứng (bổ sung mục 11)
+
+**Đã kiểm chứng:** các phép tính ở 11.2 và 11.3 chạy bằng mã, khớp mục 10 khi chọn kịch bản công ty, giá đã gồm VAT (72.540đ, 3.627 Nil).
+
+**Chưa kiểm chứng:** giá hiển thị cho khách ở Việt Nam đã gồm hay chưa gồm VAT (phải xem Play Console); cách Play khấu trừ 2% cho cá nhân và cách quyết toán thuế thu nhập cá nhân; Owner có cần mã số thuế cá nhân trước khi Play trả tiền (trang Play nói cần mã số thuế Việt Nam); tên hạng model Owner chưa chọn; không có số đo chi phí AI thật.

@@ -273,6 +273,24 @@
       "approvedOn": "2026-12-03",
       "approvalNote": "Owner 03/12/2026 trong phiên: \"Duyệt thiết kế.\" sau khi trả lời 12 câu hỏi (An toàn chọn phương án B, giá lấy từ màn Premium, giữ nút lên đầu trang không che nội dung, hình minh họa vẽ bằng code, câu chỉ đường trạng thái 11 theo đề xuất). Canvas phiên bản 1796285922-7ce6.",
       "featurePlans": ["docs/feature-plans/web1-2026-12-03.json"]
+    },
+    {
+      "id": "nil-pricing-2026-12-05",
+      "title": "Giá Premium, Nil và Thu chi (nháp 05/12): màn Premium trong app, «Muốn nhìn sâu hơn?», Admin «Giá và Nil» (mỏ neo do Owner chỉnh) và Admin «Thu chi» (trang mới trên canvas Tarot & Chiêm tinh)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-nil-pricing-2026-12-05",
+      "screens": [
+        "Ghi chú: quyết định Owner 05/12, ba núm điều chỉnh, câu hỏi còn lại, chưa kiểm chứng (board nilp-Notes)",
+        "Màn Premium: chọn gói tháng/năm, thanh năng lượng, gói thêm, chế độ nhẹ, Plus «Sắp ra mắt» không giá, lỗi Google Play, mất mạng/khách, bản sáng, chữ 150% (board nilp-Premium)",
+        "«Muốn nhìn sâu hơn?»: nút phụ, tờ xác nhận, đang nhìn sâu hơn, kết quả chèn dưới, lỗi, Free cần Premium, hết năng lượng, bản sáng, chữ 150% (board nilp-Deep)",
+        "Admin «Giá và Nil»: mỏ neo, hệ số lãi, tỷ giá, kịch bản thuế, chế độ giữ trải nghiệm/giữ số Nil, bể gói, giá mỗi việc, xem trước trước-sau, chốt chặn, xuất bản, hoàn tác (board nilp-Admin-Price)",
+        "Admin «Thu chi»: lãi lỗ theo hoạt động, nhãn nguồn số liệu, cảnh báo, ba giai đoạn giao hàng, dữ liệu mẫu (board nilp-Admin-Finance)"
+      ],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Drawn 05/12/2026 after the Owner answered section 10.11 of docs/NIL_MODEL_PRICING_2026-12-05.vi.md and asked for a performance dashboard and an Owner-editable anchor price in Admin; revised the same day after the synthetic customer panel and designer debate (docs/customer-reviews/nil-pricing-admin-2026-12-05.md), canvas version 1796443450-c9b2. NOT approved for code. All copy and numbers are sample text, not content-reviewed; the finance board uses mock data; the panel is a synthetic hypothesis, not real-user research. Open Owner questions: Nilaza tier names (Tỏ/Thấu/Nhẹ), the notify button for Premium Plus, Free rules (can Free chat with the guide, what happens when Free runs out), pack validity after Premium is cancelled, annual-plan refresh cadence, VAT inclusion shown by Google Play, whether the deep read may use chart and journal, Admin screen positions, thresholds x2.5/x2/15%, default tax scenario, ledger-unit storage.",
+      "featurePlans": [
+        "docs/feature-plans/nil-model-pricing-2026-12-05.json"
+      ]
     }
   ]
 }
