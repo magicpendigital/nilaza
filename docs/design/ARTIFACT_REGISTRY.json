@@ -273,6 +273,25 @@
       "approvedOn": "2026-12-03",
       "approvalNote": "Owner 03/12/2026 trong phiên: \"Duyệt thiết kế.\" sau khi trả lời 12 câu hỏi (An toàn chọn phương án B, giá lấy từ màn Premium, giữ nút lên đầu trang không che nội dung, hình minh họa vẽ bằng code, câu chỉ đường trạng thái 11 theo đề xuất). Canvas phiên bản 1796285922-7ce6.",
       "featurePlans": ["docs/feature-plans/web1-2026-12-03.json"]
+    },
+    {
+      "id": "theme-switch-2026-12-05",
+      "title": "Nút chuyển giao diện Sáng / Tối / Theo hệ thống cho website và ứng dụng, kèm bảng độ tương phản chữ trước/sau (nháp 05/12; trang trên canvas Tarot & Chiêm tinh)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-theme-switch-2026-12-05",
+      "screens": [
+        "Ghi chú: quy tắc website và ứng dụng, phạm vi theo giai đoạn, câu hỏi Owner, phần chưa kiểm chứng (board theme-sw-Notes)",
+        "Website 1440: nút Giao diện ở thanh trên và dải ba nút ở chân trang, tối và sáng, tiếng Việt và tiếng Anh, ba trạng thái, tiêu điểm bàn phím, khi tắt JavaScript (board theme-sw-Web-Desktop)",
+        "Website 390: dải ba nút trong menu và ở chân trang, tối và sáng, form và khối teal, chữ 150% (board theme-sw-Web-Mobile)",
+        "Ứng dụng: Tôi → Giao diện, ba lựa chọn, tối và sáng, 360 và 412, chữ 150% (board theme-sw-App-Settings)",
+        "Ứng dụng: Hôm nay, kết quả Tarot, Trò chuyện, Nhật ký, Tôi ở giao diện tối và sáng, bố cục giản lược để xem màu (board theme-sw-App-Screens)",
+        "Độ tương phản trước/sau: các cặp chữ và nền chưa đạt và giá trị đề xuất, số tính bằng công thức (board theme-sw-Contrast)"
+      ],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Drawn 05/12/2026 (canvas version 1796439329-7bc4) for the Owner request of 05/12/2026: a light / dark / system switch on web and app and fixing low-contrast text. NOT approved for code: the customer panel has not run and the Owner has not reviewed it. Open Owner questions are on board theme-sw-Notes (default when unset, app scope by phase, three new brand colour variants #E6CC96, #75531C, #8F4653, lighter secondary text, stronger control borders, header button label, Admin). Contrast ratios are computed by the WCAG formula from token values, not measured on a screen; app screens are simplified layouts for colour review only; sample copy is not content-reviewed. UX analysis: docs/design/ux-analysis/theme-switch-2026-12-05.md.",
+      "featurePlans": [
+        "docs/feature-plans/theme-switch-design-2026-12-05.json"
+      ]
     }
   ]
 }

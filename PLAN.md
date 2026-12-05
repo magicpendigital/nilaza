@@ -283,6 +283,8 @@ Mục tiêu Owner nêu 29/11: chạy thật, ổn định cho 10.000 người d�
 
 **Đang chờ Owner:** giá một lá làm rõ sau khi đo chi phí thật; phần mặc định khi mở từ khối Lá làm rõ (đề xuất: phần cuối đã đọc, chưa có thì phần 4); duyệt bảng và chữ khung an toàn lá nặng; quy mô hạn mức Nil; công cụ đối chiếu văn bản (chưa chạy).
 
+**Nút chuyển giao diện Sáng / Tối / Theo hệ thống (05/12, thiết kế nút chuyển giao diện, chờ panel và Owner duyệt):** theo yêu cầu Owner 05/12 đã có bản nháp cho website và ứng dụng cùng bảng độ tương phản trước/sau (23 cặp chữ–nền chưa đạt và giá trị đề xuất; số tính bằng công thức, chưa đo trên màn hình): trang canvas `theme-switch-2026-12-05` (bản 1796439329-7bc4, sáu bảng `theme-sw-*`), phân tích ở `docs/design/ux-analysis/theme-switch-2026-12-05.md`, hồ sơ `docs/feature-plans/theme-switch-design-2026-12-05.json`. Chưa có mã, chưa chạy nhóm khách hàng giả định, chưa được duyệt; Owner cần quyết: mặc định khi chưa chọn, phạm vi ứng dụng theo giai đoạn, các biến thể màu mới.
+
 ## 14. Dọn hậu WEB1, kiểm tra vận hành, theme sáng website (03/12/2026)
 
 **Kiểm tra chỉ đọc (03/12, tác nhân kiểm tra; không sửa gì, không đọc giá trị bí mật):**
