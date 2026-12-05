@@ -195,6 +195,7 @@ EXPO_PUBLIC_BILLING_TEST=true
 - `EXPO_PUBLIC_BILLING_TEST=true` shows the purchase screen while `premiumOnSale` is still `false`, for internal/closed testing with license testers only. Leave it unset for production builds.
 - Purchases need an EAS development or store build installed from Google Play (internal testing track). Expo Go, web and iOS show "purchases not available".
 - The app never decides Premium on its own for server features: Astrology AI still checks the `subscriptions` row written by the webhook.
+- The `play-internal` profile reads the EAS environment `preview`, so set `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` there. Before a build that must have billing, run `npm run mobile:release:config:check -- --billing` (add `--production` for a store build: it also rejects `EXPO_PUBLIC_BILLING_TEST=true`). It names the variable but never prints a value, and cannot see variables that live only in the EAS cloud. Dashboard steps: [REVENUECAT_CONNECT_2026-12-05.vi.md](release/REVENUECAT_CONNECT_2026-12-05.vi.md).
 
 Do not put OpenAI, astrology provider, Supabase service role, or other secret keys in Expo public environment variables.
 

@@ -1,0 +1,184 @@
+{
+ "schemaVersion": 1,
+ "taskId": "revenuecat-connect-2026-12-05",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane B release: repo-side configuration to connect RevenueCat (Google Play) to the app and to the revenuecat-webhook Edge Function, after the Owner registered a RevenueCat account.",
+ "goal": "Give the Owner one Vietnamese, step-by-step connection guide (dashboard steps checked against current RevenueCat and Google documentation) and make the repo catch a misconfigured billing build early: one place for entitlement, package and product ids in the app, and a release-config check that reports a missing or wrong RevenueCat key when a billing build is requested. No UI change, no premiumOnSale change, no backend contract change.",
+ "successCriteria": [
+  "docs/release/REVENUECAT_CONNECT_2026-12-05.vi.md states what exists and what is missing, the ordered small lots, each Owner dashboard step with its source URL and access date, the dependencies, the risks and the items needing separate Owner approval; anything not confirmed in official documentation is marked \"chưa xác nhận\".",
+  "The entitlement id, package ids and Google Play product ids live in one app module (billingCatalog.ts); billingClient.ts and premiumEntitlement.ts use it; a test pins them to the server entitlement id and to the Owner-stated Play ids.",
+  "npm run mobile:release:config:check also checks eas.json (play-internal is an app-bundle store profile) and the BILLING permission, and with --billing (or NILAZA_REQUIRE_BILLING_ENV=1) fails with a clear message when EXPO_PUBLIC_REVENUECAT_ANDROID_KEY is missing, is not a goog_ public key, or when a secret-looking value sits in an EXPO_PUBLIC_* variable; it never prints a key value.",
+  "Mobile tsc, mobile Jest, the new script tests, validate:governance and feature preflight pass; premiumOnSale stays false and no screen changes."
+ ],
+ "writeScope": [
+  "docs/release/REVENUECAT_CONNECT_2026-12-05.vi.md",
+  "docs/MOBILE_EAS_TESTING.md",
+  "apps/mobile/src/features/billing/billingCatalog.ts",
+  "apps/mobile/src/features/billing/billingClient.ts",
+  "apps/mobile/src/features/billing/premiumEntitlement.ts",
+  "apps/mobile/src/features/billing/__tests__/billingCatalog.test.ts",
+  "scripts/mobile-billing-config.mjs",
+  "scripts/mobile-billing-config.test.mjs",
+  "scripts/validate-mobile-release-config.mjs",
+  "package.json",
+  ".github/workflows/mobile-quality.yml",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Every screen and .tsx file (design gate: no UI code without an Owner-approved prototype); PaywallPanel and the PR 52 paywall polish stay out.",
+  "packages/agent-config/account-tier-policy.json (premiumOnSale stays false, mode stays all_premium).",
+  "supabase/ (Edge Function code, migrations, config.toml): no SQL, no deploy, no secret.",
+  "RevenueCat, Google Play Console, Google Cloud, Supabase and EAS dashboards: the Owner does those steps; the agent never logs in or reads .env or key values.",
+  "Branch claude/revenuecat-paywall-polish (PR 52, 173 commits behind): read only, not merged."
+ ],
+ "impact": {
+  "entryPoint": "Owner guide in docs/release; npm run mobile:release:config:check (CI and local); billingClient.ts constants. No screen.",
+  "dataWrite": "None. No database, no store and no dashboard write.",
+  "backendContract": "None. revenuecat-webhook, nilaza_apply_revenuecat_event, account-delete and the shared secret names stay exactly as deployed.",
+  "adminVisibility": "Not shown in Admin; no Admin field involved.",
+  "privacySafety": "No new data collected. The check never prints a key; the guide tells the Owner to paste the Google service-account JSON and the secrets personally and delete local copies.",
+  "observability": "The release-config check fails with named causes; the guide lists where to see webhook deliveries (RevenueCat webhook event table) and Supabase function logs.",
+  "rollback": "Revert the commit. The check only runs in release builds when asked (--billing) and as static eas.json/app.json checks otherwise.",
+  "surfacesUntouched": "All UI, Edge Functions, SQL, Admin, web, AI prompts, Play Console and RevenueCat settings."
+ },
+ "canonicalContracts": [
+  "supabase/functions/_shared/premium-entitlement.ts",
+  "supabase/functions/revenuecat-webhook/handler.ts",
+  "apps/mobile/eas.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "supabase/functions/revenuecat-webhook/handler.ts",
+   "sha256": "c4889f196e10bb4029f0e8f0e8c74fb9de487642de39fdf2f0f0b7e0a66e7529",
+   "reason": "Read to document which events and entitlement id the webhook accepts and which responses RevenueCat retries."
+  },
+  {
+   "path": "supabase/functions/_shared/premium-entitlement.ts",
+   "sha256": "6ce20a6a7ec4cd881bbc90c93390d435dd9c4b3ebf2c07932b2ff74e0a62530e",
+   "reason": "Server entitlement id that the app constant must equal."
+  },
+  {
+   "path": "apps/mobile/src/runtimeConfig.ts",
+   "sha256": "68d2e5545eef6c9cb38ad382292cba7402119d5b1a14c99d50c81e0be87dfd3a",
+   "reason": "Names and handling of EXPO_PUBLIC_REVENUECAT_* and EXPO_PUBLIC_BILLING_TEST."
+  },
+  {
+   "path": "apps/mobile/eas.json",
+   "sha256": "2b4825d650bcafbb9605c04513777cc5f63af0fad583628f6fe7233fe121647b",
+   "reason": "play-internal profile (store, app-bundle, environment preview) that the config check pins."
+  },
+  {
+   "path": "docs/release/PLAY_DATA_SAFETY_BILLING_2026-11-16.vi.md",
+   "sha256": "5c7282c586fd5457a3051dc10f63d29d88a8fea70759796abc0e7033bcc0cb28",
+   "reason": "Existing Data safety and account-deletion notes the guide links to rather than repeats."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record written before any edit; impact map, validation commands and Owner-only steps listed; PLAN.md updated with one short paragraph."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "No screen or .tsx file changes; the gate applies only when a UI lot (paywall, Premium entry points) starts."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": true,
+  "evidence": "RevenueCat and Google Play dashboards and permission names change; each step in the guide was read on 05/12/2026 from the official RevenueCat and Google Play pages listed in externalSourceReview, and unconfirmed points are marked \"chưa xác nhận\"."
+ },
+ "externalSourceReview": [
+  {
+   "url": "https://www.revenuecat.com/docs/service-credentials/creating-play-service-credentials",
+   "reason": "Google Cloud APIs, service account roles, the four Play Console permissions, JSON upload, up to 36 hours before credentials work.",
+   "checkedAt": "2026-12-05"
+  },
+  {
+   "url": "https://www.revenuecat.com/docs/getting-started/entitlements/android-products",
+   "reason": "Google Play product identifier format <subscription_id>:<base-plan-id>.",
+   "checkedAt": "2026-12-05"
+  },
+  {
+   "url": "https://www.revenuecat.com/docs/integrations/webhooks",
+   "reason": "Where to add the webhook, authorization header value, environment filter, retries (5 times) and the 200 requirement.",
+   "checkedAt": "2026-12-05"
+  },
+  {
+   "url": "https://www.revenuecat.com/docs/test-and-launch/sandbox/google-play-store",
+   "reason": "License testing, closed-track opt-in and sandbox renewal times.",
+   "checkedAt": "2026-12-05"
+  },
+  {
+   "url": "https://developer.android.com/google/play/billing/test",
+   "reason": "License testers, test payment methods, renewal periods and spend limits for unpublished apps (Google, primary source).",
+   "checkedAt": "2026-12-05"
+  }
+ ],
+ "securityReview": {
+  "authzRls": "Not applicable; no database or policy change.",
+  "sensitiveData": "No personal data. The guide handles the Google service-account JSON and secret API keys only as things the Owner pastes personally; the agent is never shown them.",
+  "secretsLogging": "No secret read or set. The config check reads only whether EXPO_PUBLIC_REVENUECAT_ANDROID_KEY is present and its prefix, and never prints a value.",
+  "externalInput": "The new script reads environment variables and local JSON files only.",
+  "dependencies": "No package added or upgraded.",
+  "migrationRelease": "No migration, deploy, store change or release; Play base plans are activated by the Owner only after a billing build is verified.",
+  "stopCondition": "Stop if the lot needs UI code, a backend contract change, an SQL run, a deploy or a secret.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   ".github/workflows/mobile-quality.yml",
+   "PLAN.md",
+   "apps/mobile/src/features/billing/__tests__/billingCatalog.test.ts",
+   "apps/mobile/src/features/billing/billingCatalog.ts",
+   "apps/mobile/src/features/billing/billingClient.ts",
+   "apps/mobile/src/features/billing/premiumEntitlement.ts",
+   "docs/MOBILE_EAS_TESTING.md",
+   "docs/release/REVENUECAT_CONNECT_2026-12-05.vi.md",
+   "package.json",
+   "scripts/mobile-billing-config.mjs",
+   "scripts/mobile-billing-config.test.mjs",
+   "scripts/validate-mobile-release-config.mjs"
+  ],
+  "note": "Edited in the short-lived worktree after the record was first written (the record came before any code edit); the record was then updated and preflight run."
+ },
+ "validationCommands": [
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "node --test scripts/mobile-billing-config.test.mjs",
+  "npm run mobile:release:config:check",
+  "npm run validate:governance",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Mở docs/release/REVENUECAT_CONNECT_2026-12-05.vi.md và làm theo phần B từng bước trên bảng điều khiển; chạy npm run mobile:release:config:check -- --billing trên máy đã đặt khóa để thấy báo thiếu hoặc đúng khóa, không in giá trị khóa.",
+ "residualRisk": "No dashboard step was run, so nothing was verified end to end: the guide is read from documentation, not rehearsed. A few UI labels (webhook header field, API keys menu) are not named in the documentation and are marked unconfirmed. Real purchase, webhook delivery into the subscriptions row, restore and refund are untested until a billing AAB exists.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "Branch claude/revenuecat-connect-2026-12-05, not opened as a PR and not merged; waits for Owner approval. PR 52 was read only.",
+ "designReview": {
+  "exempt": true,
+  "exemptReason": "No UI source is in writeScope: only .ts constants, a Node script, CI config and Markdown; layout and flow are unchanged."
+ }
+}

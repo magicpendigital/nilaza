@@ -65,6 +65,7 @@
     "supabase:migration-ledger:check": "node scripts/check-supabase-migration-ledger.mjs",
     "mobile:release:manifest": "node scripts/generate-mobile-release-manifest.mjs",
     "mobile:release:config:check": "node scripts/validate-mobile-release-config.mjs",
+    "mobile:billing:config:test": "node --test scripts/mobile-billing-config.test.mjs",
     "e2e:ai-council:staging": "node scripts/e2e-ai-council-staging.mjs",
     "supabase:check": "node scripts/check-supabase-readiness.mjs",
     "supabase:seed:generate": "node scripts/generate-supabase-seed.mjs",

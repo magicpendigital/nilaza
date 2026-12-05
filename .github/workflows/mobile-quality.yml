@@ -14,6 +14,7 @@ on:
       - "scripts/validate-data.mjs"
       - "scripts/validate-agent-governance.mjs"
       - "scripts/validate-mobile-release-config.mjs"
+      - "scripts/mobile-billing-config*.mjs"
       - "supabase/functions/_shared/council-contract.ts"
       - "package.json"
       - "package-lock.json"
@@ -33,6 +34,7 @@ on:
       - "scripts/validate-data.mjs"
       - "scripts/validate-agent-governance.mjs"
       - "scripts/validate-mobile-release-config.mjs"
+      - "scripts/mobile-billing-config*.mjs"
       - "supabase/functions/_shared/council-contract.ts"
       - "package.json"
       - "package-lock.json"
@@ -79,6 +81,7 @@ jobs:
           npm run validate:governance
           npm run supabase:migration-ledger:check
           npm run mobile:release:config:check
+          npm run mobile:billing:config:test
 
       - name: Export the Metro web bundle
         working-directory: apps/mobile

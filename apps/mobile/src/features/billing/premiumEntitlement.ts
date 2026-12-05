@@ -1,8 +1,10 @@
 // Client mirror of supabase/functions/_shared/premium-entitlement.ts. Keep the two rules identical:
 // the server stays the authority (Astrology AI checks again), the app only decides what to show.
 
+import { BILLING_PREMIUM_ENTITLEMENT } from "./billingCatalog";
+
 /** One paid entitlement for all of Premium; older rows may still carry the Astrology-only one. */
-export const PREMIUM_ENTITLEMENT = "premium";
+export const PREMIUM_ENTITLEMENT = BILLING_PREMIUM_ENTITLEMENT;
 export const LEGACY_PREMIUM_ENTITLEMENTS = ["premium_astrology_ai"] as const;
 export const PREMIUM_ENTITLEMENTS: readonly string[] = [PREMIUM_ENTITLEMENT, ...LEGACY_PREMIUM_ENTITLEMENTS];
 

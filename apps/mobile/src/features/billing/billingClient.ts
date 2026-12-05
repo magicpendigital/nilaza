@@ -1,9 +1,11 @@
 import { Platform } from "react-native";
 import { billingPublicKeyForPlatform } from "../../runtimeConfig";
+import { BILLING_PACKAGE_IDS, BILLING_PACKAGE_TYPES, BILLING_PREMIUM_ENTITLEMENT } from "./billingCatalog";
 import { loadPurchasesModule } from "./purchasesModule";
 
-/** Entitlement identifier configured in the store dashboard (one Premium for everything). */
-export const BILLING_PREMIUM_ENTITLEMENT = "premium";
+// Entitlement id, package ids and Play product ids live in billingCatalog.ts (one source). Kept exported
+// here because other modules and tests import it from the client.
+export { BILLING_PREMIUM_ENTITLEMENT };
 
 // Minimal structural view of the billing SDK (react-native-purchases 10.x). Only what Nilaza uses,
 // so tests can inject a fake and the web bundle never needs the SDK.
@@ -135,8 +137,8 @@ function toPackage(plan: BillingPlan, pkg: SdkPackage | null | undefined): Billi
 function findPackage(offering: SdkOffering, plan: BillingPlan): SdkPackage | null {
   const direct = plan === "monthly" ? offering.monthly : offering.annual;
   if (direct) return direct;
-  const type = plan === "monthly" ? "MONTHLY" : "ANNUAL";
-  const id = plan === "monthly" ? "$rc_monthly" : "$rc_annual";
+  const type = BILLING_PACKAGE_TYPES[plan];
+  const id = BILLING_PACKAGE_IDS[plan];
   return offering.availablePackages?.find((item) => item.packageType === type || item.identifier === id) ?? null;
 }
 
