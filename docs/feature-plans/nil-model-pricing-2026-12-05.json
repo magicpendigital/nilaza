@@ -152,10 +152,10 @@
     "productionRelease": false,
     "databaseRead": "None."
   },
-  "note": "Owner 05/12/2026 asked for this analysis and the re-ordered plan, and to review before implementation continues. Local commit only; merge and push need a separate approval after the review. Round 2 (same day): Owner answered seven points; prototype redrawn (canvas 1796464456-3b07), customer panel re-run on the changed flows and the wording adjusted; docs only, still no app code, SQL, deploy or setting. Design approval by the Owner is pending, so no UI code is allowed yet.",
+  "note": "Owner 05/12/2026 asked for this analysis and the re-ordered plan, and to review before implementation continues. Local commit only; merge and push need a separate approval after the review. Round 2 (same day): Owner answered seven points; prototype redrawn (canvas 1796464456-3b07), customer panel re-run on the changed flows and the wording adjusted; docs only, still no app code, SQL, deploy or setting. Round 3 (same day): the Owner approved the design (\"Duyệt thiết kế.\", canvas 1796465706-80d6) and answered the seven open points (Premium guides set in Admin, Free F3, judging agent on Gemini Decision 1, monthly plan as main card, refund line removed, packs as proposed, Plus line kept); prototype, registry (owner-approved), screen contracts and docs updated. Still docs only: no app code, SQL, deploy or setting. The Admin screen to choose Premium guides is not drawn yet, so UI code for it stays blocked; the Gemini Decision provider needs a separate privacy and Play data-safety review.",
   "designReview": {
     "exempt": true,
-    "exemptReason": "Documentation and a draft prototype only: no app or Admin UI code is written in this task. The prototype page nil-pricing-2026-12-05 stays draft in the design registry until the Owner approves it; a later implementation record must carry an owner-approved designReview."
+    "exemptReason": "Documentation and a draft prototype only: no app or Admin UI code is written in this task. The prototype page nil-pricing-2026-12-05 is owner-approved in the design registry since 05/12/2026 but this task still writes no UI code; a later implementation record must carry an owner-approved designReview with that approval reference."
   },
   "customerReview": {
     "personas": [

@@ -390,7 +390,7 @@ So với mục 10 (3.600 và 3.000), bể giảm 2,8% và 3,3%: người điển
 ### 12.2 Agent chấm «có nên hiện nhìn sâu hơn không» (đề xuất, cần Owner duyệt từng điểm nhạy)
 
 - **Việc làm:** sau mỗi câu trả lời của Người dẫn, một lượt chấm rất ngắn trả về `{hiện: có/không, lý do: mã}`; không sinh chữ cho người dùng. Chạy trên máy chủ, cùng hàm đang trả câu trả lời.
-- **Dùng mô hình nào:** Owner nêu «Typesafe AI Jev», «OpenAI Decision», «Gemini decision»; **tôi không tìm thấy tên sản phẩm nào khớp** (CHƯA BIẾT). Đề xuất: một **mô hình nhỏ cấu hình ở Admin như mọi tuyến model khác**, ưu tiên cùng nhà cung cấp đang chạy chat để không thêm bên nhận dữ liệu. Thêm nhà cung cấp mới nghĩa là gửi câu hỏi của người dùng cho bên thứ ba: cần Owner duyệt riêng, cập nhật chính sách riêng tư, khai báo dữ liệu trên Google Play và công tắc đồng ý.
+- **Dùng mô hình nào:** Owner nêu «Typesafe AI Jev», «OpenAI Decision», «Gemini decision»; **lời trước đây của tôi là «không tìm thấy tên sản phẩm nào khớp» đã sai và được sửa ở mục 12.6**: Owner chọn Gemini Decision 1 (05/12). Mô hình này vẫn là nhà cung cấp mới đối với hệ thống chat hiện tại: gửi câu hỏi và câu trả lời của người dùng cho Google nghĩa là cần Owner duyệt riêng, cập nhật chính sách riêng tư, khai báo dữ liệu trên Google Play và công tắc đồng ý.
 - **Chi phí:** một lượt chấm ≈ vài đồng (CHƯA ĐO; ước lượng khoảng 1.500 token vào, 50 token ra trên mô hình nhỏ). Nilaza chịu, tính vào chi phí thật của lượt chat (đã nằm trong hệ số ×3), **không trừ Nil người dùng**.
 - **Lớp bảo vệ bắt buộc:** không bao giờ hiện khi có tín hiệu khủng hoảng (chỉ 115); giới hạn tần suất (ví dụ tối đa 1 lần hiện mỗi 5 câu trả lời và 1 lần mỗi phiên hội thoại, Admin chỉnh); tín hiệu từ người dùng (hỏi lại cùng một ý, bấm «chưa đúng») cũng có thể bật; nếu Agent chấm lỗi hoặc quá thời gian thì **mặc định không hiện**. **Thêm sau hội đồng khách hàng vòng 2 (giả thuyết, chưa đo):** không hiện khi câu hỏi mang tín hiệu cảm xúc nặng nhưng chưa tới mức khủng hoảng (người kể lể lúc đang yếu dễ đọc thẻ như «câu trả lời chưa đủ»); trên tài khoản Free thẻ phải ghi rõ «Premium»; lời mời nhắc đúng một từ trong câu hỏi thay vì một câu chung.
 - **Đo:** Admin hiện tỉ lệ hiện, tỉ lệ bấm, tỉ lệ mua sau khi bấm, và cho chạy thử A/B ngưỡng. **Giả thuyết chưa kiểm chứng:** mô hình tự chấm câu trả lời của chính hệ thống có đáng tin không; cần mẻ thử có người đọc.
@@ -416,7 +416,7 @@ Một sổ cái, ba ngăn, mỗi giao dịch ghi rõ ngăn bị trừ:
 
 Thứ tự trừ cho một tính năng Premium: ngăn Premium → ngăn gói thêm. Sau khi hủy Premium: tính năng Premium chỉ trừ ngăn gói thêm; hết gói thêm thì hiện CTA Premium nhẹ nhàng. Tính năng Free luôn trừ ngăn Free; hết thì chế độ nhẹ (trần thấp). **Không cần khóa tính năng Free**, nên không phải dùng phương án đơn giản hóa Owner nêu. Gói thêm **hết hạn sau bao lâu** (đề xuất 12 tháng, Play có thể có quy định) là điểm còn mở.
 
-### 12.5 Câu hỏi còn mở sau vòng hai
+### 12.5 Câu hỏi còn mở sau vòng hai (đã được Owner trả lời ở mục 12.6)
 1. Những Người dẫn nào là Premium (bị khóa với Free)? Danh sách này cần cho prototype.
 2. Chọn F1, F2 hay F3 cho chat Free và trần chế độ nhẹ của Free (12.3).
 3. Duyệt mô hình và nhà cung cấp cho Agent chấm (12.2); gói thêm hết hạn sau bao lâu (12.4).
@@ -427,4 +427,33 @@ Thứ tự trừ cho một tính năng Premium: ngăn Premium → ngăn gói th�
 8. Premium Plus «Sắp ra mắt» có ẩn với người đang trả Premium không (một người dùng giả định thấy như gói mình trả là hạng dưới)?
 9. Gói thêm: giữ «một ít, kha khá, nhiều nhất» hay quy ra một câu so với một tháng Premium (hai người dùng giả định không so được giá trị)?
 
-**Chưa kiểm chứng (bổ sung):** mọi số ở 12.3 là ƯỚC TÍNH; chưa có tên sản phẩm nào của Owner ở 12.2 khớp thật; chưa đo chi phí Agent chấm; prototype vòng 2 (canvas `1796464456-3b07`) đã có Người dẫn Premium bị khóa, nhãn «Nhẹ» và thẻ có điều kiện, đã qua hội đồng khách hàng vòng 2 (giả định, xem `docs/customer-reviews/nil-pricing-admin-2026-12-05.md`); Owner chưa duyệt thiết kế.
+### 12.6 Owner trả lời và duyệt thiết kế (05/12/2026, cuối)
+
+Câu nguyên văn của Owner: «Duyệt thiết kế.», kèm bảy câu trả lời theo thứ tự các câu hỏi trong báo cáo vòng hai (không trùng số với 12.5, nên ghi theo nội dung).
+
+| # | Quyết định | Cách đã làm trong thiết kế |
+|---|---|---|
+| 1 | Người dẫn Premium do admin cấu hình trong trang admin. | Cần thêm một chỗ chọn «Người dẫn nào là Premium» ở Admin (mở rộng màn Miễn phí và Premium theo tính năng). **Chưa vẽ**; phải có bản vẽ và Owner duyệt trước khi code (cổng thiết kế). |
+| 2 | Free hết năng lượng theo F3; trần Nhẹ 3 tin mỗi ngày. | Giữ như đề xuất 12.3; mọi số vẫn là ƯỚC TÍNH, Admin chỉnh. |
+| 3 | Agent chấm theo mô hình ra quyết định, dùng Gemini Decision. | Xem bên dưới. |
+| 4 | Trình bày gói theo đề xuất. | Gói tháng là thẻ chính; gói năm nằm dưới nhãn «Hoặc trả theo năm», viền nhạt hơn. (Tôi hiểu câu 4 theo cách này; nếu Owner muốn khác, nói lại.) |
+| 5 | Bỏ dòng chữ Hoàn tiền. | Đã bỏ khỏi màn mua; chỉ còn «Google Play hiển thị số cuối cùng, kể cả thuế nếu có». |
+| 6 | Gói thêm theo đề xuất. | Giữ «một ít, kha khá, nhiều nhất», không quy ra «khoảng N lần». |
+| 7 | Không ẩn dòng «Premium Plus sắp ra mắt» với người đang trả. | Giữ nguyên. |
+| — | Hạn gói thêm: Owner chưa trả lời. | Dùng mặc định đề xuất **12 tháng**; hỏi lại khi làm hàm ví (N2). |
+
+**Gemini Decision 1 (đã kiểm tài liệu aistudio.google.com ngày 05/12/2026 qua tác nhân đọc trang; chưa gọi thử):**
+- Mã mô hình `gemini-decision-1`. Trả **xác suất đã hiệu chỉnh**, không sinh chữ: câu hỏi kiểu có/không cho xác suất 0,01 đến 0,99 kèm độ tin cậy, kiểu chọn cho xác suất từng lựa chọn, kiểu điểm. Một yêu cầu gửi 1 đến 1.000 câu hỏi.
+- Giá niêm yết ở gói trả phí 0,10 USD mỗi triệu token vào (một phần số liệu giá lấy từ bản tóm tắt thứ hai, cần xem lại trên trang giá). Chi phí mỗi lượt chấm rất nhỏ (CHƯA ĐO).
+- **Gói miễn phí của Google dùng dữ liệu để cải thiện sản phẩm; gói trả phí thì không.** Vì vậy chỉ được dùng gói trả phí.
+- Không có lưu đệm ngữ cảnh, không có chạy theo lô. Giới hạn: gói miễn phí 200 yêu cầu/phút; gói trả phí bậc 1 là 1.500 yêu cầu/phút.
+- **Tài liệu không nói rõ khu vực xử lý, thời gian lưu dữ liệu, và nhãn bản thử hay bản chính thức** (CHƯA BIẾT).
+
+Hệ quả thiết kế, thay cho bản đề xuất ở 12.2:
+1. Quyết định «hiện hay không» là **một câu hỏi có/không**; Admin đặt **ngưỡng xác suất** (khởi tạo đề xuất 0,80), mã chỉ so sánh với ngưỡng. Lỗi hoặc quá thời gian thì không hiện.
+2. Mô hình **không trả lý do bằng chữ**. Mã lý do (chiều sâu, chưa thuyết phục, người dùng hỏi lại) lấy từ một câu hỏi kiểu chọn, hoặc do mã tự gán từ tín hiệu của người dùng.
+3. Lớp bảo vệ ở 12.2 giữ nguyên và chạy **trước** khi gọi mô hình (tín hiệu khủng hoảng thì không gọi, chỉ 115).
+4. Gửi câu hỏi và câu trả lời của người dùng sang Google là **bên nhận dữ liệu mới**: cần Owner duyệt riêng, cập nhật chính sách riêng tư, khai báo dữ liệu trên Google Play, công tắc đồng ý; chưa làm.
+5. Admin có khối «Gợi ý nhìn sâu» (mô hình chấm, ngưỡng, tần suất, thời gian chờ, bảng kết quả hiện/bấm/mua), đã vẽ ở bảng Admin Giá và Nil.
+
+**Chưa kiểm chứng (bổ sung):** mọi số ở 12.3 là ƯỚC TÍNH; chưa đo chi phí và độ lệch của Agent chấm; prototype vòng 2 đã qua hội đồng khách hàng vòng 2 (giả định, xem `docs/customer-reviews/nil-pricing-admin-2026-12-05.md`); Owner đã duyệt thiết kế 05/12 (xem 12.6, canvas `1796465706-80d6`), chưa có mã.

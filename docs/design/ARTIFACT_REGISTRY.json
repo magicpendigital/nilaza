@@ -276,7 +276,7 @@
     },
     {
       "id": "nil-pricing-2026-12-05",
-      "title": "Giá Premium, Nil và Thu chi (nháp 05/12): màn Premium trong app, «Muốn nhìn sâu hơn?», Admin «Giá và Nil» (mỏ neo do Owner chỉnh) và Admin «Thu chi» (trang mới trên canvas Tarot & Chiêm tinh)",
+      "title": "Giá Premium, Nil và Thu chi (Owner duyệt thiết kế 05/12): màn Premium trong app, «Muốn nhìn sâu hơn?», Admin «Giá và Nil» (mỏ neo do Owner chỉnh) và Admin «Thu chi» (trang mới trên canvas Tarot & Chiêm tinh)",
       "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-nil-pricing-2026-12-05",
       "screens": [
         "Ghi chú: quyết định Owner 05/12, ba núm điều chỉnh, câu hỏi còn lại, chưa kiểm chứng (board nilp-Notes)",
@@ -285,9 +285,9 @@
         "Admin «Giá và Nil»: mỏ neo, hệ số lãi, tỷ giá, kịch bản thuế, chế độ giữ trải nghiệm/giữ số Nil, bể gói, giá mỗi việc, xem trước trước-sau, chốt chặn, xuất bản, hoàn tác (board nilp-Admin-Price)",
         "Admin «Thu chi»: lãi lỗ theo hoạt động, nhãn nguồn số liệu, cảnh báo, ba giai đoạn giao hàng, dữ liệu mẫu (board nilp-Admin-Finance)"
       ],
-      "status": "draft",
-      "approvedOn": null,
-      "approvalNote": "Drawn 05/12/2026 after the Owner answered section 10.11 of docs/NIL_MODEL_PRICING_2026-12-05.vi.md; revised after the synthetic customer panel round 1 (canvas 1796443450-c9b2) and again after the Owner's round-2 decisions of 05/12/2026 (Free chats with the Free guide and spends Nil, Premium guides locked for Free, no tier names for customers, conditional deeper-analysis invitation judged by an independent agent, automatic light mode with a Nhẹ label and info icon, packs usable after cancel, no sample, no trial, no refund button) and panel round 2 (docs/customer-reviews/nil-pricing-admin-2026-12-05.md), canvas version 1796464456-3b07. NOT approved for code. All copy and numbers are sample text, not content-reviewed; the finance board uses mock data; the panel is a synthetic hypothesis, not real-user research. Open Owner questions: which guides are Premium, Free out-of-energy option F1/F2/F3 and the Free light cap, model and provider of the judging agent, pack validity (proposed 12 months), whether the purchase screen keeps an N-uses line, annual plan prominence without sample or trial, the refund text line, Premium Plus line for paying users, VAT shown by Google Play, Admin screen positions, thresholds x2.5/x2/15%, default tax scenario, ledger-unit storage.",
+      "status": "owner-approved",
+      "approvedOn": "2026-12-05",
+      "approvalNote": "Owner approved the design on 05/12/2026 in chat: \"Duyệt thiết kế.\" together with answers to the open questions: (1) Premium guides are configured by the Owner in the Admin; (2) Free out-of-energy follows F3 with the Free light cap of 3 messages per day (all estimates); (3) the judging agent uses the Gemini Decision model (gemini-decision-1, verified in Google AI Studio docs, paid tier only, privacy and Play data-safety review pending); (4) plans shown as proposed (monthly plan as the main card, annual plan below under \"Hoặc trả theo năm\"); (5) refund text line removed; (6) top-up packs as proposed (no uses count); (7) the Premium Plus coming-soon line stays for paying users. Pack validity was not answered: default 12 months. Approved canvas version '1796465706-80d6' (page nil-pricing-2026-12-05). All copy and numbers are still sample text, not content-reviewed; the finance board uses mock data; the panel is a synthetic hypothesis. NOT yet drawn and so NOT approved: the Admin screen to choose which guides are Premium (needs its own prototype before code). Costs, Google Play fees, VAT shown by Google Play and the Gemini Decision data retention and regions are unverified.",
       "featurePlans": [
         "docs/feature-plans/nil-model-pricing-2026-12-05.json"
       ]

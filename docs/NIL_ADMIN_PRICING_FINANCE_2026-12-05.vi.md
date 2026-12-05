@@ -129,12 +129,14 @@ Chỉ số tổng hợp; **không** hiện định danh người dùng, không h
 
 Prototype cùng bản này vẽ màn **Premium · Chọn gói** với: thẻ Premium tháng và năm (giá lấy từ Google Play), thẻ **Premium Plus "sắp ra mắt"** không giá, không nút mua, không đồng hồ đếm ngược; thanh "năng lượng" bằng chữ và hình (không số Nil); thẻ **«Muốn nhìn sâu hơn?»** chỉ hiện có điều kiện (câu hỏi cần chiều sâu hoặc câu trả lời chưa thuyết phục, do tác nhân độc lập chấm; câu trả lời tốt thì không hiện; không tên hạng, không số lần, không số Nil); hết hạn mức thì tự chuyển chế độ Nhẹ có nhãn «Nhẹ» và biểu tượng giải thích; gói thêm vẫn dùng được sau khi hủy Premium; Free chat được với người dẫn Free (trừ Nil), người dẫn Premium bị khóa; không bài mẫu, không nút dùng thử, không nút hoàn tiền (vòng 2, Owner 05/12). Tất cả các trạng thái và chữ 150% có trong prototype.
 
+**Cập nhật Owner duyệt 05/12/2026:** (1) Màn Premium: gói tháng là thẻ chính, gói năm nằm dưới «Hoặc trả theo năm»; bỏ dòng hoàn tiền. (2) Admin «Giá và Nil» có khối «Gợi ý nhìn sâu»: mô hình chấm Gemini Decision 1, ngưỡng xác suất hiện lời mời (khởi tạo 0,80, Admin chỉnh), tối đa 1 lần mỗi phiên và 1 lần mỗi 5 câu trả lời, thời gian chờ 2 giây, khóa cứng khi có tín hiệu khủng hoảng, bảng kết quả hiện/bấm/mua (dữ liệu mẫu). (3) **Cần thêm, chưa vẽ:** màn chọn «Người dẫn nào là Premium» do Admin cấu hình (Owner chốt 05/12); phải vẽ prototype và được Owner duyệt trước khi code.
+
 ## 8. Câu hỏi cho Owner
 
 | # | Câu hỏi | Chặn việc? |
 |---|---|---|
 | 1 | Duyệt vị trí hai màn (AI Studio và Tăng trưởng) hay muốn gom thành một khu "Tài chính"? | Không |
-| 2 | ~~Tên hạng model cho khách~~ **Đã đóng (Owner 05/12 vòng 2):** không hiện tên hạng ở giao diện thường; tên hạng chỉ ở Admin. Còn mở: chọn mô hình/nhà cung cấp cho tác nhân chấm «có nên hiện nhìn sâu hơn» (xem mục 12.2 tài liệu giá Nil) | Không chặn thiết kế; chặn bật tính năng |
+| 2 | ~~Tên hạng model cho khách~~ **Đã đóng (Owner 05/12 vòng 2):** không hiện tên hạng ở giao diện thường; tên hạng chỉ ở Admin. Tác nhân chấm «có nên hiện nhìn sâu hơn» dùng Gemini Decision 1 (Owner chọn 05/12; xem mục 12.6 tài liệu giá Nil); còn mở: rà riêng tư và khai báo dữ liệu Play | Không chặn thiết kế; chặn bật tính năng |
 | 3 | Có thêm "Báo cho tôi khi Plus ra mắt" không (thu thập quan tâm, cần đồng ý rõ)? | Không |
 | 4 | Ngưỡng cảnh báo hệ số thực (đề xuất cảnh báo dưới 2,5, chặn dưới 2) và ngưỡng mở Plus (15% hết bể trong 20 ngày) | Không |
 | 5 | Xác nhận kịch bản thuế thật (Play Console + tư vấn thuế) để chuyển từ "bảo thủ" sang số thật | Không chặn thiết kế; chặn con số cuối |
