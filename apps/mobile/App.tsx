@@ -120,7 +120,7 @@ import {
   TopBar,
   FadeInView
 } from "./src/a2ui";
-import { detectDeviceLanguage, formatLocalDate, formatLocalDateTime, localizedList, localizedText, normalizeLanguage, relativeDayLabel } from "./src/i18n";
+import { appearanceOptionLabel, detectDeviceLanguage, formatLocalDate, formatLocalDateTime, localizedList, localizedText, normalizeLanguage, relativeDayLabel } from "./src/i18n";
 import { guestEntryEnabled, isSupabaseAuthConfigured, nilazaAdminUrl, nilazaBackendBaseUrl, nilazaHelpUrlFor, nilazaLegalUrlFor, onlineModeRequired, onlineRuntimeReady, responsiveShellEnabled, supabaseAnonKey, supabaseUrl } from "./src/runtimeConfig";
 import { useAdaptiveLayout } from "./src/responsive";
 import { AdaptiveScaffold, ResponsiveGrid, OverflowChipRail } from "./src/a2ui/layout";
@@ -148,6 +148,7 @@ import { GuestPreview } from "./src/features/guest/GuestPreview";
 import { dailyRhythmFor } from "./src/features/home/dailyRhythm";
 import { localizePulseSign } from "./src/features/home/localizePulseSign";
 import { colors, layout, radius, spacing, typography } from "./src/theme";
+import { LightReadyGate, ThemeProvider, ThemedStatusBar, useBlockLight, useTheme } from "./src/themeContext";
 import { getDeckVisual, getFeatureVisual, getPersonaVisual, personaPlaceholderArtTint } from "./src/visualAssets";
 import { AuthFlow } from "./src/auth/AuthFlow";
 import { googleSignInEnabled, signInWithGoogleAccount } from "./src/auth/googleAuth";
@@ -213,6 +214,8 @@ function personaTagline(persona: Persona, language: Language) {
 
 const learnedTarotCardsKey = "nilaza.learnedTarotCards.v1";
 import { ProfileHome } from "./src/features/profile/ProfileHome";
+import { AppearanceScreen } from "./src/features/profile/AppearanceScreen";
+import { ThemeNotice } from "./src/features/profile/ThemeNotice";
 import { WhoAmI } from "./src/features/profile/WhoAmI";
 import { TwoSystems } from "./src/features/profile/TwoSystems";
 import { useSavedCharts } from "./src/features/profile/useSavedCharts";
@@ -2939,7 +2942,14 @@ function buildLocalAudit(language: Language) {
 // StartupGate asks the server once before anything else (startup-gate-2026-11-28): minimum app version, the
 // Free / Premium switch and the 24-hour offline window, for guests and accounts alike.
 export default function App() {
-  return <StartupGate><PasswordRecoveryBoundary><EmailConfirmationBoundary><AccountBoundary /></EmailConfirmationBoundary></PasswordRecoveryBoundary></StartupGate>;
+  // ThemeProvider only holds the choice; every screen stays dark unless it sits inside a light-ready scope.
+  return <ThemeProvider><StartupGate><PasswordRecoveryBoundary><EmailConfirmationBoundary><AccountBoundary /></EmailConfirmationBoundary></PasswordRecoveryBoundary></StartupGate></ThemeProvider>;
+}
+
+/** Text placed straight on the page background of the main scaffold; follows the active palette. */
+function PageText({ style, ...props }: React.ComponentProps<typeof Text>) {
+  const { colors: palette } = useTheme();
+  return <Text {...props} style={[{ color: palette.ivory }, style]} />;
 }
 
 /** Guest preview before sign-in: the default deck's 78 cards with meanings and the 12 sign guides. */
@@ -3212,7 +3222,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   // Premium comes from the account's own subscription row (or an active store purchase on this
   // device while the row catches up). Server endpoints keep their own entitlement checks.
   // Section the Profile screen opens on (set when a locked feature sends the user to Premium).
-  const [profileEntrySection, setProfileEntrySection] = useState<"premium" | undefined>(undefined);
+  const [profileEntrySection, setProfileEntrySection] = useState<"premium" | "appearance" | undefined>(undefined);
+  const { noticePending: themeNoticePending, dismissNotice: dismissThemeNotice } = useTheme();
   const premium = usePremium({
     userId: authState.status === "signed_in" ? scope.userId : undefined,
     readSubscriptions: () => getOwnSubscriptions(backendOptions),
@@ -4183,6 +4194,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const openPremium = () => {
     navigate("profile");
     setProfileEntrySection("premium");
+  };
+  const openAppearance = () => {
+    dismissThemeNotice();
+    navigate("profile");
+    setProfileEntrySection("appearance");
   };
   const currentTabOrHome = (): Tab => tabs.includes(screen as Tab) ? screen as Tab : "home";
 
@@ -6008,9 +6024,16 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     />
   );
 
+  // Theme switch phase 1: only these screens have a light version. Sub-screens that are still
+  // dark-only call useBlockLight and keep the whole scaffold dark while they are shown.
+  const lightReadyScreen = screen === "home" || screen === "journal"
+    || (screen === "profile" && !(showAdmin && isAdmin))
+    || (screen === "chat" && (chatMode === "list" || chatMode === "room"));
+
   return (
+    <LightReadyGate base={lightReadyScreen}>
     <AdaptiveScaffold layout={adaptiveLayout} navigation={navigation} showNavigation={showNavigation}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.charcoal} />
+      <ThemedStatusBar />
       {isOwnerPreviewActive ? (
         <View style={styles.ownerPreviewBanner} accessibilityLiveRegion="polite">
           <View style={styles.ownerPreviewBannerCopy}>
@@ -6036,13 +6059,13 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       ) : null}
       {(visibleSyncFailureArea || storageError) && (
         <View style={{ paddingHorizontal: adaptiveLayout.gutter, paddingVertical: 8 }}>
-          <Text accessibilityRole="alert" style={{ color: colors.ivory }}>
+          <PageText accessibilityRole="alert">
             {storageError
               ? (language === "vi" ? "Chưa lưu được trên máy. Đừng đóng ứng dụng trước khi thử lại." : "Local save failed. Retry before closing the app.")
               : (language === "vi"
                 ? `Chưa đồng bộ được ${visibleSyncFailureArea === "journal" ? "Nhật ký" : "lịch sử trò chuyện"}. Bạn đang xem bản lưu trên máy.`
                 : `Unable to sync ${visibleSyncFailureArea === "journal" ? "Journal" : "conversation history"}. Showing your local copy.`)}
-          </Text>
+          </PageText>
           <SecondaryButton label={storageError
             ? (language === "vi" ? "Thử lưu lại" : "Retry save")
             : (language === "vi" ? "Thử đồng bộ lại" : "Retry sync")} onPress={() => {
@@ -6052,17 +6075,17 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         </View>
       )}
       {journalLocalWriteFailed ? <View style={{ paddingHorizontal: adaptiveLayout.gutter, paddingVertical: 8 }}>
-        <Text accessibilityRole="alert" style={{ color: colors.ivory }}>{language === "vi"
+        <PageText accessibilityRole="alert">{language === "vi"
           ? "Thay đổi Nhật ký chưa được lưu. Hãy giữ nội dung và bấm Lưu lại ở màn hình vừa sử dụng, hoặc thử xoá lại."
-          : "Journal changes were not saved. Keep your draft and save again on the original screen, or retry the deletion."}</Text>
+          : "Journal changes were not saved. Keep your draft and save again on the original screen, or retry the deletion."}</PageText>
       </View> : null}
       {screen === "journal" && journalPendingCount > 0 ? (
         <View style={{ paddingHorizontal: adaptiveLayout.gutter, paddingVertical: 8 }}>
-          <Text accessibilityLiveRegion="polite" style={{ color: colors.ivory }}>
+          <PageText accessibilityLiveRegion="polite">
             {scope.accessToken
               ? language === "vi" ? `${journalPendingCount} thay đổi đã lưu trên máy, đang chờ đồng bộ.` : `${journalPendingCount} changes saved on this device, sync pending.`
               : language === "vi" ? "Nhật ký đang được lưu trên thiết bị này." : "Journal is saved on this device."}
-          </Text>
+          </PageText>
         </View>
       ) : null}
       <View style={styles.appShell}>
@@ -6239,6 +6262,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 onAstrology={() => startAstrology("hub")}
                 onSky={() => startAstrology("sky")}
                 onBookQuote={openBookQuote}
+                notice={themeNoticePending ? <ThemeNotice language={language} onTry={openAppearance} onLater={dismissThemeNotice} /> : undefined}
               />
             )}
 
@@ -6577,6 +6601,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
 
       </View>
     </AdaptiveScaffold>
+    </LightReadyGate>
   );
 }
 
@@ -6687,7 +6712,8 @@ function HomeScreen({
   onWritePrompt,
   dailyReminderOn,
   onOpenReminder,
-  onBookQuote
+  onBookQuote,
+  notice
 }: {
   c: Copy;
   currentDateKey: string;
@@ -6727,6 +6753,7 @@ function HomeScreen({
   dailyReminderOn: boolean;
   onOpenReminder: () => void;
   onBookQuote?: (book?: BookQuoteBookId) => void;
+  notice?: React.ReactNode;
 }) {
   const card = todayPulse.card;
   const savedTodayEntry = journalEntries.find((entry) => entry.sourceType === "daily" && entry.sourceId === todayCardSourceId(currentDateKey));
@@ -6744,7 +6771,7 @@ function HomeScreen({
     primaryGoal={profile.goals[0]} zodiac={{ hasBirthDate: zodiacPulse.hasBirthDate, sign: zodiacPulse.sign ?? "", signId: zodiacPulse.signId, line: zodiacPulse.reflection }}
     onJournal={onJournal} onNotifications={onNotifications} unread={unreadNotificationCount}
     latest={homeLatestEntry(journalEntries, currentTime, language)} deckCover={getDeckThumbnailImage(selectedDeck.id)}
-    onOpenRecent={onOpenRecent} onWritePrompt={onWritePrompt}
+    onOpenRecent={onOpenRecent} onWritePrompt={onWritePrompt} notice={notice}
     bookQuote={onBookQuote ? {
       // The card loads the library-wide line of the day itself (server + 24 h cache); no book: the screen shows the same line.
       onPress: () => onBookQuote()
@@ -8999,6 +9026,9 @@ function JournalScreen({
     selectedEntry && draftNote.trim() !== journalDraftNoteFor(selectedEntry).trim() ? { id: selectedEntry.id, note: draftNote.trim() } : null,
     (id, note) => onUpdate(id, { userNote: note })
   );
+  // The entry detail below has no light version yet (phase 2).
+  useBlockLight(Boolean(selectedEntry) && !composing);
+  const { colors: palette } = useTheme();
   if (composing) return <JournalComposer language={language} draftStore={draftStore} prompt={prompt} onSave={onCreateNote}
     onClose={() => setComposing(false)} />;
 
@@ -9113,9 +9143,9 @@ function JournalScreen({
         setDraftNote(journalDraftNoteFor(entry));
       }}
       empty={(
-        <View style={styles.empty}>
-          <Text style={styles.emptyTitle}>{c.emptyJournal}</Text>
-          <Text style={styles.muted}>{language === "vi" ? "Rút bài, viết vài dòng hoặc lưu một câu trả lời từ người dẫn để tạo mục đầu tiên." : "Draw cards, write a few lines or save a guide's answer to create your first entry."}</Text>
+        <View style={[styles.empty, { borderColor: palette.border }]}>
+          <Text style={[styles.emptyTitle, { color: palette.ivory }]}>{c.emptyJournal}</Text>
+          <Text style={[styles.muted, { color: palette.muted }]}>{language === "vi" ? "Rút bài, viết vài dòng hoặc lưu một câu trả lời từ người dẫn để tạo mục đầu tiên." : "Draw cards, write a few lines or save a guide's answer to create your first entry."}</Text>
           <View style={styles.quickGrid}>
             <ActionTile icon="albums-outline" label={c.drawTarot} detail={language === "vi" ? "Trải bài" : "Tarot"} onPress={() => onTarot()} />
             <ActionTile icon="chatbubble-outline" label={language === "vi" ? "Trò chuyện" : "Chat"} detail="Nilaza Oracle" onPress={onChat} />
@@ -9240,7 +9270,7 @@ function ProfileScreen({
   onDailyReminderChange: (next: DailyReminder) => void;
   onDeleteAccount: () => Promise<string | null>;
   /** Opens a section directly, e.g. Premium from a locked feature. */
-  initialSection?: "premium";
+  initialSection?: "premium" | "appearance";
   /** Tôi là ai (Lô 4): saved charts are read from this account's device store. */
   storage: AstrologyPersistence & ReportStorage;
   journalEntries: JournalEntry[];
@@ -9260,7 +9290,10 @@ function ProfileScreen({
 }) {
   const currentTone = tones.find((tone) => tone.id === profile.tone);
   const annualPriceMath = getAnnualPriceHypothesisMath();
-  const [profileSection, setProfileSection] = useState<"overview" | "whoAmI" | "twoSystems" | "identity" | "birth" | "preferences" | "privacy" | "notifications" | "premium" | "account" | "deleteAccount">(initialSection ?? "overview");
+  const [profileSection, setProfileSection] = useState<"overview" | "appearance" | "whoAmI" | "twoSystems" | "identity" | "birth" | "preferences" | "privacy" | "notifications" | "premium" | "account" | "deleteAccount">(initialSection ?? "overview");
+  const theme = useTheme();
+  // Only the overview and Appearance have a light version in phase 1; the other sections keep the app dark.
+  useBlockLight(profileSection !== "overview" && profileSection !== "appearance");
   const savedCharts = useSavedCharts(storage, profileSection === "whoAmI" || profileSection === "twoSystems", savedChartsRevision);
   // Sections opened from Tôi là ai (or from Hai hệ inside it) go back there; Hai hệ goes back to Tôi là ai;
   // everything else goes back to the Tôi overview.
@@ -9361,6 +9394,7 @@ function ProfileScreen({
     });
   };
   const detailTitles = {
+    appearance: language === "vi" ? "Giao diện" : "Appearance",
     whoAmI: language === "vi" ? "Tôi là ai" : "Who am I",
     twoSystems: language === "vi" ? "Hai hệ cùng nhìn bạn" : "Two systems, one you",
     identity: language === "vi" ? "Danh tính & ngôn ngữ" : "Identity & language",
@@ -9386,6 +9420,8 @@ function ProfileScreen({
           tone={currentTone ? localizedText(currentTone, language) : profile.tone}
           birth={birthDate || profileLabels.notSet}
           languageLabel={language === "vi" ? "Tiếng Việt" : "English"}
+          appearanceLabel={theme.enabled ? appearanceOptionLabel(theme.preference, language) : undefined}
+          onAppearance={theme.enabled ? () => setProfileSection("appearance") : undefined}
           reminder={dailyReminder}
           onReminderChange={onDailyReminderChange}
           onEdit={() => setProfileSection("identity")}
@@ -9404,6 +9440,9 @@ function ProfileScreen({
           onDeleteAccount={accountDeleteLive ? () => setProfileSection("deleteAccount") : undefined}
           version={appConfig.expo.version}
         />
+      ) : profileSection === "appearance" ? (
+        <AppearanceScreen language={language} value={theme.preference} shownScheme={theme.appScheme}
+          onChange={theme.setPreference} onBack={() => setProfileSection("overview")} />
       ) : (
         <SubflowTopBar title={detailTitles[profileSection]} onLeft={() => {
           const back = profileSection === "twoSystems" ? "whoAmI" : returnSection && profileSection !== "whoAmI" ? returnSection : "overview";

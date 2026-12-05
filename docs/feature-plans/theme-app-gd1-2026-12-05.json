@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "taskId": "theme-app-gd1-2026-12-05",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Mobile UI: theme provider, light palette, Appearance setting and conversion of the five main screens (Lot A, phase GD1; design approved by the Owner on 05/12/2026).",
+  "goal": "Lot A phase GD1: light / dark / follow-device theme for the mobile app. Add a theme provider, a light palette, a device-only preference with the migration rule, the Appearance screen under Me, a one-time notice on Today, and convert only the five main screens listed in section 15 of the approved UX analysis. All other screens stay dark until GD2.",
+  "successCriteria": [
+    "A ThemeProvider exposes the active palette; unconverted screens keep rendering with the existing dark colors export unchanged in layout.",
+    "Me > Personalisation shows an Appearance row below Language that opens a screen with Light, Dark, Follow device as a radio group with a status line and the two notes.",
+    "The preference is stored only on the device; existing installs with no stored value are kept on Dark; a single named constant keeps the interim default Dark until GD2 completes.",
+    "Today, Chat list and room, Journal home and composer, Me and the tab bar follow the palette; the Tarot result components are converted but the Tarot screen stays dark until its surrounding parts are converted in GD2; share card screens stay dark with the one-line note.",
+    "Mobile tsc, jest, validate:data, validate:governance and feature-preflight --ci pass."
+  ],
+  "writeScope": [
+    "apps/mobile/App.tsx",
+    "apps/mobile/app.json",
+    "apps/mobile/jest.setup.js",
+    "apps/mobile/src/theme.ts",
+    "apps/mobile/src/themeContext.tsx",
+    "apps/mobile/src/themePreference.ts",
+    "apps/mobile/src/i18n.ts",
+    "apps/mobile/src/__tests__/",
+    "apps/mobile/src/a2ui/",
+    "apps/mobile/src/features/profile/",
+    "apps/mobile/src/features/home/",
+    "apps/mobile/src/features/tarot/",
+    "apps/mobile/src/features/chat/",
+    "apps/mobile/src/features/persona/",
+    "apps/mobile/src/features/journal/",
+    "apps/mobile/src/features/share/",
+    "apps/mobile/android/app/src/main/res/",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Website (apps/web) and Admin (apps/admin): separate lot W, not touched here.",
+    "Backend, Supabase, Edge Functions, prompts and seed content: no change.",
+    "GD2 mobile screens (auth, onboarding, guest, startup, astrology, numerology, billing, notifications, explore, oracle, council and the rest): stay dark, listed in the handoff.",
+    "Share card renderer (ShareCardView, ShareQr) and Tarot draw screen: always dark by Owner decision.",
+    "package.json and lockfiles: no dependency added (expo-system-ui is not installed in this lot)."
+  ],
+  "impact": {
+    "entryPoint": "Me tab > Personalisation > Appearance row opens the Appearance screen; a one-time notice on Today links to it. Back returns to Me.",
+    "dataWrite": "One AsyncStorage key for the theme preference and one for the dismissed notice, both device-only; nothing is sent to Supabase and nothing joins export/delete flows beyond local storage.",
+    "backendContract": "No backend contract, Edge Function, API path or provider boundary changes in this lot.",
+    "adminVisibility": "No Admin field, metric or audit record is added; the choice is not visible to Admin by design.",
+    "privacySafety": "The preference is a non-sensitive display setting kept on the device; no birth data, journal or chat content is involved.",
+    "observability": "No analytics event is added in GD1; failures to read or write the preference fall back silently to the default theme.",
+    "rollback": "Set the single feature constant to false to hide the Appearance row and force Dark everywhere, or revert the commit; stored keys are harmless."
+  },
+  "canonicalContracts": [
+    "docs/design/ux-analysis/theme-switch-2026-12-05.md sections 14-17",
+    "docs/design/ARTIFACT_REGISTRY.json entry theme-switch-2026-12-05",
+    "docs/design/SCREEN_CONTRACTS.json rows theme-sw-App-*"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Core agent rules"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Core task router"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Core plan and QC protocol"
+    },
+    {
+      "path": "docs/design/ux-analysis/theme-switch-2026-12-05.md",
+      "sha256": "5d9faffb218ab82c18d3697990db2b6ae469a238214fd902f4e47dd248dfcdf7",
+      "reason": "Approved UX analysis; sections 14-17 list the GD1 file split, colours and Owner answers"
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "c60b5a5b812cc02e13a493b00945726accb3ce6dff7366fb91b2c00bc7f94e91",
+      "reason": "Registry entry theme-switch-2026-12-05 is owner-approved"
+    },
+    {
+      "path": "docs/customer-reviews/theme-switch-2026-12-05.md",
+      "sha256": "8b27126aa1c0a9ea32d5b867916073bd99df93d64442afd4706c850fb98de9a7",
+      "reason": "Synthetic customer panel record for the theme switch"
+    },
+    {
+      "path": "docs/feature-plans/theme-switch-design-2026-12-05.json",
+      "sha256": "8b707ef90b482a8704d9451336b00e920f459f8aeb14be74b74ac24640b41a65",
+      "reason": "Design-step record this code lot follows"
+    },
+    {
+      "path": "apps/mobile/src/theme.ts",
+      "sha256": "5287d73ba6dede7c4cd644a4ea618b83706289d307b879476755e394319be555",
+      "reason": "Current dark palette that stays the default export"
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "sha256": "c2841b527069f48a6d8034d335bc06634f80a5ebe8ada54690f1ada98ec0c403",
+      "reason": "Root composition, status bars, profile sections and main screens"
+    },
+    {
+      "path": "apps/mobile/app.json",
+      "sha256": "d6422b778588f84e4029c5d917f737e05773a991994823ae813f184a775eec5c",
+      "reason": "userInterfaceStyle and splash configuration"
+    },
+    {
+      "path": "apps/mobile/src/languagePreference.ts",
+      "sha256": "86d467efed66b96d16529e8320775af7dd3f4115da3a46c1e9ed6e0b8c5fd460",
+      "reason": "Device-only preference storage pattern reused for the theme preference"
+    },
+    {
+      "path": "apps/mobile/src/features/profile/ProfileHome.tsx",
+      "sha256": "9209dc387e6223bceabe7a97a86e92ce26afcd70434c6e3c4e5065f397ee3065",
+      "reason": "Me screen that receives the Appearance row"
+    },
+    {
+      "path": "apps/mobile/src/a2ui/AdaptiveNavigation.tsx",
+      "sha256": "ebe910b790c5f8e37298b52d1992089b337276c322378230ea3ed17defe4dbbc",
+      "reason": "Tab bar converted to theme-aware styles"
+    },
+    {
+      "path": "apps/mobile/src/a2ui/layout.tsx",
+      "sha256": "51d74acbce557eb910b436588c3fed219f4b3896e65a7fea6a23501f5cc6efb6",
+      "reason": "Scaffold background converted to theme-aware styles"
+    },
+    {
+      "path": "apps/mobile/android/app/src/main/res/values/styles.xml",
+      "sha256": "7c6eec034924eadbcf5e34c673fc31c78a921e79098d8e8d9171b17a3a614ad2",
+      "reason": "Native window background and status bar colour stay dark"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Loaded on 05/12/2026; impact brief, preflight-before-edit and required mobile checks followed."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Owner-approved registry entry theme-switch-2026-12-05 is the design source; the build is compared with its boards at handoff."
+    },
+    {
+      "name": "nilaza-brand-experience",
+      "decision": "verified-current",
+      "evidence": "Light palette uses only approved brand colours from the contrast board; deferred variants are not introduced."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Panel record docs/customer-reviews/theme-switch-2026-12-05.md is reused; the panel has not been rerun on the build."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Expo docs state that on Android the userInterfaceStyle setting needs expo-system-ui in development and production builds; that package is not installed, so no dependency is added and the device scheme is read through React Native Appearance."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://docs.expo.dev/develop/user-interface/color-themes/",
+      "reason": "Confirms userInterfaceStyle values and the expo-system-ui requirement on Android (read through Context7).",
+      "checkedAt": "2026-12-05"
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No authorization, RLS or account logic is changed by this lot.",
+    "sensitiveData": "Only a display preference is stored on the device; no personal or reflective content is read or written.",
+    "secretsLogging": "No secrets, keys or .env values are read; nothing new is logged.",
+    "externalInput": "The stored preference is validated against the three allowed values before use; anything else falls back to the default.",
+    "dependencies": "No new dependency and no lockfile change in this lot.",
+    "migrationRelease": "No SQL migration; reaching testers needs a new Android build, which requires separate Owner approval and is not started here.",
+    "stopCondition": "Stop and report if a converted screen cannot reach the approved contrast values without a new colour variant, or if a change would need files outside the write scope.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [],
+    "note": "Clean worktree on branch claude/theme-app-gd1-2026-12-05 cut from origin/claude/theme-design-2026-12-05; no pre-existing local edits in scope."
+  },
+  "validationCommands": [
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Open the app > Me > Personalisation > Appearance; choose Light, Dark and Follow device and check Today, Chat (list and a guide room), Journal (list and composer) and Me in each; open a Me sub-section or a Tarot reading and confirm the whole app stays dark there; open a share preview and confirm it stays dark with the note.",
+  "residualRisk": "Not verified on a phone (Back, TalkBack, large text, real device theme change). Screens outside GD1 stay dark, so a user on Light sees dark screens when leaving the five main screens until GD2. The interim default stays Dark through one named constant.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Code lot A / GD1 of the Owner-approved theme switch. No EAS build, no PR, no merge in this lot; branch push only.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-theme-switch-2026-12-05",
+    "screens": [
+      "theme-sw-App-Settings",
+      "theme-sw-App-Screens",
+      "theme-sw-Share",
+      "theme-sw-App-LargeText",
+      "theme-sw-Contrast"
+    ],
+    "ownerApprovalReference": "Owner chat message of 05/12/2026 (Vietnamese), relayed to the design agent by the coordinator session; the design agent did not read the original message. Answers quoted in the approvalNote of registry entry theme-switch-2026-12-05.",
+    "contractScreens": [
+      "theme-sw-App-Settings",
+      "theme-sw-App-Screens",
+      "theme-sw-Share",
+      "theme-sw-App-LargeText",
+      "theme-sw-Contrast"
+    ]
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/theme-switch-2026-12-05.md",
+    "purchasePsychology": "Not applicable: the flow has no payment step and premium_buyer was skipped; the light theme is not tied to Premium, no countdown and no offer.",
+    "shareMotivation": "Synthetic P1 from social_sharer: people want to see the image they will send. Round 2 adds a Chia sẻ button on the Tarot result and a share preview (always dark background, 9:16 and square). Hypothesis only: the panel is synthetic, was run by the orchestrator on round 1 and has NOT re-reviewed round 2."
+  }
+}

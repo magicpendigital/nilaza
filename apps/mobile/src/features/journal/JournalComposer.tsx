@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { Chip, PrimaryButton, SecondaryButton } from "../../a2ui";
-import { colors, layout, radius, spacing, typography } from "../../theme";
+import { layout, radius, spacing, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { JournalEntry, Language } from "../../types";
 import type { JournalDraft, JournalDraftStore } from "./journalDraftStore";
 
@@ -12,6 +13,8 @@ export function JournalComposer({ language, onSave, onClose, draftStore, prompt 
   // A writing prompt from Home; shown as the heading and used as the title when none is typed. Never written into the draft.
   prompt?: string;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [localDraft, setLocalDraft] = useState<JournalDraft>({ title: "", body: "", mood: "reflective" });
   const [localSaving, setLocalSaving] = useState(false);
@@ -80,11 +83,11 @@ export function JournalComposer({ language, onSave, onClose, draftStore, prompt 
     <Text style={styles.body}>{vi ? "Tiêu đề · tùy chọn" : "Title · optional"}</Text>
     <TextInput accessibilityLabel={vi ? "Tiêu đề ghi chú" : "Note title"} value={title} onChangeText={title => update({ title })}
       editable={!disabled} maxLength={160} placeholder={prompt ?? (vi ? "Điều mình muốn nhớ" : "Something to remember")}
-      placeholderTextColor={colors.moon} style={styles.input} />
+      placeholderTextColor={colors.textFaint} style={styles.input} />
     <Text style={styles.body}>{vi ? "Nội dung" : "Your note"}</Text>
     <TextInput accessibilityLabel={vi ? "Nội dung ghi chú" : "Note text"} value={body} onChangeText={body => update({ body })}
       editable={!disabled} maxLength={10000} multiline placeholder={vi ? "Hôm nay mình..." : "Today I..."}
-      placeholderTextColor={colors.moon} style={[styles.input, styles.note]} />
+      placeholderTextColor={colors.textFaint} style={[styles.input, styles.note]} />
     <Text style={styles.body}>{vi ? "Cảm xúc lúc này" : "How you feel"}</Text>
     <View style={styles.moods}>{[
       { id: "calm", vi: "Bình an", en: "Calm" }, { id: "curious", vi: "Tò mò", en: "Curious" },
@@ -105,11 +108,11 @@ export function JournalComposer({ language, onSave, onClose, draftStore, prompt 
   </View>;
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   stack: { gap: spacing.md }, title: { ...typography.headlineLg, fontFamily: typography.headlineRegularFontFamily, color: colors.ivory },
   body: { ...typography.body, fontFamily: typography.bodyFontFamily, color: colors.onSurface },
   input: { ...typography.body, fontFamily: typography.bodyFontFamily, color: colors.ivory, minHeight: layout.minimumTouchTarget,
-    borderColor: colors.border, borderWidth: 1, borderRadius: radius.control, padding: spacing.md, backgroundColor: colors.panel },
+    borderColor: colors.outline, borderWidth: 1, borderRadius: radius.control, padding: spacing.md, backgroundColor: colors.panel },
   note: { minHeight: 160, textAlignVertical: "top" }, moods: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
-  error: { ...typography.body, color: colors.rose }
+  error: { ...typography.body, color: colors.errorText }
 });

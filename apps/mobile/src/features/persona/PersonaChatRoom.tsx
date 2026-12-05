@@ -4,7 +4,8 @@ import { ImageSourcePropType, KeyboardAvoidingView, Platform, Pressable, ScrollV
 import type { NativeScrollEvent, NativeSyntheticEvent } from "react-native";
 
 import { ChatComposer, ChatContextNotice, ChatMessageBubble, ChatRoomHeader, ChatSessionSummary, ChatSurface, ChatThinkingIndicator, QuickReplyRail } from "../../a2ui";
-import { colors, layout, radius, spacing, typography } from "../../theme";
+import { layout, radius, spacing, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import { CrisisSupportCard } from "../safety/CrisisSupportCard";
 import { ChatHandoffContext, Language } from "../../types";
 import { DEEP_KNOWLEDGE_TIER, deepenPrompt, type PersonaStreamingReply } from "./personaStream";
@@ -97,6 +98,8 @@ export function PersonaChatRoom({
   sessionSummaries,
   streamingReply
 }: PersonaChatRoomProps) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const streamedText = streamingReply?.text ?? "";
   const streaming = streamingReply?.status === "streaming" && streamedText.length > 0;
   const thinking = chatGenerating && !streaming;
@@ -380,7 +383,7 @@ export function PersonaChatRoom({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   bubbleAction: {
     alignItems: "center",
     flexDirection: "row",
@@ -402,13 +405,13 @@ const styles = StyleSheet.create({
   },
   composerWrap: {
     backgroundColor: colors.surface,
-    borderTopColor: "rgba(247, 241, 230, 0.08)",
+    borderTopColor: colors.hairline,
     borderTopWidth: 1,
     paddingTop: spacing.xs
   },
   deepenChip: {
     alignItems: "center",
-    borderColor: "rgba(201, 164, 92, 0.45)",
+    borderColor: colors.accentBorder,
     borderRadius: radius.pill,
     borderWidth: 1,
     flexDirection: "row",
@@ -486,7 +489,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     alignSelf: "center",
     backgroundColor: colors.panel,
-    borderColor: "rgba(201, 164, 92, 0.45)",
+    borderColor: colors.accentBorder,
     borderRadius: radius.pill,
     borderWidth: 1,
     flexDirection: "row",

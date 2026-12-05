@@ -3,7 +3,8 @@ import { ReactNode, useEffect, useRef, useMemo, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View, Animated, Easing } from "react-native";
 
 import { languageOptions } from "../i18n";
-import { colors, layout, radius, spacing, typography } from "../theme";
+import { layout, radius, spacing, typography, type Palette } from "../theme";
+import { useTheme, useThemedStyles } from "../themeContext";
 import { Language } from "../types";
 
 import { Brand } from "./Brand";
@@ -38,6 +39,7 @@ export function TopBar({
   onLeft?: () => void;
   onRight?: () => void;
 }) {
+  const styles = useThemedStyles(makeStyles);
   const leftAction = leftIcon && onLeft ? (
     <Pressable hitSlop={8} accessibilityLabel={leftLabel ?? iconAccessibilityLabel(leftIcon)} accessibilityRole="button" onPress={onLeft} style={styles.topIconButton}>
       <Ionicons name={leftIcon} size={24} style={styles.topIcon} />
@@ -65,6 +67,7 @@ export function TopBar({
 }
 
 export function ScreenShell({ children }: { children: ReactNode }) {
+  const styles = useThemedStyles(makeStyles);
   return <View style={styles.screenShell}>{children}</View>;
 }
 
@@ -92,6 +95,8 @@ export function FadeInView({ children, style }: { children: ReactNode; style?: a
 }
 
 export function GlassTopBar({ title, leftIcon, rightIcon, onLeft, onRight }: { title: string; leftIcon: IconName; rightIcon: IconName; onLeft?: () => void; onRight?: () => void }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.glassTopBar}>
       <Pressable hitSlop={8} accessibilityLabel={iconAccessibilityLabel(leftIcon)} accessibilityRole="button" onPress={onLeft} style={styles.glassIconButton}>
@@ -106,6 +111,8 @@ export function GlassTopBar({ title, leftIcon, rightIcon, onLeft, onRight }: { t
 }
 
 export function IconButton({ accessibilityLabel, name, onPress }: { accessibilityLabel?: string; name: IconName; onPress: () => void }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   return (
     <Pressable hitSlop={8} accessibilityLabel={accessibilityLabel ?? iconAccessibilityLabel(name)} accessibilityRole="button" style={styles.iconButton} onPress={onPress}>
       <Ionicons name={name} size={24} color={colors.ivory} />
@@ -114,6 +121,8 @@ export function IconButton({ accessibilityLabel, name, onPress }: { accessibilit
 }
 
 export function IconText({ label, name, onPress }: { label: string; name: IconName; onPress?: () => void }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" style={styles.iconText} onPress={onPress}>
       <Ionicons name={name} size={18} color={colors.moon} />
@@ -123,6 +132,7 @@ export function IconText({ label, name, onPress }: { label: string; name: IconNa
 }
 
 export function Header({ eyebrow, title }: { eyebrow: string; title: string }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.header}>
       <Text style={styles.kicker}>{eyebrow}</Text>
@@ -132,6 +142,7 @@ export function Header({ eyebrow, title }: { eyebrow: string; title: string }) {
 }
 
 export function EditorialHeader({ eyebrow, title, body }: { eyebrow: string; title: string; body?: string }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.editorialHeader}>
       <Text style={styles.kicker}>{eyebrow}</Text>
@@ -142,10 +153,12 @@ export function EditorialHeader({ eyebrow, title, body }: { eyebrow: string; tit
 }
 
 export function SectionLabel({ children }: { children: ReactNode }) {
+  const styles = useThemedStyles(makeStyles);
   return <Text style={styles.sectionLabel}>{children}</Text>;
 }
 
 export function OnboardingProgress({ step, total = 5 }: { step: number; total?: number }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.progressRow}>
       {Array.from({ length: total }, (_, item) => <View key={item} style={[styles.progressDot, item <= step && styles.progressDotActive]} />)}
@@ -154,6 +167,7 @@ export function OnboardingProgress({ step, total = 5 }: { step: number; total?: 
 }
 
 export function PrimaryButton({ label, onPress, disabled = false }: { label: string; onPress: () => void; disabled?: boolean }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} style={[styles.primaryButton, disabled && styles.disabled]} onPress={onPress}>
       <Text style={styles.primaryButtonText}>{label}</Text>
@@ -162,6 +176,8 @@ export function PrimaryButton({ label, onPress, disabled = false }: { label: str
 }
 
 export function RitualButton({ label, icon = "sparkles-outline", onPress, disabled = false }: { label: string; icon?: IconName; onPress: () => void; disabled?: boolean }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} style={[styles.ritualButton, disabled && styles.disabled]} onPress={onPress}>
       <Ionicons name={icon} size={18} color={colors.charcoal} />
@@ -171,6 +187,7 @@ export function RitualButton({ label, icon = "sparkles-outline", onPress, disabl
 }
 
 export function SecondaryButton({ label, onPress, disabled = false }: { label: string; onPress: () => void; disabled?: boolean }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} style={[styles.secondaryButton, disabled && styles.disabled]} onPress={onPress}>
       <Text style={styles.secondaryButtonText}>{label}</Text>
@@ -179,6 +196,7 @@ export function SecondaryButton({ label, onPress, disabled = false }: { label: s
 }
 
 export function Chip({ active, label, onPress }: { active: boolean; label: string; onPress: () => void }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ selected: active }} style={[styles.chip, active && styles.activeChip]} onPress={onPress}>
       <Text style={[styles.chipText, active && styles.activeChipText]}>{label}</Text>
@@ -187,6 +205,8 @@ export function Chip({ active, label, onPress }: { active: boolean; label: strin
 }
 
 export function LanguageSelector({ language, onChange }: { language: Language; onChange: (language: Language) => void }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const [open, setOpen] = useState(false);
   const currentLanguage = languageOptions.find((item) => item.code === language) ?? languageOptions[0];
   const comingSoon = language === "vi" ? "Sắp ra mắt" : "Soon";
@@ -262,6 +282,8 @@ export function SubflowTopBar({
   onLeft: () => void;
   onRight?: () => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.subflowTopBar}>
       <Pressable hitSlop={8} accessibilityLabel={leftLabel} accessibilityRole="button" onPress={onLeft} style={styles.subflowButton}>
@@ -279,6 +301,8 @@ export function SubflowTopBar({
 }
 
 function LanguageFlag({ code, disabled = false }: { code: Language; disabled?: boolean }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   if (code === "en") {
     return (
       <View style={[styles.languageFlag, disabled && styles.languageFlagDisabled]}>
@@ -307,6 +331,7 @@ function LanguageFlag({ code, disabled = false }: { code: Language; disabled?: b
 }
 
 export function ChoiceTile({ active, detail, label, onPress }: { active: boolean; detail: string; label: string; onPress: () => void }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ selected: active }} style={[styles.choiceTile, active && styles.choiceTileActive]} onPress={onPress}>
       <Text style={styles.choiceTitle}>{label}</Text>
@@ -316,6 +341,7 @@ export function ChoiceTile({ active, detail, label, onPress }: { active: boolean
 }
 
 export function ActionTile({ detail, icon, label, onPress }: { detail: string; icon: IconName; label: string; onPress: () => void }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" style={styles.actionTile} onPress={onPress}>
       <Ionicons name={icon} size={24} style={styles.actionIcon} />
@@ -326,6 +352,7 @@ export function ActionTile({ detail, icon, label, onPress }: { detail: string; i
 }
 
 export function FeatureWide({ detail, icon, label, muted, onPress }: { detail: string; icon: IconName; label: string; muted?: boolean; onPress: () => void }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" style={[styles.featureWide, muted && styles.featureWideMuted]} onPress={onPress}>
       <Ionicons name={icon} size={24} style={styles.featureIcon} />
@@ -352,6 +379,7 @@ export function FeatureTile({
   onPress?: () => void;
   tone?: "teal" | "rose" | "neutral";
 }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -413,6 +441,8 @@ export function CalendarDatePicker({
   placeholder: string;
   value: string;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const selectedDate = parseDateInput(value);
   const [open, setOpen] = useState(() => !collapsible || !value);
   const [calendarCursor, setCalendarCursor] = useState(() => {
@@ -502,6 +532,7 @@ export function CalendarDatePicker({
 }
 
 export function MiniStat({ label, value }: { label: string; value: string }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.miniStat}>
       <Text style={styles.miniStatValue}>{value}</Text>
@@ -511,6 +542,7 @@ export function MiniStat({ label, value }: { label: string; value: string }) {
 }
 
 export function StatusChip({ label, tone = "neutral" }: { label: string; tone?: StatusTone }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <Text style={[styles.statusChip, tone === "good" && styles.statusGood, tone === "warn" && styles.statusWarn, tone === "bad" && styles.statusBad]}>
       {label}
@@ -519,6 +551,7 @@ export function StatusChip({ label, tone = "neutral" }: { label: string; tone?: 
 }
 
 export function StatusLine({ label, status, tone }: { label: string; status: string; tone: StatusTone }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.statusLine}>
       <Text style={styles.statusLineLabel}>{label}</Text>
@@ -528,6 +561,7 @@ export function StatusLine({ label, status, tone }: { label: string; status: str
 }
 
 export function ContentBlock({ title, body, meta }: { title: string; body: string; meta?: string }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.contentBlock}>
       {meta ? <Text style={styles.kicker}>{meta}</Text> : null}
@@ -538,13 +572,14 @@ export function ContentBlock({ title, body, meta }: { title: string; body: strin
 }
 
 export function RitualLoading({ label }: { label: string }) {
+  const styles = useThemedStyles(makeStyles);
   return <View style={styles.ritualLoading} accessibilityLiveRegion="polite">
     <Brand variant="horizontal" width={164} decorative />
     <Text style={styles.ritualLoadingLabel}>{label}</Text>
   </View>;
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   screenShell: {
     backgroundColor: colors.surface,
     flex: 1

@@ -2,7 +2,8 @@ import { useState, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import promptData from "../../../../../packages/content/data/journal-prompts.json";
-import { colors, layout, radius, typography } from "../../theme";
+import { layout, radius, typography, type Palette, type ThemeScheme } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { JournalEntry, Language } from "../../types";
 
 // Journal tab (Journal design, Owner decisions 2026-10-31): 7-day mood strip, today's question,
@@ -14,20 +15,21 @@ export type JournalFilter = "all" | "cards" | "notes" | "chat" | "astrology";
 
 export const moodColors: Record<string, string> = {
   calm: "#7FB5A7",
-  curious: colors.rose,
+  curious: "#C9828D",
   reflective: "#9C8CC9",
   hopeful: "#D9A066",
-  stuck: colors.textFaint
+  stuck: "#A8A096"
 };
 
-const sourceStyle: Record<JournalEntry["sourceType"], { icon: keyof typeof Ionicons.glyphMap; color: string }> = {
+// Icon tints follow the palette; on paper the pastel tints give way to the approved text tones.
+const sourceStyleFor = (colors: Palette, scheme: ThemeScheme): Record<JournalEntry["sourceType"], { icon: keyof typeof Ionicons.glyphMap; color: string }> => ({
   daily: { icon: "sunny-outline", color: colors.gold },
   tarot: { icon: "albums-outline", color: colors.rose },
-  manual: { icon: "create-outline", color: "#C8BDF0" },
+  manual: { icon: "create-outline", color: scheme === "light" ? colors.rose : "#C8BDF0" },
   chat: { icon: "chatbubble-ellipses-outline", color: colors.tealOnDark },
   astrology: { icon: "planet-outline", color: colors.gold },
   share_card: { icon: "share-outline", color: colors.textSoft }
-};
+});
 
 const localDayKey = (date: Date) => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 
@@ -65,6 +67,9 @@ export function JournalHome({ language, now, entries, moodLabel, sourceLabel, bo
   onOpenEntry: (entry: JournalEntry) => void;
   empty: ReactNode;
 }) {
+  const { colors, scheme } = useTheme();
+  const sourceStyles = sourceStyleFor(colors, scheme);
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [filter, setFilter] = useState<JournalFilter>("all");
   const [promptOffset, setPromptOffset] = useState(0);
@@ -134,7 +139,7 @@ export function JournalHome({ language, now, entries, moodLabel, sourceLabel, bo
               {topMood ? (
                 <>
                   {vi ? "Tuần này bạn hay thấy " : "This week you often felt "}
-                  <Text style={[s.weekMood, { color: moodColors[topMood] }]}>{moodLabel(topMood).toLocaleLowerCase(vi ? "vi" : "en")}</Text>
+                  <Text style={[s.weekMood, scheme === "light" ? null : { color: moodColors[topMood] }]}>{moodLabel(topMood).toLocaleLowerCase(vi ? "vi" : "en")}</Text>
                   {". "}
                   {pick(promptData.weeklyByMood[topMood as keyof typeof promptData.weeklyByMood] ?? promptData.weeklyEmpty, language)}
                 </>
@@ -161,6 +166,7 @@ export function JournalHome({ language, now, entries, moodLabel, sourceLabel, bo
           const active = item.id === filter;
           return (
             <Pressable key={item.id} accessibilityRole="button" accessibilityState={{ selected: active }} onPress={() => setFilter(item.id)} style={[s.chip, active && s.chipActive]}>
+              {active ? <Ionicons name="checkmark" size={14} color={colors.charcoal} /> : null}
               <Text style={[s.chipText, active && s.chipTextActive]}>{item.label}</Text>
             </Pressable>
           );
@@ -173,7 +179,7 @@ export function JournalHome({ language, now, entries, moodLabel, sourceLabel, bo
         <View key={group.key} style={s.group}>
           <Text style={s.groupLabel}>{group.label}</Text>
           {group.items.map((entry) => {
-            const style = sourceStyle[entry.sourceType] ?? sourceStyle.manual;
+            const style = sourceStyles[entry.sourceType] ?? sourceStyles.manual;
             const time = new Date(entry.createdAt).toLocaleTimeString(vi ? "vi-VN" : "en-GB", { hour: "2-digit", minute: "2-digit" });
             const kicker = [sourceLabel(entry.sourceType), entry.mood ? moodLabel(entry.mood) : ""].filter(Boolean).join(" · ").toLocaleUpperCase(vi ? "vi" : "en");
             return (
@@ -183,7 +189,7 @@ export function JournalHome({ language, now, entries, moodLabel, sourceLabel, bo
                 </View>
                 <View style={s.flex}>
                   <View style={s.entryTop}>
-                    <Text numberOfLines={1} style={[s.entryKicker, { color: style.color }]}>{kicker}</Text>
+                    <Text numberOfLines={1} style={[s.entryKicker, { color: scheme === "light" ? colors.textSmall : style.color }]}>{kicker}</Text>
                     <Text style={s.time}>{time}</Text>
                   </View>
                   <Text numberOfLines={1} style={s.entryTitle}>{entry.title}</Text>
@@ -198,45 +204,45 @@ export function JournalHome({ language, now, entries, moodLabel, sourceLabel, bo
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { gap: 14, paddingTop: 8 },
   flex: { flex: 1, minWidth: 0 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, lineHeight: 40 },
-  iconButton: { width: layout.minimumTouchTarget, height: layout.minimumTouchTarget, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.14)", alignItems: "center", justifyContent: "center" },
-  privacy: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: -8 },
-  search: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", backgroundColor: colors.cardDark, paddingHorizontal: 18, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 15 },
-  kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
+  iconButton: { width: layout.minimumTouchTarget, height: layout.minimumTouchTarget, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
+  privacy: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: -8 },
+  search: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.accentBorder, backgroundColor: colors.cardDark, paddingHorizontal: 18, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 15 },
+  kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   week: { padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 12 },
   days: { flexDirection: "row" },
   day: { flex: 1, alignItems: "center", gap: 6 },
   dot: { width: 28, height: 28, borderRadius: 14 },
-  dotEmpty: { borderWidth: 1, borderStyle: "dashed", borderColor: colors.textDim },
+  dotEmpty: { borderWidth: 1, borderStyle: "dashed", borderColor: colors.outline },
   dotToday: { outlineWidth: 2, outlineStyle: "solid", outlineColor: colors.ivory, outlineOffset: 2 } as object,
-  dayLabel: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 11.5 },
+  dayLabel: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 11.5 },
   dayToday: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily },
   weekLine: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
   weekMood: { fontFamily: typography.bodySemiBoldFontFamily },
-  question: { padding: 18, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", backgroundColor: colors.cardDark, gap: 8 },
+  question: { padding: 18, borderRadius: radius.card, borderWidth: 1, borderColor: colors.accentBorder, backgroundColor: colors.cardDark, gap: 8 },
   questionText: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 29 },
   questionActions: { flexDirection: "row", gap: 10, marginTop: 6 },
   primary: { flex: 1, minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center" },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  secondary: { minHeight: 48, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", alignItems: "center", justifyContent: "center" },
+  secondary: { minHeight: 48, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   secondaryText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14 },
   chipScroll: { flexGrow: 0 },
   chips: { gap: 8 },
-  chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", alignItems: "center", justifyContent: "center" },
+  chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, flexDirection: "row", gap: 6, alignItems: "center", justifyContent: "center" },
   chipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   chipTextActive: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
   group: { gap: 10 },
-  groupLabel: { color: colors.textSoft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, marginTop: 6 },
+  groupLabel: { color: colors.textSmall, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, marginTop: 6 },
   entry: { flexDirection: "row", gap: 12, padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark },
   entryIcon: { width: 40, height: 40, borderRadius: radius.card, alignItems: "center", justifyContent: "center" },
   entryTop: { flexDirection: "row", alignItems: "center", gap: 8 },
   entryKicker: { flex: 1, minWidth: 0, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 },
-  time: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  time: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   entryTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15.5, marginTop: 4 },
-  entryBody: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19, marginTop: 3 }
+  entryBody: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19, marginTop: 3 }
 });
