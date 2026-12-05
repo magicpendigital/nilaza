@@ -1,0 +1,167 @@
+/* Light theme of the public website.
+   Palette: Owner-approved boards web1-*-Light (03/12/2026). Switch: boards theme-sw-Web-* (05/12/2026).
+
+   WHEN IT APPLIES
+   - the visitor chose Sáng: <html data-theme="light"> (set by the switch and, on load, by the pre-paint script);
+   - the visitor follows the device (no data-theme attribute) and the device asks for light.
+   This file is written ONCE for the first case. The build (astro.config.mjs, plugin "nilaza-theme-light")
+   appends a copy for the second case: the same rules inside @media (prefers-color-scheme: light) with
+   html[data-theme="light"] replaced by html:not([data-theme]). Do not write that copy by hand.
+   A visitor who chose Tối on a light device gets neither, so the dark rendering stays untouched.
+
+   HOW IT WORKS
+   1. The palette tokens are re-pointed by ROLE on the page surface:
+      --ink = page surface, --ink-2 = raised surface, --ivory = text, --gold = accent (teal), --moon = muted text.
+   2. Blocks that stay dark or teal by design (home hero with its photo, illustration frames,
+      teal trust section, Safety block, success message) get the original values back ("islands").
+   3. `.paper` blocks already were light; they get their literal values back, one step darker paper (#eee4d2).
+   4. Colours that components hard-code are overridden one by one. Component styles are scoped by Astro
+      (one extra attribute per compound selector), so these overrides carry `:not(#_)`,
+      which outranks them without `!important`. `#_` matches nothing on purpose.
+
+   Light tokens: page #f7f1e6 · strip #eee4d2 · card/input #fffaf1 · text #151416 · secondary #4a4648 ·
+   muted #655f59 · text below 14px #55504c (7:1) · control edges #655f59 · accent #0e5a5a ·
+   primary button #151416 with #f7f1e6 text. No colour outside the approved tables is used. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --ink: #f7f1e6;
+  --ink-2: #fffaf1;
+  --ivory: #151416;
+  --gold: #0e5a5a;
+  --moon: #655f59;
+  --line: rgba(21, 19, 17, .14);
+  --lt-soft: #4a4648;
+  --lt-card: #fffaf1;
+  --btn-bg: #151416;
+  --btn-fg: #f7f1e6;
+  --btn-hover: #343033;
+  --btn-sec-fg: #151416;
+  --edge: #655f59;
+  --tiny: #55504c;
+  --soft-text: #4a4648;
+  --sel: rgba(21, 19, 17, .08);
+}
+
+/* 2 · Islands: dark or teal by design, original palette inside. */
+html[data-theme="light"]:not(#_) #intro.hero,
+html[data-theme="light"]:not(#_) .trust-section,
+html[data-theme="light"]:not(#_) .safe,
+html[data-theme="light"]:not(#_) .feature-media,
+html[data-theme="light"]:not(#_) .form-status[data-kind="ok"] {
+  --ink: #151416;
+  --ink-2: #201d1a;
+  --ivory: #f7f1e6;
+  --gold: #c9a45c;
+  --moon: #a8a3a0;
+  --line: rgba(247, 241, 230, .17);
+  --btn-bg: #c9a45c;
+  --btn-fg: #151416;
+  --btn-hover: #dab96f;
+  --btn-sec-fg: #f7f1e6;
+  --edge: #938f94;
+  --tiny: #b8b0a4;
+  --soft-text: #d0c8bb;
+  --sel: rgba(247, 241, 230, .12);
+  color: #f7f1e6;
+}
+
+/* 3 · Paper blocks: literal ink and ivory, teal accent, darker strip. */
+html[data-theme="light"]:not(#_) .paper {
+  --ink: #151416;
+  --ivory: #f7f1e6;
+  --gold: #0e5a5a;
+  --moon: #655f59;
+  --line: rgba(21, 19, 17, .14);
+}
+html[data-theme="light"]:not(#_) .section.paper { background: #eee4d2; }
+html[data-theme="light"]:not(#_) .paper :is(.message-mark, .council-plus, .answer-mark) { --gold: #c9a45c; }
+html[data-theme="light"]:not(#_) .paper .prose :is(p, li) { color: var(--lt-soft); }
+html[data-theme="light"]:not(#_) .paper .prose a { color: #0e5a5a; }
+
+/* Buttons: charcoal primary with ivory text; gold again inside islands. */
+html[data-theme="light"]:not(#_) .button { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
+html[data-theme="light"]:not(#_) .button:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+html[data-theme="light"]:not(#_) .button.secondary { background: transparent; color: var(--btn-sec-fg); border-color: var(--edge); }
+html[data-theme="light"]:not(#_) .button.secondary:hover { background: transparent; border-color: var(--btn-sec-fg); }
+html[data-theme="light"]:not(#_) .button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Global pieces with hard-coded dark values. */
+html[data-theme="light"]:not(#_) .card { background: var(--lt-card); }
+html[data-theme="light"]:not(#_) .status.available { color: #165848; background: rgba(14, 90, 90, .08); border-color: #165848; }
+html[data-theme="light"]:not(#_) .status.beta { color: #75531c; background: rgba(201, 164, 92, .12); border-color: #75531c; }
+html[data-theme="light"]:not(#_) .prose blockquote { background: rgba(14, 90, 90, .06); }
+html[data-theme="light"]:not(#_) .shared-note { color: #0e5a5a; border-color: #0e5a5a; }
+html[data-theme="light"]:not(#_) .feature-copy > p,
+html[data-theme="light"]:not(#_) .legal-description { color: var(--lt-soft); }
+
+/* Header, menus, footer. */
+html[data-theme="light"]:not(#_) .site-header { background: rgba(247, 241, 230, .97); }
+html[data-theme="light"]:not(#_) .mobile-nav-panel { background: #f7f1e6; box-shadow: 0 18px 30px rgba(21, 19, 17, .12); }
+html[data-theme="light"]:not(#_) .primary-nav a,
+html[data-theme="light"]:not(#_) .help-utility { color: var(--lt-soft); }
+html[data-theme="light"]:not(#_) .primary-nav a:hover,
+html[data-theme="light"]:not(#_) .primary-nav a:focus-visible,
+html[data-theme="light"]:not(#_) .help-utility:hover { color: #151416; }
+html[data-theme="light"]:not(#_) .primary-nav a[aria-current],
+html[data-theme="light"]:not(#_) .help-utility[aria-current] { color: #0e5a5a; }
+html[data-theme="light"]:not(#_) .language-picker summary,
+html[data-theme="light"]:not(#_) .mobile-menu-toggle { border-color: var(--edge); }
+html[data-theme="light"]:not(#_) .language-picker[open] summary,
+html[data-theme="light"]:not(#_) .mobile-menu-toggle:hover,
+html[data-theme="light"]:not(#_) .mobile-menu-toggle:focus-visible { border-color: #0e5a5a; }
+html[data-theme="light"]:not(#_) .language-list { box-shadow: 0 12px 30px rgba(21, 19, 17, .16); }
+html[data-theme="light"]:not(#_) .language-option[aria-current="true"] { background: rgba(14, 90, 90, .1); }
+html[data-theme="light"]:not(#_) a.language-option:hover { background: rgba(21, 19, 17, .06); }
+html[data-theme="light"]:not(#_) .mobile-nav-panel a:hover,
+html[data-theme="light"]:not(#_) .mobile-nav-panel a:focus-visible { background: rgba(14, 90, 90, .08); }
+
+/* Sticky signup bar and back-to-top. */
+html[data-theme="light"]:not(#_) .back-to-top { background: var(--lt-card); border-color: var(--edge); box-shadow: 0 10px 28px rgba(21, 19, 17, .14); }
+html[data-theme="light"]:not(#_) .back-to-top:hover,
+html[data-theme="light"]:not(#_) .back-to-top:focus-visible { border-color: #0e5a5a; }
+html[data-theme="light"]:not(#_) .floating-bar.with-cta { background: var(--lt-card); border-color: var(--edge); box-shadow: 0 10px 28px rgba(21, 19, 17, .14); }
+html[data-theme="light"]:not(#_) .floating-bar.with-cta .back-to-top { box-shadow: none; }
+
+/* Page heroes that used a teal glow on the dark page: plain paper in light (board web1-Compare-Light). */
+html[data-theme="light"]:not(#_) .hero:not(#intro),
+html[data-theme="light"]:not(#_) .intent-hero,
+html[data-theme="light"]:not(#_) .help-hero,
+html[data-theme="light"]:not(#_) .share-hero { background: none; }
+
+/* Waitlist form: same variables the component already uses on paper. */
+html[data-theme="light"]:not(#_) .waitlist {
+  --form-link: #0e5a5a;
+  --form-strong: #151416;
+  --msg-info-line: #0e5a5a;
+  --msg-info-ink: #0e5a5a;
+  --msg-info-bg: #fffaf1;
+  --msg-err-bg: #fffaf1;
+  --price-ink: #4a4648;
+  --price-line: rgba(21, 19, 17, .14);
+  --bar-track: rgba(21, 19, 17, .14);
+  --bar-fill: #0e5a5a;
+}
+html[data-theme="light"]:not(#_) .waitlist :is(input, select),
+html[data-theme="light"]:not(#_) .date-form input { background: var(--lt-card); color: #151416; border-color: var(--edge); color-scheme: light; }
+html[data-theme="light"]:not(#_) .waitlist :is(input, select):focus,
+html[data-theme="light"]:not(#_) .date-form input:focus { border-color: #0e5a5a; }
+html[data-theme="light"]:not(#_) .waitlist input[aria-invalid="true"] { border-color: #151416; }
+html[data-theme="light"]:not(#_) .waitlist input::placeholder { color: #655f59; opacity: 1; }
+html[data-theme="light"]:not(#_) .consent span { color: var(--lt-soft); }
+html[data-theme="light"]:not(#_) .beta-notice { background: var(--lt-card); border-color: rgba(21, 19, 17, .14); color: #151416; }
+html[data-theme="light"]:not(#_) .beta-notice > p:not(.eyebrow):not(.beta-more) { color: var(--lt-soft); }
+
+/* Share pages. */
+html[data-theme="light"]:not(#_) .share-cta { border-color: rgba(14, 90, 90, .45); background: var(--lt-card); }
+html[data-theme="light"]:not(#_) .orientation { border-color: rgba(14, 90, 90, .5); }
+html[data-theme="light"]:not(#_) .card-figure img { border-color: rgba(21, 19, 17, .14); }
+
+/* Logo: charcoal file on the light page (both files are in the page; see Brand.astro). */
+html[data-theme="light"]:not(#_) .brand-on-dark { display: none; }
+html[data-theme="light"]:not(#_) .brand-on-light { display: block; }
+
+/* Home hero keeps its dark photo (Owner decision); a thin gold line marks where the light page starts. */
+html[data-theme="light"]:not(#_) #intro.hero { border-bottom: 3px solid #c9a45c; }
+
+/* Theme switch panel: softer shadow on paper. */
+html[data-theme="light"]:not(#_) .theme-panel { box-shadow: 0 12px 30px rgba(21, 19, 17, .16); }

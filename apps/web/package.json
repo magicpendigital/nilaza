@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
+    "test": "node --test tests/themePreference.test.mjs",
     "build": "astro build && pagefind --site dist && node ../../scripts/check-web-compatibility.mjs",
     "preview": "astro preview",
     "deploy:staging": "wrangler pages deploy dist --project-name nilaza-web-staging --branch main --commit-dirty=true"

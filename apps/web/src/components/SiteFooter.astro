@@ -1,11 +1,14 @@
 ---
 import Brand from "./Brand.astro";
+import ThemeSwitch from "./ThemeSwitch.astro";
 import { copy, type Locale } from "../lib/site";
 const { locale } = Astro.props as { locale: Locale };
 ---
 <footer>
   <div class="shell footer-grid">
-    <div><Brand variant="wordmark" width={160} /><p class="note">{copy[locale].footer}</p></div>
+    <div><Brand variant="wordmark" lightTone="charcoal" width={160} /><p class="note">{copy[locale].footer}</p></div>
+    <!-- The Giao diện control sits in its own bordered block, apart from the links (and from the account-deletion link). -->
+    <div class="footer-theme"><ThemeSwitch {locale} variant="strip" place="footer" /></div>
     <nav class="links" aria-label={locale === "vi" ? "Liên kết cuối trang" : "Footer links"}>
       <a href={`/${locale}/help`}>{locale === "vi" ? "Trợ giúp" : "Help"}</a>
       <a href={`/${locale}/privacy`}>{locale === "vi" ? "Quyền riêng tư" : "Privacy"}</a>
@@ -15,4 +18,4 @@ const { locale } = Astro.props as { locale: Locale };
     </nav>
   </div>
 </footer>
-<style>footer{border-top:1px solid var(--line);padding:44px 0 52px}.footer-grid{display:flex;justify-content:space-between;gap:30px}.wordmark{font-family:var(--display);font-size:1.5rem;letter-spacing:.18em;margin:0 0 8px}.note{max-width:600px;color:var(--moon);font-size:.86rem}.links{display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:flex-end;gap:4px 10px}.links a{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;color:var(--moon);font-size:.8rem;text-decoration:none}.links a:hover{color:var(--gold)}@media(max-width:700px){.footer-grid{display:block}.links{justify-content:flex-start;margin:18px 0 0 -8px}}</style>
+<style>footer{border-top:1px solid var(--line);padding:44px 0 52px}.footer-grid{display:flex;justify-content:space-between;gap:30px}.footer-grid>div:first-child{flex:1 1 300px;min-width:0}.footer-theme{order:3;flex:none;padding-left:30px;border-left:1px solid var(--line)}:global(html:not([data-theme-ready])) .footer-theme{display:none}.wordmark{font-family:var(--display);font-size:1.5rem;letter-spacing:.18em;margin:0 0 8px}.note{max-width:600px;color:var(--moon);font-size:.86rem}.links{display:flex;flex:1 1 260px;flex-wrap:wrap;align-content:flex-start;justify-content:flex-end;gap:4px 10px}.links a{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;color:var(--moon);font-size:.8rem;text-decoration:none}.links a:hover{color:var(--gold)}@media(max-width:1000px){.footer-grid{display:block}.footer-theme{margin:18px 0 0;padding:0 0 18px;border-left:0;border-bottom:1px solid var(--line)}.links{justify-content:flex-start;margin:10px 0 0 -8px}}@media(max-width:700px){.footer-grid{display:block}.links{justify-content:flex-start;margin:18px 0 0 -8px}}</style>
