@@ -276,19 +276,21 @@
     },
     {
       "id": "theme-switch-2026-12-05",
-      "title": "Nút chuyển giao diện Sáng / Tối / Theo hệ thống cho website và ứng dụng, kèm bảng độ tương phản chữ trước/sau (nháp 05/12; trang trên canvas Tarot & Chiêm tinh)",
+      "title": "Nút chuyển giao diện Sáng / Tối / Theo thiết bị cho website và ứng dụng, kèm bảng độ tương phản chữ trước/sau (nháp 05/12 vòng 2; trang trên canvas Tarot & Chiêm tinh)",
       "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-theme-switch-2026-12-05",
       "screens": [
-        "Ghi chú: quy tắc website và ứng dụng, phạm vi theo giai đoạn, câu hỏi Owner, phần chưa kiểm chứng (board theme-sw-Notes)",
-        "Website 1440: nút Giao diện ở thanh trên và dải ba nút ở chân trang, tối và sáng, tiếng Việt và tiếng Anh, ba trạng thái, tiêu điểm bàn phím, khi tắt JavaScript (board theme-sw-Web-Desktop)",
-        "Website 390: dải ba nút trong menu và ở chân trang, tối và sáng, form và khối teal, chữ 150% (board theme-sw-Web-Mobile)",
+        "Ghi chú: quy tắc website và ứng dụng, phạm vi theo giai đoạn, câu hỏi Owner, trả lời góp ý nhóm khách hàng vòng 2, phần chưa kiểm chứng (board theme-sw-Notes)",
+        "Website 1440: nút “Giao diện · Tối” ở thanh trên và dải ba nút ở chân trang có dòng trạng thái, tối và sáng, tiếng Việt và tiếng Anh, ba trạng thái, tiêu điểm bàn phím, khi tắt JavaScript (board theme-sw-Web-Desktop)",
+        "Website 390: dải ba nút ở đầu menu và ở chân trang (tách khỏi nhóm liên kết), tối và sáng, form và khối teal, chữ 150% (board theme-sw-Web-Mobile)",
         "Ứng dụng: Tôi → Giao diện, ba lựa chọn, tối và sáng, 360 và 412, chữ 150% (board theme-sw-App-Settings)",
-        "Ứng dụng: Hôm nay, kết quả Tarot, Trò chuyện, Nhật ký, Tôi ở giao diện tối và sáng, bố cục giản lược để xem màu (board theme-sw-App-Screens)",
-        "Độ tương phản trước/sau: các cặp chữ và nền chưa đạt và giá trị đề xuất, số tính bằng công thức (board theme-sw-Contrast)"
+        "Ứng dụng: Hôm nay (dòng báo một lần), kết quả Tarot (Lưu vào Nhật ký, Chia sẻ), Trò chuyện, Nhật ký, Tôi ở giao diện tối và sáng, bố cục giản lược để xem màu (board theme-sw-App-Screens)",
+        "Độ tương phản trước/sau: các cặp chữ và nền chưa đạt và giá trị đề xuất, thêm nhóm chữ nhỏ dưới 14px với mục tiêu 7:1, số tính bằng công thức (board theme-sw-Contrast)",
+        "Ứng dụng: bước chia sẻ lá bài, xem trước ảnh luôn nền tối trong app sáng và tối, khổ dọc 9:16 và vuông (board theme-sw-Share)",
+        "Ứng dụng chữ lớn: bản sáng 150% cho Giao diện, Nhật ký, Trò chuyện kèm thanh điều hướng; 200% cho màn Giao diện ở sáng và tối (board theme-sw-App-LargeText)"
       ],
       "status": "draft",
       "approvedOn": null,
-      "approvalNote": "Drawn 05/12/2026 (canvas version 1796439329-7bc4) for the Owner request of 05/12/2026: a light / dark / system switch on web and app and fixing low-contrast text. NOT approved for code: the customer panel has not run and the Owner has not reviewed it. Open Owner questions are on board theme-sw-Notes (default when unset, app scope by phase, three new brand colour variants #E6CC96, #75531C, #8F4653, lighter secondary text, stronger control borders, header button label, Admin). Contrast ratios are computed by the WCAG formula from token values, not measured on a screen; app screens are simplified layouts for colour review only; sample copy is not content-reviewed. UX analysis: docs/design/ux-analysis/theme-switch-2026-12-05.md.",
+      "approvalNote": "Drawn 05/12/2026 for the Owner request of 05/12/2026: a light / dark / system switch on web and app and fixing low-contrast text. Round 2 (canvas version 1796440653-93a2, eight boards) revises round 1 (1796439329-7bc4) after the orchestrator ran the synthetic customer panel (4 personas, no P0; record and designer answers in docs/customer-reviews/theme-switch-2026-12-05.md); the panel has not re-read round 2. NOT approved for code: the Owner has not reviewed it. New Owner questions from round 2: third option label (Theo thiết bị on the boards vs the Owner's Theo hệ thống), a light share card, a light website hero, a 7:1 target for small text with new value #55504C, the one-time hint on Hôm nay. Open Owner questions are on board theme-sw-Notes (default when unset, app scope by phase, three new brand colour variants #E6CC96, #75531C, #8F4653, lighter secondary text, stronger control borders, header button label, Admin). Contrast ratios are computed by the WCAG formula from token values, not measured on a screen; app screens are simplified layouts for colour review only; sample copy is not content-reviewed. UX analysis: docs/design/ux-analysis/theme-switch-2026-12-05.md.",
       "featurePlans": [
         "docs/feature-plans/theme-switch-design-2026-12-05.json"
       ]

@@ -14,6 +14,7 @@
     "docs/design/ARTIFACT_REGISTRY.json",
     "docs/design/SCREEN_CONTRACTS.json",
     "docs/design/ux-analysis/theme-switch-2026-12-05.md",
+    "docs/customer-reviews/theme-switch-2026-12-05.md",
     "PLAN.md"
   ],
   "untouchedSurfaces": [
@@ -77,7 +78,7 @@
     {
       "name": "nilaza-ux-design-gate",
       "decision": "verified-current",
-      "evidence": "Steps 1 to 4 and 7 done here (impact review, design lookup, UX analysis, prototype page on the existing canvas, registry and contract sync); Step 5 (customer panel) and Step 6 (Owner approval) are not done and are left to the orchestrator and the Owner."
+      "evidence": "Steps 1 to 4 and 7 done here (impact review, design lookup, UX analysis, prototype page on the existing canvas, registry and contract sync); Step 5 (customer panel) was run by the orchestrator on round 1 with 4 personas; this agent answered each finding and republished round 2 (canvas 1796440653-93a2). Step 6 (Owner approval) is not done."
     }
   ],
   "dependencyReview": {
@@ -100,6 +101,7 @@
       "docs/design/ARTIFACT_REGISTRY.json",
       "docs/design/SCREEN_CONTRACTS.json",
       "docs/design/ux-analysis/theme-switch-2026-12-05.md",
+      "docs/customer-reviews/theme-switch-2026-12-05.md",
       "PLAN.md"
     ],
     "note": "Design documents only, made in the agent worktree on branch claude/theme-design-2026-12-05."
@@ -110,12 +112,12 @@
     "npm run design:contract:test"
   ],
   "managerTestPath": "Mở canvas Nilaza Tarot & Chiêm tinh, trang \"Nút chuyển giao diện (nháp 05/12)\" (https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-theme-switch-2026-12-05): xem bảng ghi chú, bảng website 1440 và 390, bảng ứng dụng Tôi → Giao diện, năm màn chính tối và sáng, và bảng độ tương phản trước/sau.",
-  "residualRisk": "Contrast ratios are computed by formula from token values, not measured on a real screen; the per-use audit of teal text in the app (36 uses) is not done; boards were not opened in a viewer by this agent and nothing was seen on a device; the customer panel has not run; sample copy is not content-reviewed; the app effort estimate (3 to 4 weeks for a ThemeProvider) is unmeasured; proposed token values need Owner approval because they add brand colour variants.",
+  "residualRisk": "Contrast ratios are computed by formula from token values, not measured on a real screen; the per-use audit of teal text in the app (36 uses) is not done; boards were not opened in a viewer by this agent and nothing was seen on a device; the customer panel (run by the orchestrator, 4 personas, no P0) has seen round 1 only and has not re-read round 2; sample copy is not content-reviewed; the app effort estimate (3 to 4 weeks for a ThemeProvider) is unmeasured; proposed token values need Owner approval because they add brand colour variants.",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false
   },
-  "note": "Design step awaiting the customer panel (run independently by the orchestrator) and Owner approval. NOT owner-approved; no UI code may start from this record. customerReview is not recorded because no panel has run; when the design is approved a separate code lot needs its own record with designReview status owner-approved and a customerReview record path.",
+  "note": "Design step, round 2 after the customer panel (run independently by the orchestrator), awaiting Owner approval. NOT owner-approved; no UI code may start from this record. The panel findings as relayed and the designer answers are in docs/customer-reviews/theme-switch-2026-12-05.md; this docs-only record carries no customerReview block because it changes no UI. When the design is approved a separate code lot needs its own record with designReview status owner-approved and a customerReview record path.",
   "designReview": {
     "exempt": true,
     "exemptReason": "Design step only: this record writes documents and registers a DRAFT canvas page; it changes no UI source. The design is NOT owner-approved and awaits the customer panel and the Owner; the exemption does not allow any UI code."

@@ -2,8 +2,8 @@
 
 - Yêu cầu Owner 05/12/2026: “Có nút chuyển giao diện sáng / tối / hệ thống trên cả UI của web và app. Có sửa chữ có độ tương phản kém.”
 - Phạm vi: website công khai (`apps/web`) và ứng dụng di động (`apps/mobile`). Admin chưa nằm trong bản nháp này.
-- Bản vẽ: https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-theme-switch-2026-12-05 (canvas phiên bản 1796439329-7bc4, sáu bảng `theme-sw-*`).
-- Tình trạng: **bản nháp thiết kế**. Chưa sửa mã giao diện. Chưa chạy nhóm khách hàng giả định. Chưa có Owner duyệt.
+- Bản vẽ: https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-theme-switch-2026-12-05 (canvas phiên bản 1796440653-93a2, vòng 2, tám bảng `theme-sw-*`; vòng 1 là 1796439329-7bc4, sáu bảng).
+- Tình trạng: **bản nháp thiết kế**. Chưa sửa mã giao diện. Nhóm khách hàng giả định (4 chân dung, do người điều phối chạy) đã xem vòng 1; bản vòng 2 đã sửa theo góp ý nhưng chưa được nhóm xem lại (xem mục 14). Chưa có Owner duyệt.
 - Hồ sơ: `docs/feature-plans/theme-switch-design-2026-12-05.json`.
 
 ## 0. Rà tác động hệ thống
@@ -169,3 +169,49 @@ Chưa làm: rà từng chỗ trong 36 chỗ ứng dụng dùng chữ teal (chỗ
 **Đã kiểm chứng:** giá trị màu đọc từ mã trên `main` (8e12d92) và từ tệp `theme-light.css` của nhánh W2; tỉ lệ tính bằng script; cấu trúc thanh trên, chân trang, màn Tôi và nhãn năm tab đọc từ mã; sáu bảng đã dựng thử trên trình duyệt cục bộ để kiểm bố cục (phông chữ thay thế, không phải phông thật) rồi đăng lên canvas; `design:contract-check`, `design:contract:test` và `feature:preflight` đạt.
 
 **Chưa kiểm chứng:** tương phản trên màn hình thật; bảng trên canvas chưa được mở lại trong trình xem của canvas sau khi đăng; TalkBack, phím Back, chữ 150–200% trên máy; hành vi không nháy màu trên bản website chạy thật; thời gian làm; phản ứng của khách hàng; chữ mẫu chưa qua rà soát nội dung; bản tiếng Anh chỉ có nhãn nút.
+
+## 14. Vòng 2 sau nhóm khách hàng giả định (05/12/2026)
+
+Người điều phối chạy 4 chân dung (gen_z, emotional_reflection, wisdom_mentor, social_sharer; bỏ premium_buyer vì không có bước trả tiền) trên bản vòng 1. Không có mức chặn P0. Góp ý và phần tranh luận ghi ở `docs/customer-reviews/theme-switch-2026-12-05.md`. Mục này thay cho các điểm tương ứng ở mục 3 đến 12; nơi nào khác nhau thì mục 14 là bản hiện hành.
+
+**Đã nhận và đã vẽ lại**
+
+- Chia sẻ (P1): nút “Chia sẻ” ở kết quả Tarot; bảng mới `theme-sw-Share` xem trước ảnh (luôn nền tối) khổ dọc 9:16 và vuông trong app sáng và tối; câu “Ảnh chia sẻ luôn nền tối” bằng chữ thường.
+- Hai câu “luôn nền tối” và “chỉ lưu trên điện thoại này” nằm ngay dưới ba lựa chọn, chữ thường; thêm dòng báo một lần khi lần đầu gặp màn luôn tối ở giao diện Sáng.
+- Biểu tượng: dòng Giao diện dùng hình tròn nửa sáng nửa tối cố định, giá trị ghi bằng chữ; nhắc lá bài dùng chuông; ngày sinh dùng lịch.
+- Website: nút ghi “Giao diện · Tối”; dòng trạng thái có cả ở máy tính; một thứ tự ở mọi nơi (Sáng · Tối · Theo thiết bị); trên điện thoại dải ba nút lên đầu menu; ở chân trang nút Giao diện tách khỏi nhóm liên kết có “Xóa tài khoản ứng dụng”.
+- Người đang dùng bản cũ giữ Tối sau cập nhật cho tới khi tự chọn. Chuyển màu mờ dần khoảng 200 ms, không nháy trắng; bật giảm chuyển động thì đổi tức thì (thay cho “không hiệu ứng” ở mục 3 và 5).
+- Chữ lớn: bảng mới `theme-sw-App-LargeText` (bản sáng 150% cho Giao diện, Nhật ký, Trò chuyện kèm thanh điều hướng; 200% cho màn Giao diện ở sáng và tối).
+- Câu chữ: “Theo thiết bị” thay “Theo hệ thống” trên bản vẽ; mô tả “Nền sáng, chữ đậm”, “Nền tối, chữ sáng”, “Theo điện thoại của bạn, sáng hay tối”; trạng thái “Đang dùng: Tối.” / “Đang theo điện thoại: tối.”; “Lưu vào Nhật ký” và “Đã lưu vào Nhật ký”; lời chào theo giờ.
+- Riêng tư: dòng ngày sinh chỉ ghi “Đã nhập”. Ghi chú thiết kế nằm ngoài khung màn hình, viền đứt, ghi “không lên trang thật”.
+
+**Nhận một phần hoặc không nhận**
+
+- Không đặt biểu tượng trăng/mặt trời cố định ở đầu màn Hôm nay: cài đặt hiếm khi đổi, sẽ tranh chỗ với nội dung hằng ngày. Thay bằng dòng báo một lần sau cập nhật.
+- Không thêm nút thứ tư ở thanh trên website điện thoại: ở 390 và chữ 150% không còn chỗ; trăng/mặt trời không nói được ba trạng thái.
+- Phần mở đầu website vẫn tối ở bản sáng (bản W2 giữ ảnh nền tối): chỉ thêm vạch vàng mảnh và câu xác nhận “Ảnh mở đầu trang luôn nền tối”; không vẽ lại phần mở đầu trong lô này.
+- Vàng ở bản sáng: nhãn mục và phần gắn với chia sẻ dùng vàng đậm `#75531C`; liên kết và trạng thái đang chọn vẫn teal.
+
+**Bổ sung bảng tương phản (số tính bằng công thức, chưa đo trên màn hình)**
+
+| # | Nơi | Trước | Tỉ lệ | Sau | Tỉ lệ | Mục tiêu |
+|---|---|---|---|---|---|---|
+| 24 | App tối: chữ nhỏ dưới 14px trên thẻ `#211F1D` | `#8F877C` | 4,63 | `#B8B0A4` (trên `surfaceHigh`: 6,73) | 7,65 | 7 (đề xuất) |
+| 25 | App sáng: chữ nhỏ trên giấy ngà `#F7F1E6` | `#655F59` | 5,60 | `#55504C` (mới) | 7,08 | 7 (đề xuất) |
+| 26 | App sáng: chữ nhỏ trên thẻ `#FFFAF1` | `#655F59` | 6,05 | `#55504C` | 7,65 | 7 (đề xuất) |
+| 27 | App sáng: nhãn mục vàng trên thẻ `#FFFAF1` | `#C9A45C` | 2,25 | `#75531C` (trên `#EEE4D2`: 5,53) | 6,70 | 4,5 |
+
+Chốt các chỗ trước ghi “hoặc”: chữ hồng trên `surfaceHighest` dùng `#D595A0`; sao ở bản sáng dùng `#75531C`; chữ vàng trên giấy: liên kết và trạng thái đang chọn dùng teal, nhãn mục dùng `#75531C`. Trên ảnh chia sẻ (nền `#102222`): chữ ngà 14,66; chữ phụ `#D8D0C4` 10,78; vàng 7,02.
+
+**Câu hỏi mới cho Owner (nối tiếp mục 11)**
+
+9. Tên lựa chọn thứ ba: “Theo thiết bị” (bản vẽ, theo góp ý) hay giữ “Theo hệ thống” (chữ của Owner)?
+10. Ảnh chia sẻ nền sáng: đề xuất chưa làm; có muốn thêm ở lô sau?
+11. Phần mở đầu website ở bản sáng: giữ ảnh nền tối (đề xuất) hay đặt ảnh sáng riêng ở lô khác?
+12. Mục tiêu 7:1 cho chữ nhỏ dưới 14px và màu mới `#55504C`: đồng ý dùng làm quy tắc?
+13. Dòng báo một lần ở màn Hôm nay sau cập nhật: đồng ý, hay không báo gì?
+
+**Đã kiểm chứng / chưa kiểm chứng của vòng 2**
+
+- Đã kiểm chứng: tám bảng dựng thử trên trình duyệt cục bộ (không tràn khung bảng; xem ảnh chụp từng bảng); tỉ lệ mới tính bằng script; canvas đăng ở chế độ vá, các bảng khác không đổi (so sánh tệp bố cục trước và sau).
+- Chưa kiểm chứng: nhóm khách hàng chưa xem lại vòng 2; chưa mở lại trong trình xem của canvas sau khi đăng; chưa thử trên máy thật (TalkBack, chữ 150–200%, bảng chia sẻ Android); thời lượng 200 ms và hành vi “giữ Tối sau cập nhật” mới là quy tắc thiết kế, chưa có mã.
