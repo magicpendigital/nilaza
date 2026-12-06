@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "taskId": "admin-event-design-2026-12-06",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Docs only: record the Owner-approved design of the Admin \"Sự kiện mở quyền\" screen (grants Premium guides to everyone for a limited time) in the design registry, screen contracts, UX analysis, customer-review record and PLAN.md. No app, Admin or server code, no SQL, no deploy.",
+  "goal": "Bring canvas, registry and screen contract back in sync after the Owner approved the Admin event board on 06/12/2026, record the Owner-final event rules and the synthetic customer-panel findings with accepted and rejected items, and state in PLAN.md that the customer-side in-app screens are not drawn yet, so N2 (SQL) and N3 (server tier check, Admin screen) do not start without their own design and approvals.",
+  "successCriteria": [
+    "ARTIFACT_REGISTRY entry nil-pricing-2026-12-05 lists the board nilp-Admin-Event, quotes the Owner approval of 06/12/2026 with canvas version 1796524166-af4c, and states that the customer-side in-app screens are not drawn.",
+    "SCREEN_CONTRACTS has a row for nilp-Admin-Event on page nil-pricing-2026-12-05 with plannedStep N3 and the open gaps; design:contract-check passes.",
+    "The customer-review record has a round-3 section with every finding labelled hypothesis, the accepted, partly accepted and rejected items (including the rejection of \"X Nil per message\" and of the 30-minute grace), and the remaining dissent.",
+    "A UX analysis file records the Owner-final rules, states, purchase psychology and what is unverified.",
+    "PLAN.md N2 and N3 carry the event rules and the rule that the in-app screens need their own design before code; the header line has one sentence about the approval.",
+    "No app code, SQL, deploy, secret or setting changed."
+  ],
+  "writeScope": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/ux-analysis/admin-event-2026-12-06.md",
+    "docs/customer-reviews/nil-pricing-admin-2026-12-05.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/*, supabase/*, packages/*",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "None; documentation only. The design adds an Admin tab \"Sự kiện\" next to Free and Premium in a later lot.",
+    "dataWrite": "None now. Later (N2, separate Owner approval of SQL): an event table with start, end, per-guide scope, Premium Nil bonus.",
+    "backendContract": "None now. Later (N3): ai-persona-chat looks up the guide tier by slug in the database and checks the account tier or an active event; the client value is not trusted.",
+    "adminVisibility": "None now; a push to main still deploys Admin staging.",
+    "privacySafety": "No personal data read or written. Safety frame and 115 stay active during and after events by rule.",
+    "observability": "Documented only: real AI cost of an event on the Finance board; purchases in the 7 days after, for measuring only.",
+    "rollback": "Revert the commit."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json (board row)",
+    "docs/design/ARTIFACT_REGISTRY.json (entry nil-pricing-2026-12-05)"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/NIL_ADMIN_PRICING_FINANCE_2026-12-05.vi.md",
+      "sha256": "d29c41523c5461fa915868ccc1ce4a2e78f66dcd5aebdc3d04b05b76b966d4b7",
+      "reason": "Admin pricing and finance specification the event board extends."
+    },
+    {
+      "path": "docs/NIL_STRATEGY_V2_2026-12-03.vi.md",
+      "sha256": "b4ed5fa123bff5d1bd78a0081f91d9cd78e7dcb4f25d0fbebc1d91820734ae6c",
+      "reason": "Nil rules carried over: customers never see Nil numbers."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before commit; Delivery rule followed."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Step 7 sync: registry entry, screen contract row, UX analysis, panel record."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Three personas, all findings hypothesis, designer decisions recorded with dissent."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package, API or price page used; documentation only."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent persona output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy that the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/design/ux-analysis/admin-event-2026-12-06.md",
+      "docs/customer-reviews/nil-pricing-admin-2026-12-05.md",
+      "PLAN.md"
+    ],
+    "note": "Registry entry and screen-contract row for the approved event board, UX analysis, round-3 section of the customer-review record, PLAN.md N2/N3 and header; made in worktree event-wt on branch claude/admin-event-design-2026-12-06."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/admin-event-design-2026-12-06.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở docs/design/ux-analysis/admin-event-2026-12-06.md (quy tắc Owner chốt 06/12), phần «Vòng 3» cuối docs/customer-reviews/nil-pricing-admin-2026-12-05.md (phát hiện, cái nhận, cái từ chối), và mục N2, N3 trong PLAN.md.",
+  "residualRisk": "Design only. The panel ran on the rules text and the Admin screenshots before the Owner answered six questions, and was not re-run; the customer-side in-app screens are not drawn; wording has not passed nilaza-content-review; all numbers on the board (30 Nil bonus, 100 maximum, costs) are samples; real AI cost of an event is unmeasured; the server does not yet check guide tier (N3); the event table does not exist (N2).",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Owner 06/12/2026: premium-preview becomes an event; asked for the Admin design on the canvas; answered six questions; confirmed the Premium Nil bonus is event-only; approved the design (\"Duyệt thiết kế\", canvas 1796524166-af4c). Merge and push to main need the Owner approval for this feature.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Documentation only: no app or Admin UI code is written in this task. The Admin event board is owner-approved in the design registry since 06/12/2026; the later implementation record must carry an owner-approved designReview with that approval reference, and the customer-side in-app screens need their own design first."
+  },
+  "customerReview": {
+    "personas": [
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/nil-pricing-admin-2026-12-05.md",
+    "purchasePsychology": "No countdown, no fake discount, no automatic purchase invitation after the event; the end-date line is always shown and static; customers never see Nil numbers (the cost line has none); Premium is only offered when the customer taps; purchases in the 7 days after are measured for reporting only; safety frame and 115 always active.",
+    "shareMotivation": "None: an event is an access window and has no share card in this lot."
+  }
+}
