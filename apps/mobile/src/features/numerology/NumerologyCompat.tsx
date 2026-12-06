@@ -156,11 +156,11 @@ function CompatCard({ row, language }: { row: CompatRow; language: Language }) {
         {row.a.root !== row.b.root ? <Text style={s.proText}>{relationshipNeed(row.b, language)}</Text> : null}
       </View>
       <View style={s.pro}>
-        <Text style={[s.proTitle, { color: colors.tealOnDark }]}>{vi ? "Điểm chung" : "Common ground"}</Text>
+        <Text style={[s.proTitle, { color: colors.textBody }]}>{vi ? "Điểm chung" : "Common ground"}</Text>
         <Text style={s.proText}>{pair.common}</Text>
       </View>
       <View style={[s.pro, s.proWatch]}>
-        <Text style={[s.proTitle, { color: colors.gold }]}>{vi ? "Còn căng" : "Still tense"}</Text>
+        <Text style={[s.proTitle, { color: colors.textBody }]}>{vi ? "Còn căng" : "Still tense"}</Text>
         <Text style={s.proText}>{pair.tension}</Text>
       </View>
       <Text style={s.who}>{copy.questionTitle}</Text>
@@ -280,7 +280,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, textAlign: "center" },
   disabled: { opacity: 0.45 },
   panel: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 10 },
-  panelKicker: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
+  panelKicker: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   panelBody: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
   bold: { fontFamily: typography.bodySemiBoldFontFamily },
   pairRow: { flexDirection: "row", gap: 12 },
@@ -299,7 +299,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   cardTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 20, lineHeight: 25, flexShrink: 1 },
   badge: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 12, borderWidth: 1, overflow: "hidden", textAlign: "center" },
   needs: { padding: 12, borderRadius: radius.card, backgroundColor: alpha(colors.errorText, 0.1), gap: 6 },
-  needsTitle: { color: colors.rose, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 0.6 },
+  needsTitle: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 0.6 },
   duo: { padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 12 },
   duoRow: { flexDirection: "row", alignItems: "center" },
   duoLink: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", marginBottom: 22 },

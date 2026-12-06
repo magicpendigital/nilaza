@@ -131,5 +131,5 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   stageText: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   stageCurrent: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily },
   note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  error: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 13.5 }
+  error: { color: colors.errorText, fontFamily: typography.bodyFontFamily, fontSize: 14 }
 });

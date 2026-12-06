@@ -581,7 +581,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     marginBottom: spacing.xs
   },
   synthesisLabel: {
-    color: colors.gold,
+    color: colors.textBody,
     fontFamily: typography.bodySemiBoldFontFamily,
     fontSize: 12,
     marginTop: spacing.xs

@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "taskId": "contrast-7-1-2026-12-06",
+  "ownerAgent": "contrast_7_1_subagent_claude",
+  "lane": "Mobile UI and public website UI: colour-only follow-up of the Owner-approved theme switch (Owner decisions of 06/12/2026).",
+  "goal": "Raise every text below 14px to a 7:1 contrast ratio in the light and dark themes of the mobile app and the website, using the rule values #55504C (light) and #B8B0A4 (dark) and existing palette colours only; fix the light-theme danger button that shows grey instead of red; record the Owner approval of the always-dark screens.",
+  "successCriteria": [
+    "A dependency-free script computes WCAG 2.x contrast ratios and checks the small-text pairs of the app palette and the website; a before/after table is committed under docs/design/.",
+    "App: small text (below 14px) on paper, cards, raised surfaces and tinted tiles reaches 7:1 in both themes; brown-gold small labels on paper (6.2-6.7:1) and small text on pale-teal tiles (5.1-5.7:1) are closed.",
+    "Website: teal label on #EEE4D2 (6.33:1), green status label (6.55:1) and brown Beta label (6.14:1) on light cards reach 7:1.",
+    "No colour outside the existing palette and the two rule values is introduced.",
+    "The destructive button in the light theme reads as red, not grey.",
+    "Registry approvalNote, SCREEN_CONTRACTS gaps and PLAN.md record the Owner decision of 06/12/2026 on the always-dark screens.",
+    "Mobile tsc, jest, validate:data, design:contract-check, validate:governance, web check/test/build and feature-preflight --ci pass; any pair that cannot reach 7:1 is listed with the reason."
+  ],
+  "writeScope": [
+    "apps/mobile/App.tsx",
+    "apps/mobile/src/",
+    "apps/web/src/styles/",
+    "apps/web/src/components/",
+    "apps/web/src/layouts/",
+    "apps/web/src/pages/",
+    "apps/web/tests/",
+    "scripts/contrast-check.mjs",
+    "scripts/contrast-check.test.mjs",
+    "package.json",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/CONTRAST_7_1_2026-12-06.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Layout, flow, copy and navigation of every screen: colours only (an error line may move from 13-13.5px to 14px where red text cannot reach 7:1).",
+    "Always-dark screens approved by the Owner on 06/12/2026: share card sheet/preview/QR, chart story (wheel and data table), zodiac wheel drawing, mythology entry card, full-screen card viewer.",
+    "Admin (apps/admin), backend, Supabase, Edge Functions, prompts, seed content.",
+    "THEME_DEFAULT_PREFERENCE stays \"dark\".",
+    "Lockfiles and dependencies: none added (root package.json only gains a script alias, if any).",
+    "Website deployment and Android build: not started; each needs a separate Owner approval."
+  ],
+  "impact": {
+    "entryPoint": "No new entry point; every existing screen and page shows the same layout with darker (light theme) or lighter (dark theme) small text.",
+    "dataWrite": "No data write: no local state, storage key, table or seed changes.",
+    "backendContract": "No backend contract, Edge Function, API path or provider boundary changes.",
+    "adminVisibility": "No Admin field, metric or audit record is added or changed.",
+    "privacySafety": "No data is read or written; accessibility improves for small text.",
+    "observability": "No event added.",
+    "rollback": "Revert the commit(s) of this lot; no stored state depends on it."
+  },
+  "canonicalContracts": [
+    "docs/design/ux-analysis/theme-switch-2026-12-05.md sections 10, 15, 16",
+    "docs/design/ARTIFACT_REGISTRY.json entry theme-switch-2026-12-05",
+    "docs/design/SCREEN_CONTRACTS.json rows theme-sw-*"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Core agent rules"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Core task router"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Core plan and QC protocol"
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "f66f1afdc7c6ca2fac3998981dac2acb10d4eb138ca541d4916c2caba9ff493f",
+      "reason": "Lot A and Lot W paragraphs list the open small-text gaps this lot closes"
+    },
+    {
+      "path": "docs/design/ux-analysis/theme-switch-2026-12-05.md",
+      "sha256": "5d9faffb218ab82c18d3697990db2b6ae469a238214fd902f4e47dd248dfcdf7",
+      "reason": "Approved UX analysis: sections 10, 15 and 16 fix the 7:1 rule and the two rule values"
+    },
+    {
+      "path": "docs/customer-reviews/theme-switch-2026-12-05.md",
+      "sha256": "8b27126aa1c0a9ea32d5b867916073bd99df93d64442afd4706c850fb98de9a7",
+      "reason": "Synthetic customer panel record reused for this lot"
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "cf9dcf3db51488cc57abfcdf74aed18a1c6852e1ae792306dfe2fb85f5c0c226",
+      "reason": "Owner-approved entry theme-switch-2026-12-05; approvalNote gets the 06/12 decisions"
+    },
+    {
+      "path": "docs/design/SCREEN_CONTRACTS.json",
+      "sha256": "c4beffa33b4eb509bd713c98c12966f83db4c1df051c2462e0cc82dcd1a9fb55",
+      "reason": "Screen contract rows of the theme switch; gaps updated"
+    },
+    {
+      "path": "docs/feature-plans/theme-app-gd1-2026-12-05.json",
+      "sha256": "1078acfb3c9ee0d78696e842045ecbf629e0a4d20b4d73bef088802884e6cc42",
+      "reason": "Lot A record: residual risk lists the gaps below 7:1"
+    },
+    {
+      "path": "docs/feature-plans/theme-web-2026-12-05.json",
+      "sha256": "d0fcbbd1a24ec0c4f1ddac607b16b9d38fe56d4bcb9959a1dbd6b778bdbe7e56",
+      "reason": "Lot W record: three website pairs left at 6.1-6.6:1"
+    },
+    {
+      "path": "apps/mobile/src/theme.ts",
+      "sha256": "2c5b382fce58dfd88a59f886185a71b3efede2992a20ecf38ae46244ba420f40",
+      "reason": "Dark and light palettes and the small-text role token"
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "sha256": "e96adb85672c22278f8644788809baadd22ac0045d92d9fb0000b3c3f4c00f08",
+      "reason": "Largest holder of small-text styles (71 of 449)"
+    },
+    {
+      "path": "apps/web/src/styles/global.css",
+      "sha256": "210528b8da48d97f4e6c7955937b374be5c54dd7d8a3f80ec86fc4de7a9acdbd",
+      "reason": "Website dark palette and small-text rules"
+    },
+    {
+      "path": "apps/web/src/styles/theme-light.css",
+      "sha256": "5d01cae97f7e06da44323c829f7c44db37c41cd4a3ee9fc47db5162f4e140b8b",
+      "reason": "Website light palette and small-text overrides"
+    },
+    {
+      "path": "apps/web/src/styles/responsive.css",
+      "sha256": "366b819d2a390e04938ae43741d701da3cbba6becabe9a6b19c1b4107c7163c9",
+      "reason": "Website responsive rules"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Loaded on 06/12/2026; impact brief, preflight-before-edit and required mobile and web checks followed."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Owner-approved registry entry theme-switch-2026-12-05 (board theme-sw-Contrast) is the design source; this lot applies its 7:1 rule and adds no screen or flow."
+    },
+    {
+      "name": "nilaza-brand-experience",
+      "decision": "verified-current",
+      "evidence": "Only existing palette colours and the two approved rule values are used; deferred variants stay deferred."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Panel record docs/customer-reviews/theme-switch-2026-12-05.md (finding 10: small text missing from the contrast board) is reused; the panel has not been rerun on the build."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "The WCAG 2.x relative-luminance and contrast-ratio formula is stable; no library, API or platform behaviour is relied on and no dependency is added."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No authorization, RLS or account logic is changed.",
+    "sensitiveData": "No personal or reflective content is read or written.",
+    "secretsLogging": "No secrets, keys or .env values are read; nothing new is logged.",
+    "externalInput": "No new input path.",
+    "dependencies": "No new dependency and no lockfile change.",
+    "migrationRelease": "No SQL migration; no deploy, no build. Reaching users needs a website deploy and an Android build, each with separate Owner approval.",
+    "stopCondition": "Stop and report if a pair cannot reach 7:1 without a colour outside the palette, or if a change would need files outside the write scope.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "apps/mobile/App.tsx",
+      "apps/mobile/src/a2ui/AdaptiveNavigation.tsx",
+      "apps/mobile/src/a2ui/chat.tsx",
+      "apps/mobile/src/a2ui/generationActivity.tsx",
+      "apps/mobile/src/a2ui/index.tsx",
+      "apps/mobile/src/auth/AuthFlow.tsx",
+      "apps/mobile/src/features/astrology/AiDeepRead.tsx",
+      "apps/mobile/src/features/astrology/AstrologyAiGuidePanel.tsx",
+      "apps/mobile/src/features/astrology/AstrologyChartFoundation.tsx",
+      "apps/mobile/src/features/astrology/AstrologyChartStory.tsx",
+      "apps/mobile/src/features/astrology/AstrologyExperience.tsx",
+      "apps/mobile/src/features/astrology/AstrologyHub.tsx",
+      "apps/mobile/src/features/astrology/AstrologySignGuide.tsx",
+      "apps/mobile/src/features/astrology/BirthFields.tsx",
+      "apps/mobile/src/features/astrology/ChartOverviewParts.tsx",
+      "apps/mobile/src/features/astrology/DailySkyScreen.tsx",
+      "apps/mobile/src/features/astrology/MythologyWorld.tsx",
+      "apps/mobile/src/features/billing/PaywallPanel.tsx",
+      "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+      "apps/mobile/src/features/home/TodayCardReflection.tsx",
+      "apps/mobile/src/features/numerology/NumerologyCompat.tsx",
+      "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+      "apps/mobile/src/features/numerology/SavedReportRow.tsx",
+      "apps/mobile/src/features/oracle/OracleRoom.tsx",
+      "apps/mobile/src/features/profile/AppearanceScreen.tsx",
+      "apps/mobile/src/features/profile/DeleteAccountPanel.tsx",
+      "apps/mobile/src/features/profile/TwoSystems.tsx",
+      "apps/mobile/src/features/profile/WhoAmI.tsx",
+      "apps/mobile/src/features/safety/CrisisSupportCard.tsx",
+      "apps/mobile/src/features/share/ShareCardSheet.tsx",
+      "apps/mobile/src/features/share/ShareCardView.tsx",
+      "apps/mobile/src/features/tarot/TarotAskStep.tsx",
+      "apps/mobile/src/features/tarot/TarotCardGuide.tsx",
+      "apps/mobile/src/features/tarot/TarotFreeNote.tsx",
+      "apps/mobile/src/features/tarot/TarotResultView.tsx",
+      "apps/mobile/src/theme.ts",
+      "apps/web/src/styles/global.css",
+      "apps/web/src/styles/theme-light.css",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/design/CONTRAST_7_1_2026-12-06.vi.md",
+      "scripts/contrast-check.mjs"
+    ],
+    "note": "The record passed feature:preflight on a clean worktree (branch claude/contrast-7-1-2026-12-06 cut from origin/main 3c7f6e5) before the first edit. The listed paths are this lot's own edits, reviewed by the implementing agent: colour-only style changes (a few red error lines and one website link move to 14px), the contrast script, the design note, the registry/contract notes and PLAN.md."
+  },
+  "validationCommands": [
+    "node scripts/contrast-check.mjs",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "npm run design:contract-check",
+    "npm run validate:governance",
+    "npm run web:check",
+    "npm --workspace apps/web run test",
+    "npm run web:build",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Open the app in Light (Me > Personalisation > Appearance): on Today, Chat and Me read the small section labels, the small lines inside the pale-teal tiles and the time/meta lines; they should be clearly darker than before. Switch to Dark and read the same lines. In Me > account deletion (and sign out) the destructive button is red in Light. On the website in Light: the small teal label on the sand band, the green status label and the Beta label on light cards are darker.",
+  "residualRisk": "Static colour change checked by formula and on the local web build at 375px only; not checked on a phone, with TalkBack or at 150%/200% text. Screens not reached in the browser are covered by the palette-level check and code reading, not by measurement.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Colour-only follow-up of the theme switch. No PR, no merge, no deploy, no EAS build; branch push only.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-theme-switch-2026-12-05",
+    "screens": [
+      "theme-sw-Contrast",
+      "theme-sw-App-Screens",
+      "theme-sw-Web-Desktop",
+      "theme-sw-Web-Mobile",
+      "theme-sw-Share"
+    ],
+    "ownerApprovalReference": "Owner chat messages of 06/12/2026 (Vietnamese), relayed by the coordinator session: \"Đồng ý nâng chữ nhỏ lên 7:1\" and \"Đồng ý các màn giữ nền tối ở cả 2 giao diện\". The 7:1 rule and the values #55504C / #B8B0A4 were approved on 05/12/2026 (approvalNote of registry entry theme-switch-2026-12-05, UX analysis section 15 row 4).",
+    "contractScreens": [
+      "theme-sw-Contrast",
+      "theme-sw-App-Screens",
+      "theme-sw-Web-Desktop",
+      "theme-sw-Web-Mobile",
+      "theme-sw-Share"
+    ]
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/theme-switch-2026-12-05.md",
+    "purchasePsychology": "Not applicable: no payment step is touched; only text colours change, with no countdown and no offer.",
+    "shareMotivation": "Not applicable to this lot: share images stay on the dark background the Owner approved on 06/12/2026; nothing in the share flow changes."
+  }
+}

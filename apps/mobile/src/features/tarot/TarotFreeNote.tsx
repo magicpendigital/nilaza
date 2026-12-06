@@ -223,7 +223,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   box: { marginTop: 16, padding: 16, gap: 10, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: alpha(colors.gold, 0.35) },
   head: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 },
   label: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.2 },
-  badge: { color: colors.ink, backgroundColor: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 0.8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
+  badge: { color: colors.charcoal, backgroundColor: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 0.8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
   need: { color: colors.ivory, fontFamily: typography.headlineFontFamily, fontSize: 21, lineHeight: 28 },
   paragraph: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 23 },
   askThem: { color: colors.ivory, fontFamily: typography.bodyItalicFontFamily, fontSize: 15, lineHeight: 23 },

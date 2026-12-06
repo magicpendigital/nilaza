@@ -53,8 +53,9 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, marginTop: 6 },
   input: { minHeight: 52, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.errorText, 0.5), paddingHorizontal: 18, color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, backgroundColor: colors.cardDark },
-  error: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
-  danger: { minHeight: 52, borderRadius: radius.pill, backgroundColor: colors.rose, alignItems: "center", justifyContent: "center", marginTop: 6 },
+  error: { color: colors.errorText, fontFamily: typography.bodyFontFamily, fontSize: 14 },
+  // Destructive fill: the error red of each theme (rose is a quiet grey on paper, 06/12/2026).
+  danger: { minHeight: 52, borderRadius: radius.pill, backgroundColor: colors.errorText, alignItems: "center", justifyContent: "center", marginTop: 6 },
   disabled: { opacity: 0.45 },
   dangerText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 }
 });

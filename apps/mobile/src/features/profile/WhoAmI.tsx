@@ -62,7 +62,7 @@ function Row({ icon, title, detail, onPress, danger, right }: { icon: keyof type
   const s = useThemedStyles(makeStyles);
   const body = (
     <>
-      <Ionicons name={icon} size={19} color={danger ? colors.rose : colors.gold} />
+      <Ionicons name={icon} size={19} color={danger ? colors.errorText : colors.gold} />
       <View style={s.flex}>
         <Text style={[s.rowTitle, danger && s.danger]}>{title}</Text>
         {detail ? <Text style={s.detail}>{detail}</Text> : null}
@@ -268,10 +268,10 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   row: { minHeight: layout.minimumTouchTarget + 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: alpha(colors.ivory, 0.08) },
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   detail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, marginTop: 2 },
-  danger: { color: colors.rose },
+  danger: { color: colors.errorText, fontSize: 14 },
   small: { minHeight: layout.minimumTouchTarget, minWidth: layout.minimumTouchTarget, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.ivory, 0.18), alignItems: "center", justifyContent: "center" },
   smallDanger: { borderColor: alpha(colors.errorText, 0.4) },
   smallText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
   soon: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: alpha(colors.gold, 0.16) },
-  soonText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 }
+  soonText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 }
 });

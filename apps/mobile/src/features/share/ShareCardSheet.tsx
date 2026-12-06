@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
   thumbOn: { backgroundColor: colors.charcoal, alignSelf: "flex-end" },
   disabled: { opacity: 0.6 },
   statusOk: { color: colors.moon },
-  status: { color: colors.rose, fontFamily: "HankenGrotesk_400Regular", fontSize: 13, textAlign: "center" },
+  status: { color: colors.errorText, fontFamily: "HankenGrotesk_400Regular", fontSize: 13, textAlign: "center" },
   close: { minHeight: layout.minimumTouchTarget, alignItems: "center", justifyContent: "center" },
   closeText: { color: colors.moon, fontFamily: "HankenGrotesk_500Medium", fontSize: 15 }
 });

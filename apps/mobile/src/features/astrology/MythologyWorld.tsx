@@ -575,7 +575,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     fontSize: 11,
     lineHeight: 18,
     letterSpacing: 1.2,
-    color: colors.gold,
+    color: colors.textMid,
   },
   title: {
     fontFamily: typography.headlineRegularFontFamily,

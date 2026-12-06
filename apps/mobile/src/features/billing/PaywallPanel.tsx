@@ -414,7 +414,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   optionCopy: { flex: 1, gap: 2 },
   optionName: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
   optionPrice: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14 },
-  saving: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5 },
+  saving: { color: colors.textMid, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5 },
   primary: { minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5, textAlign: "center" },
   secondary: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
@@ -424,5 +424,5 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   link: { minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center", paddingHorizontal: 8 },
   linkText: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13, textDecorationLine: "underline" },
   note: { flex: 1, color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  error: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19 },
+  error: { color: colors.errorText, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
 });

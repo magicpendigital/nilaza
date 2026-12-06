@@ -33,7 +33,7 @@
 }
 
 /* Readable status text on light editorial surfaces; color is accompanied by a label. */
-.paper .status.available{color:#165848;background:rgba(14,90,90,.08);border-color:#165848}.paper .status.beta{color:#75531c;background:rgba(201,164,92,.12);border-color:#75531c}.paper .eyebrow{color:var(--teal)}
+.paper .status.available{color:#151416;background:rgba(14,90,90,.08);border-color:#165848}.paper .status.beta{color:#151416;background:rgba(201,164,92,.12);border-color:#75531c}.paper .eyebrow{color:var(--teal)}
 #how-it-works,#principles,#reflection,#guides,[data-language-anchor]{scroll-margin-top:88px}button{touch-action:manipulation}
 @media(max-width:850px){#how-it-works,#principles,#reflection,#guides,[data-language-anchor]{scroll-margin-top:80px}}
 

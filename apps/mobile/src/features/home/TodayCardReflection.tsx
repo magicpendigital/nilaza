@@ -90,7 +90,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   meta: { color: colors.labelGold, fontFamily: typography.bodyMediumFontFamily, fontSize: 13, letterSpacing: 0.4, textAlign: "center" },
   deck: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 14 },
   keywords: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 8, marginTop: 6 },
-  keyword: { color: colors.rose, backgroundColor: alpha(colors.rose, 0.16), borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5, fontFamily: typography.bodyFontFamily, fontSize: 13 },
+  keyword: { color: colors.textBody, backgroundColor: alpha(colors.rose, 0.16), borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 5, fontFamily: typography.bodyFontFamily, fontSize: 13 },
   message: { borderRadius: radius.card, borderWidth: 1, borderColor: colors.accentBorder, backgroundColor: colors.surfaceContainer, padding: 18, gap: 10 },
   kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.2, textTransform: "uppercase" },
   messageText: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 29 },

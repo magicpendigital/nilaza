@@ -6617,7 +6617,7 @@ function ConfirmationDialog({
       <View style={styles.confirmOverlay}>
         <View style={styles.confirmCard}>
           <View style={styles.confirmIcon}>
-            <Ionicons name={dialog?.tone === "danger" ? "warning-outline" : "sparkles-outline"} size={22} color={dialog?.tone === "danger" ? colors.rose : colors.gold} />
+            <Ionicons name={dialog?.tone === "danger" ? "warning-outline" : "sparkles-outline"} size={22} color={dialog?.tone === "danger" ? colors.errorText : colors.gold} />
           </View>
           <Text style={styles.confirmTitle}>{dialog?.title}</Text>
           <Text style={styles.confirmBody}>{dialog?.body}</Text>
@@ -8246,7 +8246,7 @@ export function TarotFlow({
                 <Ionicons name="school-outline" size={22} color={colors.gold} />
                 <View style={styles.flex}>
                   <Text style={styles.cardTitle}>{language === "vi" ? "Học Tarot trước" : "Learn Tarot first"}</Text>
-                  <Text style={styles.cardDescription}>{language === "vi" ? "Đi theo thư viện nhiều cấp độ để hiểu cách rút, đọc xuôi/ngược và kiểm chứng AI." : "Use the level-based library to understand drawing, reversals, and AI interpretation."}</Text>
+                  <Text style={[styles.cardDescription, styles.smallOnTint]}>{language === "vi" ? "Đi theo thư viện nhiều cấp độ để hiểu cách rút, đọc xuôi/ngược và kiểm chứng AI." : "Use the level-based library to understand drawing, reversals, and AI interpretation."}</Text>
                 </View>
               </Pressable>
               <Pressable accessibilityRole="button" style={styles.journeyOption} onPress={() => setStage("topic")}>
@@ -9070,8 +9070,8 @@ function JournalScreen({
 
         {selectedEntry.sourceSnapshot && selectedEntry.sourceType !== "manual" ? (
           <View style={styles.snapshotPanel}>
-            <Text style={styles.kicker}>{language === "vi" ? "Nội dung gốc đã lưu" : "Saved source content"}</Text>
-            <Text style={styles.cardDescription}>
+            <Text style={[styles.kicker, styles.smallOnTint]}>{language === "vi" ? "Nội dung gốc đã lưu" : "Saved source content"}</Text>
+            <Text style={[styles.cardDescription, styles.smallOnTint]}>
               {journalSourceLabel(selectedEntry.sourceType, language)}
               {(selectedEntry.sourceSnapshot as any).deckId && findTarotDeckById(decksById, (selectedEntry.sourceSnapshot as any).deckId) ? ` / ${localizedText(findTarotDeckById(decksById, (selectedEntry.sourceSnapshot as any).deckId)!.name, language)}` : ""}
               {(selectedEntry.sourceSnapshot as any).personaName ? ` / ${(selectedEntry.sourceSnapshot as any).personaName}` : ""}
@@ -9526,7 +9526,7 @@ function ProfileScreen({
         <View style={styles.profileLanguagePanel}>
           <View style={styles.profileLanguageCopy}>
             <Text style={styles.profileActionTitle}>{c.language}</Text>
-            <Text style={styles.profileActionDetail}>
+            <Text style={[styles.profileActionDetail, styles.smallOnTint]}>
               {language === "vi" ? "Đổi ngôn ngữ giao diện và nội dung chính." : "Switch the app interface and core content language."}
             </Text>
           </View>
@@ -9628,7 +9628,7 @@ function ProfileScreen({
           </Pressable>
         </View>
         <Pressable accessibilityRole="button" style={styles.dangerAction} onPress={onDeleteAccountData}>
-          <Ionicons name="trash-outline" size={18} color={colors.rose} />
+          <Ionicons name="trash-outline" size={18} color={colors.errorText} />
           <Text style={styles.dangerActionText}>{c.deleteAccountData}</Text>
         </Pressable>
         <Text style={styles.body}>{localizedText(safetyRules.globalDisclaimers, language)}</Text>
@@ -9710,12 +9710,12 @@ function ProfileScreen({
       <View style={[styles.premiumPanel, profileSection !== "premium" && styles.hidden]}>
         <View style={styles.profileSectionHeader}>
           <View style={styles.profileHeaderCopy}>
-            <Text style={styles.profileSectionEyebrow}>{profileLabels.subscription}</Text>
+            <Text style={[styles.profileSectionEyebrow, styles.smallOnTint]}>{profileLabels.subscription}</Text>
             {paywallEnabled ? <Text style={styles.premiumTitle}>+ {c.premium}</Text> : null}
           </View>
         </View>
-        {paywallEnabled ? <Text style={styles.cardDescription}>{c.freeExperience}</Text> : null}
-        <Text style={styles.disclaimer}>{c.freeCreditsReset}</Text>
+        {paywallEnabled ? <Text style={[styles.cardDescription, styles.smallOnTint]}>{c.freeExperience}</Text> : null}
+        <Text style={[styles.disclaimer, styles.smallOnTint]}>{c.freeCreditsReset}</Text>
         {isOwner ? (
           <View style={styles.ownerTierPreviewCard}>
             <Text style={styles.ownerTierPreviewTitle}>
@@ -9945,7 +9945,7 @@ function SpreadOptionCard({
           <Text style={styles.cardTitle}>{label}</Text>
           {active ? <Ionicons name="checkmark-circle-outline" size={21} color={colors.gold} /> : null}
         </View>
-        <Text style={styles.cardDescription}>{detail}</Text>
+        <Text style={[styles.cardDescription, styles.smallOnTint]}>{detail}</Text>
         {active ? null : <Text style={styles.spreadLearnHint}>{language === "vi" ? "Chạm để xem khi nào nên chọn kiểu này." : "Tap to see when this spread fits."}</Text>}
         {active ? (
           <View style={styles.spreadLearnPanel}>
@@ -10045,6 +10045,10 @@ function ProfileInfoTile({
 }
 
 const makeStyles = (colors: Palette) => StyleSheet.create({
+  // Small text (below 14px) on a tinted panel: the body ink keeps it at 7:1 or more in both themes.
+  smallOnTint: {
+    color: colors.textBody
+  },
   undoToast: { flexDirection: "row", alignItems: "center", gap: 12 },
   undoButton: { minHeight: 36, justifyContent: "center", paddingHorizontal: 6 },
   undoText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
@@ -10386,7 +10390,7 @@ zodiacProfilePrompt: {
     lineHeight: 36
   },
   editorialPersonaSubtitle: {
-    color: colors.charcoal === darkColors.charcoal ? alpha(colors.gold, 0.64) : colors.textSmall,
+    color: colors.textMid,
     fontSize: 12,
     fontWeight: "700",
     lineHeight: 16,
@@ -10471,7 +10475,7 @@ zodiacProfilePrompt: {
     top: spacing.md
   },
   editorialPersonaCardLabel: {
-    color: alpha(colors.gold, 0.84),
+    color: colors.textMid,
     fontSize: 12,
     fontWeight: "700",
     lineHeight: 16,
@@ -10512,7 +10516,7 @@ zodiacProfilePrompt: {
     paddingTop: spacing.xs
   },
   editorialPersonaChronicleEyebrow: {
-    color: alpha(colors.gold, 0.44),
+    color: colors.textSmall,
     fontSize: 12,
     fontWeight: "700",
     lineHeight: 16,
@@ -10557,7 +10561,7 @@ zodiacProfilePrompt: {
     padding: spacing.lg
   },
   editorialPersonaLegacyLabel: {
-    color: colors.gold,
+    color: colors.textMid,
     fontSize: 12,
     fontWeight: "700",
     lineHeight: 16,
@@ -10932,16 +10936,16 @@ zodiacProfilePrompt: {
     marginTop: spacing.sm
   },
   errorText: {
-    color: colors.rose,
+    color: colors.errorText,
     fontFamily: typography.bodyFontFamily,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: "700",
     lineHeight: 20,
     marginTop: spacing.md
   },
   errorPanel: {
-    backgroundColor: alpha(colors.rose, 0.12),
-    borderColor: alpha(colors.rose, 0.38),
+    backgroundColor: alpha(colors.errorText, 0.12),
+    borderColor: alpha(colors.errorText, 0.38),
     borderRadius: 8,
     borderWidth: 1,
     marginTop: spacing.md,
@@ -11208,7 +11212,7 @@ zodiacProfilePrompt: {
     width: 44
   },
   tarotLearningKicker: {
-    color: colors.gold,
+    color: colors.textBody,
     fontSize: 11,
     fontWeight: "900",
     letterSpacing: 0.6,
@@ -11228,7 +11232,7 @@ zodiacProfilePrompt: {
     lineHeight: 23
   },
   tarotLearningNote: {
-    color: colors.textSmall,
+    color: colors.textBody,
     fontSize: 12,
     fontStyle: "italic",
     lineHeight: 18
@@ -11243,7 +11247,7 @@ zodiacProfilePrompt: {
     borderColor: alpha(colors.gold, 0.34),
     borderRadius: 8,
     borderWidth: 1,
-    color: colors.gold,
+    color: colors.textBody,
     fontSize: 11,
     fontWeight: "900",
     overflow: "hidden",
@@ -11264,7 +11268,7 @@ zodiacProfilePrompt: {
     padding: spacing.lg
   },
   tarotLearningHeroKicker: {
-    color: colors.gold,
+    color: colors.textMid,
     fontSize: 12,
     fontWeight: "900",
     letterSpacing: 0.7,
@@ -11385,7 +11389,7 @@ zodiacProfilePrompt: {
     padding: spacing.md
   },
   tarotLearningPracticeLabel: {
-    color: colors.gold,
+    color: colors.textBody,
     fontSize: 11,
     fontWeight: "900",
     letterSpacing: 0.6,
@@ -11452,7 +11456,7 @@ zodiacProfilePrompt: {
     paddingHorizontal: spacing.md
   },
   tarotLearningPrimaryActionText: {
-    color: colors.ink,
+    color: colors.charcoal,
     fontSize: 13,
     fontWeight: "900",
     textAlign: "center",
@@ -11492,12 +11496,12 @@ zodiacProfilePrompt: {
     backgroundColor: alpha(colors.gold, 0.1)
   },
   spreadMarkerText: {
-    color: colors.gold,
+    color: colors.textBody,
     fontSize: 11,
     fontWeight: "900"
   },
   spreadLearnHint: {
-    color: colors.gold,
+    color: colors.textMid,
     fontSize: 12,
     fontWeight: "800",
     marginTop: spacing.xs
@@ -11627,7 +11631,7 @@ zodiacProfilePrompt: {
     gap: spacing.sm
   },
   deckStoryKicker: {
-    color: colors.gold,
+    color: colors.textBody,
     fontSize: 12,
     fontWeight: "800",
     textTransform: "uppercase"
@@ -11719,7 +11723,7 @@ zodiacProfilePrompt: {
     paddingVertical: spacing.sm
   },
   deckExperienceUnlockText: {
-    color: colors.onSurfaceVariant,
+    color: colors.textBody,
     flex: 1,
     fontSize: 13,
     fontWeight: "700",
@@ -11861,7 +11865,7 @@ zodiacProfilePrompt: {
     lineHeight: 20
   },
   cardMeaningChatBody: {
-    color: colors.onSurfaceVariant,
+    color: colors.textBody,
     fontSize: 13,
     lineHeight: 19,
     marginTop: spacing.xs
@@ -11966,7 +11970,7 @@ zodiacProfilePrompt: {
     borderColor: alpha(colors.gold, 0.38),
     borderRadius: 8,
     borderWidth: 1,
-    color: colors.gold,
+    color: colors.textBody,
     fontSize: 10,
     fontWeight: "900",
     overflow: "hidden",
@@ -11975,7 +11979,7 @@ zodiacProfilePrompt: {
     textTransform: "uppercase"
   },
   tarotSelectedGuideRole: {
-    color: colors.gold,
+    color: colors.textMid,
     fontSize: 12,
     fontWeight: "800",
     marginTop: 3
@@ -12013,7 +12017,7 @@ zodiacProfilePrompt: {
     width: 46
   },
   tarotGuideChoiceName: {
-    color: colors.textSmall,
+    color: colors.textMid,
     fontSize: 11,
     fontWeight: "800",
     maxWidth: 76,
@@ -12389,7 +12393,7 @@ zodiacProfilePrompt: {
     padding: spacing.md
   },
   ownerPriceEyebrow: {
-    color: colors.gold,
+    color: colors.textBody,
     fontSize: 11,
     fontWeight: "900",
     letterSpacing: 0.6,
@@ -12543,7 +12547,7 @@ zodiacProfilePrompt: {
   },
   dangerAction: {
     alignItems: "center",
-    borderColor: alpha(colors.rose, 0.45),
+    borderColor: alpha(colors.errorText, 0.45),
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -12552,7 +12556,7 @@ zodiacProfilePrompt: {
     padding: spacing.md
   },
   dangerActionText: {
-    color: colors.rose,
+    color: colors.errorText,
     fontSize: 14,
     fontWeight: "900"
   },
@@ -12565,13 +12569,13 @@ zodiacProfilePrompt: {
     fontWeight: "800"
   },
   miniStatLabel: {
-    color: colors.muted,
+    color: colors.textBody,
     fontSize: 11,
     lineHeight: 15,
     marginTop: spacing.xs
   },
   sourcePath: {
-    color: colors.textSmall,
+    color: colors.textBody,
     fontSize: 11,
     lineHeight: 16,
     marginTop: spacing.xs
@@ -12673,8 +12677,8 @@ zodiacProfilePrompt: {
     paddingHorizontal: spacing.md
   },
   confirmDanger: {
-    backgroundColor: alpha(colors.rose, 0.18),
-    borderColor: alpha(colors.rose, 0.52),
+    backgroundColor: alpha(colors.errorText, 0.18),
+    borderColor: alpha(colors.errorText, 0.52),
     borderWidth: 1
   },
   confirmPrimaryText: {
@@ -12684,7 +12688,7 @@ zodiacProfilePrompt: {
     textAlign: "center"
   },
   confirmDangerText: {
-    color: colors.rose
+    color: colors.errorText
   },
   traitRail: {
     flexDirection: "row",
@@ -12698,7 +12702,7 @@ zodiacProfilePrompt: {
     borderColor: colors.border,
     borderRadius: 12,
     borderWidth: 1,
-    color: colors.textSmall,
+    color: colors.textMid,
     fontSize: 11,
     fontWeight: "700",
     paddingHorizontal: spacing.sm,

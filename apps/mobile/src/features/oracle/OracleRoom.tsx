@@ -243,7 +243,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     fontSize: 13
   },
   actionTitlePrimary: {
-    color: colors.ink
+    color: colors.charcoal
   },
   composerWrap: {
     backgroundColor: colors.surface,

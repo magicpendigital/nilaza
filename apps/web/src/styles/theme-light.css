@@ -87,8 +87,11 @@ html[data-theme="light"]:not(#_) .button:focus-visible { outline: 2px solid var(
 
 /* Global pieces with hard-coded dark values. */
 html[data-theme="light"]:not(#_) .card { background: var(--lt-card); }
-html[data-theme="light"]:not(#_) .status.available { color: #165848; background: rgba(14, 90, 90, .08); border-color: #165848; }
-html[data-theme="light"]:not(#_) .status.beta { color: #75531c; background: rgba(201, 164, 92, .12); border-color: #75531c; }
+html[data-theme="light"]:not(#_) .status.available { color: #151416; background: rgba(14, 90, 90, .08); border-color: #165848; }
+html[data-theme="light"]:not(#_) .status.beta { color: #151416; background: rgba(201, 164, 92, .12); border-color: #75531c; }
+/* Small text 7:1 (Owner 06/12/2026): on the #eee4d2 band teal reaches only 6.3:1, so small labels use the soft ink and the small link grows to 14px. */
+html[data-theme="light"]:not(#_) .paper .eyebrow { color: var(--lt-soft); }
+html[data-theme="light"]:not(#_) .paper .text-link { font-size: .875rem; }
 html[data-theme="light"]:not(#_) .prose blockquote { background: rgba(14, 90, 90, .06); }
 html[data-theme="light"]:not(#_) .shared-note { color: #0e5a5a; border-color: #0e5a5a; }
 html[data-theme="light"]:not(#_) .feature-copy > p,

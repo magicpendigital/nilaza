@@ -236,7 +236,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   locked: { minHeight: layout.minimumTouchTarget, flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10, padding: 10, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.25) },
   dimmed: { opacity: 0.45, gap: 4, flexShrink: 1 },
   lockTag: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: alpha(colors.gold, 0.16) },
-  lockText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 },
+  lockText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 },
   small: { minHeight: layout.minimumTouchTarget, minWidth: layout.minimumTouchTarget, paddingHorizontal: 14, paddingVertical: 6, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.ivory, 0.18), alignItems: "center", justifyContent: "center", alignSelf: "flex-start" },
   smallText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 }
 });

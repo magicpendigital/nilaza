@@ -178,14 +178,14 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     padding: spacing.lg,
   },
   eyebrow: {
-    color: colors.gold,
+    color: colors.textBody,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 11,
     letterSpacing: 1.1,
     lineHeight: 17,
   },
   chartEyebrow: {
-    color: colors.teal,
+    color: colors.ink,
   },
   metaRow: {
     alignItems: "baseline",
@@ -203,13 +203,13 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     color: colors.ink,
   },
   metaText: {
-    color: colors.textSmall,
+    color: colors.textBody,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 13,
     lineHeight: 20,
   },
   chartMetaText: {
-    color: colors.teal,
+    color: colors.ink,
   },
   body: {
     color: colors.ivory,
@@ -221,7 +221,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     color: colors.ink,
   },
   note: {
-    color: colors.textSmall,
+    color: colors.textBody,
     fontFamily: typography.bodyFontFamily,
     fontSize: 13,
     lineHeight: 21,
@@ -230,7 +230,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     color: colors.ink,
   },
   sectionTitle: {
-    color: colors.gold,
+    color: colors.textBody,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 11,
     letterSpacing: 1.1,
@@ -269,7 +269,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   },
   pressed: { opacity: 0.72 },
   disclaimer: {
-    color: colors.textSmall,
+    color: colors.textBody,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     lineHeight: 19,

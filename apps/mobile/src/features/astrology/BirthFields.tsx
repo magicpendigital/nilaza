@@ -253,7 +253,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   box: { minHeight: layout.minimumTouchTarget + 4, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.45), backgroundColor: colors.cardDark, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 18, textAlign: "center" },
   boxInvalid: { borderColor: colors.gold, borderWidth: 1.5 },
   colon: { color: colors.ivory, fontSize: 20, paddingBottom: 12 },
-  issue: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: 8 },
+  issue: { color: colors.errorText, fontFamily: typography.bodyFontFamily, fontSize: 14, marginTop: 8 },
   pickerButton: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 8, minHeight: layout.minimumTouchTarget, marginTop: 10, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.gold, 0.45) },
   pickerText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
   ampm: { flexDirection: "row", padding: 4, borderRadius: radius.pill, backgroundColor: colors.cardDark, marginLeft: 4 },

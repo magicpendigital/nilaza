@@ -2069,7 +2069,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     lineHeight: 30,
   },
   rangeHint: {
-    color: colors.textSmall,
+    color: colors.textMid,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     lineHeight: 18,

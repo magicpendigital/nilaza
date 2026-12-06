@@ -22,7 +22,9 @@ export const colors = {
   surface: "#151416",
   surfaceLowest: "#100E0C",
   surfaceLow: "#1D1B19",
-  surfaceContainer: "#211F1D",
+  // 06/12/2026 (7:1 for small text): the three near-identical card backgrounds share one value, so
+  // small gold labels reach 7.2:1 on every card (was 6.97 on panel #211F22, 7.00 on #211F1D).
+  surfaceContainer: "#1F1C1E",
   surfaceHigh: "#2C2927",
   surfaceHighest: "#373432",
   onSurface: "#E7E1DE",
@@ -30,16 +32,19 @@ export const colors = {
   outline: "#938F94",
   outlineVariant: "#48464A",
   glass: "rgba(42, 37, 37, 0.72)",
-  panel: "#211F22",
+  panel: "#1F1C1E",
   panelSoft: "#2A2525",
   border: "rgba(247, 241, 230, 0.14)",
   muted: "rgba(247, 241, 230, 0.68)",
   // Role tokens added with the theme switch (05/12/2026). Same keys exist in lightColors below.
-  // Text below 14px (7:1 target, Owner decision 05/12/2026).
+  // Text below 14px (7:1 target, Owner decision 05/12/2026) on the page and on cards. On a raised or
+  // tinted surface (surfaceHigh, accent wash, selected row) small text uses textMid instead, which
+  // keeps 7:1 there in both themes (rule recorded in docs/design/CONTRAST_7_1_2026-12-06.vi.md).
   textSmall: "#B8B0A4",
   // Error and destructive TEXT (crimson stays for fills and icons).
   errorText: "#F08A8D",
-  // Section labels in the brand gold.
+  // Section labels: brand gold on dark; on paper the small-text rule value (labels are below 14px and
+  // brown-gold #75531C only reached 6.2-6.7:1 there; Owner decision 06/12/2026).
   labelGold: "#C9A45C",
   // Links and teal-tinted text.
   link: "#9FD3CF",
@@ -118,7 +123,7 @@ export const lightColors: Palette = {
   muted: "#4A4648",
   textSmall: "#55504C",
   errorText: "#A81F24",
-  labelGold: "#75531C",
+  labelGold: "#55504C",
   link: "#0E5A5A",
   onTeal: "#F7F1E6",
   onCrimson: "#F7F1E6",

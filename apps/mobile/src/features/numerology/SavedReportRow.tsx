@@ -57,11 +57,11 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 10 },
   flex: { flex: 1, minWidth: 0 },
   title: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
-  detail: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  detail: { color: colors.textMid, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
   confirm: { padding: 12, borderRadius: radius.card, backgroundColor: alpha(colors.errorText, 0.08), gap: 8 },
   pair: { flexDirection: "row", gap: 10, justifyContent: "flex-end" },
   button: { minHeight: 36, paddingHorizontal: 12, borderRadius: 18, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   buttonText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
   danger: { borderColor: alpha(colors.errorText, 0.6) },
-  dangerText: { color: colors.errorText }
+  dangerText: { color: colors.errorText, fontSize: 14 }
 });

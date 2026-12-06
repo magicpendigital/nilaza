@@ -43,5 +43,5 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
   button: { minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   buttonText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 }
+  note: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 }
 });

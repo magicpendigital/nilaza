@@ -151,7 +151,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   column: { flex: 1, minWidth: 0, gap: 6 },
   columnLabel: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase" },
   needsLabel: { color: colors.tealOnDark },
-  watchLabel: { color: colors.rose },
+  watchLabel: { color: colors.textSmall },
   item: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   invite: { minHeight: layout.minimumTouchTarget, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.gold, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   inviteText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },

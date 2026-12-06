@@ -171,7 +171,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   column: { flex: 1, minWidth: 0, gap: 6 },
   columnLabel: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase" },
   doLabel: { color: colors.tealOnDark },
-  avoidLabel: { color: colors.rose },
+  avoidLabel: { color: colors.textSmall },
   item: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   tiles: { flexDirection: "row", gap: 10 },

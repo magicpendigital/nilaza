@@ -183,7 +183,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     borderColor: alpha(colors.gold, 0.66),
   },
   eyebrow: {
-    color: colors.gold,
+    color: colors.textBody,
     fontSize: 11,
     fontWeight: "800",
     letterSpacing: 1.1,
@@ -201,7 +201,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     marginTop: 4,
   },
   body: {
-    color: colors.textMid,
+    color: colors.textBody,
     fontSize: 13,
     lineHeight: 19,
     marginTop: 10,
@@ -213,7 +213,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     paddingTop: 12,
   },
   listTitle: {
-    color: colors.gold,
+    color: colors.textBody,
     fontSize: 11,
     fontWeight: "800",
     letterSpacing: 0.9,
@@ -246,14 +246,14 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     color: colors.gold,
   },
   factMeta: {
-    color: colors.textSmall,
+    color: colors.textBody,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 0.8,
     marginTop: 2,
   },
   factValue: {
-    color: colors.textMid,
+    color: colors.textBody,
     flexShrink: 1,
     fontSize: 13,
     marginLeft: 12,
@@ -271,7 +271,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     padding: 12,
   },
   selectionEyebrow: {
-    color: colors.gold,
+    color: colors.textBody,
     fontSize: 10,
     fontWeight: "800",
     letterSpacing: 0.9,
@@ -288,13 +288,13 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     marginTop: 3,
   },
   guardrail: {
-    color: colors.textSmall,
+    color: colors.textBody,
     fontSize: 12,
     lineHeight: 18,
     marginTop: 14,
   },
   queued: {
-    color: colors.gold,
+    color: colors.textBody,
     fontSize: 12,
     fontWeight: "700",
     lineHeight: 18,

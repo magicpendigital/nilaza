@@ -268,8 +268,8 @@ const styles = StyleSheet.create({
   title: { fontFamily: typography.headlineFontFamily, textAlign: "center" },
   row: { flexDirection: "row", alignItems: "center", borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: "rgba(247, 241, 230, 0.18)" },
   glyph: { color: colors.gold, textAlign: "center" },
-  rowLabel: { color: colors.moon, fontFamily: typography.bodyFontFamily, flex: 1 },
+  rowLabel: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, flex: 1 },
   rowValue: { color: colors.ivory, fontFamily: typography.headlineFontFamily },
-  line: { color: colors.moon, fontFamily: typography.bodyFontFamily, textAlign: "center" },
+  line: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, textAlign: "center" },
   message: { color: colors.muted, fontFamily: typography.bodyFontFamily, textAlign: "center" }
 });

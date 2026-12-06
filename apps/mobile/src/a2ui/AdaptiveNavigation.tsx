@@ -83,7 +83,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   selected: { backgroundColor: colors.accentSoft },
   label: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, color: colors.textSmall, textAlign: "center", flexShrink: 1 },
   labelWrap: { alignItems: "center", justifyContent: "flex-end", overflow: "hidden", width: "100%" },
-  selectedLabel: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, textDecorationLine: "underline" },
+  selectedLabel: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, textDecorationLine: "underline" },
   // 11px label on the tinted selected pill: teal reaches only 6.1:1 on paper, ink keeps it above 7:1.
   selectedLabelOnPaper: { color: colors.ivory }
 });

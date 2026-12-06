@@ -8,7 +8,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { colors, layout, radius, spacing, typography } from "../../theme";
+import { colors, layout, lightColors, radius, spacing, typography } from "../../theme";
 import { ReadingDetails } from "../../a2ui/ReadingDetails";
 import { premiumOnSale as policyPremiumOnSale } from "../owner/accountTierPolicy";
 import { CrisisSupportCard } from "../safety/CrisisSupportCard";
@@ -505,6 +505,7 @@ function EvidenceRow({
                 style={[
                   styles.evidenceGlyphText,
                   item.glyph === "ASC" && styles.evidenceGlyphTextSmall,
+                  item.glyph === "ASC" && item.highlighted && styles.evidenceGlyphTextSmallOn,
                 ]}
               >
                 {item.glyph ?? "✦"}
@@ -626,7 +627,7 @@ const styles = StyleSheet.create({
     width: 10,
   },
   kicker: {
-    color: "#8A6A36",
+    color: lightColors.textSmall,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 12,
     letterSpacing: 2.2,
@@ -684,9 +685,14 @@ const styles = StyleSheet.create({
     fontFamily: typography.headlineRegularFontFamily,
     fontSize: 22,
   },
+  // The 10px "ASC" label is small text: teal on the ivory panel, ivory on the teal highlight (7.1:1 both).
   evidenceGlyphTextSmall: {
+    color: colors.teal,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 10,
+  },
+  evidenceGlyphTextSmallOn: {
+    color: colors.ivory,
   },
   evidenceCopy: {
     flexShrink: 1,
@@ -698,7 +704,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   evidenceDetail: {
-    color: "#756E68",
+    color: lightColors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     maxWidth: 130,
@@ -890,7 +896,7 @@ const styles = StyleSheet.create({
     paddingLeft: spacing.md,
   },
   answerEyebrow: {
-    color: "#8A6A36",
+    color: lightColors.textSmall,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 12,
     letterSpacing: 1.2,
@@ -915,7 +921,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing.xs,
   },
   disclaimer: {
-    color: "#756E68",
+    color: lightColors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     lineHeight: 18,

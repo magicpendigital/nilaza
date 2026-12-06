@@ -405,11 +405,11 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
 
       <View style={s.twoCol}>
         <View style={[s.pro, s.flex]}>
-          <Text style={[s.proTitle, { color: colors.tealOnDark }]}>{vi ? "ĐIỂM MẠNH" : "STRENGTHS"}</Text>
+          <Text style={[s.proTitle, { color: colors.textBody }]}>{vi ? "ĐIỂM MẠNH" : "STRENGTHS"}</Text>
           <Text style={s.proText}>{lifeBlock.light}</Text>
         </View>
         <View style={[s.pro, s.proWatch, s.flex]}>
-          <Text style={[s.proTitle, { color: colors.gold }]}>{vi ? "ĐIỀU ĐỂ Ý" : "WORTH WATCHING"}</Text>
+          <Text style={[s.proTitle, { color: colors.textBody }]}>{vi ? "ĐIỀU ĐỂ Ý" : "WORTH WATCHING"}</Text>
           <Text style={s.proText}>{lifeBlock.trap}</Text>
         </View>
       </View>
@@ -651,7 +651,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   proTitle: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 0.6 },
   proText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
   panel: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 8 },
-  panelKicker: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  panelKicker: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   panelBody: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
   readingTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 27 },
   bold: { fontFamily: typography.bodySemiBoldFontFamily },

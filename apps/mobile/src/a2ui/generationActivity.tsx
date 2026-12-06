@@ -88,7 +88,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     shadowRadius: 12
   },
   copy: { flex: 1, minWidth: 0 },
-  detail: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 11, lineHeight: 15 },
+  detail: { color: colors.textMid, fontFamily: typography.bodyFontFamily, fontSize: 11, lineHeight: 15 },
   iconWrap: { alignItems: "center", height: 32, justifyContent: "center", position: "relative", width: 32 },
   pulse: { backgroundColor: alpha(colors.gold, 0.24), borderRadius: radius.control, height: 30, position: "absolute", width: 30 },
   title: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, lineHeight: 18 }

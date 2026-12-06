@@ -889,7 +889,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     fontSize: 14
   },
   languageTriggerMeta: {
-    color: colors.textSmall,
+    color: colors.textBody,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     marginTop: 2
@@ -922,7 +922,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     color: colors.moon
   },
   languageSoon: {
-    color: colors.textSmall,
+    color: colors.textMid,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     marginTop: 2
@@ -933,7 +933,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     fontSize: 14
   },
   languageEnglishText: {
-    color: colors.textSmall,
+    color: colors.textMid,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     marginTop: 2
@@ -1067,7 +1067,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     fontWeight: "800"
   },
   featureDetail: {
-    color: colors.muted,
+    color: colors.textBody,
     flexShrink: 1,
     fontSize: 12,
     lineHeight: 18,
@@ -1209,8 +1209,8 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     color: colors.gold
   },
   statusBad: {
-    borderColor: colors.rose,
-    color: colors.rose
+    borderColor: colors.errorText,
+    color: colors.ivory
   },
   statusLine: {
     alignItems: "center",

@@ -930,7 +930,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     fontSize: 13
   },
   participantRole: {
-    color: colors.textSmall,
+    color: colors.textBody,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     marginTop: 2
@@ -966,7 +966,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     justifyContent: "center"
   },
   avatarFallbackText: {
-    color: colors.gold,
+    color: colors.textMid,
     fontFamily: typography.bodySemiBoldFontFamily,
     fontSize: 13
   },
@@ -1066,7 +1066,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     paddingVertical: spacing.sm
   },
   systemMessageText: {
-    color: colors.gold,
+    color: colors.textMid,
     fontFamily: typography.bodySemiBoldFontFamily,
     fontSize: 12,
     lineHeight: 18,
@@ -1191,7 +1191,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     textTransform: "uppercase"
   },
   sessionMeta: {
-    color: colors.textSmall,
+    color: colors.textMid,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     lineHeight: 16,

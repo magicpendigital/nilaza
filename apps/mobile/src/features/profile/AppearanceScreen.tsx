@@ -81,7 +81,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   dotInner: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.gold },
   optionCopy: { flex: 1, minWidth: 0 },
   optionTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, lineHeight: 22 },
-  optionDescription: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19, marginTop: 2 },
+  optionDescription: { color: colors.textMid, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19, marginTop: 2 },
   status: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15, lineHeight: 22, marginTop: 6 },
   note: { color: colors.textMid, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 }
 });

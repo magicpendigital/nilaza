@@ -1134,7 +1134,7 @@ const makeStyles = (colors: Palette, board = boardFor(colors)) => StyleSheet.cre
     fontSize: 13
   },
   languageEnglishText: {
-    color: colors.textSmall,
+    color: colors.textMid,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     marginTop: 2
@@ -1143,7 +1143,7 @@ const makeStyles = (colors: Palette, board = boardFor(colors)) => StyleSheet.cre
     color: alpha(colors.moon, 0.55)
   },
   languageSoonText: {
-    color: colors.gold,
+    color: colors.textMid,
     fontFamily: typography.bodySemiBoldFontFamily,
     fontSize: 9,
     letterSpacing: 0.5,
@@ -1216,7 +1216,7 @@ const makeStyles = (colors: Palette, board = boardFor(colors)) => StyleSheet.cre
   welcomeSecondaryText: {
     color: colors.gold,
     fontFamily: typography.bodySemiBoldFontFamily,
-    fontSize: 13,
+    fontSize: 14,
     letterSpacing: 1.7,
     textAlign: "center",
     textTransform: "uppercase"
@@ -1314,7 +1314,7 @@ const makeStyles = (colors: Palette, board = boardFor(colors)) => StyleSheet.cre
   errorText: {
     color: colors.errorText,
     fontFamily: typography.bodyMediumFontFamily,
-    fontSize: 13,
+    fontSize: 14,
     lineHeight: 19,
     marginTop: spacing.sm
   },
@@ -1405,7 +1405,7 @@ const makeStyles = (colors: Palette, board = boardFor(colors)) => StyleSheet.cre
   confirmationSuccess: {
     color: colors.tealOnDark,
     fontFamily: typography.bodyMediumFontFamily,
-    fontSize: 13,
+    fontSize: 14,
     lineHeight: 19,
     marginTop: spacing.sm,
     textAlign: "center"

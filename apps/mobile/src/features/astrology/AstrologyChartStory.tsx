@@ -24,7 +24,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import chaptersData from "../../../../../packages/content/data/astrology-mythology-chapters.json";
 import depthData from "../../../../../packages/content/data/astrology-mythology-depth.json";
-import { colors, layout, radius, spacing, typography } from "../../theme";
+import { colors, layout, lightColors, radius, spacing, typography } from "../../theme";
 import { ThemeScope, ThemedStatusBar } from "../../themeContext";
 import { getFeatureVisual } from "../../visualAssets";
 import {
@@ -1517,7 +1517,7 @@ const styles = StyleSheet.create({
     borderColor: colors.teal,
   },
   peekPlacementText: {
-    color: colors.teal,
+    color: colors.ink,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 12,
   },
@@ -1538,7 +1538,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
   },
   peekStoryHint: {
-    color: "#746A61",
+    color: lightColors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
   },
@@ -1625,7 +1625,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing.lg,
   },
   eyebrow: {
-    color: "#8A6A36",
+    color: lightColors.textSmall,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 11,
     letterSpacing: 1.9,
@@ -1664,7 +1664,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   storySelectionHint: {
-    color: "#625B55",
+    color: colors.ink,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     lineHeight: 17,
@@ -1679,12 +1679,12 @@ const styles = StyleSheet.create({
   storyDataLinkText: {
     color: colors.teal,
     fontFamily: typography.bodyMediumFontFamily,
-    fontSize: 12,
+    fontSize: 14,
   },
   storySelectionRail: { gap: 8 },
   storyHousesBlock: { gap: 6 },
   storyHousesLabel: {
-    color: colors.teal,
+    color: colors.ink,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 12,
   },
@@ -1723,12 +1723,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   factBadgeText: {
-    color: colors.teal,
+    color: colors.ink,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 13,
   },
   factMeta: {
-    color: "#746A61",
+    color: lightColors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 13,
   },
@@ -1791,7 +1791,7 @@ const styles = StyleSheet.create({
     lineHeight: 30,
   },
   sourceNote: {
-    color: "#746E69",
+    color: lightColors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     lineHeight: 19,

@@ -121,8 +121,8 @@ export function TarotCardGuide({ language, name, originalName, arcanaLabel, imag
       {guide?.supportNote ? (
         <View style={s.support} accessibilityRole="summary">
           <View style={s.topicHead}>
-            <Ionicons name="hand-left-outline" size={16} color={colors.tealOnDark} />
-            <Text style={[s.topicLabel, { color: colors.tealOnDark }]}>{vi ? "Khi cần thêm hỗ trợ" : "If you need more support"}</Text>
+            <Ionicons name="hand-left-outline" size={16} color={colors.textBody} />
+            <Text style={[s.topicLabel, { color: colors.textBody }]}>{vi ? "Khi cần thêm hỗ trợ" : "If you need more support"}</Text>
           </View>
           <Text style={s.body}>{guide.supportNote}</Text>
         </View>
@@ -163,7 +163,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   art: { width: "100%", height: "100%" },
   artReversed: { transform: [{ rotate: "180deg" }] },
   heroCopy: { flex: 1, minWidth: 0, paddingBottom: 6 },
-  kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
+  kicker: { color: colors.textMid, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   name: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 36, marginTop: 6 },
   original: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 14, marginTop: 4 },
   facts: { gap: 4, marginTop: 12 },
