@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { nilazaLegalUrlFor } from "../../runtimeConfig";
 import { annualSavingsPercent } from "./annualSavings";
@@ -137,6 +138,8 @@ export function PaywallPanel({ language, userId, premium, onSignIn, openUrl = (u
   onSignIn?: () => void;
   openUrl?: (url: string) => Promise<unknown>;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const t = language === "vi" ? copy.vi : copy.en;
   const { client } = premium;
   const [offer, setOffer] = useState<OfferState>({ status: "loading" });
@@ -393,33 +396,33 @@ export function PaywallPanel({ language, userId, premium, onSignIn, openUrl = (u
   );
 }
 
-const s = StyleSheet.create({
-  card: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 12 },
+const makeStyles = (colors: Palette) => StyleSheet.create({
+  card: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: alpha(colors.gold, 0.4), gap: 12 },
   head: { flexDirection: "row", alignItems: "center", gap: 8 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 26 },
   body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 21 },
   benefit: { flex: 1, color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
-  soon: { gap: 8, padding: 12, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.12)", opacity: 0.85 },
+  soon: { gap: 8, padding: 12, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.ivory, 0.12), opacity: 0.85 },
   soonHead: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
   soonPill: { color: colors.charcoal, backgroundColor: colors.moon, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 16, paddingHorizontal: 10, paddingVertical: 2, borderRadius: radius.pill, overflow: "hidden" },
-  soonNote: { color: "#A8A096", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  soonItem: { flex: 1, color: "#A8A096", fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19 },
+  soonNote: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  soonItem: { flex: 1, color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19 },
   inline: { flexDirection: "row", alignItems: "center", gap: 8 },
   options: { gap: 10 },
-  option: { minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)" },
-  optionSelected: { borderColor: colors.gold, backgroundColor: "rgba(201, 164, 92, 0.08)" },
+  option: { minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.card, borderWidth: 1, borderColor: colors.outline },
+  optionSelected: { borderColor: colors.gold, backgroundColor: alpha(colors.gold, 0.08) },
   optionCopy: { flex: 1, gap: 2 },
   optionName: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
   optionPrice: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14 },
   saving: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5 },
   primary: { minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5, textAlign: "center" },
-  secondary: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)", flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
+  secondary: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   secondaryText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   disabled: { opacity: 0.6 },
   legalRow: { flexDirection: "row", gap: 16, justifyContent: "center" },
   link: { minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center", paddingHorizontal: 8 },
-  linkText: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 13, textDecorationLine: "underline" },
-  note: { flex: 1, color: "#A8A096", fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  linkText: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13, textDecorationLine: "underline" },
+  note: { flex: 1, color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
   error: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 19 },
 });

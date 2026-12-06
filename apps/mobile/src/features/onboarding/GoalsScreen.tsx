@@ -1,6 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors, radius, spacing, typography } from "../../theme";
+import { radius, spacing, typography, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { BirthDateFields } from "../astrology/BirthFields";
 
@@ -16,6 +17,7 @@ export function GoalsScreen({ language, choices, selected, saving, error, onTogg
   onToggle: (id: string) => void; onContinue: () => void; onSkip: () => void;
   birthDate: string; onBirthDateChange: (value: string) => void; sign?: { id: string; label: string };
 }) {
+  const styles = useThemedStyles(makeStyles);
   const vi = language === "vi";
   return <SafeAreaView style={styles.safe}>
     <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -59,25 +61,25 @@ export function GoalsScreen({ language, choices, selected, saving, error, onTogg
   </SafeAreaView>;
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.charcoal },
   content: { width: "100%", maxWidth: 680, alignSelf: "center", padding: spacing.lg, paddingBottom: 40, gap: 16 },
   step: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.4, textTransform: "uppercase", marginTop: 24 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 38 },
   hint: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
   choices: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginVertical: 4 },
-  chip: { minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", justifyContent: "center" },
+  chip: { minHeight: 44, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, justifyContent: "center" },
   chipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15 },
   chipTextActive: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
   birth: { gap: 10, padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark },
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  optional: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 13 },
+  optional: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13 },
   sign: { flexDirection: "row", alignItems: "center", gap: 12 },
   glyph: { color: colors.gold, fontSize: 28 },
   signText: { flex: 1, color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   signName: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily },
-  privacy: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5 },
+  privacy: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5 },
   error: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
   primary: { minHeight: 52, borderRadius: radius.pill, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center", marginTop: 8 },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15.5 },

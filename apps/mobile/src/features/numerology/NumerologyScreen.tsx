@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { BirthDateFields } from "../astrology/BirthFields";
 import { numerologyModel, type ShareRequest } from "../share/shareCardContent";
@@ -14,22 +15,6 @@ import { buildPrivateMessagePayload, type PrivateMessagePayload, type ReportPayl
 import type { NumerologyMessageOutcome, NumerologyReportOutcome } from "../../backendClient";
 import { NumerologyReport } from "./NumerologyReport";
 import type { ReportStorage } from "./reportStore";
-
-// Layout follows the Design canvas screens "Bản đồ số, nhập thông tin" (NumInput) and "Bản đồ số" (NumMap),
-// sections "Bạn" and "Biểu đồ ngày sinh"; Lô 5 adds "Nhịp thời gian", "Hợp số" and the "Lời nhắn riêng · Sắp có" card.
-// The section bar (Bạn · Biểu đồ · Nhịp · Hợp số) and "Viết vào Nhật ký" follow the canvas NumMap (28/11).
-// The AI report and "Hỏi Nilaza" belong to later batches.
-// TG1.1 (board tg11-Devices, Owner-approved 30/11/2026): pinned title bar and tabs outside the scroll, a hairline
-// once the page scrolls, "Sửa" on the name line, back on the result goes to Khám phá, back from the input opened by
-// "Sửa" returns to the result on the same tab. Tabs become a 2x2 grid at font scale 1.3+ or width under 360.
-
-const teal = colors.tealOnDark;
-const amber = colors.gold;
-const rose = colors.rose;
-const muted = colors.textFaint;
-const soft = colors.textSoft;
-const body = colors.textBody;
-const card = colors.cardDark;
 
 type Props = {
   language: Language;
@@ -63,6 +48,8 @@ type ResultSection = "you" | "chart" | "time" | "compat";
 const oddNameChars = /[0-9_@#$%^&*()+=<>/\\|~`!?;:,"[\]{}]/;
 
 export function NumerologyScreen({ language, storage, initialBirthDate, onBirthDateChange, onOpenShare, onEvent, onRequestPrivateMessage, onRequestReport, onWriteJournal, onOpenJournal, backHandlerRef, openOnTime = false, onBack }: Props) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [birthDate, setBirthDate] = useState(initialBirthDate);
   const [name, setName] = useState("");
@@ -226,6 +213,8 @@ function Input({ language, birthDate, birthPrefilled, name, onBirthDate, onName,
   language: Language; birthDate: string; birthPrefilled: boolean; name: string;
   onBirthDate: (value: string) => void; onName: (value: string) => void; onCompute: (withName: boolean) => void;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [how, setHow] = useState(false);
   const ready = Boolean(buildNumerologyMap(birthDate));
@@ -318,6 +307,7 @@ function howLines(map: NumerologyMap, vi: boolean) {
 }
 
 function SectionBar({ value, onChange, language }: { value: ResultSection; onChange: (next: ResultSection) => void; language: Language }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const { width, fontScale } = useWindowDimensions();
   const grid = fontScale >= 1.3 || width < 360;
@@ -345,6 +335,8 @@ function SectionBar({ value, onChange, language }: { value: ResultSection; onCha
 function Result({ map, language, section, onShare, onAddName, onCompared, onRequestPrivateMessage, reportStorage, onRequestReport, onWriteJournal, onOpenJournal, arrivedFromTarot, focusYear, onFocusYear }: { map: NumerologyMap; language: Language; section: ResultSection; onShare?: () => void; onAddName: () => void; onCompared?: () => void;
   onRequestPrivateMessage?: Props["onRequestPrivateMessage"]; reportStorage?: ReportStorage; onRequestReport?: Props["onRequestReport"]; onWriteJournal?: (prompt: string) => void; onOpenJournal?: () => void;
   arrivedFromTarot?: boolean; focusYear?: boolean; onFocusYear?: (windowY: number) => void }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [picked, setPicked] = useState<NumerologyKind | null>(null);
   const present = Object.keys(map.grid.counts).map(Number).sort((a, b) => a - b);
@@ -413,11 +405,11 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
 
       <View style={s.twoCol}>
         <View style={[s.pro, s.flex]}>
-          <Text style={[s.proTitle, { color: teal }]}>{vi ? "ĐIỂM MẠNH" : "STRENGTHS"}</Text>
+          <Text style={[s.proTitle, { color: colors.tealOnDark }]}>{vi ? "ĐIỂM MẠNH" : "STRENGTHS"}</Text>
           <Text style={s.proText}>{lifeBlock.light}</Text>
         </View>
         <View style={[s.pro, s.proWatch, s.flex]}>
-          <Text style={[s.proTitle, { color: amber }]}>{vi ? "ĐIỀU ĐỂ Ý" : "WORTH WATCHING"}</Text>
+          <Text style={[s.proTitle, { color: colors.gold }]}>{vi ? "ĐIỀU ĐỂ Ý" : "WORTH WATCHING"}</Text>
           <Text style={s.proText}>{lifeBlock.trap}</Text>
         </View>
       </View>
@@ -470,6 +462,7 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
 }
 
 function HowTo({ title, open, lines }: { title: string; open: string; lines: string[] }) {
+  const s = useThemedStyles(makeStyles);
   const [shown, setShown] = useState(false);
   return (
     <View style={s.how}>
@@ -483,6 +476,7 @@ function HowTo({ title, open, lines }: { title: string; open: string; lines: str
 }
 
 function NumberReading({ kind, number, language }: { kind: NumerologyKind; number: NumerologyNumber; language: Language }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const block = numberBlock(number, language);
   return (
@@ -500,6 +494,7 @@ function NumberReading({ kind, number, language }: { kind: NumerologyKind; numbe
 }
 
 function ArrowCard({ id, language }: { id: ArrowId; language: Language }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   return (
     <View testID={`arrow-${id}`} style={s.arrow}>
@@ -510,6 +505,7 @@ function ArrowCard({ id, language }: { id: ArrowId; language: Language }) {
 }
 
 function DigitReading({ digit, count, language }: { digit: number; count: number; language: Language }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const reading = digitReading(digit, count, language);
   const state = count === 0 ? (vi ? "trống" : "empty") : count === 1 ? (vi ? "có mặt" : "present") : `${vi ? "có mặt" : "present"} ${fill(chartCopy("times", language), { count })}`;
@@ -524,6 +520,7 @@ function DigitReading({ digit, count, language }: { digit: number; count: number
 }
 
 function ChartSummary({ counts, language }: { counts: Record<number, number>; language: Language }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const present = gridLayout.flat().filter((d) => (counts[d] ?? 0) > 0);
   const max = Math.max(0, ...present.map((d) => counts[d]));
@@ -549,6 +546,7 @@ function ChartSummary({ counts, language }: { counts: Record<number, number>; la
 // Top row 3-6-9, middle 2-5-8, bottom 1-4-7. A digit that is absent is dashed and dim. A repeated digit is written
 // once with a "×3" marker: writing it three times ("999") read as a different number on the Owner's phone test.
 function Grid({ counts, language, selected, onSelect }: { counts: Record<number, number>; language: Language; selected: number | null; onSelect: (digit: number) => void }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const label = gridLayout.flat().map((digit) => (counts[digit] ? `${digit} ×${counts[digit]}` : `${digit} ${vi ? "trống" : "empty"}`)).join(", ");
   return (
@@ -577,17 +575,17 @@ function Grid({ counts, language, selected, onSelect }: { counts: Record<number,
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { flex: 1, minHeight: 0 },
   scroll: { flex: 1, minHeight: 0 },
   // 96: room for the floating Oracle launcher so it never covers the last row (board tg11-Devices).
   screen: { paddingHorizontal: 20, paddingTop: 4, paddingBottom: 96, gap: 16 },
   pinned: { backgroundColor: colors.charcoal },
-  pinnedLine: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: "rgba(247, 241, 230, 0.12)" },
+  pinnedLine: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: alpha(colors.ivory, 0.12) },
   bar: { height: 56, paddingHorizontal: 4, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   barTitle: { flex: 1, minWidth: 0, textAlign: "center", color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, lineHeight: 22 },
   metaline: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
-  metaText: { flex: 1, minWidth: 0, color: soft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 20 },
+  metaText: { flex: 1, minWidth: 0, color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 20 },
   edit: { minWidth: 48, minHeight: 48, paddingHorizontal: 8, alignItems: "center", justifyContent: "center" },
   editText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 20 },
   stack: { gap: 16 },
@@ -596,81 +594,81 @@ const s = StyleSheet.create({
   center: { textAlign: "center" },
   gapTop: { marginTop: 8 },
   iconButton: { width: 48, height: 48, alignItems: "center", justifyContent: "center" },
-  draft: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, padding: 10, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(247, 241, 230, 0.2)" },
+  draft: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, padding: 10, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: alpha(colors.ivory, 0.2) },
   h1: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 36 },
   h2: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 26, lineHeight: 31 },
-  lead: { color: soft, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
+  lead: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
   labelRow: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", marginBottom: 10 },
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
-  optional: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 12 },
-  input: { minHeight: 54, borderRadius: 14, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", paddingHorizontal: 16, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 17, backgroundColor: card },
-  hint: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
-  warn: { color: amber },
+  optional: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  input: { minHeight: 54, borderRadius: 14, borderWidth: 1, borderColor: colors.outline, paddingHorizontal: 16, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 17, backgroundColor: colors.cardDark },
+  hint: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 19 },
+  warn: { color: colors.gold },
   primary: { minHeight: 54, borderRadius: 27, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16 },
   disabled: { opacity: 0.45 },
   links: { marginTop: 6, alignItems: "center" },
   link: { minHeight: 44, justifyContent: "center", paddingHorizontal: 8 },
-  secondary: { minHeight: 48, borderRadius: 24, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 18 },
+  secondary: { minHeight: 48, borderRadius: 24, borderWidth: 1, borderColor: alpha(colors.gold, 0.5), flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 18 },
   secondaryText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
   // Tabs: 8/16 around, capped at 480 and centred on a tablet (board tg11-Devices).
-  segments: { flexDirection: "row", padding: 4, gap: 4, borderRadius: radius.pill, backgroundColor: card, width: "100%", maxWidth: 480 },
+  segments: { flexDirection: "row", padding: 4, gap: 4, borderRadius: radius.pill, backgroundColor: colors.cardDark, width: "100%", maxWidth: 480 },
   tabsWrap: { paddingHorizontal: 16, paddingVertical: 8, alignItems: "center" },
   segmentsGrid: { flexWrap: "wrap", gap: 8, padding: 0, borderRadius: radius.card, backgroundColor: "transparent" },
   segment: { flex: 1, minWidth: 0, minHeight: 40, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
-  segmentGrid: { flexBasis: "45%", minHeight: 48, borderRadius: radius.card, backgroundColor: card, paddingVertical: 6 },
-  segmentOn: { backgroundColor: "rgba(201, 164, 92, 0.2)" },
-  segmentText: { color: soft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 20 },
+  segmentGrid: { flexBasis: "45%", minHeight: 48, borderRadius: radius.card, backgroundColor: colors.cardDark, paddingVertical: 6 },
+  segmentOn: { backgroundColor: alpha(colors.gold, 0.2) },
+  segmentText: { color: colors.textSoft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 20 },
   segmentTextOn: { color: colors.ivory },
   linkText: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 14, textAlign: "center" },
-  linkSoft: { color: soft },
-  explain: { marginTop: 4, padding: 12, borderRadius: radius.card, backgroundColor: card },
-  kicker: { color: teal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5 },
+  linkSoft: { color: colors.textSoft },
+  explain: { marginTop: 4, padding: 12, borderRadius: radius.card, backgroundColor: colors.cardDark },
+  kicker: { color: colors.tealOnDark, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5 },
   section: { marginTop: 12, gap: 8 },
-  hero: { padding: 20, borderRadius: radius.card, backgroundColor: card, gap: 14 },
+  hero: { padding: 20, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 14 },
   heroHead: { flexDirection: "row", alignItems: "flex-end", gap: 16 },
   heroNumber: { color: colors.gold, fontFamily: typography.headlineRegularFontFamily, fontSize: 96, lineHeight: 96 },
-  heroRoot: { color: soft, fontFamily: typography.headlineRegularFontFamily, fontSize: 40 },
-  heroLabel: { color: soft, fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  heroRoot: { color: colors.textSoft, fontFamily: typography.headlineRegularFontFamily, fontSize: 40 },
+  heroLabel: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   heroTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 26, marginTop: 2 },
-  heroBody: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 24 },
-  how: { borderRadius: radius.card, backgroundColor: card, paddingHorizontal: 16 },
+  heroBody: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 24 },
+  how: { borderRadius: radius.card, backgroundColor: colors.cardDark, paddingHorizontal: 16 },
   howHead: { minHeight: 48, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
   howTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
   howBody: { paddingBottom: 14, gap: 2 },
-  howLine: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 23 },
+  howLine: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 23 },
   tileGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  tile: { flexBasis: "47%", flexGrow: 1, padding: 14, borderRadius: radius.card, backgroundColor: card, borderWidth: 1, borderColor: "transparent" },
+  tile: { flexBasis: "47%", flexGrow: 1, padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "transparent" },
   tileOn: { borderColor: colors.gold },
-  tileFrom: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 11.5 },
-  tileKind: { color: soft, fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: 4 },
+  tileFrom: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 11.5 },
+  tileKind: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: 4 },
   tileNumber: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, lineHeight: 42, marginTop: 2 },
-  addName: { backgroundColor: "transparent", borderStyle: "dashed", borderColor: "rgba(201, 164, 92, 0.5)", justifyContent: "center", minHeight: 44 },
+  addName: { backgroundColor: "transparent", borderStyle: "dashed", borderColor: alpha(colors.gold, 0.5), justifyContent: "center", minHeight: 44 },
   addNameText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5, lineHeight: 19 },
   twoCol: { flexDirection: "row", gap: 10 },
-  pro: { padding: 14, borderRadius: radius.card, backgroundColor: "rgba(127, 181, 167, 0.12)", gap: 6 },
-  proWatch: { backgroundColor: "rgba(217, 160, 102, 0.12)" },
+  pro: { padding: 14, borderRadius: radius.card, backgroundColor: alpha(colors.tealOnDark, 0.12), gap: 6 },
+  proWatch: { backgroundColor: alpha(colors.labelGold, 0.12) },
   proTitle: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 0.6 },
   proText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
-  panel: { padding: 16, borderRadius: radius.card, backgroundColor: card, gap: 8 },
-  panelKicker: { color: rose, fontFamily: typography.bodyFontFamily, fontSize: 12 },
-  panelBody: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
+  panel: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 8 },
+  panelKicker: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  panelBody: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
   readingTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 27 },
   bold: { fontFamily: typography.bodySemiBoldFontFamily },
   question: { color: colors.gold, fontFamily: typography.bodyItalicFontFamily, fontSize: 14.5, lineHeight: 21 },
-  arrow: { padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 6 },
+  arrow: { padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.4), gap: 6 },
   arrowKicker: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   grid: { alignSelf: "center", gap: 8 },
   gridRow: { flexDirection: "row", gap: 8 },
   cell: { width: 82, height: 78, borderRadius: radius.card, borderWidth: 1, alignItems: "center", justifyContent: "center" },
-  cellOn: { backgroundColor: "rgba(201, 164, 92, 0.14)", borderColor: colors.gold },
-  cellOff: { borderStyle: "dashed", borderColor: "rgba(247, 241, 230, 0.22)" },
+  cellOn: { backgroundColor: alpha(colors.gold, 0.14), borderColor: colors.gold },
+  cellOff: { borderStyle: "dashed", borderColor: alpha(colors.ivory, 0.22) },
   cellPicked: { borderWidth: 2 },
   cellDigit: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 30 },
-  cellDim: { color: muted },
+  cellDim: { color: colors.textFaint },
   cellCount: { position: "absolute", top: 6, right: 8, color: colors.charcoal, backgroundColor: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11.5, paddingHorizontal: 6, paddingVertical: 1, borderRadius: 8, overflow: "hidden" },
   manyNote: { paddingLeft: 12, borderLeftWidth: 2, borderLeftColor: colors.gold },
-  summary: { padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(159, 211, 207, 0.25)", gap: 6 },
-  summaryLine: { color: body, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
-  footer: { color: muted, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 19, textAlign: "center" }
+  summary: { padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.tealOnDark, 0.25), gap: 6 },
+  summaryLine: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22 },
+  footer: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 19, textAlign: "center" }
 });

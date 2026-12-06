@@ -5,7 +5,7 @@
 import React, { useMemo } from "react";
 import { ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "../../theme";
+import { useTheme } from "../../themeContext";
 import { buildNumerologyMap } from "./calc";
 import { NumerologyTime } from "./NumerologyTime";
 import { NumerologyScreen } from "./NumerologyScreen";
@@ -16,6 +16,7 @@ function param(name: string): string | null {
 }
 
 export default function NumerologyTimePreview() {
+  const { colors } = useTheme();
   const language = param("lang") === "en" ? "en" : "vi";
   const map = useMemo(() => buildNumerologyMap(param("birth") ?? "2000-03-15")!, []);
   const todayParam = param("today");

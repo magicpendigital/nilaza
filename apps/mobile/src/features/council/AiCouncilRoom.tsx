@@ -14,7 +14,8 @@ import {
   QuickReplyRail
 } from "../../a2ui";
 import { localizedText } from "../../i18n";
-import { colors, layout, radius, spacing, typography } from "../../theme";
+import { alpha, layout, radius, spacing, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import { CrisisSupportCard } from "../safety/CrisisSupportCard";
 import { AiCouncilTemplate, Language, Persona } from "../../types";
 
@@ -152,6 +153,8 @@ export function AiCouncilRoom({
   template,
   thread
 }: AiCouncilRoomProps) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const vi = language === "vi";
   // Keep the newest turn in view as the council answers, like persona chat.
   const scrollRef = useRef<ScrollView | null>(null);
@@ -538,8 +541,8 @@ const shortNames = personaShortNamesData.personas as Record<string, { short: { v
 const guideShortName = (persona: Persona, language: Language) =>
   shortNames[persona.id] ? (language === "vi" ? shortNames[persona.id].short.vi : shortNames[persona.id].short.en) : localizedText(persona.name, language);
 
-const styles = StyleSheet.create({
-  topicChip: { minHeight: 40, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", alignItems: "center", justifyContent: "center" },
+const makeStyles = (colors: Palette) => StyleSheet.create({
+  topicChip: { minHeight: 40, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   topicChipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   topicChipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   topicChipTextActive: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
@@ -551,9 +554,9 @@ const styles = StyleSheet.create({
   trioRole: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12, textAlign: "center" },
   startHeadline: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 29, textAlign: "center", paddingHorizontal: 12 },
   starters: { gap: 8 },
-  starter: { minHeight: 48, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 8, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", backgroundColor: colors.cardDark, justifyContent: "center" },
+  starter: { minHeight: 48, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 8, borderWidth: 1, borderColor: alpha(colors.ivory, 0.16), backgroundColor: colors.cardDark, justifyContent: "center" },
   starterText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 20 },
-  footerNote: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 11.5, textAlign: "center" },
+  footerNote: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 11.5, textAlign: "center" },
   screen: {
     backgroundColor: colors.surface,
     flex: 1,
@@ -563,8 +566,8 @@ const styles = StyleSheet.create({
     position: "relative"
   },
   synthesisPanel: {
-    backgroundColor: "rgba(14, 90, 90, 0.2)",
-    borderColor: "rgba(201, 164, 92, 0.3)",
+    backgroundColor: alpha(colors.teal, 0.2),
+    borderColor: alpha(colors.gold, 0.3),
     borderRadius: radius.card,
     borderWidth: 1,
     gap: spacing.xs,
@@ -678,7 +681,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs
   },
   toneChipActive: {
-    backgroundColor: "rgba(201, 164, 92, 0.14)",
+    backgroundColor: alpha(colors.gold, 0.14),
     borderColor: colors.gold
   },
   toneChipText: {
@@ -690,7 +693,7 @@ const styles = StyleSheet.create({
     color: colors.ivory
   },
   customSavedText: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 12,
     lineHeight: 17
   },
@@ -710,7 +713,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs
   },
   gatherTemplateChipActive: {
-    backgroundColor: "rgba(201, 164, 92, 0.16)",
+    backgroundColor: alpha(colors.gold, 0.16),
     borderColor: colors.gold
   },
   gatherTemplateText: {
@@ -739,7 +742,7 @@ const styles = StyleSheet.create({
     padding: spacing.sm
   },
   gatherGuideCardSelected: {
-    backgroundColor: "rgba(201, 164, 92, 0.10)",
+    backgroundColor: alpha(colors.gold, 0.1),
     borderColor: colors.gold
   },
   gatherGuideCardLocked: {
@@ -811,7 +814,7 @@ const styles = StyleSheet.create({
   },
   gatherSaveButton: {
     alignItems: "center",
-    borderColor: "rgba(201, 164, 92, 0.38)",
+    borderColor: alpha(colors.gold, 0.38),
     borderRadius: radius.control,
     borderWidth: 1,
     minHeight: 38,
@@ -879,7 +882,7 @@ const styles = StyleSheet.create({
   transcriptSaveAction: {
     alignItems: "center",
     alignSelf: "center",
-    borderColor: "rgba(201, 164, 92, 0.28)",
+    borderColor: alpha(colors.gold, 0.28),
     borderRadius: radius.control,
     borderWidth: 1,
     flexDirection: "row",
@@ -899,7 +902,7 @@ const styles = StyleSheet.create({
   },
   bubbleAction: {
     alignItems: "center",
-    borderColor: "rgba(201, 164, 92, 0.28)",
+    borderColor: alpha(colors.gold, 0.28),
     borderRadius: radius.control,
     borderWidth: 1,
     height: 34,

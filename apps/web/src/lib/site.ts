@@ -11,14 +11,39 @@ export const copy = {
     footer: "Nilaza là người bạn đồng hành AI cho chiêm nghiệm và tự khám phá — không phải dịch vụ bói toán hay tư vấn chuyên môn. © Magicpen Digital.",
     beta: "Đang hoàn thiện cho đợt thử nghiệm giới hạn",
     available: "Đã có trong bản thử nghiệm",
-    planned: "Đang phát triển"
+    planned: "Đang phát triển",
+    // Theme switch (Owner 05/12/2026): order Sáng · Tối · Theo thiết bị; {name} is replaced in the status line.
+    theme: {
+      label: "Giao diện",
+      options: {
+        light: { name: "Sáng", hint: "Nền sáng, chữ đậm", device: "sáng" },
+        dark: { name: "Tối", hint: "Nền tối, chữ sáng", device: "tối" },
+        system: { name: "Theo thiết bị", hint: "Theo thiết bị của bạn, sáng hay tối", device: "" }
+      },
+      using: "Đang dùng: {name}.",
+      following: "Đang theo thiết bị: {name}.",
+      remembered: "Đã nhớ trên trình duyệt này.",
+      heroNote: "Ảnh mở đầu trang luôn nền tối."
+    }
   },
   en: {
     nav: { home: "Home", explore: "Features", how: "How it works", help: "Help", safety: "Safety & privacy", waitlist: "Join the waitlist" },
     footer: "Nilaza is an AI companion for reflection and self-discovery — not fortune-telling or professional advice. © Magicpen Digital.",
     beta: "Being refined for a limited beta",
     available: "Available in the beta build",
-    planned: "In development"
+    planned: "In development",
+    theme: {
+      label: "Appearance",
+      options: {
+        light: { name: "Light", hint: "Light background, dark text", device: "light" },
+        dark: { name: "Dark", hint: "Dark background, light text", device: "dark" },
+        system: { name: "Device", hint: "Follows your device, light or dark", device: "" }
+      },
+      using: "Using: {name}.",
+      following: "Following your device: {name}.",
+      remembered: "Remembered on this browser.",
+      heroNote: "The opening image stays dark."
+    }
   }
 } satisfies Record<Locale, Record<string, unknown>>;
 

@@ -7,10 +7,12 @@ import decksData from "../../../../../packages/content/data/tarot-decks.json";
 import cardsData from "../../../../../packages/content/data/tarot-cards.json";
 import { TarotFlow, buildTarotReadingResult, getCopy } from "../../../App";
 import type { TarotCard, TarotDeck } from "../../types";
-import { colors, typography } from "../../theme";
+import { typography } from "../../theme";
+import { useTheme } from "../../themeContext";
 
 /** Actual Tarot UI, isolated synthetic state. No auth, storage, network or provider operations. */
 export default function TarotDepthPreview() {
+  const { colors } = useTheme();
   const [language, setLanguage] = useState<"vi" | "en">("vi");
   const [stage, setStage] = useState<React.ComponentProps<typeof TarotFlow>["stage"]>("cardMeaning");
   const [cardId, setCardId] = useState<string | null>("major-00-fool");

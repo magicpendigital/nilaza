@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, layout, radius, typography } from "../../theme";
+import { alpha, layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { moonPhaseLabel, nextMoonEvent } from "../home/moonPhase";
 import { localizeAstrologySign } from "./contracts";
@@ -25,6 +26,8 @@ export type AstrologyHubProps = {
 };
 
 export function AstrologyHub({ language, now, dateLabel, myChart, onCreateChart, today, mythology, compare, saved, disabled, onSky }: AstrologyHubProps) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const event = nextMoonEvent(now);
   const glance = skyGlanceAt(now);
@@ -141,12 +144,12 @@ export function AstrologyHub({ language, now, dateLabel, myChart, onCreateChart,
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { gap: 14 },
   flex: { flex: 1, minWidth: 0 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 36, marginTop: -6 },
-  bigThree: { padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", gap: 10 },
+  bigThree: { padding: 18, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: alpha(colors.gold, 0.4), gap: 10 },
   headline: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24, lineHeight: 29 },
   bigRows: { gap: 10 },
   bigRow: { flexDirection: "row", alignItems: "center", gap: 10 },
@@ -170,7 +173,7 @@ const s = StyleSheet.create({
   doLabel: { color: colors.tealOnDark },
   avoidLabel: { color: colors.rose },
   item: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
-  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
+  note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   tiles: { flexDirection: "row", gap: 10 },
   tile: { flex: 1, minWidth: 0, minHeight: 112, padding: 14, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 6 },
   tileTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },

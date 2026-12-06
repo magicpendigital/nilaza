@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Image, type ImageSourcePropType, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { TarotArtworkButton } from "./TarotArtworkButton";
 
@@ -32,6 +33,7 @@ export function CardLibrary({ language, deckName, cards, onOpen, onPreview }: {
   onOpen: (cardId: string) => void;
   onPreview: (cardId: string) => void;
 }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [group, setGroup] = useState<LibraryGroup>("all");
   const learned = cards.filter((card) => card.learned).length;
@@ -89,17 +91,17 @@ export function CardLibrary({ language, deckName, cards, onOpen, onPreview }: {
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { gap: 12 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   header: { flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: 12 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 36 },
   progress: { color: colors.textSoft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, paddingBottom: 4 },
-  bar: { height: 4, borderRadius: 2, backgroundColor: "rgba(247, 241, 230, 0.1)", overflow: "hidden" },
+  bar: { height: 4, borderRadius: 2, backgroundColor: alpha(colors.ivory, 0.1), overflow: "hidden" },
   barFill: { height: 4, backgroundColor: colors.gold },
   chipScroll: { flexGrow: 0 },
   chips: { gap: 8 },
-  chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", alignItems: "center", justifyContent: "center" },
+  chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   chipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   chipTextActive: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
@@ -110,6 +112,6 @@ const s = StyleSheet.create({
   // Explicit size: on web an Image without width and height takes the file's own pixel size.
   imageFill: { position: "absolute", top: 0, left: 0, width: "100%", height: "100%" },
   name: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, lineHeight: 17 },
-  sub: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 11.5 },
+  sub: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 11.5 },
   learnedDot: { position: "absolute", top: 6, right: 11, width: 10, height: 10, borderRadius: 5, backgroundColor: colors.gold, borderWidth: 2, borderColor: colors.charcoal }
 });

@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { Image, ImageSourcePropType, Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import type { TarotCardGuide as Guide, TarotGuideTopic } from "./cardGuide";
 
@@ -29,13 +30,16 @@ export type TarotCardGuideProps = {
   children?: ReactNode;
 };
 
-const topicIcon: Record<TarotGuideTopic["id"], { name: keyof typeof Ionicons.glyphMap; color: string }> = {
+const topicIconFor = (colors: Palette): Record<TarotGuideTopic["id"], { name: keyof typeof Ionicons.glyphMap; color: string }> => ({
   love: { name: "heart-outline", color: colors.rose },
-  career: { name: "briefcase-outline", color: "#E9D7AE" },
+  career: { name: "briefcase-outline", color: colors.gold },
   self: { name: "radio-button-on-outline", color: colors.tealOnDark }
-};
+});
 
 export function TarotCardGuide({ language, name, originalName, arcanaLabel, image, uprightMeaning, reversedMeaning, drawnReversed, drawnPosition, guide, practice, onOpenImage, previous, next, children }: TarotCardGuideProps) {
+  const { colors } = useTheme();
+  const topicIcon = topicIconFor(colors);
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [reversed, setReversed] = useState(Boolean(drawnReversed));
   const meaning = reversed ? reversedMeaning : uprightMeaning;
@@ -152,7 +156,7 @@ export function TarotCardGuide({ language, name, originalName, arcanaLabel, imag
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { gap: 18, paddingBottom: 8 },
   hero: { flexDirection: "row", alignItems: "flex-end", gap: 18 },
   artWrap: { borderRadius: 12, overflow: "hidden", width: 150, height: 258, backgroundColor: colors.panel, shadowColor: "#000", shadowOpacity: 0.55, shadowRadius: 16, shadowOffset: { width: 0, height: 14 } },
@@ -177,16 +181,16 @@ const s = StyleSheet.create({
   topicLabel: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
   body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14.5, lineHeight: 22, marginTop: 8 },
   hint: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
-  misreading: { padding: 16, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(247, 241, 230, 0.2)" },
+  misreading: { padding: 16, borderRadius: radius.card, borderWidth: 1, borderStyle: "dashed", borderColor: alpha(colors.ivory, 0.2) },
   boxTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
   boxTitleGap: { marginTop: 14 },
   muted: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21, marginTop: 6 },
-  support: { padding: 16, borderRadius: radius.card, backgroundColor: "rgba(14, 90, 90, 0.35)", borderWidth: 1, borderColor: "rgba(127, 181, 167, 0.4)" },
-  practice: { padding: 16, borderRadius: radius.card, backgroundColor: "rgba(201, 164, 92, 0.1)" },
+  support: { padding: 16, borderRadius: radius.card, backgroundColor: alpha(colors.teal, 0.35), borderWidth: 1, borderColor: alpha(colors.tealOnDark, 0.4) },
+  practice: { padding: 16, borderRadius: radius.card, backgroundColor: alpha(colors.gold, 0.1) },
   practiceText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, marginTop: 6 },
   notes: { gap: 6 },
   noteText: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
-  neighbors: { flexDirection: "row", justifyContent: "space-between", gap: 12, borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.08)", paddingTop: 8 },
+  neighbors: { flexDirection: "row", justifyContent: "space-between", gap: 12, borderTopWidth: 1, borderTopColor: alpha(colors.ivory, 0.08), paddingTop: 8 },
   neighbor: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 48, paddingHorizontal: 4, maxWidth: "48%" },
   neighborNext: { justifyContent: "flex-end" },
   neighborText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, flexShrink: 1 }

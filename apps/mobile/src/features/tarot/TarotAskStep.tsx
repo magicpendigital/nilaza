@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Image, ImageSourcePropType, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, layout, radius, typography } from "../../theme";
+import { alpha, layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { useMotionPreference } from "../../a2ui/useMotionPreference";
 import { oracleSafetySignal } from "../../../../../packages/ai-contracts/oracle-safety.mjs";
@@ -38,6 +39,8 @@ export const UNDO_VISIBLE_MS = 5000;
 const askTopics: AskTopic[] = ["love", "career", "self", "decision"];
 
 export function TarotAskStep({ language, question, onQuestionChange, topic, topics, onTopicChange, examples, spreads, spreadId, onSpreadChange, deck, onChangeDeck, onOpenRhythm, onNudgeEvent }: TarotAskStepProps) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   // Once the person picks a topic themselves, typing no longer overrides it.
   const [topicChosen, setTopicChosen] = useState(false);
@@ -265,53 +268,53 @@ export function TarotAskStep({ language, question, onQuestionChange, topic, topi
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { paddingTop: 8 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 32, lineHeight: 36 },
   label: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: 16 },
-  input: { marginTop: 8, minHeight: 96, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", backgroundColor: colors.cardDark, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 16, lineHeight: 24, paddingHorizontal: 16, paddingVertical: 14 },
+  input: { marginTop: 8, minHeight: 96, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.5), backgroundColor: colors.cardDark, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 16, lineHeight: 24, paddingHorizontal: 16, paddingVertical: 14 },
   row: { flexDirection: "row", alignItems: "center", gap: 8 },
-  suggestion: { marginTop: 12, padding: 16, borderRadius: radius.card, backgroundColor: "rgba(201, 130, 141, 0.12)", borderWidth: 1, borderColor: "rgba(201, 130, 141, 0.35)" },
+  suggestion: { marginTop: 12, padding: 16, borderRadius: radius.card, backgroundColor: alpha(colors.rose, 0.12), borderWidth: 1, borderColor: alpha(colors.rose, 0.35) },
   suggestionKicker: { color: colors.rose, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5 },
   suggestionText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, marginTop: 8 },
   suggestionActions: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
   useButton: { minHeight: layout.minimumTouchTarget, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: colors.rose, justifyContent: "center" },
   useText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
-  keepButton: { minHeight: layout.minimumTouchTarget, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)", justifyContent: "center" },
+  keepButton: { minHeight: layout.minimumTouchTarget, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, justifyContent: "center" },
   keepText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
-  undo: { marginTop: 10, minHeight: layout.minimumTouchTarget, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, paddingLeft: 14, paddingRight: 4, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.14)", backgroundColor: colors.surfaceHigh },
+  undo: { marginTop: 10, minHeight: layout.minimumTouchTarget, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, paddingLeft: 14, paddingRight: 4, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.ivory, 0.14), backgroundColor: colors.surfaceHigh },
   undoText: { flex: 1, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   undoButton: { minHeight: layout.minimumTouchTarget, minWidth: layout.minimumTouchTarget, paddingHorizontal: 12, justifyContent: "center", alignItems: "center" },
   undoButtonText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
-  nudge: { marginTop: 12, padding: 16, gap: 12, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.35)", backgroundColor: colors.surfaceContainer },
+  nudge: { marginTop: 12, padding: 16, gap: 12, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.35), backgroundColor: colors.surfaceContainer },
   nudgeHead: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
   nudgeIcon: { marginTop: 2 },
   nudgeHeading: { flex: 1, color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15, lineHeight: 22 },
   nudgeWhy: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
   nudgeOption: { gap: 6 },
-  nudgeButton: { minHeight: layout.minimumTouchTarget, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.2)" },
+  nudgeButton: { minHeight: layout.minimumTouchTarget, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 10, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline },
   nudgeButtonText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, textAlign: "center", flexShrink: 1 },
   nudgeFree: { color: colors.muted, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, textAlign: "center" },
-  nudgeAlt: { gap: 8, paddingTop: 12, borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.1)" },
+  nudgeAlt: { gap: 8, paddingTop: 12, borderTopWidth: 1, borderTopColor: alpha(colors.ivory, 0.1) },
   nudgeAltLead: { color: colors.muted, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 20 },
   nudgeAltQuestion: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontStyle: "italic", fontSize: 17, lineHeight: 25 },
   note: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 18, marginTop: 10 },
   examples: { marginTop: 12, gap: 8 },
-  example: { minHeight: layout.minimumTouchTarget, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.14)", justifyContent: "center" },
+  example: { minHeight: layout.minimumTouchTarget, paddingHorizontal: 14, paddingVertical: 10, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.ivory, 0.14), justifyContent: "center" },
   exampleText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   section: { marginTop: 22 },
   sectionHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap" },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
-  sectionHint: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  sectionHint: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
-  chip: { minHeight: 40, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", justifyContent: "center" },
+  chip: { minHeight: 40, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, justifyContent: "center" },
   chipSelected: { backgroundColor: colors.gold, borderColor: colors.gold },
   chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
   chipTextSelected: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
   // Five spreads wrap into rows of three; every tile keeps the same width.
   spreads: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 10 },
-  spread: { flexBasis: "31%", flexGrow: 0, flexShrink: 0, minWidth: 0, minHeight: 132, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.14)", backgroundColor: colors.cardDark, paddingHorizontal: 8, paddingVertical: 12, alignItems: "center", gap: 8 },
-  spreadSelected: { borderWidth: 1.5, borderColor: colors.gold, backgroundColor: "rgba(201, 164, 92, 0.14)" },
+  spread: { flexBasis: "31%", flexGrow: 0, flexShrink: 0, minWidth: 0, minHeight: 132, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.ivory, 0.14), backgroundColor: colors.cardDark, paddingHorizontal: 8, paddingVertical: 12, alignItems: "center", gap: 8 },
+  spreadSelected: { borderWidth: 1.5, borderColor: colors.gold, backgroundColor: alpha(colors.gold, 0.14) },
   glyph: { height: 46, flexDirection: "row", alignItems: "center", gap: 4 },
   glyphCard: { width: 16, height: 28, borderRadius: 3, borderWidth: 1.5, borderColor: colors.textFaint },
   glyphCardLarge: { width: 24, height: 40, borderRadius: 4, borderWidth: 1.5, borderColor: colors.textFaint },

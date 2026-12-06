@@ -25,6 +25,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import chaptersData from "../../../../../packages/content/data/astrology-mythology-chapters.json";
 import depthData from "../../../../../packages/content/data/astrology-mythology-depth.json";
 import { colors, layout, radius, spacing, typography } from "../../theme";
+import { ThemeScope, ThemedStatusBar } from "../../themeContext";
 import { getFeatureVisual } from "../../visualAssets";
 import {
   AstrologyAiGuidePanel,
@@ -221,7 +222,21 @@ function SheetAction({
   );
 }
 
-export function AstrologyChartStory({
+/**
+ * The chart story is a night-sky stage with a paper sheet: it looks the same in both appearances
+ * (like the cards and the share images). The dark-only scope keeps everything rendered inside it
+ * (wheel controls, sign guide, AI guide panel) on the dark palette too.
+ */
+export function AstrologyChartStory(props: AstrologyChartStoryProps) {
+  return (
+    <ThemeScope lightReady={false}>
+      <ThemedStatusBar />
+      <AstrologyChartStoryStage {...props} />
+    </ThemeScope>
+  );
+}
+
+function AstrologyChartStoryStage({
   language,
   chart,
   houses,

@@ -1,7 +1,14 @@
 ---
-type Props = { variant?: "symbol" | "horizontal" | "stacked" | "wordmark"; tone?: "ivory" | "charcoal" | "teal"; width?: number; decorative?: boolean };
-const { variant = "horizontal", tone = "ivory", width = 190, decorative = false } = Astro.props;
-const file = variant === "horizontal" && tone !== "teal" ? "horizontal-compact" : variant;
+// lightTone: logo colour used in the light theme. The theme can be chosen by the visitor (attribute on <html>),
+// so both files are rendered and theme-light.css shows the right one; the hidden one is display:none.
+type Tone = "ivory" | "charcoal" | "teal";
+type Props = { variant?: "symbol" | "horizontal" | "stacked" | "wordmark"; tone?: Tone; lightTone?: Tone; width?: number; decorative?: boolean };
+const { variant = "horizontal", tone = "ivory", lightTone, width = 190, decorative = false } = Astro.props;
+const source = (value: Tone) => `/brand/v1/logo/${variant === "horizontal" && value !== "teal" ? "horizontal-compact" : variant}-${value}.svg`;
+const alt = decorative ? "" : "Nilaza";
+const size = `width:${width}px;max-width:100%;height:auto`;
+const swap = lightTone && lightTone !== tone;
 ---
-<img class="nilaza-brand" src={`/brand/v1/logo/${file}-${tone}.svg`} alt={decorative ? "" : "Nilaza"} width={width} style={`width:${width}px;max-width:100%;height:auto`} />
-<style>.nilaza-brand{display:block;object-fit:contain;flex-shrink:0}</style>
+<img class:list={["nilaza-brand", swap && "brand-on-dark"]} src={source(tone)} alt={alt} width={width} style={size} />
+{swap && <img class="nilaza-brand brand-on-light" src={source(lightTone)} alt={alt} width={width} style={size} />}
+<style>.nilaza-brand{display:block;object-fit:contain;flex-shrink:0}.brand-on-light{display:none}</style>

@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import DateTimePicker, { type DateTimePickerEvent } from "@react-native-community/datetimepicker";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, layout, radius, typography } from "../../theme";
+import { alpha, layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 
 const digits = (value: string, max: number) => value.replace(/\D/g, "").slice(0, max);
@@ -126,6 +127,8 @@ export function toggleBirthHour(hour: string, afternoon: boolean) {
 const nativePicker = Platform.OS === "android" || Platform.OS === "ios";
 
 function PickerButton({ label, onPress, icon = "calendar-outline" }: { label: string; onPress: () => void; icon?: "calendar-outline" | "time-outline" | "checkmark" }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={s.pickerButton}>
       <Ionicons name={icon} size={18} color={colors.gold} />
@@ -149,6 +152,8 @@ function DevicePicker({ mode, value, onPick, onClose, doneLabel }: { mode: "date
 }
 
 function Box({ label, value, onChange, max, width, invalid }: { label: string; value: string; onChange: (value: string) => void; max: number; width: number; invalid?: boolean }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   return (
     <View style={{ width }}>
       <Text style={s.boxLabel}>{label}</Text>
@@ -162,6 +167,7 @@ function Box({ label, value, onChange, max, width, invalid }: { label: string; v
 // boxes when the date cannot exist, and the device calendar on Android and iOS.
 // `label={false}` when the screen already shows its own label.
 export function BirthDateFields({ language, value, onChange, label }: { language: Language; value: string; onChange: (value: string) => void; label?: string | false }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [initialYear = "", initialMonth = "", initialDay = ""] = value.split("-");
   const [day, setDay] = useState(initialDay);
@@ -197,6 +203,7 @@ export function BirthDateFields({ language, value, onChange, label }: { language
 }
 
 export function BirthTimeFields({ language, value, onChange }: { language: Language; value: string; onChange: (value: string) => void }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const initial = splitBirthTime(value);
   const [hour, setHour] = useState(initial.hour);
@@ -239,15 +246,15 @@ export function BirthTimeFields({ language, value, onChange }: { language: Langu
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, marginBottom: 8 },
   row: { flexDirection: "row", alignItems: "flex-end", gap: 10, flexWrap: "wrap" },
   boxLabel: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12, marginBottom: 4 },
-  box: { minHeight: layout.minimumTouchTarget + 4, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", backgroundColor: colors.cardDark, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 18, textAlign: "center" },
+  box: { minHeight: layout.minimumTouchTarget + 4, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.45), backgroundColor: colors.cardDark, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 18, textAlign: "center" },
   boxInvalid: { borderColor: colors.gold, borderWidth: 1.5 },
   colon: { color: colors.ivory, fontSize: 20, paddingBottom: 12 },
   issue: { color: colors.rose, fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: 8 },
-  pickerButton: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 8, minHeight: layout.minimumTouchTarget, marginTop: 10, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)" },
+  pickerButton: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 8, minHeight: layout.minimumTouchTarget, marginTop: 10, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.gold, 0.45) },
   pickerText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
   ampm: { flexDirection: "row", padding: 4, borderRadius: radius.pill, backgroundColor: colors.cardDark, marginLeft: 4 },
   ampmOption: { minHeight: 44, minWidth: 64, paddingHorizontal: 12, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },

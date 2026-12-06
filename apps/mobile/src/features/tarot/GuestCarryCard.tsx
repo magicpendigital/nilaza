@@ -1,5 +1,6 @@
 import { Image, ImageSourcePropType, Pressable, StyleSheet, Text, View } from "react-native";
-import { colors, radius, typography } from "../../theme";
+import { alpha, radius, typography, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 
 // Tarot v2 pack 1: shown on Home after sign-in when the person drew a card while signed out the same Vietnam day. Opening it asks
@@ -7,6 +8,7 @@ import type { Language } from "../../types";
 export function GuestCarryCard({ language, cardName, image, reversed, busy, onPress }: {
   language: Language; cardName: string; image: ImageSourcePropType; reversed: boolean; busy: boolean; onPress: () => void;
 }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const title = vi ? "Lá bạn đã rút khi chưa đăng nhập" : "The card you drew before signing in";
   return (
@@ -21,8 +23,8 @@ export function GuestCarryCard({ language, cardName, image, reversed, busy, onPr
   );
 }
 
-const s = StyleSheet.create({
-  card: { flexDirection: "row", alignItems: "center", gap: 14, minHeight: 96, marginTop: 14, padding: 14, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.5)", backgroundColor: colors.cardDark },
+const makeStyles = (colors: Palette) => StyleSheet.create({
+  card: { flexDirection: "row", alignItems: "center", gap: 14, minHeight: 96, marginTop: 14, padding: 14, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.5), backgroundColor: colors.cardDark },
   busy: { opacity: 0.6 },
   image: { width: 52, height: 90, borderRadius: 6 },
   reversed: { transform: [{ rotate: "180deg" }] },

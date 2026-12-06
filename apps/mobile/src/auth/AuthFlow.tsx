@@ -20,7 +20,8 @@ import { Brand, BrandReveal } from "../a2ui/Brand";
 import { brandCopy } from "../brand/copy";
 import { getFeatureVisual } from "../visualAssets";
 import { languageOptions } from "../i18n";
-import { colors, radius, spacing, typography } from "../theme";
+import { alpha, radius, spacing, typography, type Palette } from "../theme";
+import { useTheme, useThemedStyles } from "../themeContext";
 import { AuthView, Language } from "../types";
 import { isValidEmail, isValidPassword } from "./localAuth";
 import { nilazaLegalUrlFor } from "../runtimeConfig";
@@ -202,17 +203,17 @@ const authCopy: Record<"vi" | "en", AuthCopy> = {
 
 // Sign-in and sign-up follow the approved SignIn board (canvas "Thiết kế lại Tarot & Astrology", row 4)
 // and its Google states (row 14, 29/11/2026): email form first, then "hoặc", then Google.
-const board = {
+const boardFor = (colors: Palette) => ({
   background: colors.charcoal,
   ivory: colors.ivory,
   label: colors.textBody,
   lead: colors.textSoft,
   faint: colors.textFaint,
   field: colors.cardDark,
-  border: "rgba(247,241,230,0.2)",
-  line: "rgba(247,241,230,0.12)",
-  alertBorder: "rgba(201,164,92,0.45)"
-} as const;
+  border: alpha(colors.ivory, 0.2),
+  line: alpha(colors.ivory, 0.12),
+  alertBorder: alpha(colors.gold, 0.45)
+} as const);
 
 type GoogleMessage = { kind: "alert" | "info"; text: string };
 
@@ -251,6 +252,8 @@ function useEntrance(view: AuthView) {
 }
 
 function LanguageMenu({ language, onChange }: { language: Language; onChange: (language: Language) => void }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const [open, setOpen] = useState(false);
   const currentLanguage = languageOptions.find((item) => item.code === language) ?? languageOptions[0];
   const comingSoon = language === "vi" ? "Sắp ra mắt" : "Coming soon";
@@ -308,6 +311,8 @@ function LanguageMenu({ language, onChange }: { language: Language; onChange: (l
 }
 
 function LanguageFlag({ code, disabled = false }: { code: Language; disabled?: boolean }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   if (code === "en") {
     return (
       <View style={[styles.languageFlag, disabled && styles.languageFlagDisabled]}>
@@ -336,6 +341,7 @@ function LanguageFlag({ code, disabled = false }: { code: Language; disabled?: b
 }
 
 function LegalCopy({ copy, signUp, onOpen }: { copy: AuthCopy; signUp: boolean; onOpen: (page: "terms" | "privacy") => void }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <Text style={styles.siLegal}>
       {signUp ? copy.termsLeadSignUp : copy.termsLeadContinue}{" "}
@@ -359,6 +365,9 @@ export function AuthFlow({
   onPreview,
   onGoogleSignIn
 }: AuthFlowProps) {
+  const { colors } = useTheme();
+  const board = boardFor(colors);
+  const styles = useThemedStyles(makeStyles);
   const copy = authCopy[language === "vi" ? "vi" : "en"];
   const entranceStyle = useEntrance(view);
   const identity = brandCopy(language);
@@ -653,7 +662,7 @@ export function AuthFlow({
                     keyboardType="email-address"
                     onChangeText={(value) => { setEmail(value); setError(""); setPreviewMessage(""); }}
                     placeholder={copy.emailPlaceholder}
-                    placeholderTextColor="rgba(168,163,160,0.55)"
+                    placeholderTextColor={alpha(colors.moon, 0.55)}
                     style={[styles.input, styles.signInInput]}
                     value={email}
                   />
@@ -920,10 +929,11 @@ export function AuthFlow({
 
 
 function FieldLabel({ label }: { label: string }) {
+  const styles = useThemedStyles(makeStyles);
   return <Text style={styles.fieldLabel}>{label}</Text>;
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette, board = boardFor(colors)) => StyleSheet.create({
   // SignIn board (390 wide): sizes and colours copied from SignIn.dc.html.
   siSafeArea: { backgroundColor: board.background },
   siScroll: { flexGrow: 1 },
@@ -1012,7 +1022,7 @@ const styles = StyleSheet.create({
   },
   welcomeScrim: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(21, 20, 22, 0.12)"
+    backgroundColor: alpha(colors.charcoal, 0.12)
   },
   languageMenu: {
     alignSelf: "flex-end",
@@ -1024,7 +1034,7 @@ const styles = StyleSheet.create({
   },
   languageTrigger: {
     alignItems: "center",
-    backgroundColor: "rgba(29, 27, 25, 0.92)",
+    backgroundColor: alpha(colors.surfaceLow, 0.92),
     borderColor: colors.outlineVariant,
     borderRadius: radius.control,
     borderWidth: 1,
@@ -1046,8 +1056,8 @@ const styles = StyleSheet.create({
   },
   languageFlag: {
     alignItems: "center",
-    backgroundColor: "rgba(16, 14, 12, 0.72)",
-    borderColor: "rgba(247, 241, 230, 0.22)",
+    backgroundColor: alpha(colors.surfaceLowest, 0.72),
+    borderColor: alpha(colors.ivory, 0.22),
     borderRadius: 5,
     borderWidth: 1,
     height: 24,
@@ -1055,8 +1065,9 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     width: 32
   },
+  // Flags are pictures of real flags: fixed colours in both themes.
   languageFlagVi: {
-    backgroundColor: colors.crimson
+    backgroundColor: "#C9282D"
   },
   languageFlagZh: {
     alignItems: "flex-start",
@@ -1064,20 +1075,20 @@ const styles = StyleSheet.create({
     paddingLeft: 6
   },
   languageFlagJa: {
-    backgroundColor: colors.ivory
+    backgroundColor: "#F7F1E6"
   },
   languageFlagKo: {
-    backgroundColor: colors.ivory
+    backgroundColor: "#F7F1E6"
   },
   languageFlagDot: {
-    backgroundColor: colors.crimson,
+    backgroundColor: "#C9282D",
     borderRadius: 999,
     height: 12,
     width: 12
   },
   languageFlagHalfDot: {
-    backgroundColor: colors.crimson,
-    borderColor: colors.teal,
+    backgroundColor: "#C9282D",
+    borderColor: "#0E5A5A",
     borderRadius: 999,
     borderTopWidth: 6,
     height: 14,
@@ -1087,7 +1098,7 @@ const styles = StyleSheet.create({
     opacity: 0.7
   },
   languageDropdown: {
-    backgroundColor: "rgba(29, 27, 25, 0.98)",
+    backgroundColor: alpha(colors.surfaceLow, 0.98),
     borderColor: colors.outlineVariant,
     borderRadius: radius.control,
     borderWidth: 1,
@@ -1099,7 +1110,7 @@ const styles = StyleSheet.create({
   },
   languageDropdownItem: {
     alignItems: "center",
-    borderBottomColor: "rgba(72,70,74,0.42)",
+    borderBottomColor: alpha(colors.outlineVariant, 0.42),
     borderBottomWidth: StyleSheet.hairlineWidth,
     flexDirection: "row",
     justifyContent: "space-between",
@@ -1108,10 +1119,10 @@ const styles = StyleSheet.create({
     paddingVertical: 8
   },
   languageDropdownItemActive: {
-    backgroundColor: "rgba(201,164,92,0.10)"
+    backgroundColor: alpha(colors.gold, 0.1)
   },
   languageDropdownItemDisabled: {
-    backgroundColor: "rgba(21,20,22,0.32)"
+    backgroundColor: alpha(colors.charcoal, 0.32)
   },
   languageDropdownLabel: {
     flex: 1,
@@ -1123,13 +1134,13 @@ const styles = StyleSheet.create({
     fontSize: 13
   },
   languageEnglishText: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     marginTop: 2
   },
   languageDisabledText: {
-    color: "rgba(168,163,160,0.55)"
+    color: alpha(colors.moon, 0.55)
   },
   languageSoonText: {
     color: colors.gold,
@@ -1203,7 +1214,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12
   },
   welcomeSecondaryText: {
-    color: "#E8C176",
+    color: colors.gold,
     fontFamily: typography.bodySemiBoldFontFamily,
     fontSize: 13,
     letterSpacing: 1.7,
@@ -1237,7 +1248,7 @@ const styles = StyleSheet.create({
   },
   formTopBar: {
     alignItems: "center",
-    borderBottomColor: "rgba(72,70,74,0.24)",
+    borderBottomColor: alpha(colors.outlineVariant, 0.24),
     borderBottomWidth: 1,
     flexDirection: "row",
     justifyContent: "space-between",
@@ -1260,7 +1271,7 @@ const styles = StyleSheet.create({
     paddingTop: 34
   },
   formTitle: {
-    color: "#E8C176",
+    color: colors.gold,
     fontFamily: typography.headlineFontFamily,
     fontSize: 46,
     lineHeight: 54,
@@ -1279,7 +1290,7 @@ const styles = StyleSheet.create({
     width: "100%"
   },
   fieldLabel: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodySemiBoldFontFamily,
     fontSize: 12,
     letterSpacing: 1.4,
@@ -1301,7 +1312,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14
   },
   errorText: {
-    color: "#FFB4AB",
+    color: colors.errorText,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 13,
     lineHeight: 19,
@@ -1332,8 +1343,8 @@ const styles = StyleSheet.create({
   },
   previewPanel: {
     alignItems: "flex-start",
-    backgroundColor: "rgba(201,164,92,0.08)",
-    borderColor: "rgba(201,164,92,0.28)",
+    backgroundColor: alpha(colors.gold, 0.08),
+    borderColor: alpha(colors.gold, 0.28),
     borderRadius: radius.control,
     borderWidth: 1,
     flexDirection: "row",
@@ -1343,8 +1354,8 @@ const styles = StyleSheet.create({
   },
   confirmationState: {
     alignItems: "center",
-    backgroundColor: "rgba(201,164,92,0.08)",
-    borderColor: "rgba(201,164,92,0.28)",
+    backgroundColor: alpha(colors.gold, 0.08),
+    borderColor: alpha(colors.gold, 0.28),
     borderRadius: radius.card,
     borderWidth: 1,
     marginTop: spacing.xl,
@@ -1353,7 +1364,7 @@ const styles = StyleSheet.create({
   },
   confirmationIcon: {
     alignItems: "center",
-    backgroundColor: "rgba(201,164,92,0.14)",
+    backgroundColor: alpha(colors.gold, 0.14),
     borderRadius: 999,
     height: 58,
     justifyContent: "center",
@@ -1392,7 +1403,7 @@ const styles = StyleSheet.create({
     fontSize: 14
   },
   confirmationSuccess: {
-    color: "#9FD5C5",
+    color: colors.tealOnDark,
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 13,
     lineHeight: 19,

@@ -2,7 +2,8 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useRef } from "react";
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from "react-native";
 
-import { colors, radius, spacing, typography } from "../theme";
+import { alpha, radius, spacing, typography, type Palette } from "../theme";
+import { useTheme, useThemedStyles } from "../themeContext";
 import type { GenerationActivity, Language } from "../types";
 
 /** A shell-level shortcut for a private generation that is still in progress. */
@@ -15,6 +16,8 @@ export function GenerationActivityBubble({
   language: Language;
   onOpen: () => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const animationRuntime = (Animated ?? {}) as typeof Animated & { Value?: new (value: number) => any; View?: typeof View };
   const canAnimate = typeof animationRuntime.Value === "function"
     && Boolean(animationRuntime.View)
@@ -65,11 +68,11 @@ export function GenerationActivityBubble({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   bubble: {
     alignItems: "center",
     backgroundColor: colors.surfaceHigh,
-    borderColor: "rgba(201, 164, 92, 0.62)",
+    borderColor: alpha(colors.gold, 0.62),
     borderRadius: 24,
     borderWidth: 1,
     elevation: 8,
@@ -85,8 +88,8 @@ const styles = StyleSheet.create({
     shadowRadius: 12
   },
   copy: { flex: 1, minWidth: 0 },
-  detail: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 11, lineHeight: 15 },
+  detail: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 11, lineHeight: 15 },
   iconWrap: { alignItems: "center", height: 32, justifyContent: "center", position: "relative", width: 32 },
-  pulse: { backgroundColor: "rgba(201, 164, 92, 0.24)", borderRadius: radius.control, height: 30, position: "absolute", width: 30 },
+  pulse: { backgroundColor: alpha(colors.gold, 0.24), borderRadius: radius.control, height: 30, position: "absolute", width: 30 },
   title: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, lineHeight: 18 }
 });

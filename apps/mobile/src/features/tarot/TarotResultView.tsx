@@ -3,9 +3,11 @@ import { useState } from "react";
 import { Image, ImageSourcePropType, Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ReadingDetails } from "../../a2ui/ReadingDetails";
-import { colors, layout, radius, typography } from "../../theme";
+import { layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import type { FreeBlocks } from "./localReading";
+import { CardsDarkHint } from "./CardsDarkHint";
 
 export type ResultCard = {
   id: string;
@@ -54,10 +56,13 @@ export function splitSummary(summary: string): { title?: string; body: string } 
 }
 
 function FreeBadge({ vi }: { vi: boolean }) {
+  const s = useThemedStyles(makeStyles);
   return <Text style={s.badge}>{vi ? "Miễn phí" : "Free"}</Text>;
 }
 
 export function TarotResultView({ language, question, cards, summary, sourceLabel, extraSections, reflection, reflectionIsAi, reflectionSourceUnknown, freeBlocks, hideFreeBlocks, freeNote, onWriteJournal, children }: TarotResultViewProps) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const writePrompt = hideFreeBlocks ? "" : reflection.trim() || freeBlocks?.question.trim() || "";
   const [open, setOpen] = useState<string | null>(cards[0]?.id ?? null);
@@ -81,6 +86,7 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
           </View>
         ))}
       </View>
+      <CardsDarkHint language={language} />
 
       <View style={s.summary}>
         <Text style={s.kicker}>{vi ? "Tóm lại" : "In short"}</Text>
@@ -200,6 +206,8 @@ export type TarotResultDockProps = {
 };
 
 export function TarotResultDock({ language, onSave, onAskFurther, onShare, onReport }: TarotResultDockProps) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [menu, setMenu] = useState(false);
   return (
@@ -232,57 +240,57 @@ export function TarotResultDock({ language, onSave, onAskFurther, onShare, onRep
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { paddingTop: 4, gap: 0 },
   flex: { flex: 1, minWidth: 0 },
   center: { textAlign: "center" },
   question: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, textAlign: "center", marginHorizontal: 8 },
   cards: { flexDirection: "row", justifyContent: "center", gap: 12, marginTop: 20 },
   cardCol: { flex: 1, maxWidth: 120, alignItems: "center", gap: 6 },
-  cardArt: { width: "100%", aspectRatio: 100 / 172, borderRadius: 10, overflow: "hidden", backgroundColor: colors.panel },
+  cardArt: { width: "100%", aspectRatio: 100 / 172, borderRadius: 10, overflow: "hidden", backgroundColor: colors.artWell },
   cardImage: { width: "100%", height: "100%" },
   reversed: { transform: [{ rotate: "180deg" }] },
-  position: { color: colors.textSoft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.1, textTransform: "uppercase", textAlign: "center" },
+  position: { color: colors.textSmall, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.1, textTransform: "uppercase", textAlign: "center" },
   cardName: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 17, lineHeight: 19, textAlign: "center" },
-  cardSubName: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 11.5, textAlign: "center" },
-  summary: { marginTop: 22, padding: 20, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)" },
-  kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
+  cardSubName: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 11.5, textAlign: "center" },
+  summary: { marginTop: 22, padding: 20, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.accentBorder },
+  kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
   summaryTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24, lineHeight: 29, marginTop: 10 },
   summaryBody: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 24, marginTop: 12 },
-  source: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17, marginTop: 12 },
+  source: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17, marginTop: 12 },
   accordions: { gap: 10, marginTop: 14 },
   accordion: { borderRadius: radius.card, backgroundColor: colors.cardDark, overflow: "hidden" },
   accordionHead: { minHeight: 60, paddingHorizontal: 18, paddingVertical: 14, flexDirection: "row", alignItems: "center", gap: 12 },
   thumb: { width: 30, height: 50, borderRadius: 4 },
-  accordionKicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" },
+  accordionKicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" },
   accordionTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, marginTop: 2 },
-  accordionSubtitle: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 1 },
+  accordionSubtitle: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 1 },
   accordionBody: { paddingHorizontal: 18, paddingBottom: 18 },
   body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 24 },
-  bodyKicker: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 12, fontWeight: "700", letterSpacing: 0.4 },
+  bodyKicker: { color: colors.labelGold, fontFamily: typography.bodyFontFamily, fontSize: 12, fontWeight: "700", letterSpacing: 0.4 },
   keywords: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
-  keyword: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, backgroundColor: "#2A2629", color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12, overflow: "hidden" },
+  keyword: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, backgroundColor: colors.panelSoft, color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, overflow: "hidden" },
   learn: { minHeight: layout.minimumTouchTarget, justifyContent: "center", alignSelf: "flex-start" },
   learnText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
-  block: { marginTop: 14, padding: 20, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.08)" },
+  block: { marginTop: 14, padding: 20, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
   blockHead: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: "#2A2629", color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12, overflow: "hidden" },
+  badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: colors.panelSoft, color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, overflow: "hidden" },
   blockTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 27, marginTop: 10 },
   blockText: { marginTop: 10 },
   rules: { marginTop: 12, gap: 10 },
-  rule: { gap: 3, paddingTop: 10, borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.08)" },
-  ruleLabel: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" },
+  rule: { gap: 3, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.hairline },
+  ruleLabel: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" },
   reflectionText: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontStyle: "italic", fontSize: 20, lineHeight: 28, marginTop: 10 },
-  writeButton: { minHeight: layout.minimumTouchTarget, marginTop: 12, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.6)", alignItems: "center", justifyContent: "center" },
-  dock: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 24, backgroundColor: colors.charcoal, borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.08)" },
+  writeButton: { minHeight: layout.minimumTouchTarget, marginTop: 12, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.gold, alignItems: "center", justifyContent: "center" },
+  dock: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 24, backgroundColor: colors.charcoal, borderTopWidth: 1, borderTopColor: colors.hairline },
   dockRow: { flexDirection: "row", gap: 10, alignItems: "center" },
   dockButton: { flex: 1, height: 52, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },
   dockPrimary: { backgroundColor: colors.ivory },
   dockPrimaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  dockSecondary: { borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.6)" },
+  dockSecondary: { borderWidth: 1, borderColor: colors.gold },
   dockSecondaryText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  dockMore: { width: 52, height: 52, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.16)", alignItems: "center", justifyContent: "center" },
-  menu: { marginBottom: 10, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.1)" },
+  dockMore: { width: 52, height: 52, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
+  menu: { marginBottom: 10, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
   menuItem: { minHeight: layout.minimumTouchTarget, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 },
   menuText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 14.5 }
 });

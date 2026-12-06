@@ -4,7 +4,8 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { TopBar } from "../../a2ui";
 import { localizedText } from "../../i18n";
-import { colors, radius, spacing, typography } from "../../theme";
+import { alpha, radius, spacing, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { InAppNotification, Language } from "../../types";
 
 type InboxFilter = "all" | "unread";
@@ -20,6 +21,8 @@ export function InboxScreen({ language, notifications, onBack, onDismiss, onRest
   onMarkRead: (id: string) => void;
   onOpen: (notification: InAppNotification) => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const [filter, setFilter] = useState<InboxFilter>("all");
   const [undoId, setUndoId] = useState<string | null>(null);
   const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -97,29 +100,29 @@ export function InboxScreen({ language, notifications, onBack, onDismiss, onRest
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { gap: spacing.md, paddingBottom: spacing.xl },
   flex: { flex: 1, minWidth: 0 },
   heading: { alignItems: "flex-start", flexDirection: "row", gap: spacing.md },
-  headingIcon: { alignItems: "center", backgroundColor: "rgba(201, 164, 92, 0.12)", borderRadius: radius.control, height: 44, justifyContent: "center", width: 44 },
+  headingIcon: { alignItems: "center", backgroundColor: alpha(colors.gold, 0.12), borderRadius: radius.control, height: 44, justifyContent: "center", width: 44 },
   title: { color: colors.ivory, fontFamily: typography.headlineFontFamily, fontSize: 32, lineHeight: 38, paddingBottom: 3 },
   intro: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
   controls: { gap: spacing.sm },
   filters: { flexDirection: "row", gap: spacing.xs },
   filter: { borderColor: colors.border, borderRadius: 999, borderWidth: 1, minHeight: 48, paddingHorizontal: spacing.md, justifyContent: "center" },
   filterActive: { backgroundColor: colors.gold, borderColor: colors.gold },
-  filterText: { color: colors.moon, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
+  filterText: { color: colors.textSmall, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
   filterTextActive: { color: colors.charcoal },
   markAll: { alignItems: "center", alignSelf: "flex-start", flexDirection: "row", gap: spacing.xs, minHeight: 48 },
   markAllText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
   card: { backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.card, borderWidth: 1, flexDirection: "row", gap: spacing.xs, padding: spacing.md },
-  cardUnread: { borderColor: "rgba(201, 164, 92, 0.58)" },
+  cardUnread: { borderColor: alpha(colors.gold, 0.58) },
   content: { flex: 1, minWidth: 0 },
   cardHeader: { alignItems: "flex-start", flexDirection: "row", gap: spacing.sm, justifyContent: "space-between" },
   cardTitle: { color: colors.ivory, flex: 1, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, lineHeight: 22 },
   unreadDot: { backgroundColor: colors.gold, borderRadius: 5, height: 9, marginTop: 6, width: 9 },
   body: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21, marginTop: spacing.xs },
-  date: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 12, marginTop: spacing.sm },
+  date: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, marginTop: spacing.sm },
   actions: { alignItems: "center", gap: spacing.xs },
   iconAction: { alignItems: "center", height: 48, justifyContent: "center", width: 48 },
   undoBar: { alignItems: "center", backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.card, borderWidth: 1, flexDirection: "row", justifyContent: "space-between", paddingLeft: spacing.md },

@@ -15,7 +15,8 @@ import {
 } from "react-native";
 import type { ImageSourcePropType, NativeScrollEvent, NativeSyntheticEvent, TextStyle } from "react-native";
 
-import { colors, layout, radius, spacing, typography } from "../theme";
+import { alpha, layout, radius, spacing, typography, type Palette } from "../theme";
+import { useTheme, useThemedStyles } from "../themeContext";
 import { useMotionPreference } from "./useMotionPreference";
 
 type IconName = any;
@@ -75,6 +76,7 @@ export function ChatSurface({
   scrollRef?: RefObject<ScrollView | null>;
   style?: ViewStyle;
 }) {
+  const chatStyles = useThemedStyles(makeChatStyles);
   return (
     <View style={[chatStyles.surface, style]}>
       {header}
@@ -114,6 +116,8 @@ export function ChatParticipantStrip({
   selectedIds?: string[];
   onParticipantPress?: (participant: ChatParticipant) => void;
 }) {
+  const { colors } = useTheme();
+  const chatStyles = useThemedStyles(makeChatStyles);
   const compact = density === "compact";
 
   return (
@@ -188,6 +192,8 @@ export function ChatRoomHeader({
   subtitle?: string;
   title: string;
 }) {
+  const { colors } = useTheme();
+  const chatStyles = useThemedStyles(makeChatStyles);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmAction, setConfirmAction] = useState<ChatHeaderMenuAction | null>(null);
@@ -337,6 +343,8 @@ export function ChatContextNotice({
   detail?: string;
   detailLabel?: string;
 }) {
+  const { colors } = useTheme();
+  const chatStyles = useThemedStyles(makeChatStyles);
   const [expanded, setExpanded] = useState(false);
 
   return (
@@ -371,6 +379,7 @@ export function ChatMessageBubble({
   meta?: string;
   tone?: ChatBubbleTone;
 }) {
+  const chatStyles = useThemedStyles(makeChatStyles);
   const isUser = tone === "user";
   const isSystem = tone === "system";
 
@@ -416,7 +425,7 @@ export function ChatMessageBubble({
  * rules become a blank line. Inline marks: **bold**, *italic*, `code`; marks
  * never span lines, so an unclosed mark while a reply streams stays plain text.
  */
-function renderInlineMarkdown(line: string, keyPrefix: string): ReactNode[] {
+function renderInlineMarkdown(line: string, keyPrefix: string, chatStyles: ReturnType<typeof makeChatStyles>): ReactNode[] {
   return line.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`|\*[^*\s][^*\n]*\*)/g).map((part, index) => {
     const key = `${keyPrefix}-${index}`;
     if (part.length > 4 && part.startsWith("**") && part.endsWith("**")) {
@@ -433,6 +442,7 @@ function renderInlineMarkdown(line: string, keyPrefix: string): ReactNode[] {
 }
 
 function MarkdownMessageText({ text, style }: { text: string; style: StyleProp<TextStyle> }) {
+  const chatStyles = useThemedStyles(makeChatStyles);
   const lines = text.replace(/\r\n?/g, "\n").split("\n");
   return (
     <Text style={style}>
@@ -442,18 +452,18 @@ function MarkdownMessageText({ text, style }: { text: string; style: StyleProp<T
         if (/^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/.test(line)) return <Fragment key={key}>{breakBefore}</Fragment>;
         const heading = /^\s{0,3}#{1,6}\s+(.+?)(?:\s+#+)?\s*$/.exec(line);
         if (heading) {
-          return <Fragment key={key}>{breakBefore}<Text style={chatStyles.markdownBold}>{renderInlineMarkdown(heading[1], key)}</Text></Fragment>;
+          return <Fragment key={key}>{breakBefore}<Text style={chatStyles.markdownBold}>{renderInlineMarkdown(heading[1], key, chatStyles)}</Text></Fragment>;
         }
         const bullet = /^(\s*)[-*+]\s+(.*)$/.exec(line);
         if (bullet) {
           const indent = "  ".repeat(Math.min(3, Math.floor(bullet[1].length / 2)));
-          return <Fragment key={key}>{breakBefore}{`${indent}• `}{renderInlineMarkdown(bullet[2], key)}</Fragment>;
+          return <Fragment key={key}>{breakBefore}{`${indent}• `}{renderInlineMarkdown(bullet[2], key, chatStyles)}</Fragment>;
         }
         const quote = /^\s{0,3}>\s?(.*)$/.exec(line);
         if (quote) {
-          return <Fragment key={key}>{breakBefore}<Text style={chatStyles.markdownItalic}>{renderInlineMarkdown(quote[1], key)}</Text></Fragment>;
+          return <Fragment key={key}>{breakBefore}<Text style={chatStyles.markdownItalic}>{renderInlineMarkdown(quote[1], key, chatStyles)}</Text></Fragment>;
         }
-        return <Fragment key={key}>{breakBefore}{renderInlineMarkdown(line, key)}</Fragment>;
+        return <Fragment key={key}>{breakBefore}{renderInlineMarkdown(line, key, chatStyles)}</Fragment>;
       })}
     </Text>
   );
@@ -479,6 +489,8 @@ export function ChatComposer({
   sendIcon?: IconName;
   value: string;
 }) {
+  const { colors } = useTheme();
+  const chatStyles = useThemedStyles(makeChatStyles);
   const canSend = value.trim().length > 0 && !disabled;
 
   return (
@@ -508,6 +520,7 @@ export function ChatComposer({
 
 /** A truthful, low-motion status marker. It never suggests fake percentage progress. */
 export function ChatThinkingIndicator({ label }: { label: string }) {
+  const chatStyles = useThemedStyles(makeChatStyles);
   const reduceMotion = useMotionPreference();
   // React Native's Animated implementation is not present in a few lightweight
   // renderers (including our component-test renderer). Keep the status readable
@@ -547,6 +560,7 @@ export function QuickReplyRail({
   onSelect: (prompt: { id: string; label: string }) => void;
   wrap?: boolean;
 }) {
+  const chatStyles = useThemedStyles(makeChatStyles);
   if (prompts.length === 0) return null;
 
   const replies = prompts.map((prompt) => (
@@ -588,6 +602,8 @@ export function ChatSessionControls({
   onResume: (sessionId: string) => void;
   sessions: ChatSessionSummary[];
 }) {
+  const { colors } = useTheme();
+  const chatStyles = useThemedStyles(makeChatStyles);
   const [expanded, setExpanded] = useState(false);
 
   return (
@@ -643,6 +659,7 @@ export function ChatSessionControls({
 }
 
 function Avatar({ participant, size }: { participant: ChatParticipant; size: number }) {
+  const chatStyles = useThemedStyles(makeChatStyles);
   if (participant.avatar) {
     return <Image source={participant.avatar} style={[chatStyles.avatar, { height: size, width: size }]} />;
   }
@@ -655,6 +672,7 @@ function Avatar({ participant, size }: { participant: ChatParticipant; size: num
 }
 
 function BubbleAvatar({ avatar, author }: { avatar?: ImageSourcePropType; author?: string }) {
+  const chatStyles = useThemedStyles(makeChatStyles);
   if (avatar) {
     return <Image source={avatar} style={chatStyles.bubbleAvatar} />;
   }
@@ -666,7 +684,7 @@ function BubbleAvatar({ avatar, author }: { avatar?: ImageSourcePropType; author
   );
 }
 
-const chatStyles = StyleSheet.create({
+const makeChatStyles = (colors: Palette) => StyleSheet.create({
   surface: {
     backgroundColor: colors.surface,
     flex: 1,
@@ -674,10 +692,10 @@ const chatStyles = StyleSheet.create({
   },
   thinkingRow: { alignItems: "center", flexDirection: "row", gap: 5, paddingVertical: 2 },
   thinkingDot: { backgroundColor: colors.gold, borderRadius: 4, height: 5, width: 5 },
-  thinkingLabel: { color: colors.moon, fontFamily: typography.bodyFontFamily, fontSize: 12, marginLeft: spacing.xs },
+  thinkingLabel: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, marginLeft: spacing.xs },
   roomHeaderBlock: {
     backgroundColor: colors.surface,
-    borderBottomColor: "rgba(247, 241, 230, 0.08)",
+    borderBottomColor: colors.hairline,
     borderBottomWidth: 1,
     gap: spacing.xs,
     padding: spacing.md,
@@ -699,7 +717,7 @@ const chatStyles = StyleSheet.create({
     width: layout.minimumTouchTarget
   },
   roomHeaderAvatar: {
-    borderColor: "rgba(201, 164, 92, 0.26)",
+    borderColor: alpha(colors.gold, 0.26),
     borderRadius: radius.control,
     borderWidth: 1,
     height: 34,
@@ -707,8 +725,8 @@ const chatStyles = StyleSheet.create({
   },
   roomHeaderAvatarFallback: {
     alignItems: "center",
-    backgroundColor: "rgba(201, 164, 92, 0.14)",
-    borderColor: "rgba(201, 164, 92, 0.28)",
+    backgroundColor: alpha(colors.gold, 0.14),
+    borderColor: alpha(colors.gold, 0.28),
     borderRadius: radius.control,
     borderWidth: 1,
     height: 34,
@@ -726,7 +744,7 @@ const chatStyles = StyleSheet.create({
     lineHeight: 20
   },
   roomHeaderSubtitle: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     marginTop: 1
@@ -764,13 +782,13 @@ const chatStyles = StyleSheet.create({
     fontSize: 13
   },
   sheetBackdrop: {
-    backgroundColor: "rgba(0, 0, 0, 0.54)",
+    backgroundColor: colors.scrim,
     flex: 1,
     justifyContent: "flex-end",
     padding: spacing.md
   },
   confirmSheet: {
-    backgroundColor: "#211D1F",
+    backgroundColor: colors.panel,
     borderColor: colors.border,
     borderRadius: radius.card,
     borderWidth: 1,
@@ -835,7 +853,7 @@ const chatStyles = StyleSheet.create({
     paddingVertical: 2
   },
   contextNoticeText: {
-    color: colors.moon,
+    color: colors.textSmall,
     flexShrink: 1,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
@@ -849,7 +867,7 @@ const chatStyles = StyleSheet.create({
   },
   contextNoticeDetail: {
     alignSelf: "center",
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 12,
     lineHeight: 18,
@@ -900,7 +918,7 @@ const chatStyles = StyleSheet.create({
     width: 132
   },
   participantPillSelected: {
-    backgroundColor: "rgba(201, 164, 92, 0.12)",
+    backgroundColor: alpha(colors.gold, 0.12),
     borderColor: colors.gold
   },
   participantCopy: {
@@ -912,7 +930,7 @@ const chatStyles = StyleSheet.create({
     fontSize: 13
   },
   participantRole: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     marginTop: 2
@@ -984,8 +1002,8 @@ const chatStyles = StyleSheet.create({
     borderColor: colors.border
   },
   userBubble: {
-    backgroundColor: colors.ivory,
-    borderColor: colors.ivory
+    backgroundColor: colors.bubbleUser,
+    borderColor: colors.bubbleUser
   },
   bubbleAvatar: {
     borderRadius: radius.control,
@@ -1009,7 +1027,7 @@ const chatStyles = StyleSheet.create({
     marginBottom: 4
   },
   userBubbleAuthor: {
-    color: colors.teal
+    color: colors.onBubbleUserAccent
   },
   bubbleBody: {
     color: colors.ivory,
@@ -1018,7 +1036,7 @@ const chatStyles = StyleSheet.create({
     lineHeight: 22
   },
   userBubbleBody: {
-    color: colors.charcoal
+    color: colors.onBubbleUser
   },
   bubbleFooter: {
     alignItems: "center",
@@ -1029,18 +1047,18 @@ const chatStyles = StyleSheet.create({
     marginTop: spacing.sm
   },
   bubbleMeta: {
-    color: colors.moon,
+    color: colors.textSmall,
     flexShrink: 1,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11
   },
   userBubbleMeta: {
-    color: colors.ink
+    color: colors.onBubbleUserMeta
   },
   systemMessage: {
     alignSelf: "center",
-    backgroundColor: "rgba(201, 164, 92, 0.10)",
-    borderColor: "rgba(201, 164, 92, 0.24)",
+    backgroundColor: alpha(colors.gold, 0.1),
+    borderColor: alpha(colors.gold, 0.24),
     borderRadius: radius.control,
     borderWidth: 1,
     maxWidth: "92%",
@@ -1126,7 +1144,7 @@ const chatStyles = StyleSheet.create({
   },
   sessionActionButton: {
     alignItems: "center",
-    borderColor: "rgba(201, 164, 92, 0.32)",
+    borderColor: alpha(colors.gold, 0.32),
     borderRadius: radius.control,
     borderWidth: 1,
     flexDirection: "row",
@@ -1153,7 +1171,7 @@ const chatStyles = StyleSheet.create({
     minWidth: 0
   },
   sessionEmpty: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 13,
     lineHeight: 18
@@ -1173,7 +1191,7 @@ const chatStyles = StyleSheet.create({
     textTransform: "uppercase"
   },
   sessionMeta: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 11,
     lineHeight: 16,
@@ -1191,7 +1209,7 @@ const chatStyles = StyleSheet.create({
     paddingVertical: spacing.sm
   },
   sessionRowActive: {
-    backgroundColor: "rgba(201, 164, 92, 0.10)",
+    backgroundColor: alpha(colors.gold, 0.1),
     borderColor: colors.gold
   },
   sessionTitle: {

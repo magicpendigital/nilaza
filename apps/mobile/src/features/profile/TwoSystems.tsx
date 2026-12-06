@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, layout, radius, typography } from "../../theme";
+import { alpha, layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import type { SavedChartsState } from "./useSavedCharts";
 import { certainSigns } from "./whoAmIModel";
@@ -32,6 +33,7 @@ export type TwoSystemsProps = {
 };
 
 function SmallButton({ label, accessibilityLabel, onPress, testID }: { label: string; accessibilityLabel?: string; onPress: () => void; testID?: string }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} onPress={onPress} style={s.small}>
       <Text style={s.smallText}>{label}</Text>
@@ -40,6 +42,7 @@ function SmallButton({ label, accessibilityLabel, onPress, testID }: { label: st
 }
 
 export function TwoSystems(props: TwoSystemsProps) {
+  const s = useThemedStyles(makeStyles);
   const { language, signedIn } = props;
   const vi = language === "vi";
   const [savedName, setSavedName] = useState<string | null>(props.loadSavedName ? null : "");
@@ -116,6 +119,8 @@ function Axis({ axis, language, premium, fix, onOpenPremium, onWriteJournal }: {
   onOpenPremium?: () => void;
   onWriteJournal?: (prompt: string) => void;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   return (
     <View testID={`two-systems-${axis.kind}`} style={s.section}>
@@ -171,6 +176,7 @@ function Axis({ axis, language, premium, fix, onOpenPremium, onWriteJournal }: {
 }
 
 function Part({ label, text }: { label: string; text: string }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <View style={s.part}>
       <Text style={s.partLabel}>{label}</Text>
@@ -181,6 +187,8 @@ function Part({ label, text }: { label: string; text: string }) {
 
 /** Free: the labels of the two Premium parts, dimmed, with a Premium tag. No text, no countdown. */
 function Locked({ language, onOpenPremium, testID }: { language: Language; onOpenPremium?: () => void; testID: string }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const tag = twoSystemsUi("premiumLocked", language);
   const differ = twoSystemsUi("differLabel", language);
   const question = twoSystemsUi("questionLabel", language);
@@ -206,13 +214,13 @@ function Locked({ language, onOpenPremium, testID }: { language: Language; onOpe
 }
 
 // Brand styles follow WhoAmI.tsx. No fixed heights, so the text can grow at large font sizes.
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { gap: 16, paddingTop: 8 },
   intro: { gap: 6 },
   title: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24 },
   body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
   detail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
-  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
+  note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   draft: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   section: { gap: 8 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
@@ -220,15 +228,15 @@ const s = StyleSheet.create({
   pad: { padding: 14, gap: 10 },
   invite: { gap: 10, alignItems: "flex-start" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: { minHeight: 32, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingVertical: 4, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)" },
+  chip: { minHeight: 32, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingVertical: 4, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.gold, 0.4) },
   chipText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, flexShrink: 1 },
-  masterBox: { gap: 4, padding: 10, borderRadius: radius.card, backgroundColor: "rgba(247, 241, 230, 0.04)" },
+  masterBox: { gap: 4, padding: 10, borderRadius: radius.card, backgroundColor: alpha(colors.ivory, 0.04) },
   part: { gap: 4 },
   partLabel: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5 },
-  locked: { minHeight: layout.minimumTouchTarget, flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10, padding: 10, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.25)" },
+  locked: { minHeight: layout.minimumTouchTarget, flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10, padding: 10, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.25) },
   dimmed: { opacity: 0.45, gap: 4, flexShrink: 1 },
-  lockTag: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: "rgba(201, 164, 92, 0.16)" },
+  lockTag: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: alpha(colors.gold, 0.16) },
   lockText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 },
-  small: { minHeight: layout.minimumTouchTarget, minWidth: layout.minimumTouchTarget, paddingHorizontal: 14, paddingVertical: 6, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", alignItems: "center", justifyContent: "center", alignSelf: "flex-start" },
+  small: { minHeight: layout.minimumTouchTarget, minWidth: layout.minimumTouchTarget, paddingHorizontal: 14, paddingVertical: 6, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.ivory, 0.18), alignItems: "center", justifyContent: "center", alignSelf: "flex-start" },
   smallText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 }
 });

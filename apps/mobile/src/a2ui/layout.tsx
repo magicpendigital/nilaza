@@ -2,7 +2,8 @@ import { Children, ReactNode, useState } from "react";
 import { ScrollView, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { colors, layout as layoutTokens, radius, spacing } from "../theme";
+import { layout as layoutTokens, radius, spacing, type Palette } from "../theme";
+import { ThemeFade, useThemedStyles } from "../themeContext";
 import type { AdaptiveLayout } from "../responsive";
 
 export function AdaptiveScaffold({
@@ -16,6 +17,7 @@ export function AdaptiveScaffold({
   navigation?: ReactNode;
   showNavigation?: boolean;
 }) {
+  const styles = useThemedStyles(makeStyles);
   const rail = showNavigation && layout.navMode === "rail";
   const bottom = showNavigation && layout.navMode === "bottom";
 
@@ -39,6 +41,7 @@ export function AdaptiveScaffold({
         </View>
         {bottom ? navigation : null}
       </View>
+      <ThemeFade />
     </SafeAreaView>
   );
 }
@@ -54,6 +57,7 @@ export function ResponsiveGrid({
   maxColumns?: number;
   style?: StyleProp<ViewStyle>;
 }) {
+  const styles = useThemedStyles(makeStyles);
   const [width, setWidth] = useState(0);
   const columns = Math.max(1, Math.min(maxColumns, Math.floor((width + spacing.md) / (minItemWidth + spacing.md))));
   const itemWidth = width > 0 ? Math.max(0, (width - spacing.md * (columns - 1)) / columns) : undefined;
@@ -69,10 +73,12 @@ export function ResponsiveGrid({
 
 export function StickyActionBar({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const insets = useSafeAreaInsets();
+  const styles = useThemedStyles(makeStyles);
   return <View style={[styles.stickyAction, { paddingBottom: Math.max(spacing.sm, insets.bottom) }, style]}>{children}</View>;
 }
 
 export function OverflowChipRail({ children, wrap = false }: { children: ReactNode; wrap?: boolean }) {
+  const styles = useThemedStyles(makeStyles);
   if (wrap) return <View style={styles.wrappedRail}>{children}</View>;
   return (
     <View style={styles.overflowShell}>
@@ -89,7 +95,7 @@ export function OverflowChipRail({ children, wrap = false }: { children: ReactNo
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   safeArea: {
     backgroundColor: colors.charcoal,
     flex: 1,
@@ -148,7 +154,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm
   },
   edgeHint: {
-    backgroundColor: "rgba(201, 164, 92, 0.18)",
+    backgroundColor: colors.accentSoft,
     borderRadius: radius.control,
     bottom: 4,
     position: "absolute",

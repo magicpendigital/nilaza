@@ -120,7 +120,7 @@ import {
   TopBar,
   FadeInView
 } from "./src/a2ui";
-import { detectDeviceLanguage, formatLocalDate, formatLocalDateTime, localizedList, localizedText, normalizeLanguage, relativeDayLabel } from "./src/i18n";
+import { appearanceOptionLabel, detectDeviceLanguage, formatLocalDate, formatLocalDateTime, localizedList, localizedText, normalizeLanguage, relativeDayLabel } from "./src/i18n";
 import { guestEntryEnabled, isSupabaseAuthConfigured, nilazaAdminUrl, nilazaBackendBaseUrl, nilazaHelpUrlFor, nilazaLegalUrlFor, onlineModeRequired, onlineRuntimeReady, responsiveShellEnabled, supabaseAnonKey, supabaseUrl } from "./src/runtimeConfig";
 import { useAdaptiveLayout } from "./src/responsive";
 import { AdaptiveScaffold, ResponsiveGrid, OverflowChipRail } from "./src/a2ui/layout";
@@ -147,7 +147,8 @@ import { AstrologySignGuide } from "./src/features/astrology/AstrologySignGuide"
 import { GuestPreview } from "./src/features/guest/GuestPreview";
 import { dailyRhythmFor } from "./src/features/home/dailyRhythm";
 import { localizePulseSign } from "./src/features/home/localizePulseSign";
-import { colors, layout, radius, spacing, typography } from "./src/theme";
+import { alpha, colors as darkColors, layout, radius, spacing, typography, type Palette } from "./src/theme";
+import { ThemeProvider, ThemedStatusBar, useTheme, useThemedStyles } from "./src/themeContext";
 import { getDeckVisual, getFeatureVisual, getPersonaVisual, personaPlaceholderArtTint } from "./src/visualAssets";
 import { AuthFlow } from "./src/auth/AuthFlow";
 import { googleSignInEnabled, signInWithGoogleAccount } from "./src/auth/googleAuth";
@@ -213,6 +214,8 @@ function personaTagline(persona: Persona, language: Language) {
 
 const learnedTarotCardsKey = "nilaza.learnedTarotCards.v1";
 import { ProfileHome } from "./src/features/profile/ProfileHome";
+import { AppearanceScreen } from "./src/features/profile/AppearanceScreen";
+import { ThemeNotice } from "./src/features/profile/ThemeNotice";
 import { WhoAmI } from "./src/features/profile/WhoAmI";
 import { TwoSystems } from "./src/features/profile/TwoSystems";
 import { useSavedCharts } from "./src/features/profile/useSavedCharts";
@@ -424,7 +427,7 @@ function applyPublishedContentBundle(bundle: Awaited<ReturnType<typeof getPublis
       ...item,
       shortDescription: item.shortDescription ?? (item as any).description,
       readingStyle: item.readingStyle ?? (item as any).prompt,
-      accentColor: item.accentColor || "#C9A45C"
+      accentColor: item.accentColor || darkColors.gold
     })) as TarotDeck[];
   const nextCards = (payload.baseCards?.length ? payload.baseCards : payload.cards)
     .filter((item: any) => !item.status || ["active", "published"].includes(item.status)) as TarotCard[];
@@ -685,7 +688,7 @@ function getTarotCardImage(deckId: string, cardId?: string) {
   return getDeckBackImage(deckId);
 }
 
-const personaDomainVisuals: Record<string, { color: string; icon: keyof typeof Ionicons.glyphMap }> = {
+const personaDomainVisualsFor = (colors: Palette): Record<string, { color: string; icon: keyof typeof Ionicons.glyphMap }> => ({
   calm: { icon: "moon-outline", color: colors.teal },
   communication: { icon: "chatbubble-ellipses-outline", color: colors.gold },
   control: { icon: "shield-checkmark-outline", color: colors.gold },
@@ -709,7 +712,7 @@ const personaDomainVisuals: Record<string, { color: string; icon: keyof typeof I
   strategic: { icon: "compass-outline", color: colors.gold },
   structured: { icon: "grid-outline", color: colors.moon },
   wise: { icon: "book-outline", color: colors.gold }
-};
+});
 const personaEditorialOverrides: Record<
   string,
   {
@@ -2939,11 +2942,18 @@ function buildLocalAudit(language: Language) {
 // StartupGate asks the server once before anything else (startup-gate-2026-11-28): minimum app version, the
 // Free / Premium switch and the 24-hour offline window, for guests and accounts alike.
 export default function App() {
-  return <StartupGate><PasswordRecoveryBoundary><EmailConfirmationBoundary><AccountBoundary /></EmailConfirmationBoundary></PasswordRecoveryBoundary></StartupGate>;
+  return <ThemeProvider><StartupGate><PasswordRecoveryBoundary><EmailConfirmationBoundary><AccountBoundary /></EmailConfirmationBoundary></PasswordRecoveryBoundary></StartupGate></ThemeProvider>;
+}
+
+/** Text placed straight on the page background of the main scaffold; follows the active palette. */
+function PageText({ style, ...props }: React.ComponentProps<typeof Text>) {
+  const { colors: palette } = useTheme();
+  return <Text {...props} style={[{ color: palette.ivory }, style]} />;
 }
 
 /** Guest preview before sign-in: the default deck's 78 cards with meanings and the 12 sign guides. */
 function GuestPreviewScreen({ language, onCreateAccount, onSignIn, onExit, onDrawGuestCard }: { language: Language; onCreateAccount: () => void; onSignIn: () => void; onExit: () => void; onDrawGuestCard?: () => Promise<{ cardId: string; reversed: boolean } | null> }) {
+  const { colors } = useTheme();
   const deck = decks[0];
   const renderCard = (cardId: string, open: (id: string) => void) => {
     const index = Math.max(0, cards.findIndex((item) => item.id === cardId));
@@ -2970,7 +2980,7 @@ function GuestPreviewScreen({ language, onCreateAccount, onSignIn, onExit, onDra
   };
   return (
     <ScreenShell>
-      <StatusBar barStyle="light-content" backgroundColor={colors.charcoal} />
+      <ThemedStatusBar />
       <GuestPreview
         language={language}
         deckName={localizedText(deck.name, language)}
@@ -2995,9 +3005,10 @@ function GuestPreviewScreen({ language, onCreateAccount, onSignIn, onExit, onDra
 }
 
 function RuntimeConfigurationNotice() {
+  const { colors } = useTheme();
   return (
     <ScreenShell>
-      <StatusBar barStyle="light-content" backgroundColor={colors.charcoal} />
+      <ThemedStatusBar />
       <Text style={{ color: colors.ivory, paddingHorizontal: 20, paddingTop: 24, fontFamily: typography.headlineFontFamily, fontSize: 28 }}>
         Nilaza chưa được kết nối
       </Text>
@@ -3011,6 +3022,7 @@ function RuntimeConfigurationNotice() {
 }
 
 function AccountBoundary() {
+  const { colors } = useTheme();
   const session = useAccountSession();
   useEffect(() => {
     // Release the native splash as soon as the auth boundary has a safe answer.
@@ -3048,6 +3060,8 @@ function AccountBoundary() {
 }
 
 function AccountApp({ session }: { session: ReturnType<typeof useAccountSession> }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const { authState, scope } = session;
   const setAuthState = (next: LocalAuthState) => {
     if (scope.active) session.setAuthState(next);
@@ -3212,7 +3226,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   // Premium comes from the account's own subscription row (or an active store purchase on this
   // device while the row catches up). Server endpoints keep their own entitlement checks.
   // Section the Profile screen opens on (set when a locked feature sends the user to Premium).
-  const [profileEntrySection, setProfileEntrySection] = useState<"premium" | undefined>(undefined);
+  const [profileEntrySection, setProfileEntrySection] = useState<"premium" | "appearance" | undefined>(undefined);
+  const { noticePending: themeNoticePending, dismissNotice: dismissThemeNotice } = useTheme();
   const premium = usePremium({
     userId: authState.status === "signed_in" ? scope.userId : undefined,
     readSubscriptions: () => getOwnSubscriptions(backendOptions),
@@ -3596,13 +3611,13 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
 
   useEffect(() => {
     if (Platform.OS !== "web" || typeof document === "undefined") return;
+    // Web only: the page scrollbar follows the appearance (it was a fixed gold strip on a dark track).
     const styleId = "nilaza-scrollbar-style";
-    if (document.getElementById(styleId)) return;
-    const style = document.createElement("style");
+    const style = document.getElementById(styleId) ?? document.createElement("style");
     style.id = styleId;
     style.textContent = `
       html {
-        scrollbar-color: rgba(201, 164, 92, 0.78) #151416;
+        scrollbar-color: ${alpha(colors.gold, 0.78)} ${colors.charcoal};
         scrollbar-width: thin;
       }
       *::-webkit-scrollbar {
@@ -3610,19 +3625,19 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         width: 10px;
       }
       *::-webkit-scrollbar-track {
-        background: #151416;
+        background: ${colors.charcoal};
       }
       *::-webkit-scrollbar-thumb {
-        background: linear-gradient(180deg, #C9A45C 0%, #8B6A32 54%, #0E5A5A 100%);
-        border: 2px solid #151416;
+        background: ${alpha(colors.gold, 0.78)};
+        border: 2px solid ${colors.charcoal};
         border-radius: 999px;
       }
       *::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(180deg, #E8C176 0%, #C9A45C 48%, #0E5A5A 100%);
+        background: ${colors.gold};
       }
     `;
-    document.head.appendChild(style);
-  }, []);
+    if (!style.parentNode) document.head.appendChild(style);
+  }, [colors]);
 
   useEffect(() => {
     if (Platform.OS !== "web" || typeof window === "undefined" || typeof document === "undefined") return;
@@ -4183,6 +4198,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const openPremium = () => {
     navigate("profile");
     setProfileEntrySection("premium");
+  };
+  const openAppearance = () => {
+    dismissThemeNotice();
+    navigate("profile");
+    setProfileEntrySection("appearance");
   };
   const currentTabOrHome = (): Tab => tabs.includes(screen as Tab) ? screen as Tab : "home";
 
@@ -5857,7 +5877,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   if (!loaded || !fontsReady) {
     return (
       <ScreenShell>
-        <StatusBar barStyle="light-content" backgroundColor={colors.charcoal} />
+        <ThemedStatusBar />
         <RitualLoading label={language === "vi" ? "Đang chuẩn bị khoảnh khắc phản chiếu..." : "Preparing your reflection..."} />
       </ScreenShell>
     );
@@ -5870,7 +5890,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     }
     return (
       <>
-        <StatusBar barStyle="light-content" backgroundColor={colors.charcoal} />
+        <ThemedStatusBar />
         <AuthFlow
           language={language}
           onLanguageChange={(nextLanguage) => setProfile((current) => ({ ...current, language: nextLanguage }))}
@@ -6010,7 +6030,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
 
   return (
     <AdaptiveScaffold layout={adaptiveLayout} navigation={navigation} showNavigation={showNavigation}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.charcoal} />
+      <ThemedStatusBar />
       {isOwnerPreviewActive ? (
         <View style={styles.ownerPreviewBanner} accessibilityLiveRegion="polite">
           <View style={styles.ownerPreviewBannerCopy}>
@@ -6036,13 +6056,13 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       ) : null}
       {(visibleSyncFailureArea || storageError) && (
         <View style={{ paddingHorizontal: adaptiveLayout.gutter, paddingVertical: 8 }}>
-          <Text accessibilityRole="alert" style={{ color: colors.ivory }}>
+          <PageText accessibilityRole="alert">
             {storageError
               ? (language === "vi" ? "Chưa lưu được trên máy. Đừng đóng ứng dụng trước khi thử lại." : "Local save failed. Retry before closing the app.")
               : (language === "vi"
                 ? `Chưa đồng bộ được ${visibleSyncFailureArea === "journal" ? "Nhật ký" : "lịch sử trò chuyện"}. Bạn đang xem bản lưu trên máy.`
                 : `Unable to sync ${visibleSyncFailureArea === "journal" ? "Journal" : "conversation history"}. Showing your local copy.`)}
-          </Text>
+          </PageText>
           <SecondaryButton label={storageError
             ? (language === "vi" ? "Thử lưu lại" : "Retry save")
             : (language === "vi" ? "Thử đồng bộ lại" : "Retry sync")} onPress={() => {
@@ -6052,17 +6072,17 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         </View>
       )}
       {journalLocalWriteFailed ? <View style={{ paddingHorizontal: adaptiveLayout.gutter, paddingVertical: 8 }}>
-        <Text accessibilityRole="alert" style={{ color: colors.ivory }}>{language === "vi"
+        <PageText accessibilityRole="alert">{language === "vi"
           ? "Thay đổi Nhật ký chưa được lưu. Hãy giữ nội dung và bấm Lưu lại ở màn hình vừa sử dụng, hoặc thử xoá lại."
-          : "Journal changes were not saved. Keep your draft and save again on the original screen, or retry the deletion."}</Text>
+          : "Journal changes were not saved. Keep your draft and save again on the original screen, or retry the deletion."}</PageText>
       </View> : null}
       {screen === "journal" && journalPendingCount > 0 ? (
         <View style={{ paddingHorizontal: adaptiveLayout.gutter, paddingVertical: 8 }}>
-          <Text accessibilityLiveRegion="polite" style={{ color: colors.ivory }}>
+          <PageText accessibilityLiveRegion="polite">
             {scope.accessToken
               ? language === "vi" ? `${journalPendingCount} thay đổi đã lưu trên máy, đang chờ đồng bộ.` : `${journalPendingCount} changes saved on this device, sync pending.`
               : language === "vi" ? "Nhật ký đang được lưu trên thiết bị này." : "Journal is saved on this device."}
-          </Text>
+          </PageText>
         </View>
       ) : null}
       <View style={styles.appShell}>
@@ -6239,6 +6259,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 onAstrology={() => startAstrology("hub")}
                 onSky={() => startAstrology("sky")}
                 onBookQuote={openBookQuote}
+                notice={themeNoticePending ? <ThemeNotice language={language} onTry={openAppearance} onLater={dismissThemeNotice} /> : undefined}
               />
             )}
 
@@ -6589,6 +6610,8 @@ function ConfirmationDialog({
   onCancel: () => void;
   onConfirm: () => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   return (
     <Modal animationType="fade" transparent visible={Boolean(dialog)} onRequestClose={onCancel}>
       <View style={styles.confirmOverlay}>
@@ -6687,7 +6710,8 @@ function HomeScreen({
   onWritePrompt,
   dailyReminderOn,
   onOpenReminder,
-  onBookQuote
+  onBookQuote,
+  notice
 }: {
   c: Copy;
   currentDateKey: string;
@@ -6727,6 +6751,7 @@ function HomeScreen({
   dailyReminderOn: boolean;
   onOpenReminder: () => void;
   onBookQuote?: (book?: BookQuoteBookId) => void;
+  notice?: React.ReactNode;
 }) {
   const card = todayPulse.card;
   const savedTodayEntry = journalEntries.find((entry) => entry.sourceType === "daily" && entry.sourceId === todayCardSourceId(currentDateKey));
@@ -6744,7 +6769,7 @@ function HomeScreen({
     primaryGoal={profile.goals[0]} zodiac={{ hasBirthDate: zodiacPulse.hasBirthDate, sign: zodiacPulse.sign ?? "", signId: zodiacPulse.signId, line: zodiacPulse.reflection }}
     onJournal={onJournal} onNotifications={onNotifications} unread={unreadNotificationCount}
     latest={homeLatestEntry(journalEntries, currentTime, language)} deckCover={getDeckThumbnailImage(selectedDeck.id)}
-    onOpenRecent={onOpenRecent} onWritePrompt={onWritePrompt}
+    onOpenRecent={onOpenRecent} onWritePrompt={onWritePrompt} notice={notice}
     bookQuote={onBookQuote ? {
       // The card loads the library-wide line of the day itself (server + 24 h cache); no book: the screen shows the same line.
       onPress: () => onBookQuote()
@@ -6802,6 +6827,8 @@ function HomeCouncilCard({
   session?: AiCouncilSessionSummary;
   onPress: () => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const hasSession = Boolean(session);
   const updatedAt = session ? formatLocalDate(session.updatedAt, language) : "";
   const title = hasSession
@@ -7013,6 +7040,8 @@ function CouncilHub({
   onOpenGuideList: () => void;
   onOpenRoom: () => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const sessions = councilRoomProps.sessionSummaries;
   const latestSession = sessions[0];
   const currentGuides = councilRoomProps.personas;
@@ -7191,6 +7220,9 @@ function ChatScreen({
   /** Book personas only: opens "Lời người xưa" on that persona's book. Free, so shown even when the guide is locked. */
   onOpenBookQuote?: (book: BookQuoteBookId) => void;
 }) {
+  const { colors } = useTheme();
+  const personaDomainVisuals = personaDomainVisualsFor(colors);
+  const styles = useThemedStyles(makeStyles);
   const [detailTab, setDetailTab] = useState<PersonaDetailTab>("reflections");
   const intro = language === "vi"
     ? "Cuộc trò chuyện này là mô phỏng AI lấy cảm hứng, không phải người thật hay đại diện chính thức."
@@ -7446,7 +7478,7 @@ function ChatScreen({
             </View>
 
             <View style={styles.editorialPersonaQuoteCard}>
-              <Ionicons name="chatbox-ellipses-outline" size={42} color="rgba(201, 164, 92, 0.12)" style={styles.editorialPersonaQuoteMark} />
+              <Ionicons name="chatbox-ellipses-outline" size={42} color={alpha(colors.gold, 0.12)} style={styles.editorialPersonaQuoteMark} />
               <Text style={styles.editorialPersonaCardLabel}>{language === "vi" ? "Một lời từ người dẫn đường" : "A Word from the Guide"}</Text>
               <Text style={styles.editorialPersonaQuoteText}>{asGuideQuote(reflectionQuote)}</Text>
               <Text style={styles.editorialPersonaQuoteBody}>{reflectionSummary}</Text>
@@ -7491,7 +7523,7 @@ function ChatScreen({
             </View>
 
             <View style={styles.editorialPersonaClosingQuote}>
-              <Ionicons name="book-outline" size={28} color="rgba(201, 164, 92, 0.22)" />
+              <Ionicons name="book-outline" size={28} color={alpha(colors.gold, 0.22)} />
               <Text style={styles.editorialPersonaClosingQuoteText}>{chronicleQuote}</Text>
             </View>
           </View>
@@ -7673,6 +7705,8 @@ export function TarotFlow({
   onOpenRhythm?: () => void;
   onNudgeEvent?: (name: "time_span_nudge_shown" | "time_span_nudge_choice", metadata: Record<string, string>) => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const deckThemes = selectedDeck.theme
     .map((theme) => localizedText(tarotThemeLabels[theme], language, theme))
     .join(", ");
@@ -8910,7 +8944,7 @@ export function TarotFlow({
                     onPress={() => setFullscreenTarotCard(null)}
                     style={styles.tarotFullscreenClose}
                   >
-                    <Ionicons name="close-outline" size={24} color={colors.ivory} />
+                    <Ionicons name="close-outline" size={24} color={darkColors.ivory} />
                   </Pressable>
                 </View>
                 <View style={styles.tarotFullscreenImageStage}>
@@ -8918,7 +8952,7 @@ export function TarotFlow({
                 </View>
                 <Pressable accessibilityRole="button" onPress={openFullscreenCardMeaning} style={styles.tarotFullscreenPrimary}>
                   <Text style={styles.tarotFullscreenPrimaryText}>{language === "vi" ? "Xem ý nghĩa lá bài" : "View card meaning"}</Text>
-                  <Ionicons name="book-outline" size={17} color={colors.ink} />
+                  <Ionicons name="book-outline" size={17} color={darkColors.ink} />
                 </Pressable>
               </>
             ) : null}
@@ -8981,6 +9015,7 @@ function JournalScreen({
   composePrompt?: string | null;
   onComposeDone?: () => void;
 }) {
+  const styles = useThemedStyles(makeStyles);
   const [selectedEntryId, setSelectedEntryId] = useState<string | null>(initialSelectedEntryId ?? null);
   const [draftNote, setDraftNote] = useState(journalDraftNoteFor(entries.find(item => item.id === initialSelectedEntryId)));
   // Keep the Home prompt for this visit only; the parent clears it so a later visit opens the list.
@@ -8999,6 +9034,8 @@ function JournalScreen({
     selectedEntry && draftNote.trim() !== journalDraftNoteFor(selectedEntry).trim() ? { id: selectedEntry.id, note: draftNote.trim() } : null,
     (id, note) => onUpdate(id, { userNote: note })
   );
+  // The entry detail below has no light version yet (phase 2).
+  const { colors: palette } = useTheme();
   if (composing) return <JournalComposer language={language} draftStore={draftStore} prompt={prompt} onSave={onCreateNote}
     onClose={() => setComposing(false)} />;
 
@@ -9085,7 +9122,7 @@ function JournalScreen({
           value={draftNote}
           onChangeText={setDraftNote}
           placeholder={language === "vi" ? "Bạn muốn nhớ điều gì từ mục này?" : "What do you want to remember from this insight?"}
-          placeholderTextColor={colors.moon}
+          placeholderTextColor={palette.textFaint}
           style={styles.noteInput}
           maxLength={10000}
           multiline
@@ -9113,9 +9150,9 @@ function JournalScreen({
         setDraftNote(journalDraftNoteFor(entry));
       }}
       empty={(
-        <View style={styles.empty}>
-          <Text style={styles.emptyTitle}>{c.emptyJournal}</Text>
-          <Text style={styles.muted}>{language === "vi" ? "Rút bài, viết vài dòng hoặc lưu một câu trả lời từ người dẫn để tạo mục đầu tiên." : "Draw cards, write a few lines or save a guide's answer to create your first entry."}</Text>
+        <View style={[styles.empty, { borderColor: palette.border }]}>
+          <Text style={[styles.emptyTitle, { color: palette.ivory }]}>{c.emptyJournal}</Text>
+          <Text style={[styles.muted, { color: palette.muted }]}>{language === "vi" ? "Rút bài, viết vài dòng hoặc lưu một câu trả lời từ người dẫn để tạo mục đầu tiên." : "Draw cards, write a few lines or save a guide's answer to create your first entry."}</Text>
           <View style={styles.quickGrid}>
             <ActionTile icon="albums-outline" label={c.drawTarot} detail={language === "vi" ? "Trải bài" : "Tarot"} onPress={() => onTarot()} />
             <ActionTile icon="chatbubble-outline" label={language === "vi" ? "Trò chuyện" : "Chat"} detail="Nilaza Oracle" onPress={onChat} />
@@ -9240,7 +9277,7 @@ function ProfileScreen({
   onDailyReminderChange: (next: DailyReminder) => void;
   onDeleteAccount: () => Promise<string | null>;
   /** Opens a section directly, e.g. Premium from a locked feature. */
-  initialSection?: "premium";
+  initialSection?: "premium" | "appearance";
   /** Tôi là ai (Lô 4): saved charts are read from this account's device store. */
   storage: AstrologyPersistence & ReportStorage;
   journalEntries: JournalEntry[];
@@ -9258,9 +9295,13 @@ function ProfileScreen({
   premiumUserId: string | undefined;
   onSignIn?: () => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const currentTone = tones.find((tone) => tone.id === profile.tone);
   const annualPriceMath = getAnnualPriceHypothesisMath();
-  const [profileSection, setProfileSection] = useState<"overview" | "whoAmI" | "twoSystems" | "identity" | "birth" | "preferences" | "privacy" | "notifications" | "premium" | "account" | "deleteAccount">(initialSection ?? "overview");
+  const [profileSection, setProfileSection] = useState<"overview" | "appearance" | "whoAmI" | "twoSystems" | "identity" | "birth" | "preferences" | "privacy" | "notifications" | "premium" | "account" | "deleteAccount">(initialSection ?? "overview");
+  const theme = useTheme();
+  // Only the overview and Appearance have a light version in phase 1; the other sections keep the app dark.
   const savedCharts = useSavedCharts(storage, profileSection === "whoAmI" || profileSection === "twoSystems", savedChartsRevision);
   // Sections opened from Tôi là ai (or from Hai hệ inside it) go back there; Hai hệ goes back to Tôi là ai;
   // everything else goes back to the Tôi overview.
@@ -9361,6 +9402,7 @@ function ProfileScreen({
     });
   };
   const detailTitles = {
+    appearance: language === "vi" ? "Giao diện" : "Appearance",
     whoAmI: language === "vi" ? "Tôi là ai" : "Who am I",
     twoSystems: language === "vi" ? "Hai hệ cùng nhìn bạn" : "Two systems, one you",
     identity: language === "vi" ? "Danh tính & ngôn ngữ" : "Identity & language",
@@ -9386,6 +9428,8 @@ function ProfileScreen({
           tone={currentTone ? localizedText(currentTone, language) : profile.tone}
           birth={birthDate || profileLabels.notSet}
           languageLabel={language === "vi" ? "Tiếng Việt" : "English"}
+          appearanceLabel={theme.enabled ? appearanceOptionLabel(theme.preference, language) : undefined}
+          onAppearance={theme.enabled ? () => setProfileSection("appearance") : undefined}
           reminder={dailyReminder}
           onReminderChange={onDailyReminderChange}
           onEdit={() => setProfileSection("identity")}
@@ -9404,6 +9448,9 @@ function ProfileScreen({
           onDeleteAccount={accountDeleteLive ? () => setProfileSection("deleteAccount") : undefined}
           version={appConfig.expo.version}
         />
+      ) : profileSection === "appearance" ? (
+        <AppearanceScreen language={language} value={theme.preference} shownScheme={theme.appScheme}
+          onChange={theme.setPreference} onBack={() => setProfileSection("overview")} />
       ) : (
         <SubflowTopBar title={detailTitles[profileSection]} onLeft={() => {
           const back = profileSection === "twoSystems" ? "whoAmI" : returnSection && profileSection !== "whoAmI" ? returnSection : "overview";
@@ -9800,6 +9847,8 @@ function TarotGuideSelector({
   selectedGuideReason: string;
   onSelect: (persona: Persona) => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const deckName = localizedText(deck.name, language);
   const selectedGuideName = localizedText(selectedGuide.name, language);
   const selectedGuideRole = personaRoleLabel(selectedGuide, language);
@@ -9880,6 +9929,8 @@ function SpreadOptionCard({
   onPress: () => void;
   positionLabels: string[];
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   return (
     <Pressable style={[styles.spreadOptionCard, active && styles.spreadOptionCardActive]} onPress={onPress}>
       <View style={styles.spreadMarkerRail}>
@@ -9921,6 +9972,8 @@ function SpreadOptionCard({
 }
 
 function MiniGuideRow({ icon, label, value }: { icon: keyof typeof Ionicons.glyphMap; label: string; value: string }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.miniGuideRow}>
       <Ionicons name={icon} size={16} color={colors.gold} />
@@ -9933,6 +9986,7 @@ function MiniGuideRow({ icon, label, value }: { icon: keyof typeof Ionicons.glyp
 }
 
 function InfoBlock({ label, value }: { label: string; value: string }) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.infoBlock}>
       <Text style={styles.kicker}>{label}</Text>
@@ -9954,6 +10008,8 @@ function ProfileActionButton({
   onPress: () => void;
   title: string;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" style={[styles.profileActionButton, muted && styles.operatorRow]} onPress={onPress}>
       <Ionicons name={icon} size={20} color={colors.gold} />
@@ -9975,6 +10031,8 @@ function ProfileInfoTile({
   icon: keyof typeof Ionicons.glyphMap;
   title: string;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.profileInfoTile}>
       <Ionicons name={icon} size={20} color={colors.gold} />
@@ -9986,13 +10044,13 @@ function ProfileInfoTile({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   undoToast: { flexDirection: "row", alignItems: "center", gap: 12 },
   undoButton: { minHeight: 36, justifyContent: "center", paddingHorizontal: 6 },
   undoText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
-  deckLibraryLink: { minHeight: layout.minimumTouchTarget + 16, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 8, backgroundColor: "#1F1C1E", borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.35)", flexDirection: "row", alignItems: "center", gap: 12, marginTop: 8 },
+  deckLibraryLink: { minHeight: layout.minimumTouchTarget + 16, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 8, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: alpha(colors.gold, 0.35), flexDirection: "row", alignItems: "center", gap: 12, marginTop: 8 },
   deckLibraryLinkTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  deckLibraryLinkMeta: { color: "#B8B0A4", fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 },
+  deckLibraryLinkMeta: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 },
 homeTitleCompact: {
     fontSize: 24,
     lineHeight: 30,
@@ -10024,8 +10082,8 @@ dailyPromptCompact: {
   },
 zodiacProfilePrompt: {
     alignItems: "center",
-    backgroundColor: "rgba(14, 90, 90, 0.16)",
-    borderColor: "rgba(201, 164, 92, 0.28)",
+    backgroundColor: alpha(colors.teal, 0.16),
+    borderColor: alpha(colors.gold, 0.28),
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -10050,6 +10108,7 @@ zodiacProfilePrompt: {
     minHeight: 0,
     width: "100%"
   },
+  // Full-screen card viewer: cards always show on a dark ground, so this part keeps the dark palette.
   tarotFullscreenOverlay: {
     backgroundColor: "rgba(10, 9, 10, 0.94)",
     flex: 1
@@ -10066,14 +10125,14 @@ zodiacProfilePrompt: {
     gap: spacing.md
   },
   tarotFullscreenMeta: {
-    color: colors.gold,
+    color: darkColors.gold,
     fontSize: 11,
     fontWeight: "900",
     letterSpacing: 0.5,
     textTransform: "uppercase"
   },
   tarotFullscreenTitle: {
-    color: colors.ivory,
+    color: darkColors.ivory,
     fontFamily: typography.headlineFontFamily,
     fontSize: 30,
     fontWeight: "600",
@@ -10082,8 +10141,8 @@ zodiacProfilePrompt: {
   },
   tarotFullscreenClose: {
     alignItems: "center",
-    backgroundColor: "rgba(247, 241, 230, 0.08)",
-    borderColor: "rgba(247, 241, 230, 0.16)",
+    backgroundColor: alpha(darkColors.ivory, 0.08),
+    borderColor: alpha(darkColors.ivory, 0.16),
     borderRadius: 8,
     borderWidth: 1,
     height: 44,
@@ -10105,7 +10164,7 @@ zodiacProfilePrompt: {
   tarotFullscreenPrimary: {
     alignItems: "center",
     alignSelf: "stretch",
-    backgroundColor: colors.gold,
+    backgroundColor: darkColors.gold,
     borderRadius: 8,
     flexDirection: "row",
     gap: spacing.xs,
@@ -10114,7 +10173,7 @@ zodiacProfilePrompt: {
     paddingHorizontal: spacing.lg
   },
   tarotFullscreenPrimaryText: {
-    color: colors.ink,
+    color: darkColors.ink,
     fontSize: 15,
     fontWeight: "900"
   },
@@ -10140,7 +10199,7 @@ zodiacProfilePrompt: {
   tarotBackToTopButton: {
     alignItems: "center",
     backgroundColor: colors.gold,
-    borderColor: "rgba(21, 20, 22, 0.32)",
+    borderColor: alpha(colors.charcoal, 0.32),
     borderRadius: 8,
     borderWidth: 1,
     bottom: 24,
@@ -10184,7 +10243,7 @@ zodiacProfilePrompt: {
     fontWeight: "800"
   },
   editorialTopBar: {
-    borderBottomColor: "rgba(247, 241, 230, 0.08)",
+    borderBottomColor: alpha(colors.ivory, 0.08),
     borderBottomWidth: 0,
     paddingHorizontal: 20
   },
@@ -10265,8 +10324,8 @@ zodiacProfilePrompt: {
   },
   editorialRoundIcon: {
     alignItems: "center",
-    backgroundColor: "#2A2525",
-    borderColor: "rgba(247, 241, 230, 0.12)",
+    backgroundColor: colors.ink,
+    borderColor: alpha(colors.ivory, 0.12),
     borderRadius: 999,
     borderWidth: 1,
     height: 40,
@@ -10274,21 +10333,21 @@ zodiacProfilePrompt: {
     width: 40
   },
   editorialRoundIconActive: {
-    backgroundColor: "rgba(201, 164, 92, 0.14)",
-    borderColor: "rgba(201, 164, 92, 0.54)"
+    backgroundColor: alpha(colors.gold, 0.14),
+    borderColor: alpha(colors.gold, 0.54)
   },
   editorialPersonaHero: {
     aspectRatio: 4 / 5,
     alignSelf: "center",
     width: "100%",
     maxWidth: 420,
-    backgroundColor: "#2A2525",
+    backgroundColor: colors.ink,
     marginHorizontal: 0,
     overflow: "hidden",
     position: "relative"
   },
   editorialPersonaAura: {
-    backgroundColor: "rgba(201, 164, 92, 0.16)",
+    backgroundColor: alpha(colors.gold, 0.16),
     borderRadius: 999,
     height: "72%",
     left: "14%",
@@ -10302,7 +10361,7 @@ zodiacProfilePrompt: {
     width: "100%"
   },
   editorialPersonaHeroShade: {
-    backgroundColor: "rgba(21, 20, 22, 0.18)",
+    backgroundColor: alpha(colors.charcoal, 0.18),
     bottom: 0,
     left: 0,
     position: "absolute",
@@ -10327,14 +10386,14 @@ zodiacProfilePrompt: {
     lineHeight: 36
   },
   editorialPersonaSubtitle: {
-    color: "rgba(201, 164, 92, 0.64)",
+    color: colors.charcoal === darkColors.charcoal ? alpha(colors.gold, 0.64) : colors.textSmall,
     fontSize: 12,
     fontWeight: "700",
     lineHeight: 16,
     textTransform: "uppercase"
   },
   editorialPersonaTabs: {
-    borderBottomColor: "rgba(247, 241, 230, 0.12)",
+    borderBottomColor: alpha(colors.ivory, 0.12),
     borderBottomWidth: 1,
     flexDirection: "row",
     gap: spacing.lg,
@@ -10345,7 +10404,7 @@ zodiacProfilePrompt: {
     paddingTop: spacing.xs
   },
   editorialPersonaTabText: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 12,
     fontWeight: "700",
     lineHeight: 16,
@@ -10370,7 +10429,7 @@ zodiacProfilePrompt: {
     gap: spacing.md
   },
   editorialPersonaSectionLabel: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 12,
     fontWeight: "700",
     lineHeight: 16,
@@ -10381,8 +10440,8 @@ zodiacProfilePrompt: {
   },
   editorialPersonaDomainCard: {
     alignItems: "center",
-    backgroundColor: "#2A2525",
-    borderColor: "rgba(247, 241, 230, 0.12)",
+    backgroundColor: colors.ink,
+    borderColor: alpha(colors.ivory, 0.12),
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -10398,8 +10457,8 @@ zodiacProfilePrompt: {
     lineHeight: 24
   },
   editorialPersonaQuoteCard: {
-    backgroundColor: "#2A2525",
-    borderColor: "rgba(247, 241, 230, 0.12)",
+    backgroundColor: colors.ink,
+    borderColor: alpha(colors.ivory, 0.12),
     borderRadius: 8,
     borderWidth: 1,
     overflow: "hidden",
@@ -10412,7 +10471,7 @@ zodiacProfilePrompt: {
     top: spacing.md
   },
   editorialPersonaCardLabel: {
-    color: "rgba(232, 193, 118, 0.84)",
+    color: alpha(colors.gold, 0.84),
     fontSize: 12,
     fontWeight: "700",
     lineHeight: 16,
@@ -10437,7 +10496,7 @@ zodiacProfilePrompt: {
     gap: spacing.sm
   },
   editorialPersonaInsightCard: {
-    borderColor: "rgba(247, 241, 230, 0.08)",
+    borderColor: alpha(colors.ivory, 0.08),
     borderRadius: 8,
     borderWidth: 1,
     paddingHorizontal: spacing.md,
@@ -10453,7 +10512,7 @@ zodiacProfilePrompt: {
     paddingTop: spacing.xs
   },
   editorialPersonaChronicleEyebrow: {
-    color: "rgba(201, 164, 92, 0.44)",
+    color: alpha(colors.gold, 0.44),
     fontSize: 12,
     fontWeight: "700",
     lineHeight: 16,
@@ -10471,14 +10530,14 @@ zodiacProfilePrompt: {
     lineHeight: 54
   },
   editorialPersonaDivider: {
-    backgroundColor: "rgba(247, 241, 230, 0.12)",
+    backgroundColor: alpha(colors.ivory, 0.12),
     height: 1
   },
   editorialPersonaChronicleStory: {
     gap: spacing.md
   },
   editorialPersonaChronicleHeading: {
-    color: "rgba(232, 193, 118, 0.9)",
+    color: alpha(colors.gold, 0.9),
     fontFamily: typography.headlineFontFamily,
     fontSize: 26,
     fontStyle: "italic",
@@ -10490,8 +10549,8 @@ zodiacProfilePrompt: {
     lineHeight: 24
   },
   editorialPersonaLegacyCard: {
-    backgroundColor: "rgba(42, 37, 37, 0.38)",
-    borderColor: "rgba(201, 164, 92, 0.12)",
+    backgroundColor: alpha(colors.ink, 0.38),
+    borderColor: alpha(colors.gold, 0.12),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.lg,
@@ -10505,7 +10564,7 @@ zodiacProfilePrompt: {
     textTransform: "uppercase"
   },
   editorialPersonaLegacyItem: {
-    borderLeftColor: "rgba(201, 164, 92, 0.20)",
+    borderLeftColor: alpha(colors.gold, 0.2),
     borderLeftWidth: 1,
     gap: spacing.xs,
     paddingLeft: spacing.md
@@ -10535,7 +10594,7 @@ zodiacProfilePrompt: {
     textAlign: "center"
   },
   editorialPersonaTransparency: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 13,
     lineHeight: 20,
     textAlign: "center"
@@ -10578,7 +10637,7 @@ zodiacProfilePrompt: {
     paddingVertical: 10,
     borderRadius: radius.pill,
     borderWidth: 1,
-    borderColor: "rgba(201, 164, 92, 0.45)"
+    borderColor: alpha(colors.gold, 0.45)
   },
   personaBookQuoteText: {
     flexShrink: 1,
@@ -10588,8 +10647,8 @@ zodiacProfilePrompt: {
     lineHeight: 20
   },
   lockedPanel: {
-    backgroundColor: "rgba(201, 164, 92, 0.10)",
-    borderColor: "rgba(201, 164, 92, 0.24)",
+    backgroundColor: alpha(colors.gold, 0.1),
+    borderColor: alpha(colors.gold, 0.24),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.xs,
@@ -10636,8 +10695,8 @@ zodiacProfilePrompt: {
   },
   deckDetailActionDock: {
     alignSelf: "center",
-    backgroundColor: "rgba(21, 20, 22, 0.94)",
-    borderColor: "rgba(247, 241, 230, 0.12)",
+    backgroundColor: alpha(colors.charcoal, 0.94),
+    borderColor: alpha(colors.ivory, 0.12),
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -10656,7 +10715,7 @@ zodiacProfilePrompt: {
   },
   deckDetailDockSecondary: {
     alignItems: "center",
-    borderColor: "rgba(247, 241, 230, 0.18)",
+    borderColor: colors.outline,
     borderRadius: 8,
     borderWidth: 1,
     flex: 0.88,
@@ -10693,8 +10752,8 @@ zodiacProfilePrompt: {
     gap: spacing.md
   },
   editorialDeckCard: {
-    backgroundColor: "#231F20",
-    borderColor: "rgba(247, 241, 230, 0.14)",
+    backgroundColor: colors.panel,
+    borderColor: alpha(colors.ivory, 0.14),
     borderRadius: 8,
     borderWidth: 1,
     overflow: "hidden"
@@ -10723,11 +10782,11 @@ zodiacProfilePrompt: {
     fontSize: 13
   },
   editorialDeckCardSelected: {
-    borderColor: "rgba(201, 164, 92, 0.75)"
+    borderColor: alpha(colors.gold, 0.75)
   },
   editorialDeckArtFrame: {
     alignItems: "center",
-    backgroundColor: "#191719",
+    backgroundColor: colors.cardDark,
     height: 184,
     justifyContent: "center",
     overflow: "hidden",
@@ -10755,8 +10814,8 @@ zodiacProfilePrompt: {
     top: spacing.md
   },
   editorialDeckBadge: {
-    backgroundColor: "rgba(21, 20, 22, 0.82)",
-    borderColor: "rgba(201, 164, 92, 0.45)",
+    backgroundColor: alpha(colors.charcoal, 0.82),
+    borderColor: alpha(colors.gold, 0.45),
     borderRadius: 6,
     borderWidth: 1,
     color: colors.ivory,
@@ -10772,7 +10831,7 @@ zodiacProfilePrompt: {
   },
   editorialDeckCheck: {
     alignItems: "center",
-    backgroundColor: "rgba(247, 241, 230, 0.85)",
+    backgroundColor: alpha(colors.ivory, 0.85),
     borderRadius: 999,
     height: 24,
     justifyContent: "center",
@@ -10808,7 +10867,7 @@ zodiacProfilePrompt: {
   editorialDeckLearnButton: {
     alignItems: "center",
     alignSelf: "flex-start",
-    borderColor: "rgba(201, 164, 92, 0.58)",
+    borderColor: alpha(colors.gold, 0.58),
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -10844,7 +10903,7 @@ zodiacProfilePrompt: {
     textTransform: "uppercase"
   },
   sectionKicker: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 12,
     fontWeight: "800",
     letterSpacing: 0,
@@ -10866,7 +10925,7 @@ zodiacProfilePrompt: {
     lineHeight: 19
   },
   disclaimer: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
     fontSize: 13,
     lineHeight: 20,
@@ -10881,8 +10940,8 @@ zodiacProfilePrompt: {
     marginTop: spacing.md
   },
   errorPanel: {
-    backgroundColor: "rgba(201, 130, 141, 0.12)",
-    borderColor: "rgba(201, 130, 141, 0.38)",
+    backgroundColor: alpha(colors.rose, 0.12),
+    borderColor: alpha(colors.rose, 0.38),
     borderRadius: 8,
     borderWidth: 1,
     marginTop: spacing.md,
@@ -10890,8 +10949,8 @@ zodiacProfilePrompt: {
   },
   // P1-A clarifying card: a quiet gold panel (library meaning, not an AI answer).
   tarotClarifierPanel: {
-    backgroundColor: "rgba(201, 164, 92, 0.08)",
-    borderColor: "rgba(201, 164, 92, 0.48)",
+    backgroundColor: alpha(colors.gold, 0.08),
+    borderColor: alpha(colors.gold, 0.48),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.xs,
@@ -10936,7 +10995,7 @@ zodiacProfilePrompt: {
   },
   councilHubHero: {
     backgroundColor: colors.panel,
-    borderColor: "rgba(201, 164, 92, 0.34)",
+    borderColor: alpha(colors.gold, 0.34),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.md,
@@ -10969,7 +11028,7 @@ zodiacProfilePrompt: {
   councilHubTemplateCard: {
     alignItems: "center",
     backgroundColor: colors.surfaceContainer,
-    borderColor: "rgba(201, 164, 92, 0.24)",
+    borderColor: alpha(colors.gold, 0.24),
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -10992,7 +11051,7 @@ zodiacProfilePrompt: {
   },
   homeCouncilCard: {
     backgroundColor: colors.panel,
-    borderColor: "rgba(201, 164, 92, 0.36)",
+    borderColor: alpha(colors.gold, 0.36),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.sm,
@@ -11006,8 +11065,8 @@ zodiacProfilePrompt: {
   },
   homeCouncilIcon: {
     alignItems: "center",
-    backgroundColor: "rgba(201, 164, 92, 0.12)",
-    borderColor: "rgba(201, 164, 92, 0.34)",
+    backgroundColor: alpha(colors.gold, 0.12),
+    borderColor: alpha(colors.gold, 0.34),
     borderRadius: 8,
     borderWidth: 1,
     height: 42,
@@ -11033,7 +11092,7 @@ zodiacProfilePrompt: {
     justifyContent: "space-between"
   },
   homeCouncilDetail: {
-    color: colors.moon,
+    color: colors.textSmall,
     flex: 1,
     fontSize: 12,
     lineHeight: 17
@@ -11084,7 +11143,7 @@ zodiacProfilePrompt: {
   tarotLandingPanel: {
     alignItems: "center",
     backgroundColor: colors.panel,
-    borderColor: "rgba(201, 164, 92, 0.35)",
+    borderColor: alpha(colors.gold, 0.35),
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -11118,12 +11177,12 @@ zodiacProfilePrompt: {
     padding: spacing.md
   },
   journeyOptionFeatured: {
-    backgroundColor: "rgba(14, 90, 90, 0.22)",
-    borderColor: "rgba(201, 164, 92, 0.44)"
+    backgroundColor: alpha(colors.teal, 0.22),
+    borderColor: alpha(colors.gold, 0.44)
   },
   tarotLearningPanel: {
-    backgroundColor: "rgba(14, 90, 90, 0.20)",
-    borderColor: "rgba(201, 164, 92, 0.36)",
+    backgroundColor: alpha(colors.teal, 0.2),
+    borderColor: alpha(colors.gold, 0.36),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.md,
@@ -11140,8 +11199,8 @@ zodiacProfilePrompt: {
   },
   tarotLearningIcon: {
     alignItems: "center",
-    backgroundColor: "rgba(201, 164, 92, 0.14)",
-    borderColor: "rgba(201, 164, 92, 0.42)",
+    backgroundColor: alpha(colors.gold, 0.14),
+    borderColor: alpha(colors.gold, 0.42),
     borderRadius: 8,
     borderWidth: 1,
     height: 44,
@@ -11169,7 +11228,7 @@ zodiacProfilePrompt: {
     lineHeight: 23
   },
   tarotLearningNote: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 12,
     fontStyle: "italic",
     lineHeight: 18
@@ -11180,8 +11239,8 @@ zodiacProfilePrompt: {
     gap: spacing.xs
   },
   tarotLearningPill: {
-    backgroundColor: "rgba(201, 164, 92, 0.12)",
-    borderColor: "rgba(201, 164, 92, 0.34)",
+    backgroundColor: alpha(colors.gold, 0.12),
+    borderColor: alpha(colors.gold, 0.34),
     borderRadius: 8,
     borderWidth: 1,
     color: colors.gold,
@@ -11197,8 +11256,8 @@ zodiacProfilePrompt: {
     paddingBottom: spacing.xl
   },
   tarotLearningHero: {
-    backgroundColor: "rgba(247, 241, 230, 0.06)",
-    borderColor: "rgba(201, 164, 92, 0.34)",
+    backgroundColor: alpha(colors.ivory, 0.06),
+    borderColor: alpha(colors.gold, 0.34),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.md,
@@ -11262,8 +11321,8 @@ zodiacProfilePrompt: {
     gap: spacing.md
   },
   tarotLearningModuleCard: {
-    backgroundColor: "#211D1F",
-    borderColor: "rgba(247, 241, 230, 0.12)",
+    backgroundColor: colors.panel,
+    borderColor: alpha(colors.ivory, 0.12),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.md,
@@ -11276,8 +11335,8 @@ zodiacProfilePrompt: {
   },
   tarotLearningModuleIcon: {
     alignItems: "center",
-    backgroundColor: "rgba(201, 164, 92, 0.12)",
-    borderColor: "rgba(201, 164, 92, 0.36)",
+    backgroundColor: alpha(colors.gold, 0.12),
+    borderColor: alpha(colors.gold, 0.36),
     borderRadius: 8,
     borderWidth: 1,
     height: 42,
@@ -11319,8 +11378,8 @@ zodiacProfilePrompt: {
     lineHeight: 20
   },
   tarotLearningPracticeBox: {
-    backgroundColor: "rgba(14, 90, 90, 0.20)",
-    borderColor: "rgba(201, 164, 92, 0.28)",
+    backgroundColor: alpha(colors.teal, 0.2),
+    borderColor: alpha(colors.gold, 0.28),
     borderRadius: 8,
     borderWidth: 1,
     padding: spacing.md
@@ -11341,8 +11400,8 @@ zodiacProfilePrompt: {
     marginTop: spacing.xs
   },
   tarotLearningActionPanel: {
-    backgroundColor: "rgba(201, 164, 92, 0.10)",
-    borderColor: "rgba(201, 164, 92, 0.40)",
+    backgroundColor: alpha(colors.gold, 0.1),
+    borderColor: alpha(colors.gold, 0.4),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.md,
@@ -11365,7 +11424,7 @@ zodiacProfilePrompt: {
   },
   tarotLearningSecondaryAction: {
     alignItems: "center",
-    borderColor: "rgba(247, 241, 230, 0.18)",
+    borderColor: colors.outline,
     borderRadius: 8,
     borderWidth: 1,
     flex: 1,
@@ -11411,7 +11470,7 @@ zodiacProfilePrompt: {
   },
   spreadOptionCardActive: {
     borderColor: colors.gold,
-    backgroundColor: "rgba(201, 164, 92, 0.08)"
+    backgroundColor: alpha(colors.gold, 0.08)
   },
   spreadMarkerRail: {
     alignItems: "center",
@@ -11421,7 +11480,7 @@ zodiacProfilePrompt: {
   },
   spreadMarker: {
     alignItems: "center",
-    borderColor: "rgba(168, 163, 160, 0.45)",
+    borderColor: alpha(colors.moon, 0.45),
     borderRadius: 6,
     borderWidth: 1,
     height: 42,
@@ -11430,7 +11489,7 @@ zodiacProfilePrompt: {
   },
   spreadMarkerActive: {
     borderColor: colors.gold,
-    backgroundColor: "rgba(201, 164, 92, 0.10)"
+    backgroundColor: alpha(colors.gold, 0.1)
   },
   spreadMarkerText: {
     color: colors.gold,
@@ -11444,7 +11503,7 @@ zodiacProfilePrompt: {
     marginTop: spacing.xs
   },
   spreadLearnPanel: {
-    borderColor: "rgba(201, 164, 92, 0.26)",
+    borderColor: alpha(colors.gold, 0.26),
     borderRadius: 8,
     borderTopWidth: 1,
     gap: spacing.sm,
@@ -11470,8 +11529,8 @@ zodiacProfilePrompt: {
     opacity: 0.86
   },
   deckDetailHero: {
-    backgroundColor: "#151416",
-    borderColor: "rgba(201, 164, 92, 0.38)",
+    backgroundColor: colors.charcoal,
+    borderColor: alpha(colors.gold, 0.38),
     borderRadius: 8,
     borderWidth: 1,
     overflow: "hidden",
@@ -11496,7 +11555,7 @@ zodiacProfilePrompt: {
   },
   deckDetailAccess: {
     alignSelf: "flex-start",
-    backgroundColor: "rgba(247, 241, 230, 0.88)",
+    backgroundColor: alpha(colors.ivory, 0.88),
     borderRadius: 8,
     color: colors.ink,
     fontSize: 11,
@@ -11530,8 +11589,8 @@ zodiacProfilePrompt: {
     marginTop: spacing.md
   },
   deckTraitCard: {
-    backgroundColor: "#211D1F",
-    borderColor: "rgba(247, 241, 230, 0.12)",
+    backgroundColor: colors.panel,
+    borderColor: alpha(colors.ivory, 0.12),
     borderRadius: 8,
     borderWidth: 1,
     flexGrow: 1,
@@ -11554,7 +11613,7 @@ zodiacProfilePrompt: {
     lineHeight: 18
   },
   deckStoryPanel: {
-    backgroundColor: "rgba(247, 241, 230, 0.06)",
+    backgroundColor: alpha(colors.ivory, 0.06),
     borderColor: colors.border,
     borderRadius: 8,
     borderWidth: 1,
@@ -11594,8 +11653,8 @@ zodiacProfilePrompt: {
     gap: spacing.sm
   },
   deckPromptChip: {
-    backgroundColor: "rgba(201, 164, 92, 0.10)",
-    borderColor: "rgba(201, 164, 92, 0.32)",
+    backgroundColor: alpha(colors.gold, 0.1),
+    borderColor: alpha(colors.gold, 0.32),
     borderRadius: 8,
     borderWidth: 1,
     color: colors.ivory,
@@ -11608,8 +11667,8 @@ zodiacProfilePrompt: {
     paddingVertical: spacing.sm
   },
   deckExperiencePanel: {
-    backgroundColor: "rgba(14, 90, 90, 0.22)",
-    borderColor: "rgba(201, 164, 92, 0.34)",
+    backgroundColor: alpha(colors.teal, 0.22),
+    borderColor: alpha(colors.gold, 0.34),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.md,
@@ -11623,8 +11682,8 @@ zodiacProfilePrompt: {
   },
   deckExperienceIcon: {
     alignItems: "center",
-    backgroundColor: "rgba(201, 164, 92, 0.16)",
-    borderColor: "rgba(201, 164, 92, 0.42)",
+    backgroundColor: alpha(colors.gold, 0.16),
+    borderColor: alpha(colors.gold, 0.42),
     borderRadius: 8,
     borderWidth: 1,
     height: 42,
@@ -11650,8 +11709,8 @@ zodiacProfilePrompt: {
   },
   deckExperienceUnlock: {
     alignItems: "center",
-    backgroundColor: "rgba(247, 241, 230, 0.06)",
-    borderColor: "rgba(247, 241, 230, 0.10)",
+    backgroundColor: alpha(colors.ivory, 0.06),
+    borderColor: alpha(colors.ivory, 0.1),
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -11675,7 +11734,7 @@ zodiacProfilePrompt: {
   },
   cardMeaningStickyTopBar: {
     backgroundColor: colors.charcoal,
-    borderBottomColor: "rgba(247, 241, 230, 0.08)",
+    borderBottomColor: alpha(colors.ivory, 0.08),
     borderBottomWidth: 1,
     marginBottom: 0,
     paddingHorizontal: 20,
@@ -11683,8 +11742,8 @@ zodiacProfilePrompt: {
   },
   cardMeaningHeaderButton: {
     alignItems: "center",
-    backgroundColor: "#211D1F",
-    borderColor: "rgba(247, 241, 230, 0.14)",
+    backgroundColor: colors.panel,
+    borderColor: colors.outline,
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -11710,7 +11769,7 @@ zodiacProfilePrompt: {
     textTransform: "uppercase"
   },
   cardMeaningTopTitle: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 12,
     fontWeight: "700",
     marginTop: 2,
@@ -11718,8 +11777,8 @@ zodiacProfilePrompt: {
   },
   cardMeaningLibraryButton: {
     alignItems: "center",
-    backgroundColor: "rgba(201, 164, 92, 0.14)",
-    borderColor: "rgba(201, 164, 92, 0.42)",
+    backgroundColor: alpha(colors.gold, 0.14),
+    borderColor: alpha(colors.gold, 0.42),
     borderRadius: 8,
     borderWidth: 1,
     height: 42,
@@ -11736,8 +11795,8 @@ zodiacProfilePrompt: {
     marginTop: spacing.xs
   },
   cardMeaningChip: {
-    backgroundColor: "rgba(14, 90, 90, 0.26)",
-    borderColor: "rgba(201, 164, 92, 0.24)",
+    backgroundColor: alpha(colors.teal, 0.26),
+    borderColor: alpha(colors.gold, 0.24),
     borderRadius: 8,
     borderWidth: 1,
     color: colors.ivory,
@@ -11761,8 +11820,8 @@ zodiacProfilePrompt: {
     marginTop: spacing.sm
   },
   cardMeaningStoryPanel: {
-    backgroundColor: "#211D1F",
-    borderColor: "rgba(247, 241, 230, 0.12)",
+    backgroundColor: colors.panel,
+    borderColor: alpha(colors.ivory, 0.12),
     borderRadius: 8,
     borderWidth: 1,
     marginTop: spacing.lg,
@@ -11778,8 +11837,8 @@ zodiacProfilePrompt: {
   },
   cardMeaningChatPanel: {
     alignItems: "center",
-    backgroundColor: "rgba(14, 90, 90, 0.24)",
-    borderColor: "rgba(201, 164, 92, 0.38)",
+    backgroundColor: alpha(colors.teal, 0.24),
+    borderColor: alpha(colors.gold, 0.38),
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -11815,8 +11874,8 @@ zodiacProfilePrompt: {
     padding: spacing.md
   },
   resultBadge: {
-    backgroundColor: "rgba(14, 90, 90, 0.30)",
-    borderColor: "rgba(14, 90, 90, 0.60)",
+    backgroundColor: alpha(colors.teal, 0.3),
+    borderColor: alpha(colors.teal, 0.6),
     borderRadius: 8,
     borderWidth: 1,
     color: colors.ivory,
@@ -11834,8 +11893,8 @@ zodiacProfilePrompt: {
     marginTop: spacing.xs
   },
   tarotGuideSelectorPanel: {
-    backgroundColor: "#211D1F",
-    borderColor: "rgba(201, 164, 92, 0.30)",
+    backgroundColor: colors.panel,
+    borderColor: alpha(colors.gold, 0.3),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.md,
@@ -11872,8 +11931,8 @@ zodiacProfilePrompt: {
   },
   tarotSelectedGuideRow: {
     alignItems: "center",
-    backgroundColor: "rgba(247, 241, 230, 0.04)",
-    borderColor: "rgba(247, 241, 230, 0.10)",
+    backgroundColor: alpha(colors.ivory, 0.04),
+    borderColor: colors.outline,
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -11903,8 +11962,8 @@ zodiacProfilePrompt: {
     fontWeight: "900"
   },
   tarotRecommendedBadge: {
-    backgroundColor: "rgba(201, 164, 92, 0.16)",
-    borderColor: "rgba(201, 164, 92, 0.38)",
+    backgroundColor: alpha(colors.gold, 0.16),
+    borderColor: alpha(colors.gold, 0.38),
     borderRadius: 8,
     borderWidth: 1,
     color: colors.gold,
@@ -11922,7 +11981,7 @@ zodiacProfilePrompt: {
     marginTop: 3
   },
   tarotSelectedGuideReason: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 13,
     lineHeight: 19,
     marginTop: spacing.xs
@@ -11936,8 +11995,8 @@ zodiacProfilePrompt: {
   },
   tarotGuideChoice: {
     alignItems: "center",
-    backgroundColor: "rgba(247, 241, 230, 0.05)",
-    borderColor: "rgba(247, 241, 230, 0.10)",
+    backgroundColor: alpha(colors.ivory, 0.05),
+    borderColor: colors.outline,
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.xs,
@@ -11945,8 +12004,8 @@ zodiacProfilePrompt: {
     padding: spacing.sm
   },
   tarotGuideChoiceActive: {
-    backgroundColor: "rgba(201, 164, 92, 0.12)",
-    borderColor: "rgba(201, 164, 92, 0.58)"
+    backgroundColor: alpha(colors.gold, 0.12),
+    borderColor: alpha(colors.gold, 0.58)
   },
   tarotGuideChoiceImage: {
     borderRadius: 8,
@@ -11954,7 +12013,7 @@ zodiacProfilePrompt: {
     width: 46
   },
   tarotGuideChoiceName: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 11,
     fontWeight: "800",
     maxWidth: 76,
@@ -11964,14 +12023,14 @@ zodiacProfilePrompt: {
     color: colors.ivory
   },
   tarotGuideSafetyNote: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 12,
     fontStyle: "italic",
     lineHeight: 18
   },
   editorialOutlineButton: {
     alignItems: "center",
-    borderColor: "rgba(201, 164, 92, 0.88)",
+    borderColor: alpha(colors.gold, 0.88),
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -11987,8 +12046,8 @@ zodiacProfilePrompt: {
   },
   sharePreviewCard: {
     alignItems: "center",
-    backgroundColor: "#211E1A",
-    borderColor: "rgba(201, 164, 92, 0.48)",
+    backgroundColor: colors.surfaceContainer,
+    borderColor: alpha(colors.gold, 0.48),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.sm,
@@ -12041,7 +12100,7 @@ zodiacProfilePrompt: {
   },
   journalDetailHero: {
     backgroundColor: colors.panel,
-    borderColor: "rgba(201, 164, 92, 0.35)",
+    borderColor: alpha(colors.gold, 0.35),
     borderRadius: 8,
     borderWidth: 1,
     padding: spacing.lg
@@ -12058,8 +12117,8 @@ zodiacProfilePrompt: {
     width: 56
   },
   snapshotPanel: {
-    backgroundColor: "rgba(14, 90, 90, 0.18)",
-    borderColor: "rgba(14, 90, 90, 0.45)",
+    backgroundColor: alpha(colors.teal, 0.18),
+    borderColor: alpha(colors.teal, 0.45),
     borderRadius: 8,
     borderWidth: 1,
     marginTop: spacing.md,
@@ -12122,8 +12181,8 @@ zodiacProfilePrompt: {
     gap: spacing.sm
   },
   profileLanguagePanel: {
-    backgroundColor: "rgba(14, 90, 90, 0.18)",
-    borderColor: "rgba(201, 164, 92, 0.22)",
+    backgroundColor: alpha(colors.teal, 0.18),
+    borderColor: alpha(colors.gold, 0.22),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.sm,
@@ -12146,7 +12205,7 @@ zodiacProfilePrompt: {
   },
   profileInfoTile: {
     alignItems: "center",
-    backgroundColor: "rgba(247, 241, 230, 0.035)",
+    backgroundColor: alpha(colors.ivory, 0.035),
     borderColor: colors.border,
     borderRadius: 8,
     borderWidth: 1,
@@ -12213,7 +12272,7 @@ zodiacProfilePrompt: {
     color: colors.charcoal
   },
   premiumPanel: {
-    backgroundColor: "#342B24",
+    backgroundColor: alpha(colors.gold, 0.14),
     borderColor: colors.border,
     borderRadius: 8,
     borderWidth: 1,
@@ -12249,18 +12308,18 @@ zodiacProfilePrompt: {
     minWidth: 0
   },
   ownerPreviewBannerTitle: {
-    color: colors.ivory,
+    color: colors.onTeal,
     fontSize: 13,
     fontWeight: "900"
   },
   ownerPreviewBannerBody: {
-    color: colors.ivory,
+    color: colors.onTeal,
     fontSize: 12,
     lineHeight: 16
   },
   ownerPreviewExit: {
     alignItems: "center",
-    borderColor: "rgba(247, 241, 230, 0.7)",
+    borderColor: alpha(colors.onTeal, 0.7),
     borderRadius: 8,
     borderWidth: 1,
     justifyContent: "center",
@@ -12269,13 +12328,13 @@ zodiacProfilePrompt: {
     paddingHorizontal: spacing.sm
   },
   ownerPreviewExitText: {
-    color: colors.ivory,
+    color: colors.onTeal,
     fontSize: 13,
     fontWeight: "800"
   },
   ownerTierPreviewCard: {
-    backgroundColor: "rgba(14, 90, 90, 0.18)",
-    borderColor: "rgba(201, 164, 92, 0.42)",
+    backgroundColor: alpha(colors.teal, 0.18),
+    borderColor: alpha(colors.gold, 0.42),
     borderRadius: 8,
     borderWidth: 1,
     gap: spacing.sm,
@@ -12323,7 +12382,7 @@ zodiacProfilePrompt: {
     lineHeight: 19
   },
   ownerPriceHypothesis: {
-    borderColor: "rgba(201, 164, 92, 0.45)",
+    borderColor: alpha(colors.gold, 0.45),
     borderRadius: 8,
     borderWidth: 1,
     marginTop: spacing.md,
@@ -12350,7 +12409,7 @@ zodiacProfilePrompt: {
     marginTop: spacing.sm
   },
   premiumUnavailable: {
-    backgroundColor: "rgba(21, 20, 22, 0.45)",
+    backgroundColor: alpha(colors.charcoal, 0.45),
     borderColor: colors.border,
     borderRadius: 8,
     borderWidth: 1,
@@ -12484,7 +12543,7 @@ zodiacProfilePrompt: {
   },
   dangerAction: {
     alignItems: "center",
-    borderColor: "rgba(201, 130, 141, 0.45)",
+    borderColor: alpha(colors.rose, 0.45),
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: "row",
@@ -12512,7 +12571,7 @@ zodiacProfilePrompt: {
     marginTop: spacing.xs
   },
   sourcePath: {
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 11,
     lineHeight: 16,
     marginTop: spacing.xs
@@ -12546,14 +12605,14 @@ zodiacProfilePrompt: {
   },
   confirmOverlay: {
     alignItems: "center",
-    backgroundColor: "rgba(21, 20, 22, 0.72)",
+    backgroundColor: alpha(colors.charcoal, 0.72),
     flex: 1,
     justifyContent: "center",
     padding: spacing.lg
   },
   confirmCard: {
     backgroundColor: colors.panel,
-    borderColor: "rgba(201, 164, 92, 0.32)",
+    borderColor: alpha(colors.gold, 0.32),
     borderRadius: 8,
     borderWidth: 1,
     maxWidth: 420,
@@ -12562,7 +12621,7 @@ zodiacProfilePrompt: {
   },
   confirmIcon: {
     alignItems: "center",
-    backgroundColor: "rgba(201, 164, 92, 0.10)",
+    backgroundColor: alpha(colors.gold, 0.1),
     borderColor: colors.border,
     borderRadius: 8,
     borderWidth: 1,
@@ -12614,8 +12673,8 @@ zodiacProfilePrompt: {
     paddingHorizontal: spacing.md
   },
   confirmDanger: {
-    backgroundColor: "rgba(201, 130, 141, 0.18)",
-    borderColor: "rgba(201, 130, 141, 0.52)",
+    backgroundColor: alpha(colors.rose, 0.18),
+    borderColor: alpha(colors.rose, 0.52),
     borderWidth: 1
   },
   confirmPrimaryText: {
@@ -12635,11 +12694,11 @@ zodiacProfilePrompt: {
     marginBottom: spacing.xs
   },
   traitPill: {
-    backgroundColor: "rgba(247, 241, 230, 0.08)",
+    backgroundColor: alpha(colors.ivory, 0.08),
     borderColor: colors.border,
     borderRadius: 12,
     borderWidth: 1,
-    color: colors.moon,
+    color: colors.textSmall,
     fontSize: 11,
     fontWeight: "700",
     paddingHorizontal: spacing.sm,

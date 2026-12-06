@@ -3,7 +3,8 @@ import { useEffect, useRef } from "react";
 import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { NavMode } from "../responsive";
-import { colors, layout, spacing, typography } from "../theme";
+import { layout, spacing, typography, type Palette } from "../theme";
+import { useTheme, useThemedStyles } from "../themeContext";
 import { useMotionPreference } from "./useMotionPreference";
 
 export type NavigationItem<T extends string> = {
@@ -22,6 +23,8 @@ export function AdaptiveNavigation<T extends string>({ items, selected, mode, on
   chrome?: NavigationChrome;
 }) {
   const insets = useSafeAreaInsets();
+  const { colors, scheme } = useTheme();
+  const styles = useThemedStyles(makeStyles);
   const rail = mode === "rail";
   const reduceMotion = useMotionPreference();
   const labelVisibility = useRef(new Animated.Value(1)).current;
@@ -50,12 +53,12 @@ export function AdaptiveNavigation<T extends string>({ items, selected, mode, on
       onPress={() => onSelect(item.id)}
       style={[styles.item, rail && styles.railItem, item.id === selected && styles.selected]}
     >
-      <Ionicons name={item.icon} size={22} color={item.id === selected ? colors.gold : colors.moon} />
+      <Ionicons name={item.icon} size={22} color={item.id === selected ? colors.gold : colors.textSmall} />
       {rail ? (
-        <Text style={[styles.label, item.id === selected && styles.selectedLabel]}>{item.label}</Text>
+        <Text style={[styles.label, item.id === selected && styles.selectedLabel, item.id === selected && scheme === "light" && styles.selectedLabelOnPaper]}>{item.label}</Text>
       ) : (
         <Animated.View style={[styles.labelWrap, { height: labelVisibility.interpolate({ inputRange: [0, 1], outputRange: [0, 14] }), opacity: labelVisibility }]}>
-          <Text numberOfLines={1} style={[styles.label, item.id === selected && styles.selectedLabel]}>{item.label}</Text>
+          <Text numberOfLines={1} style={[styles.label, item.id === selected && styles.selectedLabel, item.id === selected && scheme === "light" && styles.selectedLabelOnPaper]}>{item.label}</Text>
         </Animated.View>
       )}
     </Pressable>
@@ -71,14 +74,16 @@ export function AdaptiveNavigation<T extends string>({ items, selected, mode, on
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   bottom: { backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border, flexDirection: "row", overflow: "hidden", paddingTop: spacing.xs, paddingHorizontal: 6, width: "100%" },
   rail: { backgroundColor: colors.surface, borderRightWidth: 1, borderRightColor: colors.border, width: layout.navigationRailWidth, flexGrow: 0, flexShrink: 0 },
   railContent: { gap: spacing.sm, padding: spacing.xs },
   item: { flex: 1, minWidth: layout.minimumTouchTarget, minHeight: layout.minimumTouchTarget, alignItems: "center", justifyContent: "center", paddingVertical: spacing.xs, paddingHorizontal: 2, borderRadius: 14 },
   railItem: { flex: 0, minHeight: 72 },
-  selected: { backgroundColor: "rgba(201, 164, 92, 0.14)" },
-  label: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, color: colors.moon, textAlign: "center", flexShrink: 1 },
+  selected: { backgroundColor: colors.accentSoft },
+  label: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, color: colors.textSmall, textAlign: "center", flexShrink: 1 },
   labelWrap: { alignItems: "center", justifyContent: "flex-end", overflow: "hidden", width: "100%" },
-  selectedLabel: { color: colors.gold }
+  selectedLabel: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, textDecorationLine: "underline" },
+  // 11px label on the tinted selected pill: teal reaches only 6.1:1 on paper, ink keeps it above 7:1.
+  selectedLabelOnPaper: { color: colors.ivory }
 });

@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, findNodeHandle, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, typography } from "../../theme";
+import { alpha, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import { useMotionPreference } from "../../a2ui/useMotionPreference";
 import type { Language } from "../../types";
 import { challenges, completedAge, currentPinnacleIndex, localToday, personalCycles, pinnacles, reduceNumber, type CalendarDay, type NumerologyMap, type Pinnacle } from "./calc";
@@ -22,18 +23,6 @@ import {
   type TimeFitState,
   type TimeFitStorage
 } from "./timeFit";
-
-// TG1 "Nhịp thời gian" (Owner design approval 30/11/2026, canvas boards tg1-Main and tg1-States), revised by TG1.1
-// (Owner "Duyệt TG1.1" 30/11/2026, boards tg11-Main and tg11-Devices): shorter "Đọc thế nào", a collapsed "Cách tính"
-// fold built from calc.ts, the line saying where a saved choice shows again (with a link to the Journal), stage 1
-// length = toAge + 1 years, type scale and font-scale caps from tg11-Devices.
-// Numbers come from calc.ts on the device. The fit choice and note are kept in this device's account storage only;
-// a guest has no account storage, so the fit question is not shown to a guest.
-
-const teal = colors.tealOnDark;
-const card = colors.surfaceContainer;
-const low = colors.surfaceLow;
-const goldHairline = "rgba(201, 164, 92, 0.5)";
 
 type Copy = ReturnType<typeof tg1Copy>;
 
@@ -123,6 +112,8 @@ export function calcValues(map: NumerologyMap, today: CalendarDay): CalcValues {
 export const YEAR_HIGHLIGHT_MS = 2000;
 
 export function NumerologyTime({ map, language, today = localToday(), storage, onWriteJournal, onOpenJournal, arrivedFromTarot = false, focusYear = false, onFocusYear }: Props) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const c = tg1Copy(language);
   const { fontScale, width } = useWindowDimensions();
   const stack = fontScale >= 1.5 || (fontScale >= 1.3 && width < 400);
@@ -415,6 +406,7 @@ export function NumerologyTime({ map, language, today = localToday(), storage, o
 }
 
 function Chip({ tier, span, c }: { tier: TierId; span: string; c: Copy }) {
+  const s = useThemedStyles(makeStyles);
   const on = { day: 1, month: 2, year: 3, background: 4 }[tier];
   return (
     <View style={s.chip} accessible accessibilityLabel={span ? `${c.tier[tier]} · ${span}` : c.tier[tier]}>
@@ -430,6 +422,7 @@ function Chip({ tier, span, c }: { tier: TierId; span: string; c: Copy }) {
 }
 
 function Bar({ done, total, label }: { done: number; total: number; label: string }) {
+  const s = useThemedStyles(makeStyles);
   const pct = total > 0 ? Math.max(0, Math.min(1, done / total)) : 0;
   return (
     <View style={s.bar} accessible accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{ min: 0, max: total, now: Math.max(0, Math.min(total, done)) }}>
@@ -439,6 +432,8 @@ function Bar({ done, total, label }: { done: number; total: number; label: strin
 }
 
 function Row({ testID, title, sub, children }: { testID: string; title: string; sub: string; children: React.ReactNode }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const [open, setOpen] = useState(false);
   return (
     <View testID={testID} style={s.row}>
@@ -455,6 +450,7 @@ function Row({ testID, title, sub, children }: { testID: string; title: string; 
 }
 
 function StageRow({ stage, birthYear, language, c }: { stage: Pinnacle; birthYear: number; language: Language; c: Copy }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <Row
       testID={`pinnacle-${stage.stage}`}
@@ -480,6 +476,7 @@ type AskProps = {
 };
 
 function CalcLine({ segs }: { segs: CalcSeg[] }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <Text style={s.stepMath}>
       {segs.map((seg, i) => (typeof seg === "string" ? seg : <Text key={i} style={s.stepResult}>{seg.b}</Text>))}
@@ -489,6 +486,8 @@ function CalcLine({ segs }: { segs: CalcSeg[] }) {
 
 /** Board tg1-States: none chosen, saved Fits / Partly / Doesn't fit, return visit with the note hidden, choose again, clear, save error. */
 function FitAsk({ testID, question, entry, c, stack, onChoose, onSaveNote, onClear, onWriteJournal, onOpenJournal }: AskProps) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   // A choice saved on an earlier visit opens in the return view; a choice made now shows its reply.
   const [mode, setMode] = useState<"return" | "choose" | "replied">(entry ? "return" : "choose");
   const [failed, setFailed] = useState<FitChoice | null>(null);
@@ -639,6 +638,7 @@ function FitAsk({ testID, question, entry, c, stack, onChoose, onSaveNote, onCle
 }
 
 function Btn({ testID, label, onPress, flex }: { testID: string; label: string; onPress: () => void; flex?: boolean }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={[s.btn, flex && s.flex]}>
       <Text maxFontSizeMultiplier={capHead} style={s.btnText}>{label}</Text>
@@ -646,11 +646,11 @@ function Btn({ testID, label, onPress, flex }: { testID: string; label: string; 
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   stack: { gap: 12 },
   sec: { marginTop: 8, gap: 12 },
   secGap: { marginTop: 20 },
-  kicker: { color: teal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 17, letterSpacing: 1.7 },
+  kicker: { color: colors.tealOnDark, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 17, letterSpacing: 1.7 },
   h1: { color: colors.onSurface, fontFamily: typography.headlineRegularFontFamily, fontSize: 28, lineHeight: 36 },
   h1Narrow: { fontSize: 26, lineHeight: 34 },
   h2: { color: colors.onSurface, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 30 },
@@ -659,27 +659,27 @@ const s = StyleSheet.create({
   q: { color: colors.onSurface, fontFamily: typography.bodyItalicFontFamily, fontSize: 18, lineHeight: 27 },
   how: { minHeight: 48, paddingHorizontal: 16, borderWidth: 1, borderColor: colors.outline, borderRadius: 999, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
   howText: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
-  howBody: { gap: 12, padding: 16, borderWidth: 1, borderColor: colors.border, borderRadius: 8, backgroundColor: low },
+  howBody: { gap: 12, padding: 16, borderWidth: 1, borderColor: colors.border, borderRadius: 8, backgroundColor: colors.surfaceLow },
   howRow: { gap: 4 },
   step: { gap: 4, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border },
-  stepHead: { color: teal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, lineHeight: 20, letterSpacing: 0.5 },
+  stepHead: { color: colors.tealOnDark, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, lineHeight: 20, letterSpacing: 0.5 },
   stepRule: { color: colors.muted, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
   stepMath: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 23 },
   stepResult: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily },
-  card: { gap: 10, padding: 16, borderWidth: 1, borderColor: colors.border, borderRadius: 8, backgroundColor: card },
-  cardNow: { borderColor: goldHairline },
+  card: { gap: 10, padding: 16, borderWidth: 1, borderColor: colors.border, borderRadius: 8, backgroundColor: colors.surfaceContainer },
+  cardNow: { borderColor: alpha(colors.gold, 0.5) },
   cardHighlight: { borderColor: colors.gold },
-  now: { gap: 4, paddingHorizontal: 14, paddingVertical: 12, borderWidth: 1, borderColor: goldHairline, borderRadius: 8 },
+  now: { gap: 4, paddingHorizontal: 14, paddingVertical: 12, borderWidth: 1, borderColor: alpha(colors.gold, 0.5), borderRadius: 8 },
   nowLead: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, lineHeight: 20 },
   nowLine: { color: colors.onSurface, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15, lineHeight: 22 },
   chip: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 3, borderWidth: 1, borderColor: colors.border, borderRadius: 999, maxWidth: "100%" },
   chipText: { flexShrink: 1, color: colors.onSurface, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 18, letterSpacing: 0.5 },
   chipSpan: { color: colors.muted, fontFamily: typography.bodyFontFamily, letterSpacing: 0 },
   scale: { flexDirection: "row", alignItems: "flex-end", gap: 2, height: 12 },
-  scaleBar: { width: 3, borderRadius: 1, backgroundColor: "rgba(247, 241, 230, 0.22)" },
+  scaleBar: { width: 3, borderRadius: 1, backgroundColor: alpha(colors.ivory, 0.22) },
   scaleOn: { backgroundColor: colors.gold },
   badge: { alignSelf: "flex-start", paddingHorizontal: 10, paddingVertical: 2, borderRadius: 999, overflow: "hidden", backgroundColor: colors.gold, color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 18 },
-  bar: { height: 6, borderRadius: 999, backgroundColor: "rgba(247, 241, 230, 0.14)", overflow: "hidden" },
+  bar: { height: 6, borderRadius: 999, backgroundColor: alpha(colors.ivory, 0.14), overflow: "hidden" },
   barFill: { height: "100%", borderRadius: 999, backgroundColor: colors.gold },
   ask: { gap: 10, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.border },
   askQ: { color: colors.onSurface, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 21 },
@@ -692,15 +692,15 @@ const s = StyleSheet.create({
   choiceTextOn: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
   link: { minHeight: 48, justifyContent: "center", alignSelf: "flex-start" },
   linkText: { color: colors.gold, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
-  inlineLink: { color: teal, textDecorationLine: "underline" },
+  inlineLink: { color: colors.tealOnDark, textDecorationLine: "underline" },
   btn: { minHeight: 48, paddingHorizontal: 16, paddingVertical: 8, borderWidth: 1, borderColor: colors.outline, borderRadius: 999, alignItems: "center", justifyContent: "center" },
   btnText: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, textAlign: "center" },
   btnPrimary: { minHeight: 54, borderRadius: 27, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   btnPrimaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, lineHeight: 22 },
-  field: { minHeight: 88, paddingHorizontal: 14, paddingVertical: 12, borderWidth: 1, borderColor: colors.outline, borderRadius: 8, backgroundColor: low, color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, textAlignVertical: "top" },
-  alert: { padding: 12, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", borderRadius: 8, gap: 10 },
+  field: { minHeight: 88, paddingHorizontal: 14, paddingVertical: 12, borderWidth: 1, borderColor: colors.outline, borderRadius: 8, backgroundColor: colors.surfaceLow, color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, textAlignVertical: "top" },
+  alert: { padding: 12, borderWidth: 1, borderColor: alpha(colors.gold, 0.45), borderRadius: 8, gap: 10 },
   alertText: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20 },
-  row: { borderWidth: 1, borderColor: colors.border, borderRadius: 8, backgroundColor: low },
+  row: { borderWidth: 1, borderColor: colors.border, borderRadius: 8, backgroundColor: colors.surfaceLow },
   rowHead: { minHeight: 56, paddingHorizontal: 14, paddingVertical: 10, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
   rowMain: { flex: 1, gap: 2 },
   rowTitle: { color: colors.onSurface, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },

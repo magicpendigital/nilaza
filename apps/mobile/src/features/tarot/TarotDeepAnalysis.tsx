@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { colors, radius, typography } from "../../theme";
+import { radius, typography, type Palette } from "../../theme";
+import { useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 
 // Tarot v2 pack 0 (Owner 2026-11-16): the button under a free reference reading. It only asks for the AI analysis (the
@@ -7,6 +8,7 @@ import type { Language } from "../../types";
 // Value report batch A (Owner 2026-11-21): lead with what the person receives; promise only what the analysis returns today.
 // Batch B (Owner feedback 21/11): an optional hook names the two drawn cards the deep reading will look into.
 export function TarotDeepAnalysis({ language, busy, busyLabel, onPress, hook }: { language: Language; busy: boolean; busyLabel: string; onPress: () => void; hook?: string }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const points = vi
     ? ["Đọc chính câu hỏi bạn vừa viết", "Nối từng lá với vị trí của nó trong trải bài", "Gợi một hướng nên cân nhắc và một câu hỏi để viết"]
@@ -28,7 +30,7 @@ export function TarotDeepAnalysis({ language, busy, busyLabel, onPress, hook }: 
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   panel: { gap: 10, marginTop: 16 },
   title: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15, lineHeight: 22 },
   hook: { color: colors.textMid, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 21 },
@@ -37,5 +39,5 @@ const s = StyleSheet.create({
   button: { minHeight: 48, borderRadius: radius.pill, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   disabled: { opacity: 0.5 },
   buttonText: { color: colors.ink, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, textAlign: "center" }
+  note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18, textAlign: "center" }
 });

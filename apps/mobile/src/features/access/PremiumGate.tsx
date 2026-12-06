@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, layout, radius, typography } from "../../theme";
+import { alpha, layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import type { FeatureAccess } from "./featureAccessConfig";
 
@@ -24,6 +25,8 @@ export const premiumGateCopy = {
 
 /** Small gold "Premium" label for a feature row or card. */
 export function PremiumBadge({ language, testID = "premium-badge" }: { language: Language; testID?: string }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const t = language === "vi" ? premiumGateCopy.vi : premiumGateCopy.en;
   return (
     <View testID={testID} style={s.badge} accessibilityLabel={t.badge}>
@@ -45,6 +48,7 @@ export function PremiumGate({ access, language, onOpenPremium, children }: {
   onOpenPremium?: () => void;
   children: ReactNode;
 }) {
+  const s = useThemedStyles(makeStyles);
   if (access.state === "off") return null;
   if (access.state === "open") return <>{children}</>;
   const t = language === "vi" ? premiumGateCopy.vi : premiumGateCopy.en;
@@ -70,13 +74,13 @@ export function PremiumGate({ access, language, onOpenPremium, children }: {
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   badge: {
     flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start",
     paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.gold
   },
   badgeText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 0.3 },
-  root: { gap: 10, padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.6)", backgroundColor: colors.cardDark },
+  root: { gap: 10, padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.6), backgroundColor: colors.cardDark },
   title: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, lineHeight: 22 },
   body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20 },
   button: {
@@ -84,5 +88,5 @@ const s = StyleSheet.create({
     paddingHorizontal: 18, borderRadius: radius.pill, backgroundColor: colors.gold
   },
   buttonPressed: { opacity: 0.85 },
-  buttonText: { color: "#1A1718", fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 }
+  buttonText: { color: colors.cardDark, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 }
 });

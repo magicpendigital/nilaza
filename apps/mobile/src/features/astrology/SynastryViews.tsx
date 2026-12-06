@@ -1,11 +1,13 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors, layout, radius, typography } from "../../theme";
+import { alpha, layout, radius, typography, type Palette } from "../../theme";
+import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { personNameMaxLength, type SavedPerson } from "./persistence";
 import { relationshipLabel, relationshipTypes, synastryConsent, type RelationshipType, type SynastryText } from "./synastry";
 
 function Button({ label, onPress, primary, disabled }: { label: string; onPress: () => void; primary?: boolean; disabled?: boolean }) {
+  const s = useThemedStyles(makeStyles);
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress}
       style={[s.button, primary ? s.primary : s.secondary, disabled && s.disabled]}>
@@ -24,6 +26,8 @@ export function PeopleList({ language, people, hasOwnChart, onAdd, onOpen, onCre
   onCreateOwn: () => void;
   disabled?: boolean;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const sorted = [...people].sort((a, b) => relationshipTypes.indexOf(a.relationship) - relationshipTypes.indexOf(b.relationship) || a.name.localeCompare(b.name));
   return (
@@ -63,6 +67,8 @@ export function PersonFields({ language, name, onName, relationship, onRelations
   relationship: RelationshipType;
   onRelationship: (value: RelationshipType) => void;
 }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   return (
     <View style={s.fields}>
@@ -85,6 +91,8 @@ export function PersonFields({ language, name, onName, relationship, onRelations
 }
 
 export function ConsentCard({ language, onConfirm, onCancel, busy }: { language: Language; onConfirm: () => void; onCancel: () => void; busy?: boolean }) {
+  const { colors } = useTheme();
+  const s = useThemedStyles(makeStyles);
   const consent = synastryConsent(language);
   return (
     <View style={s.consent}>
@@ -106,6 +114,7 @@ export function CompareView({ language, person, text, confirmDelete, onDelete, o
   onCancelDelete: () => void;
   busy?: boolean;
 }) {
+  const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   return (
     <View style={s.root}>
@@ -150,7 +159,7 @@ export function CompareView({ language, person, text, confirmDelete, onDelete, o
   );
 }
 
-const s = StyleSheet.create({
+const makeStyles = (colors: Palette) => StyleSheet.create({
   root: { gap: 14 },
   flex: { flex: 1, minWidth: 0 },
   kicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
@@ -158,12 +167,12 @@ const s = StyleSheet.create({
   section: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 27, marginTop: 6 },
   body: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
   meta: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 },
-  note: { color: colors.textFaint, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
+  note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
   label: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
   fields: { gap: 8 },
-  input: { minHeight: 52, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.45)", borderRadius: radius.pill, paddingHorizontal: 18, backgroundColor: colors.cardDark, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 16 },
+  input: { minHeight: 52, borderWidth: 1, borderColor: alpha(colors.gold, 0.45), borderRadius: radius.pill, paddingHorizontal: 18, backgroundColor: colors.cardDark, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 16 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: { minHeight: layout.minimumTouchTarget, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.18)", alignItems: "center", justifyContent: "center" },
+  chip: { minHeight: layout.minimumTouchTarget, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   chipSelected: { backgroundColor: colors.ivory, borderColor: colors.ivory },
   chipText: { color: colors.textBody, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
   chipTextSelected: { color: colors.charcoal },
@@ -172,12 +181,12 @@ const s = StyleSheet.create({
   card: { padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, gap: 8 },
   cardKicker: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 17 },
   cardTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 26 },
-  try: { borderTopWidth: 1, borderTopColor: "rgba(247, 241, 230, 0.1)", paddingTop: 8, gap: 4 },
+  try: { borderTopWidth: 1, borderTopColor: alpha(colors.ivory, 0.1), paddingTop: 8, gap: 4 },
   tryLabel: { color: colors.tealOnDark, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase" },
-  consent: { padding: 18, borderRadius: radius.card, borderWidth: 1, borderColor: "rgba(201, 164, 92, 0.4)", backgroundColor: colors.cardDark, gap: 12 },
+  consent: { padding: 18, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.4), backgroundColor: colors.cardDark, gap: 12 },
   button: { minHeight: 52, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", paddingHorizontal: 18 },
   primary: { backgroundColor: colors.ivory },
-  secondary: { borderWidth: 1, borderColor: "rgba(247, 241, 230, 0.22)" },
+  secondary: { borderWidth: 1, borderColor: colors.outline },
   buttonText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
   primaryText: { color: colors.charcoal },
   disabled: { opacity: 0.5 }
