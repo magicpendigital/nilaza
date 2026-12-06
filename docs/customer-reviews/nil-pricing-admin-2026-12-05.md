@@ -126,3 +126,29 @@ Luồng đã đổi so với vòng 1: Free trò chuyện được với Người
 
 ## Chưa kiểm chứng
 Mọi điều trên là ý kiến nhóm giả định đọc chữ và cấu trúc trên prototype, chưa chạm thử, chưa trên máy thật; chưa có người dùng thật; chưa rà nội dung theo `nilaza-content-review`; thuế hiển thị trên Google Play chưa kiểm chứng.
+
+## Vòng 3 (06/12/2026): Admin «Sự kiện mở quyền» (board `nilp-Admin-Event`)
+
+- Phase: pre-design (prototype Artifact), trang `nil-pricing-2026-12-05`, board `nilp-Admin-Event` (bản nháp đã qua một lần chỉnh theo trả lời của Owner; canvas duyệt: `1796524166-af4c`).
+- Personas run: `emotional_reflection_customer_qa_agent` (Hà, 29), `wisdom_mentor_customer_qa_agent` (Minh, 36), `premium_buyer_customer_qa_agent` (Quân, 32); Sonnet 5.5, effort high. Bỏ qua `gen_z_discovery` và `social_sharer`: sự kiện không có thẻ chia sẻ và không đổi khám phá nội dung trong lô này.
+- Vật liệu persona nhận: quy tắc bằng chữ và ảnh Admin. **Màn phía khách (trong app) chưa vẽ**, nên mọi phát hiện về trải nghiệm khách là `hypothesis`. Đây là nhóm khách giả định, không phải người thật.
+- Panel chạy **trước** khi Owner trả lời sáu câu; sau đó thiết kế đổi nhỏ (xem bảng) và panel **chưa chạy lại**.
+
+### Phát hiện gộp và quyết định
+
+| # | Phát hiện | Persona | Mức | Quyết định (orchestrator + Owner 06/12) |
+|---|---|---|---|---|
+| E1 | Hết giờ mà ô nhập khóa đột ngột giữa lúc tâm sự, không lời nào: tưởng app hỏng, thấy bị bỏ rơi | emotional, wisdom, premium_buyer | P0 | **Nhận một phần.** Giữ ý Owner «lượt đang trả lời xong, từ lượt sau không gửi được». Bù bằng lời khép lại **bắt buộc đặt trong khung trò chuyện** (không popup) |
+| E2 | Khi khóa lại hiện ngay nút Premium: thúc ép đúng lúc yếu lòng | emotional, premium_buyer, wisdom | P0 | **Nhận.** Không mời mua tự bật sau sự kiện; Premium chỉ do khách tự bấm; đo «mua gói trong 7 ngày sau» chỉ để báo cáo, không gắn lời mời tự động. Khung an toàn và 115 luôn hoạt động |
+| E3 | Đề xuất cho người đang trò chuyện được xong phiên (khoảng 30 phút sau giờ) | emotional | P0 | **Từ chối** theo trả lời Owner: «dừng ở lượt sau»; đã bỏ lựa chọn nới thêm 30 phút. Bất đồng ghi nhận, bù bằng E1, E4, E5 |
+| E4 | Không có dòng báo trước ngày kết thúc: bị chặn bất ngờ | wisdom, premium_buyer, emotional | P1 | **Nhận.** Dòng «Người dẫn này đang mở cho mọi người đến [ngày]» luôn hiện khi sự kiện chạy, tĩnh, không đếm ngược; không còn ô «chưa chắc hiện» |
+| E5 | Bản nháp đang gõ dở có mất không | wisdom | P1 | **Nhận.** Giữ bản nháp, vẫn dùng được «Lưu vào Nhật ký» sau khi khóa |
+| E6 | Không rõ chi phí: sự kiện có trừ Nil của khách không | premium_buyer, wisdom | P1 | **Nhận phần ý, từ chối phần cách nói.** Persona muốn «mỗi tin dùng X Nil»; quy tắc Nil v2 cấm khách thấy số Nil. Dùng dòng không số: «Trong sự kiện, trò chuyện vẫn dùng năng lượng Miễn phí của bạn như thường», hiện trước tin đầu tiên. Owner chốt: tài khoản Free trừ thẳng ví Nil Miễn phí; Nil này dùng được cả nội dung Premium trong phạm vi |
+| E7 | «Nilaza gánh có trần» cạn trần giữa chừng thì cắt khó hiểu | wisdom | P2 | **Đã loại bỏ cả mô hình** theo trả lời Owner (không còn trần chi phí). Nilaza vẫn trả chi phí AI thật; Admin Thu chi hiện «Chi phí AI thật của sự kiện» |
+| E8 | Nil đã dùng trong sự kiện vẫn bị cắt: «mình đã trả bằng năng lượng của mình» | wisdom | P2 | **Nhận.** Lượt đang trả lời trọn vẹn; không trừ cho lượt bị chặn (quy tắc cho bước dựng, chưa dựng) |
+| E9 | Muốn xem «Premium thêm gì» sau sự kiện | premium_buyer | P3 | **Hoãn** (không chặn): ghi nhận cho đợt sau; nếu làm thì khách tự bấm, không chen vào lúc bị khóa |
+| E10 | Giọng khung hệ thống khô khốc, nên giữ giọng Người dẫn, không phán | wisdom | P3 | **Nhận** làm yêu cầu cho nội dung lời khép lại; chữ cuối phải qua `nilaza-content-review` trước khi dựng |
+
+### Bất đồng và chưa kiểm chứng
+- Bất đồng còn lại: emotional muốn cho xong phiên sau giờ (E3); Owner chọn dừng ở lượt sau. Đây là rủi ro trải nghiệm đã biết, giảm bằng lời khép lại, giữ bản nháp và Nhật ký; theo dõi sau khi dựng.
+- Chưa kiểm chứng: phản ứng của người thật; màn trong app phía khách (dòng ngày kết thúc, lời khép lại, dòng chi phí) chưa vẽ nên cần bản vẽ và panel riêng trước khi dựng; chữ trong bản vẽ chưa qua `nilaza-content-review`; mọi con số (30 Nil thưởng mẫu, tối đa 100, chi phí) là số mẫu; panel chưa chạy lại sau các chỉnh nhỏ theo trả lời Owner.

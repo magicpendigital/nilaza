@@ -72,7 +72,7 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "f66f1afdc7c6ca2fac3998981dac2acb10d4eb138ca541d4916c2caba9ff493f",
+      "sha256": "931165d8b672a21480059790ac6eb65f0e4480b97e8a852a8aad6f9be9afe7e9",
       "reason": "Lot A and Lot W paragraphs list the open small-text gaps this lot closes"
     },
     {
@@ -87,12 +87,12 @@
     },
     {
       "path": "docs/design/ARTIFACT_REGISTRY.json",
-      "sha256": "cf9dcf3db51488cc57abfcdf74aed18a1c6852e1ae792306dfe2fb85f5c0c226",
+      "sha256": "5719766526f03df9f96d25214fba55c00b24f3fc4150c8beda1030c5794b1146",
       "reason": "Owner-approved entry theme-switch-2026-12-05; approvalNote gets the 06/12 decisions"
     },
     {
       "path": "docs/design/SCREEN_CONTRACTS.json",
-      "sha256": "c4beffa33b4eb509bd713c98c12966f83db4c1df051c2462e0cc82dcd1a9fb55",
+      "sha256": "5671ac567950ac1e0f17f93356199d424b7d423fbcef6647b3fdafa358542ba6",
       "reason": "Screen contract rows of the theme switch; gaps updated"
     },
     {
@@ -169,52 +169,8 @@
     "unresolvedHighRisks": []
   },
   "workingTreeReview": {
-    "paths": [
-      "PLAN.md",
-      "apps/mobile/App.tsx",
-      "apps/mobile/src/a2ui/AdaptiveNavigation.tsx",
-      "apps/mobile/src/a2ui/chat.tsx",
-      "apps/mobile/src/a2ui/generationActivity.tsx",
-      "apps/mobile/src/a2ui/index.tsx",
-      "apps/mobile/src/auth/AuthFlow.tsx",
-      "apps/mobile/src/features/astrology/AiDeepRead.tsx",
-      "apps/mobile/src/features/astrology/AstrologyAiGuidePanel.tsx",
-      "apps/mobile/src/features/astrology/AstrologyChartFoundation.tsx",
-      "apps/mobile/src/features/astrology/AstrologyChartStory.tsx",
-      "apps/mobile/src/features/astrology/AstrologyExperience.tsx",
-      "apps/mobile/src/features/astrology/AstrologyHub.tsx",
-      "apps/mobile/src/features/astrology/AstrologySignGuide.tsx",
-      "apps/mobile/src/features/astrology/BirthFields.tsx",
-      "apps/mobile/src/features/astrology/ChartOverviewParts.tsx",
-      "apps/mobile/src/features/astrology/DailySkyScreen.tsx",
-      "apps/mobile/src/features/astrology/MythologyWorld.tsx",
-      "apps/mobile/src/features/billing/PaywallPanel.tsx",
-      "apps/mobile/src/features/council/AiCouncilRoom.tsx",
-      "apps/mobile/src/features/home/TodayCardReflection.tsx",
-      "apps/mobile/src/features/numerology/NumerologyCompat.tsx",
-      "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
-      "apps/mobile/src/features/numerology/SavedReportRow.tsx",
-      "apps/mobile/src/features/oracle/OracleRoom.tsx",
-      "apps/mobile/src/features/profile/AppearanceScreen.tsx",
-      "apps/mobile/src/features/profile/DeleteAccountPanel.tsx",
-      "apps/mobile/src/features/profile/TwoSystems.tsx",
-      "apps/mobile/src/features/profile/WhoAmI.tsx",
-      "apps/mobile/src/features/safety/CrisisSupportCard.tsx",
-      "apps/mobile/src/features/share/ShareCardSheet.tsx",
-      "apps/mobile/src/features/share/ShareCardView.tsx",
-      "apps/mobile/src/features/tarot/TarotAskStep.tsx",
-      "apps/mobile/src/features/tarot/TarotCardGuide.tsx",
-      "apps/mobile/src/features/tarot/TarotFreeNote.tsx",
-      "apps/mobile/src/features/tarot/TarotResultView.tsx",
-      "apps/mobile/src/theme.ts",
-      "apps/web/src/styles/global.css",
-      "apps/web/src/styles/theme-light.css",
-      "docs/design/ARTIFACT_REGISTRY.json",
-      "docs/design/SCREEN_CONTRACTS.json",
-      "docs/design/CONTRAST_7_1_2026-12-06.vi.md",
-      "scripts/contrast-check.mjs"
-    ],
-    "note": "The record passed feature:preflight on a clean worktree (branch claude/contrast-7-1-2026-12-06 cut from origin/main 3c7f6e5) before the first edit. The listed paths are this lot's own edits, reviewed by the implementing agent: colour-only style changes (a few red error lines and one website link move to 14px), the contrast script, the design note, the registry/contract notes and PLAN.md."
+    "paths": [],
+    "note": "The record passed feature:preflight on a clean worktree (branch claude/contrast-7-1-2026-12-06 cut from origin/main 3c7f6e5) before the first edit; all edits of this lot are committed on the branch, and origin/main (f12948c) was merged in before the push."
   },
   "validationCommands": [
     "node scripts/contrast-check.mjs",
