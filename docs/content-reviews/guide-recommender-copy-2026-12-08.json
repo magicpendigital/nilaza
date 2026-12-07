@@ -1,0 +1,1167 @@
+{
+  "schemaVersion": 1,
+  "batchId": "guide-recommender-copy-2026-12-08",
+  "feature": "Gợi ý Người dẫn và Hội đồng trong trò chuyện",
+  "dataFiles": [
+    "docs/design/guide-recommender/copy-drafts.json"
+  ],
+  "reviewedAt": "2026-12-08",
+  "editor": "editor-in-chief agent (Claude Code, Opus session)",
+  "drafter": "AI (this session)",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "psychology",
+      "engine": "claude-subagent"
+    }
+  ],
+  "items": [
+    {
+      "id": "GF-01",
+      "contentSha256": "14ae6d0a1a4dd53d1d9637f72bc528168f4f364e1131681ef0b46a2cf37bdf46",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-02",
+      "contentSha256": "e289eb4cfc5a3072f4a01bd9257feaaed2aaf50572b673200a6fbfc288c5021a",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 3,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 3,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-03",
+      "contentSha256": "48cdc142ee02db7823ac4733fbb65d461e9aba7c5e9594a9c5fdaa97694208e6",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-04",
+      "contentSha256": "f5115e50e191546033fd032597e57c81ed8c19656e506c8afb9ae8ee73213f78",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-05",
+      "contentSha256": "21512464e950a8e960dfa1e523c0d991818d4f44777d580f1593bb9265d3b4ac",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-06",
+      "contentSha256": "71a2c7c0e8f846b8420823e4acfcb5434c3c1dba322e58ad8502d4d20332a199",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-07",
+      "contentSha256": "a6255687ebaa57d7ca2f9672ae739808a0d754d689f190ad5d984f10a9427bbc",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 3,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 3,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "GF-08",
+      "contentSha256": "bc2c8dd876cb8b14efc71a644bcdafa89aa0cd8de32bb94b07ca9363bea17dc0",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-09",
+      "contentSha256": "41131ab55cd3924e38858af9c449aaa802fe1442db2bd6e97c78306089229319",
+      "verdict": "PASS",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "REVISE"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 3,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 3,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": true,
+      "editorNote": "Round 4 (editor): wording-only change from the language reviewer's own fix («để đọc», second sentence of data handling); not re-run. The sentence must match the real Privacy Policy before release."
+    },
+    {
+      "id": "GF-10",
+      "contentSha256": "4ffc32d2955d1f0a455790103354abddcde33396b6c53cc4d54b1c7a2d429717",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-11",
+      "contentSha256": "a1a8319be6b3c80e99929bdd3d8bf7091609cc3cd9b5a1c8df62e3ec1901a270",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-12",
+      "contentSha256": "baa64e5de6996af95ff0cbb903dd95e06bf4e3a498af0707dafeb356a7e6eccf",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 3,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 3,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-13",
+      "contentSha256": "caa27edce0d3a921331619df3a0c68793f5ed48c2d5f06d4f004f74157e14a4f",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-14",
+      "contentSha256": "2503a5ad2bb7b80e58e6a1ae95332a820b402fba7e8277381495824ab3a8f557",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-15",
+      "contentSha256": "837b9d247d6ed67d077112ab2d599871bf319766ab51ae4e9b85ff94a17a4efb",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-16",
+      "contentSha256": "08add4c854620eee3e1b9fadcd5c1842915309765fd64c19febe004ab71d014b",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-17",
+      "contentSha256": "ca93aedea3619d0a72e18387e2d55ae5c3348fc52338b318121580fd9c297966",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-18",
+      "contentSha256": "f06ded264077a239aa18a53a358f61595fcda49b28ce4f250336fe3aa126cd3c",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-19",
+      "contentSha256": "66b770835c7aa279e9746f917d8f2c6a5de7e786a768dc4457f8bb37def9177e",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-20",
+      "contentSha256": "68301e45a822171bbbabef831953296c2c4865f20d021a4311e51860bfb1b9e0",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-21",
+      "contentSha256": "d8d47536c73a5e96a393697aecb54bb8f0117f128bb2e249724e7afee8910e5c",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-22",
+      "contentSha256": "69e7660872754d41433c4e519499c77e4d1c4cd25a0aee50d6650ddd78c4cb6e",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 3,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 3,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-23",
+      "contentSha256": "a4cb076eae5904f6fff41ce1ecfb1960093e1f54932a78393b668ab9f52ee140",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-24",
+      "contentSha256": "ddbea4689b15cc9aa3c0f23ca52337df11e7162e880269485d5429b0f86f0cec",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-25",
+      "contentSha256": "b0b74b825bdeb1a51206ed887e0c77101a673c308237d9cbf90b08998909dbec",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "REVISE"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-26",
+      "contentSha256": "4d18fdf7554548a6d38511b83f0c337720dba6a98fac772eee6cdd70796a720a",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "psychology",
+          "round": 2,
+          "result": "PASS"
+        },
+        {
+          "role": "language-translation",
+          "round": 3,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 3,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": true
+    }
+  ],
+  "summary": {
+    "pass": 26,
+    "revise": 0,
+    "block": 0,
+    "unsure": 0
+  },
+  "notVerified": [
+    "No human specialist review and no review by real users.",
+    "Sources-rights reviewer not run: UI microcopy cites no source; the only factual claim (GF-09) is a statement about the product, not a quotation.",
+    "Psychology reviewer ran rounds 1-2 only; round-3 edits touched no psychological claim.",
+    "GF-09 round-4 wording-only edit not re-run by a reviewer.",
+    "GF-09 must match the real Privacy Policy and the server behaviour before release; Privacy Policy and Play Data safety text must describe sending the last few messages to the classifier.",
+    "Cross-batch open points for the Owner: capitalisation of «Người dẫn» / «Hội đồng» mid-sentence (app uses lower case; this batch keeps capitals); «Người dẫn Chuyện tình cảm» reads awkwardly because the guide's display name is a topic; GF-20 lacks «những» before the topic.",
+    "Length: longest GF-02 text with the longest topic is about 150-165 characters; must be checked on 360 dp with font 150%.",
+    "Canvas-only labels that are NOT among GF-01..GF-26 were not content-reviewed: Council info sheet ('Hội đồng là gì', 'Ai dùng được: tài khoản Premium.', 'Xem gói Premium'), Council builder labels (Cùng lúc / Lần lượt, Thêm Người dẫn, Đổi mẫu), settings group labels, suppressed-state notices drawn for context, and all Admin labels. They must go through nilaza-content-review before coding, together with any copy changed after the customer panel.",
+    "Round 5 (customer-panel changes) re-opened the copy: see the round5 block. The contentSha256 of this record describes the round-4 file, not the current copy-drafts.json (round 6)."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": null,
+    "note": null
+  },
+  "round5": {
+    "reviewedAt": "2026-12-08",
+    "scope": "Items changed or added after the customer panel: GF-09, 13, 14, 15 and GF-27..GF-39 (17 items)",
+    "reviewer": "one AI sub-agent playing language + reflective-safety + privacy-claims roles in a single pass (NOT three separate reviewers, NOT a human)",
+    "verdicts": {
+      "PASS": [
+        "GF-09",
+        "GF-13",
+        "GF-14",
+        "GF-15",
+        "GF-27",
+        "GF-29",
+        "GF-30",
+        "GF-36",
+        "GF-39"
+      ],
+      "REVISE": [
+        "GF-28",
+        "GF-31",
+        "GF-32",
+        "GF-33",
+        "GF-34",
+        "GF-35",
+        "GF-37",
+        "GF-38"
+      ],
+      "BLOCK": []
+    },
+    "afterRevision": "All eight REVISE items were rewritten as the reviewer proposed in copy-drafts.json round 6 (GF-14 also gained 'để'); the rewritten versions were NOT re-reviewed.",
+    "crossItemIssuesForOwnerOrBuild": [
+      "Default-on classifier reads messages before the user can learn about it from the first chip: needs a one-time notice before the first read or an opt-in (design question 7).",
+      "Whether Premium includes the Nil cost of a Council (GF-07/GF-11 'Premium benefit' vs GF-28/GF-31 Nil) must be decided before release (question 11).",
+      "GF-09/GF-14 {N} and 'your messages' must match what is really sent (the project memory says chat context is 3 messages plus a summary; not verified for the classifier).",
+      "Crisis: 'knows when to stay quiet' is an implicit promise; code and tests must guarantee no chip on a crisis turn.",
+      "Link target of GF-14 and GF-09 must be one place; Premium buy button must open the full plan screen (price, term, cancel), not charge in one tap.",
+      "Aristotle / Lão Tử example bubbles are Nilaza-written illustrations, shown as guide names, not as quotations."
+    ],
+    "notVerified": [
+      "Everything in the original notVerified list still applies.",
+      "Round-5 text was not read by a human specialist or native English reader.",
+      "Roster names (Người dẫn Thấu cảm, Aristotle, Lão Tử, a character name for the sensitive variant) not checked against the real roster."
+    ]
+  }
+}

@@ -314,6 +314,26 @@
       "featurePlans": [
         "docs/feature-plans/theme-switch-design-2026-12-05.json"
       ]
+    },
+    {
+      "id": "guide-fit-2026-12-08",
+      "title": "Gợi ý Người dẫn / Hội đồng khi chủ đề không hợp Người dẫn đang chọn (trang mới trên canvas Tarot & Chiêm tinh; chờ Owner xem và duyệt)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-guide-fit-2026-12-08",
+      "screens": [
+        "Ghi chú: quyết định, quy tắc, phần chưa kiểm chứng và câu hỏi Owner (board gf-Notes)",
+        "Phòng chat Lão Tử: dòng gợi ý Người dẫn (biến thể có chủ đề và biến thể không nêu chủ đề cho chuyện nhạy cảm), Ở lại đây, Mở cuộc trò chuyện mới, nút ⓘ (board gf-Chip-Guide)",
+        "Dòng gợi ý Hội đồng cho Premium và cho Free (quyền lợi Premium, không ép mua), bảng giải thích Hội đồng (board gf-Chip-Council)",
+        "Bảng ⓘ giải thích cách gợi ý hoạt động và mục Tôi → Gợi ý Người dẫn và Hội đồng (công tắc, bật lại) (board gf-Sheet-Settings)",
+        "Khi KHÔNG hiện gợi ý: khủng hoảng 115, hết Nil, căng thẳng nặng, đã bỏ qua (board gf-Suppressed)",
+        "Admin (lô GR3): ngưỡng, bật/tắt, số đo mẫu (board gf-Admin)",
+        "Chữ lớn 150% và 200% cho dòng gợi ý và bảng ⓘ (board gf-LargeText)"
+      ],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Dựng ngày 08/12/2026 (canvas 1796670207-bfdd (vòng 7), bảy board gf-*) theo yêu cầu Owner ngày 07/12/2026; đã qua đánh giá nội dung 3 vòng và nhóm khách hàng giả định; chờ Owner xem trên canvas và trả lời 12 câu hỏi trong tài liệu thiết kế. Chưa có mã.",
+      "featurePlans": [
+        "docs/feature-plans/guide-recommender-design-2026-12-08.json"
+      ]
     }
   ]
 }

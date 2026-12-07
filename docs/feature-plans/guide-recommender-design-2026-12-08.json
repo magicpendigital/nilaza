@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "taskId": "guide-recommender-design-2026-12-08",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Docs only: design the in-chat guide recommender / Council suggestion (Owner 07/12/2026): impact brief, decision logic, gates, copy, costs, canvas page, customer panel, content review. No app, Admin or server code, no SQL, no deploy.",
+  "goal": "Give the Owner a complete, reviewable design for a calm, dismissible in-chat suggestion that points a user to a better-fitting guide or to a Council (Premium), with crisis, energy-empty and no-dark-pattern rules, a per-call cost estimate and the open questions, so the implementation lots (GR1 server and chip, GR2 provider and on-device option, GR3 Admin) can start only after Owner approval, each with its own approvals.",
+  "successCriteria": [
+    "Design document states the Whole-App Impact Brief, the classifier decision logic (inputs, code-only outputs, thresholds as hypotheses, provider options), the ordered gates, the user-facing states with draft copy, dismissal memory, energy-empty behaviour, cost per call computed from docs/NIL_MODEL_PRICING_2026-12-05.vi.md, lots GR1-GR3 with dependencies, and nine Owner questions.",
+    "ARTIFACT_REGISTRY has a draft entry guide-fit-2026-12-08 with the canvas page URL; SCREEN_CONTRACTS has one row per board with plannedStep GR1 or GR3; design:contract-check passes.",
+    "UX analysis, customer-panel record (five synthetic personas, all findings labelled hypothesis, accepted and rejected items) and content-review record (language, safety, psychology reviewers) exist and their verdicts are reflected in the copy.",
+    "PLAN.md carries a short entry for the lot and one header sentence; it says the design waits for Owner approval and that no UI code starts before it.",
+    "No app code, SQL, deploy, secret or setting changed."
+  ],
+  "writeScope": [
+    "docs/design/guide-recommender/GUIDE_RECOMMENDER_DESIGN_2026-12-08.vi.md",
+    "docs/design/guide-recommender/copy-drafts.json",
+    "docs/design/guide-recommender/CONTENT_REVIEW_2026-12-08.md",
+    "docs/content-reviews/guide-recommender-copy-2026-12-08.json",
+    "docs/design/ux-analysis/guide-recommender-2026-12-08.md",
+    "docs/customer-reviews/guide-recommender-2026-12-08.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/*, supabase/*, packages/* (read only)",
+    "Oracle and Council room behaviour",
+    "Nil wallet and pricing",
+    "The canvas pages of other lots are not edited; only the new page guide-fit-2026-12-08 is added",
+    "`.claude/` stays local."
+  ],
+  "impact": {
+    "entryPoint": "None now (documentation). Later (GR1): a one-line suggestion under a guide reply in ChatScreen, an ⓘ sheet and a Tôi → Trò chuyện toggle; Oracle and Council rooms unchanged.",
+    "dataWrite": "None now. GR1: no SQL; dismissal memory only in on-device AsyncStorage (ids and times, no text). GR3 may need a settings store (Owner asks for SQL separately).",
+    "backendContract": "None now. GR1: additive field guide_fit in the ai-persona-chat SSE done event; new _shared/guide-fit.ts following reader-router.ts; safety first; 4 s budget; failure means no suggestion. Requires an Edge Function deploy with separate Owner approval.",
+    "adminVisibility": "None now; a push to main still deploys Admin staging. GR3: Admin block only together with the server reading it.",
+    "privacySafety": "No personal data read or written in this task. Design: classifier runs after the crisis check and never on a crisis turn; reads at most the 3 latest messages; no text stored; Gemini Decision 1 would be a new data recipient and needs Owner approval, privacy policy, Play Data safety and a consent switch.",
+    "observability": "Documented: guide_fit_evaluated, shown, accepted, dismissed, muted events with codes only; blind spot is whether suggestions actually help.",
+    "rollback": "Revert the commit (docs). Later: Admin switch off, field is additive."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json (board rows)",
+    "docs/design/ARTIFACT_REGISTRY.json (entry guide-fit-2026-12-08)",
+    "packages/agent-config/ai-council.json (Council templates reused by the design)"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/NIL_MODEL_PRICING_2026-12-05.vi.md",
+      "sha256": "9e48f8e563ba02c161e19f49990fc3d071c03967cf910b5148977fd0fc16b8c6",
+      "reason": "Prices and per-turn costs used for the classifier cost estimate; Gemini Decision 1 facts."
+    },
+    {
+      "path": "supabase/functions/_shared/reader-router.ts",
+      "sha256": "f2831ee724126991cb28bdacd55ec8f5c87deb81aba552509f142a1293307291",
+      "reason": "Pattern reused by the design: allowlist, decision model then chat-JSON fallback, budget, failure means none."
+    },
+    {
+      "path": "supabase/functions/ai-persona-chat/index.ts",
+      "sha256": "1d43b4b2c299a007d786cfc1153a10187029428b816c803e57f9b0fab7e3f180",
+      "reason": "Where the additive done field and the safety-first order would go."
+    },
+    {
+      "path": "packages/agent-config/ai-council.json",
+      "sha256": "61829c5943a30e09353dac4e585a42fd0f5e5e119dbdc06052560ebf2d78f402",
+      "reason": "Council templates and default personas reused for the Council suggestion."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief and record before commit; delivery rule (no merge without Owner approval)."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Context, provider and fallback, safety order and cost reviewed for the classifier."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Steps 1-7: impact, registry lookup, UX analysis, prototype on the canvas, customer panel, registry and contract sync; no UI code."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Five synthetic personas, findings are hypotheses, designer debate recorded."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Language, safety and psychology reviewers briefed fresh; verdicts merged in the record."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Prices come from the repo's own pricing document (checked 05/12/2026); no package, API or price page was fetched. Gemini Decision 1 output price is an assumption and marked as such."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written; sub-agent personas and reviewers saw only design text and sanitized copy.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy that the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/design/guide-recommender/GUIDE_RECOMMENDER_DESIGN_2026-12-08.vi.md",
+      "docs/design/guide-recommender/copy-drafts.json",
+      "docs/design/guide-recommender/CONTENT_REVIEW_2026-12-08.md",
+      "docs/content-reviews/guide-recommender-copy-2026-12-08.json",
+      "docs/design/ux-analysis/guide-recommender-2026-12-08.md",
+      "docs/customer-reviews/guide-recommender-2026-12-08.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/feature-plans/guide-recommender-design-2026-12-08.json",
+      "PLAN.md"
+    ],
+    "note": "Documents, registry entry, screen-contract rows, review records and PLAN.md edited in worktree plan-review-prioritize-984ccb on branch claude/zen-poincare-a685b1; canvas page added in the design canvas outside the repo."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/guide-recommender-design-2026-12-08.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở docs/design/guide-recommender/GUIDE_RECOMMENDER_DESIGN_2026-12-08.vi.md (mục 0 tóm tắt, mục 12 mười hai câu hỏi), trang «Gợi ý Người dẫn và Hội đồng trong trò chuyện» trên canvas (liên kết trong ARTIFACT_REGISTRY, mục guide-fit-2026-12-08), rồi docs/customer-reviews/guide-recommender-2026-12-08.md.",
+  "residualRisk": "Design only. Thresholds, frequencies and costs are unmeasured hypotheses; classifier accuracy untested; the customer panel is synthetic; copy has not been read by real users or a human specialist; nothing was tested on a phone; dependencies (Nil wallet, events, guide roster v2, chat context) are not in main; the Gemini Decision 1 route needs a separate privacy approval.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Owner 07/12/2026: asked for guide / Council suggestion repurposing the Minh Tâm placeholder. This record is the design lot only. Merge and push to main need the Owner approval for this feature; no merge in this session.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Documentation and canvas design only: no app or Admin UI code is written in this task. The prototype page guide-fit-2026-12-08 is a draft in docs/design/ARTIFACT_REGISTRY.json; the later implementation record (GR1/GR3) must carry an owner-approved designReview with the Owner approval reference and contractScreens."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/guide-recommender-2026-12-08.md",
+    "purchasePsychology": "Council is framed as a Premium benefit only in a rare Free-account variant (max once per 30 days, info sheet only, buy button inside the sheet, same size as Not now); no countdown, no fake discount, no urgency, no confirm-shaming, no Nil numbers; nothing shown when energy is empty; Premium is never opened by the chip itself.",
+    "shareMotivation": "None: a suggestion is not a share moment and has no share card."
+  }
+}

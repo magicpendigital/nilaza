@@ -1,0 +1,482 @@
+{
+  "batchId": "guide-recommender-copy-2026-12-08",
+  "feature": "Gợi ý Người dẫn và Hội đồng trong trò chuyện",
+  "status": "draft (round 5 after customer panel; items marked reviewState=unreviewed have NOT been through nilaza-content-review)",
+  "drafter": "AI (this session, Claude)",
+  "items": [
+    {
+      "id": "GF-01",
+      "vi": "Gợi ý của Nilaza",
+      "en": "A suggestion from Nilaza",
+      "where": "Nhãn chip (không phải giọng Người dẫn); kèm nút ⓘ"
+    },
+    {
+      "id": "GF-02",
+      "vi": "Có vẻ chuyện bạn vừa kể chạm đến {chủ đề}. Nếu bạn muốn, Người dẫn {tên} có thể đồng hành cùng bạn ở khía cạnh này.",
+      "en": "It seems that what you just shared touches on {topic}. If you like, the guide {name} can walk with you through this.",
+      "where": "Thân chip Người dẫn khi chủ đề KHÔNG nhạy cảm; {chủ đề} lấy từ GF-18…GF-25",
+      "v1": {
+        "vi": "Chuyện bạn vừa kể gần với {chủ đề}. {Người dẫn đích} có thể đồng hành sát hơn.",
+        "en": "What you just shared is close to {topic}. {Guide} may be a closer companion for this."
+      },
+      "v2": {
+        "vi": "Có vẻ chuyện bạn vừa kể chạm đến {chủ đề}. Nếu bạn muốn, Người dẫn {tên} có thể đồng hành ở góc này.",
+        "en": "It seems what you just shared touches on {topic}. If you like, the guide {name} can walk with you from this angle."
+      }
+    },
+    {
+      "id": "GF-03",
+      "vi": "Mở cuộc trò chuyện mới",
+      "en": "Open a new chat",
+      "where": "Nút chính chip Người dẫn (nếu hàng nút hẹp thì xếp dọc, hai nút cùng chiều rộng)",
+      "v1": {
+        "vi": "Sang trò chuyện",
+        "en": "Go chat"
+      }
+    },
+    {
+      "id": "GF-04",
+      "vi": "Ở lại đây",
+      "en": "Stay here",
+      "where": "Nút từ chối, ngang cấp thị giác với GF-03, dùng cho mọi chip"
+    },
+    {
+      "id": "GF-05",
+      "vi": "Nếu bạn muốn nhìn chuyện này từ nhiều phía, một Hội đồng nhỏ ({A}, {B} và {C}) có thể mang đến vài góc nhìn khác nhau.",
+      "en": "If you would like to look at this from several sides, a small Council ({A}, {B} and {C}) can offer a few different perspectives.",
+      "where": "Thân chip Hội đồng cho Premium",
+      "v1": {
+        "vi": "Chuyện này có nhiều mặt. Một Hội đồng nhỏ ({A}, {B} và {C}) có thể cho bạn vài góc nhìn khác nhau.",
+        "en": "This has many sides. A small Council ({A}, {B} and {C}) can offer you a few different perspectives."
+      }
+    },
+    {
+      "id": "GF-06",
+      "vi": "Xem Hội đồng này",
+      "en": "See this Council",
+      "where": "Nút chính chip Hội đồng (Premium)",
+      "v1": {
+        "vi": "Xem Hội đồng",
+        "en": "See the Council"
+      }
+    },
+    {
+      "id": "GF-07",
+      "vi": "Nếu bạn muốn có nhiều góc nhìn, Hội đồng có thể giúp: vài Người dẫn cùng góp tiếng nói của mình.",
+      "en": "If you would like more perspectives, a Council can help: a few guides each offer their own.",
+      "where": "Thân chip Hội đồng cho Free (tối đa 1 lần/30 ngày; CHỈ cho chủ đề không nhạy cảm). Vòng 7: bỏ câu «quyền lợi của Premium» khỏi chip; chỉ còn ở dòng «Ai dùng được» trong tờ GF-11. Chip có nhắc gói trả phí không bao giờ hiện trong khung giờ nhạy cảm",
+      "v1": {
+        "vi": "Chuyện này có nhiều mặt. Hội đồng gồm vài Người dẫn cùng góp góc nhìn là một quyền lợi của Premium.",
+        "en": "This has many sides. A Council, where a few guides each offer a perspective, is a Premium benefit."
+      },
+      "v2": {
+        "vi": "Nếu bạn muốn nhiều góc nhìn: Hội đồng, nơi vài Người dẫn cùng góp góc nhìn, là một quyền lợi của Premium.",
+        "en": "If you would like more perspectives: a Council, where a few guides each offer a perspective, is a Premium benefit."
+      },
+      "v6": {
+        "vi": "Nếu bạn muốn có nhiều góc nhìn, Hội đồng có thể giúp: vài Người dẫn cùng góp tiếng nói của mình. Đây là quyền lợi của Premium.",
+        "en": "If you would like more perspectives, a Council can help: a few guides each offer their own. This is a Premium benefit."
+      },
+      "reviewState": "revised in round 7 (panel recheck: no paid-tier mention in the chip); needs re-check"
+    },
+    {
+      "id": "GF-08",
+      "vi": "Tìm hiểu Hội đồng",
+      "en": "Learn about the Council",
+      "where": "Nút chính chip Hội đồng (Free); chỉ mở tờ thông tin GF-11"
+    },
+    {
+      "id": "GF-09",
+      "vi": "Nilaza dùng AI đọc {N} tin nhắn gần nhất của bạn, chỉ để chọn gợi ý, biết khi nào nên im lặng và đánh giá mức căng thẳng, độ nhạy cảm của chủ đề. Khi bạn tắt gợi ý, Nilaza không dùng tin nhắn của bạn cho việc này. Đây chỉ là gợi ý, bạn không cần làm theo. Cách xử lý dữ liệu được nêu trong Điều khoản & Quyền riêng tư (mục Tôi).",
+      "en": "Nilaza uses AI to read your latest {N} messages, only to choose suggestions, to know when to stay quiet, and to assess how stressful or sensitive the topic is. When you turn suggestions off, Nilaza does not use your messages for this. This is only a suggestion, and you do not have to follow it. How your data is handled is described in Terms & Privacy (under Me).",
+      "where": "Tờ «Vì sao?». Câu dùng chung với GF-14; {N} phải là số thật; liên kết phải trỏ đến trang thật trước khi phát hành",
+      "v1": {
+        "vi": "Nilaza đọc tin nhắn gần nhất của bạn để xem có Người dẫn nào hợp hơn với chủ đề này. Đây chỉ là gợi ý do AI tạo; bạn không cần làm theo. Nội dung tin nhắn không được lưu thêm vì việc này.",
+        "en": "Nilaza reads your latest messages to see whether another guide may suit this topic better. This is only an AI-generated suggestion; you do not have to follow it. Your message content is not stored for this purpose."
+      },
+      "v2": {
+        "vi": "Nilaza đọc vài tin nhắn gần nhất của bạn để xem có Người dẫn nào khác phù hợp với chủ đề này không. Đây chỉ là gợi ý do AI chọn, bạn không cần làm theo. Tin nhắn được xử lý như khi bạn trò chuyện bình thường (xem Chính sách quyền riêng tư).",
+        "en": "Nilaza reads a few of your latest messages to see whether another guide may suit this topic. This is only a suggestion chosen by AI, and you do not have to follow it. Your messages are handled the same way as in any chat (see the Privacy Policy)."
+      },
+      "v3": {
+        "vi": "Nilaza dùng AI đọc vài tin nhắn gần nhất của bạn để xem có Người dẫn nào khác phù hợp với chủ đề này không. Đây chỉ là gợi ý, bạn không cần làm theo. Cách dữ liệu được xử lý được nêu trong Điều khoản & Quyền riêng tư (mục Tôi).",
+        "en": "Nilaza uses AI to read a few of your latest messages to see whether another guide may suit this topic. This is only a suggestion, and you do not have to follow it. How your data is handled is described in Terms & Privacy (under Me)."
+      },
+      "v4": {
+        "vi": "Nilaza dùng AI để đọc vài tin nhắn gần nhất của bạn, xem có Người dẫn nào khác phù hợp với chủ đề này không. Đây chỉ là gợi ý, bạn không cần làm theo. Cách xử lý dữ liệu được nêu trong Điều khoản & Quyền riêng tư (mục Tôi).",
+        "en": "Nilaza uses AI to read a few of your latest messages to see whether another guide may suit this topic. This is only a suggestion, and you do not have to follow it. How your data is handled is described in Terms & Privacy (under Me)."
+      },
+      "reviewState": "revised in round 7 (stress/sensitivity purpose added, same sentence as GF-14); needs re-check",
+      "round5Reason": "Panel M2: say how many messages, what for, and what turning off does. {N} is filled only after the server is verified; the 'does not use' sentence must be true in code (app sends no request when the switch is off).",
+      "v5": {
+        "vi": "Nilaza dùng AI để đọc {N} tin nhắn gần nhất của bạn, chỉ để chọn gợi ý và biết khi nào nên im lặng. Đây chỉ là gợi ý, bạn không cần làm theo. Khi bạn tắt gợi ý, Nilaza không dùng tin nhắn của bạn cho việc này. Cách xử lý dữ liệu được nêu trong Điều khoản & Quyền riêng tư (mục Tôi).",
+        "en": "Nilaza uses AI to read your latest {N} messages, only to choose suggestions and to know when to stay quiet. This is only a suggestion, and you do not have to follow it. When you turn suggestions off, Nilaza does not use your messages for this. How your data is handled is described in Terms & Privacy (under Me)."
+      }
+    },
+    {
+      "id": "GF-10",
+      "vi": "Tắt gợi ý Người dẫn và Hội đồng",
+      "en": "Turn off guide and Council suggestions",
+      "where": "Nút trong tờ ⓘ; tắt toàn bộ, không chỉ một chủ đề",
+      "v1": {
+        "vi": "Tắt gợi ý kiểu này",
+        "en": "Turn off this kind of suggestion"
+      }
+    },
+    {
+      "id": "GF-11",
+      "vi": "Hội đồng là nơi vài Người dẫn cùng nhìn một câu chuyện từ những góc khác nhau, mỗi người một giọng riêng.",
+      "en": "A Council is where a few guides look at one story from different angles, each in their own voice.",
+      "where": "Tờ thông tin Hội đồng cho Free; câu «quyền lợi của Premium» chỉ còn trên chip (GF-07) và dòng «Ai dùng được: tài khoản Premium.»; có nút mua riêng (mở màn gói đầy đủ) và «Để sau» cùng cỡ",
+      "v5": {
+        "vi": "Hội đồng là nơi vài Người dẫn cùng nhìn một câu chuyện từ những góc khác nhau, mỗi người một giọng riêng. Đây là quyền lợi của Premium.",
+        "en": "A Council is where a few guides look at one story from different angles, each in their own voice. This is a Premium benefit."
+      },
+      "reviewState": "revised in round 6 (drop repeated Premium sentence, panel M11); not re-reviewed"
+    },
+    {
+      "id": "GF-12",
+      "vi": "Để sau",
+      "en": "Later",
+      "where": "Nút đóng trong tờ GF-11, ngang cấp với nút mua",
+      "v2": {
+        "vi": "Để sau",
+        "en": "Not now"
+      }
+    },
+    {
+      "id": "GF-13",
+      "vi": "Gợi ý Người dẫn và Hội đồng",
+      "en": "Guide and Council suggestions",
+      "where": "Tên hàng cài đặt trong nhóm Cá nhân hóa của Tôi (không đặt tên «Trò chuyện», trùng tab)",
+      "v1": {
+        "vi": "Gợi ý Người dẫn",
+        "en": "Guide suggestions"
+      },
+      "v4": {
+        "vi": "Gợi ý Người dẫn và Hội đồng",
+        "en": "Guide and Council suggestions"
+      },
+      "reviewState": "PASS (round-5 AI review, conditions in the review file)",
+      "round5Reason": "Panel M9: the settings row uses this name, not 'Trò chuyện' (collides with the bottom tab)."
+    },
+    {
+      "id": "GF-14",
+      "vi": "Nilaza dùng AI đọc {N} tin nhắn gần nhất của bạn, chỉ để chọn gợi ý, biết khi nào nên im lặng và đánh giá mức căng thẳng, độ nhạy cảm của chủ đề. Khi bạn tắt gợi ý, Nilaza không dùng tin nhắn của bạn cho việc này. Xem cách xử lý dữ liệu.",
+      "en": "Nilaza uses AI to read your latest {N} messages, only to choose suggestions, to know when to stay quiet, and to assess how stressful or sensitive the topic is. When you turn suggestions off, Nilaza does not use your messages for this. See how data is handled.",
+      "where": "Dòng phụ hàng cài đặt",
+      "v4": {
+        "vi": "Nilaza đôi khi gợi ý một Người dẫn hoặc Hội đồng hợp với chủ đề bạn đang kể.",
+        "en": "Nilaza may occasionally suggest a guide or a Council that fits what you are talking about."
+      },
+      "reviewState": "revised in round 7 (one shared disclosure sentence); needs re-check",
+      "round5Reason": "Panel M2: the switch description must mention reading messages and link to the explanation.",
+      "v5": {
+        "vi": "Nilaza dùng AI đọc {N} tin nhắn gần nhất của bạn để đôi khi gợi ý một Người dẫn hoặc Hội đồng hợp với chủ đề bạn đang kể. Xem cách xử lý dữ liệu.",
+        "en": "Nilaza uses AI to read your latest {N} messages and may occasionally suggest a guide or a Council that fits what you are talking about. See how data is handled."
+      },
+      "v6": {
+        "vi": "Nilaza dùng AI để đọc {N} tin nhắn gần nhất của bạn để đôi khi gợi ý một Người dẫn hoặc Hội đồng hợp với chủ đề bạn đang kể. Xem cách xử lý dữ liệu.",
+        "en": "Nilaza uses AI to read your latest {N} messages in order to occasionally suggest a guide or a Council that fits what you are talking about. See how data is handled."
+      }
+    },
+    {
+      "id": "GF-15",
+      "vi": "Đã tắt gợi ý Người dẫn và Hội đồng. Bạn có thể bật lại ở Tôi → Gợi ý Người dẫn và Hội đồng.",
+      "en": "Guide and Council suggestions are off. You can turn them back on in Me → Guide and Council suggestions.",
+      "where": "Dòng xác nhận sau khi bấm GF-10",
+      "v1": {
+        "vi": "Đã tắt gợi ý Người dẫn. Bạn có thể bật lại ở Tôi → Trò chuyện.",
+        "en": "Guide suggestions are off. You can turn them back on in Me → Chat."
+      },
+      "v4": {
+        "vi": "Đã tắt gợi ý Người dẫn và Hội đồng. Bạn có thể bật lại ở Tôi → Trò chuyện.",
+        "en": "Guide and Council suggestions are off. You can turn them back on in Me → Chat."
+      },
+      "reviewState": "PASS (round-5 AI review, conditions in the review file)",
+      "round5Reason": "Panel M9: follows the renamed settings row."
+    },
+    {
+      "id": "GF-16",
+      "vi": "Tin nhắn vừa rồi của bạn đã được điền sẵn. Bạn có thể sửa hoặc gửi khi sẵn sàng.",
+      "en": "Your last message is filled in. Edit it or send it when you are ready.",
+      "where": "Dòng nhỏ trong cuộc trò chuyện mới (lời của Nilaza); người dùng xóa được tin điền sẵn bằng một chạm",
+      "v1": {
+        "vi": "Mình đã điền sẵn tin vừa rồi của bạn. Bạn sửa hoặc gửi khi sẵn sàng.",
+        "en": "I have filled in your last message. Edit it or send it when you are ready."
+      }
+    },
+    {
+      "id": "GF-17",
+      "vi": "Quay lại cuộc trò chuyện trước",
+      "en": "Back to the previous chat",
+      "where": "Liên kết trong cuộc trò chuyện mới",
+      "v1": {
+        "vi": "Quay lại cuộc trước",
+        "en": "Back to the previous chat"
+      }
+    },
+    {
+      "id": "GF-18",
+      "vi": "những mối quan hệ gần gũi",
+      "en": "close relationships",
+      "where": "Chủ đề 1 — NHẠY CẢM: dùng GF-26 thay GF-02",
+      "v1": {
+        "vi": "tình cảm và ranh giới",
+        "en": "love and boundaries"
+      }
+    },
+    {
+      "id": "GF-19",
+      "vi": "những điều trong gia đình",
+      "en": "things within the family",
+      "where": "Chủ đề 2 — NHẠY CẢM: dùng GF-26",
+      "v1": {
+        "vi": "các mối quan hệ gia đình và những lời khó nói",
+        "en": "family relationships and hard conversations"
+      }
+    },
+    {
+      "id": "GF-20",
+      "vi": "lựa chọn sự nghiệp và quyết định lớn",
+      "en": "career choices and big decisions",
+      "where": "Chủ đề 3"
+    },
+    {
+      "id": "GF-21",
+      "vi": "những điều đang làm bạn bận lòng",
+      "en": "the things weighing on your mind",
+      "where": "Chủ đề 4 — NHẠY CẢM: dùng GF-26",
+      "v1": {
+        "vi": "nỗi lo và những suy nghĩ cứ quay vòng",
+        "en": "worries and thoughts that keep circling"
+      }
+    },
+    {
+      "id": "GF-22",
+      "vi": "ước mơ và hành trình hiểu chính mình",
+      "en": "dreams and the journey of getting to know yourself",
+      "where": "Chủ đề 5",
+      "v1": {
+        "vi": "giấc mơ và việc tìm ra mình là ai",
+        "en": "dreams and finding out who you are"
+      },
+      "v2": {
+        "vi": "ước mơ và hành trình hiểu chính mình",
+        "en": "aspirations and getting to know yourself"
+      }
+    },
+    {
+      "id": "GF-23",
+      "vi": "sự thay đổi và những chu kỳ của cuộc sống",
+      "en": "change and the cycles of life",
+      "where": "Chủ đề 6",
+      "v1": {
+        "vi": "thay đổi và những chu kỳ của cuộc sống",
+        "en": "change and the cycles of life"
+      }
+    },
+    {
+      "id": "GF-24",
+      "vi": "những điều ngoài tầm kiểm soát",
+      "en": "the things beyond your control",
+      "where": "Chủ đề 7 — NHẠY CẢM: dùng GF-26",
+      "v1": {
+        "vi": "giữ bình tĩnh trước điều mình không kiểm soát được",
+        "en": "staying calm about what you cannot control"
+      }
+    },
+    {
+      "id": "GF-25",
+      "vi": "sự giản dị và cách sống nhẹ nhàng hơn",
+      "en": "simplicity and living more lightly",
+      "where": "Chủ đề 8",
+      "v1": {
+        "vi": "sống giản dị, bớt cưỡng cầu",
+        "en": "living simply, forcing less"
+      }
+    },
+    {
+      "id": "GF-26",
+      "vi": "Nếu bạn muốn, Người dẫn {tên} cũng có thể đồng hành cùng bạn.",
+      "en": "If you like, the guide {name} can walk with you too.",
+      "where": "Thân chip Người dẫn KHÔNG nêu chủ đề, dùng khi chủ đề nhạy cảm (GF-18, GF-19, GF-21, GF-24) để không hiện chuyện riêng trên màn hình",
+      "v2": {
+        "vi": "Nếu bạn muốn, Người dẫn {tên} cũng có thể đồng hành cùng bạn.",
+        "en": "If you like, the guide {name} can keep you company too."
+      }
+    },
+    {
+      "id": "GF-27",
+      "vi": "Vì sao?",
+      "en": "Why?",
+      "where": "Nút chữ trên chip thay cho biểu tượng ⓘ (vùng chạm ≥ 44 px), mở tờ giải thích (GF-09)",
+      "reviewState": "PASS (round-5 AI review, conditions in the review file)",
+      "round5Reason": "M15: two ⓘ on one screen"
+    },
+    {
+      "id": "GF-28",
+      "vi": "Sẽ dùng tối đa {N} Nil",
+      "en": "Will use up to {N} Nil",
+      "where": "Dòng ngay trên nút «Bắt đầu Hội đồng». {N} lấy từ màn Hội đồng thật (lô ví Nil); nếu Owner quyết đã gồm trong Premium thì thay bằng «Đã gồm trong Premium»",
+      "reviewState": "revised after round-5 review; needs re-check",
+      "round5Reason": "M1: cost visible before pressing",
+      "v5": {
+        "vi": "Dùng khoảng {N} Nil",
+        "en": "Uses about {N} Nil"
+      }
+    },
+    {
+      "id": "GF-29",
+      "vi": "Cùng lúc: các Người dẫn trả lời gần như đồng thời.",
+      "en": "At once: the guides answer at about the same time.",
+      "where": "Dòng giải thích dưới lựa chọn «Cùng lúc» ở màn tạo Hội đồng",
+      "reviewState": "PASS (round-5 AI review, conditions in the review file)",
+      "round5Reason": "M16"
+    },
+    {
+      "id": "GF-30",
+      "vi": "Lần lượt: từng Người dẫn trả lời sau người trước, chậm hơn nhưng dễ đọc.",
+      "en": "One by one: each guide answers after the previous one; slower but easier to read.",
+      "where": "Dòng giải thích dưới lựa chọn «Lần lượt»",
+      "reviewState": "PASS (round-5 AI review, conditions in the review file)",
+      "round5Reason": "M16"
+    },
+    {
+      "id": "GF-31",
+      "vi": "Cuộc trò chuyện này vẫn được giữ nguyên. Cuộc trò chuyện mới dùng Nil giống như mọi cuộc trò chuyện khác.",
+      "en": "This chat stays as it is. The new chat uses Nil the same way any other chat does.",
+      "where": "Dòng trong tờ giải thích, trả lời «có mất cuộc cũ / có tốn Nil không»",
+      "reviewState": "revised after round-5 review; needs re-check",
+      "round5Reason": "M10; the Nil statement must match the wallet lot",
+      "v5": {
+        "vi": "Cuộc trò chuyện này vẫn được giữ. Phòng mới dùng Nil như mọi cuộc trò chuyện.",
+        "en": "This chat is kept. The new chat uses Nil like any other chat."
+      }
+    },
+    {
+      "id": "GF-32",
+      "vi": "Ví dụ do Nilaza viết để minh họa, không phải lời khuyên cho bạn và không phải lời của nhân vật lịch sử.",
+      "en": "An illustration written by Nilaza: not advice for you, and not words of the historical figures.",
+      "where": "Nhãn trên ví dụ ba giọng Hội đồng trong tờ giải thích cho Free",
+      "reviewState": "revised after round-5 review; needs re-check",
+      "round5Reason": "M7",
+      "v5": {
+        "vi": "Ví dụ minh họa, không phải lời khuyên cho bạn.",
+        "en": "An example, not advice for you."
+      }
+    },
+    {
+      "id": "GF-33",
+      "vi": "Giá, kỳ hạn và cách hủy được nêu rõ ở màn hình gói Premium.",
+      "en": "Price, term and how to cancel are shown on the Premium plan screen.",
+      "where": "Dòng trong tờ giải thích Hội đồng cho Free; màn gói phải có đủ ba điều đó",
+      "reviewState": "revised after round-5 review; needs re-check",
+      "round5Reason": "M1/M7",
+      "v5": {
+        "vi": "Giá, kỳ hạn và cách hủy xem ở màn gói.",
+        "en": "Price, term and how to cancel are on the plan screen."
+      }
+    },
+    {
+      "id": "GF-34",
+      "vi": "Muốn tắt các gợi ý này, chạm «Vì sao?».",
+      "en": "To turn these suggestions off, tap 'Why?'.",
+      "where": "Dòng nhỏ một lần, ở lần đầu chip hiện (nhà cung cấp A, mặc định bật)",
+      "reviewState": "revised after round-5 review; needs re-check",
+      "round5Reason": "M8",
+      "v5": {
+        "vi": "Bạn có thể tắt gợi ý ở «Vì sao?».",
+        "en": "You can turn suggestions off under 'Why?'."
+      }
+    },
+    {
+      "id": "GF-35",
+      "vi": "Mang tin nhắn vừa rồi sang",
+      "en": "Bring over my last message",
+      "where": "Nút phụ ở phòng mới TRỐNG khi chuyện nhạy cảm; khách chạm mới điền sẵn",
+      "reviewState": "revised after round-5 review; needs re-check",
+      "round5Reason": "M5",
+      "v5": {
+        "vi": "Mang tin vừa rồi sang",
+        "en": "Bring my last message over"
+      }
+    },
+    {
+      "id": "GF-36",
+      "vi": "Mình đang phân vân giữa hai hướng đi.",
+      "en": "I am torn between two directions.",
+      "where": "Câu hỏi mẫu của ví dụ Hội đồng (nhãn GF-32)",
+      "reviewState": "PASS (round-5 AI review, conditions in the review file)",
+      "round5Reason": "M7 example"
+    },
+    {
+      "id": "GF-37",
+      "vi": "Bạn thử tự hỏi: hướng nào gần hơn với điều bạn coi trọng nhất?",
+      "en": "Ask yourself: which direction is closer to what you value most?",
+      "where": "Bong bóng mẫu 1 (Aristotle) trong ví dụ Hội đồng",
+      "reviewState": "revised after round-5 review; needs re-check",
+      "round5Reason": "M7 example",
+      "v5": {
+        "vi": "Thử hỏi hướng nào gần với điều bạn coi trọng nhất.",
+        "en": "Try asking which direction is closer to what you value most."
+      }
+    },
+    {
+      "id": "GF-38",
+      "vi": "Nếu chưa phải chọn ngay, điều gì đang kéo bạn đi, và điều gì đang giữ bạn lại?",
+      "en": "If there were no need to choose right away, what pulls you onward, and what holds you back?",
+      "where": "Bong bóng mẫu 2 (Lão Tử) trong ví dụ Hội đồng",
+      "reviewState": "revised after round-5 review; needs re-check",
+      "round5Reason": "M7 example",
+      "v5": {
+        "vi": "Có khi chưa cần chọn ngay. Điều gì đang kéo bạn đi, điều gì đang giữ bạn lại?",
+        "en": "Maybe there is no need to choose right away. What pulls you onward, and what holds you back?"
+      }
+    },
+    {
+      "id": "GF-39",
+      "vi": "Bạn cảm thấy thế nào khi hình dung từng hướng?",
+      "en": "How do you feel when you picture each direction?",
+      "where": "Bong bóng mẫu 3 (Người dẫn Thấu cảm) trong ví dụ Hội đồng",
+      "reviewState": "PASS (round-5 AI review, conditions in the review file)",
+      "round5Reason": "M7 example"
+    },
+    {
+      "id": "GF-40",
+      "vi": "Đang tắt. Nilaza không dùng tin nhắn của bạn cho việc này.",
+      "en": "Off. Nilaza does not use your messages for this.",
+      "where": "Dòng phụ hàng cài đặt khi công tắc Tắt (thay GF-14; panel recheck N-3)",
+      "reviewState": "new in round 7; needs re-check"
+    },
+    {
+      "id": "GF-41",
+      "vi": "Hiểu rồi",
+      "en": "Got it",
+      "where": "Nút của tờ thông báo một lần trước lần đọc đầu tiên; cùng cỡ với GF-10 «Tắt gợi ý». Thân tờ = câu dùng chung GF-14 (không có ý «đồng ý»). Với Gemini: đổi thành tờ đồng ý, mặc định tắt",
+      "reviewState": "new in round 7; needs re-check"
+    },
+    {
+      "id": "GF-42",
+      "vi": "Chủ đề khớp: {nhãn}",
+      "en": "Matched topic: {label}",
+      "where": "Tờ «Vì sao?», CHỈ chủ đề không nhạy cảm; {nhãn} là một trong 8 nhãn cố định. Chủ đề nhạy cảm không hiện nhãn",
+      "reviewState": "new in round 7; needs re-check"
+    },
+    {
+      "id": "GF-43",
+      "vi": "Tắt gợi ý",
+      "en": "Turn off suggestions",
+      "where": "Nút ngắn của tờ thông báo một lần (GF-41), cùng cỡ với «Hiểu rồi»; cùng tác dụng GF-10",
+      "reviewState": "new in round 7 (canvas only); needs re-check"
+    },
+    {
+      "id": "GF-44",
+      "vi": "Nhập câu hỏi cho Hội đồng",
+      "en": "Type a question for the Council",
+      "where": "Chữ gợi ý (placeholder) của ô «Câu hỏi cho Hội đồng» khi để rỗng (chủ đề nhạy cảm)",
+      "reviewState": "new in round 7 (canvas only); needs re-check"
+    }
+  ],
+  "round": 7
+}
