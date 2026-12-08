@@ -328,9 +328,9 @@
         "Admin (lô GR3): ngưỡng, bật/tắt, số đo mẫu (board gf-Admin)",
         "Chữ lớn 150% và 200% cho dòng gợi ý và bảng ⓘ (board gf-LargeText)"
       ],
-      "status": "draft",
-      "approvedOn": null,
-      "approvalNote": "Dựng ngày 08/12/2026 (canvas 1796716025-d6e8 (vòng 9, sau 12 câu trả lời của Owner 08/12), bảy board gf-*) theo yêu cầu Owner ngày 07/12/2026; đã qua đánh giá nội dung 3 vòng và nhóm khách hàng giả định; chờ Owner xem trên canvas và trả lời 12 câu hỏi trong tài liệu thiết kế. Chưa có mã.",
+      "status": "owner-approved",
+      "approvedOn": "2026-12-08",
+      "approvalNote": "Owner 08/12/2026, trả lời 12 câu hỏi rồi viết trong phiên điều phối: \"Duyệt triển khai lô GR1 và deploy Edge Function.\" Sau đó Owner trả lời trực tiếp (hộp hỏi) đồng ý cho ghi bản vẽ canvas vòng 9 (1796716025-d6e8) là đã duyệt để phiên GR1 được viết mã app. Duyệt này chưa gồm chạy SQL, merge hay push main. Chữ GF-43..53 và các câu viết thường chưa qua rà nội dung; nhóm khách hàng chưa chạy lại sau ba quyết định đổi hành vi. Ghi chú dựng: Dựng ngày 08/12/2026 (canvas 1796716025-d6e8 (vòng 9, sau 12 câu trả lời của Owner 08/12), bảy board gf-*) theo yêu cầu Owner ngày 07/12/2026; đã qua đánh giá nội dung 3 vòng và nhóm khách hàng giả định; chờ Owner xem trên canvas và trả lời 12 câu hỏi trong tài liệu thiết kế. Chưa có mã.",
       "featurePlans": [
         "docs/feature-plans/guide-recommender-design-2026-12-08.json"
       ]
