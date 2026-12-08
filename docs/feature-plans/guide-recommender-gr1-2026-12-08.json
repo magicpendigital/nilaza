@@ -48,7 +48,8 @@
     "apps/mobile/src/features/guideFit/GuideFitSettingRow.tsx",
     "apps/mobile/src/types.ts",
     "scripts/gen-guide-fit-copy.mjs",
-    "docs/design/guide-recommender/copy-drafts.json"
+    "docs/design/guide-recommender/copy-drafts.json",
+    "apps/admin/workflow-catalog.js"
   ],
   "untouchedSurfaces": [
     "apps/admin/*, packages/* (not in this record)",
@@ -189,9 +190,10 @@
       "PLAN.md",
       "docs/customer-reviews/guide-recommender-2026-12-08.md",
       "docs/design/SCREEN_CONTRACTS.json",
-      "docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
+      "docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json",
+      "apps/admin/workflow-catalog.js"
     ],
-    "note": "Server files created or edited in worktree optimistic-rubin-ff3fab on branch claude/optimistic-rubin-ff3fab. Honest note: the first files were drafted before this record was written; no other surface was touched."
+    "note": "Server files created or edited in worktree optimistic-rubin-ff3fab on branch claude/optimistic-rubin-ff3fab. Honest note: the first files were drafted before this record was written; no other surface was touched. Admin workflow catalog: only the two source digests (App.tsx, ai-persona-chat/index.ts) were refreshed after GR1 so admin:check passes; no graph or copy change."
   },
   "validationCommands": [
     "npx --yes deno@2 test --allow-read --allow-env --allow-net supabase/functions/ai-persona-chat supabase/functions/_shared/guide-fit_test.ts supabase/functions/_shared/guide-fit-summary_test.ts",
