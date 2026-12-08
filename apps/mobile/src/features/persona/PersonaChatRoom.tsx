@@ -8,6 +8,10 @@ import { alpha, layout, radius, spacing, typography, type Palette } from "../../
 import { useTheme, useThemedStyles } from "../../themeContext";
 import { CrisisSupportCard } from "../safety/CrisisSupportCard";
 import { ChatHandoffContext, Language } from "../../types";
+import { GuideFitCarryLine, GuideFitCarryRow } from "../guideFit/GuideFitCarry";
+import { GuideFitChip } from "../guideFit/GuideFitChip";
+import { GuideFitNoticeSheet, GuideFitSummarySheet, GuideFitWhySheet } from "../guideFit/GuideFitSheets";
+import type { GuideFitRoomProps } from "../guideFit/roomProps";
 import { DEEP_KNOWLEDGE_TIER, deepenPrompt, type PersonaStreamingReply } from "./personaStream";
 
 export type PersonaChatMessage = {
@@ -32,6 +36,8 @@ export type PersonaChatRoomProps = {
   chatGenerating: boolean;
   copy: PersonaChatCopy;
   handoffContext?: ChatHandoffContext;
+  /** GR1: guide suggestion chip, one-time notice and carry-over row. Absent = the room is unchanged. */
+  guideFit?: GuideFitRoomProps;
   input: string;
   language: Language;
   messages: PersonaChatMessage[];
@@ -76,6 +82,7 @@ export function PersonaChatRoom({
   chatGenerating,
   copy,
   handoffContext,
+  guideFit,
   input,
   language,
   messages,
@@ -110,6 +117,8 @@ export function PersonaChatRoom({
   const draggingRef = useRef(false);
   const flingRef = useRef(false);
   const [showJumpToLatest, setShowJumpToLatest] = useState(false);
+  const [guideFitWhyOpen, setGuideFitWhyOpen] = useState(false);
+  const [guideFitSummaryOpen, setGuideFitSummaryOpen] = useState(false);
   const setFollowing = (following: boolean) => {
     followRef.current = following;
     if (following) setShowJumpToLatest(false);
@@ -243,6 +252,9 @@ export function PersonaChatRoom({
                 <Text style={styles.jumpText}>{language === "vi" ? "Xem phần mới nhất" : "Show newest"}</Text>
               </Pressable>
             ) : null}
+            {guideFit?.carry?.showRow ? (
+              <GuideFitCarryRow language={language} ticked={guideFit.carry.ticked} onToggle={guideFit.carry.onToggle} onBack={guideFit.carry.onBack} />
+            ) : null}
             {showThreadReplies ? <QuickReplyRail wrap prompts={quickReplies.slice(0, 2)} onSelect={(prompt) => onSend(prompt.label)} /> : null}
             <ChatComposer
               sendLabel={language === "vi" ? "Gửi" : "Send"}
@@ -262,7 +274,11 @@ export function PersonaChatRoom({
           detailLabel={language === "vi" ? "Chi tiết" : "Details"}
         />
 
-        {handoffContext ? (
+        {guideFit?.carry?.summaryText ? (
+          <GuideFitCarryLine language={language} onView={() => setGuideFitSummaryOpen(true)} onRemove={guideFit.carry.onRemoveSummary} />
+        ) : null}
+
+        {handoffContext && handoffContext.sourceType !== "previous_chat" ? (
           <View style={styles.handoffPanel}>
             <Ionicons
               name={handoffContext.sourceType === "tarot_reading" || handoffContext.sourceType === "tarot_card" ? "sparkles-outline" : handoffContext.sourceType === "oracle_reflection" ? "diamond-outline" : handoffContext.sourceType === "book_quote" ? "book-outline" : "planet-outline"}
@@ -278,7 +294,7 @@ export function PersonaChatRoom({
                   daily_zodiac_pulse: language === "vi" ? "Đang tiếp nối lời nhắn theo cung hôm nay" : "Continuing today's sign message",
                   oracle_reflection: language === "vi" ? "Đang tiếp nối từ Oracle" : "Continuing from Oracle",
                   book_quote: language === "vi" ? "Đang tiếp nối từ lời người xưa" : "Continuing from the words of the ancients"
-                }[handoffContext.sourceType]}
+                }[handoffContext.sourceType as Exclude<ChatHandoffContext["sourceType"], "previous_chat">]}
               </Text>
               <Text style={styles.handoffBody}>{handoffContext.safeSummary}</Text>
             </View>
@@ -330,6 +346,20 @@ export function PersonaChatRoom({
           </ChatMessageBubble>
           </View>
           {message.role === "guide" && message.uiMetadata?.safety === "crisis" ? <CrisisSupportCard language={language} /> : null}
+          {guideFit?.chip && guideFit.chip.afterMessageId === message.id && message === lastMessage && !chatGenerating && !streamingReply && !input.trim() ? (
+            <GuideFitChip
+              language={language}
+              variant={guideFit.chip.variant}
+              topicLabel={guideFit.chip.topicLabel}
+              guideName={guideFit.chip.guideName}
+              guideLine={guideFit.chip.guideLine}
+              avatar={guideFit.chip.avatar}
+              showHint={guideFit.chip.showHint}
+              onOpen={guideFit.chip.onOpen}
+              onStay={guideFit.chip.onStay}
+              onWhy={() => setGuideFitWhyOpen(true)}
+            />
+          ) : null}
           </Fragment>
         ))}
 
@@ -379,6 +409,34 @@ export function PersonaChatRoom({
           </View>
         ) : null}
       </ChatSurface>
+      {guideFit?.notice ? (
+        <GuideFitNoticeSheet
+          visible
+          language={language}
+          onGotIt={guideFit.notice.onGotIt}
+          onTurnOff={guideFit.notice.onTurnOff}
+          onDismiss={guideFit.notice.onDismiss}
+          onOpenData={guideFit.notice.onOpenData}
+        />
+      ) : null}
+      {guideFit?.chip ? (
+        <GuideFitWhySheet
+          visible={guideFitWhyOpen}
+          language={language}
+          topicLabel={guideFit.chip.variant === "topic" ? guideFit.chip.topicLabel : undefined}
+          onClose={() => setGuideFitWhyOpen(false)}
+          onTurnOff={() => { setGuideFitWhyOpen(false); guideFit.chip?.onTurnOff(); }}
+        />
+      ) : null}
+      {guideFit?.carry?.summaryText ? (
+        <GuideFitSummarySheet
+          visible={guideFitSummaryOpen}
+          language={language}
+          summary={guideFit.carry.summaryText}
+          onRemove={() => { setGuideFitSummaryOpen(false); guideFit.carry?.onRemoveSummary(); }}
+          onClose={() => setGuideFitSummaryOpen(false)}
+        />
+      ) : null}
     </KeyboardAvoidingView>
   );
 }

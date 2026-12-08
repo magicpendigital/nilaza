@@ -160,7 +160,7 @@ import { JournalHome } from "./src/features/journal/JournalHome";
 import { savedReadingCards } from "./src/features/journal/savedReading";
 import { cardInline, cardSubtitle, cardTitle } from "./src/features/tarot/cardName";
 import { composeLocalReading, composeFreeBlocks, deepReadingHook } from "./src/features/tarot/localReading";
-import { requestNumerologyMessage, requestNumerologyReport, requestTarotNote, requestTarotReaderSuggestion, sendProductEvent, type ProductEventName } from "./src/backendClient";
+import { requestHandoffSummary, requestNumerologyMessage, requestNumerologyReport, requestTarotNote, requestTarotReaderSuggestion, sendProductEvent, type ProductEventName } from "./src/backendClient";
 import { ReaderSuggestPanel, useReaderSuggestion, type ReaderOption, type ReaderSuggestReading } from "./src/features/tarot/ReaderSuggestPanel";
 import { markReaderMismatchShown, ReaderMismatchSheet, readerMismatchAlreadyShown } from "./src/features/tarot/ReaderMismatchSheet";
 import { TarotFreeNote, useTarotFreeNote } from "./src/features/tarot/TarotFreeNote";
@@ -228,6 +228,10 @@ import { applyDailyReminder, dailyReminderKey, defaultDailyReminder, normalizeDa
 import appConfig from "./app.json";
 import { normalizeOracleText, oracleIntent, oracleSafetyReply, oracleSafetySignal } from "../../packages/ai-contracts/oracle-safety.mjs";
 import { PersonaChatRoom, buildPersonaHistory, createThrottledText, type PersonaStreamingReply } from "./src/features/persona";
+import {
+  carryContextForSend, carryOverPrefill, guideFitCandidates, guideFitChipGate, guideFitRequestFor, guideFitText, parseGuideFit, useGuideFitStore,
+  type CarryMessage, type CarryState, type ChipDecision, type EnergyState, type GuideFitRoomProps
+} from "./src/features/guideFit";
 import { createEmailAuthState, displayNameFromEmail } from "./src/auth/localAuth";
 import { loadDeviceLanguagePreference, saveDeviceLanguagePreference } from "./src/languagePreference";
 import { emailLocaleFor, resendSupabaseSignupConfirmation, resetSupabasePasswordForEmail, signInWithSupabaseEmail, signUpWithSupabaseEmail, updateSupabaseUserLocale } from "./src/auth/supabaseAuth";
@@ -5238,6 +5242,14 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       setDeletingLocalData("failed");
     });
   };
+  // GR1 (2026-12-08): guide suggestions. The store holds the switch, frequency and refusals on this device; the rest is
+  // in-memory only, so leaving the app and coming back never shows the same chip again.
+  const guideFitStore = useGuideFitStore({ ready: localHydrated, loadJson, saveJson });
+  // Stand-in for the Nil wallet (not on main): a limit or paused answer means "out"; the real balance is unknown.
+  const [guideFitEnergy, setGuideFitEnergy] = useState<EnergyState>("ok");
+  const [guideFitOffer, setGuideFitOffer] = useState<{ messageId: string; personaId: string; targetId: string; decision: Extract<ChipDecision, { show: true }>; showHint: boolean } | null>(null);
+  const [guideFitCarry, setGuideFitCarry] = useState<CarryState | null>(null);
+  const [guideFitNoticeDeferred, setGuideFitNoticeDeferred] = useState(false);
   const startPersonaSession = (personaId = selectedPersonaId) => {
     setActivePersonaSessionIds((current) => ({
       ...current,
@@ -5249,6 +5261,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     startPersonaSession(selectedPersonaId);
     setChatInput("");
     setChatHandoffContext(undefined);
+    setGuideFitCarry(null);
+    setGuideFitOffer(null);
     // An interrupted partial reply belongs to the old thread; a reply still streaming finishes normally.
     setPersonaStreamingReply((current) => (current?.status === "interrupted" ? null : current));
     recordEvent("persona_chat_reset", { personaId: selectedPersonaId });
@@ -5262,6 +5276,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     }));
     setChatInput("");
     setChatHandoffContext(undefined);
+    setGuideFitCarry(null);
+    setGuideFitOffer(null);
     setPersonaStreamingReply((current) => (current?.status === "interrupted" ? null : current));
     recordEvent("persona_chat_resumed", { personaId: selectedPersonaId });
   };
@@ -5278,6 +5294,25 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     const clientRequestId = nowId();
     // 8 x 800 as before; 12 x 2,500 after a knowledge-tier reply (persona chat streaming contract section 1).
     const sanitizedHistory = buildPersonaHistory(currentMessages);
+    // GR1: ask for a guide suggestion only when every app-side gate says yes; with the switch off nothing extra is sent.
+    setGuideFitOffer(null);
+    const lastInRoom = currentMessages[currentMessages.length - 1];
+    const resendsLast = retry && lastInRoom?.role === "user" && lastInRoom.text === text;
+    const userTurnsInChat = currentMessages.filter((message) => message.role === "user").length + (resendsLast ? 0 : 1);
+    const guideFitPersonas = guideFitCandidates(personas, selectedPersonaId, (persona) => canViewContentTier(persona.accessTier, displayedTier));
+    const chipAlreadyInChat = currentMessages.some((message) => message.uiMetadata?.guideFitShown === true);
+    const safetyAlreadyInChat = currentMessages.some((message) => Boolean(message.uiMetadata?.safety)) || Boolean(oracleSafetySignal(text));
+    const guideFitRequest = guideFitRequestFor({
+      store: guideFitStore.storeRef.current,
+      now: new Date(),
+      backendAvailable: Boolean(nilazaBackendBaseUrl) && authState.status === "signed_in",
+      ownerPreview: false,
+      userTurns: userTurnsInChat,
+      chipShownInChat: chipAlreadyInChat,
+      safetyInChat: safetyAlreadyInChat,
+      energy: guideFitEnergy,
+      candidateSlugs: guideFitPersonas.map((persona) => persona.slug)
+    });
     setChatGenerating(true);
     setChatError("");
     // A new turn replaces any interrupted partial reply still on screen.
@@ -5335,8 +5370,10 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
               goals: profile.goals,
               tone: profile.tone,
               ...(profile.nickname?.trim() ? { nickname: profile.nickname.trim().slice(0, 40) } : {}),
-              handoffContext: chatHandoffContext
-            }
+              // A summary carried from the chip's old chat travels like any other handoff, only while the row stays ticked.
+              handoffContext: chatHandoffContext ?? carryContextForSend(guideFitCarry, selectedPersonaId, language)
+            },
+            ...guideFitRequest.fields
           },
           () => {
             // Offline, the same safety policy answers on the device.
@@ -5358,6 +5395,25 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         streamedText.cancel();
         setPersonaStreamingReply(null);
         const replyTier = reply.modelTier?.key ?? streamTier;
+        setGuideFitEnergy("ok");
+        // GR1: a safety answer or the server's quiet code silences suggestions for this account for 24 hours.
+        const fit = guideFitRequest.gate.ok ? parseGuideFit(reply.guide_fit) : null;
+        if (reply.safety || fit?.quiet) guideFitStore.quiet();
+        const guideFitTarget = guideFitPersonas.find((persona) => persona.slug === fit?.target);
+        const guideFitDecision = guideFitRequest.gate.ok
+          ? guideFitChipGate({
+            fit,
+            target: guideFitTarget,
+            store: guideFitStore.storeRef.current,
+            now: new Date(),
+            userTurns: userTurnsInChat,
+            chipShownInChat: chipAlreadyInChat,
+            safetyInChat: safetyAlreadyInChat || Boolean(reply.safety),
+            energy: "ok",
+            replyWasFallback: reply.moderationStatus !== "passed"
+          })
+          : null;
+        if (guideFitDecision) recordEvent("guide_fit_checked", { shown: guideFitDecision.show, reason: guideFitDecision.show ? "shown" : guideFitDecision.code });
         const guideMessage: ChatMessage = {
           id: nowId(),
           personaId: selectedPersonaId,
@@ -5373,6 +5429,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             ...(reply.safety === "crisis" ? { safety: "crisis" } : {}),
             // Shows "Đào sâu" under a knowledge-tier reply and widens the memory sent next time.
             ...(replyTier ? { modelTier: replyTier } : {}),
+            // One chip per chat: this flag is what the next turn reads (it survives the session id changing).
+            ...(guideFitDecision?.show ? { guideFitShown: true } : {}),
             ...(chatHandoffContext
               ? {
                 handoffSourceType: chatHandoffContext.sourceType,
@@ -5382,6 +5440,17 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
           }
         };
         setMessages((current) => [...current, guideMessage]);
+        if (guideFitDecision?.show && guideFitTarget) {
+          setGuideFitOffer({
+            messageId: guideMessage.id,
+            personaId: streamPersonaId,
+            targetId: guideFitTarget.id,
+            decision: guideFitDecision,
+            showHint: !guideFitStore.storeRef.current.hintSeen
+          });
+          guideFitStore.chipShown();
+          if (!guideFitStore.storeRef.current.hintSeen) guideFitStore.acknowledgeHint();
+        }
         // The streak counts only once a reply has arrived (analysis CH-11).
         completeDailyRitual("persona_chat");
         if (reply.remoteSessionId && reply.remoteSessionId !== activePersonaSessionId) {
@@ -5423,6 +5492,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
           return;
         }
         setPersonaStreamingReply(null);
+        // GR1 stand-in for the Nil wallet: after a limit or a pause no suggestion is asked for until a reply succeeds.
+        if (error instanceof BackendLimitError) setGuideFitEnergy("out");
         // A guide paused from Admin is shown as resting, not as a failed answer. Limits and pauses offer no
         // Retry; a lost connection or a busy AI says so instead of showing a canned reply (device test 11/11).
         const unavailableReason = error instanceof BackendUnavailableError ? error.reason : undefined;
@@ -5452,6 +5523,119 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       }
     }, 650);
   };
+
+  // GR1 (2026-12-08): the chip's buttons, the switch and the carry-over row. Each answer is stored as a code on this device.
+  const turnOffGuideFit = () => {
+    guideFitStore.setEnabled(false);
+    guideFitStore.acknowledgeNotice();
+    setGuideFitOffer(null);
+    setGuideFitCarry((current) => (current ? { ...current, summary: null } : current));
+    recordEvent("guide_fit_switch", { enabled: false });
+    showToast(guideFitText("GF-15", language));
+  };
+  const changeGuideFitSwitch = (enabled: boolean) => {
+    guideFitStore.setEnabled(enabled);
+    if (!enabled) setGuideFitOffer(null);
+    recordEvent("guide_fit_switch", { enabled });
+  };
+  const stayWithGuideFit = () => {
+    if (!guideFitOffer) return;
+    const target = personasById[guideFitOffer.targetId];
+    if (target) guideFitStore.stay(target.slug, guideFitOffer.decision.topicKey);
+    setGuideFitOffer(null);
+    recordEvent("guide_fit_stay", { variant: guideFitOffer.decision.variant });
+  };
+  const openGuideFitChat = () => {
+    if (!guideFitOffer) return;
+    const target = personasById[guideFitOffer.targetId];
+    if (!target) { setGuideFitOffer(null); return; }
+    const snapshot: CarryMessage[] = currentMessages.slice(-8).map((message) => ({ role: message.role === "user" ? "user" : "guide", text: message.text }));
+    const userTurns = snapshot.filter((message) => message.role === "user").length;
+    const previous = { personaId: selectedPersonaId, sessionId: activePersonaSessionId };
+    const fromName = localizedText(selectedPersona.name, language);
+    const prefill = carryOverPrefill(snapshot);
+    guideFitStore.opened();
+    setGuideFitOffer(null);
+    // The old chat is left exactly as it was; the new guide gets a fresh session of its own.
+    startPersonaSession(target.id);
+    setSelectedPersonaId(target.id);
+    setChatHandoffContext(undefined);
+    setChatInput(prefill);
+    setGuideFitCarry({
+      fromPersonaId: previous.personaId, fromSessionId: previous.sessionId, fromName, toPersonaId: target.id,
+      ticked: true, summary: null, summaryRemoved: false, messages: snapshot, prefill
+    });
+    recordEvent("guide_fit_opened", { variant: guideFitOffer.decision.variant, carry: userTurns >= 2 });
+    // The summary is made in the background: the room opens at once, and the last three messages stand in until it arrives.
+    if (userTurns >= 2 && nilazaBackendBaseUrl) {
+      void requestHandoffSummary({ language, persona: selectedPersona, sanitizedHistory: buildPersonaHistory(currentMessages) }, backendOptions).then((summary) => {
+        if (!summary) return;
+        setGuideFitCarry((current) => (current && current.fromSessionId === previous.sessionId && current.toPersonaId === target.id ? { ...current, summary } : current));
+      });
+    }
+  };
+  const toggleGuideFitCarry = (ticked: boolean) => {
+    if (!guideFitCarry) return;
+    setGuideFitCarry({ ...guideFitCarry, ticked });
+    // Unticked = a clean room: the filled-in message goes too, unless the person already changed it.
+    if (!ticked && chatInput === guideFitCarry.prefill) setChatInput("");
+    if (ticked && !chatInput.trim()) setChatInput(guideFitCarry.prefill);
+    recordEvent("guide_fit_carry", { ticked });
+  };
+  const backToPreviousChat = () => {
+    if (!guideFitCarry) return;
+    setSelectedPersonaId(guideFitCarry.fromPersonaId);
+    setChatInput("");
+    setGuideFitCarry(null);
+    recordEvent("guide_fit_back", {});
+  };
+
+  // What the chat room needs to draw the suggestion. Undefined parts mean the room looks exactly as before.
+  const guideFitSignedIn = Boolean(nilazaBackendBaseUrl) && authState.status === "signed_in";
+  const guideFitOfferTarget = guideFitOffer ? personasById[guideFitOffer.targetId] : undefined;
+  const guideFitCarryActive = guideFitCarry && guideFitCarry.toPersonaId === selectedPersonaId ? guideFitCarry : null;
+  const guideFitRoom: GuideFitRoomProps | undefined = guideFitSignedIn
+    ? {
+        notice: guideFitStore.loaded && guideFitStore.store.enabled && !guideFitStore.store.noticeSeen && !guideFitNoticeDeferred
+          ? {
+              onGotIt: guideFitStore.acknowledgeNotice,
+              onTurnOff: turnOffGuideFit,
+              onDismiss: () => setGuideFitNoticeDeferred(true),
+              onOpenData: () => { void Linking.openURL(nilazaLegalUrlFor("terms", language)).catch(() => undefined); }
+            }
+          : undefined,
+        chip: guideFitOffer && guideFitOfferTarget && guideFitOffer.personaId === selectedPersonaId
+          ? {
+              afterMessageId: guideFitOffer.messageId,
+              variant: guideFitOffer.decision.variant,
+              topicLabel: guideFitOffer.decision.topicLabelId ? guideFitText(guideFitOffer.decision.topicLabelId, language) : undefined,
+              guideName: localizedText(guideFitOfferTarget.name, language),
+              guideLine: localizedText(guideFitOfferTarget.shortDescription, language),
+              avatar: getPersonaThumbnail(guideFitOfferTarget),
+              showHint: guideFitOffer.showHint,
+              onOpen: openGuideFitChat,
+              onStay: stayWithGuideFit,
+              onTurnOff: turnOffGuideFit
+            }
+          : undefined,
+        carry: guideFitCarryActive
+          ? {
+              showRow: currentMessages.length === 0,
+              ticked: guideFitCarryActive.ticked,
+              onToggle: toggleGuideFitCarry,
+              onBack: backToPreviousChat,
+              summaryText: carryContextForSend(guideFitCarryActive, selectedPersonaId, language)?.safeSummary,
+              onRemoveSummary: () => setGuideFitCarry({ ...guideFitCarryActive, summaryRemoved: true })
+            }
+          : undefined
+      }
+    : undefined;
+
+  // A carry belongs to the room it opened; leaving that guide drops it (nothing is kept for later).
+  useEffect(() => {
+    if (guideFitCarry && guideFitCarry.toPersonaId !== selectedPersonaId) setGuideFitCarry(null);
+    if (guideFitOffer && guideFitOffer.personaId !== selectedPersonaId) setGuideFitOffer(null);
+  }, [selectedPersonaId]);
 
   const retryChat = () => {
     if (!lastChatPrompt || chatGenerating) return;
@@ -5961,6 +6145,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         : { ...councilRoomProps, onReportTurn: (turnId: string) => setFeedbackTarget({ feature: "ai_council", localAnswerId: turnId, sectionIds: [], language: language === "vi" ? "vi" : "en" }) }}
       favoritePersonaIds={favoritePersonaIds}
       handoffContext={chatHandoffContext}
+      guideFit={guideFitRoom}
       backendOptions={backendOptions}
       mode={chatMode}
       currentMessages={currentMessages}
@@ -6488,6 +6673,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 onMarkBirthTimeUnknown={markBirthTimeUnknown}
                 onMarkNotificationRead={markNotificationRead}
                 onSignOut={signOutLocally}
+                guideFit={guideFitSignedIn ? { enabled: guideFitStore.store.enabled, onToggle: changeGuideFitSwitch, onOpenData: () => { void Linking.openURL(nilazaLegalUrlFor("terms", language)).catch(() => undefined); } } : undefined}
                 onToggleNotificationPreference={updateNotificationPreference}
               />
             )}
@@ -7154,6 +7340,7 @@ function ChatScreen({
   councilRoomProps,
   favoritePersonaIds,
   handoffContext,
+  guideFit,
   mode,
   currentMessages,
   activePersonaSessionId,
@@ -7191,6 +7378,7 @@ function ChatScreen({
   councilRoomProps: Omit<AiCouncilRoomProps, "onBack" | "onOpenGuideChat">;
   favoritePersonaIds: string[];
   handoffContext?: ChatHandoffContext;
+  guideFit?: GuideFitRoomProps;
   mode: ChatMode;
   currentMessages: ChatMessage[];
   activePersonaSessionId: string;
@@ -7554,6 +7742,7 @@ function ChatScreen({
         save: c.save
       }}
       handoffContext={handoffContext}
+      guideFit={guideFit}
       input={chatInput}
       language={language}
       messages={currentMessages}
@@ -9222,6 +9411,7 @@ function ProfileScreen({
   onMarkBirthTimeUnknown,
   onMarkNotificationRead,
   onSignOut,
+  guideFit,
   onToggleNotificationPreference,
   initialSection,
   premium,
@@ -9269,6 +9459,7 @@ function ProfileScreen({
   onMarkBirthTimeUnknown: () => void;
   onMarkNotificationRead: (id: string) => void;
   onSignOut: () => void;
+  guideFit?: { enabled: boolean; onToggle: (enabled: boolean) => void; onOpenData: () => void };
   onToggleNotificationPreference: (channel: NotificationPreference["channel"], type: NotificationType, enabled: boolean) => void;
   signLabel?: string;
   memberSince?: string;
@@ -9444,6 +9635,7 @@ function ProfileScreen({
           onHelp={() => { void Linking.openURL(nilazaHelpUrlFor(language)).catch(() => undefined); }}
           onLegal={() => { void Linking.openURL(nilazaLegalUrlFor("terms", language)).catch(() => undefined); }}
           onSignOut={onSignOut}
+          guideFit={guideFit}
           onAdmin={isAdmin ? onAdmin : undefined}
           onDeleteAccount={accountDeleteLive ? () => setProfileSection("deleteAccount") : undefined}
           version={appConfig.expo.version}

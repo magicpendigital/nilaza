@@ -12,8 +12,8 @@
     },
     {
       "id": "GF-02",
-      "vi": "Có vẻ chuyện bạn vừa kể chạm đến {chủ đề}. Nếu bạn muốn, Người dẫn {tên} có thể đồng hành cùng bạn ở khía cạnh này.",
-      "en": "It seems that what you just shared touches on {topic}. If you like, the guide {name} can walk with you through this.",
+      "vi": "Có vẻ chuyện bạn vừa kể chạm đến {chủ đề}. Nếu bạn muốn, người dẫn {tên} có thể đồng hành cùng bạn ở khía cạnh này.",
+      "en": "It seems what you just shared touches on {topic}. If you like, another guide, {name}, can walk with you on this.",
       "where": "Thân chip Người dẫn khi chủ đề KHÔNG nhạy cảm; {chủ đề} lấy từ GF-18…GF-25",
       "v1": {
         "vi": "Chuyện bạn vừa kể gần với {chủ đề}. {Người dẫn đích} có thể đồng hành sát hơn.",
@@ -22,7 +22,8 @@
       "v2": {
         "vi": "Có vẻ chuyện bạn vừa kể chạm đến {chủ đề}. Nếu bạn muốn, Người dẫn {tên} có thể đồng hành ở góc này.",
         "en": "It seems what you just shared touches on {topic}. If you like, the guide {name} can walk with you from this angle."
-      }
+      },
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-03",
@@ -87,8 +88,8 @@
     },
     {
       "id": "GF-09",
-      "vi": "Nilaza dùng AI đọc {N} tin nhắn gần nhất của bạn, chỉ để chọn gợi ý, biết khi nào nên im lặng và đánh giá mức căng thẳng, độ nhạy cảm của chủ đề. Khi bạn tắt gợi ý, Nilaza không dùng tin nhắn của bạn cho việc này. Đây chỉ là gợi ý, bạn không cần làm theo. Cách xử lý dữ liệu được nêu trong Điều khoản & Quyền riêng tư (mục Tôi).",
-      "en": "Nilaza uses AI to read your latest {N} messages, only to choose suggestions, to know when to stay quiet, and to assess how stressful or sensitive the topic is. When you turn suggestions off, Nilaza does not use your messages for this. This is only a suggestion, and you do not have to follow it. How your data is handled is described in Terms & Privacy (under Me).",
+      "vi": "Nilaza dùng AI đọc {N} tin nhắn gần nhất của bạn, chỉ để chọn gợi ý và nhận biết khi điều bạn kể có vẻ nặng nề hoặc riêng tư; lúc đó Nilaza cố gắng im lặng. Đây không phải là đánh giá sức khỏe tâm lý. Khi bạn tắt gợi ý, Nilaza không đọc tin nhắn của bạn cho việc này. Mỗi gợi ý chỉ để bạn tham khảo, bạn không cần làm theo. Cách xử lý dữ liệu được nêu trong Điều khoản & Quyền riêng tư (mục Tôi).",
+      "en": "Nilaza uses AI to read your last {N} messages, only to choose suggestions and to notice when what you share sounds heavy or private; it then tries to stay quiet. This is not a mental-health assessment. When you turn suggestions off, Nilaza does not read your messages for this. Each suggestion is only an offer, and you do not have to follow it. How your data is handled is described in Terms & Privacy (under Me).",
       "where": "Tờ «Vì sao?». Câu dùng chung với GF-14; {N} phải là số thật; liên kết phải trỏ đến trang thật trước khi phát hành",
       "v1": {
         "vi": "Nilaza đọc tin nhắn gần nhất của bạn để xem có Người dẫn nào hợp hơn với chủ đề này. Đây chỉ là gợi ý do AI tạo; bạn không cần làm theo. Nội dung tin nhắn không được lưu thêm vì việc này.",
@@ -106,7 +107,7 @@
         "vi": "Nilaza dùng AI để đọc vài tin nhắn gần nhất của bạn, xem có Người dẫn nào khác phù hợp với chủ đề này không. Đây chỉ là gợi ý, bạn không cần làm theo. Cách xử lý dữ liệu được nêu trong Điều khoản & Quyền riêng tư (mục Tôi).",
         "en": "Nilaza uses AI to read a few of your latest messages to see whether another guide may suit this topic. This is only a suggestion, and you do not have to follow it. How your data is handled is described in Terms & Privacy (under Me)."
       },
-      "reviewState": "revised in round 7 (stress/sensitivity purpose added, same sentence as GF-14); needs re-check",
+      "reviewState": "AI-reviewed 08/12 (language + safety rounds 1-2; round-2 fixes applied, not re-read) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json",
       "round5Reason": "Panel M2: say how many messages, what for, and what turning off does. {N} is filled only after the server is verified; the 'does not use' sentence must be true in code (app sends no request when the switch is off).",
       "v5": {
         "vi": "Nilaza dùng AI để đọc {N} tin nhắn gần nhất của bạn, chỉ để chọn gợi ý và biết khi nào nên im lặng. Đây chỉ là gợi ý, bạn không cần làm theo. Khi bạn tắt gợi ý, Nilaza không dùng tin nhắn của bạn cho việc này. Cách xử lý dữ liệu được nêu trong Điều khoản & Quyền riêng tư (mục Tôi).",
@@ -162,14 +163,14 @@
     },
     {
       "id": "GF-14",
-      "vi": "Nilaza dùng AI đọc {N} tin nhắn gần nhất của bạn, chỉ để chọn gợi ý, biết khi nào nên im lặng và đánh giá mức căng thẳng, độ nhạy cảm của chủ đề. Khi bạn tắt gợi ý, Nilaza không dùng tin nhắn của bạn cho việc này. Xem cách xử lý dữ liệu.",
-      "en": "Nilaza uses AI to read your latest {N} messages, only to choose suggestions, to know when to stay quiet, and to assess how stressful or sensitive the topic is. When you turn suggestions off, Nilaza does not use your messages for this. See how data is handled.",
+      "vi": "Nilaza dùng AI đọc {N} tin nhắn gần nhất của bạn, chỉ để chọn gợi ý và nhận biết khi điều bạn kể có vẻ nặng nề hoặc riêng tư; lúc đó Nilaza cố gắng im lặng. Khi bạn tắt gợi ý, Nilaza không đọc tin nhắn của bạn cho việc này. Xem cách xử lý dữ liệu.",
+      "en": "Nilaza uses AI to read your last {N} messages, only to choose suggestions and to notice when what you share sounds heavy or private; it then tries to stay quiet. When you turn suggestions off, Nilaza does not read your messages for this. See how data is handled.",
       "where": "Dòng phụ hàng cài đặt",
       "v4": {
         "vi": "Nilaza đôi khi gợi ý một Người dẫn hoặc Hội đồng hợp với chủ đề bạn đang kể.",
         "en": "Nilaza may occasionally suggest a guide or a Council that fits what you are talking about."
       },
-      "reviewState": "revised in round 7 (one shared disclosure sentence); needs re-check",
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json",
       "round5Reason": "Panel M2: the switch description must mention reading messages and link to the explanation.",
       "v5": {
         "vi": "Nilaza dùng AI đọc {N} tin nhắn gần nhất của bạn để đôi khi gợi ý một Người dẫn hoặc Hội đồng hợp với chủ đề bạn đang kể. Xem cách xử lý dữ liệu.",
@@ -298,13 +299,14 @@
     },
     {
       "id": "GF-26",
-      "vi": "Nếu bạn muốn, Người dẫn {tên} cũng có thể đồng hành cùng bạn.",
-      "en": "If you like, the guide {name} can walk with you too.",
+      "vi": "Nếu bạn muốn, người dẫn {tên} cũng có thể đồng hành cùng bạn.",
+      "en": "If you like, another guide, {name}, can walk with you too.",
       "where": "Thân chip Người dẫn KHÔNG nêu chủ đề, dùng khi chủ đề nhạy cảm (GF-18, GF-19, GF-21, GF-24) để không hiện chuyện riêng trên màn hình",
       "v2": {
         "vi": "Nếu bạn muốn, Người dẫn {tên} cũng có thể đồng hành cùng bạn.",
         "en": "If you like, the guide {name} can keep you company too."
-      }
+      },
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-27",
@@ -380,10 +382,10 @@
     },
     {
       "id": "GF-34",
-      "vi": "Muốn tắt các gợi ý này, chạm «Vì sao?».",
-      "en": "To turn these suggestions off, tap 'Why?'.",
+      "vi": "Chạm «Vì sao?» để tắt các gợi ý này.",
+      "en": "Tap “Why?” to turn these suggestions off.",
       "where": "Dòng nhỏ một lần, ở lần đầu chip hiện (nhà cung cấp A, mặc định bật)",
-      "reviewState": "revised after round-5 review; needs re-check",
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json",
       "round5Reason": "M8",
       "v5": {
         "vi": "Bạn có thể tắt gợi ý ở «Vì sao?».",
@@ -432,31 +434,31 @@
     },
     {
       "id": "GF-40",
-      "vi": "Đang tắt. Nilaza không dùng tin nhắn của bạn cho việc này.",
-      "en": "Off. Nilaza does not use your messages for this.",
+      "vi": "Đang tắt. Nilaza không đọc tin nhắn của bạn để chọn gợi ý.",
+      "en": "Off. Nilaza does not read your messages to choose suggestions.",
       "where": "Dòng phụ hàng cài đặt khi công tắc Tắt (thay GF-14; panel recheck N-3)",
-      "reviewState": "new in round 7; needs re-check"
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-41",
       "vi": "Hiểu rồi",
       "en": "Got it",
       "where": "Nút của tờ thông báo một lần trước lần đọc đầu tiên; cùng cỡ với GF-10 «Tắt gợi ý». Thân tờ = câu dùng chung GF-14 (không có ý «đồng ý»). Với Gemini: đổi thành tờ đồng ý, mặc định tắt",
-      "reviewState": "new in round 7; needs re-check"
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-42",
       "vi": "Chủ đề khớp: {nhãn}",
       "en": "Matched topic: {label}",
       "where": "Tờ «Vì sao?», CHỈ chủ đề không nhạy cảm; {nhãn} là một trong 8 nhãn cố định. Chủ đề nhạy cảm không hiện nhãn",
-      "reviewState": "new in round 7; needs re-check"
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-43",
       "vi": "Tắt gợi ý",
       "en": "Turn off suggestions",
       "where": "Nút ngắn của tờ thông báo một lần (GF-41), cùng cỡ với «Hiểu rồi»; cùng tác dụng GF-10",
-      "reviewState": "new in round 7 (canvas only); needs re-check"
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-44",
@@ -467,10 +469,10 @@
     },
     {
       "id": "GF-45",
-      "vi": "Mang theo tin vừa rồi và tóm tắt cuộc trò chuyện",
-      "en": "Bring my last message and a summary of this conversation",
+      "vi": "Mang theo tin nhắn vừa rồi và bản tóm tắt cuộc trò chuyện trước",
+      "en": "Bring your last message and a summary of the previous conversation",
       "where": "Hàng chọn (mặc định BẬT) ngay trên ô nhập của phòng mới và ô câu hỏi hội đồng. Bật = điền sẵn tin vừa rồi (chưa gửi) + gửi kèm bản tóm tắt ngắn cuộc trò chuyện cho người dẫn mới; bỏ chọn = phòng sạch, không mang gì. Owner 08/12 (câu 1, bổ sung)",
-      "reviewState": "revised after Owner addition 08/12; needs re-check",
+      "reviewState": "AI-reviewed 08/12 (language + safety rounds 1-2; round-2 fixes applied, not re-read) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json",
       "v1": {
         "vi": "Điền sẵn tin nhắn vừa rồi",
         "en": "Pre-fill my last message"
@@ -478,60 +480,60 @@
     },
     {
       "id": "GF-46",
-      "vi": "Người dẫn mới đọc bản tóm tắt ngắn để hiểu bối cảnh, bạn không cần kể lại. Bỏ chọn để bắt đầu lại từ đầu, không mang theo gì.",
-      "en": "The new guide reads a short summary to understand the context, so you do not have to retell it. Untick to start fresh with nothing carried over.",
+      "vi": "Một bản tóm tắt ngắn được gửi kèm để hiểu bối cảnh, nên bạn không cần kể lại. Bỏ chọn để bắt đầu mới, không mang theo gì.",
+      "en": "A short summary is sent along to give context, so you do not have to retell it. Untick to start fresh with nothing carried over.",
       "where": "Dòng phụ dưới hàng chọn GF-45",
-      "reviewState": "new 08/12; needs content review"
+      "reviewState": "AI-reviewed 08/12 (language + safety rounds 1-2; round-2 fixes applied, not re-read) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-47",
-      "vi": "Đã mang theo bản tóm tắt cuộc trò chuyện trước.",
-      "en": "A summary of the previous conversation was carried over.",
+      "vi": "Bản tóm tắt cuộc trò chuyện trước được gửi kèm tin nhắn của bạn.",
+      "en": "A summary of the previous conversation is sent along with your messages.",
       "where": "Dòng nhỏ đầu phòng mới khi hàng chọn GF-45 đang bật; kèm hai nút chữ «Xem» và «Bỏ» (vùng chạm ≥ 44 px)",
-      "reviewState": "new 08/12; needs content review"
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-48",
-      "vi": "Khi bạn chọn mang theo, Nilaza tạo một bản tóm tắt ngắn cuộc trò chuyện này để người dẫn mới hiểu bối cảnh. Khi bỏ chọn, không có gì được mang theo.",
-      "en": "When you choose to bring it along, Nilaza creates a short summary of this conversation so the new guide understands the context. When you untick, nothing is carried over.",
+      "vi": "Khi bạn mở cuộc trò chuyện mới từ gợi ý, Nilaza dùng AI đọc các lượt trao đổi gần nhất ở đây (tối đa 8 lượt) để tạo một bản tóm tắt ngắn cho người dẫn mới. Nếu bản tóm tắt chưa kịp tạo, Nilaza gửi thay bằng tối đa 3 tin nhắn gần nhất; bạn có thể chạm «Xem» để đọc đúng nội dung được gửi. Khi bạn bỏ chọn «Mang theo», không có gì được gửi cho người dẫn mới.",
+      "en": "When you open a new chat from a suggestion, Nilaza uses AI to read the latest exchanges here (up to 8) to create a short summary for the new guide. If the summary is not ready in time, up to your last 3 messages are sent instead; tap “View” to read exactly what is sent. When you untick “Bring”, nothing is sent to the new guide.",
       "where": "Thêm vào tờ «Vì sao?» (GF-09) và tờ thông báo một lần (GF-41), sau câu công khai dùng chung",
-      "reviewState": "new 08/12; needs content review"
+      "reviewState": "AI-reviewed 08/12 (language + safety rounds 1-2; round-2 fixes applied, not re-read) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-49",
       "vi": "Bản tóm tắt",
       "en": "Summary",
       "where": "Tiêu đề tờ «Xem» của GF-47: hiện đúng nội dung tóm tắt người dẫn mới đọc, kèm nút «Bỏ tóm tắt»",
-      "reviewState": "new 08/12; needs content review"
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-50",
       "vi": "Xem",
       "en": "View",
       "where": "Nút chữ trên dòng GF-47",
-      "reviewState": "new 08/12 (canvas round 9); needs content review"
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-51",
       "vi": "Bỏ",
       "en": "Remove",
       "where": "Nút chữ trên dòng GF-47: bỏ bản tóm tắt",
-      "reviewState": "new 08/12 (canvas round 9); needs content review"
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-52",
       "vi": "Bỏ tóm tắt",
       "en": "Remove summary",
       "where": "Nút trong tờ GF-49",
-      "reviewState": "new 08/12 (canvas round 9); needs content review"
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     },
     {
       "id": "GF-53",
       "vi": "Đóng",
       "en": "Close",
       "where": "Nút đóng tờ GF-49",
-      "reviewState": "new 08/12 (canvas round 9); needs content review"
+      "reviewState": "AI-reviewed 08/12 (language + safety, round 1, fixes applied; fixed text not re-reviewed) - see docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     }
   ],
-  "round": 9
+  "round": 10
 }

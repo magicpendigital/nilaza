@@ -137,3 +137,14 @@ Owner trả lời 12 câu (đầy đủ ở mục 12 của tài liệu thiết k
 | Câu 11: hội đồng luôn tốn Nil, kể cả hội đồng mở cho Free | Thay câu «Đã gồm trong Premium»; dòng chi phí «Sẽ dùng tối đa {N} Nil» áp cho mọi người dùng | {N} phải là số thật; màn Premium và tờ Free phải nói cùng một điều về Nil |
 
 Các câu còn lại theo đề xuất, không đổi kết quả nhóm.
+
+
+## Owner duyệt bằng văn bản và việc chưa chạy lại (08/12/2026, lô GR1)
+
+- **Owner duyệt bằng văn bản ngày 08/12/2026:** «Duyệt triển khai lô GR1 và deploy Edge Function.» Bản vẽ canvas vòng 9 (`guide-fit-2026-12-08`) đã được Owner duyệt trong chat cùng ngày. Lời duyệt này **không** gồm SQL/migration, đặt hay đọc bí mật, merge hay push vào `main`.
+- **Nhóm khách hàng KHÔNG được chạy lại** trên ba quyết định hành vi do Owner đưa ra sau vòng chạy cuối (đã ghi ở mục trên):
+  1. Mở phòng mới mặc định điền sẵn tin vừa rồi và mang theo bản tóm tắt cho mọi chủ đề (kể cả chủ đề nhạy cảm), có hàng chọn bỏ.
+  2. Nhãn khóa/Premium trên chip hội đồng cho Free. **Trong lô GR1 chip hội đồng chưa có mã** (chờ ví Nil), nên quyết định này chưa tác động tới người dùng.
+  3. Dòng chi phí Nil cho hội đồng. Cũng chưa có mã trong lô GR1 vì app chưa có Nil.
+- Rủi ro đã biết từ quyết định 1 (người ngồi cạnh thấy tin riêng tư được điền sẵn) được giảm bằng hàng chọn luôn hiện trên ô nhập và việc chỉ điền chứ không gửi; **chưa kiểm chứng với người thật**.
+- Vẫn như cũ: chân dung là AI, chưa thử trên người thật, chưa thử trên điện thoại Android thật, chưa thử chữ lớn 150%/200% trên máy.

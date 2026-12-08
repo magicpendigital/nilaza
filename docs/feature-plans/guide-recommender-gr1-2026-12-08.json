@@ -2,14 +2,17 @@
   "schemaVersion": 1,
   "taskId": "guide-recommender-gr1-2026-12-08",
   "ownerAgent": "orchestrator_claude_session",
-  "lane": "GR1 SERVER PART: guide / Council suggestion in chat. New _shared/guide-fit.ts (scorer), _shared/guide-fit-summary.ts (carry-over summary), ai-persona-chat glue (guide-fit-run.ts) and index.ts additive done.guide_fit plus a handoff_summary action; Deno tests; then deploy of ai-persona-chat only. App/UI part of GR1 is recorded separately in the same file once the design registry entry is owner-approved.",
+  "lane": "GR1 SERVER + APP PART: guide / Council suggestion in chat. New _shared/guide-fit.ts (scorer), _shared/guide-fit-summary.ts (carry-over summary), ai-persona-chat glue (guide-fit-run.ts) and index.ts additive done.guide_fit plus a handoff_summary action; Deno tests; then deploy of ai-persona-chat only. App/UI part of GR1 is recorded separately in the same file once the design registry entry is owner-approved.",
   "goal": "Let the chat server score the latest three messages of a person against the allowlisted guides (and Council templates) and return a code-only suggestion in done.guide_fit, only when the app asks (guide_fit_ok), in parallel with the reply and under a 4 s budget, with crisis, 24 h safety, distress and blocked-topic gates at the server; and make a short neutral summary of the old chat on request, carried through the existing handoffContext channel. An old app without the flag gets exactly today's reply.",
   "successCriteria": [
     "guide_fit appears in done only when the request carries guide_fit_ok: true; without it the reply body is byte-for-byte the previous shape.",
     "A crisis message never reaches the scorer, a safety reply within 24 h or an unreadable safety history means no suggestion and no model call, high distress means none and quiet, abuse_control / loss_grief / health never produce a chip; ranking only among allowlisted slugs; the scorer sees at most the person's last 3 messages.",
     "Scorer error, malformed answer, safety block or more than 4 s means guide_fit none and never delays done beyond the reply plus 1 s; telemetry (usage_events guide_fit_evaluated) carries codes and numbers only.",
     "handoff_summary returns at most 600 characters, neutral third person, no diagnostic label, no self-harm wording; any failure returns summary null so the app falls back to the last three messages; it does not use the chat daily limit.",
-    "Deno tests for allowlist, thresholds, crisis gate without model call, error and timeout, summary truncation and sanitisation pass; deno check of index.ts passes; no SQL, no secret and no setting changes."
+    "Deno tests for allowlist, thresholds, crisis gate without model call, error and timeout, summary truncation and sanitisation pass; deno check of index.ts passes; no SQL, no secret and no setting changes.",
+    "App: the chip shows only after a reply that carries done.guide_fit status guide for a guide the account can open now, never on the first reply of a chat, never after a crisis or any safety reply, never when the switch is off (and then no scoring request is sent), never when the last reply was a fallback, a limit or a paused answer, never in Oracle or Council rooms.",
+    "App: Mở cuộc trò chuyện mới and Ở lại đây are the same size; Vì sao? is at least 44 px and opens a sheet with a close button; frequency and dismissals live in the account store key nilaza.guideFit.v1 (no SQL); an unticked carry-over row sends no context and no summary request.",
+    "Jest tests cover gates, frequency, switch off = no guide_fit_ok in the request, unticked carry-over = no handoff context, chip absent on the first turn, after a crisis reply and when energy is out."
   ],
   "writeScope": [
     "supabase/functions/_shared/guide-fit.ts",
@@ -19,11 +22,38 @@
     "supabase/functions/ai-persona-chat/index.ts",
     "supabase/functions/ai-persona-chat/guide-fit-run.ts",
     "supabase/functions/ai-persona-chat/guide-fit-run_test.ts",
-    "PLAN.md"
+    "PLAN.md",
+    "apps/mobile/src/features/guideFit/copy.ts",
+    "apps/mobile/src/features/guideFit/gates.ts",
+    "apps/mobile/src/features/guideFit/store.ts",
+    "apps/mobile/src/features/guideFit/useGuideFit.ts",
+    "apps/mobile/src/features/guideFit/GuideFitChip.tsx",
+    "apps/mobile/src/features/guideFit/GuideFitSheets.tsx",
+    "apps/mobile/src/features/guideFit/index.ts",
+    "apps/mobile/src/features/guideFit/__tests__/copy.test.ts",
+    "apps/mobile/src/features/guideFit/__tests__/gates.test.ts",
+    "apps/mobile/src/features/guideFit/__tests__/store.test.ts",
+    "apps/mobile/src/features/guideFit/__tests__/GuideFit.test.tsx",
+    "apps/mobile/src/features/guideFit/__tests__/client.test.ts",
+    "apps/mobile/src/backendClient.ts",
+    "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+    "apps/mobile/src/features/profile/ProfileHome.tsx",
+    "apps/mobile/App.tsx",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/customer-reviews/guide-recommender-2026-12-08.md",
+    "docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json",
+    "apps/mobile/src/features/guideFit/text.ts",
+    "apps/mobile/src/features/guideFit/roomProps.ts",
+    "apps/mobile/src/features/guideFit/GuideFitCarry.tsx",
+    "apps/mobile/src/features/guideFit/GuideFitSettingRow.tsx",
+    "apps/mobile/src/types.ts",
+    "scripts/gen-guide-fit-copy.mjs",
+    "docs/design/guide-recommender/copy-drafts.json"
   ],
   "untouchedSurfaces": [
-    "apps/mobile/*, apps/admin/*, packages/* (not in this part of the record)",
-    "ai-oracle-turn, ai-council and every other Edge Function; the chat contract fields of persona chat",
+    "apps/admin/*, packages/* (not in this record)",
+    "ai-oracle-turn, ai-council and every other Edge Function",
+    "Council chip and Council creation screen: not built, they wait for the Nil wallet (cost line GF-28); the app never sends guide_fit_council",
     "SQL, migrations, secrets, provider switches, Supabase and Vercel settings",
     "Nil wallet and pricing",
     "`.claude/` stays local."
@@ -68,7 +98,7 @@
     },
     {
       "path": "docs/design/guide-recommender/copy-drafts.json",
-      "sha256": "9b780d3c32492f3f7a0b71c419e589c34ed29c116ef3acd0e77e088958291363",
+      "sha256": "47b522851d20ffd94db0a7233af6869dd25e44c366c0e3f685ed1694fda710d7",
       "reason": "Copy codes used by the app part; the server returns codes only."
     },
     {
@@ -132,7 +162,34 @@
       "supabase/functions/_shared/guide-fit-summary_test.ts",
       "supabase/functions/ai-persona-chat/index.ts",
       "supabase/functions/ai-persona-chat/guide-fit-run.ts",
-      "supabase/functions/ai-persona-chat/guide-fit-run_test.ts"
+      "supabase/functions/ai-persona-chat/guide-fit-run_test.ts",
+      "apps/mobile/src/features/guideFit/copy.ts",
+      "apps/mobile/src/features/guideFit/gates.ts",
+      "apps/mobile/src/features/guideFit/store.ts",
+      "apps/mobile/src/features/guideFit/useGuideFit.ts",
+      "apps/mobile/src/features/guideFit/GuideFitChip.tsx",
+      "apps/mobile/src/features/guideFit/GuideFitSheets.tsx",
+      "apps/mobile/src/features/guideFit/index.ts",
+      "apps/mobile/src/features/guideFit/__tests__/copy.test.ts",
+      "apps/mobile/src/features/guideFit/__tests__/gates.test.ts",
+      "apps/mobile/src/features/guideFit/__tests__/store.test.ts",
+      "apps/mobile/src/features/guideFit/__tests__/GuideFit.test.tsx",
+      "apps/mobile/src/features/guideFit/__tests__/client.test.ts",
+      "apps/mobile/src/backendClient.ts",
+      "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+      "apps/mobile/src/features/profile/ProfileHome.tsx",
+      "apps/mobile/App.tsx",
+      "apps/mobile/src/features/guideFit/text.ts",
+      "apps/mobile/src/features/guideFit/roomProps.ts",
+      "apps/mobile/src/features/guideFit/GuideFitCarry.tsx",
+      "apps/mobile/src/features/guideFit/GuideFitSettingRow.tsx",
+      "apps/mobile/src/types.ts",
+      "scripts/gen-guide-fit-copy.mjs",
+      "docs/design/guide-recommender/copy-drafts.json",
+      "PLAN.md",
+      "docs/customer-reviews/guide-recommender-2026-12-08.md",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/content-reviews/guide-fit-gr1-copy-2026-12-08.json"
     ],
     "note": "Server files created or edited in worktree optimistic-rubin-ff3fab on branch claude/optimistic-rubin-ff3fab. Honest note: the first files were drafted before this record was written; no other surface was touched."
   },
@@ -140,19 +197,37 @@
     "npx --yes deno@2 test --allow-read --allow-env --allow-net supabase/functions/ai-persona-chat supabase/functions/_shared/guide-fit_test.ts supabase/functions/_shared/guide-fit-summary_test.ts",
     "deno check supabase/functions/ai-persona-chat/index.ts",
     "npm run feature:preflight -- --record docs/feature-plans/guide-recommender-gr1-2026-12-08.json",
-    "npm run validate:governance"
+    "npm run validate:governance",
+    "cd apps/mobile && npx jest src/features/guideFit src/__tests__",
+    "npm run design:contract-check",
+    "npx tsc --noEmit -p apps/mobile"
   ],
   "managerTestPath": "Chạy bộ test Deno của ai-persona-chat và guide-fit; sau khi deploy, gọi hàm bằng bản app cũ (không có guide_fit_ok) và kiểm tra `done` vẫn như cũ; xem usage_events guide_fit_evaluated chỉ có mã, không có chữ của người dùng.",
-  "residualRisk": "Thresholds (0.70 / 0.30 / 0.40 / 0.70 / distress 0.50 and 0.35), the cap of 60 scorings and 30 summaries per day, the scoring cost (3-6 d) and the summary cost (tens of d) are unmeasured estimates; scorer accuracy is untested on real conversations; the scorer cannot be evaluated against a live model in this session without Owner approval to read live traces.",
+  "residualRisk": "Thresholds (0.70 / 0.30 / 0.40 / 0.70 / distress 0.50 and 0.35), the cap of 60 scorings and 30 summaries per day, the scoring cost (3-6 d) and the summary cost (tens of d) are unmeasured estimates; scorer accuracy is untested on real conversations; the scorer cannot be evaluated against a live model in this session without Owner approval to read live traces. APP PART: the Nil wallet, roster v2 and the chat-context batch are not on main, so the energy gate uses a stand-in (the last chat answer was not a limit or paused answer; the real balance is unknown), the guide card uses the persona data already in the app (name, thumbnail, short description) and the Council chip is off. Layout on a real phone, large text and the screen-reader reading order are checked only by tests and code reading, not on a device.",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false,
     "databaseRead": "None by this session; the deployed function reads the caller's own safety_events rows."
   },
-  "note": "Owner approval 08/12/2026 (relayed by the parent session): «Duyệt triển khai lô GR1 và deploy Edge Function.» It does not include SQL, secrets, or merge/push to main.",
+  "note": "Owner approval 08/12/2026 (relayed by the parent session): «Duyệt triển khai lô GR1 và deploy Edge Function.» It does not include SQL, secrets, or merge/push to main. Deploy of ai-persona-chat is HELD: the function depends on the RPC nilaza_claim_daily_attempt (migration 20261201090000_daily_attempt_claim), which is not in the Singapore project's migration list.",
   "designReview": {
-    "exempt": true,
-    "exemptReason": "This part of the record writes no app or Admin UI source; the UI part is added to this same record only after the registry entry guide-fit-2026-12-08 is owner-approved."
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-guide-fit-2026-12-08",
+    "screens": [
+      "Phòng chat: dòng gợi ý Người dẫn, biến thể có chủ đề (GF-02) và biến thể không nêu chủ đề (GF-26), Mở cuộc trò chuyện mới, Ở lại đây cùng cỡ, Vì sao? (board gf-Chip-Guide)",
+      "Tờ Vì sao? và tờ thông báo một lần trước lần đọc đầu tiên (Hiểu rồi / Tắt gợi ý); hàng Tôi → Cá nhân hóa → Gợi ý người dẫn và hội đồng với công tắc (board gf-Sheet-Settings)",
+      "Phòng mới: hàng chọn mang theo tin vừa rồi và tóm tắt, dòng Đã mang theo bản tóm tắt với Xem / Bỏ, tờ Bản tóm tắt (board gf-Chip-Guide, gf-Notes)",
+      "Các trạng thái không hiện chip: khủng hoảng, ví cạn, căng thẳng nặng, đã bỏ qua (board gf-Suppressed)",
+      "Chữ lớn 150% và 200% cho dòng gợi ý và tờ Vì sao? (board gf-LargeText)"
+    ],
+    "contractScreens": [
+      "gf-Notes",
+      "gf-Chip-Guide",
+      "gf-Sheet-Settings",
+      "gf-Suppressed",
+      "gf-LargeText"
+    ],
+    "ownerApprovalReference": "Owner 08/12/2026 (hộp hỏi trong phiên điều phối, được phiên cha chuyển lại): đồng ý ghi canvas vòng 9 (1796716025-d6e8) là owner-approved; registry guide-fit-2026-12-08 mang status owner-approved, approvedOn 2026-12-08. Duyệt này chưa gồm SQL, merge hay push main. Board gf-Chip-Council không nằm trong lô này (chip Hội đồng chờ ví Nil)."
   },
   "customerReview": {
     "personas": [
@@ -163,7 +238,8 @@
       "premium_buyer_customer_qa_agent"
     ],
     "recordPath": "docs/customer-reviews/guide-recommender-2026-12-08.md",
-    "purchasePsychology": "No purchase surface in the server part; Council is only a suggested template and the app shows the cost line and a lock label in the UI part.",
-    "shareMotivation": "None: a suggestion is not a share moment."
+    "purchasePsychology": "No purchase surface in this lot: the Council chip (the only place a plan could be mentioned) is not built; the guide chip never names a plan, price or countdown and never opens a purchase. The Nil cost line (GF-31) is NOT built because the app has no Nil yet.",
+    "shareMotivation": "None: a suggestion chip is never in share cards or exports; no share moment is created.",
+    "note": "Owner approved the design in writing on 08/12/2026. The customer panel has NOT been re-run on three behaviour decisions made after its last round: carry-over (pre-fill + summary, default on, also for sensitive topics), the lock label on the Free Council chip, and the Nil cost line. The first and third are in this lot (carry-over only; the Nil cost line is not built), the second is not built yet."
   }
 }
