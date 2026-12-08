@@ -148,6 +148,13 @@ export type PersonaReplyInput = {
     nickname?: string;
     handoffContext?: ChatHandoffContext;
   };
+  /**
+   * GR1 (2026-12-08): the app turned guide suggestions on and lists the guide slugs it can open now. Absent means no scoring
+   * at all (switch off, first turn, a gate said no). `guide_fit_council` stays false until the Nil wallet lands.
+   */
+  guide_fit_ok?: boolean;
+  guide_fit_candidates?: string[];
+  guide_fit_council?: boolean;
 };
 
 export type PersonaReplyResult = {
@@ -164,6 +171,8 @@ export type PersonaReplyResult = {
   persistenceStatus?: "stored" | "session_error" | "message_error" | "auth_error" | "skipped";
   /** Additive (persona chat tiers 2026-11-25): "standard", "deep_knowledge" or "premium" with its localized label. */
   modelTier?: { key: string; label?: string };
+  /** GR1 additive: codes only (status, reason, topic, sensitive, target, quiet). Read through `parseGuideFit`, never trusted as is. */
+  guide_fit?: unknown;
 };
 
 export type AiCouncilInput = {
@@ -598,6 +607,25 @@ export async function generatePersonaReply(
     return backendResult ?? fallback();
   } catch (error) {
     return localSafetyReplyOrThrow(error, fallback);
+  }
+}
+
+/** GR1: the short summary of this chat to carry into a new one. Any failure is `null`, and the app then sends its last three messages. */
+export type HandoffSummaryInput = {
+  language: Language;
+  persona: PersonaReplyInput["persona"];
+  sanitizedHistory: NonNullable<PersonaReplyInput["sanitizedHistory"]>;
+};
+export const HANDOFF_SUMMARY_WAIT_MS = 6_000;
+export async function requestHandoffSummary(input: HandoffSummaryInput, options: BackendOptions = {}): Promise<string | null> {
+  try {
+    const body = await postJson<HandoffSummaryInput & { action: "handoff_summary" }, { summary?: unknown }>(
+      "/ai/persona-chat", { action: "handoff_summary", ...input }, { ...options, timeoutMs: HANDOFF_SUMMARY_WAIT_MS }
+    );
+    const summary = typeof body?.summary === "string" ? body.summary.trim() : "";
+    return summary && summary.length <= 600 ? summary : null;
+  } catch {
+    return null;
   }
 }
 

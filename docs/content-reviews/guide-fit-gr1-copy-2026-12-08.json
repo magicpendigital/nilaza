@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "batchId": "guide-fit-gr1-copy-2026-12-08",
+  "feature": "Gợi ý Người dẫn (lô GR1): chữ mới trong app",
+  "dataFiles": [
+    "docs/design/guide-recommender/copy-drafts.json",
+    "apps/mobile/src/features/guideFit/copy.ts"
+  ],
+  "reviewedAt": "2026-12-08",
+  "editor": "editor-in-chief agent (Claude Code, GR1 build session)",
+  "drafter": "AI (earlier session); fixes by AI reviewers merged by this session",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    }
+  ],
+  "items": [
+    {
+      "id": "GF-02",
+      "contentSha256": "d766cda5a79143faa7f37f6f1514d0b6894ee65a5c930e36f4f07cfc0abdd37c",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "editor",
+          "round": 2,
+          "result": "summary",
+          "note": "R2 language PASS, safety PASS."
+        }
+      ],
+      "appliedFix": {
+        "vi": "Có vẻ chuyện bạn vừa kể chạm đến {chủ đề}. Nếu bạn muốn, người dẫn {tên} có thể đồng hành cùng bạn ở khía cạnh này.",
+        "en": "It seems what you just shared touches on {topic}. If you like, another guide, {name}, can walk with you on this."
+      },
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-09",
+      "contentSha256": "fd91c421953b957e23cbd869970084a53fa13ba365add5779e73e0c4b4fe0d7b",
+      "verdict": "REVISE",
+      "round": 2,
+      "findings": [
+        {
+          "role": "editor",
+          "round": 2,
+          "result": "summary",
+          "note": "R2 language REVISE (two «Đây…» sentences); fix applied verbatim after R2; not re-read. R2 safety PASS."
+        }
+      ],
+      "appliedFix": {
+        "vi": "Nilaza dùng AI đọc {N} tin nhắn gần nhất của bạn, chỉ để chọn gợi ý và nhận biết khi điều bạn kể có vẻ nặng nề hoặc riêng tư; lúc đó Nilaza cố gắng im lặng. Đây không phải là đánh giá sức khỏe tâm lý. Khi bạn tắt gợi ý, Nilaza không đọc tin nhắn của bạn cho việc này. Mỗi gợi ý chỉ để bạn tham khảo, bạn không cần làm theo. Cách xử lý dữ liệu được nêu trong Điều khoản & Quyền riêng tư (mục Tôi).",
+        "en": "Nilaza uses AI to read your last {N} messages, only to choose suggestions and to notice when what you share sounds heavy or private; it then tries to stay quiet. This is not a mental-health assessment. When you turn suggestions off, Nilaza does not read your messages for this. Each suggestion is only an offer, and you do not have to follow it. How your data is handled is described in Terms & Privacy (under Me)."
+      },
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "GF-14",
+      "contentSha256": "3e5d6fc736ecb4579528b6e2388d06abd3a42c924d8d18af40b7b120314d7ab0",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "editor",
+          "round": 2,
+          "result": "summary",
+          "note": "R2 language PASS, safety PASS (text unchanged after R2)."
+        }
+      ],
+      "appliedFix": {
+        "vi": "Nilaza dùng AI đọc {N} tin nhắn gần nhất của bạn, chỉ để chọn gợi ý và nhận biết khi điều bạn kể có vẻ nặng nề hoặc riêng tư; lúc đó Nilaza cố gắng im lặng. Khi bạn tắt gợi ý, Nilaza không đọc tin nhắn của bạn cho việc này. Xem cách xử lý dữ liệu.",
+        "en": "Nilaza uses AI to read your last {N} messages, only to choose suggestions and to notice when what you share sounds heavy or private; it then tries to stay quiet. When you turn suggestions off, Nilaza does not read your messages for this. See how data is handled."
+      },
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "GF-26",
+      "contentSha256": "31d2950b25a7f2a462c670a7bafb846a35d75673e5e79c3be8e45f8d4a1eea4b",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "editor",
+          "round": 2,
+          "result": "summary",
+          "note": "R2 language PASS, safety PASS."
+        }
+      ],
+      "appliedFix": {
+        "vi": "Nếu bạn muốn, người dẫn {tên} cũng có thể đồng hành cùng bạn.",
+        "en": "If you like, another guide, {name}, can walk with you too."
+      },
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-34",
+      "contentSha256": "87abdd13e548fdc9347dbe97f46ef8b5ffcd39a1eb0c24562c0f251de677e480",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "editor",
+          "round": 2,
+          "result": "summary",
+          "note": "R2 language PASS, safety PASS (text unchanged after R2)."
+        }
+      ],
+      "appliedFix": {
+        "vi": "Chạm «Vì sao?» để tắt các gợi ý này.",
+        "en": "Tap “Why?” to turn these suggestions off."
+      },
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-40",
+      "contentSha256": "fa0d4a38b307898a3e8b8fa24cc0fbc71eafd5cc1beb67bf675172691dc0f5e7",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "editor",
+          "round": 2,
+          "result": "summary",
+          "note": "R2 language PASS, safety PASS (text unchanged after R2)."
+        }
+      ],
+      "appliedFix": {
+        "vi": "Đang tắt. Nilaza không đọc tin nhắn của bạn để chọn gợi ý.",
+        "en": "Off. Nilaza does not read your messages to choose suggestions."
+      },
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-41",
+      "contentSha256": "b0afd7a307052571321a4dbe064c6c1fffdc4550e96c671b35a94adde6ec3cbf",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-42",
+      "contentSha256": "8edfc0ed9ac0a6c01967cf7521eba138cda1c5f5ae8f5c6f1d1df87fd9727461",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-43",
+      "contentSha256": "a30918d454dd76681deaf1fd8184c1b10dc8530c8e158ef82ad0d0e7321972ec",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-45",
+      "contentSha256": "e2daa8054aba99542d4761c858e65a207565ab9db783ed11bb59c37c600d7705",
+      "verdict": "REVISE",
+      "round": 2,
+      "findings": [
+        {
+          "role": "editor",
+          "round": 2,
+          "result": "summary",
+          "note": "R2 language REVISE («this conversation» wrong chat; «my»→«your»); fix applied verbatim after R2; not re-read. R2 safety PASS."
+        }
+      ],
+      "appliedFix": {
+        "vi": "Mang theo tin nhắn vừa rồi và bản tóm tắt cuộc trò chuyện trước",
+        "en": "Bring your last message and a summary of the previous conversation"
+      },
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-46",
+      "contentSha256": "38f3003c1ea443196e0544a75cd1f606cc8f2969dfe968ae110dcd3e93cc72b2",
+      "verdict": "REVISE",
+      "round": 2,
+      "findings": [
+        {
+          "role": "editor",
+          "round": 2,
+          "result": "summary",
+          "note": "R2 language REVISE (names only the new guide, neutral wording proposed); fix applied verbatim after R2; not re-read. R2 safety PASS."
+        }
+      ],
+      "appliedFix": {
+        "vi": "Một bản tóm tắt ngắn được gửi kèm để hiểu bối cảnh, nên bạn không cần kể lại. Bỏ chọn để bắt đầu mới, không mang theo gì.",
+        "en": "A short summary is sent along to give context, so you do not have to retell it. Untick to start fresh with nothing carried over."
+      },
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-47",
+      "contentSha256": "9588f82ea723c73f9d8f5ee4377b3052f67e5813d20beacca67d5adc98ef9022",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "editor",
+          "round": 2,
+          "result": "summary",
+          "note": "R2 language PASS (note: en «your messages» plural is accurate, the summary accompanies every message), safety PASS."
+        }
+      ],
+      "appliedFix": {
+        "vi": "Bản tóm tắt cuộc trò chuyện trước được gửi kèm tin nhắn của bạn.",
+        "en": "A summary of the previous conversation is sent along with your messages."
+      },
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-48",
+      "contentSha256": "84cd52f85d51901ddc65f7a51be7435dcf554758fbbef10428a91f877e86f4d3",
+      "verdict": "REVISE",
+      "round": 2,
+      "findings": [
+        {
+          "role": "editor",
+          "round": 2,
+          "result": "summary",
+          "note": "R2 language REVISE + R2 safety REVISE (fallback to last 3 messages undisclosed); the two proposals were MERGED by the editor (not verbatim); not re-read."
+        }
+      ],
+      "appliedFix": {
+        "vi": "Khi bạn mở cuộc trò chuyện mới từ gợi ý, Nilaza dùng AI đọc các lượt trao đổi gần nhất ở đây (tối đa 8 lượt) để tạo một bản tóm tắt ngắn cho người dẫn mới. Nếu bản tóm tắt chưa kịp tạo, Nilaza gửi thay bằng tối đa 3 tin nhắn gần nhất; bạn có thể chạm «Xem» để đọc đúng nội dung được gửi. Khi bạn bỏ chọn «Mang theo», không có gì được gửi cho người dẫn mới.",
+        "en": "When you open a new chat from a suggestion, Nilaza uses AI to read the latest exchanges here (up to 8) to create a short summary for the new guide. If the summary is not ready in time, up to your last 3 messages are sent instead; tap “View” to read exactly what is sent. When you untick “Bring”, nothing is sent to the new guide."
+      },
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "GF-49",
+      "contentSha256": "87664b28f3c4a4046c7095060e1c075325c5f48e04fecd10c3c2461e1910f5a3",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-50",
+      "contentSha256": "2204b86c5f69950ce6c41c7ed4b84e9f837c348b5b1820da65abdebe6cf0d75c",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-51",
+      "contentSha256": "95e2fb4c6c8466e135dc54474fdec1e177d061a69beccc2c7de320cf34176db8",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-52",
+      "contentSha256": "198a401599646f20afbc6e84b070bd6135b864ad507ab99f3f15d57538ceb9af",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "GF-53",
+      "contentSha256": "b4eb09fa067b24708b3357bebabf80e97b3dd8f4ddf051d976e7d8b2654dd728",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 1,
+          "result": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "round": 1,
+          "result": "PASS"
+        }
+      ],
+      "ownerSpotCheck": false
+    }
+  ],
+  "summary": {
+    "pass": 14,
+    "revise": 4,
+    "block": 0,
+    "unsure": 0
+  },
+  "rounds": "Round 1: 18 items to both reviewers (GF-02, 09, 14, 26, 34, 40-43, 45-53). Round 1 REVISE on 10 items (capitalisation of «người dẫn» in GF-02/26, shared sentence GF-09/14 reworded for honesty about distress and for list clarity, GF-34 punctuation, GF-40 antecedent, GF-45/46 wording, GF-47 timing, GF-48 mismatch with code). Round 2: both reviewers re-read the 10 fixed items; 5 PASS from both (GF-02, 14, 26, 34, 40, 47 language+safety), the rest got further small fixes (GF-09, 45, 46, 48) which were applied after round 2 and NOT re-read. Items with verdict REVISE above are those still waiting for a third read; they ship as «draft».",
+  "notVerified": [
+    "No human specialist and no native English reader.",
+    "Sources-rights reviewer not run: UI microcopy cites no source.",
+    "Psychology reviewer not run: no psychological claim except the sentence «Đây không phải là đánh giá sức khỏe tâm lý».",
+    "Round-2 fixes to GF-09, GF-45, GF-46, GF-48 were not re-read by a reviewer; GF-48 is an editor merge of two reviewer proposals.",
+    "Items GF-18..GF-25 (topic labels) must read grammatically after «chạm đến {chủ đề}»: not re-checked here.",
+    "Release conditions: {N} must render 3; the «Xem cách xử lý dữ liệu» link and Terms & Privacy must open real pages; the Privacy Policy and Play Data safety text must say that the last 3 messages are read by AI for suggestions and that the new-chat summary reads up to 8 turns; whether the scorer stores the topic code or distress level in telemetry is unverified from the copy (code: only content-free codes).",
+    "GF-02 en says «another guide» and vi says «người dẫn {tên}» (no «khác»): minor parity gap, accepted.",
+    "The earlier record docs/content-reviews/guide-recommender-copy-2026-12-08.json (GF-01..GF-39) stays valid for the items it covers; GF-02, GF-09, GF-14, GF-26, GF-34 text has changed since and this record supersedes it for those."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": null,
+    "note": null
+  }
+}
