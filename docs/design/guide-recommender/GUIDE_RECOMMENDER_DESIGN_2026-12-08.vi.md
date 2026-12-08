@@ -223,3 +223,11 @@ Bản ghi: [`docs/customer-reviews/guide-recommender-2026-12-08.md`](../../custo
 - **Quy tắc đề xuất (Owner đã đồng ý theo đề xuất):** «người dẫn», «hội đồng» viết thường giữa câu; hoa ở đầu câu/nút/tiêu đề và khi đứng trước tên («Người dẫn Thanh Vân»). Nút giữ nguyên: «Mở cuộc trò chuyện mới», «Ở lại đây», «Xem hội đồng này», «Tìm hiểu hội đồng». Tên hàng cài đặt: «Gợi ý người dẫn và hội đồng».
 - **Lý do UX:** viết hoa giữa câu làm chip trông như một nhãn hệ thống hoặc quảng cáo; viết thường giữ giọng bình tĩnh, khớp ChatHub và Paywall. «Gợi ý của Nilaza» giữ vì là nhãn nguồn, cần tách khỏi lời của người dẫn.
 - Chữ trong `copy-drafts.json` (vòng 8) đã đổi theo quy tắc; chữ trong các tài liệu thiết kế dùng viết hoa theo văn bản tóm tắt, không phải chữ giao diện.
+
+## 15. Việc còn mở sau vòng 8 canvas (08/12)
+
+- Canvas `1796713887-b4c5` đã vẽ cả 12 quyết định (hàng chọn điền sẵn, chip Free có nhãn khóa, chip hội đồng mở cho Free, danh sách người dẫn có người dẫn khóa, chi phí hội đồng cho mọi người). Chưa xem dựng thật trên claude.ai.
+- Chữ mới chưa qua rà nội dung: GF-43/44/45, tiêu đề «Hợp với điều bạn đang kể» và câu dẫn của danh sách người dẫn, dòng xem trước hội đồng, nhãn «Premium» trên khóa, và các câu đổi sang viết thường.
+- **Chữ cần sửa trước khi giao mã:** tờ thông tin hội đồng vẫn ghi «Ai dùng được: tài khoản Premium»; câu này chỉ đúng với hội đồng có khóa, phải đổi cho hội đồng mở cho Free (chỉ hiện dòng này khi hội đồng có khóa).
+- Tên «Hội đồng ba góc nhìn» và khóa trên «Tấm gương soi» chỉ là ví dụ minh họa.
+- Chưa chạy lại nhóm khách hàng sau 3 quyết định đổi hành vi (điền sẵn cho chuyện nhạy cảm, nhãn khóa trên chip Free, chi phí Nil).

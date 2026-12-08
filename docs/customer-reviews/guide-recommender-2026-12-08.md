@@ -1,7 +1,7 @@
 # Nhóm khách hàng giả định — Gợi ý Người dẫn / Hội đồng (08/12/2026)
 
 - **taskId:** `guide-recommender-design-2026-12-08` · **Giai đoạn:** `pre-design` (prototype, chưa có mã).
-- **Tài liệu:** trang canvas `guide-fit-2026-12-08` (bảy board `gf-*`, bản canvas `1796670207-bfdd (vòng 7; các vòng trước 1796667482-8a0b, 1796669163-bb4a)`, URL trong [ARTIFACT_REGISTRY](../design/ARTIFACT_REGISTRY.json), mục `guide-fit-2026-12-08`). Mỗi chân dung chỉ nhận năm board `gf-Chip-Guide`, `gf-Chip-Council`, `gf-Sheet-Settings`, `gf-Suppressed`, `gf-LargeText` (không nhận ghi chú thiết kế `gf-Notes`, bản thiết kế hay đầu ra của chân dung khác).
+- **Tài liệu:** trang canvas `guide-fit-2026-12-08` (bảy board `gf-*`, bản canvas `1796713887-b4c5 (vòng 8; vòng 7 là 1796670207-bfdd; các vòng trước 1796667482-8a0b, 1796669163-bb4a)`, URL trong [ARTIFACT_REGISTRY](../design/ARTIFACT_REGISTRY.json), mục `guide-fit-2026-12-08`). Mỗi chân dung chỉ nhận năm board `gf-Chip-Guide`, `gf-Chip-Council`, `gf-Sheet-Settings`, `gf-Suppressed`, `gf-LargeText` (không nhận ghi chú thiết kế `gf-Notes`, bản thiết kế hay đầu ra của chân dung khác).
 - **Chân dung (5, mô hình Sonnet 5.5, effort high):** `gen_z_discovery_customer_qa_agent`, `emotional_reflection_customer_qa_agent`, `wisdom_mentor_customer_qa_agent`, `social_sharer_customer_qa_agent`, `premium_buyer_customer_qa_agent`.
 - **Giới hạn quan trọng (đã kiểm chứng):** các chân dung đọc **mã nguồn HTML của board**, không xem được ảnh dựng; mọi nhận xét về bố cục, độ nổi, chuyển động là **giả thuyết** (`hypothesis`). Đây là chân dung do AI giả định, **không phải khách hàng thật**.
 
