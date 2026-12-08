@@ -125,3 +125,15 @@ Việc còn lại sau vòng này: **chưa chạy lại vòng thứ ba** sau khi 
 - Chưa xem ảnh dựng của board; nhận xét bố cục/độ nổi/chuyển động là giả thuyết.
 - Chưa có chân dung nào đọc bản thiết kế chữ (`copy-drafts.json`) trực tiếp, chỉ đọc chữ trên board.
 - Chữ mới thêm sau vòng này (ví dụ Hội đồng, dòng chi phí, dòng ⓘ, dòng công tắc) chưa qua `nilaza-content-review`.
+
+## Quyết định của Owner sau nhóm khách hàng (08/12/2026)
+
+Owner trả lời 12 câu (đầy đủ ở mục 12 của tài liệu thiết kế). Ba quyết định **đổi kết quả nhóm khách hàng** và **chưa được chạy lại**:
+
+| Quyết định Owner | Đổi gì so với bản nhóm khách hàng đã xem | Rủi ro còn ghi nhận |
+|---|---|---|
+| Câu 1: mở phòng mới **mặc định điền sẵn** tin vừa rồi cho mọi chủ đề, có hàng chọn bỏ điền | Bỏ quy tắc «chủ đề nhạy cảm → phòng trống + nút Mang tin sang» (M5, P-3 của chân dung cảm xúc đã thỏa mãn nhờ quy tắc này) | Người ngồi cạnh có thể thấy tin riêng tư đã điền sẵn. Giảm nhẹ: hàng chọn luôn hiện ngay trên ô, chỉ điền chứ không gửi. **Đề nghị chạy lại chân dung cảm xúc trên bản vẽ vòng 8.** |
+| Câu 2: Free thấy chip hội đồng; hội đồng cần Premium mang nhãn khóa/Premium | Chip không có câu bán hàng, nhưng nhãn khóa là tín hiệu trả phí trong khung trò chuyện (nhóm P-4 và M11 từng lo) | Giữ quy tắc: tối đa 1 lần/30 ngày, không bao giờ sau tiền/mất việc/nợ, không trong khung giờ nhạy cảm |
+| Câu 11: hội đồng luôn tốn Nil, kể cả hội đồng mở cho Free | Thay câu «Đã gồm trong Premium»; dòng chi phí «Sẽ dùng tối đa {N} Nil» áp cho mọi người dùng | {N} phải là số thật; màn Premium và tờ Free phải nói cùng một điều về Nil |
+
+Các câu còn lại theo đề xuất, không đổi kết quả nhóm.

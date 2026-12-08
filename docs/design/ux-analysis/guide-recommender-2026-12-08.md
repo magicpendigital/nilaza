@@ -37,3 +37,10 @@ Chip Người dẫn (tối, sáng, 360, 412); sau «Ở lại đây»; sau «M�
 - Dòng ⓘ «không lưu thêm» chỉ giữ nếu máy chủ đúng như vậy.
 - Phụ thuộc lô ví/sự kiện, Người dẫn v2, ngữ cảnh chat 3 tin chưa vào `main`.
 - Quyền riêng tư: bộ chấm Gemini Decision 1 là bên nhận dữ liệu mới (cần Owner duyệt riêng).
+
+## Cập nhật sau quyết định của Owner (08/12/2026)
+
+- Mở phòng mới mặc định **điền sẵn** tin vừa rồi cho mọi chủ đề, có hàng chọn «Điền sẵn tin nhắn vừa rồi» (≥ 44 px) ngay trên ô nhập; chủ đề nhạy cảm không còn phòng trống mặc định. Rủi ro: người ngồi cạnh thấy tin riêng tư; cần chạy lại nhóm khách hàng.
+- Tài khoản Free thấy chip hội đồng với nhãn khóa/Premium cùng kiểu người dẫn bị khóa; chip vẫn không có câu bán hàng. Chip trong chat chỉ gợi ý người dẫn mở được; khu vực khác (danh sách, khám phá) được gợi ý cả người dẫn bị khóa nếu hợp.
+- Hội đồng luôn tốn Nil: dòng «Sẽ dùng tối đa {N} Nil» ở màn tạo cho mọi người dùng.
+- Danh từ chung «người dẫn», «hội đồng» viết thường giữa câu, khớp ChatHub và Paywall; hoa ở đầu câu, nút, tiêu đề và trước tên riêng.

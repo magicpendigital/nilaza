@@ -42,7 +42,7 @@
     },
     {
       "id": "GF-05",
-      "vi": "Nếu bạn muốn nhìn chuyện này từ nhiều phía, một Hội đồng nhỏ ({A}, {B} và {C}) có thể mang đến vài góc nhìn khác nhau.",
+      "vi": "Nếu bạn muốn nhìn chuyện này từ nhiều phía, một hội đồng nhỏ ({A}, {B} và {C}) có thể mang đến vài góc nhìn khác nhau.",
       "en": "If you would like to look at this from several sides, a small Council ({A}, {B} and {C}) can offer a few different perspectives.",
       "where": "Thân chip Hội đồng cho Premium",
       "v1": {
@@ -52,7 +52,7 @@
     },
     {
       "id": "GF-06",
-      "vi": "Xem Hội đồng này",
+      "vi": "Xem hội đồng này",
       "en": "See this Council",
       "where": "Nút chính chip Hội đồng (Premium)",
       "v1": {
@@ -62,9 +62,9 @@
     },
     {
       "id": "GF-07",
-      "vi": "Nếu bạn muốn có nhiều góc nhìn, Hội đồng có thể giúp: vài Người dẫn cùng góp tiếng nói của mình.",
+      "vi": "Nếu bạn muốn có nhiều góc nhìn, hội đồng có thể giúp: vài người dẫn cùng góp tiếng nói của mình.",
       "en": "If you would like more perspectives, a Council can help: a few guides each offer their own.",
-      "where": "Thân chip Hội đồng cho Free (tối đa 1 lần/30 ngày; CHỈ cho chủ đề không nhạy cảm). Vòng 7: bỏ câu «quyền lợi của Premium» khỏi chip; chỉ còn ở dòng «Ai dùng được» trong tờ GF-11. Chip có nhắc gói trả phí không bao giờ hiện trong khung giờ nhạy cảm",
+      "where": "Thân chip Hội đồng cho Free (tối đa 1 lần/30 ngày; CHỈ cho chủ đề không nhạy cảm). Vòng 7: bỏ câu «quyền lợi của Premium» khỏi chip; chỉ còn ở dòng «Ai dùng được» trong tờ GF-11. Chip có nhắc gói trả phí không bao giờ hiện trong khung giờ nhạy cảm. Owner 08/12 (câu 2): Free thấy chip này; hội đồng cần Premium mang nhãn khóa/Premium như người dẫn bị khóa (nhãn hình ảnh, không thêm câu bán hàng)",
       "v1": {
         "vi": "Chuyện này có nhiều mặt. Hội đồng gồm vài Người dẫn cùng góp góc nhìn là một quyền lợi của Premium.",
         "en": "This has many sides. A Council, where a few guides each offer a perspective, is a Premium benefit."
@@ -81,7 +81,7 @@
     },
     {
       "id": "GF-08",
-      "vi": "Tìm hiểu Hội đồng",
+      "vi": "Tìm hiểu hội đồng",
       "en": "Learn about the Council",
       "where": "Nút chính chip Hội đồng (Free); chỉ mở tờ thông tin GF-11"
     },
@@ -115,7 +115,7 @@
     },
     {
       "id": "GF-10",
-      "vi": "Tắt gợi ý Người dẫn và Hội đồng",
+      "vi": "Tắt gợi ý người dẫn và hội đồng",
       "en": "Turn off guide and Council suggestions",
       "where": "Nút trong tờ ⓘ; tắt toàn bộ, không chỉ một chủ đề",
       "v1": {
@@ -125,7 +125,7 @@
     },
     {
       "id": "GF-11",
-      "vi": "Hội đồng là nơi vài Người dẫn cùng nhìn một câu chuyện từ những góc khác nhau, mỗi người một giọng riêng.",
+      "vi": "Hội đồng là nơi vài người dẫn cùng nhìn một câu chuyện từ những góc khác nhau, mỗi người một giọng riêng.",
       "en": "A Council is where a few guides look at one story from different angles, each in their own voice.",
       "where": "Tờ thông tin Hội đồng cho Free; câu «quyền lợi của Premium» chỉ còn trên chip (GF-07) và dòng «Ai dùng được: tài khoản Premium.»; có nút mua riêng (mở màn gói đầy đủ) và «Để sau» cùng cỡ",
       "v5": {
@@ -146,7 +146,7 @@
     },
     {
       "id": "GF-13",
-      "vi": "Gợi ý Người dẫn và Hội đồng",
+      "vi": "Gợi ý người dẫn và hội đồng",
       "en": "Guide and Council suggestions",
       "where": "Tên hàng cài đặt trong nhóm Cá nhân hóa của Tôi (không đặt tên «Trò chuyện», trùng tab)",
       "v1": {
@@ -182,7 +182,7 @@
     },
     {
       "id": "GF-15",
-      "vi": "Đã tắt gợi ý Người dẫn và Hội đồng. Bạn có thể bật lại ở Tôi → Gợi ý Người dẫn và Hội đồng.",
+      "vi": "Đã tắt gợi ý người dẫn và hội đồng. Bạn có thể bật lại ở Tôi → Gợi ý người dẫn và hội đồng.",
       "en": "Guide and Council suggestions are off. You can turn them back on in Me → Guide and Council suggestions.",
       "where": "Dòng xác nhận sau khi bấm GF-10",
       "v1": {
@@ -318,7 +318,7 @@
       "id": "GF-28",
       "vi": "Sẽ dùng tối đa {N} Nil",
       "en": "Will use up to {N} Nil",
-      "where": "Dòng ngay trên nút «Bắt đầu Hội đồng». {N} lấy từ màn Hội đồng thật (lô ví Nil); nếu Owner quyết đã gồm trong Premium thì thay bằng «Đã gồm trong Premium»",
+      "where": "Dòng ngay trên nút «Bắt đầu Hội đồng». {N} lấy từ màn Hội đồng thật (lô ví Nil); nếu Owner quyết đã gồm trong Premium thì thay bằng «Đã gồm trong Premium» Owner 08/12 (câu 11): áp cho MỌI người dùng (Premium và hội đồng mở cho Free), luôn tốn Nil, không có bản «Đã gồm trong Premium»",
       "reviewState": "revised after round-5 review; needs re-check",
       "round5Reason": "M1: cost visible before pressing",
       "v5": {
@@ -328,7 +328,7 @@
     },
     {
       "id": "GF-29",
-      "vi": "Cùng lúc: các Người dẫn trả lời gần như đồng thời.",
+      "vi": "Cùng lúc: các người dẫn trả lời gần như đồng thời.",
       "en": "At once: the guides answer at about the same time.",
       "where": "Dòng giải thích dưới lựa chọn «Cùng lúc» ở màn tạo Hội đồng",
       "reviewState": "PASS (round-5 AI review, conditions in the review file)",
@@ -336,7 +336,7 @@
     },
     {
       "id": "GF-30",
-      "vi": "Lần lượt: từng Người dẫn trả lời sau người trước, chậm hơn nhưng dễ đọc.",
+      "vi": "Lần lượt: từng người dẫn trả lời sau người trước, chậm hơn nhưng dễ đọc.",
       "en": "One by one: each guide answers after the previous one; slower but easier to read.",
       "where": "Dòng giải thích dưới lựa chọn «Lần lượt»",
       "reviewState": "PASS (round-5 AI review, conditions in the review file)",
@@ -388,18 +388,6 @@
       "v5": {
         "vi": "Bạn có thể tắt gợi ý ở «Vì sao?».",
         "en": "You can turn suggestions off under 'Why?'."
-      }
-    },
-    {
-      "id": "GF-35",
-      "vi": "Mang tin nhắn vừa rồi sang",
-      "en": "Bring over my last message",
-      "where": "Nút phụ ở phòng mới TRỐNG khi chuyện nhạy cảm; khách chạm mới điền sẵn",
-      "reviewState": "revised after round-5 review; needs re-check",
-      "round5Reason": "M5",
-      "v5": {
-        "vi": "Mang tin vừa rồi sang",
-        "en": "Bring my last message over"
       }
     },
     {
@@ -472,11 +460,18 @@
     },
     {
       "id": "GF-44",
-      "vi": "Nhập câu hỏi cho Hội đồng",
+      "vi": "Nhập câu hỏi cho hội đồng",
       "en": "Type a question for the Council",
       "where": "Chữ gợi ý (placeholder) của ô «Câu hỏi cho Hội đồng» khi để rỗng (chủ đề nhạy cảm)",
       "reviewState": "new in round 7 (canvas only); needs re-check"
+    },
+    {
+      "id": "GF-45",
+      "vi": "Điền sẵn tin nhắn vừa rồi",
+      "en": "Pre-fill my last message",
+      "where": "Hàng chọn (mặc định BẬT) ngay trên ô nhập của phòng mới và ô câu hỏi hội đồng; bỏ chọn = ô rỗng. Owner 08/12 (câu 1). Thay GF-35 (đã bỏ)",
+      "reviewState": "new in round 8 (Owner decision); needs re-check"
     }
   ],
-  "round": 7
+  "round": 8
 }

@@ -1,6 +1,6 @@
 # Gợi ý Người dẫn và Hội đồng trong khung trò chuyện — thiết kế (08/12/2026)
 
-Trạng thái: **bản thiết kế để Owner duyệt; chưa có mã, chưa có SQL, chưa deploy.** Mọi con số (ngưỡng, tần suất, chi phí) là **ƯỚC TÍNH hoặc GIẢ THUYẾT chưa đo**, Admin chỉnh được sau này.
+Trạng thái: **Owner đã trả lời 12 câu hỏi ngày 08/12/2026 (mục 12); thiết kế đã sửa theo các quyết định đó và canvas vòng 8 đang đồng bộ; chờ Owner xem lại bản vẽ cuối rồi mới giao lô GR1. Chưa có mã, chưa có SQL, chưa deploy.** Mọi con số (ngưỡng, tần suất, chi phí) là **ƯỚC TÍNH hoặc GIẢ THUYẾT chưa đo**, Admin chỉnh được sau này.
 Hồ sơ đi kèm: `docs/feature-plans/guide-recommender-design-2026-12-08.json`, phân tích UX `docs/design/ux-analysis/guide-recommender-2026-12-08.md`, bản ghi hội đồng khách hàng `docs/customer-reviews/guide-recommender-2026-12-08.md`, bản ghi rà nội dung `docs/design/guide-recommender/CONTENT_REVIEW_2026-12-08.md`, trang canvas `guide-fit-2026-12-08` (xem `docs/design/ARTIFACT_REGISTRY.json`).
 
 ## 0. Tóm tắt cho Owner
@@ -8,7 +8,7 @@ Hồ sơ đi kèm: `docs/feature-plans/guide-recommender-design-2026-12-08.json`
 - **Việc cần làm (Owner 07/12):** khi người dùng nói về một chủ đề mà Người dẫn họ đang chọn có thể chưa hợp nhất, hệ thống phân tích chủ đề và **gợi ý Người dẫn hợp hơn**, hoặc **gợi ý lập Hội đồng** (nhiều góc nhìn, quyền lợi Premium, tối đa 5 người dẫn). Việc này dùng lại chỗ «Minh Tâm» từng giữ trong thiết kế (Minh Tâm **không phải** Người dẫn thật).
 - **Cách làm đề xuất (ngắn):** một bước phân loại nhẹ ở máy chủ, chạy **song song** với câu trả lời, chỉ xếp hạng trong **danh sách Người dẫn cho phép** và **không sinh chữ**. Máy chủ chỉ trả mã (đích gợi ý, mã lý do); **toàn bộ câu chữ do app giữ, đã qua rà nội dung**. Kết quả hiện thành **một dòng nhỏ, bình tĩnh, tắt được** dưới câu trả lời, tối đa một lần mỗi cuộc, không bao giờ khi có tín hiệu khủng hoảng, không khi hết năng lượng, không lặp lại sau khi người dùng đã từ chối.
 - **Chi phí một lần phân loại (ƯỚC TÍNH, công thức ở mục 8):** khoảng **3–6 đồng** (Gemini Decision 1 hoặc DeepSeek Flash qua OpenRouter), tương đương **2–5% một lượt chat Sonnet (159đ)**; máy chủ chỉ gọi khi qua hết các chốt chặn, nên trung bình thấp hơn. Nilaza chịu phí này, **không trừ Nil**.
-- **Cần Owner quyết** ở mục 12 (12 câu). Quan trọng nhất: cách chip mở phòng mới (không tự gửi tin), có hiện Hội đồng cho tài khoản Free không, và nhà cung cấp chấm (OpenRouter trước, Gemini sau khi duyệt quyền riêng tư).
+- **Quyết định của Owner (08/12/2026, mục 12):** mở phòng mới **mặc định điền sẵn tin vừa rồi, có hàng chọn bỏ điền** (mọi chủ đề); tài khoản Free **thấy** chip hội đồng, hội đồng cần Premium mang **nhãn khóa/Premium** như người dẫn bị khóa; chip trong chat chỉ gợi ý người dẫn **mở được ngay**, nơi khác trong giao diện được gợi ý cả người dẫn bị khóa nếu hợp; hội đồng **luôn tốn Nil** (trừ vào ví Nil), kể cả hội đồng mở cho Free; bộ chấm: chat-JSON trước, Gemini sau khi duyệt quyền riêng tư; quy tắc viết hoa: danh từ chung viết thường giữa câu.
 
 ## 1. Whole-App Impact Brief
 
@@ -54,7 +54,7 @@ Máy chủ tự áp ngưỡng và tự ghép **mã lý do** (`topic_fit`, `many_
 ### 3.4 Quy tắc chọn (GIẢ THUYẾT, Admin chỉnh; chưa đo trên tin thật)
 | Kết quả | Điều kiện khởi đầu |
 |---|---|
-| Gợi ý Người dẫn | `p_best ≥ 0,70` **và** `p_best − p_hiện_tại ≥ 0,30`; `p_hiện_tại < 0,40`; Người dẫn đích **mở được ngay với tài khoản này** (Free/Premium theo cấu hình Admin, cộng sự kiện đang mở). **Không gợi ý Người dẫn đang khóa Premium cho tài khoản Free** (không biến gợi ý thành chào bán). |
+| Gợi ý Người dẫn | `p_best ≥ 0,70` **và** `p_best − p_hiện_tại ≥ 0,30`; `p_hiện_tại < 0,40`; Người dẫn đích **mở được ngay với tài khoản này** (Free/Premium theo cấu hình Admin, cộng sự kiện đang mở). **Chip trong chat không gợi ý Người dẫn đang khóa Premium cho tài khoản Free** (Owner 08/12, câu 3). Ngoài khung chat (danh sách, khám phá), gợi ý **được phép** hiện người dẫn bị khóa kèm nhãn khóa/Premium như phần còn lại của app, miễn người dẫn đó hợp với điều người dùng đang trò chuyện. |
 | Gợi ý Hội đồng | `dilemma ≥ 0,70` **và** có ≥ 2–3 Người dẫn với `p ≥ 0,20`; mẫu = mẫu Hội đồng khớp `topic_key`; thành viên = mẫu ∩ danh sách cho phép, **gồm cả Người dẫn hiện tại**, tối đa 5 (mặc định 3). Có Hội đồng và Người dẫn cùng đủ điều kiện → ưu tiên Hội đồng chỉ khi `dilemma` cao hơn `p_best`, ngược lại Người dẫn (rẻ hơn, nhẹ hơn). |
 | Không gợi ý | `distress ≥ 0,5`; hoặc không điều kiện nào đạt; hoặc bất kỳ chốt chặn ở mục 4. |
 
@@ -102,7 +102,7 @@ Hai biến thể, chọn theo **chủ đề có nhạy cảm không** (tình c�
 - Nút ⓘ trên chip đổi thành chữ **«Vì sao?»** (GF-27, vùng chạm ≥ 44 px) để không trùng ⓘ ở thanh đầu phòng chat (M15).
 - Giọng **phỏng đoán có điều kiện** («có vẻ», «nếu bạn muốn»), không phân loại chắc chắn hoàn cảnh người dùng, không ngầm nói Người dẫn hiện tại chưa đủ.
 - «Ở lại đây» ngang cấp thị giác và cùng chiều rộng với nút chính (xếp dọc khi hàng hẹp); không làm mờ, không confirm-shaming.
-- Chạm **Mở cuộc trò chuyện mới**: mở phòng của Người dẫn đích với **lời chào của họ**. Chủ đề **không nhạy cảm**: **ô nhập điền sẵn tin vừa rồi, chưa gửi, sửa hoặc xóa bằng một chạm**, dòng nhỏ «Tin nhắn vừa rồi của bạn đã được điền sẵn…» (lời của Nilaza). Chủ đề **nhạy cảm**: **phòng trống**, có nút phụ «Mang tin vừa rồi sang» (GF-35) để người dùng tự mang sang nếu muốn (nhóm khách hàng M5: người ngồi cạnh có thể nhìn thấy tin riêng tư). Luôn có liên kết «Quay lại cuộc trò chuyện trước»; cuộc cũ giữ nguyên (câu hỏi 1). Ngay dưới nút chip có câu chi phí GF-31 «Cuộc trò chuyện mới dùng Nil giống như mọi cuộc trò chuyện khác.» để người dùng Free biết trước khi gửi tin đầu (vòng kiểm lại N-4).
+- Chạm **Mở cuộc trò chuyện mới**: mở phòng của Người dẫn đích với **lời chào của họ** và **tin vừa rồi điền sẵn trong ô nhập, chưa gửi, sửa hoặc xóa bằng một chạm** (Owner 08/12, câu 1). Ngay trên ô có **hàng chọn «Điền sẵn tin nhắn vừa rồi» (GF-45, mặc định BẬT, vùng chạm ≥ 44 px)**; bỏ chọn thì phòng trống. Quy tắc này áp cho **mọi chủ đề**, kể cả nhạy cảm (đã bỏ nút «Mang tin vừa rồi sang», GF-35). **Rủi ro còn ghi nhận (nhóm khách hàng M5):** người ngồi cạnh có thể thấy tin riêng tư đã điền sẵn; vì thế hàng chọn luôn hiện ngay trên ô và mặc định chỉ điền, **không bao giờ tự gửi**. Luôn có liên kết «Quay lại cuộc trò chuyện trước»; cuộc cũ giữ nguyên. Ngay dưới nút chip có câu chi phí GF-31 «Cuộc trò chuyện mới dùng Nil giống như mọi cuộc trò chuyện khác.» để người dùng Free biết trước khi gửi tin đầu (vòng kiểm lại N-4).
 - Chạm **Ở lại đây**: chip biến mất, không thông báo, chỉ ghi mã trên máy.
 
 ### 5.2 Gợi ý Hội đồng
@@ -111,9 +111,9 @@ Với **Premium** (hoặc có sự kiện mở Hội đồng):
 > Nếu bạn muốn nhìn chuyện này từ nhiều phía, một **Hội đồng** nhỏ ({A}, {B} và {C}) có thể mang đến vài góc nhìn khác nhau.
 > [ Xem Hội đồng này ]  [ Ở lại đây ]
 
-«Xem Hội đồng này» → màn tạo Hội đồng đã chọn sẵn mẫu và thành viên, **người dùng chỉnh được và phải bấm bắt đầu** (không tự tốn lượt). Ô «Câu hỏi cho Hội đồng» là **ô sửa được có nút ×**; chủ đề nhạy cảm thì ô **rỗng** và có nút phụ «Mang tin nhắn vừa rồi sang» như chip Người dẫn (vòng kiểm lại N-2). Ngay trên nút «Bắt đầu Hội đồng» có dòng **chi phí** «Dùng khoảng {N} Nil» (hoặc «Đã gồm trong Premium» nếu Owner quyết; GF-28; cả năm chân dung đều nêu thiếu dòng này, M1) và dòng giải thích «Cùng lúc» / «Lần lượt» (GF-29, GF-30).
+«Xem Hội đồng này» → màn tạo Hội đồng đã chọn sẵn mẫu và thành viên, **người dùng chỉnh được và phải bấm bắt đầu** (không tự tốn lượt). Ô «Câu hỏi cho hội đồng» là **ô sửa được có nút ×**, **điền sẵn mặc định** với cùng hàng chọn GF-45 như chip người dẫn (Owner 08/12, câu 1). Ngay trên nút «Bắt đầu Hội đồng» có dòng **chi phí** «Sẽ dùng tối đa {N} Nil» (GF-28; Owner 08/12, câu 11: **hội đồng luôn tốn Nil**, trừ vào ví Nil cho đến khi hết, áp cho cả hội đồng mở cho Free; không có bản «đã gồm trong Premium»; cả năm chân dung đều nêu thiếu dòng này, M1) và dòng giải thích «Cùng lúc» / «Lần lượt» (GF-29, GF-30).
 
-Với **Free** (quy tắc rất hạn chế, câu hỏi 2): tối đa **một lần mỗi 30 ngày**, chỉ khi mọi chốt chặn qua, và **chỉ với chủ đề không nhạy cảm** (quyết định, sự nghiệp, thay đổi); **không bao giờ** sau chủ đề tình cảm, gia đình hay nỗi lo, để không dùng chuyện riêng làm cớ mời mua:
+Với **Free** (Owner 08/12, câu 2: **Free thấy chip**; hội đồng cần Premium mang **nhãn khóa/Premium cùng kiểu người dẫn bị khóa**, hội đồng mở cho Free thì không khóa nhưng vẫn tốn Nil): tối đa **một lần mỗi 30 ngày**, chỉ khi mọi chốt chặn qua, và **chỉ với chủ đề không nhạy cảm** (quyết định, sự nghiệp, thay đổi); **không bao giờ** sau chủ đề tình cảm, gia đình hay nỗi lo, để không dùng chuyện riêng làm cớ mời mua:
 > **Gợi ý của Nilaza** · [Vì sao?]
 > Nếu bạn muốn có nhiều góc nhìn, Hội đồng có thể giúp: vài Người dẫn cùng góp tiếng nói của mình.
 > [ Tìm hiểu Hội đồng ]  [ Ở lại đây ]
@@ -196,21 +196,30 @@ Giả định theo `docs/NIL_MODEL_PRICING_2026-12-05.vi.md`: tỉ giá 26.000đ
 - **Chưa kiểm chứng:** mọi số ở mục 3.4, 6 và 8; việc `ai-persona-chat` có thể đính thêm `guide_fit` mà không làm chậm `done` (cần đo); chip hiện đúng ở 360 và 412 px, chữ 150%, TalkBack; hội đồng khách hàng chỉ là người dùng giả định.
 - **Hội đồng khách hàng và rà nội dung** đã chạy trên bản vẽ (giả định, mục dưới trong các bản ghi); câu chữ **chưa** qua người thật.
 
-## 12. Câu hỏi cho Owner (12 câu; 7, 11, 12 mới sau nhóm khách hàng)
+## 12. Quyết định của Owner (12 câu, trả lời 08/12/2026)
 
-1. Chạm «Mở cuộc trò chuyện mới»: chủ đề không nhạy cảm → phòng mới **kèm tin vừa rồi điền sẵn nhưng chưa gửi, sửa được**; chủ đề nhạy cảm → **phòng trống** + nút «Mang tin vừa rồi sang» (đề xuất sau nhóm khách hàng M5); không bao giờ tự gửi: đồng ý?
-2. Tài khoản **Free** có thấy chip Hội đồng (tối đa 1 lần/30 ngày, chỉ mở tờ thông tin, không nút mua trên chip) hay **không bao giờ**?
-3. Gợi ý **chỉ trong** các Người dẫn mở được ngay với tài khoản (không gợi ý Người dẫn khóa Premium cho Free): đồng ý?
-4. Bộ chấm lô đầu dùng **đường chat-JSON đang chạy** (≈ 4đ/lần, không bên nhận dữ liệu mới) rồi chuyển sang **Gemini Decision 1** khi Owner duyệt quyền riêng tư: đồng ý?
-5. Tần suất khởi đầu (1 chip/cuộc, 2/ngày, nghỉ 30 ngày sau từ chối, 2 lần từ chối thì nghỉ 30 ngày) và ngưỡng bảo thủ: đồng ý để chỉnh theo số đo?
-6. **Hết năng lượng thì dừng hẳn, không có «chế độ nhẹ»** (07/12) thay cho phương án 05/12: xác nhận?
-7. Công tắc «Gợi ý Người dẫn và Hội đồng» mặc định **bật** (nhà cung cấp A, cùng bên nhận dữ liệu với chat) kèm một thông báo **một lần trước lần đọc đầu tiên** (rà soát chữ vòng 5: dòng ở chip chỉ hiện sau khi đã đọc nên chưa đủ); **bắt buộc bật tay (opt-in) nếu dùng Gemini**: đồng ý? (Hai chân dung nặng về cảm xúc/riêng tư muốn opt-in cả với A.)
-8. Tên và câu chữ: «Gợi ý của Nilaza», «Mở cuộc trò chuyện mới», «Ở lại đây», «Hội đồng»: giữ hay đổi? Và quy tắc viết hoa: «Người dẫn», «Hội đồng» viết hoa giữa câu (như bản nháp) hay viết thường như phần còn lại của app (rà ngôn ngữ khuyến nghị theo app)?
-9. Dòng ⓘ **không** hứa «không lưu thêm» cho đến khi kiểm máy chủ; chỉ dẫn tới Chính sách quyền riêng tư (đã sửa theo rà an toàn): đồng ý?
-10. Chủ đề **nhạy cảm** (tình cảm, gia đình, nỗi lo, điều ngoài tầm kiểm soát) dùng chip **không nêu chủ đề** (bằng tên nhân vật, không phải nhãn chủ đề), và chip Hội đồng cho Free **không** hiện sau các chủ đề này **và cả khi chủ đề là tiền, mất việc, nợ**: đồng ý?
-11. **Hội đồng tốn Nil hay đã gồm trong Premium?** Màn tạo Hội đồng cần một dòng chi phí thật trước nút bắt đầu (cả năm chân dung nêu); mới chỉ có giả định ≈ 57 Nil (bản 2, mục 8).
-12. Quy tắc đặt tên cho lô roster v2: Người dẫn có **tên nhân vật** (không phải nhãn chủ đề) và có **ảnh + một dòng mô tả**; Người dẫn thiếu hai thứ đó không được gợi ý: đồng ý?
+Trạng thái: **đã trả lời cả 12 câu**; thiết kế mục 4–6 và canvas vòng 8 đã sửa theo. Chữ của Owner được tóm lại, không thay nghĩa.
+
+1. **Mở phòng mới:** mặc định **điền sẵn tin vừa rồi**; người dùng có thể **bỏ chọn** để tạo phòng trống (áp mọi chủ đề). Không bao giờ tự gửi. *Ghi nhận rủi ro:* chủ đề nhạy cảm có thể lộ tin riêng tư cho người ngồi cạnh; giảm bằng hàng chọn luôn hiện trên ô nhập.
+2. **Tài khoản Free thấy chip hội đồng**; hội đồng cần trả phí mang **nhãn / biểu tượng Premium hoặc khóa** như các người dẫn bị khóa.
+3. **Trong chat** chỉ gợi ý người dẫn **mở được ngay**; **ở phần giao diện khác** được gợi ý cả người dẫn mở được ngay hoặc đang khóa, miễn hợp với nội dung người dùng đang trò chuyện.
+4. Bộ chấm: chat-JSON đang chạy trước, Gemini Decision 1 sau khi Owner duyệt quyền riêng tư (theo đề xuất).
+5. Ngưỡng và tần suất khởi đầu: đồng ý, chỉnh theo số đo.
+6. Hết năng lượng thì **dừng hẳn**, không có «chế độ nhẹ».
+7. Công tắc mặc định bật kèm thông báo một lần trước lần đọc đầu tiên; **bắt buộc bật tay nếu dùng Gemini** (theo đề xuất).
+8. Tên gọi và viết hoa: **theo đề xuất sau phân tích UX** (xem mục 14). «Gợi ý của Nilaza», «Mở cuộc trò chuyện mới», «Ở lại đây» giữ; «người dẫn», «hội đồng» viết thường giữa câu (khớp phần còn lại của app).
+9. Chữ tờ giải thích không hứa «không lưu thêm» cho đến khi kiểm máy chủ: đồng ý.
+10. Chủ đề nhạy cảm dùng chip không nêu chủ đề; Free không thấy chip hội đồng sau tiền, mất việc, nợ: đồng ý.
+11. **Hội đồng dành cho Premium và mỗi lần dùng đều tốn Nil**, trừ vào ví Nil cho đến khi hết. Một số hội đồng mở cho Free cũng tốn Nil, trừ thẳng vào ví. Màn tạo hội đồng luôn có dòng chi phí.
+12. Quy tắc đặt tên roster v2 (tên nhân vật, ảnh, một dòng mô tả; thiếu thì không được gợi ý): đồng ý.
 
 ## 13. Kết quả nhóm khách hàng giả định (08/12)
 
 Bản ghi: [`docs/customer-reviews/guide-recommender-2026-12-08.md`](../../customer-reviews/guide-recommender-2026-12-08.md). Năm chân dung (AI, chỉ đọc nguồn board, không xem ảnh dựng): 7 phát hiện P1, không P0; các thay đổi đã vào thiết kế và canvas vòng 5. **Vòng kiểm lại** (ba chân dung ảnh hưởng nhiều nhất, trên canvas vòng 6, chỉ đọc nguồn): không còn P1 «vẫn chặn», cả ba «duyệt kèm sửa», phát hiện mới đều P2/P3 và đã đưa vào canvas vòng 7 (mẫu chip nhẹ hơn, tờ thông báo một lần, ô Hội đồng sửa được, bỏ «Premium» khỏi chip, chi phí Nil dưới chip Người dẫn). **Chưa chạy lại nhóm trên canvas vòng 7.** Điều kiện phát hành chung: mọi chữ giữ chỗ ({N}, mô tả/avatar Người dẫn, liên kết) là dữ liệu thật.
+
+## 14. Tên gọi và viết hoa (câu 8, phân tích UX 08/12)
+
+- **Đã kiểm trong app:** danh từ chung viết **thường** giữa câu («Tìm người dẫn hoặc chủ đề», «Ba người dẫn cùng soi một quyết định», «Hội đồng là AI mô phỏng nhiều người dẫn…» khi mở đầu câu); **viết hoa** ở đầu câu, tiêu đề, nút, và khi đứng trước tên riêng («Người dẫn Đạo», «Người dẫn Thanh Vân»).
+- **Quy tắc đề xuất (Owner đã đồng ý theo đề xuất):** «người dẫn», «hội đồng» viết thường giữa câu; hoa ở đầu câu/nút/tiêu đề và khi đứng trước tên («Người dẫn Thanh Vân»). Nút giữ nguyên: «Mở cuộc trò chuyện mới», «Ở lại đây», «Xem hội đồng này», «Tìm hiểu hội đồng». Tên hàng cài đặt: «Gợi ý người dẫn và hội đồng».
+- **Lý do UX:** viết hoa giữa câu làm chip trông như một nhãn hệ thống hoặc quảng cáo; viết thường giữ giọng bình tĩnh, khớp ChatHub và Paywall. «Gợi ý của Nilaza» giữ vì là nhãn nguồn, cần tách khỏi lời của người dẫn.
+- Chữ trong `copy-drafts.json` (vòng 8) đã đổi theo quy tắc; chữ trong các tài liệu thiết kế dùng viết hoa theo văn bản tóm tắt, không phải chữ giao diện.
