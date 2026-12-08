@@ -503,6 +503,34 @@
       "en": "Summary",
       "where": "Tiêu đề tờ «Xem» của GF-47: hiện đúng nội dung tóm tắt người dẫn mới đọc, kèm nút «Bỏ tóm tắt»",
       "reviewState": "new 08/12; needs content review"
+    },
+    {
+      "id": "GF-50",
+      "vi": "Xem",
+      "en": "View",
+      "where": "Nút chữ trên dòng GF-47",
+      "reviewState": "new 08/12 (canvas round 9); needs content review"
+    },
+    {
+      "id": "GF-51",
+      "vi": "Bỏ",
+      "en": "Remove",
+      "where": "Nút chữ trên dòng GF-47: bỏ bản tóm tắt",
+      "reviewState": "new 08/12 (canvas round 9); needs content review"
+    },
+    {
+      "id": "GF-52",
+      "vi": "Bỏ tóm tắt",
+      "en": "Remove summary",
+      "where": "Nút trong tờ GF-49",
+      "reviewState": "new 08/12 (canvas round 9); needs content review"
+    },
+    {
+      "id": "GF-53",
+      "vi": "Đóng",
+      "en": "Close",
+      "where": "Nút đóng tờ GF-49",
+      "reviewState": "new 08/12 (canvas round 9); needs content review"
     }
   ],
   "round": 9
