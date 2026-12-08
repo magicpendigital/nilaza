@@ -52,7 +52,7 @@
     "apps/admin/workflow-catalog.js"
   ],
   "untouchedSurfaces": [
-    "apps/admin/*, packages/* (not in this record)",
+    "apps/admin/* except two source digests in apps/admin/workflow-catalog.js; packages/* (not in this record)",
     "ai-oracle-turn, ai-council and every other Edge Function",
     "Council chip and Council creation screen: not built, they wait for the Nil wallet (cost line GF-28); the app never sends guide_fit_council",
     "SQL, migrations, secrets, provider switches, Supabase and Vercel settings",
