@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "taskId": "guide-recommender-gr1-2026-12-08",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "GR1 SERVER PART: guide / Council suggestion in chat. New _shared/guide-fit.ts (scorer), _shared/guide-fit-summary.ts (carry-over summary), ai-persona-chat glue (guide-fit-run.ts) and index.ts additive done.guide_fit plus a handoff_summary action; Deno tests; then deploy of ai-persona-chat only. App/UI part of GR1 is recorded separately in the same file once the design registry entry is owner-approved.",
+  "goal": "Let the chat server score the latest three messages of a person against the allowlisted guides (and Council templates) and return a code-only suggestion in done.guide_fit, only when the app asks (guide_fit_ok), in parallel with the reply and under a 4 s budget, with crisis, 24 h safety, distress and blocked-topic gates at the server; and make a short neutral summary of the old chat on request, carried through the existing handoffContext channel. An old app without the flag gets exactly today's reply.",
+  "successCriteria": [
+    "guide_fit appears in done only when the request carries guide_fit_ok: true; without it the reply body is byte-for-byte the previous shape.",
+    "A crisis message never reaches the scorer, a safety reply within 24 h or an unreadable safety history means no suggestion and no model call, high distress means none and quiet, abuse_control / loss_grief / health never produce a chip; ranking only among allowlisted slugs; the scorer sees at most the person's last 3 messages.",
+    "Scorer error, malformed answer, safety block or more than 4 s means guide_fit none and never delays done beyond the reply plus 1 s; telemetry (usage_events guide_fit_evaluated) carries codes and numbers only.",
+    "handoff_summary returns at most 600 characters, neutral third person, no diagnostic label, no self-harm wording; any failure returns summary null so the app falls back to the last three messages; it does not use the chat daily limit.",
+    "Deno tests for allowlist, thresholds, crisis gate without model call, error and timeout, summary truncation and sanitisation pass; deno check of index.ts passes; no SQL, no secret and no setting changes."
+  ],
+  "writeScope": [
+    "supabase/functions/_shared/guide-fit.ts",
+    "supabase/functions/_shared/guide-fit_test.ts",
+    "supabase/functions/_shared/guide-fit-summary.ts",
+    "supabase/functions/_shared/guide-fit-summary_test.ts",
+    "supabase/functions/ai-persona-chat/index.ts",
+    "supabase/functions/ai-persona-chat/guide-fit-run.ts",
+    "supabase/functions/ai-persona-chat/guide-fit-run_test.ts",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/mobile/*, apps/admin/*, packages/* (not in this part of the record)",
+    "ai-oracle-turn, ai-council and every other Edge Function; the chat contract fields of persona chat",
+    "SQL, migrations, secrets, provider switches, Supabase and Vercel settings",
+    "Nil wallet and pricing",
+    "`.claude/` stays local."
+  ],
+  "impact": {
+    "entryPoint": "ai-persona-chat only: optional request fields guide_fit_ok, guide_fit_candidates, guide_fit_council and action handoff_summary; optional response field guide_fit in the done event / JSON body. No new function.",
+    "dataWrite": "No table or column is created. usage_events gets two event names with content-free metadata (guide_fit_evaluated, handoff_summary_generated) and the existing nilaza_claim_daily_attempt RPC counts guide_fit_attempted and handoff_summary_attempted per day (generic event names, no migration).",
+    "backendContract": "Additive and optional. Old apps send none of the new fields and receive the same body as before. The summary travels through the existing userContext.handoffContext (safeSummary at most 600 characters), so persona-context.ts is unchanged.",
+    "adminVisibility": "None in this lot (Admin settings are lot GR3). A push to main still deploys Admin staging.",
+    "privacySafety": "Same provider route as persona chat (OpenRouter, data class sensitive, strict trace redaction); no new data recipient. The scorer receives at most the person's last three messages and the allowlisted guide list; guide replies are never sent to it. Crisis screening and the 115 reply run first and unchanged; the scorer is never called on a crisis turn or within 24 h of a safety reply; the 24 h check fails closed.",
+    "observability": "usage_events guide_fit_evaluated: status, reason, topic code, target slug, template, latency, attempts, model, confidence number; handoff_summary_generated: reason, latency, length. No message text.",
+    "rollback": "Redeploy the previous ai-persona-chat version (Supabase function version history) or revert the commit; the new fields are optional so an old or new app keeps working either way."
+  },
+  "canonicalContracts": [
+    "docs/design/guide-recommender/GUIDE_RECOMMENDER_DESIGN_2026-12-08.vi.md (sections 3, 4, 5.5, 10)",
+    "supabase/functions/_shared/chat-handoff.ts (handoffContext block, safeSummary 600)",
+    "packages/agent-config/ai-council.json (Council templates; roster slugs)"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/design/guide-recommender/GUIDE_RECOMMENDER_DESIGN_2026-12-08.vi.md",
+      "sha256": "7e6f094c9d1b557455e6d5652c95f35b0b8902d536038c2e833fbec3c10f07c9",
+      "reason": "The approved design: gates, thresholds as hypotheses, lot GR1 scope."
+    },
+    {
+      "path": "docs/design/guide-recommender/copy-drafts.json",
+      "sha256": "9b780d3c32492f3f7a0b71c419e589c34ed29c116ef3acd0e77e088958291363",
+      "reason": "Copy codes used by the app part; the server returns codes only."
+    },
+    {
+      "path": "supabase/functions/_shared/reader-router.ts",
+      "sha256": "f2831ee724126991cb28bdacd55ec8f5c87deb81aba552509f142a1293307291",
+      "reason": "Pattern reused: allowlist, 4 s budget, injected generate, any failure means none."
+    },
+    {
+      "path": "supabase/functions/_shared/chat-handoff.ts",
+      "sha256": "79adfd151c6518a4b2618426dfda99e04c7e0ee40a967ffc5358c2df9ff26927",
+      "reason": "handoffContext block that carries the summary; safeSummary at most 600."
+    },
+    {
+      "path": "supabase/functions/_shared/daily-attempts.ts",
+      "sha256": "e6528b0f86db2401b8ae2c3515453285b0c861c0b0987e38acc9c896171c5971",
+      "reason": "Generic daily claim RPC used for the scorer and summary caps."
+    },
+    {
+      "path": "supabase/functions/_shared/crisis-safety.ts",
+      "sha256": "a4a2f7924f4057dc30de125ccd4f2d79b89384c7b4626933863f3b6f1de58b21",
+      "reason": "Crisis check that runs before the scorer."
+    },
+    {
+      "path": "packages/agent-config/ai-council.json",
+      "sha256": "61829c5943a30e09353dac4e585a42fd0f5e5e119dbdc06052560ebf2d78f402",
+      "reason": "Council templates and rosters reused for the Council suggestion."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record before commit, impact brief, delivery rule: local commit only, no push or merge without separate Owner approval."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Read skills/nilaza-ai-runtime/SKILL.md: output validated inside the router path, safety block never falls through, sign-in/quota/switch kept, only needed context sent, sensitive route with strict trace redaction."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package or API; the existing OpenRouter route of persona chat is reused. Cost figures (3-6 d per scoring, tens of d per summary) come from docs/NIL_MODEL_PRICING_2026-12-05.vi.md and are estimates."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Runs after the existing sign-in check with the caller's own client; the 24 h check reads only the caller's safety_events rows (own-rows select policy). Daily claim RPC uses the service role as for the existing chat limit.",
+    "sensitiveData": "Message text goes only to the same sensitive-class route as the chat reply; telemetry and logs carry codes, slugs and numbers; the summary is returned to the same account and stored nowhere on the server.",
+    "secretsLogging": "No secret or .env read; no new secret; traces use strict redaction.",
+    "externalInput": "Messages and history are treated as data in every prompt; model output is accepted only as strict JSON with allowlisted slugs / topic codes / numbers; the summary is stripped of Markdown and dropped if it carries a diagnostic or self-harm wording.",
+    "dependencies": "No package added or upgraded; no new import beyond the repo.",
+    "migrationRelease": "No SQL. Edge Function deploy of ai-persona-chat only, with Owner approval of 08/12/2026 quoted in the report; no secret or setting change; no push to main in this session.",
+    "stopCondition": "Stop and ask if the daily-claim RPC is not applied in the target project, if the target project cannot be told apart, or if a step needs a secret or SQL.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "supabase/functions/_shared/guide-fit.ts",
+      "supabase/functions/_shared/guide-fit_test.ts",
+      "supabase/functions/_shared/guide-fit-summary.ts",
+      "supabase/functions/_shared/guide-fit-summary_test.ts",
+      "supabase/functions/ai-persona-chat/index.ts",
+      "supabase/functions/ai-persona-chat/guide-fit-run.ts",
+      "supabase/functions/ai-persona-chat/guide-fit-run_test.ts"
+    ],
+    "note": "Server files created or edited in worktree optimistic-rubin-ff3fab on branch claude/optimistic-rubin-ff3fab. Honest note: the first files were drafted before this record was written; no other surface was touched."
+  },
+  "validationCommands": [
+    "npx --yes deno@2 test --allow-read --allow-env --allow-net supabase/functions/ai-persona-chat supabase/functions/_shared/guide-fit_test.ts supabase/functions/_shared/guide-fit-summary_test.ts",
+    "deno check supabase/functions/ai-persona-chat/index.ts",
+    "npm run feature:preflight -- --record docs/feature-plans/guide-recommender-gr1-2026-12-08.json",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Chạy bộ test Deno của ai-persona-chat và guide-fit; sau khi deploy, gọi hàm bằng bản app cũ (không có guide_fit_ok) và kiểm tra `done` vẫn như cũ; xem usage_events guide_fit_evaluated chỉ có mã, không có chữ của người dùng.",
+  "residualRisk": "Thresholds (0.70 / 0.30 / 0.40 / 0.70 / distress 0.50 and 0.35), the cap of 60 scorings and 30 summaries per day, the scoring cost (3-6 d) and the summary cost (tens of d) are unmeasured estimates; scorer accuracy is untested on real conversations; the scorer cannot be evaluated against a live model in this session without Owner approval to read live traces.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None by this session; the deployed function reads the caller's own safety_events rows."
+  },
+  "note": "Owner approval 08/12/2026 (relayed by the parent session): «Duyệt triển khai lô GR1 và deploy Edge Function.» It does not include SQL, secrets, or merge/push to main.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "This part of the record writes no app or Admin UI source; the UI part is added to this same record only after the registry entry guide-fit-2026-12-08 is owner-approved."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/guide-recommender-2026-12-08.md",
+    "purchasePsychology": "No purchase surface in the server part; Council is only a suggested template and the app shows the cost line and a lock label in the UI part.",
+    "shareMotivation": "None: a suggestion is not a share moment."
+  }
+}

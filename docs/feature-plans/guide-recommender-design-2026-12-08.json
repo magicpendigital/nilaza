@@ -73,11 +73,6 @@
       "reason": "Pattern reused by the design: allowlist, decision model then chat-JSON fallback, budget, failure means none."
     },
     {
-      "path": "supabase/functions/ai-persona-chat/index.ts",
-      "sha256": "1d43b4b2c299a007d786cfc1153a10187029428b816c803e57f9b0fab7e3f180",
-      "reason": "Where the additive done field and the safety-first order would go."
-    },
-    {
       "path": "packages/agent-config/ai-council.json",
       "sha256": "61829c5943a30e09353dac4e585a42fd0f5e5e119dbdc06052560ebf2d78f402",
       "reason": "Council templates and default personas reused for the Council suggestion."
@@ -154,7 +149,7 @@
     "productionRelease": false,
     "databaseRead": "None."
   },
-  "note": "Owner 07/12/2026: asked for guide / Council suggestion repurposing the Minh Tâm placeholder. This record is the design lot only. Merge and push to main need the Owner approval for this feature; no merge in this session.",
+  "note": "Owner 07/12/2026: asked for guide / Council suggestion repurposing the Minh Tâm placeholder. This record is the design lot only. Merge and push to main need the Owner approval for this feature; no merge in this session. 08/12/2026: the sourceReview entry for ai-persona-chat/index.ts was removed because lot GR1 edits that file (see guide-recommender-gr1-2026-12-08.json); the design lot itself read it only as an example.",
   "designReview": {
     "exempt": true,
     "exemptReason": "Documentation and canvas design only: no app or Admin UI code is written in this task. The prototype page guide-fit-2026-12-08 is a draft in docs/design/ARTIFACT_REGISTRY.json; the later implementation record (GR1/GR3) must carry an owner-approved designReview with the Owner approval reference and contractScreens."

@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.7.1";
-import { generateWithModelRoute } from "../_shared/model-router.ts";
+import { defaultModelRoutes, generateWithModelRoute } from "../_shared/model-router.ts";
 import { safetyRedirectFor } from "../_shared/crisis-safety.ts";
 import { featurePaused, featurePausedBody } from "../_shared/feature-switch.ts";
 import { type ModelGenerationResult, sanitizeProviderMetadata } from "../_shared/model-provider.ts";
@@ -13,6 +13,8 @@ import { accountTierPolicy } from "../_shared/account-tier-policy.ts";
 import { configuredDailyLimit, readActiveFeatureConfig } from "../_shared/feature-config.ts";
 import { readPersonaTierConfig, resolvePersonaTier, tierDeadlineMs, tierMetadata, tierRoute } from "../_shared/persona-model-tiers.ts";
 import { createSseStream, singleEventResponse, sseResponse, wantsEventStream } from "./stream.ts";
+import { guideFitOptions, type GuideFitResult } from "../_shared/guide-fit.ts";
+import { guideFitForReply, runGuideFit, runHandoffSummary } from "./guide-fit-run.ts";
 
 type Language = "vi" | "en" | string;
 
@@ -38,6 +40,12 @@ type PersonaInput = {
   clientRequestId?: string;
   /** Opt in to Server-Sent Events (docs/contracts/persona-chat-streaming.md); `Accept: text/event-stream` does the same. */
   stream?: boolean;
+  /** GR1 (2026-12-08): "handoff_summary" asks for a short summary of this chat to carry into a new one; nothing else is sent or saved. */
+  action?: string;
+  /** GR1: the app turned guide suggestions on and lists the guides it can open now. Absent or false = no scoring at all. */
+  guide_fit_ok?: boolean;
+  guide_fit_candidates?: unknown;
+  guide_fit_council?: boolean;
   sanitizedHistory?: Array<{
     role?: "user" | "guide";
     text?: string;
@@ -102,6 +110,28 @@ serve(async (req) => {
     const personaName = localize(input.persona?.name, language, "Nilaza Guide");
     const role = localize(input.persona?.displayRole, language, language === "vi" ? "người dẫn lối phản chiếu" : "reflective guide");
 
+    // GR1: the carry-over summary. A separate action so no new function is deployed; every failure means "no summary"
+    // and the app falls back to the last three messages. It never saves anything and never touches the chat limit.
+    if (input.action === "handoff_summary") {
+      const none = (reason: string) => jsonResponse({ summary: null, reason });
+      if (await featurePaused(supabase, "persona_chat")) return none("paused");
+      const claim = await claimDailyAttempt(supabase as never, {
+        userId, eventName: "handoff_summary_attempted", feature: "persona_chat_summary", limit: 30
+      });
+      if (claim !== "allowed") return none(claim === "limit_reached" ? "limit" : "unavailable");
+      const result = await runHandoffSummary({ baseRoute: defaultModelRoutes.persona_chat, history: input.sanitizedHistory, language }, {
+        generate: async (call) => generateWithModelRoute({
+          feature: "persona_chat", route: call.route, deadlineMs: call.deadlineMs, dataClass: "sensitive", supabase, strictTraceRedaction: true,
+          traceContext: { userId, request: req, metadata: { purpose: "handoff_summary" } },
+          system: call.system, messages: call.messages, fallbackText: "", acceptOutput: call.acceptOutput,
+          // The earlier chat was already screened turn by turn; the summary is checked again on its own output.
+          safetyText: ""
+        }),
+        record: async (metadata) => { await supabase.from("usage_events").insert({ user_id: userId, event_name: "handoff_summary_generated", feature: "persona_chat", metadata }); }
+      });
+      return jsonResponse({ summary: result.summary, reason: result.reason });
+    }
+
     if (!text) return jsonResponse({ error: "text is required" }, 400);
 
     // Crisis screening runs first, on the full message, before any model call and for every tier.
@@ -128,6 +158,34 @@ serve(async (req) => {
     });
     if (attempt === "limit_reached") return jsonResponse({ error: "daily_limit_reached" }, 429);
     if (attempt === "unavailable") return jsonResponse({ error: "usage_check_unavailable" }, 503);
+
+    // GR1 (2026-12-08): guide suggestion, only when the app sent guide_fit_ok. It starts now and runs beside the reply;
+    // it never throws and never delays `done` beyond the reply itself (4 s budget, then "none"). Codes only leave here.
+    const fitOptions = guideFitOptions(input, input.persona?.slug);
+    const fitRequested = input.guide_fit_ok === true;
+    const guideFitTask: Promise<GuideFitResult> | null = fitOptions
+      ? (async (): Promise<GuideFitResult> => {
+          // A cost cap of its own: at most 60 scorings per account per local day, apart from the chat's 5 attempts.
+          const claim = await claimDailyAttempt(supabase as never, { userId, eventName: "guide_fit_attempted", feature: "persona_chat_guide_fit", limit: 60 });
+          if (claim !== "allowed") return { status: "none", reason: "error" };
+          return await runGuideFit({
+            baseRoute: defaultModelRoutes.persona_chat, currentMessage: text, language, history: input.sanitizedHistory, options: fitOptions
+          }, {
+            generate: async (call) => generateWithModelRoute({
+              feature: "persona_chat", route: call.route, deadlineMs: call.deadlineMs, dataClass: "sensitive", supabase, strictTraceRedaction: true,
+              traceContext: { userId, request: req, metadata: { purpose: "guide_fit" } },
+              system: call.system, messages: call.messages, fallbackText: "", acceptOutput: call.acceptOutput, safetyText: text
+            }),
+            recentSafetyReply: async () => {
+              const since = new Date(Date.now() - 24 * 3_600_000).toISOString();
+              const { data, error } = await supabase.from("safety_events").select("id").eq("user_id", userId).eq("reason", "blocked_topic").gte("created_at", since).limit(1);
+              if (error) throw new Error("safety_read_failed");
+              return Array.isArray(data) && data.length > 0;
+            },
+            record: async (metadata) => { await supabase.from("usage_events").insert({ user_id: userId, event_name: "guide_fit_evaluated", feature: "persona_chat", metadata }); }
+          });
+        })().catch((): GuideFitResult => ({ status: "none", reason: "error" }))
+      : null;
 
     // Owner 25/11: each persona has a model tier (persona-model-tiers.ts). The standard tier keeps the active route,
     // the feature deadline, today's history caps and the concise output contract; knowledge tiers bring their own.
@@ -342,7 +400,9 @@ serve(async (req) => {
     };
 
     // The JSON reply of old builds; a stream sends the same object as its `done` event. New fields are additive.
-    const replyBody = (generation: ModelGenerationResult, persisted: { persistenceStatus: string; sessionId?: string }) => ({
+    // `guide_fit` is added only for an app that asked (guide_fit_ok); old builds get the same body as before.
+    const replyBody = (generation: ModelGenerationResult, persisted: { persistenceStatus: string; sessionId?: string }, fit?: GuideFitResult | null) => ({
+      ...(fitRequested ? { guide_fit: guideFitForReply(fitOptions ? fit ?? null : { status: "none", reason: "not_requested" }, generation.moderationStatus) } : {}),
       text: generation.text,
       promptVersionId,
       moderationStatus: generation.moderationStatus,
@@ -365,9 +425,18 @@ serve(async (req) => {
       methodPackVersion: promptStack.methodPackVersion
     });
 
+    // Waits for the suggestion only as long as the reply took, plus at most 1 s more; never longer than its own budget.
+    const settleFit = async (): Promise<GuideFitResult | null> => {
+      if (!guideFitTask) return null;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const late = new Promise<GuideFitResult>((resolve) => { timer = setTimeout(() => resolve({ status: "none", reason: "timeout" }), 1_000); });
+      try { return await Promise.race([guideFitTask, late]); } finally { clearTimeout(timer); }
+    };
+
     if (!stream) {
       const generation = await generate();
-      return jsonResponse(replyBody(generation, await persistTurn(generation)));
+      const persisted = await persistTurn(generation);
+      return jsonResponse(replyBody(generation, persisted, await settleFit()));
     }
 
     const { body, writer } = createSseStream();
@@ -385,7 +454,7 @@ serve(async (req) => {
         if (generation.streamInterrupted) {
           writer.send("error", { code: "stream_interrupted", retryable: true, persistenceStatus: persisted.persistenceStatus });
         } else {
-          writer.send("done", replyBody(generation, persisted));
+          writer.send("done", replyBody(generation, persisted, await settleFit()));
         }
       } catch {
         writer.send("error", { code: "internal_error", retryable: true });
