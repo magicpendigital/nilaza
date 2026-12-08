@@ -467,11 +467,43 @@
     },
     {
       "id": "GF-45",
-      "vi": "Điền sẵn tin nhắn vừa rồi",
-      "en": "Pre-fill my last message",
-      "where": "Hàng chọn (mặc định BẬT) ngay trên ô nhập của phòng mới và ô câu hỏi hội đồng; bỏ chọn = ô rỗng. Owner 08/12 (câu 1). Thay GF-35 (đã bỏ)",
-      "reviewState": "new in round 8 (Owner decision); needs re-check"
+      "vi": "Mang theo tin vừa rồi và tóm tắt cuộc trò chuyện",
+      "en": "Bring my last message and a summary of this conversation",
+      "where": "Hàng chọn (mặc định BẬT) ngay trên ô nhập của phòng mới và ô câu hỏi hội đồng. Bật = điền sẵn tin vừa rồi (chưa gửi) + gửi kèm bản tóm tắt ngắn cuộc trò chuyện cho người dẫn mới; bỏ chọn = phòng sạch, không mang gì. Owner 08/12 (câu 1, bổ sung)",
+      "reviewState": "revised after Owner addition 08/12; needs re-check",
+      "v1": {
+        "vi": "Điền sẵn tin nhắn vừa rồi",
+        "en": "Pre-fill my last message"
+      }
+    },
+    {
+      "id": "GF-46",
+      "vi": "Người dẫn mới đọc bản tóm tắt ngắn để hiểu bối cảnh, bạn không cần kể lại. Bỏ chọn để bắt đầu lại từ đầu, không mang theo gì.",
+      "en": "The new guide reads a short summary to understand the context, so you do not have to retell it. Untick to start fresh with nothing carried over.",
+      "where": "Dòng phụ dưới hàng chọn GF-45",
+      "reviewState": "new 08/12; needs content review"
+    },
+    {
+      "id": "GF-47",
+      "vi": "Đã mang theo bản tóm tắt cuộc trò chuyện trước.",
+      "en": "A summary of the previous conversation was carried over.",
+      "where": "Dòng nhỏ đầu phòng mới khi hàng chọn GF-45 đang bật; kèm hai nút chữ «Xem» và «Bỏ» (vùng chạm ≥ 44 px)",
+      "reviewState": "new 08/12; needs content review"
+    },
+    {
+      "id": "GF-48",
+      "vi": "Khi bạn chọn mang theo, Nilaza tạo một bản tóm tắt ngắn cuộc trò chuyện này để người dẫn mới hiểu bối cảnh. Khi bỏ chọn, không có gì được mang theo.",
+      "en": "When you choose to bring it along, Nilaza creates a short summary of this conversation so the new guide understands the context. When you untick, nothing is carried over.",
+      "where": "Thêm vào tờ «Vì sao?» (GF-09) và tờ thông báo một lần (GF-41), sau câu công khai dùng chung",
+      "reviewState": "new 08/12; needs content review"
+    },
+    {
+      "id": "GF-49",
+      "vi": "Bản tóm tắt",
+      "en": "Summary",
+      "where": "Tiêu đề tờ «Xem» của GF-47: hiện đúng nội dung tóm tắt người dẫn mới đọc, kèm nút «Bỏ tóm tắt»",
+      "reviewState": "new 08/12; needs content review"
     }
   ],
-  "round": 8
+  "round": 9
 }

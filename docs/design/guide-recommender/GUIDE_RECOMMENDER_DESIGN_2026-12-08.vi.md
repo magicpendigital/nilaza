@@ -102,7 +102,7 @@ Hai biến thể, chọn theo **chủ đề có nhạy cảm không** (tình c�
 - Nút ⓘ trên chip đổi thành chữ **«Vì sao?»** (GF-27, vùng chạm ≥ 44 px) để không trùng ⓘ ở thanh đầu phòng chat (M15).
 - Giọng **phỏng đoán có điều kiện** («có vẻ», «nếu bạn muốn»), không phân loại chắc chắn hoàn cảnh người dùng, không ngầm nói Người dẫn hiện tại chưa đủ.
 - «Ở lại đây» ngang cấp thị giác và cùng chiều rộng với nút chính (xếp dọc khi hàng hẹp); không làm mờ, không confirm-shaming.
-- Chạm **Mở cuộc trò chuyện mới**: mở phòng của Người dẫn đích với **lời chào của họ** và **tin vừa rồi điền sẵn trong ô nhập, chưa gửi, sửa hoặc xóa bằng một chạm** (Owner 08/12, câu 1). Ngay trên ô có **hàng chọn «Điền sẵn tin nhắn vừa rồi» (GF-45, mặc định BẬT, vùng chạm ≥ 44 px)**; bỏ chọn thì phòng trống. Quy tắc này áp cho **mọi chủ đề**, kể cả nhạy cảm (đã bỏ nút «Mang tin vừa rồi sang», GF-35). **Rủi ro còn ghi nhận (nhóm khách hàng M5):** người ngồi cạnh có thể thấy tin riêng tư đã điền sẵn; vì thế hàng chọn luôn hiện ngay trên ô và mặc định chỉ điền, **không bao giờ tự gửi**. Luôn có liên kết «Quay lại cuộc trò chuyện trước»; cuộc cũ giữ nguyên. Ngay dưới nút chip có câu chi phí GF-31 «Cuộc trò chuyện mới dùng Nil giống như mọi cuộc trò chuyện khác.» để người dùng Free biết trước khi gửi tin đầu (vòng kiểm lại N-4).
+- Chạm **Mở cuộc trò chuyện mới**: mở phòng của Người dẫn đích với **lời chào của họ** và **tin vừa rồi điền sẵn trong ô nhập, chưa gửi, sửa hoặc xóa bằng một chạm** (Owner 08/12, câu 1). Ngay trên ô có **hàng chọn «Điền sẵn tin nhắn vừa rồi» (GF-45, mặc định BẬT, vùng chạm ≥ 44 px)**; bỏ chọn thì phòng trống. Quy tắc này áp cho **mọi chủ đề**, kể cả nhạy cảm (đã bỏ nút «Mang tin vừa rồi sang», GF-35). **Rủi ro còn ghi nhận (nhóm khách hàng M5):** người ngồi cạnh có thể thấy tin riêng tư đã điền sẵn; vì thế hàng chọn luôn hiện ngay trên ô và mặc định chỉ điền, **không bao giờ tự gửi**. **Bổ sung của Owner (08/12): hàng chọn này quyết định cả ngữ cảnh** — bật: người dẫn mới nhận tin vừa rồi **và bản tóm tắt cuộc trò chuyện** (mục 5.5); bỏ chọn: phòng sạch, **không mang theo gì**. Luôn có liên kết «Quay lại cuộc trò chuyện trước»; cuộc cũ giữ nguyên. Ngay dưới nút chip có câu chi phí GF-31 «Cuộc trò chuyện mới dùng Nil giống như mọi cuộc trò chuyện khác.» để người dùng Free biết trước khi gửi tin đầu (vòng kiểm lại N-4).
 - Chạm **Ở lại đây**: chip biến mất, không thông báo, chỉ ghi mã trên máy.
 
 ### 5.2 Gợi ý Hội đồng
@@ -125,6 +125,25 @@ Nội dung (v6, GF-09 + GF-31): *Nilaza dùng AI đọc {N} tin nhắn gần nh�
 
 ### 5.4 Cài đặt
 Tôi → Cá nhân hóa → hàng «Gợi ý Người dẫn và Hội đồng» (GF-13; **không** đặt tên «Trò chuyện» vì trùng tab ở thanh dưới, M9). Dòng phụ GF-14 dùng **cùng câu công khai** với tờ «Vì sao?» (số tin, mục đích kể cả đánh giá căng thẳng/độ nhạy cảm, hệ quả khi tắt) và có liên kết cách xử lý dữ liệu; khi công tắc **tắt** dòng đổi thành GF-40 «Đang tắt. Nilaza không dùng tin nhắn của bạn cho việc này.». Công tắc mặc định **bật** với nhà cung cấp A (cùng nhà cung cấp AI với chat) kèm một **tờ thông báo một lần trước lần đọc đầu tiên** («Hiểu rồi» và «Tắt gợi ý» cùng cỡ, GF-41; đã vẽ ở vòng 7) và dòng nhỏ ở lần chip đầu «Muốn tắt các gợi ý này, chạm «Vì sao?»» (GF-34); **nếu dùng Gemini (nhà cung cấp B) thì bắt buộc người dùng bật** (opt-in) — câu hỏi 7. Tắt từ «Vì sao?» hay từ Cài đặt là cùng một công tắc. **Chip không bao giờ nằm trong thẻ chia sẻ hay bản xuất** (M14).
+
+### 5.5 Mang theo ngữ cảnh khi sang người dẫn mới (Owner bổ sung 08/12)
+
+**Vấn đề (Owner nêu):** chỉ điền sẵn câu vừa rồi thì người dẫn mới không có bối cảnh, dễ lạc đề hoặc hiểu sai ý, người dùng thấy chất lượng kém. Chip gợi ý xuất hiện đúng lúc chủ đề đã rẽ hướng, nên câu cuối thường phụ thuộc vào những câu trước.
+
+**Hành vi chốt:**
+- **Bật hàng chọn (mặc định):** điền sẵn tin vừa rồi (chưa gửi, sửa được) **và** gửi kèm cho người dẫn mới một **bản tóm tắt ngắn** cuộc trò chuyện hiện tại, do hệ thống tự nén.
+- **Bỏ chọn:** không điền, không tóm tắt, không gửi bất cứ ngữ cảnh nào của cuộc cũ; phòng sạch hoàn toàn. Cuộc cũ vẫn giữ nguyên.
+
+**Cách làm đề xuất (dựa trên mã hiện có, chưa viết mã):**
+- **Dùng lại kênh đã có.** `_shared/chat-handoff.ts` đã nhận «ngữ cảnh người dùng mang theo» (từ Tarot, Bản đồ sao), mỗi lượt là một khối riêng, **dữ liệu chứ không phải chỉ dẫn**, giới hạn `userQuestion` 300 và `safeSummary` 600 ký tự (Admin chỉ được thu hẹp). Bản tóm tắt cuộc trò chuyện đi qua đúng kênh này với `sourceLabel` kiểu «Cuộc trò chuyện trước với {tên}»; **không thêm trường mới vào hợp đồng chat**.
+- **Nguồn tóm tắt.** Ưu tiên bản tóm tắt cuốn chiếu của lô ngữ cảnh chat (Owner 07/12: 3 tin gần nhất + một bản tóm tắt) nếu lô đó đã có; chưa có thì máy chủ **tạo theo yêu cầu** lúc người dùng chạm «Mở cuộc trò chuyện mới», bằng đường chat-JSON nhẹ như bộ chấm, ngân sách 4 giây. Không tạo trước khi chạm (tiết kiệm: chỉ một phần nhỏ lượt hiện chip được chạm).
+- **Không chặn người dùng.** Phòng mở ngay với lời chào; tóm tắt chạy nền trong lúc người dùng đọc và sửa tin. Hết hạn hoặc lỗi → **dự phòng**: gửi 3 tin gần nhất đã cắt gọn (khớp quyết định ngữ cảnh 07/12); không báo lỗi, không chặn gửi.
+- **Minh bạch.** Đầu phòng mới có dòng nhỏ «Đã mang theo bản tóm tắt cuộc trò chuyện trước» (GF-47) với «Xem» (hiện đúng chữ người dẫn mới đọc, GF-49) và «Bỏ». Người dùng thấy và gỡ được thứ người dẫn mới biết.
+- **Riêng tư.** Tóm tắt viết trung tính, ngôi thứ ba, **không nhãn chẩn đoán**, không nhắc tín hiệu an toàn; mô hình tóm tắt coi tin nhắn là dữ liệu (chống chèn chỉ dẫn); đầu ra qua cùng bước làm sạch của `chat-handoff.ts`. Tóm tắt **không hiện trên màn hình** trừ khi bấm «Xem», nên **ít lộ cho người ngồi cạnh hơn** việc điền sẵn nguyên văn (cải thiện rủi ro M5 của câu 1). Nhà cung cấp là cùng bên nhận dữ liệu với chat (đường A); Gemini vẫn cần Owner duyệt riêng. Công khai bằng GF-48 ở tờ «Vì sao?» và thông báo một lần.
+- **Chi phí (ƯỚC TÍNH, chưa chạy công thức mục 8):** vào cỡ **vài chục đồng một lần chạm** (đầu vào lớn hơn bộ chấm 2–3 lần, đầu ra khoảng 150 từ); Nilaza chịu, không trừ Nil. Cần đo thật ở GR1.
+- **Ngoại lệ:** cuộc cũ ngắn (dưới 2 lượt của người dùng) thì chỉ điền tin, không tạo tóm tắt; khủng hoảng, hết Nil, chủ đề bị chặn: không có chip nên không có mang theo.
+- **Đo lường (chỉ mã):** `guide_fit_carry` = đã mang / bỏ chọn / xem tóm tắt / bỏ tóm tắt; so chất lượng bằng tỉ lệ người dùng gửi tiếp ở phòng mới và tỉ lệ «Quay lại cuộc trước».
+- **Chữ mới (cần rà nội dung):** GF-45 (đổi nhãn hàng chọn), GF-46, GF-47, GF-48, GF-49.
 
 ## 6. Tần suất và nhớ từ chối (trên máy, không SQL)
 
