@@ -10,6 +10,9 @@ import { personaModelMessages } from "./persona-context.ts";
 import { AiRequestError, aiAuthUserOrUnavailable, guardAiJsonRequest } from "../_shared/ai-request-guard.ts";
 import { claimDailyAttempt } from "../_shared/daily-attempts.ts";
 import { accountTierPolicy } from "../_shared/account-tier-policy.ts";
+import { PREMIUM_ENTITLEMENTS, resolveServerTier } from "../_shared/premium-entitlement.ts";
+import { eventsRecentlyEndedCover, readAccessEvents } from "../_shared/access-events.ts";
+import { hadRecentSafetyReply, personaAccess, personaAccessOpen, personaCrisisWindow, personaKeys, personaTiers, premiumPersonaKeys } from "../_shared/persona-access.ts";
 import { configuredDailyLimit, readActiveFeatureConfig } from "../_shared/feature-config.ts";
 import { readPersonaTierConfig, resolvePersonaTier, tierDeadlineMs, tierMetadata, tierRoute } from "../_shared/persona-model-tiers.ts";
 import { createSseStream, singleEventResponse, sseResponse, wantsEventStream } from "./stream.ts";
@@ -84,12 +87,14 @@ serve(async (req) => {
       global: { headers: { Authorization: authHeader } },
       auth: { persistSession: false, autoRefreshToken: false }
     }) : null;
+    let userCreatedAt: string | null = null;
     const { input: requestInput, userId } = await guardAiJsonRequest(req, {
       configured: Boolean(supabase),
       maxBytes: PERSONA_CHAT_MAX_REQUEST_BYTES,
       authenticate: async (token) => {
         if (!supabase) return null;
         const { data, error } = await supabase.auth.getUser(token);
+        userCreatedAt = data?.user?.created_at ?? null;
         return aiAuthUserOrUnavailable(data?.user, error);
       }
     });
@@ -119,6 +124,40 @@ serve(async (req) => {
     }
     // Emergency switch from Admin; a safety reply above still answers while chat rests.
     if (await featurePaused(supabase, "persona_chat")) return jsonResponse(featurePausedBody, 503);
+    // Owner 06/12: effective access = account tier OR a running access event that names the guide. The guide's tier is
+    // looked up on the server by slug (the client value is never trusted) and the lock only applies once Premium is on
+    // sale. Checked before the daily attempt is claimed, so a refusal costs the person nothing. Safety replies above
+    // never reach this check.
+    let accessVia: "free" | "not_on_sale" | "plan" | "event" | "safety_window" = "not_on_sale";
+    {
+      const onSale = accountTierPolicy.premiumOnSale === true;
+      // Not on sale: nothing is looked up, so today's behaviour and latency are exactly as before.
+      const tiers = onSale ? await personaTiers(personaKeys(input.persona)) : new Map<string, "free" | "premium">();
+      const open = personaAccessOpen({ tiers, onSale });
+      if (open?.status === "allowed") {
+        accessVia = open.via;
+      } else {
+        let accountTier: "free" | "premium";
+        try {
+          const { data, error } = await supabase.from("subscriptions").select("entitlement,status,current_period_end")
+            .eq("user_id", userId).in("entitlement", PREMIUM_ENTITLEMENTS as string[]);
+          if (error) throw new Error("tier_unavailable");
+          accountTier = resolveServerTier({ subscriptions: Array.isArray(data) ? data : [], user: { created_at: userCreatedAt } });
+        } catch {
+          // An unreadable plan fails closed: no premium guide without a known plan, and no cost for the person.
+          return jsonResponse({ error: "tier_unavailable" }, 503);
+        }
+        const events = await readAccessEvents();
+        const nowMs = Date.now();
+        let decision = personaAccess({ tiers, accountTier, events, nowMs });
+        // Owner 07/12 crisis exception: only looked up when the person would be refused after an event just closed.
+        if (decision.status === "denied" && eventsRecentlyEndedCover(events, premiumPersonaKeys(tiers), nowMs)) {
+          decision = personaCrisisWindow({ tiers, events, nowMs, hadRecentSafetyReply: await hadRecentSafetyReply(supabase as never, userId, nowMs) });
+        }
+        if (decision.status === "denied") return jsonResponse({ error: "premium_required", reason: "premium_persona" }, 403);
+        accessVia = decision.via;
+      }
+    }
     // AI-02: Chat+Oracle 5 model attempts per local day (shared counter); safety replies above stay free.
     // Admin A4: the active ai_feature_configs row may set another limit and a total model deadline.
     const featureConfig = await readActiveFeatureConfig("persona_chat");
@@ -189,6 +228,7 @@ serve(async (req) => {
           clientRequestId: input.clientRequestId ?? null,
           sessionContinuation: Boolean(input.sessionId && uuidPattern.test(input.sessionId)),
           stream,
+          accessVia,
           ...tierMetadata(tier, tierDeadline),
           ...knowledgeMetadata,
           ...contextPolicyMetadata(contextPolicy)
@@ -220,6 +260,7 @@ serve(async (req) => {
         methodPackVersion: promptStack.methodPackVersion,
         clientRequestId: input.clientRequestId ?? null,
         stream,
+        accessVia,
         ...tierMetadata(tier, tierDeadline),
         ...knowledgeMetadata,
         model: modelMetadata(generation)

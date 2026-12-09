@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "taskId": "access-events-2026-12-06",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Backend and Admin: event table (SQL packet, not run), server-side guide-tier and event check in ai-persona-chat (not deployed), Admin tab \"Sự kiện mở quyền\"; plus design record of the customer-side in-app event screens (draft, panel and content review run, no app code).",
+  "goal": "Prepare N2 (SQL packet for the access-events table and Admin RPCs, QA first), N3 (server check of guide tier by slug from the database plus a running event, Admin screen) and the design record of the customer-side screens, without running SQL, deploying or merging; the Owner approves each of those separately.",
+  "successCriteria": [
+    "The SQL packet replays on a local Postgres (PGlite) with rights, validation codes, no-overlap, schedule, end early, cancel, max days, app reader and audit actions all tested; it has not been run on Supabase QA or production.",
+    "ai-persona-chat reads the guide tier by slug from the database and the running event from the database; with premiumOnSale false behaviour is unchanged; a read failure never opens access; Deno tests and deno check pass; it is not deployed.",
+    "The Admin tab \"Sự kiện mở quyền\" follows the Owner-approved board nilp-Admin-Event where the server provides the data, and says what it skips; Admin tests pass; the seven RPCs are on the allowlist and only the fixed event error words pass through.",
+    "The customer-side in-app board nilp-Event is a draft with a panel record and a content-review record; no P0/P1 is hidden; no app code is written.",
+    "PLAN.md states what is verified, what is not, and the separate Owner approvals still needed (SQL QA, SQL production, Edge Function deploy, merge)."
+  ],
+  "writeScope": [
+    "supabase/migrations/20261206090000_access_events.sql",
+    "supabase/functions/_shared/access-events.ts",
+    "supabase/functions/_shared/access-events_test.ts",
+    "supabase/functions/_shared/persona-access.ts",
+    "supabase/functions/_shared/persona-access_test.ts",
+    "supabase/functions/ai-persona-chat/index.ts",
+    "apps/admin/access-events.js",
+    "apps/admin/access-events.css",
+    "apps/admin/ai-studio.html",
+    "apps/admin/feature-access.js",
+    "apps/admin/workspace-guard.js",
+    "apps/admin/workflow-catalog.js",
+    "scripts/access-events-sql.test.mjs",
+    "scripts/admin-access-events.test.mjs",
+    "docs/content-reviews/access-events-in-app-2026-12-06.json",
+    "docs/customer-reviews/access-events-in-app-2026-12-06.md",
+    "docs/design/ux-analysis/in-app-event-2026-12-06.md",
+    "docs/design/ux-analysis/in-app-event-2026-12-06.copy.json",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/release/ACCESS_EVENTS_SQL_PACKET_2026-12-06.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/mobile/* (no app code until the in-app board is Owner-approved)",
+    "Premium wallet and Nil ledger (separate SQL packet)",
+    "packages/* (no shared package or content change)",
+    ".claude/ stays local."
+  ],
+  "impact": {
+    "entryPoint": "Admin AI Studio > Quyền theo tính năng gets a second tab. No customer-facing change: behaviour is unchanged while accountTierPolicy.premiumOnSale is false.",
+    "dataWrite": "Packet creates table access_events (RLS on, no policies), a settings row for the maximum length, seven Admin RPCs and one app reader get_current_access_event; writes admin_audit_logs rows. Not run anywhere yet.",
+    "backendContract": "ai-persona-chat: new 403 premium_required (reason premium_persona) and 503 tier_unavailable when the lock is on; accessVia in trace and usage metadata. The client value of the tier is not trusted: id and slug are checked against the database.",
+    "adminVisibility": "New tab with list, form, detail, schedule, end early, cancel, max length; unsaved-change guard; results, account checker and finance line are not built because the server gives no data.",
+    "privacySafety": "No personal data. Safety frame and 115 are untouched by the gate. Error words passed from the server are limited by a regex.",
+    "observability": "accessVia recorded per request; audit rows for every Admin action; real event cost is unmeasured.",
+    "rollback": "SQL: documented rollback comment (drop RPCs, table, settings row). Function: redeploy the previous version; the lock only works when premiumOnSale is true. Admin: revert the commit."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json (board row)",
+    "docs/design/ARTIFACT_REGISTRY.json (entry nil-pricing-2026-12-05)"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/design/ux-analysis/admin-event-2026-12-06.md",
+      "sha256": "3edbb237387b1ce2d920d2d7958eb58ca430bacfd26fbecadac4126756238503",
+      "reason": "Owner-final event rules and states the SQL, server check and Admin screen implement."
+    },
+    {
+      "path": "docs/NIL_ADMIN_PRICING_FINANCE_2026-12-05.vi.md",
+      "sha256": "d29c41523c5461fa915868ccc1ce4a2e78f66dcd5aebdc3d04b05b76b966d4b7",
+      "reason": "Pricing and Admin specification the event extends."
+    },
+    {
+      "path": "docs/customer-reviews/nil-pricing-admin-2026-12-05.md",
+      "sha256": "78bc16a90a5bc64a64fd95da7a0f38cdef429b23fedb6a267d7155d2d0d84785",
+      "reason": "Round-3 panel findings of the Admin event design."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight; Delivery rule followed, nothing merged without Owner approval."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "ai-persona-chat contract change reviewed; workflow catalog description and digests refreshed."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Admin board owner-approved 06/12; in-app board kept draft with panel and content review; registry and contract synced."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Four personas ran independently on screenshots; all findings hypothesis; P0/P1 open and recorded."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Language and Safety reviewers; 26 PASS, 6 REVISE, 0 BLOCK; Owner spot check flagged."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package in the repo; PGlite used only in a scratch folder for a local test and the repo test skips when it is absent."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "RPCs are security definer and check nilaza_private.has_capability (ai.read for read, ai.manage for schedule, end, cancel and max length, draft rights for editors); RLS on with no policies; anon only gets get_current_access_event. Replayed locally with roles.",
+    "sensitiveData": "None read or written.",
+    "secretsLogging": "No secret or .env read; service key use stays server-side in the Edge Function helper.",
+    "externalInput": "Sub-agent output treated as data; server error text restricted to fixed words by regex before reaching the screen.",
+    "dependencies": "No package added.",
+    "migrationRelease": "SQL not run, function not deployed; each needs separate Owner approval, QA first. A push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "supabase/migrations/20261206090000_access_events.sql",
+      "supabase/functions/_shared/access-events.ts",
+      "supabase/functions/_shared/access-events_test.ts",
+      "supabase/functions/_shared/persona-access.ts",
+      "supabase/functions/_shared/persona-access_test.ts",
+      "supabase/functions/ai-persona-chat/index.ts",
+      "apps/admin/access-events.js",
+      "apps/admin/access-events.css",
+      "apps/admin/ai-studio.html",
+      "apps/admin/feature-access.js",
+      "apps/admin/workspace-guard.js",
+      "apps/admin/workflow-catalog.js",
+      "scripts/access-events-sql.test.mjs",
+      "scripts/admin-access-events.test.mjs",
+      "docs/feature-plans/access-events-2026-12-06.json",
+      "docs/content-reviews/access-events-in-app-2026-12-06.json",
+      "docs/customer-reviews/access-events-in-app-2026-12-06.md",
+      "docs/design/ux-analysis/in-app-event-2026-12-06.md",
+      "docs/design/ux-analysis/in-app-event-2026-12-06.copy.json",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/release/ACCESS_EVENTS_SQL_PACKET_2026-12-06.vi.md",
+      "PLAN.md"
+    ],
+    "note": "All changes made in worktree events-wt on branch claude/access-events-2026-12-06, cut from origin/main f12948c."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/access-events-2026-12-06.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "node --test scripts/access-events-sql.test.mjs scripts/admin-access-events.test.mjs",
+    "npx --yes deno@2 test supabase/functions/_shared/access-events_test.ts supabase/functions/_shared/persona-access_test.ts",
+    "npx --yes deno@2 check supabase/functions/ai-persona-chat/index.ts",
+    "npm run admin:check",
+    "npm run admin:test",
+    "npm run validate:backend",
+    "npm run supabase:check",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Đọc docs/release/ACCESS_EVENTS_SQL_PACKET_2026-12-06.vi.md (gói SQL, rủi ro, thứ tự QA trước, hoàn tác), docs/customer-reviews/access-events-in-app-2026-12-06.md (hội đồng khách hàng giả định) và mục N2/N3 trong PLAN.md. Khi SQL đã chạy trên QA: Admin > Quyền theo tính năng > tab «Sự kiện mở quyền» tạo một sự kiện nháp.",
+  "residualRisk": "SQL and Edge Function are not run or deployed; the Admin screen has not been opened in a real browser; the in-app screens are a draft with open P0/P1 (crisis at closing, low-energy promise) and need Owner decisions; Premium Nil bonus is a stored number nothing reads until the wallet packet; results, account checker and finance line are not built; live personas may differ from generated/content-seed.json.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Owner 06/12/2026: \"Đồng ý, hãy triển khai cả 3 việc đề xuất tiếp theo.\" This authorises preparing files only. SQL run, Edge Function deploy and merge to main each need the Owner's own approval.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-nil-pricing-2026-12-05",
+    "screens": [
+      "Admin «Sự kiện mở quyền»: danh sách, biểu mẫu theo từng Người dẫn, lên lịch, kết thúc sớm (board nilp-Admin-Event)"
+    ],
+    "ownerApprovalReference": "Owner 06/12/2026 trong phiên: \"Duyệt thiết kế.\", canvas phiên bản 1796524166-af4c. Phần chưa dựng: kết quả, trình kiểm tài khoản, kết thúc giai đoạn thử nghiệm, dòng chi phí, lời trong app có thể sửa; màn trong app phía khách (nilp-Event) vẫn là bản nháp, không có mã.",
+    "contractScreens": [
+      "nilp-Admin-Event"
+    ]
+  },
+  "customerReview": {
+    "personas": [
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "premium_buyer_customer_qa_agent",
+      "gen_z_discovery_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/access-events-in-app-2026-12-06.md",
+    "purchasePsychology": "No countdown, no fake discount, no automatic purchase invitation after the event; the end-date line is always shown and static; customers never see Nil numbers (the cost line has none); Premium is only offered when the customer taps; purchases in the 7 days after are measured for reporting only; safety frame and 115 always active.",
+    "shareMotivation": "None: an event is an access window and has no share card in this lot."
+  }
+}

@@ -96,7 +96,7 @@
     n("session_reuse", t("Reuse session", "Reuse session"), "storage", 7, 0, t("Cập nhật timestamp, upsert membership trong session đúng phạm vi.", "Update timestamp and upsert membership in the scoped session."), [pr[0]], [p("turn", "PersonaTurn", "session_scope.turn", pass, "sensitive")], [o("turn", "PersonaTurn", "messages_save.turn", pass, "sensitive")]),
     n("session_new", t("Create session", "Create session"), "storage", 7, 1, t("Tạo session mới; thành công thì timestamp/membership upsert như reuse. Lỗi session_error bỏ qua message insert và trả response.", "Create a session; success uses the same timestamp/membership upsert as reuse. session_error skips message insertion and returns a response."), [pr[0]], [p("turn", "PersonaTurn", "session_scope.turn", pass, "sensitive")], [o("turn", "PersonaTurn", "messages_save.turn", pass, "sensitive")]),
     n("messages_save", t("Lưu user + guide messages", "Save user + guide messages"), "storage", 8, 0, t("Chỉ khi session hợp lệ: insert hai messages và usage. Safety event đã ghi trước session scope. Guide row not_reviewed; message_error khác stored; span không chứng minh save.", "Only with a valid session: insert two messages and usage. Safety was recorded before session scope. Guide row is not_reviewed; message_error differs from stored; spans do not prove save."), [pr[0]], [p("turn", "PersonaTurn", "session_reuse or session_new", pass, "sensitive")], [o("response", "PersonaResponse", "response.response", pass, "sensitive")]),
-    n("response", t("Reply + remoteSessionId", "Reply + remoteSessionId"), "output", 9, 0, t("Trả stack/model/persistence. Công tắc và hạn mức chung Chat+Oracle (5/ngày hoặc cấu hình Admin đang chạy) kiểm trước Model Call, không vẽ thành node.", "Return stack/model/persistence. The switch and the shared Chat+Oracle daily limit (5 or the active Admin config) are checked before the Model Call and are not drawn as nodes."), [pr[0]], [p("response", "PersonaResponse", "messages_save.response", pass, "sensitive")])
+    n("response", t("Reply + remoteSessionId", "Reply + remoteSessionId"), "output", 9, 0, t("Trả stack/model/persistence. Công tắc, quyền Người dẫn theo gói hoặc theo sự kiện mở quyền đang chạy (máy chủ đọc từ cơ sở dữ liệu; chưa bán Premium thì không khóa; sau khi sự kiện đóng, người vừa nhận lời an toàn 115 trong 24 giờ vẫn nhắn tiếp được với Người dẫn của sự kiện đó; lỗi đọc quyền = 503, không tự mở) và hạn mức chung Chat+Oracle (5/ngày hoặc cấu hình Admin đang chạy) kiểm trước Model Call, không vẽ thành node.", "Return stack/model/persistence. The switch, the guide access check (by plan or by a running access event, read from the database on the server; for 24 hours after an event closes a person who just received the 115 safety reply can keep writing to that event's guides; no lock while Premium is not on sale; a read failure returns 503 and never opens access) and the shared Chat+Oracle daily limit (5 or the active Admin config) are checked before the Model Call and are not drawn as nodes."), [pr[0]], [p("response", "PersonaResponse", "messages_save.response", pass, "sensitive")])
   ], [
     e("guard_history", "request_guard", "history", t("Input", "Input"), [pr[0]], ["input", "input"]),
     e("history_layers", "history", "prompt_layers", t("Persona/context", "Persona/context"), [pr[0]], ["input", "input"]),
@@ -445,7 +445,7 @@
   },
   {
     "path": "apps/mobile/App.tsx",
-    "sha256": "850791f96d1e778746cf4e8516cf4e0071bc646498eb91c43ad9c2ccfefcdff1"
+    "sha256": "52f819b56faad63b0048731e323056e3ad16521c4c753e442971dbd41c093f9c"
   },
   {
     "path": "docs/FEATURE_PRD.md",
@@ -557,7 +557,7 @@
   },
   {
     "path": "supabase/functions/ai-persona-chat/index.ts",
-    "sha256": "1d43b4b2c299a007d786cfc1153a10187029428b816c803e57f9b0fab7e3f180"
+    "sha256": "88cd14213c9780491ac5c862f297092d3051505b79840393ec8205255bf2124f"
   },
   {
     "path": "supabase/functions/ai-tarot-reading/draw.ts",

@@ -234,7 +234,16 @@
     list_admin_team: "roles.manage",
     get_admin_role_matrix: "roles.manage",
     set_admin_member_role: "roles.manage",
-    revoke_admin_member: "roles.manage"
+    revoke_admin_member: "roles.manage",
+    // Sự kiện mở quyền (Owner decision 06/12, migration 20261206090000); the RPCs check the same rules. Editors save
+    // and delete drafts; only ai.manage schedules, ends early, cancels or sets the maximum length.
+    get_access_events: "ai.read",
+    save_access_event: "ai.manage|ai.read+content.draft",
+    delete_access_event_draft: "ai.manage|ai.read+content.draft",
+    schedule_access_event: "ai.manage",
+    end_access_event_early: "ai.manage",
+    cancel_access_event: "ai.manage",
+    set_access_event_max_days: "ai.manage"
   };
   window.NilazaAdminRpc = async (name, params = {}, capability) => {
     requireTransport();
@@ -254,7 +263,12 @@
       const code = typeof error?.code === "string" ? error.code.slice(0, 16) : "";
       const missingFunction = Boolean(error) && (code === "PGRST202" || code === "42883" || status === 404
         || /could not find the function/i.test(String(error?.message || "")));
-      throw Object.assign(Error("Admin session unavailable"), { code, missingFunction });
+      // Only our own fixed error words and their problem codes pass through (access events), never other server text.
+      const rawMessage = typeof error?.message === "string" ? error.message : "";
+      const rawDetails = typeof error?.details === "string" ? error.details : "";
+      const serverMessage = /^(invalid_access_event|access_event_[a-z_]+)$/.test(rawMessage) ? rawMessage : "";
+      const serverDetails = serverMessage && /^[a-z_, ]{1,1000}$/.test(rawDetails) ? rawDetails : "";
+      throw Object.assign(Error("Admin session unavailable"), { code, missingFunction, serverMessage, serverDetails });
     }
     return data;
   };

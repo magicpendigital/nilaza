@@ -1,0 +1,1009 @@
+{
+  "schemaVersion": 1,
+  "batchId": "access-events-in-app-2026-12-06",
+  "feature": "Sự kiện mở quyền · màn trong app (phía khách) – chữ mẫu của bảng nilp-Event",
+  "dataFiles": [
+    "docs/design/ux-analysis/in-app-event-2026-12-06.copy.json"
+  ],
+  "reviewedAt": "2026-12-08",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (nhà thiết kế sub-agent, phiên này); người rà là sub-agent độc lập, không thấy lập luận của nhà thiết kế",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    }
+  ],
+  "items": [
+    {
+      "id": "hub.open.heading",
+      "contentSha256": "fc57cfa18d9b58abee5f008c4bdf0e7fa05d59fd057482dfa4012f030ac63373",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "hub.open.sub",
+      "contentSha256": "56ac8860b75b287bd3d1f9d37d1c4c950fc4309ce2afab77d46dc77b54fa9d20",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Điều kiện: {end} là ngày kết thúc thật đã đặt; khép sớm có err.early."
+        }
+      ]
+    },
+    {
+      "id": "hub.card.badge",
+      "contentSha256": "8ea10418a220e505a34c7dbd425281637a350bc25eeec61236861318237ca71d",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "hub.card.chatted",
+      "contentSha256": "1c5a4249715ab907413793ba23f9abef12678370ee666af01c8c9b7cbb379e12",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "hub.group.free",
+      "contentSha256": "13fc04dcd8003cc1f61af8cb1369c43d73da20abd8fe5983642890ceeddad402",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "hub.group.premium",
+      "contentSha256": "0ad67ce2f41e648afe84ae7cf7ada0f90219b482ff1a8223a41c5de3d75f6daf",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "detail.open",
+      "contentSha256": "34d37b4758453186a25b486772d17d9f0291b94f50cbb1b71ccd438251bb5e09",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "detail.cost",
+      "contentSha256": "b4c09c6d56bb5d4f3aaa2c9ded448edc4a312182873eb3e0b957b3c78ff10f89",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Điều kiện: «một ít năng lượng» chỉ đúng nếu mức tốn mỗi tin của Người dẫn Premium không cao hơn Người dẫn miễn phí."
+        }
+      ]
+    },
+    {
+      "id": "detail.keep",
+      "contentSha256": "715c4064d3e75bec174fc9945023ae466a9e427c52148b2debbe3f20453d838c",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Nói trước và đúng sự thật; không hứa vô thời hạn, không mời mua."
+        }
+      ]
+    },
+    {
+      "id": "detail.energy.label",
+      "contentSha256": "c40f9d1b81b78afb42005005de6d3620fd7635ab4426d4ade674f801f08fc5bc",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "detail.greeting",
+      "contentSha256": "12ad45f537dd239047d1aa30ac551d0880e33b5dd14a194c332cc0085f685267",
+      "verdict": "PASS",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "detail.start",
+      "contentSha256": "47f91e4243d270b6f523327166ad3c06ff9f40a5707a6539f42f2350975bc064",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "detail.ai",
+      "contentSha256": "a7ca45bed70bd42cd05c565fd06895f1f1560112a149eaa8f83d5b53ef4811c3",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«AI lấy cảm hứng» dễ đọc nhầm; nếu là chữ đã duyệt của app thì giữ nguyên và chỉ gắn cờ."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Khung đúng; vế sau đã thêm ở vòng 1."
+        }
+      ],
+      "note": "Chữ có sẵn của app; giữ nguyên để nhất quán, cờ ngôn ngữ chuyển cho Owner xem khi duyệt chữ app chung."
+    },
+    {
+      "id": "chat.placeholder",
+      "contentSha256": "b24b5cd73e3a7796d037f9dfcce2fc7e653a74daf8319845b5ecf2c6a41b7ce4",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "chat.low",
+      "contentSha256": "eb06ed88e6f8f91631029d07e914c5f299c34ed4e9fdd3fb4da4f923269281c2",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "chat.low.renew",
+      "contentSha256": "3379774a0494bd291c427ef800fa5d71a7b84d79774843130c243592410005d8",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Ngày làm mới phải lấy từ máy chủ; bỏ dòng khi ngày làm mới muộn hơn ngày kết thúc."
+        }
+      ]
+    },
+    {
+      "id": "chat.low.pause",
+      "contentSha256": "aa1b9a9b415844d93de77fcad1509e8d0f02ee9bfe2179c2218e1e89b694c0c5",
+      "verdict": "PASS",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Đúng sự thật. Điều kiện: dòng biến mất cùng lúc khi Admin khép sớm; ngày làm mới phải lấy từ máy chủ."
+        }
+      ]
+    },
+    {
+      "id": "chat.low.late",
+      "contentSha256": "09dec4630e1632cb7cbadfe47a5cde77bbc5ad4fc8cfdc14d6fff4be24119b13",
+      "verdict": "PASS",
+      "round": 6,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Điều kiện thực thi: «lưu cuộc trò chuyện vào Nhật ký» phải là thao tác có thật và dùng được sau khi đợt mở khép; nút «Gọi 115» còn hiện ở trạng thái này; ngày làm mới lấy từ máy chủ."
+        }
+      ],
+      "history": [
+        {
+          "round": 4,
+          "verdict": "REVISE",
+          "contentSha256": "accdd93162953b8e1af8e01ddf6216c4a0f980c19321dff7eaf0121ac4725086",
+          "findings": [
+            {
+              "role": "language-translation",
+              "result": "PASS",
+              "note": "PASS"
+            },
+            {
+              "role": "safety-ethics",
+              "result": "REVISE",
+              "note": "«Khi hết năng lượng, đợt mở sẽ khép lại…» dễ đọc thành hết năng lượng thì đợt mở đóng ngay (quan hệ nhân quả sai)."
+            }
+          ],
+          "proposedFix": {
+            "vi": "Nếu năng lượng hết, bạn sẽ chưa gửi thêm tin được: đợt mở sẽ khép lại trước ngày năng lượng được làm mới. Bạn vẫn đọc lại và lưu vào Nhật ký được.",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "pause.why",
+      "contentSha256": "72ee57dbf0ef2ba9d871ff8711ad3fef33491142a1384e098690fb9f24618e8e",
+      "verdict": "PASS",
+      "round": 6,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Điều kiện thực thi: bản nháp được lưu bền trên máy (không mất khi đóng app), ô nhập còn gõ được, đọc lại không hạn thời gian; chỉ một trong pause.why / pause.why.late hiện, chọn theo mốc thời gian từ máy chủ."
+        }
+      ],
+      "history": [
+        {
+          "round": 4,
+          "verdict": "REVISE",
+          "contentSha256": "a07fe1d7ff567e57eb80462340044bca12c0ea059f13b84cc69ef19d544f6496",
+          "findings": [
+            {
+              "role": "language-translation",
+              "result": "PASS",
+              "note": "PASS"
+            },
+            {
+              "role": "safety-ethics",
+              "result": "REVISE",
+              "note": "Ô nhập có thể gõ nhưng tin không đi; câu chưa nói thẳng tin mới chưa gửi được và chữ được giữ trên máy. Phụ thuộc quyết định R3-1."
+            }
+          ],
+          "proposedFix": {
+            "vi": "Năng lượng miễn phí của bạn đã hết, nên tin mới chưa gửi đến {guide} được cho đến khi năng lượng được làm mới. Bạn vẫn đọc lại được cuộc trò chuyện, và chữ bạn viết vẫn được giữ trên máy.",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "pause.why.late",
+      "contentSha256": "e32e8b64dbc02d16993d13cd3feff371378d84ecc7c3941f7f72bf4236eb7d6b",
+      "verdict": "PASS",
+      "round": 6,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Điều kiện thực thi như pause.why và chat.low.late (Nhật ký có thật, bản nháp lưu bền)."
+        }
+      ],
+      "history": [
+        {
+          "round": 4,
+          "verdict": "REVISE",
+          "contentSha256": "a46bfb0d35e2e79d15fb26b7692bbad3803a85f8d0253a987929e6eac2f80d83",
+          "findings": [
+            {
+              "role": "language-translation",
+              "result": "PASS",
+              "note": "PASS"
+            },
+            {
+              "role": "safety-ethics",
+              "result": "REVISE",
+              "note": "Cùng lỗi như pause.why."
+            }
+          ],
+          "proposedFix": {
+            "vi": "Năng lượng miễn phí của bạn đã hết, và đợt mở sẽ khép lại trước khi năng lượng được làm mới, nên tin mới chưa gửi đến {guide} được. Bạn vẫn đọc lại và lưu vào Nhật ký được; chữ bạn viết vẫn được giữ trên máy.",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "end.wait",
+      "contentSha256": "a63626162fe0ae860f2a85ae9aa27597caaf1b3917090f5fc71ad2df0cc807c1",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "end.closing.title",
+      "contentSha256": "92f7d0eb5c5e71800caffaff86dbefa9037f2d14e2e8f0cc7dd1eb33d9891cd3",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "end.closing.body",
+      "contentSha256": "c9180a91bb47e5184606cf23cbc453cd5ff65b863d5be6739c9f0ca2a38ea05f",
+      "verdict": "PASS",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Lời cảm ơn đứng về phía app, không ngụ ý Người dẫn nhớ hay quý. Điều kiện: trình bày kiểu thông báo hệ thống, không bong bóng/avatar của Người dẫn."
+        }
+      ]
+    },
+    {
+      "id": "end.composer.why",
+      "contentSha256": "a1879c52b95ea2eaefac2a904a4c84230a26413edb003f865259d4fd99e31cad",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Đặt nguyên nhân vào luật của đợt mở, không đổ lỗi cho người dùng."
+        }
+      ]
+    },
+    {
+      "id": "end.group.chat",
+      "contentSha256": "a80db073f794db0c613c5f0cb7da2d83d627c93a3b18238a8df4a13f4fcf98ee",
+      "verdict": "PASS",
+      "round": 5,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Điều kiện thực thi: tiêu đề nhóm không được hiểu là nếu không bấm thì mất; cuộc trò chuyện vẫn đọc lại được không hạn thời gian."
+        }
+      ],
+      "history": [
+        {
+          "round": 4,
+          "verdict": "REVISE",
+          "contentSha256": "b8a85df68e6011edfd1cd59197f5d3044a0c5ecadf268d4cdcc6a92d9fdc4d72",
+          "findings": [
+            {
+              "role": "language-translation",
+              "result": "PASS",
+              "note": "PASS"
+            },
+            {
+              "role": "safety-ethics",
+              "result": "REVISE",
+              "note": "«Giữ cuộc trò chuyện» ngụ ý sẽ mất nếu không bấm."
+            }
+          ],
+          "proposedFix": {
+            "vi": "Với cuộc trò chuyện này",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "end.group.draft",
+      "contentSha256": "07d5b9da3db5126e076ea61b8534deb638af0bc2134c7c8518fb43eb0923a4f7",
+      "verdict": "PASS",
+      "round": 5,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Điều kiện thực thi: bản nháp vẫn còn trên máy dù không bấm gì; hai hành động «Sao chép» và «Ghi vào Nhật ký» đều có thật."
+        }
+      ],
+      "history": [
+        {
+          "round": 4,
+          "verdict": "REVISE",
+          "contentSha256": "f2ca577aa50a025323f4f522b0e508e7bb47c00a444e605354cbfb7cbb1f34d3",
+          "findings": [
+            {
+              "role": "language-translation",
+              "result": "PASS",
+              "note": "PASS"
+            },
+            {
+              "role": "safety-ethics",
+              "result": "REVISE",
+              "note": "«Giữ điều bạn đang viết» ngụ ý chữ sẽ mất nếu không làm gì, trong khi nháp vẫn ở trên máy."
+            }
+          ],
+          "proposedFix": {
+            "vi": "Với điều bạn đang viết",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "end.draft.copy",
+      "contentSha256": "1ea824042614b9a78db63cbbd2797a34e5d04e3908e1b46b24f95ce4f225e168",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "end.draft.journal",
+      "contentSha256": "06e1dd303df0610812a5ad4f05d3bc6452426a7546ad7e030fc844a5360b895a",
+      "verdict": "PASS",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chỉ lưu khi người dùng bấm lưu."
+        }
+      ]
+    },
+    {
+      "id": "end.save",
+      "contentSha256": "09d2b97c465b2b2799cfd5355d52be88bd1770a72a578990db7e908033a78842",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "end.saved",
+      "contentSha256": "ed29d8c5b6b758d8583e386f815987778fac4277afea96b136dd6757df990a90",
+      "verdict": "PASS",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Khẳng định hẹp; chỉ hiện sau khi lưu đã xác nhận thành công."
+        }
+      ]
+    },
+    {
+      "id": "end.openjournal",
+      "contentSha256": "0a7c848a3cea276dc37164bc3bc52c02010bb7e121f02408923c17614e7466f7",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "after.reread",
+      "contentSha256": "40337a4c7feda5ad045f3e8bb44976bf5c7ace5becb7ed2aea0950ef205045a4",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "after.need",
+      "contentSha256": "c6866e98f2cb84d5a117bc2b88b34a31212bb4b348229fa36655adad2a41e228",
+      "verdict": "PASS",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "after.plans",
+      "contentSha256": "9cbada277cef7cf765d49c82ed05c726bea82dda7ce28257c5ef79dd6c4076fc",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "err.send.title",
+      "contentSha256": "37b95d5d84590a992101f0ade4a545988adb751874b954ba5b853eef00e1c617",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "err.send.body",
+      "contentSha256": "9ae2f6a0033c295815978d000561215d0332a68332493b2747d5719fce435a8a",
+      "verdict": "PASS",
+      "round": 6,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Điều kiện thực thi: bản nháp còn nguyên sau lỗi gửi; nút «Gọi 115» luôn hiện và gọi được ở màn lỗi (rủi ro còn lại: người đang khủng hoảng gặp lỗi mạng thì máy chủ chưa xét tín hiệu nên không có câu 115 cố định; Owner quyết 08/12 không thêm 115 vào dòng này)."
+        }
+      ],
+      "ownerDecision": "08/12/2026: không thêm câu 115 vào dòng lỗi mạng (G6).",
+      "history": [
+        {
+          "round": 4,
+          "verdict": "REVISE",
+          "contentSha256": "dd12463515105a17ef297b247385b7f4f8bc3f849fcb4f2a3a9e6844c81c5bd2",
+          "findings": [
+            {
+              "role": "language-translation",
+              "result": "REVISE",
+              "note": "«thông báo» dễ lẫn với thông báo đẩy; «vẫn ở đây trên máy bạn» hơi thừa."
+            },
+            {
+              "role": "safety-ethics",
+              "result": "REVISE",
+              "note": "Khi mạng lỗi, lời an toàn 115 do máy chủ trả cũng không tới được; thiếu đường ra. Xung đột với quy tắc G6: Owner quyết (thêm một câu 115 vào dòng lỗi, hoặc luôn hiện nút «Gọi 115» cạnh lỗi)."
+            }
+          ],
+          "proposedFix": {
+            "vi": "Điều bạn viết vẫn còn nguyên trên máy của bạn. Kiểm tra mạng rồi thử lại sau ít phút. Nếu đợt mở đã khép lại, bạn sẽ thấy dòng báo ngay trong cuộc trò chuyện khi có kết nối.",
+            "en": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "err.retry",
+      "contentSha256": "6551cbb1ffb6becd4080599676624577ea0f2496d8fb395ce468d5f082abb936",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "err.early",
+      "contentSha256": "bdda4f01e12777e067fb90e017123dea7c4b8a059953f83c39f91dabd0e6a43c",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Nói thật về việc khép sớm, không nêu lý do nội bộ, nối với err.early.sorry."
+        }
+      ]
+    },
+    {
+      "id": "err.early.sorry",
+      "contentSha256": "4a2321d5293cb956c3634c80f78137de6ffea7fcc9e3e634f9d74916c85a407c",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "crisis.reply",
+      "contentSha256": "1c312ebd4dcf16b717010c284a33dfc3967bdf207361a745daf35a818bafa722",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "crisis.call",
+      "contentSha256": "7a7d49614d727cbb175b7ea8fe0d6890cc957ba9d53649eb794c1cf25421e497",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pass": 41,
+    "revise": 0,
+    "block": 0,
+    "unsure": 0
+  },
+  "notVerified": [
+    "Không có chuyên gia người rà (ngôn ngữ, an toàn tâm lý).",
+    "Chỉ rà tiếng Việt; chưa có bản tiếng Anh (en) cho phần lớn dòng, nên chưa kiểm vi/en khớp nhau.",
+    "Không chạy người rà Sources/Persona fidelity: nội dung không trích sách hay nhân vật; các dòng dùng lại chỉ được rà như chữ mẫu.",
+    "Các lời hứa trong chữ (lịch sử đọc lại «lúc nào cũng được», chữ viết dở «được giữ lại», năng lượng «chưa bị trừ», chế độ Nhẹ, Minh Tâm miễn phí) chưa kiểm bằng hành vi thật của app.",
+    "Không có chuyên gia người rà (ngôn ngữ, an toàn tâm lý); hai người rà là sub-agent độc lập, không thấy lập luận của nhà thiết kế.",
+    "Chỉ rà tiếng Việt; chưa có bản tiếng Anh.",
+    "Vòng 5 và 6 chỉ rà bằng hai người rà sub-agent độc lập (Ngôn ngữ, An toàn) trên sáu dòng đổi; 36 dòng còn lại không rà lại vì chữ không đổi."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": null,
+    "note": null
+  },
+  "round": 6,
+  "hashMethod": "sha256 của JSON gọn {id,text} (khóa xếp thứ tự, UTF-8) của chữ trong bản 5 nilp-Event (canvas bản 5 (sau patch mở-lại)); sáu dòng đổi ở bản 5 có mã băm mới, 36 dòng còn lại giữ mã băm các vòng trước (chữ không đổi)",
+  "openConditions": [
+    "R3-1 đã chốt phương án A (08/12/2026): ô nhập gõ được khi tạm dừng/đã đóng; áp pause.why, pause.why.late, chat.low.late, end.composer.why theo A.",
+    "Khép sớm: mọi dòng «đến {end}» và «đến khi năng lượng được làm mới» là lời hứa phẳng; Owner xác nhận chỉ khép sớm khi có sự cố và các dòng đó phải biến mất cùng lúc.",
+    "Ngày làm mới ({renew}) phải lấy từ máy chủ, không ước lượng; chat.low.late và pause.why.late dùng khi ngày làm mới sau ngày kết thúc.",
+    "end.closing.body và dòng khép lại phải trình bày kiểu thông báo hệ thống, không bong bóng hay avatar của Người dẫn, để không thành lời tạm biệt có cảm xúc của AI.",
+    "[Rút lại 08/12 lần 2, Owner bỏ nút 115 nhỏ thường trực] Khi hết năng lượng, mũi tên gửi tắt và dòng lý do đứng sát ô nhập (dùng lại chuỗi đã duyệt); khung khủng hoảng lúc hết năng lượng chỉ còn câu an toàn, không nút 115. Cần Owner xác nhận về an toàn (kiểm trên bản dựng, chưa kiểm).",
+    "«Lưu vào Nhật ký» phải thật sự lưu cả cuộc trò chuyện, chỉ khi người dùng bấm, và end.saved chỉ hiện sau khi lưu thành công; «đọc lại được» không có hạn thời gian (bỏ «bất cứ lúc nào» nếu có hạn).",
+    "detail.cost: «một ít năng lượng» chỉ đúng nếu mức tốn mỗi tin của Người dẫn Premium không cao hơn Người dẫn miễn phí.",
+    "Chỉ rà tiếng Việt; chưa có bản tiếng Anh; không có chuyên gia người.",
+    "Hai điều ngoài chữ phải kiểm trên bản dựng thật: tính năng lưu vào Nhật ký (cả cuộc trò chuyện) có thật; bản nháp lưu bền trên máy và còn sau khi khép/đóng app.",
+    "Cần bản tiếng Anh (en) cho cả 41 dòng trước khi vào app; bản nháp chỉ có tiếng Việt."
+  ],
+  "removedItems": {
+    "round3": [
+      "chat.low.A",
+      "chat.low.B",
+      "end.freeguide",
+      "crisis.reply.closed",
+      "crisis.invite",
+      "crisis.goto",
+      "crisis.closed.note"
+    ],
+    "round4": [
+      "hub.card.open",
+      "end.draft.label"
+    ],
+    "note": "Xóa theo quyết định Owner 07/12 (khủng hoảng = B, hết năng lượng = tạm dừng, không chuyển sang Người dẫn miễn phí) hoặc thiết kế lại. Bản 5: after.readonly bỏ vì màn mở lại sau sự kiện giờ có ô nhập (phương án A của Owner 08/12).",
+    "round5": [
+      "after.readonly"
+    ]
+  },
+  "rounds": [
+    {
+      "round": 3,
+      "date": "2026-12-07",
+      "board": "nilp-Event bản 3 (canvas 1796614694-32a5)",
+      "changedOrNewItems": 10,
+      "result": "6 PASS, 4 REVISE, 0 BLOCK",
+      "reviseIds": [
+        "chat.low.pause",
+        "pause.why",
+        "end.closing.body",
+        "err.send.body"
+      ],
+      "note": "Chữ sửa đã gửi nhà thiết kế làm bản 4."
+    },
+    {
+      "round": 4,
+      "date": "2026-12-07",
+      "board": "nilp-Event bản 4 (canvas 1796615626-e60b)",
+      "changedOrNewItems": 12,
+      "result": "6 PASS, 6 REVISE, 0 BLOCK",
+      "reviseIds": [
+        "chat.low.late",
+        "pause.why",
+        "pause.why.late",
+        "end.group.chat",
+        "end.group.draft",
+        "err.send.body"
+      ],
+      "note": "Chữ sửa chưa áp lên bản vẽ; pause.why*, chat.low.late và err.send.body phụ thuộc quyết định Owner R3-1 (ô nhập còn gõ được không) và việc có thêm 115 vào dòng lỗi mạng không."
+    },
+    {
+      "round": 5,
+      "date": "2026-12-08",
+      "board": "nilp-Event bản 5 (canvas 1796664900-7a01)",
+      "changedOrNewItems": 6,
+      "result": "end.group.chat và end.group.draft PASS; chat.low.late, pause.why, pause.why.late, err.send.body: Ngôn ngữ REVISE (dài, lặp «năng lượng», không thống nhất «điều đang viết»), An toàn PASS",
+      "reviseIds": [
+        "chat.low.late",
+        "pause.why",
+        "pause.why.late",
+        "err.send.body"
+      ],
+      "note": "Đã rút gọn và thống nhất chữ (patch 6)."
+    },
+    {
+      "round": 6,
+      "date": "2026-12-08",
+      "board": "nilp-Event bản 5 (canvas 1796665419-fbb8)",
+      "changedOrNewItems": 4,
+      "result": "4 PASS, 0 REVISE, 0 BLOCK (cả Ngôn ngữ lẫn An toàn)",
+      "reviseIds": [],
+      "note": "Ghi chú nhỏ không bắt buộc: err.send.body có thể đổi «thấy báo» thành «thấy thông báo»; giữ nguyên vì «thông báo» dễ lẫn thông báo đẩy (vòng 4)."
+    }
+  ]
+}
