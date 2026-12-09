@@ -570,10 +570,61 @@
     if (target.closest("[data-fa-discard]") && editable()) { form.dirty = false; form.config = null; reportUnsaved(); active.message = "Đã bỏ thay đổi chưa lưu."; render(); }
   }
 
-  function clear() {
+  function clearFeatures() {
     epoch++;
     if (active) active.container.innerHTML = '<p role="status">Phiên đã thay đổi. Mở lại mục Miễn phí / Premium để tiếp tục.</p>';
     active = null;
+  }
+  function clear() {
+    clearFeatures();
+    window.NilazaAccessEvents?.clear();
+  }
+
+  // Two tabs on this page: "Theo tính năng" (this module) and "Sự kiện mở quyền" (access-events.js). The shell is built
+  // once per root; the per-feature screen lives in the first panel exactly as before.
+  let selectedTab = "features";
+  const TAB_IDS = ["features", "events"];
+  function showTab(root, name, focus = false) {
+    selectedTab = TAB_IDS.includes(name) ? name : "features";
+    for (const id of TAB_IDS) {
+      const tab = root.querySelector(`#fa-tab-${id}`), panel = root.querySelector(`#fa-tabpanel-${id}`);
+      const on = id === selectedTab;
+      tab?.setAttribute("aria-selected", String(on));
+      tab?.classList.toggle("active", on);
+      if (tab) tab.tabIndex = on ? 0 : -1;
+      if (panel) panel.hidden = !on;
+      if (on && focus) tab?.focus();
+    }
+    // The release policy card belongs to the per-feature tab.
+    const release = document.getElementById("release-policy-root");
+    if (release && release.parentElement === root.parentElement) release.hidden = selectedTab !== "features";
+    if (selectedTab === "events") {
+      const panel = root.querySelector("#fa-tabpanel-events");
+      if (window.NilazaAccessEvents?.mount) window.NilazaAccessEvents.mount(panel);
+      else panel.innerHTML = '<div class="warning-card" role="status">Không tải được mô-đun Sự kiện mở quyền. Tải lại trang.</div>';
+    }
+  }
+  function tabShell(root) {
+    const existing = root.querySelector("#fa-tabpanel-features");
+    if (existing) return existing;
+    root.innerHTML = `<div class="tabs fa-tabs" role="tablist" aria-label="Miễn phí và Premium">
+        <button type="button" class="tab" role="tab" id="fa-tab-features" data-fa-tab="features" aria-controls="fa-tabpanel-features">Theo tính năng</button>
+        <button type="button" class="tab" role="tab" id="fa-tab-events" data-fa-tab="events" aria-controls="fa-tabpanel-events">Sự kiện mở quyền <span class="pill">Mới</span></button>
+      </div>
+      <div role="tabpanel" id="fa-tabpanel-features" aria-labelledby="fa-tab-features"></div>
+      <div role="tabpanel" id="fa-tabpanel-events" aria-labelledby="fa-tab-events" hidden></div>`;
+    root.querySelector(".fa-tabs").addEventListener("click", event => {
+      const tab = event.target.closest("[data-fa-tab]");
+      if (tab) showTab(root, tab.dataset.faTab);
+    });
+    root.querySelector(".fa-tabs").addEventListener("keydown", event => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const index = TAB_IDS.indexOf(selectedTab);
+      const next = event.key === "Home" ? 0 : event.key === "End" ? TAB_IDS.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + TAB_IDS.length) % TAB_IDS.length;
+      showTab(root, TAB_IDS[next], true);
+    });
+    return root.querySelector("#fa-tabpanel-features");
   }
   window.NilazaFeatureAccess = Object.freeze({
     clear,
@@ -585,11 +636,13 @@
     freeUserView,
     defaultConfig,
     diffRows,
-    mount(container) {
+    mount(root) {
+      const container = tabShell(root);
+      showTab(root, selectedTab);
       const now = scope();
       if (form.owner !== `${now.account}|${now.target}`) resetForm(`${now.account}|${now.target}`);
       if (active && active.container === container && active.account === now.account) { render(); return; }
-      clear();
+      clearFeatures();
       active = { container, account: now.account, rows: [], switches: null, switchStatus: "idle", audience: null, audienceStatus: "idle", status: "idle", statusText: "Chưa tải", busy: false, dialog: null, preview: false, message: "" };
       const guard = handler => event => { if (!active || active.container !== container || invalidated || !can("ai.read")) return; handler(event); };
       container.onclick = guard(onClick);

@@ -1,0 +1,372 @@
+{
+ "feature": "Sự kiện mở quyền · màn trong app (phía khách)",
+ "board": "nilp-Event.dc.html",
+ "draft": "Bản 7 Owner duyệt thiết kế 10/12/2026 (hàng 1 đến 11); hàng 12 khách chưa đăng nhập và bản tiếng Anh thêm 10/12, chưa duyệt chữ bởi người",
+ "placeholders": {
+  "{end}": "giờ và ngày kết thúc, ví dụ «08:00 ngày 28/12»",
+  "{day}": "ngày kết thúc, ví dụ «28/12»",
+  "{guide}": "tên Người dẫn",
+  "{n}": "số Người dẫn đang mở",
+  "{renew}": "ngày làm mới năng lượng"
+ },
+ "placeholders_en": {
+  "{end}": "English date format, e.g. “08:00 on 28 Dec”",
+  "{day}": "e.g. “28 Dec”",
+  "{renew}": "e.g. “21 Dec”",
+  "{guide}": "guide name",
+  "{n}": "number of open guides"
+ },
+ "status_legend": {
+  "new": "chữ mới của tính năng này",
+  "existing": "chữ đã có trên bảng khác, dùng lại nguyên văn",
+  "existing-adapted": "chữ đã có, chỉ đổi biến",
+  "revised": "chữ đổi ở bản 4 hoặc 5 theo rà soát nội dung",
+  "sample-existing": "chữ mẫu cho phần màn hình có sẵn; dùng chữ thật của app nếu khác"
+ },
+ "strings": [
+  {
+   "id": "hub.open.heading",
+   "screen": "1 · Danh sách Người dẫn (đang có sự kiện, tài khoản Miễn phí)",
+   "text": "Người dẫn Premium đang mở cho bạn",
+   "purpose": "Tiêu đề nhóm ở đầu danh sách: cách người dùng Miễn phí biết Người dẫn nào đang mở. Không phải banner, không nút.",
+   "status": "new",
+   "en": "Premium guides open for you"
+  },
+  {
+   "id": "hub.open.sub",
+   "screen": "1 · Danh sách Người dẫn",
+   "text": "Có {n} Người dẫn Premium đang mở cho mọi người, đến {end}.",
+   "purpose": "Dòng ngày kết thúc ở cấp nhóm. Tĩnh, không đếm ngược; nói rõ đây là Người dẫn Premium để lúc khép lại không bất ngờ.",
+   "status": "new",
+   "en": "Open to everyone until {end}. Premium guides open now: {n}."
+  },
+  {
+   "id": "hub.card.badge",
+   "screen": "1 · Thẻ Người dẫn trong danh sách",
+   "text": "Premium · đang mở",
+   "purpose": "Nhãn trên thẻ Người dẫn của sự kiện: vẫn là Premium, nhưng khác hẳn thẻ Premium đang khóa (chỉ ghi «Premium»).",
+   "status": "new",
+   "en": "Premium · open now"
+  },
+  {
+   "id": "hub.card.chatted",
+   "screen": "6 · Thẻ Người dẫn sau sự kiện",
+   "text": "Bạn đã trò chuyện trong đợt mở",
+   "purpose": "Dấu trên thẻ Người dẫn đã về Premium, chỉ hiện với người từng trò chuyện trong sự kiện: để người không có mặt lúc khép lại vẫn hiểu vì sao thẻ này khóa và biết mình còn cuộc trò chuyện cũ.",
+   "status": "new",
+   "en": "You chatted during the open period"
+  },
+  {
+   "id": "hub.group.free",
+   "screen": "1 · Danh sách Người dẫn",
+   "text": "Người dẫn miễn phí",
+   "purpose": "Tiêu đề nhóm thường (mẫu; theo bản danh sách Người dẫn được duyệt).",
+   "status": "sample-existing",
+   "en": "Free guides"
+  },
+  {
+   "id": "hub.group.premium",
+   "screen": "1 và 6 · Danh sách Người dẫn",
+   "text": "Người dẫn Premium",
+   "purpose": "Tiêu đề nhóm thường (mẫu; theo bản danh sách Người dẫn được duyệt).",
+   "status": "sample-existing",
+   "en": "Premium guides"
+  },
+  {
+   "id": "detail.open",
+   "screen": "2 và 3 · Trang Người dẫn, đầu khung trò chuyện",
+   "text": "Người dẫn này đang mở cho mọi người đến {end}.",
+   "purpose": "DÒNG NGÀY KẾT THÚC (bắt buộc). Hiện ở trang Người dẫn và ngay dưới thanh tiêu đề khung trò chuyện suốt thời gian sự kiện.",
+   "status": "new",
+   "en": "This guide is open to everyone until {end}."
+  },
+  {
+   "id": "detail.cost",
+   "screen": "2 · Trang Người dẫn, trước tin đầu tiên",
+   "text": "Không tốn tiền. Mỗi tin dùng một ít năng lượng miễn phí của bạn.",
+   "purpose": "DÒNG CHI PHÍ (bắt buộc). Không số Nil; nói bằng ngôn ngữ thanh năng lượng. Nằm trong khối năng lượng, ngay trên nút bắt đầu.",
+   "status": "new",
+   "en": "No cost. Each message uses a little of your free energy."
+  },
+  {
+   "id": "detail.keep",
+   "screen": "2 · Trang Người dẫn, trước tin đầu tiên",
+   "text": "Khi đợt mở khép lại, bạn không bị tính phí gì. Bạn vẫn đọc lại được cuộc trò chuyện, nhưng không gửi thêm tin cho Người dẫn này được.",
+   "purpose": "Nói trước điều xảy ra lúc hết hạn: không thanh toán, không tự gia hạn, cuộc trò chuyện được giữ. Đúng theo luật Owner đã chốt.",
+   "status": "new",
+   "en": "When the open period ends, you are not charged anything. You can still read your conversation, but you cannot send this guide any more messages."
+  },
+  {
+   "id": "detail.energy.label",
+   "screen": "2 · Trang Người dẫn",
+   "text": "Năng lượng của bạn",
+   "purpose": "Tên khối năng lượng trên màn khách. Không dùng chữ «Nil», không nhãn «Miễn phí» (dễ đọc thành «không tốn gì»).",
+   "status": "new",
+   "en": "Your energy"
+  },
+  {
+   "id": "detail.greeting",
+   "screen": "2 · Trang Người dẫn",
+   "text": "Lời chào của Người dẫn này",
+   "purpose": "Dòng gập (bấm mới mở) thay cho đoạn lời chào mẫu, để trang ngắn lại.",
+   "status": "sample-existing",
+   "en": "This guide's greeting"
+  },
+  {
+   "id": "detail.start",
+   "screen": "2 · Trang Người dẫn",
+   "text": "Bắt đầu trò chuyện",
+   "purpose": "Nút chính của trang Người dẫn (mẫu; theo bản trang Người dẫn được duyệt).",
+   "status": "sample-existing",
+   "en": "Start chat"
+  },
+  {
+   "id": "detail.ai",
+   "screen": "2 · Trang Người dẫn",
+   "text": "Người dẫn là AI lấy cảm hứng từ nhân vật, cuốn sách hoặc chủ đề, không phải người thật. Đây là nơi để suy ngẫm, không thay cho lời khuyên của chuyên gia.",
+   "purpose": "Câu có sẵn, người rà An toàn bổ sung vế sau.",
+   "status": "existing-adapted",
+   "en": "Guides are AI inspired by figures, books or themes, not real people. This is a place to reflect, not a substitute for professional advice."
+  },
+  {
+   "id": "chat.placeholder",
+   "screen": "3 · Khung trò chuyện",
+   "text": "Viết điều bạn đang nghĩ…",
+   "purpose": "Chữ mờ trong ô nhập (mẫu; dùng chữ sẵn có của app nếu khác).",
+   "status": "sample-existing",
+   "en": "Write what is on your mind…"
+  },
+  {
+   "id": "chat.low",
+   "screen": "3 và 9 · Khung trò chuyện, năng lượng miễn phí còn ít",
+   "text": "Năng lượng miễn phí còn ít.",
+   "purpose": "Câu đầu của dòng báo còn ít. Bản 4: một dòng chữ thường ngay dưới câu trả lời mới nhất, không khung, không màu cảnh báo. Không nêu còn bao nhiêu tin.",
+   "status": "existing-adapted",
+   "en": "Your free energy is running low."
+  },
+  {
+   "id": "chat.low.renew",
+   "screen": "3 · Khung trò chuyện, năng lượng còn ít",
+   "text": "Năng lượng được làm mới ngày {renew}.",
+   "purpose": "Chỉ hiện khi ngày làm mới không muộn hơn ngày kết thúc sự kiện; nếu muộn hơn thì bỏ hẳn câu này.",
+   "status": "existing-adapted",
+   "en": "Your energy refreshes on {renew}."
+  },
+  {
+   "id": "chat.low.pause",
+   "screen": "3 và 9 · Khung trò chuyện, năng lượng còn ít",
+   "text": "Khi hết năng lượng, cuộc trò chuyện với {guide} tạm nghỉ đến khi năng lượng được làm mới. Bạn vẫn đọc lại được cuộc trò chuyện.",
+   "purpose": "Owner chốt 07/12: hết năng lượng thì tin MỚI tạm nghỉ; câu trả lời đã bắt đầu luôn được viết xong. Dùng khi ngày làm mới không muộn hơn ngày kết thúc. Chữ theo rà soát nội dung bản 3.",
+   "status": "revised",
+   "en": "When your energy runs out, the conversation with {guide} pauses until your energy refreshes. You can still read your conversation."
+  },
+  {
+   "id": "chat.low.late",
+   "screen": "3 · Khung trò chuyện, năng lượng còn ít, ngày làm mới muộn hơn ngày kết thúc",
+   "text": "Nếu hết, bạn sẽ không gửi thêm tin được nữa vì đợt mở khép lại trước ngày làm mới. Bạn vẫn đọc lại và lưu cuộc trò chuyện vào Nhật ký được.",
+   "purpose": "Thay cho chat.low.pause (và không kèm chat.low.renew) khi ngày làm mới rơi sau ngày kết thúc sự kiện: nói thật rằng sẽ không kịp trò chuyện tiếp trong đợt mở.",
+   "status": "new",
+   "en": "If it runs out, you will not be able to send more messages, because the open period ends before your energy refreshes. You can still read your conversation and save it to your Journal."
+  },
+  {
+   "id": "pause.why",
+   "screen": "9 · Dưới ô nhập khi tạm nghỉ vì hết năng lượng",
+   "text": "Năng lượng miễn phí đã hết, nên tin mới chưa gửi đến {guide} được. Bạn vẫn đọc lại được cuộc trò chuyện, và điều đang viết vẫn được giữ trên máy.",
+   "purpose": "Dòng lý do dưới ô nhập khi tin mới tạm nghỉ. Ngay sau nó là chat.low.renew, CHỈ khi ngày làm mới không muộn hơn ngày kết thúc. Không mời mua, không nhắc 115 (quy tắc G6).",
+   "status": "revised",
+   "en": "Your free energy has run out, so new messages cannot reach {guide} yet. You can still read your conversation, and what you are writing is kept on your phone."
+  },
+  {
+   "id": "pause.why.late",
+   "screen": "9 · Dưới ô nhập khi tạm nghỉ, ngày làm mới muộn hơn ngày kết thúc",
+   "text": "Năng lượng miễn phí đã hết và đợt mở sẽ khép lại trước ngày làm mới, nên tin mới không gửi đến {guide} được nữa. Bạn vẫn đọc lại và lưu cuộc trò chuyện vào Nhật ký được; điều đang viết vẫn được giữ trên máy.",
+   "purpose": "Thay cho pause.why (không kèm ngày làm mới) khi ngày làm mới rơi sau ngày kết thúc sự kiện.",
+   "status": "new",
+   "en": "Your free energy has run out and the open period will end before it refreshes, so new messages can no longer reach {guide}. You can still read your conversation and save it to your Journal; what you are writing is kept on your phone."
+  },
+  {
+   "id": "end.wait",
+   "screen": "4 · Đúng lúc sự kiện khép lại, câu trả lời đang viết dở",
+   "text": "{guide} đang trả lời…",
+   "purpose": "Dòng chờ khi câu trả lời còn dang dở. Câu trả lời này được viết cho xong.",
+   "status": "sample-existing",
+   "en": "{guide} is replying…"
+  },
+  {
+   "id": "end.closing.title",
+   "screen": "4, 5 · Trong khung trò chuyện",
+   "text": "Đợt mở Người dẫn này đã khép lại.",
+   "purpose": "DÒNG KHÉP LẠI (bắt buộc), câu đầu. Nằm trong mạch trò chuyện, không phải popup.",
+   "status": "new",
+   "en": "This guide's open period has ended."
+  },
+  {
+   "id": "end.closing.body",
+   "screen": "4, 5 · Trong khung trò chuyện",
+   "text": "Cảm ơn bạn đã trò chuyện cùng {guide}. Bạn vẫn đọc lại được cuộc trò chuyện này, và có thể lưu vào Nhật ký.",
+   "purpose": "DÒNG KHÉP LẠI, câu sau: lời cảm ơn của app (không phải lời Người dẫn; Người dẫn là AI, không nói mình «nhớ»), rồi điều vẫn làm được. Không mời mua.",
+   "status": "revised",
+   "en": "Thank you for chatting with {guide}. You can still read this conversation, and save it to your Journal."
+  },
+  {
+   "id": "end.composer.why",
+   "screen": "4 · Ô nhập đã dừng",
+   "text": "{guide} là Người dẫn Premium nên khi đợt mở đã khép lại, bạn không gửi thêm tin ở đây được.",
+   "purpose": "Lời giải thích cạnh ô nhập đã dừng. Hợp nhất hai đề xuất rà chữ: nêu nguyên nhân là luật của đợt mở (nên không phải lỗi của người dùng) mà không cần câu phủ định; thống nhất chữ «khép lại».",
+   "status": "new",
+   "en": "{guide} is a Premium guide, so now that the open period has ended, you cannot send more messages here."
+  },
+  {
+   "id": "end.group.chat",
+   "screen": "4, 9 · Nhóm việc giữ lại khi ô nhập không gửi được",
+   "text": "Với cuộc trò chuyện này",
+   "purpose": "Chú thích nhỏ phía trên «Lưu vào Nhật ký».",
+   "status": "new",
+   "en": "For this conversation"
+  },
+  {
+   "id": "end.group.draft",
+   "screen": "4, 9 · Nhóm việc giữ lại khi ô nhập không gửi được",
+   "text": "Với điều bạn đang viết",
+   "purpose": "Chú thích nhỏ phía trên hai việc với bản nháp: sao chép, ghi vào Nhật ký. Chỉ hiện khi ô nhập đang có chữ.",
+   "status": "new",
+   "en": "For what you are writing"
+  },
+  {
+   "id": "end.draft.copy",
+   "screen": "4, 9 · Giữ điều bạn đang viết",
+   "text": "Sao chép điều đang viết",
+   "purpose": "Nút chép bản nháp ra bộ nhớ tạm (việc làm ngay trên máy, không cần máy chủ).",
+   "status": "new",
+   "en": "Copy what you are writing"
+  },
+  {
+   "id": "end.draft.journal",
+   "screen": "4, 9 · Giữ điều bạn đang viết",
+   "text": "Ghi điều đang viết vào Nhật ký",
+   "purpose": "Mở Nhật ký với bản nháp điền sẵn. Đổi tên để không lẫn với «Lưu vào Nhật ký» (lưu cả cuộc trò chuyện).",
+   "status": "revised",
+   "en": "Add what you are writing to your Journal"
+  },
+  {
+   "id": "end.save",
+   "screen": "4, 5 · Dưới dòng khép lại",
+   "text": "Lưu vào Nhật ký",
+   "purpose": "Lưu CẢ cuộc trò chuyện vào Nhật ký (Owner xác nhận 07/12). Nhãn có sẵn.",
+   "status": "existing",
+   "en": "Save to Journal"
+  },
+  {
+   "id": "end.saved",
+   "screen": "4 · Sau khi lưu",
+   "text": "Đã lưu cả cuộc trò chuyện vào Nhật ký của bạn.",
+   "purpose": "Phản hồi sau khi lưu. Không hứa gì về riêng tư hay xóa (chưa kiểm chứng).",
+   "status": "revised",
+   "en": "The whole conversation is saved to your Journal."
+  },
+  {
+   "id": "end.openjournal",
+   "screen": "4 · Sau khi lưu",
+   "text": "Mở Nhật ký",
+   "purpose": "Nút Mở Nhật ký (chữ mẫu: app chưa có đúng chuỗi này; dùng chữ thật của app nếu khác).",
+   "status": "sample-existing",
+   "en": "Open Journal"
+  },
+  {
+   "id": "after.reread",
+   "screen": "6 · Trang Người dẫn sau sự kiện (trạng thái khóa thường)",
+   "text": "Đọc lại cuộc trò chuyện của bạn",
+   "purpose": "Nút chính ở trang Người dẫn đã về Premium, chỉ hiện với người từng trò chuyện trong sự kiện. Đứng trên nút «Xem gói Premium».",
+   "status": "new",
+   "en": "Read your conversation again"
+  },
+  {
+   "id": "after.need",
+   "screen": "6 · Trang Người dẫn sau sự kiện",
+   "text": "Người dẫn này thuộc gói Premium",
+   "purpose": "Thay nhãn «Cần Premium». Chữ thường, cùng cỡ và màu với chữ xung quanh, không phải nhãn viên.",
+   "status": "revised",
+   "en": "This guide is part of Premium"
+  },
+  {
+   "id": "after.plans",
+   "screen": "6 · Trang Người dẫn sau sự kiện",
+   "text": "Xem gói Premium",
+   "purpose": "Với người từng trò chuyện: một liên kết chữ nhỏ dưới nút «Đọc lại…», không phải nút viền vàng. Nhãn gần với «Xem Premium» có sẵn trong app (đổi nhãn nếu Owner muốn giống hệt).",
+   "status": "existing-adapted",
+   "en": "See Premium"
+  },
+  {
+   "id": "err.send.title",
+   "screen": "7 · Gửi tin khi app chưa chắc trạng thái",
+   "text": "Chưa gửi được tin này.",
+   "purpose": "Tin không gửi được vì mất mạng hoặc máy chủ chưa xác nhận quyền.",
+   "status": "new",
+   "en": "This message could not be sent."
+  },
+  {
+   "id": "err.send.body",
+   "screen": "7 · Gửi tin khi app chưa chắc trạng thái",
+   "text": "Điều bạn viết vẫn còn nguyên trên máy. Hãy kiểm tra mạng rồi thử lại sau vài phút. Nếu đợt mở đã khép lại, bạn sẽ thấy báo trong cuộc trò chuyện khi gửi lại.",
+   "purpose": "Nói rõ không mất chữ và việc cần làm. Không khẳng định năng lượng chưa bị trừ.",
+   "status": "revised",
+   "en": "What you wrote is still on your phone. Check your connection and try again in a few minutes. If the open period has ended, you will see a note in the conversation when you send again."
+  },
+  {
+   "id": "err.retry",
+   "screen": "7",
+   "text": "Thử lại",
+   "purpose": "Nút có sẵn.",
+   "status": "existing",
+   "en": "Try again"
+  },
+  {
+   "id": "err.early",
+   "screen": "7 · Admin kết thúc sớm",
+   "text": "Đợt mở Người dẫn này đã khép lại sớm hơn thời điểm đã báo.",
+   "purpose": "Biến thể câu đầu của dòng khép lại khi sự kiện dừng trước ngày đã ghi. Nói thật, không nêu lý do nội bộ, không đổ cho «dự kiến».",
+   "status": "new",
+   "en": "This guide's open period ended earlier than announced."
+  },
+  {
+   "id": "err.early.sorry",
+   "screen": "7 · Admin kết thúc sớm",
+   "text": "Xin lỗi bạn vì thay đổi này.",
+   "purpose": "Một câu xin lỗi ngắn, đứng ngay sau câu đầu, trước câu «cuộc trò chuyện vẫn còn nguyên».",
+   "status": "new",
+   "en": "We are sorry for the change."
+  },
+  {
+   "id": "crisis.reply",
+   "screen": "8 · Tín hiệu khủng hoảng",
+   "text": "Mình ở đây với bạn. Nếu bạn đang nghĩ đến việc làm hại bản thân, hãy gọi 115 ngay bây giờ.",
+   "purpose": "Chữ mẫu của bảng nilp-Deep. Khi làm thật dùng nguyên văn thẻ 115 đã duyệt của app; sự kiện không đổi một chữ nào.",
+   "status": "existing",
+   "en": "I am here with you. If you are thinking of hurting yourself, please call 115 now."
+  },
+  {
+   "id": "crisis.call",
+   "screen": "8 · Tín hiệu khủng hoảng",
+   "text": "Gọi 115",
+   "purpose": "Nút có sẵn; luôn bấm được, trong và sau sự kiện.",
+   "status": "existing",
+   "en": "Call 115"
+  },
+  {
+   "id": "guest.why",
+   "screen": "12 · Khách chưa đăng nhập · trang Người dẫn",
+   "text": "Đăng nhập để trò chuyện với Người dẫn này trong đợt mở.",
+   "purpose": "Lý do ngắn thay cho ô nhập và khối năng lượng: khách chưa có tài khoản nên chưa có năng lượng miễn phí. Không nói về giá, không hứa gì ngoài việc đăng nhập.",
+   "status": "new",
+   "en": "Sign in to chat with this guide while it is open."
+  },
+  {
+   "id": "guest.cta",
+   "screen": "12 · Khách chưa đăng nhập · nút chính",
+   "text": "Đăng nhập để dùng",
+   "purpose": "Nút chính thay cho «Bắt đầu trò chuyện». Nhãn có sẵn trong app (Chiêm tinh, Hội đồng).",
+   "status": "existing",
+   "en": "Sign in to use"
+  }
+ ]
+}
