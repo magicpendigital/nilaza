@@ -617,7 +617,8 @@
       reasonLabel = `Câu xác nhận của Owner (bắt buộc, ${LIMITS.reasonMin}–${LIMITS.reasonMax} ký tự, lưu vào nhật ký)`;
     } else if (dialog.type === "endEarly") {
       eyebrow = "Kết thúc sớm"; title = `Kết thúc sớm «${event.name}»?`; confirm = "Kết thúc sự kiện";
-      body = `<ul class="ae-list"><li>Có hiệu lực ngay khi bấm (giờ máy chủ). Giờ kết thúc đã đặt: ${escape(formatLocal(event.endsAt))} (UTC+7).</li>
+      body = alertBox("info", "Chỉ dùng khi có sự cố", "Ví dụ lỗi hệ thống, nội dung sai hoặc chi phí tăng bất thường. Người dùng sẽ thấy thông báo đợt mở này khép lại sớm hơn thời điểm đã báo. Nếu chỉ vì lý do kinh doanh, hãy đặt đúng ngày kết thúc ngay từ lúc lên lịch.", "data-ae-early-hint")
+        + `<ul class="ae-list"><li>Có hiệu lực ngay khi bấm (giờ máy chủ). Giờ kết thúc đã đặt: ${escape(formatLocal(event.endsAt))} (UTC+7).</li>
         <li>Lượt trả lời đang chạy vẫn xong; từ lượt sau, tài khoản Miễn phí không trò chuyện được với ${event.personaSlugs.length} Người dẫn này.</li>
         <li>Cuộc trò chuyện đã có vẫn đọc lại được, bản nháp đang gõ được giữ; chỉ không gửi tiếp được.</li>
         <li>Kết thúc sớm không nói lý do với khách. Nil thưởng cho Premium thôi cộng từ lần làm mới kế tiếp.</li>

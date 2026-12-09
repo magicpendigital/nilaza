@@ -139,15 +139,15 @@ Ba chân dung giả định chạy độc lập trên bản 5 (ảnh chụp bả
 
 ### Quyết định Owner 08/12 đã thể hiện ở bản 5
 
-1. Khép sớm chỉ cho sự cố (dòng gợi ý trong Admin **chưa làm**, chạm bảng Admin đã duyệt).
-2. Khách chưa đăng nhập: chỉ thấy thẻ và trang Người dẫn với «Đăng nhập để dùng», không có ô nhập; ba lối vào (thẻ Trang chủ, nhãn trong danh sách Người dẫn, trang chi tiết). **Chưa vẽ màn khách.**
+1. Khép sớm chỉ cho sự cố (dòng gợi ý trong Admin: **đã làm 10/12**, kiểm bằng bài kiểm JSDOM).
+2. Khách chưa đăng nhập: chỉ thấy thẻ và trang Người dẫn với «Đăng nhập để dùng», không có ô nhập; ba lối vào (thẻ Trang chủ, nhãn trong danh sách Người dẫn, trang chi tiết). **Đã vẽ màn khách 10/12 (hàng 12 bảng nilp-Event), Owner chưa xem.**
 3. «Đọc lại» ở trên, «Xem gói Premium» là liên kết chữ nhỏ ở dưới.
 4. Nháp còn sửa được sau khi đóng, giữ trên máy, có nút «Lưu vào Nhật ký».
 5. Mua Premium xong thì ô nhập gửi ngay, không thêm bước (cần kiểm trên bản dựng thật).
 
 ### Còn mở trước khi xin duyệt thiết kế
 
-- **R5-1, R5-2, R5-3 đã được Owner quyết ở bản 7 (08/12, lần 2); chưa chạy lại panel trên bản 7.** Theo quy tắc của hội đồng, nên chạy lại ít nhất emotional_reflection trên khung hết năng lượng và khung khủng hoảng trước khi xin duyệt thiết kế. Cần Owner xác nhận hai hệ quả an toàn ở R5-1/R5-2/R5-3.
+- **R5-1, R5-2, R5-3 đã được Owner quyết ở bản 7 (08/12, lần 2). Owner duyệt thiết kế bản 7 ngày 10/12/2026 và cho dời việc chạy lại panel trên bản 7 sang lô sau; panel vẫn CHƯA chạy lại.** Theo quy tắc của hội đồng, nên chạy lại ít nhất emotional_reflection trên khung hết năng lượng và khung khủng hoảng trước khi xin duyệt thiết kế. Cần Owner xác nhận hai hệ quả an toàn ở R5-1/R5-2/R5-3.
 - Chưa có phản biện riêng của nhà thiết kế cho các P1 (người điều phối tự quyết trong bảng trên); nếu Owner muốn, chạy một vòng phản biện trước khi vẽ bản sau.
 - Vẫn chỉ là giả thuyết: toàn bộ danh sách trên là chân dung giả định, không phải khách thật.
 
@@ -155,3 +155,7 @@ Ba chân dung giả định chạy độc lập trên bản 5 (ảnh chụp bả
 customerReview: {personas: ["emotional_reflection_customer_qa_agent","wisdom_mentor_customer_qa_agent","premium_buyer_customer_qa_agent","gen_z_discovery_customer_qa_agent"], recordPath: "docs/customer-reviews/access-events-in-app-2026-12-06.md", purchasePsychology: "Không đếm ngược, không giảm giá giả, không lời mời mua tự động; chi phí nói bằng năng lượng miễn phí, không số Nil; đường đọc lại không thua nút mua.", shareMotivation: "Không có khoảnh khắc chia sẻ có chủ ý; không kéo mua qua chia sẻ."}
 
 **Owner xác nhận 08/12 (sau bản 7): «Chấp nhận»** hai hệ quả an toàn khi hết năng lượng (tin khủng hoảng không gửi được; khung khủng hoảng không còn nút 115 bấm một chạm, chỉ còn câu an toàn). Vẫn nên kiểm app có lối 115 khác và chạy lại panel trên bản 7 trước khi xin duyệt thiết kế.
+
+### Owner duyệt bản 7 (10/12/2026)
+
+Owner: «Duyệt nilp-Event bản 7. Phần chạy panel bản 7 có thể để kết hợp với lô sau, không cần chạy trong lần này.» Bản 7 là canvas 1796714192-4ef8. Ghi nhận trung thực: panel **không** chạy lại trên bản 7; việc kiểm các đường 115 khác trong app (Trang chủ, Hồ sơ) cũng dời sang lô sau; hai hệ quả an toàn khi hết năng lượng Owner đã chấp nhận ngày 08/12. Hàng 12 (khách chưa đăng nhập) và bản tiếng Anh thêm sau lúc duyệt nên nằm ngoài phần Owner đã xem. Toàn bộ vẫn là chân dung giả định, không phải khách thật.

@@ -232,5 +232,6 @@ Bản 7 (Owner quyết 08/12, lần 2): bỏ nút «Gọi 115» nhỏ thường 
 1. Bản vẽ tĩnh không thể hiện lúc bấm gửi khi tạm dừng/đã đóng.
 2. Còn mở sau quyết định bản 7: panel chưa chạy lại; rủi ro an toàn Owner đã chấp nhận 08/12 (khi hết năng lượng không gửi được tin khủng hoảng, khung khủng hoảng không còn nút 115 bấm một chạm); chưa kiểm app có lối 115 khác (Trang chủ, Hồ sơ); chưa kiểm cảm xúc của khung chỉ còn câu an toàn với người dùng thật.
 3. Dòng gập «Lời chào của Người dẫn này» là chữ mẫu của người vẽ (detail.greeting), chưa rà soát.
-4. Chưa vẽ màn cho khách chưa đăng nhập; chưa làm dòng gợi ý khép sớm trong Admin; chưa có bản tiếng Anh.
+4. Cập nhật 10/12: đã vẽ màn khách chưa đăng nhập (hàng 12), làm dòng gợi ý khép sớm trong Admin và thêm bản tiếng Anh; ba phần này vẽ/viết sau lúc Owner duyệt bản 7 nên Owner chưa xem, và chữ khách/Anh mới qua hai người rà độc lập, chưa có người thật.
+   Owner duyệt thiết kế bản 7 ngày 10/12/2026 (hàng 1 đến 11, canvas 1796714192-4ef8); dời chạy lại panel trên bản 7 và kiểm 115 ở các đường khác sang lô sau.
 5. Chỉ đo và chụp bằng Edge không giao diện; chưa xem trên điện thoại.

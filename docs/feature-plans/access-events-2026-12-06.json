@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "taskId": "access-events-2026-12-06",
   "ownerAgent": "orchestrator_claude_session",
-  "lane": "Backend and Admin: event table (SQL packet, not run), server-side guide-tier and event check in ai-persona-chat (not deployed), Admin tab \"Sự kiện mở quyền\"; plus design record of the customer-side in-app event screens (draft, panel and content review run, no app code).",
+  "lane": "Backend and Admin: event table (SQL packet, not run), server-side guide-tier and event check in ai-persona-chat (not deployed), Admin tab \"Sự kiện mở quyền\"; plus design record of the customer-side in-app event screens (board nilp-Event draft 7 owner-approved 10/12, guest row and English added after approval, panel not rerun on draft 7 by Owner decision, no app code).",
   "goal": "Prepare N2 (SQL packet for the access-events table and Admin RPCs, QA first), N3 (server check of guide tier by slug from the database plus a running event, Admin screen) and the design record of the customer-side screens, without running SQL, deploying or merging; the Owner approves each of those separately.",
   "successCriteria": [
     "The SQL packet replays on a local Postgres (PGlite) with rights, validation codes, no-overlap, schedule, end early, cancel, max days, app reader and audit actions all tested; it has not been run on Supabase QA or production.",
     "ai-persona-chat reads the guide tier by slug from the database and the running event from the database; with premiumOnSale false behaviour is unchanged; a read failure never opens access; Deno tests and deno check pass; it is not deployed.",
     "The Admin tab \"Sự kiện mở quyền\" follows the Owner-approved board nilp-Admin-Event where the server provides the data, and says what it skips; Admin tests pass; the seven RPCs are on the allowlist and only the fixed event error words pass through.",
-    "The customer-side in-app board nilp-Event is a draft with a panel record and a content-review record; no P0/P1 is hidden; no app code is written.",
+    "The customer-side in-app board nilp-Event (draft 7, owner-approved as design 10/12) has a panel record and a content-review record; no P0/P1 is hidden and the deferred panel rerun is stated; no app code is written.",
     "PLAN.md states what is verified, what is not, and the separate Owner approvals still needed (SQL QA, SQL production, Edge Function deploy, merge)."
   ],
   "writeScope": [
@@ -103,7 +103,7 @@
     {
       "name": "nilaza-ux-design-gate",
       "decision": "verified-current",
-      "evidence": "Admin board owner-approved 06/12; in-app board kept draft with panel and content review; registry and contract synced."
+      "evidence": "Admin board owner-approved 06/12; in-app board nilp-Event draft 7 owner-approved 10/12/2026 (panel not rerun on draft 7, deferred by the Owner), content review and registry and contract synced."
     },
     {
       "name": "nilaza-customer-panel",
@@ -174,7 +174,7 @@
     "npm run validate:governance"
   ],
   "managerTestPath": "Đọc docs/release/ACCESS_EVENTS_SQL_PACKET_2026-12-06.vi.md (gói SQL, rủi ro, thứ tự QA trước, hoàn tác), docs/customer-reviews/access-events-in-app-2026-12-06.md (hội đồng khách hàng giả định) và mục N2/N3 trong PLAN.md. Khi SQL đã chạy trên QA: Admin > Quyền theo tính năng > tab «Sự kiện mở quyền» tạo một sự kiện nháp.",
-  "residualRisk": "SQL and Edge Function are not run or deployed; the Admin screen has not been opened in a real browser; the in-app screens are a draft with open P0/P1 (crisis at closing, low-energy promise) and need Owner decisions; Premium Nil bonus is a stored number nothing reads until the wallet packet; results, account checker and finance line are not built; live personas may differ from generated/content-seed.json.",
+  "residualRisk": "SQL and Edge Function are not run or deployed; the Admin screen has not been opened in a real browser; the in-app screens are Owner-approved as design only (draft 7, 10/12), the guest row and the English wording were added after approval and not seen by the Owner, the panel was not rerun on draft 7 and the other 115 entry points in the app were not checked (both deferred to a later lot), and no app code exists; Premium Nil bonus is a stored number nothing reads until the wallet packet; results, account checker and finance line are not built; live personas may differ from generated/content-seed.json.",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false,
@@ -187,7 +187,7 @@
     "screens": [
       "Admin «Sự kiện mở quyền»: danh sách, biểu mẫu theo từng Người dẫn, lên lịch, kết thúc sớm (board nilp-Admin-Event)"
     ],
-    "ownerApprovalReference": "Owner 06/12/2026 trong phiên: \"Duyệt thiết kế.\", canvas phiên bản 1796524166-af4c. Phần chưa dựng: kết quả, trình kiểm tài khoản, kết thúc giai đoạn thử nghiệm, dòng chi phí, lời trong app có thể sửa; màn trong app phía khách (nilp-Event) vẫn là bản nháp, không có mã.",
+    "ownerApprovalReference": "Owner 06/12/2026 trong phiên: \"Duyệt thiết kế.\", canvas phiên bản 1796524166-af4c. Phần chưa dựng: kết quả, trình kiểm tài khoản, kết thúc giai đoạn thử nghiệm, dòng chi phí, lời trong app có thể sửa; màn trong app phía khách (nilp-Event): Owner duyệt thiết kế bản 7 ngày 10/12/2026 (canvas 1796714192-4ef8, \"Duyệt nilp-Event bản 7.\"), dời chạy lại panel sang lô sau; hàng 12 khách chưa đăng nhập và bản tiếng Anh thêm sau đó chưa được Owner xem; không có mã app.",
     "contractScreens": [
       "nilp-Admin-Event"
     ]

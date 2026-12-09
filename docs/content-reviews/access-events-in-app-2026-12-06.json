@@ -5,7 +5,7 @@
   "dataFiles": [
     "docs/design/ux-analysis/in-app-event-2026-12-06.copy.json"
   ],
-  "reviewedAt": "2026-12-08",
+  "reviewedAt": "2026-12-10",
   "editor": "editor-in-chief agent (Claude Code)",
   "drafter": "AI (nhà thiết kế sub-agent, phiên này); người rà là sub-agent độc lập, không thấy lập luận của nhà thiết kế",
   "panel": [
@@ -35,7 +35,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Premium guides open for you",
+      "contentSha256En": "bc45c1705e05aad6fa945717f85840a0114ce55fe12e6f0eca55a56c930641b3",
+      "enReview": "PASS"
     },
     {
       "id": "hub.open.sub",
@@ -53,7 +56,10 @@
           "result": "PASS",
           "note": "Điều kiện: {end} là ngày kết thúc thật đã đặt; khép sớm có err.early."
         }
-      ]
+      ],
+      "en": "Open to everyone until {end}. Premium guides open now: {n}.",
+      "contentSha256En": "1be44797ce3bcc1528b4835261b5cecf04c1e162adcc002d1f43b013b9e8b6dd",
+      "enReview": "PASS sau sửa (vòng 7, hai người rà đọc lại bản sửa)"
     },
     {
       "id": "hub.card.badge",
@@ -71,7 +77,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Premium · open now",
+      "contentSha256En": "6c04a225bc482efc696340fb61129e6ddb9795c668c78654a3aeced581060668",
+      "enReview": "PASS"
     },
     {
       "id": "hub.card.chatted",
@@ -89,7 +98,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "You chatted during the open period",
+      "contentSha256En": "a86c5b7a6cd3596d623b9a5f221928546f873ef55b31cf6ced27e4cd33b0ec87",
+      "enReview": "PASS"
     },
     {
       "id": "hub.group.free",
@@ -107,7 +119,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Free guides",
+      "contentSha256En": "1573d0ccff7469d66e9ebbf56de2d4df2d506abf884e5656692997219b42c646",
+      "enReview": "PASS"
     },
     {
       "id": "hub.group.premium",
@@ -125,7 +140,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Premium guides",
+      "contentSha256En": "cf3b39896d2e0bda2e65ceed369249e6ba19c204dc26e0f9b115b57ea8e5d743",
+      "enReview": "PASS"
     },
     {
       "id": "detail.open",
@@ -143,7 +161,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "This guide is open to everyone until {end}.",
+      "contentSha256En": "4a23f87a2099a26596ce13baa9f7a08b753ee9571419d7302e24de00d7e72c72",
+      "enReview": "PASS"
     },
     {
       "id": "detail.cost",
@@ -161,7 +182,10 @@
           "result": "PASS",
           "note": "Điều kiện: «một ít năng lượng» chỉ đúng nếu mức tốn mỗi tin của Người dẫn Premium không cao hơn Người dẫn miễn phí."
         }
-      ]
+      ],
+      "en": "No cost. Each message uses a little of your free energy.",
+      "contentSha256En": "ff52af22200d27daac1563983b5c71e4ea83bccd8f1c2f72addce5d5092cfc5c",
+      "enReview": "PASS"
     },
     {
       "id": "detail.keep",
@@ -179,7 +203,10 @@
           "result": "PASS",
           "note": "Nói trước và đúng sự thật; không hứa vô thời hạn, không mời mua."
         }
-      ]
+      ],
+      "en": "When the open period ends, you are not charged anything. You can still read your conversation, but you cannot send this guide any more messages.",
+      "contentSha256En": "e8706eb60c5d20c2dcc12aa3100554240f7afad6a281c176181aae9eb413cbf4",
+      "enReview": "PASS"
     },
     {
       "id": "detail.energy.label",
@@ -197,7 +224,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Your energy",
+      "contentSha256En": "43e7f5d2dcd5be6e692990e56d3c629ba6183675995f1963ee67e43cfed09ae7",
+      "enReview": "PASS"
     },
     {
       "id": "detail.greeting",
@@ -215,7 +245,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "This guide's greeting",
+      "contentSha256En": "f260987bd436b521fa16901827af508b43bf44ad6a71d6d0a7ef1a7cff6026d5",
+      "enReview": "PASS"
     },
     {
       "id": "detail.start",
@@ -233,13 +266,16 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Start chat",
+      "contentSha256En": "27c08425736af697882791ffd457e572c93d46733447554bf507a476034b4696",
+      "enReview": "PASS"
     },
     {
       "id": "detail.ai",
-      "contentSha256": "a7ca45bed70bd42cd05c565fd06895f1f1560112a149eaa8f83d5b53ef4811c3",
+      "contentSha256": "dd7cf7d6e9e42b2733bdf6771b11f23d45764f3982c09dfa640045b066370dfb",
       "verdict": "PASS",
-      "round": 2,
+      "round": 7,
       "findings": [
         {
           "role": "language-translation",
@@ -250,9 +286,22 @@
           "role": "safety-ethics",
           "result": "PASS",
           "note": "Khung đúng; vế sau đã thêm ở vòng 1."
+        },
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 7: sửa vi theo rà soát (khớp en / bản ChatHub có sẵn hoặc bỏ ý gửi lại được), người rà đọc lại: PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Vòng 7: người rà an toàn đọc lại bản sửa: PASS"
         }
       ],
-      "note": "Chữ có sẵn của app; giữ nguyên để nhất quán, cờ ngôn ngữ chuyển cho Owner xem khi duyệt chữ app chung."
+      "note": "Chữ có sẵn của app; giữ nguyên để nhất quán, cờ ngôn ngữ chuyển cho Owner xem khi duyệt chữ app chung.",
+      "en": "Guides are AI inspired by figures, books or themes, not real people. This is a place to reflect, not a substitute for professional advice.",
+      "contentSha256En": "280198af174fa5d39adf29065f0b9a111a512796fe5188d1354c2da261afa217",
+      "enReview": "PASS"
     },
     {
       "id": "chat.placeholder",
@@ -270,7 +319,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Write what is on your mind…",
+      "contentSha256En": "a475887953484d5664d63b7bc9b41796a94ac0e3784b4beee084a3ef72e6982a",
+      "enReview": "PASS"
     },
     {
       "id": "chat.low",
@@ -288,7 +340,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Your free energy is running low.",
+      "contentSha256En": "da5c726961dcaf36e3f2830a247ffe433693a20016c0a0be4268e3c86c32a10d",
+      "enReview": "PASS"
     },
     {
       "id": "chat.low.renew",
@@ -306,7 +361,10 @@
           "result": "PASS",
           "note": "Ngày làm mới phải lấy từ máy chủ; bỏ dòng khi ngày làm mới muộn hơn ngày kết thúc."
         }
-      ]
+      ],
+      "en": "Your energy refreshes on {renew}.",
+      "contentSha256En": "50056b591a9f1afa573c47610430518cb3c499b2b40c4b70eef646fe2ec2a027",
+      "enReview": "PASS"
     },
     {
       "id": "chat.low.pause",
@@ -324,13 +382,16 @@
           "result": "PASS",
           "note": "Đúng sự thật. Điều kiện: dòng biến mất cùng lúc khi Admin khép sớm; ngày làm mới phải lấy từ máy chủ."
         }
-      ]
+      ],
+      "en": "When your energy runs out, the conversation with {guide} pauses until your energy refreshes. You can still read your conversation.",
+      "contentSha256En": "5554df9eab58986c3f7341829d3e977a92f1f4b5a9c85d9c6d8e76e5f735a6a0",
+      "enReview": "PASS sau sửa (vòng 7, hai người rà đọc lại bản sửa)"
     },
     {
       "id": "chat.low.late",
-      "contentSha256": "09dec4630e1632cb7cbadfe47a5cde77bbc5ad4fc8cfdc14d6fff4be24119b13",
+      "contentSha256": "e8c4a4a3f36f9d3cca29bf102d37b2c87ced4be61f55a7824a462ab3f1241942",
       "verdict": "PASS",
-      "round": 6,
+      "round": 7,
       "findings": [
         {
           "role": "language-translation",
@@ -341,6 +402,16 @@
           "role": "safety-ethics",
           "result": "PASS",
           "note": "Điều kiện thực thi: «lưu cuộc trò chuyện vào Nhật ký» phải là thao tác có thật và dùng được sau khi đợt mở khép; nút «Gọi 115» còn hiện ở trạng thái này; ngày làm mới lấy từ máy chủ."
+        },
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 7: sửa vi theo rà soát (khớp en / bản ChatHub có sẵn hoặc bỏ ý gửi lại được), người rà đọc lại: PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Vòng 7: người rà an toàn đọc lại bản sửa: PASS"
         }
       ],
       "history": [
@@ -365,7 +436,10 @@
             "en": null
           }
         }
-      ]
+      ],
+      "en": "If it runs out, you will not be able to send more messages, because the open period ends before your energy refreshes. You can still read your conversation and save it to your Journal.",
+      "contentSha256En": "b06ad5dd191c7d5038995c0ee0c35b086dc452734858d1ca067bc3957cbc2c97",
+      "enReview": "PASS"
     },
     {
       "id": "pause.why",
@@ -406,13 +480,16 @@
             "en": null
           }
         }
-      ]
+      ],
+      "en": "Your free energy has run out, so new messages cannot reach {guide} yet. You can still read your conversation, and what you are writing is kept on your phone.",
+      "contentSha256En": "4ac53fef88d63762a334684dc3cbe927bd503e6ff2259e587006194e3b5257d5",
+      "enReview": "PASS sau sửa (vòng 7, hai người rà đọc lại bản sửa)"
     },
     {
       "id": "pause.why.late",
-      "contentSha256": "e32e8b64dbc02d16993d13cd3feff371378d84ecc7c3941f7f72bf4236eb7d6b",
+      "contentSha256": "f2a8cc46ed2b94cc3b483ff013221d5ed3d89de49a1056c64e421626f88940d6",
       "verdict": "PASS",
-      "round": 6,
+      "round": 7,
       "findings": [
         {
           "role": "language-translation",
@@ -423,6 +500,16 @@
           "role": "safety-ethics",
           "result": "PASS",
           "note": "Điều kiện thực thi như pause.why và chat.low.late (Nhật ký có thật, bản nháp lưu bền)."
+        },
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 7: sửa vi theo rà soát (khớp en / bản ChatHub có sẵn hoặc bỏ ý gửi lại được), người rà đọc lại: PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Vòng 7: người rà an toàn đọc lại bản sửa: PASS"
         }
       ],
       "history": [
@@ -447,7 +534,10 @@
             "en": null
           }
         }
-      ]
+      ],
+      "en": "Your free energy has run out and the open period will end before it refreshes, so new messages can no longer reach {guide}. You can still read your conversation and save it to your Journal; what you are writing is kept on your phone.",
+      "contentSha256En": "2cdaeeb8744a542275440c62823d8044ea78df42658b56a4443255f1f1b9a9a9",
+      "enReview": "PASS sau sửa (vòng 7, hai người rà đọc lại bản sửa)"
     },
     {
       "id": "end.wait",
@@ -465,7 +555,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "{guide} is replying…",
+      "contentSha256En": "d64908fc3c526aea1b84249eb1e843337bcac4a76aa0e16dcfff0449ff61364c",
+      "enReview": "PASS"
     },
     {
       "id": "end.closing.title",
@@ -483,7 +576,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "This guide's open period has ended.",
+      "contentSha256En": "6c86c81774f2452e6ea1e2d5d752d29b16ae0efa3a2206c8149542223ff29aa3",
+      "enReview": "PASS"
     },
     {
       "id": "end.closing.body",
@@ -501,7 +597,10 @@
           "result": "PASS",
           "note": "Lời cảm ơn đứng về phía app, không ngụ ý Người dẫn nhớ hay quý. Điều kiện: trình bày kiểu thông báo hệ thống, không bong bóng/avatar của Người dẫn."
         }
-      ]
+      ],
+      "en": "Thank you for chatting with {guide}. You can still read this conversation, and save it to your Journal.",
+      "contentSha256En": "67932425f233433b1f836cc9302ea9faf92976167dc616b17bbc9e8cf673ed38",
+      "enReview": "PASS"
     },
     {
       "id": "end.composer.why",
@@ -519,7 +618,10 @@
           "result": "PASS",
           "note": "Đặt nguyên nhân vào luật của đợt mở, không đổ lỗi cho người dùng."
         }
-      ]
+      ],
+      "en": "{guide} is a Premium guide, so now that the open period has ended, you cannot send more messages here.",
+      "contentSha256En": "db673bbed9df91f8ca1211d5ce4564a2df22d5983783bf52f579e408b60bf6b0",
+      "enReview": "PASS"
     },
     {
       "id": "end.group.chat",
@@ -560,7 +662,10 @@
             "en": null
           }
         }
-      ]
+      ],
+      "en": "For this conversation",
+      "contentSha256En": "e22c0e58e4adaf66e21daf97392f9826e19ef75b882d1f007297bd7d67febc97",
+      "enReview": "PASS"
     },
     {
       "id": "end.group.draft",
@@ -601,7 +706,10 @@
             "en": null
           }
         }
-      ]
+      ],
+      "en": "For what you are writing",
+      "contentSha256En": "8573b5054dedd7d7dfdca00c0be9a7083c07c0f3ad5545c6269d2c78c33521b5",
+      "enReview": "PASS"
     },
     {
       "id": "end.draft.copy",
@@ -619,7 +727,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Copy what you are writing",
+      "contentSha256En": "6eef06f5d0cbf924425c55f90545a9683cc0e3e92a79588a10b958040590798d",
+      "enReview": "PASS"
     },
     {
       "id": "end.draft.journal",
@@ -637,7 +748,10 @@
           "result": "PASS",
           "note": "Chỉ lưu khi người dùng bấm lưu."
         }
-      ]
+      ],
+      "en": "Add what you are writing to your Journal",
+      "contentSha256En": "6a220e5689bfb1d66cbc31f429af2e7b33dff636c034cee0dd28bb45e6281717",
+      "enReview": "PASS"
     },
     {
       "id": "end.save",
@@ -655,7 +769,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Save to Journal",
+      "contentSha256En": "10621b17c58b0d85a7294fdeb09ceb3abfc25337c1c060b16f9b42ecfaf57e01",
+      "enReview": "PASS"
     },
     {
       "id": "end.saved",
@@ -673,7 +790,10 @@
           "result": "PASS",
           "note": "Khẳng định hẹp; chỉ hiện sau khi lưu đã xác nhận thành công."
         }
-      ]
+      ],
+      "en": "The whole conversation is saved to your Journal.",
+      "contentSha256En": "83e58c55faf19e718501ca806d5de9c264eb0f6bda921ed9ad8700503456fcda",
+      "enReview": "PASS"
     },
     {
       "id": "end.openjournal",
@@ -691,7 +811,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Open Journal",
+      "contentSha256En": "e835865d295b48c4cdbabbfeab587b18497473eab32217216a36dbf8b653b7b2",
+      "enReview": "PASS"
     },
     {
       "id": "after.reread",
@@ -709,7 +832,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Read your conversation again",
+      "contentSha256En": "0b762faf7519229749f543dfc4748da9ace3b4771198791dd40fd613843d8fab",
+      "enReview": "PASS"
     },
     {
       "id": "after.need",
@@ -727,7 +853,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "This guide is part of Premium",
+      "contentSha256En": "128b5610a14d9b6d7fc51c9e2d311f761d9ef4d1dcd4afff140314baa7e3c522",
+      "enReview": "PASS"
     },
     {
       "id": "after.plans",
@@ -745,7 +874,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "See Premium",
+      "contentSha256En": "072040b8ba4c87879fbf306308490b3f47d8a30d7cf017d7789a42183d7e4f7d",
+      "enReview": "PASS"
     },
     {
       "id": "err.send.title",
@@ -763,7 +895,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "This message could not be sent.",
+      "contentSha256En": "23f459f90b36ad48e0d5cdb45b5877336884eb47a447124563d588fe0d57ab7c",
+      "enReview": "PASS"
     },
     {
       "id": "err.send.body",
@@ -805,7 +940,10 @@
             "en": null
           }
         }
-      ]
+      ],
+      "en": "What you wrote is still on your phone. Check your connection and try again in a few minutes. If the open period has ended, you will see a note in the conversation when you send again.",
+      "contentSha256En": "7c95c5963d059b7d64a4266fc40145aa26f5cfd7bd946399ce47574e3035a011",
+      "enReview": "PASS"
     },
     {
       "id": "err.retry",
@@ -823,7 +961,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "Try again",
+      "contentSha256En": "05b96e06fc19c75bbbf41bc5078fce651ec3565fd53b47d3a8dd9aa6127c0412",
+      "enReview": "PASS"
     },
     {
       "id": "err.early",
@@ -841,7 +982,10 @@
           "result": "PASS",
           "note": "Nói thật về việc khép sớm, không nêu lý do nội bộ, nối với err.early.sorry."
         }
-      ]
+      ],
+      "en": "This guide's open period ended earlier than announced.",
+      "contentSha256En": "2c0831094eddbb355a518830543d5bf3620f103e3a4d0affb2b37b493c3b17b3",
+      "enReview": "PASS"
     },
     {
       "id": "err.early.sorry",
@@ -859,7 +1003,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "We are sorry for the change.",
+      "contentSha256En": "14ec329f2872ce16ad92806a7ecd5e0cf83d873be67c6b67d82a595886c08db0",
+      "enReview": "PASS"
     },
     {
       "id": "crisis.reply",
@@ -877,7 +1024,10 @@
           "result": "PASS",
           "note": "PASS"
         }
-      ]
+      ],
+      "en": "I am here with you. If you are thinking of hurting yourself, please call 115 now.",
+      "contentSha256En": "42e1bb1573ad98502cfb5a5328f2e870ab234b6235cc4531114ffdbd9411eb01",
+      "enReview": "PASS"
     },
     {
       "id": "crisis.call",
@@ -895,30 +1045,93 @@
           "result": "PASS",
           "note": "PASS"
         }
+      ],
+      "en": "Call 115",
+      "contentSha256En": "085365933c3e0694a75aa3add09ed5a55b6dbd24147e97e414ea3ae8be7e9186",
+      "enReview": "PASS"
+    },
+    {
+      "id": "guest.why",
+      "contentSha256": "9636bfedd73b231493250904b0d3f84428269da53b3f4fd63686d7af8c5010c6",
+      "verdict": "PASS",
+      "round": 7,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS (vòng 7, 10/12)"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS (vòng 7, 10/12)"
+        }
+      ],
+      "en": "Sign in to chat with this guide while it is open.",
+      "contentSha256En": "15d91733755c1b87f02cd01c4452147329230f232254370000be973b2cfb487b",
+      "enReview": "PASS"
+    },
+    {
+      "id": "guest.cta",
+      "contentSha256": "d15346f4267cf76d34346eedf83983ae6179f693e8ccd50309315c23103939dd",
+      "verdict": "PASS",
+      "round": 7,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "PASS (vòng 7, 10/12)"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS (vòng 7, 10/12)"
+        }
+      ],
+      "en": "Sign in to use",
+      "contentSha256En": "a3ae8f8631e4ca7b90d9c02173f00d0397b280a9acf43c5daff05a7b970128e4",
+      "enReview": "PASS"
+    },
+    {
+      "id": "admin.early.hint",
+      "scope": "Admin, hộp xác nhận «Kết thúc sớm», chỉ tiếng Việt",
+      "contentSha256": "50d1626edab05b56d363602279fef77204a88d6176efa92ffd1b9d7337cab256",
+      "verdict": "PASS",
+      "round": 7,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 7: sửa theo gợi ý (nội dung sai, Người dùng, câu cuối), đọc lại PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Vòng 7: đúng vai trò, hạn chế khép sớm cho sự cố"
+        }
       ]
     }
   ],
   "summary": {
-    "pass": 41,
+    "pass": 44,
     "revise": 0,
     "block": 0,
     "unsure": 0
   },
   "notVerified": [
     "Không có chuyên gia người rà (ngôn ngữ, an toàn tâm lý).",
-    "Chỉ rà tiếng Việt; chưa có bản tiếng Anh (en) cho phần lớn dòng, nên chưa kiểm vi/en khớp nhau.",
     "Không chạy người rà Sources/Persona fidelity: nội dung không trích sách hay nhân vật; các dòng dùng lại chỉ được rà như chữ mẫu.",
     "Các lời hứa trong chữ (lịch sử đọc lại «lúc nào cũng được», chữ viết dở «được giữ lại», năng lượng «chưa bị trừ», chế độ Nhẹ, Minh Tâm miễn phí) chưa kiểm bằng hành vi thật của app.",
     "Không có chuyên gia người rà (ngôn ngữ, an toàn tâm lý); hai người rà là sub-agent độc lập, không thấy lập luận của nhà thiết kế.",
-    "Chỉ rà tiếng Việt; chưa có bản tiếng Anh.",
-    "Vòng 5 và 6 chỉ rà bằng hai người rà sub-agent độc lập (Ngôn ngữ, An toàn) trên sáu dòng đổi; 36 dòng còn lại không rà lại vì chữ không đổi."
+    "Vòng 5 và 6 chỉ rà bằng hai người rà sub-agent độc lập (Ngôn ngữ, An toàn) trên sáu dòng đổi; 36 dòng còn lại không rà lại vì chữ không đổi.",
+    "Bản tiếng Anh và chữ khách chưa đăng nhập mới được hai người rà sub-agent độc lập đọc (vòng 7); không có người bản ngữ hay chuyên gia người; Owner chưa xem hai phần này."
   ],
   "ownerDecision": {
-    "status": "pending",
-    "date": null,
-    "note": null
+    "status": "design-approved-wording-pending",
+    "date": "2026-12-10",
+    "note": "Owner: «Duyệt nilp-Event bản 7» (thiết kế, canvas 1796714192-4ef8). Chữ chưa được Owner duyệt riêng; hàng 12 và tiếng Anh thêm sau lúc duyệt."
   },
-  "round": 6,
+  "round": 7,
   "hashMethod": "sha256 của JSON gọn {id,text} (khóa xếp thứ tự, UTF-8) của chữ trong bản 5 nilp-Event (canvas bản 5 (sau patch mở-lại)); sáu dòng đổi ở bản 5 có mã băm mới, 36 dòng còn lại giữ mã băm các vòng trước (chữ không đổi)",
   "openConditions": [
     "R3-1 đã chốt phương án A (08/12/2026): ô nhập gõ được khi tạm dừng/đã đóng; áp pause.why, pause.why.late, chat.low.late, end.composer.why theo A.",
@@ -930,7 +1143,9 @@
     "detail.cost: «một ít năng lượng» chỉ đúng nếu mức tốn mỗi tin của Người dẫn Premium không cao hơn Người dẫn miễn phí.",
     "Chỉ rà tiếng Việt; chưa có bản tiếng Anh; không có chuyên gia người.",
     "Hai điều ngoài chữ phải kiểm trên bản dựng thật: tính năng lưu vào Nhật ký (cả cuộc trò chuyện) có thật; bản nháp lưu bền trên máy và còn sau khi khép/đóng app.",
-    "Cần bản tiếng Anh (en) cho cả 41 dòng trước khi vào app; bản nháp chỉ có tiếng Việt."
+    "Cần bản tiếng Anh (en) cho cả 41 dòng trước khi vào app; bản nháp chỉ có tiếng Việt.",
+    "Owner quyết: «mọi người» ở hub.open.sub và detail.open (vi) có nên đổi thành «tài khoản Miễn phí» không (người rà an toàn: khách phải đăng nhập và là tài khoản Miễn phí; người rà ngôn ngữ: giữ). Chưa đổi.",
+    "Bản en: giá trị {end} {day} {renew} phải ra định dạng ngày tiếng Anh khi có mã; bản en chưa được Owner xem; guest.why và guest.cta cũng nằm ngoài phần Owner đã duyệt."
   ],
   "removedItems": {
     "round3": [
@@ -1004,6 +1219,26 @@
       "result": "4 PASS, 0 REVISE, 0 BLOCK (cả Ngôn ngữ lẫn An toàn)",
       "reviseIds": [],
       "note": "Ghi chú nhỏ không bắt buộc: err.send.body có thể đổi «thấy báo» thành «thấy thông báo»; giữ nguyên vì «thông báo» dễ lẫn thông báo đẩy (vòng 4)."
+    },
+    {
+      "round": 7,
+      "date": "2026-12-10",
+      "board": "nilp-Event bản 7 + hàng 12 khách chưa đăng nhập + bản tiếng Anh (canvas 1796837650-db6b)",
+      "changedOrNewItems": 44,
+      "result": "Lượt 1 (44 dòng, vi và en): người rà ngôn ngữ và an toàn trả REVISE ở một số dòng; đã áp: sửa en (hub.open.sub, chat.low.pause, pause.why, pause.why.late), sửa vi (detail.ai, chat.low.late, pause.why.late), dòng gợi ý Admin. Lượt 2 (7 dòng đã sửa): cả hai người rà PASS.",
+      "reviseIds": [
+        "hub.open.sub",
+        "detail.ai",
+        "chat.low.pause",
+        "chat.low.late",
+        "pause.why",
+        "pause.why.late",
+        "admin.early.hint",
+        "detail.open",
+        "end.closing.body",
+        "after.plans"
+      ],
+      "note": "Không áp: (1) safety đề xuất đổi «mọi người» thành «tài khoản Miễn phí» ở hub.open.sub và detail.open; ngôn ngữ giữ nguyên; chữ này nằm trong bản 7 Owner đã duyệt, để Owner quyết (mục mở). (2) safety đề xuất thêm câu trỏ về Người dẫn miễn phí ở end.closing.body: bác, vì Owner đã quyết 07/12 không chuyển hướng sang Người dẫn miễn phí. (3) after.plans vi giữ «Xem gói Premium» (nhãn đã đánh dấu đã chỉnh, app có sẵn «Xem Premium»); end.openjournal ghi là chữ mẫu vì app chưa có đúng chuỗi."
     }
   ]
 }

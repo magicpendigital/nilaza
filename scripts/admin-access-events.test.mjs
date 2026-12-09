@@ -333,6 +333,7 @@ test("access events: Owner ends a running event early with a reason; Escape clos
   assert.match(sheet.textContent, /Kết thúc sớm «Tuần lễ <script>Khắc kỷ<\/script>»\?/);
   assert.match(sheet.textContent, /Giờ kết thúc đã đặt: 08:00 15\/12\/2026/);
   assert.match(sheet.textContent, /Lượt trả lời đang chạy vẫn xong/);
+  assert.match($(h, "[data-ae-early-hint]").textContent, /Chỉ dùng khi có sự cố.*Nếu chỉ vì lý do kinh doanh, hãy đặt đúng ngày kết thúc ngay từ lúc lên lịch/);
   h.c.dispatchEvent(new h.w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   assert.equal(h.c.querySelector("[data-ae-dialog]"), null);
   click(h, '[data-ae-running-card] [data-ae-action="endEarly"]');
