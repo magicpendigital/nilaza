@@ -314,6 +314,26 @@
       "featurePlans": [
         "docs/feature-plans/theme-switch-design-2026-12-05.json"
       ]
+    },
+    {
+      "id": "guide-fit-2026-12-08",
+      "title": "Gợi ý Người dẫn / Hội đồng khi chủ đề không hợp Người dẫn đang chọn (trang mới trên canvas Tarot & Chiêm tinh; chờ Owner xem và duyệt)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-guide-fit-2026-12-08",
+      "screens": [
+        "Ghi chú: quyết định, quy tắc, phần chưa kiểm chứng và câu hỏi Owner (board gf-Notes)",
+        "Phòng chat Lão Tử: dòng gợi ý Người dẫn (biến thể có chủ đề và biến thể không nêu chủ đề cho chuyện nhạy cảm), Ở lại đây, Mở cuộc trò chuyện mới, nút ⓘ (board gf-Chip-Guide)",
+        "Dòng gợi ý Hội đồng cho Premium và cho Free (quyền lợi Premium, không ép mua), bảng giải thích Hội đồng (board gf-Chip-Council)",
+        "Bảng ⓘ giải thích cách gợi ý hoạt động và mục Tôi → Gợi ý Người dẫn và Hội đồng (công tắc, bật lại) (board gf-Sheet-Settings)",
+        "Khi KHÔNG hiện gợi ý: khủng hoảng 115, hết Nil, căng thẳng nặng, đã bỏ qua (board gf-Suppressed)",
+        "Admin (lô GR3): ngưỡng, bật/tắt, số đo mẫu (board gf-Admin)",
+        "Chữ lớn 150% và 200% cho dòng gợi ý và bảng ⓘ (board gf-LargeText)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-08",
+      "approvalNote": "Owner 08/12/2026, trả lời 12 câu hỏi rồi viết trong phiên điều phối: \"Duyệt triển khai lô GR1 và deploy Edge Function.\" Sau đó Owner trả lời trực tiếp (hộp hỏi) đồng ý cho ghi bản vẽ canvas vòng 9 (1796716025-d6e8) là đã duyệt để phiên GR1 được viết mã app. Duyệt này chưa gồm chạy SQL, merge hay push main. Chữ GF-43..53 và các câu viết thường chưa qua rà nội dung; nhóm khách hàng chưa chạy lại sau ba quyết định đổi hành vi. Ghi chú dựng: Dựng ngày 08/12/2026 (canvas 1796716025-d6e8 (vòng 9, sau 12 câu trả lời của Owner 08/12), bảy board gf-*) theo yêu cầu Owner ngày 07/12/2026; đã qua đánh giá nội dung 3 vòng và nhóm khách hàng giả định; chờ Owner xem trên canvas và trả lời 12 câu hỏi trong tài liệu thiết kế. Chưa có mã.",
+      "featurePlans": [
+        "docs/feature-plans/guide-recommender-design-2026-12-08.json"
+      ]
     }
   ]
 }

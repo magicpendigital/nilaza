@@ -445,7 +445,7 @@
   },
   {
     "path": "apps/mobile/App.tsx",
-    "sha256": "52f819b56faad63b0048731e323056e3ad16521c4c753e442971dbd41c093f9c"
+    "sha256": "f47b1f0b61692c386f7c78bf25c54c7b0189ff49b6d07a23d88f94af2c991fb4"
   },
   {
     "path": "docs/FEATURE_PRD.md",
@@ -557,7 +557,7 @@
   },
   {
     "path": "supabase/functions/ai-persona-chat/index.ts",
-    "sha256": "88cd14213c9780491ac5c862f297092d3051505b79840393ec8205255bf2124f"
+    "sha256": "fb1fb4420afea4a2c9cd478efc1744e9faacc69e195e1da55bf36f4f6b23158c"
   },
   {
     "path": "supabase/functions/ai-tarot-reading/draw.ts",

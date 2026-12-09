@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "taskId": "privacy-guide-fit-2026-12-09",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane A public web copy: Privacy policy section for the Guide suggestions feature (GR1).",
+  "goal": "Owner asked on 09/12/2026 to update the Privacy policy so it states exactly what GR1 reads, sends, stores on the server and keeps on the phone, as analysed against the shipped code.",
+  "successCriteria": [
+    "Privacy page (vi, en) has a section on Guide suggestions: switch and first-use notice, the 3 messages read, who processes, what the server records (codes, no text), the carry-over summary (8 turns, 600 chars, fallback of 3 messages, request runs even if unticked), what stays on the phone, deletion with the account.",
+    "Every claim was checked against the code by an independent read-only agent; its 5 corrections were applied.",
+    "validate:public-content and web:check pass; help corpus regenerated."
+  ],
+  "writeScope": [
+    "apps/web/src/content/legal/vi/privacy.md",
+    "apps/web/src/content/legal/en/privacy.md",
+    "packages/content/generated/public-help-corpus/corpus.jsonl",
+    "packages/content/generated/public-help-corpus/manifest.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Website layout and components (.astro/.css)",
+    "Mobile app, Edge Functions, SQL migrations, AI prompts",
+    "Play Console Data safety form (Owner action)",
+    "Live website deploy (separate Owner approval)"
+  ],
+  "impact": {
+    "entryPoint": "Public web pages /vi/privacy and /en/privacy only.",
+    "dataWrite": "No data written; two markdown files and the regenerated help corpus.",
+    "backendContract": "None: no API, Edge Function, SQL or client contract changes; the help corpus is regenerated from the markdown by the repo script.",
+    "adminVisibility": "Not shown in Admin.",
+    "privacySafety": "Discloses the Guide-suggestion data flows, including that the topic code (even for health, loss, being controlled) is recorded with the account while no chip is shown, and that the carry-over summary request runs before the box is unticked.",
+    "observability": "No events or counters change.",
+    "rollback": "Revert the commit and redeploy the web build.",
+    "surfacesUntouched": "Layout, mobile app, backend, AI prompts."
+  },
+  "canonicalContracts": [
+    "apps/web/src/content/legal/vi/privacy.md",
+    "apps/web/src/content/legal/en/privacy.md"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "apps/web/src/content/legal/vi/privacy.md",
+      "sha256": "4fa8ae41813988fbbb788e5ef989dd1c8d1a2de99fd64d2a38331f026185ea85",
+      "reason": "Privacy page copy (vi)."
+    },
+    {
+      "path": "apps/web/src/content/legal/en/privacy.md",
+      "sha256": "fd95e69bb4b595cc33e6c6a2a30a9bb0fcd86f8ee88800731aea64cec693e996",
+      "reason": "Privacy page copy (en)."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Copy-only lot, record written after the first edit (process slip, disclosed)."
+    },
+    {
+      "name": "nilaza-brand-experience",
+      "decision": "verified-current",
+      "evidence": "Public web copy only; plain, calm tone like the neighbouring sections."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "updated",
+      "evidence": "No language/safety reviewer round for this legal text; instead one independent read-only agent checked each claim against the code (supabase/functions, apps/mobile, account-deletion migration) on 09/12/2026 and found 5 gaps (extra server events, trace rows kept about 30 days, local event log on the phone, wider fallback trigger, default-route wording); all 5 applied. Not read by a lawyer or by the Owner."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package or vendor claim; 115 is the Vietnamese medical emergency number already named in the product rules."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Not applicable.",
+    "sensitiveData": "No personal data.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "No new user or network input.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release in this lot; the live website changes only after a separate Owner-approved wrangler deploy.",
+    "stopCondition": "Stop if the lot needs a path outside writeScope.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/web/src/content/legal/vi/privacy.md",
+      "apps/web/src/content/legal/en/privacy.md",
+      "packages/content/generated/public-help-corpus/corpus.jsonl",
+      "packages/content/generated/public-help-corpus/manifest.json",
+      "PLAN.md"
+    ],
+    "note": "Edits were made before this record was written (process slip, disclosed in the handoff). Copy and regenerated corpus only."
+  },
+  "validationCommands": [
+    "npm run validate:public-content",
+    "npm run web:check",
+    "npm run web:build",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "git diff --check"
+  ],
+  "managerTestPath": "Sau khi Owner duyệt đưa web lên: mở /vi/privacy và /en/privacy, có mục \"Gợi ý Người dẫn trong trò chuyện\" nằm trước mục \"Mua gói Premium\".",
+  "residualRisk": "Text is accurate to the code of main on 09/12/2026 but not read by a lawyer or the Owner; it must be re-checked whenever GR1 changes (for example if the topic code stops being recorded for blocked topics, or Council suggestions are switched on). Live site not updated until a separate deploy. Play Console Data safety form must say the same (Owner action). A Langfuse trace sink, if configured, could not be verified.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner request 09/12/2026: update the Privacy policy for GR1 according to the assistant's analysis."
+}

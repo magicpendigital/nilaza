@@ -3,7 +3,7 @@ title: "Quyền riêng tư"
 description: "Chúng tôi chỉ hứa những kiểm soát dữ liệu đã được kiểm chứng trong phiên bản bạn đang dùng."
 locale: vi
 slug: privacy
-updatedAt: 2026-12-02
+updatedAt: 2026-12-09
 ---
 
 ## Thông tin bạn chủ động cung cấp
@@ -41,6 +41,17 @@ Mục này chỉ áp dụng khi Nilaza bật tính năng "Báo cáo tổng hợp
 - **Dữ liệu được gửi:** các con số Thần số học đã tính trên điện thoại, những chữ số có mặt trong biểu đồ ngày sinh (không gửi số lần lặp lại), các đường đầy hoặc trống, mã các khối nội dung và ngôn ngữ. **Không** gửi họ tên, ngày sinh, năm sinh hay tuổi của bạn.
 - **Xử lý:** máy chủ Nilaza ghép chữ của các khối nội dung đã soạn sẵn rồi nhờ một mô hình AI viết thành báo cáo: trước tiên là mô hình Claude của nhà cung cấp Anthropic; nếu không được thì một mô hình DeepSeek qua nhà cung cấp OpenRouter. Các nhà cung cấp này xử lý dữ liệu thay cho Nilaza. Mã tài khoản của bạn không được gửi cho nhà cung cấp mô hình.
 - **Lưu trữ:** báo cáo được **lưu trên điện thoại của bạn**, có trong "Xuất dữ liệu" và xóa được ở mục "Báo cáo đã lưu". Nilaza **không lưu** chữ của báo cáo, các con số hay mã khối trên máy chủ; máy chủ chỉ ghi số lần thử trong ngày và thông tin kỹ thuật (thời điểm, ngôn ngữ, số phần, số khối, model đã dùng) để giới hạn số báo cáo mỗi ngày và theo dõi chất lượng dịch vụ.
+
+## Gợi ý Người dẫn trong trò chuyện (từ phiên bản có tính năng này)
+
+Mục này chỉ áp dụng cho phiên bản ứng dụng có dòng «Gợi ý của Nilaza» trong trò chuyện với Người dẫn. Ứng dụng bản cũ không gửi gì cho tính năng này. Gợi ý Hội đồng hiện chưa được bật; trước khi bật, mục này sẽ được cập nhật.
+
+- **Bạn kiểm soát:** lần đầu, ứng dụng hiện một thông báo giải thích và chờ bạn trả lời trước khi đọc tin nhắn cho việc này. Công tắc nằm ở **Tôi → Gợi ý người dẫn và hội đồng** (mặc định bật). Khi bạn tắt, ứng dụng không gửi yêu cầu gợi ý nào và Nilaza không đọc tin nhắn của bạn cho việc này.
+- **Dữ liệu được đọc:** tin nhắn mới nhất của bạn và tối đa hai tin nhắn trước đó của bạn (tối đa 3 tin, mỗi tin cắt ở 1.200 ký tự), cùng danh sách mã các Người dẫn bạn có thể mở lúc đó.
+- **Xử lý:** máy chủ Nilaza nhờ một mô hình AI (nhà cung cấp xử lý dữ liệu thay cho Nilaza, theo nhà cung cấp và mô hình mặc định của trò chuyện với Người dẫn) chấm mức hợp giữa câu chuyện và từng Người dẫn. Mô hình chỉ trả về số điểm và một mã chủ đề trong danh sách cố định; mọi chữ bạn đọc trong gợi ý do ứng dụng viết sẵn. AI cũng được dùng để nhận biết khi điều bạn kể có vẻ nặng nề hoặc riêng tư; lúc đó Nilaza không gợi ý và giữ im lặng 24 giờ. Đây không phải là đánh giá hay chẩn đoán sức khỏe tâm lý. Tin nhắn có dấu hiệu khủng hoảng vẫn được trả lời bằng thẻ hỗ trợ 115 như thường lệ và không bao giờ bị thay bằng một gợi ý.
+- **Lưu trên máy chủ:** Nilaza **không lưu** chữ của các tin nhắn đã đọc cho việc này hay bản tóm tắt. (Tin nhắn trò chuyện của bạn vẫn được lưu như mọi cuộc trò chuyện khác, ngoài tính năng này.) Máy chủ ghi một sự kiện kỹ thuật gắn với tài khoản gồm: có gợi ý hay không và lý do (kể cả lý do «nội dung có vẻ nặng nề hoặc riêng tư»), mã chủ đề, cờ chủ đề riêng tư, mã Người dẫn được gợi ý, thời gian xử lý, model đã dùng và độ tin cậy. Mã chủ đề được ghi kể cả khi Nilaza quyết định không hiện gợi ý (ví dụ chủ đề sức khỏe, mất mát, bị kiểm soát). Với bản tóm tắt mang theo, máy chủ chỉ ghi lý do, thời gian xử lý và độ dài bản tóm tắt, không ghi chữ; ngoài ra có bộ đếm số lần thử trong ngày. Nhật ký kỹ thuật của mỗi lần gọi AI (thời điểm, mô hình, độ dài chữ; không có chữ của bạn) được giữ khoảng 30 ngày. Tất cả được xóa khi bạn xóa tài khoản.
+- **Mang theo khi mở cuộc trò chuyện mới:** khi bạn chạm «Mở cuộc trò chuyện mới», ô «Mang theo tin nhắn vừa rồi và bản tóm tắt cuộc trò chuyện trước» được chọn sẵn. Ngay khi phòng mới mở (nếu bạn đã gửi ít nhất 2 tin trong cuộc trò chuyện cũ), Nilaza nhờ AI đọc tối đa 8 lượt gần nhất của cuộc trò chuyện hiện tại (cả lượt của bạn và của Người dẫn, mỗi lượt cắt ở 600 ký tự) để viết một bản tóm tắt tối đa 600 ký tự. Yêu cầu này chạy ngay cả khi sau đó bạn bỏ chọn ô; khi bỏ chọn, kết quả bị bỏ và không có gì được gửi cho Người dẫn mới. Nếu bản tóm tắt chưa tạo được hoặc không dùng được, ứng dụng gửi thay bằng tối đa 3 tin nhắn gần nhất của cuộc trò chuyện (ghi rõ ai nói; các dòng có dấu hiệu khủng hoảng bị bỏ). Nội dung này được gửi kèm các tin nhắn bạn gửi cho Người dẫn mới trong cuộc trò chuyện đó (cho đến khi bạn bắt đầu cuộc trò chuyện khác) và bạn có thể chạm «Xem» để đọc đúng nội dung đó. Nilaza không lưu bản tóm tắt thành mục riêng; tin nhắn bạn gửi đi được lưu như mọi tin nhắn khác.
+- **Trên điện thoại của bạn:** ứng dụng chỉ nhớ các mã và thời điểm: công tắc, việc bạn đã xem thông báo, lần gần nhất có gợi ý, các lần bạn chọn «Ở lại đây» (kèm mã Người dẫn và mã chủ đề) và thời gian nghỉ giữa các gợi ý, cùng nhật ký sự kiện trên máy ghi mã kết quả (ví dụ đã hiện gợi ý hay chưa, lý do dạng mã; không gửi lên máy chủ). Không lưu chữ tin nhắn hay nhãn nào về bạn. Dữ liệu này mất khi bạn gỡ ứng dụng hoặc xóa dữ liệu ứng dụng.
 
 ## Mua gói Premium
 

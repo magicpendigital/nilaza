@@ -4,6 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { layout, radius, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
+import { GuideFitSettingRow } from "../guideFit/GuideFitSettingRow";
 import { dailyReminderTimes, reminderTimeLabel, type DailyReminder } from "./dailyReminder";
 
 // Tôi tab (Profile design, Owner decisions 2026-10-31). Rows open the existing detail sections.
@@ -20,6 +21,8 @@ export type ProfileHomeProps = {
   /** Appearance row (theme switch): current choice as text, e.g. "Tối". The row is hidden when onAppearance is missing. */
   appearanceLabel?: string;
   onAppearance?: () => void;
+  /** GR1: "Gợi ý người dẫn và hội đồng" switch. The row is hidden when this is missing. */
+  guideFit?: { enabled: boolean; onToggle: (enabled: boolean) => void; onOpenData: () => void };
   reminder: DailyReminder;
   onReminderChange: (next: DailyReminder) => void;
   onEdit: () => void;
@@ -127,6 +130,9 @@ export function ProfileHome(props: ProfileHomeProps) {
         <Row icon="chatbubble-ellipses-outline" title={vi ? "Giọng trò chuyện" : "Conversation tone"} detail={props.tone} onPress={props.onPreferences} />
         <Row icon="calendar-outline" title={vi ? "Ngày sinh, tên & bản đồ" : "Birth date, name & maps"} detail={props.birth} onPress={props.onBirth} />
         <Row icon="language-outline" title={vi ? "Ngôn ngữ" : "Language"} detail={props.languageLabel} onPress={props.onEdit} />
+        {props.guideFit ? (
+          <GuideFitSettingRow language={language} enabled={props.guideFit.enabled} onToggle={props.guideFit.onToggle} onOpenData={props.guideFit.onOpenData} />
+        ) : null}
         {props.onAppearance ? (
           <Row icon="contrast-outline" testID="profile-appearance-row" title={vi ? "Giao diện" : "Appearance"} detail={props.appearanceLabel} onPress={props.onAppearance} />
         ) : null}
