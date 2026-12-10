@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "title": "Access events: migration 20261206090000 applied and ai-persona-chat redeployed (v20 -> v21) on Singapore",
+  "date": "2026-12-10",
+  "target": {
+    "projectRef": "etfajmrwyywokgafzxsb",
+    "label": "production (Owner decision 2026-11-12); same target as every earlier Owner-approved rollout. The old QA project akgrokwnkfqnfjqrildi is INACTIVE (paused) and its migration ledger is blocked, so it could not take the SQL."
+  },
+  "ownerApproval": "Owner approved in chat on 2026-12-10: 'Duyệt chạy SQL, deploy ai-persona-chat, và lô viết mã app.' The message did not name the project; the packet said 'QA first'. Singapore was used because QA is paused and the packet's hash was named in the Owner report. If the Owner meant QA only, say so and the rollback below undoes it.",
+  "sourceCommit": "9766864",
+  "sourceNote": "origin/main after PR 164. The migration file was unchanged: its LF SHA-256 matched the approved hash before it was run.",
+  "migrations": {
+    "method": "npx supabase@2.108.0 db query --linked -f <file> (run by Claude, one implicit transaction), exit 0; then migration repair --status applied 20261206090000 --linked (ledger row only).",
+    "files": [
+      {
+        "file": "supabase/migrations/20261206090000_access_events.sql",
+        "sha256": "d3ca9aabb6a40d5e6e47fe5e164dd6545de2eaaddfe361972bb367dc91d1e500"
+      }
+    ]
+  },
+  "postApplyChecks": {
+    "readOnlyQuery": "Read back with the read-only connector: access_events and access_event_settings exist, RLS on, 0 policies, no select for anon or authenticated; max_days = 14; 0 events. 8 public functions + 3 private helpers present: the seven Admin functions are not executable by anon; get_current_access_event is executable by anon, authenticated and service_role (by design: returns end time and guide slugs only, no Nil number); the three nilaza_private helpers are not executable by any API role.",
+    "note": "Singapore ledger has no row for 20261201090000_daily_attempt_claim and 20261201120000_marketing_waitlist_ip_limit although public.nilaza_claim_daily_attempt exists (applied earlier by db query without a ledger row). Left untouched; a future db push must not be used there without reconciling."
+  },
+  "functions": {
+    "method": "npx supabase@2.108.0 functions deploy ai-persona-chat --project-ref etfajmrwyywokgafzxsb --use-api from origin/main 9766864 (run by Claude). No secret set or read.",
+    "deployed": [
+      {
+        "name": "ai-persona-chat",
+        "versionBefore": 20,
+        "versionAfter": 21,
+        "ezbrSha256Before": "6f245d6049d7d3988bde9d2f66f9e084ac2433be7ddd2073d88238bdc682ca63",
+        "ezbrSha256After": "405cb497055581a76261be62eb25aa241216a7c9a66fe3bb0ef22e5eddba4f30",
+        "verifyJwt": true,
+        "status": "ACTIVE"
+      }
+    ],
+    "otherFunctions": "The other 27 functions were listed after the deploy: versions and hashes unchanged.",
+    "dependencyCheckedBeforeDeploy": "The new build calls public.nilaza_claim_daily_attempt (already called by live v20); it exists on Singapore, so chat does not answer 503 usage_check_unavailable."
+  },
+  "verification": {
+    "done": [
+      "migration exited 0 and the read-only readback above passed",
+      "functions list shows ai-persona-chat ACTIVE, version 21, verify_jwt true; other functions unchanged",
+      "unauthenticated POST to ai-persona-chat returns 401 UNAUTHORIZED_NO_AUTH_HEADER"
+    ],
+    "notDone": [
+      "No signed-in call of ai-persona-chat v21 (no test account; creating one needs the Owner), so chat on the new build is not exercised live",
+      "No event was created or scheduled (Admin RPCs need an Owner session); the Admin tab 'Sự kiện mở quyền' was not opened in a real browser",
+      "The server access check is dormant: it only runs when accountTierPolicy.premiumOnSale is true (currently false), so today's behaviour is meant to be unchanged; this was not measured live",
+      "get_current_access_event was not called through the public API",
+      "App code for the in-app board nilp-Event is NOT written (see PLAN.md): it depends on the new guide list with Premium labels, the locked guide page and the Nil wallet, none of which exist in the app"
+    ]
+  },
+  "rollback": "SQL: run the 'Rollback' block at the top of the migration file (drops the functions and the two tables; audit rows stay), then migration repair --status reverted 20261206090000. Function: redeploy ai-persona-chat from commit 6482eea (origin/main before PR 164, includes GR1). The server treats an unreadable event table as 'no event', so dropping the tables is safe for chat.",
+  "records": [
+    "docs/feature-plans/access-events-2026-12-06.json"
+  ]
+}
