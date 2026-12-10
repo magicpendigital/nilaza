@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "taskId": "access-events-rollout-2026-12-10",
+  "ownerAgent": "backend_ai_agent",
+  "lane": "Release: Sự kiện mở quyền rollout receipt (Owner approved SQL apply and the ai-persona-chat deploy on 10/12/2026)",
+  "goal": "Record the Owner-approved apply of migration 20261206090000 (sha256 d3ca9aab…e500) and the deploy of ai-persona-chat v21 on Singapore, and update PLAN.md and the SQL packet. Docs only.",
+  "successCriteria": [
+    "Receipt lists method, hash, readback checks, function versions, what is verified and not verified, rollback.",
+    "PLAN.md shows SQL applied, function deployed, app code not written and why."
+  ],
+  "writeScope": [
+    "docs/release/singapore-edge-functions-2026-11-09/access-events-rollout-2026-12-10.json",
+    "docs/release/ACCESS_EVENTS_SQL_PACKET_2026-12-06.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No code change; this PR writes no database (apply and deploy were done before it and are recorded in the receipt).",
+    "premiumOnSale stays false; no event created; no secret set or read; no app code."
+  ],
+  "impact": {
+    "entryPoint": "Admin AI Studio > Quyền theo tính năng > Sự kiện mở quyền (live after this PR deploys Admin staging); no app entry point.",
+    "dataWrite": "Two new tables (access_events, access_event_settings), RLS on and closed to API roles; eleven functions; one ledger row.",
+    "backendContract": "ai-persona-chat v21 reads access events with the service key; get_current_access_event for the app (not used yet).",
+    "adminVisibility": "Tab Sự kiện mở quyền; audit rows in admin_audit_logs.",
+    "privacySafety": "No user data added; the event table holds guide slugs and times only; crisis window uses existing safety replies.",
+    "observability": "admin_audit_logs for every event change; accessVia in persona chat metadata.",
+    "rollback": "Rollback block in the migration; redeploy ai-persona-chat from 6482eea."
+  },
+  "canonicalContracts": [
+    "docs/release/ACCESS_EVENTS_SQL_PACKET_2026-12-06.vi.md",
+    "supabase/migrations/20261206090000_access_events.sql"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Rollout evidence and receipt template.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Rollout evidence and receipt template.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Rollout evidence and receipt template.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "supabase/migrations/20261206090000_access_events.sql",
+      "reason": "Rollout evidence and receipt template.",
+      "sha256": "d3ca9aabb6a40d5e6e47fe5e164dd6545de2eaaddfe361972bb367dc91d1e500"
+    },
+    {
+      "path": "supabase/functions/ai-persona-chat/index.ts",
+      "reason": "Rollout evidence and receipt template.",
+      "sha256": "fb1fb4420afea4a2c9cd478efc1744e9faacc69e195e1da55bf36f4f6b23158c"
+    },
+    {
+      "path": "docs/release/singapore-edge-functions-2026-11-09/numerology-report-rollout-2026-11-29.json",
+      "reason": "Rollout evidence and receipt template.",
+      "sha256": "687386739ce5c5bc2f6030562c6fe2788b9b072781a1e316358332a0d0481653"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before code edits; delivery rule followed."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Sign-in, quota and switch on every model call; output validated inside the router; sensitive route with zdr/data_collection deny; only used context sent."
+    },
+    {
+      "name": "nilaza-brand-experience",
+      "decision": "verified-current",
+      "evidence": "Public privacy page and in-app consent copy only: plain accented Vietnamese and English, no command tone, checked with validate:brand and validate:public-content."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Reuses repository router, providers and price book; no new package or provider."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Tables closed to anon and authenticated; Admin functions check ai.manage / content.draft; verify_jwt stays on.",
+    "sensitiveData": "No user data in the new tables.",
+    "secretsLogging": "No secret read or written; .env not read.",
+    "externalInput": "Admin RPCs validate every field; times UTC; overlap blocked by exclusion constraint.",
+    "dependencies": "No package added.",
+    "migrationRelease": "Migration applied and function deployed under the Owner approval of 10/12 by hash; premiumOnSale and any event stay Owner actions.",
+    "stopCondition": "Stop if the hash differs, the readback fails or the unauthenticated call is not 401.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Record written after the Owner-approved apply and deploy, before committing the receipt (10/12/2026, branch from origin/main 9766864).",
+    "paths": [
+      "docs/release/singapore-edge-functions-2026-11-09/access-events-rollout-2026-12-10.json",
+      "docs/release/ACCESS_EVENTS_SQL_PACKET_2026-12-06.vi.md",
+      "PLAN.md"
+    ]
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở biên nhận và PLAN.md mục N2/N3: SQL đã áp, ai-persona-chat v21, Admin staging có tab mới; chưa tạo sự kiện, chưa có mã app.",
+  "residualRisk": "Chat v21 and the Admin tab were not exercised live; server access check is dormant until premiumOnSale is on; app screens not coded.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}

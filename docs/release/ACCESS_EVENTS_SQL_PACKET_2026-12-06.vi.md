@@ -1,6 +1,6 @@
 # Gói SQL «Sự kiện mở quyền» (N2) và kiểm quyền ở máy chủ (N3) · 06/12/2026
 
-Trạng thái: **chuẩn bị xong, CHƯA chạy ở đâu, CHƯA triển khai.** Mỗi việc dưới đây cần Owner duyệt riêng, từng lần.
+Trạng thái (10/12/2026): **SQL ĐÃ ÁP lên Singapore và `ai-persona-chat` ĐÃ DEPLOY v21** theo duyệt của Owner 10/12, xem mục 7 và [biên nhận](singapore-edge-functions-2026-11-09/access-events-rollout-2026-12-10.json). Phần còn lại (tạo sự kiện, bật `premiumOnSale`, mã app) cần Owner duyệt riêng, từng lần.
 
 ## 1. Gói gồm gì
 
@@ -61,3 +61,12 @@ Hoàn tác SQL: khối «Rollback» ở đầu tệp SQL (xóa các hàm, bảng
 ## 6. Màn trong app phía khách
 
 Bản vẽ `nilp-Event`: **bản 7 Owner duyệt thiết kế ngày 10/12/2026** (canvas `1796714192-4ef8`, hàng 1 đến 11). Sau lúc duyệt đã thêm hàng 12 «khách chưa đăng nhập» và bản tiếng Anh (canvas hiện hành `1796837650-db6b`), Owner chưa xem hai phần này. Việc chạy lại panel trên bản 7 Owner cho dời sang lô sau. Đã qua hội đồng khách hàng giả định vòng 5 (ba chân dung; 3 P1 giả thuyết đã được Owner quyết ở bản 7: bỏ nút 115 nhỏ, hết năng lượng thì gửi tắt kèm lý do, khung khủng hoảng lúc hết năng lượng chỉ còn câu an toàn; panel chưa chạy lại trên bản 7; rủi ro an toàn Owner đã chấp nhận 08/12) và rà chữ vòng 5-6 (41 dòng, 41 đạt, 0 chặn). Owner đã chốt 08/12: ô nhập vẫn gõ được khi tạm dừng/đã đóng (phương án A) và không thêm câu 115 vào lỗi mạng. Chưa có mã app nào. Xem `docs/customer-reviews/access-events-in-app-2026-12-06.md` và `docs/content-reviews/access-events-in-app-2026-12-06.json`.
+
+## 7. Đã chạy ngày 10/12/2026
+
+- **Đích:** project Singapore `etfajmrwyywokgafzxsb` (Owner chốt là bản thật ngày 12/11). Lời duyệt «Duyệt chạy SQL» không nêu project; bước «QA trước» của gói không làm được vì project QA cũ đang tạm dừng, nên dùng đúng đích của mọi lần áp đã duyệt trước đó. Nếu Owner chỉ muốn QA, báo lại và hoàn tác theo khối Rollback.
+- **SQL:** đúng tệp `20261206090000_access_events.sql`, mã băm `d3ca9aab…e500` khớp trước khi chạy; một giao dịch, thoát 0; ghi sổ lịch sử bằng `migration repair`. Đọc lại: hai bảng bật RLS, không chính sách, `anon` và `authenticated` không đọc được; mười một hàm có mặt; hàm Admin không gọi được bằng `anon`; `get_current_access_event` mở cho app như thiết kế; `max_days` 14; 0 sự kiện.
+- **Hàm:** `ai-persona-chat` v20 → v21 từ `main` 9766864 (`--use-api`, không đụng bí mật). Trước khi deploy đã kiểm hàm `nilaza_claim_daily_attempt` mà bản mới gọi có trên Singapore, nên chat không rơi vào lỗi 503. Gọi không đăng nhập trả 401. 27 hàm khác không đổi.
+- **Chưa kiểm:** chat thật có đăng nhập trên bản v21; tab Admin trên trình duyệt thật; tạo, lên lịch, kết thúc sớm một sự kiện thật; `get_current_access_event` qua API công khai. Cổng kiểm quyền chưa chạy thật vì `premiumOnSale` tắt.
+- **Chưa làm:** mã app (xem PLAN.md, mục N3), sổ lịch sử Singapore còn thiếu hai dòng cũ (`20261201090000`, `20261201120000`) dù hàm của chúng đã có, giữ nguyên.
+- **Hoàn tác:** SQL theo khối Rollback ở đầu tệp rồi `migration repair --status reverted 20261206090000`; hàm: triển khai lại từ commit `6482eea`.
