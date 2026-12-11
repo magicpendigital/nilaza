@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "title": "Persona roster v4: six guides, SQL packet rollout log (attempt 1 failed safely; attempt 2 waits for a new hash approval)",
+ "date": "2026-12-12",
+ "target": { "projectRef": "etfajmrwyywokgafzxsb", "label": "production (same target as earlier Owner-approved rollouts)" },
+ "ownerApproval": "Owner 2026-12-12 in chat: content OK ('Nội dung ok, hãy triển khai theo phương án đề xuất') and chose: apply SQL packet, redeploy Edge Functions, mark owner-approved, build the UI lot. The SQL approval named SHA-256 06e034f8…efed only.",
+ "backup": {
+  "file": "docs/release/persona-roster-six-rollout-2026-12-12/backup-before-2026-12-12.json",
+  "method": "read-only select through npx supabase@2.108.0 db query --linked; 6 personas rows and 12 persona_chat prompt_versions",
+  "taken": "before attempt 1"
+ },
+ "attempts": [
+  {
+   "n": 1,
+   "sqlSha256": "06e034f859bfda47d4e5742f0203e1887130fe5f8207df0d38339e5d539cefed",
+   "method": "npx supabase@2.108.0 db query --linked -f <file read from origin/main 35cb2ed>, hash re-checked before run",
+   "result": "FAILED, exit 1: ERROR 23503 update or delete on table prompt_versions violates foreign key constraint personas_active_prompt_version_fk on table personas. The file is one begin..commit transaction, so nothing was written.",
+   "readbackAfter": "personas rows read again: still old names (e.g. 'Inner Child Healer'), has_prompt true, updated_at unchanged (2026-11-08)."
+  },
+  {
+   "n": 2,
+   "sqlSha256": "f2c57368425c694ba44912d9e550eab765a1b7212c988f707705b1782d778f51",
+   "result": "NOT RUN. Adds Step 0 (set active_prompt_version_id = null for the six slugs inside the same transaction). Needs a fresh Owner yes on this hash."
+  }
+ ],
+ "functions": { "deployed": [], "note": "Edge Functions are redeployed only after the SQL is applied; ai-persona-chat and ai-oracle-turn were named by the Owner." },
+ "rollback": "Restore the six personas rows and twelve prompt versions from the backup file in one transaction (Owner approval needed), then redeploy the previous function versions if already deployed."
+}

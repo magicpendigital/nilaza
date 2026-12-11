@@ -1799,8 +1799,8 @@
     "Tarot card meanings were not reviewed here (they go to nilaza-tarot-content-qc); nilaza-tarot-art-qc is card-specific and was not applied card by card."
   ],
   "ownerDecision": {
-    "status": "pending",
-    "date": null,
-    "note": null
+    "status": "approved-as-is",
+    "date": "2026-12-12",
+    "note": "Owner (chat, 12/12/2026): «Nội dung ok, hãy triển khai theo phương án đề xuất». Chuỗi hiện tại được giữ nguyên. Các mục REVISE/UNSURE không được giải riêng: đề xuất đổi chữ trên bản vẽ không áp dụng; dòng riêng tư, nút Báo cáo, quyền ảnh, giấy phép thư viện thiên văn, nhãn hiệu vẫn chưa kiểm chứng (xem notVerified)."
   }
 }
