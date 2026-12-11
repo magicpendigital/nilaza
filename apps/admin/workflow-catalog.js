@@ -513,7 +513,7 @@
   },
   {
     "path": "supabase/functions/_shared/persona-prompt-assembler.ts",
-    "sha256": "d80be93c26b4924dded12d27d084f5f8f60d767d6af48e7fe9d6cc73d10465a9"
+    "sha256": "5d57dbd6c37125df32a4d623da2a81e1c917f2734f53428cb7c1e36115f03076"
   },
   {
     "path": "supabase/functions/_shared/prompt-composition/compose.mjs",
@@ -557,7 +557,7 @@
   },
   {
     "path": "supabase/functions/ai-persona-chat/index.ts",
-    "sha256": "fb1fb4420afea4a2c9cd478efc1744e9faacc69e195e1da55bf36f4f6b23158c"
+    "sha256": "96638c411d72c10de28d48f78b916577144572c75b485b5bdc3c5229dd3f32ac"
   },
   {
     "path": "supabase/functions/ai-tarot-reading/draw.ts",

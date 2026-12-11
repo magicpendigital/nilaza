@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "taskId": "prompt-order-lot1a-2026-12-11",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Backend/AI lane: prompt order B2 behind a flag, default off (lô 1a, mã).",
+  "goal": "Thêm thứ tự prompt B2 (Luật nền L0 + Lõi người dẫn L1 trước, Vai theo ngữ cảnh L2 sau) vào bộ ghép chat 1-1 như một chế độ chọn được, MẶC ĐỊNH TẮT (thứ tự cũ, đầu ra giống hệt từng byte). Thêm mã băm tiền tố sha256(L0+L1) và bộ chọn canary theo phần trăm (biến PERSONA_PROMPT_B2_PERCENT, mặc định 0). Chưa bật gì: bật cần Owner duyệt cài đặt, đã chạy bộ chấm ngoại tuyến và rà nội dung chữ L0.",
+  "successCriteria": [
+    "Thứ tự cũ: 76 mã băm golden hiện có không đổi.",
+    "Thứ tự B2: có golden riêng 76 trường hợp; mã băm tiền tố giống nhau giữa concise và knowledge của cùng người dẫn và ngôn ngữ, khác nhau giữa người dẫn.",
+    "Bộ chọn canary: 0% luôn cũ, 100% luôn B2, 10% xấp xỉ 10% trên 2000 id, ổn định theo id.",
+    "Biến không đặt thì hành vi y hệt hôm nay; không đổi tuyến model, SQL, Admin, mobile.",
+    "PLAN.md ghi rõ chưa bật, chưa chạy bộ chấm."
+  ],
+  "writeScope": [
+    "supabase/functions/_shared/persona-prompt-assembler.ts",
+    "supabase/functions/_shared/persona-prompt-order.ts",
+    "supabase/functions/_shared/persona-prompt-order_test.ts",
+    "supabase/functions/_shared/persona-prompt-golden_test.ts",
+    "supabase/functions/_shared/persona-prompt-golden.json",
+    "supabase/functions/_shared/persona-prompt-golden-b2.json",
+    "supabase/functions/ai-persona-chat/index.ts",
+    "apps/admin/workflow-catalog.js",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "supabase/functions/ai-council",
+    "admin-ai-eval-run (vẫn dùng thứ tự cũ)",
+    "Nội dung prompt lưu trong DB, tuyến model, SQL, migration, mobile",
+    "Cài đặt môi trường Supabase (không đặt biến nào)"
+  ],
+  "impact": {
+    "entryPoint": "Không có màn hình hay lối vào mới; chỉ chat 1-1 ở máy chủ.",
+    "dataWrite": "Không ghi dữ liệu mới; thêm hai trường promptOrder và prefixHash vào metadata truy vết của lượt chat.",
+    "backendContract": "assemblePersonaPromptStack nhận thêm promptOrder tùy chọn (mặc định legacy) và trả thêm promptOrder, prefixHash; ai-persona-chat đọc PERSONA_PROMPT_B2_PERCENT (mặc định 0). Không đổi API công khai.",
+    "adminVisibility": "Metadata truy vết thêm hai trường; chưa có màn Admin để bật (thiết kế Admin vòng 2 đang làm).",
+    "privacySafety": "System prompt không chứa dữ liệu người dùng ở cả hai thứ tự (kiểm bằng test); chữ L0 mới là bản nháp chưa qua nilaza-content-review nên chế độ B2 chưa được bật.",
+    "observability": "promptOrder và prefixHash trong metadata truy vết để so canary với nhóm cũ.",
+    "rollback": "Đặt PERSONA_PROMPT_B2_PERCENT=0 hoặc bỏ biến; hoặc revert PR; chưa deploy thì không ảnh hưởng.",
+    "surfacesUntouched": "Hội đồng, bộ chấm, mobile, Admin, SQL."
+  },
+  "canonicalContracts": [
+    "supabase/functions/_shared/persona-prompt-assembler.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "supabase/functions/_shared/persona-prompt-assembler.ts",
+      "sha256": "5d57dbd6c37125df32a4d623da2a81e1c917f2734f53428cb7c1e36115f03076",
+      "reason": "Bộ ghép sau lô 0."
+    },
+    {
+      "path": "supabase/functions/_shared/prompt-compiler.ts",
+      "sha256": "36e8fe87fcd9b87b1321199344b931aed1a17fe72379a5bc8d255ff338985315",
+      "reason": "Bộ biên dịch dùng chung."
+    },
+    {
+      "path": "supabase/functions/ai-persona-chat/index.ts",
+      "sha256": "96638c411d72c10de28d48f78b916577144572c75b485b5bdc3c5229dd3f32ac",
+      "reason": "Nơi gọi bộ ghép và ghi metadata."
+    },
+    {
+      "path": "docs/design/council/length-and-order-decisions-2026-12-10.vi.md",
+      "sha256": "afed65fe2595b61d2c24eec71f40bf2fe7f7004c635f34fe4c59e0278c55ec83",
+      "reason": "Quyết định B2 và các biện pháp giảm rủi ro (canary, cờ)."
+    },
+    {
+      "path": "docs/design/council/prompt-architecture-2026-12-10.vi.md",
+      "sha256": "7459ae9f600968c23453556853ce78f0fd1dd29ad41a8430c1efce8d42967119",
+      "reason": "Mô hình lớp L0-L5 và lô 1."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ và preflight trước khi sửa mã; quy tắc giao việc về main cần Owner duyệt."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Đã đọc bộ ghép và các điểm nối; lô này không đổi prompt, tuyến model hay ngữ cảnh gửi model."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API ngoài; chỉ TypeScript trong repo và Deno chuẩn."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written; sub-agent personas and reviewers saw only design text and sanitized copy.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy that the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "supabase/functions/_shared/persona-prompt-assembler.ts",
+      "supabase/functions/_shared/persona-prompt-order.ts",
+      "supabase/functions/_shared/persona-prompt-order_test.ts",
+      "supabase/functions/_shared/persona-prompt-golden_test.ts",
+      "supabase/functions/_shared/persona-prompt-golden.json",
+      "supabase/functions/_shared/persona-prompt-golden-b2.json",
+      "supabase/functions/ai-persona-chat/index.ts",
+      "apps/admin/workflow-catalog.js",
+      "PLAN.md",
+      "docs/feature-plans/prompt-order-lot1a-2026-12-11.json"
+    ],
+    "note": "Nhánh claude/prompt-order-lot1a-2026-12-11 cắt từ origin/main aa78354; hồ sơ lập trước khi sửa mã."
+  },
+  "validationCommands": [
+    "npx --yes deno@2 test --allow-read --allow-env supabase/functions/",
+    "npm run admin:check",
+    "npm run validate:backend",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "npx --yes deno@2 test --allow-read --allow-env supabase/functions/_shared/ supabase/functions/ai-persona-chat/",
+  "residualRisk": "B2 chưa được chạy bộ chấm 1-1 trước/sau (cần gọi model, cần deploy admin-ai-eval-run); chữ L0 là bản nháp chưa qua nilaza-content-review; chưa kiểm bộ đệm của nhà cung cấp; câu về độ dài vẫn còn trong prompt cũ (phần dọn nội dung là việc Admin phát hành riêng); mã chưa deploy và biến chưa đặt.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Lô 1a: mã thứ tự B2 sau cờ, mặc định tắt. Không SQL, không deploy, không đặt biến môi trường.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Refactor backend không đổi màn hình hay luồng người dùng."
+  }
+}

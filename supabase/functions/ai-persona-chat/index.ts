@@ -5,6 +5,7 @@ import { safetyRedirectFor } from "../_shared/crisis-safety.ts";
 import { featurePaused, featurePausedBody } from "../_shared/feature-switch.ts";
 import { type ModelGenerationResult, sanitizeProviderMetadata } from "../_shared/model-provider.ts";
 import { assemblePersonaPromptStack } from "../_shared/persona-prompt-assembler.ts";
+import { promptOrderFor } from "../_shared/persona-prompt-order.ts";
 import { contextPolicyFor, contextPolicyMetadata } from "../_shared/context-config.ts";
 import { personaModelMessages } from "./persona-context.ts";
 import { AiRequestError, aiAuthUserOrUnavailable, guardAiJsonRequest } from "../_shared/ai-request-guard.ts";
@@ -249,7 +250,9 @@ serve(async (req) => {
       language,
       persona: input.persona,
       userContext: input.userContext,
-      outputStyle: tier.outputStyle
+      outputStyle: tier.outputStyle,
+      // Lô 1a: B2 prompt order for PERSONA_PROMPT_B2_PERCENT percent of users; unset means 0 (today's order for everyone).
+      promptOrder: promptOrderFor(userId, Deno.env.get("PERSONA_PROMPT_B2_PERCENT"))
     });
 
     const fallbackReply =
@@ -283,6 +286,8 @@ serve(async (req) => {
           personaSkillVersion: promptStack.personaSkillVersion ?? null,
           methodPackId: promptStack.methodPackId,
           methodPackVersion: promptStack.methodPackVersion,
+          promptOrder: promptStack.promptOrder,
+          prefixHash: promptStack.prefixHash ?? null,
           clientRequestId: input.clientRequestId ?? null,
           sessionContinuation: Boolean(input.sessionId && uuidPattern.test(input.sessionId)),
           stream,
