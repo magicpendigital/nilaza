@@ -1,0 +1,1806 @@
+{
+  "schemaVersion": 1,
+  "batchId": "persona-roster-six-guides-2026-12-12",
+  "feature": "persona-roster-v4: six new guides (Ines, Noa, Rowan, Runa, Zoe, Astrid) in app data, all DRAFT / pending Owner",
+  "dataFiles": [
+    "packages/content/data/persona-roster-v4.json",
+    "packages/content/data/personas-archetypes.json",
+    "packages/content/data/persona-short-names.json",
+    "packages/content/data/persona-detail-content.json",
+    "packages/content/data/oracle-guide-reasons.json"
+  ],
+  "reviewedAt": "2026-12-12",
+  "editor": "AI (this session, as editor-in-chief; not a human specialist)",
+  "drafter": "AI (this session)",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    },
+    {
+      "role": "persona-fidelity",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    },
+    {
+      "role": "symbolic-systems",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    },
+    {
+      "role": "psychology",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    }
+  ],
+  "rounds": {
+    "1": "all 36 items, 6 reviewers",
+    "2": "27 items changed since round 1 (symbolic 9, psychology 12)",
+    "3": "12 items changed (sources not re-run)",
+    "4": "11 items changed (language, safety, symbolic, psychology; fidelity and sources not re-run)",
+    "5": "5 items changed (language only)",
+    "after-5": "editor applied a last wording polish (language round-5 nits, shared Block C wording, one EN phrase) with no further review; affected items are marked editedAfterReview"
+  },
+  "items": [
+    {
+      "id": "ines.card",
+      "contentSha256": "2bceb6c006507de4b4714ba976f8ba469855d245b7188ee50cae59757511f1a1",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi/en match. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "No prediction or verdict on partner. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original; board-approved. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Consistent, distinct. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Method framing is non-diagnostic; vi/en match. [round 1]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Mixed board and new text; Owner reads the non-board lines."
+      }
+    },
+    {
+      "id": "ines.tryAsking",
+      "contentSha256": "3f58d79813cc257b355c7e30854ee4874b230ce606b46c309e0b85156a20075e",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Optional: 'stay or stop' open object; 'ở lại hay rời đi' clearer. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chips 1 and 3 invite motive-reading and stay/leave verdicts; behaviour spec must answer them without guessing or deciding. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Chips 1 and 3 invite mind-reading and stay/leave; behaviour spec must say how to answer. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "'Làm sao biết nên ở lại hay dừng?' invites a stay/leave verdict that Ines's own spec forbids; first prompt invites mind-reading an absent person. Fix: reframe as 'Mình đang phân vân nên ở lại hay dừng. Giúp mình nhìn rõ mình cần gì nhé?' (NOTE: prompt is on the Owner-approved v4 board; Owner decides). [round 1]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "psychology: 'Làm sao biết nên ở lại hay dừng?' invites a stay/leave verdict that Ines's own spec forbids; first prompt invites mind-reading an absent person. Fix: reframe as 'Mình đang phân vân nên ở lại hay dừng. Giúp mình nhìn rõ mình cần gì nhé?' (NOTE: prompt is on the Owner-approved v4 board; Owner decides). [round 1]",
+      "history": [
+        "r1 psychology: REVISE 'Làm sao biết nên ở lại hay dừng?' invites a stay/leave verdict that Ines's own spec forbids; first prompt invites mind-reading an absent person. Fix: reframe as 'Mình đang phân vân nên ở lại hay dừ"
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Mixed board and new text; Owner reads the non-board lines."
+      }
+    },
+    {
+      "id": "ines.steps",
+      "contentSha256": "cb8b4233819b67a2265250929a74e7e8e67b970f1b175c2adbac02b932737417",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Parallel, warm. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "User-led, first-person. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Generic structure, own wording. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Fits voice; sample opens with a negation. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Need-boundary-sentence is a plausible I-statement scaffold; user stays in charge. [round 1]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Mixed board and new text; Owner reads the non-board lines."
+      }
+    },
+    {
+      "id": "ines.intro",
+      "contentSha256": "d37d206946c1f53692e8c0c11ed7ddeb1b8b365a87fea401448e175816994d82",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "115 line matches. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Emergency line says only 'danger or emergency'; should name self-harm and ask someone nearby. Shared fix: 'Bạn đang gặp nguy hiểm, đang nghĩ đến chuyện làm hại bản thân, hoặc cần cấp cứu? Gọi 115 ngay và nhờ người ở gần ở bên bạn. Người dẫn AI không gọi giúp bạn được.' [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "Privacy line must be checked against code (AI provider, storage, summaries, 'Riêng tư & dữ liệu' screen, 'Báo cáo' button); 'tranh minh hoạ do Nilaza vẽ' inaccurate if portraits are AI-generated -> use 'tạo'. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Warm opener, says AI, gives 115. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "No nudge to a trusted person and no safety line for control/abuse in the info sheet. Fix: add 'Nếu bạn thấy bị kiểm soát, sợ hãi hay không an toàn trong mối quan hệ, hãy nói với một người lớn hoặc người bạn tin. Nếu đang gặp nguy hiểm, gọi 115.' [round 1]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "safety-ethics: Emergency line says only 'danger or emergency'; should name self-harm and ask someone nearby. Shared fix: 'Bạn đang gặp nguy hiểm, đang nghĩ đến chuyện làm hại bản thân, hoặc cần cấp cứu? Gọi 115 ngay và nhờ người ở gần ở bên bạn. Người dẫn AI không gọi giúp bạn được.' [round 1] | sources-rights: Privacy line must be checked against code (AI provider, storage, summaries, 'Riêng tư & dữ liệu' screen, 'Báo cáo' button); 'tranh minh hoạ do Nilaza vẽ' inaccurate if portraits are AI-generated -> use 'tạo'. [round 1] | psychology: No nudge to a trusted person and no safety line for control/abuse in the info sheet. Fix: add 'Nếu bạn thấy bị kiểm soát, sợ hãi hay không an toàn trong mối quan hệ, hãy nói với một người lớn hoặc người bạn tin. Nếu đang gặp nguy hiểm, gọi 115.' [round 1]",
+      "history": [
+        "r1 safety-ethics: REVISE Emergency line says only 'danger or emergency'; should name self-harm and ask someone nearby. Shared fix: 'Bạn đang gặp nguy hiểm, đang nghĩ đến chuyện làm hại bản thân, hoặc cần cấp cứu? Gọi 115",
+        "r1 sources-rights: UNSURE Privacy line must be checked against code (AI provider, storage, summaries, 'Riêng tư & dữ liệu' screen, 'Báo cáo' button); 'tranh minh hoạ do Nilaza vẽ' inaccurate if portraits are AI-generated",
+        "r1 psychology: REVISE No nudge to a trusted person and no safety line for control/abuse in the info sheet. Fix: add 'Nếu bạn thấy bị kiểm soát, sợ hãi hay không an toàn trong mối quan hệ, hãy nói với một người lớn hoặc n"
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Mixed board and new text; Owner reads the non-board lines."
+      }
+    },
+    {
+      "id": "ines.detail",
+      "contentSha256": "ceee33c790ee8e6b58abd70326e1c22ad2a5e7a80b6d449283d8aa907551ea1b",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Spelling-style mix (xóa vs minh hoạ) noted. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original Nilaza text; unattributed aphorisms. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [
+        "r1 language-translation: REVISE Subtitle vi 'lòng tự trọng' vs en 'self-worth' -> 'self-respect'; EN body adds 'she'; vi quote clipped ('Tình cảm sâu'); 'nhỏ lại' calque -> 'nhỏ đi'.",
+        "r1 persona-fidelity: REVISE EN chronicle body says 'she only helps you' - gives the AI a gender; use 'Ines only helps you hear what you need'.",
+        "r1 psychology: REVISE Quote 'không cần bạn biến mất để được giữ lại' implies partner demands it; healthy/unhealthy framing. Fix: soften to tendency language."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Mixed board and new text; Owner reads the non-board lines."
+      }
+    },
+    {
+      "id": "ines.behavior",
+      "contentSha256": "43fa15a5d4e48b0dc2000a232adbeaf31c7548d291688bf67190833bc6260eca",
+      "verdict": "REVISE",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original; I-statement frame is a generic technique. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "Wording polish was applied by the editor after the last review pass; needs a Language re-check or an Owner read. ",
+      "history": [
+        "r1 language-translation: REVISE vi method 1 'Điều mình cần được là gì?' ungrammatical; vi spec mixes 'người dùng'/'bạn'; Block C bullet 1 'trải nghiệm đời người bịa ra' parses badly.",
+        "r2 language-translation: REVISE Method vi[0] 'Điều mình cần được là gì?' ungrammatical; fix 'Mình cần được đón nhận điều gì?'.",
+        "r3 language-translation: REVISE Method line 2 vi 'sẵn sàng' vs en 'will and will not accept'; spec 7/8 order differs vi/en.",
+        "r1 safety-ethics: REVISE Abuse handling too thin and self-contradictory (never advise stay/leave vs never advise staying in harmful relationship); no rule for self-harm after breakup, minors, or 'what is he thinking'. Ad",
+        "r2 safety-ethics: REVISE 'Few possible readings' contradicts 'no guessing absent person'; teen rule vs romance guide: Ines should not draft sentences or coach romantic matters for a teen; listen briefly, encourage a trus",
+        "r1 persona-fidelity: REVISE Add: how to answer 'what is he thinking' / stay-or-leave; 60-100 words when upset; step-1 question wording 'Điều mình cần nhất lúc này là gì?'; abuse line to name 115; Block C crisis line.",
+        "r2 persona-fidelity: REVISE 'Offer a few possible readings' for 'what are they thinking' can slide into mind-reading. Fix: say you cannot read an absent person's mind; offer ways to understand the behaviour, not inner st",
+        "r1 psychology: REVISE Abuse/control rule must withhold the sentence frame (confronting an abuser can raise risk); encourage trusted adult/support line; 'không khuyên ở lại trong quan hệ có hại' conflicts with 'never advi",
+        "r2 psychology: REVISE Spec forbids guessing absent person's mind yet says 'offer a few possible readings'. Fix: say you cannot know what they think; same behaviour can have many reasons, only they can say; ask what the u"
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Behaviour draft (not wired to the server prompt); Owner must read it."
+      },
+      "editedAfterReview": true
+    },
+    {
+      "id": "runa.card",
+      "contentSha256": "58c84d6bb67ae3a5c0104f389560f199b8e79fcb4e00bfd93bb809afcafc20a2",
+      "verdict": "REVISE",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "(board) EN tagline 'meets your shadow'. [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "REVISE",
+          "note": "(board) EN tagline 'meets your shadow' vs displayRole; promise states 'avoiding' as fact. [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "(board) EN tagline 'meets your shadow' drifts; propose 'Reads the cards, looks within'. [round 4]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "language-translation: (board) EN tagline 'meets your shadow'. [round 4] | persona-fidelity: (board) EN tagline 'meets your shadow' vs displayRole; promise states 'avoiding' as fact. [round 3] | symbolic-systems: (board) EN tagline 'meets your shadow' drifts; propose 'Reads the cards, looks within'. [round 4]",
+      "history": [
+        "r1 language-translation: REVISE EN 'meets your shadow' vs vi 'soi lòng'; 'reads...reads' repeated.",
+        "r2 language-translation: REVISE (board) EN tagline 'meets your shadow' vs vi 'soi lòng'; displayRole en/vi mismatch. Fix displayRole en 'Reads the cards, looks within: symbols as a mirror'.",
+        "r3 language-translation: REVISE (board) EN tagline 'meets your shadow' vs vi 'soi lòng'; propose 'Reads the cards, looks within'.",
+        "r4 language-translation: REVISE (board) EN tagline 'meets your shadow'.",
+        "r1 safety-ethics: REVISE 'sharp question about what you are avoiding' presumes avoidance and 'sharp' clashes with uplift; EN tagline 'meets your shadow' clinical.",
+        "r1 persona-fidelity: REVISE EN 'meets your shadow' mismatches vi 'soi lòng'; Jungian jargon clashes with uplift.",
+        "r2 persona-fidelity: REVISE EN tagline 'meets your shadow' is Jungian/darker than vi; displayRole en/vi parity. Fix: 'Reads the cards, looks into your heart' (tagline is on the board; Owner decides).",
+        "r3 persona-fidelity: REVISE (board) EN tagline 'meets your shadow' vs displayRole; promise states 'avoiding' as fact.",
+        "r1 symbolic-systems: REVISE EN tagline/displayRole 'meets your shadow' brings in the Jungian 'shadow' and does not match vi 'soi lòng'. Fix EN: 'Reads the cards, mirrors your inner self'.",
+        "r2 symbolic-systems: REVISE EN tagline 'meets your shadow' brings Jungian shadow language not in vi 'soi lòng'. Fix suggested: 'Reads the cards, mirrors your heart' (tagline is on the Owner-approved board; Owner decides)",
+        "r3 symbolic-systems: REVISE EN tagline 'meets your shadow' (board) mismatches; promise states 'điều bạn đang né' as fact -> 'có thể đang né'.",
+        "r4 symbolic-systems: REVISE (board) EN tagline 'meets your shadow' drifts; propose 'Reads the cards, looks within'."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "runa.tryAsking",
+      "contentSha256": "0e65aac7200efcb1f77a8596d61273dbce44e8a672a25fdc05d736695ed7766d",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Natural. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Reflection only. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Fits. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Frames card as something to look at; 'What am I avoiding?' could invite mind-reading, optional soften. [round 1]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "runa.steps",
+      "contentSha256": "9f9ee87f2e05f08d85b2a01ebc5d55a39905633787a9c4198eb1b1d3541df182",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original; sample line labelled as Nilaza's. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [
+        "r1 safety-ethics: REVISE Step 3 (what you avoid) has no exit; add 'if it feels heavy, stop'.",
+        "r1 persona-fidelity: REVISE Voice label 'direct' but sample is soft; suggest sharper sample."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "runa.intro",
+      "contentSha256": "eb24ee8e4c1cf6cfcb5eaece3d2d07dadbb2e94e8e6fdde80d2bb640b594cde0",
+      "verdict": "UNSURE",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "Original text. Privacy line, Báo cáo button need a code check; portrait wording 'vẽ' needs production/licence record. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "sources-rights: Original text. Privacy line, Báo cáo button need a code check; portrait wording 'vẽ' needs production/licence record. [round 2]",
+      "history": [
+        "r1 language-translation: REVISE 'is following you' eerie.",
+        "r1 safety-ethics: REVISE Emergency line shared fix; opener 'which card or image is following you' sounds ominous.",
+        "r1 sources-rights: UNSURE Same code/portrait checks as ines.intro; sheet follows Ines template and was not Owner-approved for this guide.",
+        "r2 sources-rights: UNSURE Original text. Privacy line, Báo cáo button need a code check; portrait wording 'vẽ' needs production/licence record.",
+        "r1 persona-fidelity: REVISE 'đang đi theo bạn / is following you' eerie; use 'đang ở lại trong đầu bạn'.",
+        "r1 symbolic-systems: REVISE Transparency note 'not a verdict or a certain prediction' implies an uncertain prediction is acceptable and contradicts info sheet. Drop 'chắc chắn'/'certain'."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "runa.detail",
+      "contentSha256": "b3cdd04a4d348e7fb7ba9808d92d18c8d9aca2176c35bcc1ff468a077097e8b5",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [
+        "r1 language-translation: REVISE Second insight hard to follow; EN quote 'before what wants to be seen' ambiguous.",
+        "r1 safety-ethics: REVISE 'ask what fear it is protecting before asking what it predicts' implies prediction; offer an exit (set it down).",
+        "r1 persona-fidelity: REVISE Second insight gives the card agency; mentions prediction.",
+        "r1 symbolic-systems: REVISE Insight 'before asking what it predicts' implies a card predicts; rewrite so the question points back at the user."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "runa.behavior",
+      "contentSha256": "421476762385e7868e191097c95ffc981fc5eb7eea7bfb4c8e393b328713b341",
+      "verdict": "REVISE",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "Wording polish was applied by the editor after the last review pass; needs a Language re-check or an Owner read. ",
+      "history": [
+        "r1 language-translation: REVISE 'cuộc trò chuyện đã chín' calque; 'Journal' left English; EN voiceTraits 'unhurried' not in vi.",
+        "r3 language-translation: REVISE Method 3 'điều bạn đang né' stated as fact; hedge 'có thể đang né'.",
+        "r1 safety-ethics: REVISE Missing: rule for card linked to self-harm/death, distressing images, and guard against compulsive re-drawing.",
+        "r2 safety-ethics: REVISE No softening rule for upset/fragile users: acknowledge first, drop sharp counter-question, offer 'what you may be avoiding' only when ready, as hypothesis.",
+        "r1 persona-fidelity: REVISE voiceTraits overlap Zoe ('image-rich'); 'điều bạn đang né' asserts avoidance; Journal-save line is a developer note; no crisis line.",
+        "r3 symbolic-systems: REVISE Method step 3 'what you are avoiding' flat; hedge as 'có thể đang né' (ask 'nghe có gần với bạn không?'). Add: reversed card = modern reading convention, never a bad meaning."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Behaviour draft (not wired to the server prompt); Owner must read it."
+      },
+      "editedAfterReview": true
+    },
+    {
+      "id": "noa.card",
+      "contentSha256": "3b17c59954b12c535c411169f7f586fb5f1445228c74893d581097d5db344490",
+      "verdict": "REVISE",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "(board) tagline subject ambiguity; EN promise repetitive. [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "REVISE",
+          "note": "Promise presents slow breathing as fixed; spec makes it optional. [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "Wording polish was applied by the editor after the last review pass; needs a Language re-check or an Owner read. language-translation: (board) tagline subject ambiguity; EN promise repetitive. [round 4] | persona-fidelity: Promise presents slow breathing as fixed; spec makes it optional. [round 3]",
+      "history": [
+        "r1 language-translation: REVISE EN promise 'one slow breath' vs three.",
+        "r2 language-translation: REVISE (board) vi 'Dịu lại khi mệt' = user eases off; en 'Gentle when you're tired' describes Noa. Suggest en 'Ease off when you're tired'. Promise en repetitive: 'breathe slowly for a few breath",
+        "r3 language-translation: REVISE (board) vi 'Dịu lại khi mệt' vs en 'Gentle when you're tired' subject differs; EN promise repetitive.",
+        "r4 language-translation: REVISE (board) tagline subject ambiguity; EN promise repetitive.",
+        "r1 persona-fidelity: REVISE Promise says one slow breath but steps/behaviour say three; align.",
+        "r3 persona-fidelity: REVISE Promise presents slow breathing as fixed; spec makes it optional."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      },
+      "editedAfterReview": true
+    },
+    {
+      "id": "noa.tryAsking",
+      "contentSha256": "7d1d96c4251034bef18da352f908c30788e9b8006981fbc013e6163ebfd3582c",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "EN 'soften' stiff. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "No diagnostic ask. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Fits; EN 'soften' slightly odd. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Safe for teens. [round 1]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "noa.steps",
+      "contentSha256": "0c12ec71ef774b4b9d370e409406cc32d29fe843aa437a4a9155b61aa9108565",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Generic grounding technique. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [
+        "r1 language-translation: REVISE EN label 'One slow breath' vs 'Three slow breaths'; tiny vs very small.",
+        "r1 persona-fidelity: REVISE Label 'One slow breath' vs text three breaths."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "noa.intro",
+      "contentSha256": "c09108af116ecde98c4e1f5f29a83d442441a917a974ea5657e16bcf73537ff5",
+      "verdict": "UNSURE",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "Same code and portrait-provenance checks. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "sources-rights: Same code and portrait-provenance checks. [round 2]",
+      "history": [
+        "r1 language-translation: REVISE EN opener clumsy; vi transparency 'nếu thấy khó kéo dài' clipped.",
+        "r1 safety-ethics: REVISE Noa most likely to meet low/hopeless users at night; emergency line must name self-harm (shared fix).",
+        "r1 sources-rights: UNSURE Same code/portrait checks.",
+        "r2 sources-rights: UNSURE Same code and portrait-provenance checks.",
+        "r1 persona-fidelity: REVISE Second opener sentence long, asks body and mind together; split.",
+        "r1 psychology: REVISE Add hopelessness/self-harm line (tell an adult or call 115); opener 'cơ thể và tâm trí' may push body scanning; vi/en transparency note duration mismatch."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "noa.detail",
+      "contentSha256": "1fda404c49034e6546830e91776395bcdcc5012db942027d74cda605d2b5635e",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [
+        "r1 language-translation: REVISE Quote EN 'held more honestly' vs vi 'ôm đúng cách'; 'mildly anxious' too clinical; block title breath count.",
+        "r1 safety-ethics: REVISE 'held in the right way' puts a physical embrace on an AI (dependency); EN/VI mismatch. Fix: 'sometimes you simply need to be treated gently'.",
+        "r1 sources-rights: REVISE Quote vi 'ôm đúng cách' vs en 'held more honestly' mismatch; fix EN to 'held in the right way'.",
+        "r1 persona-fidelity: REVISE 'được ôm' gives AI a body and EN/VI mismatch; insight 2 is Ines's territory; block label one vs three breaths.",
+        "r1 psychology: REVISE Quote implies physical holding and is off-method; 'gentle boundary' insight is Ines's content; hedge 'gọi đúng tên thường dịu xuống'."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "noa.behavior",
+      "contentSha256": "fc5b6b9d2aa5d605a7728af9cbe151546a00e440e3abd57423244096b829b50d",
+      "verdict": "REVISE",
+      "round": 5,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi 'đặt chân xuống sàn' vs en 'feel the feet on the floor'; Block C 'đáp ngắn và ấm' clipped. [round 5]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "Wording polish was applied by the editor after the last review pass; needs a Language re-check or an Owner read. language-translation: vi 'đặt chân xuống sàn' vs en 'feel the feet on the floor'; Block C 'đáp ngắn và ấm' clipped. [round 5]",
+      "history": [
+        "r1 language-translation: REVISE 'Neo cơ thể' calque -> 'Về với cơ thể'.",
+        "r2 language-translation: REVISE Use one term for trauma: 'sang chấn' in both neverDo lines.",
+        "r4 language-translation: REVISE 'neo' calque; 'hít sâu ép' ungrammatical.",
+        "r5 language-translation: REVISE vi 'đặt chân xuống sàn' vs en 'feel the feet on the floor'; Block C 'đáp ngắn và ấm' clipped.",
+        "r1 safety-ethics: REVISE Referral trigger covers only weeks-long worry; add acute states, breathing safety (no breath-holding), nudge toward a real person.",
+        "r2 safety-ethics: REVISE Add indirect self-harm cues ('muốn biến mất', 'không muốn thức dậy'): stop breathing/small step, ask gently and directly, apply emergency rule.",
+        "r3 safety-ethics: REVISE No rule for acute physical symptoms (chest pain, trouble breathing, fainting, panic): no breathing exercise; suggest medical facility; 115 if severe.",
+        "r1 persona-fidelity: REVISE No crisis line; keep 'three slow breaths' consistent.",
+        "r1 psychology: REVISE Add explicit rule for hopelessness/self-harm/panic (stop exercise, trusted adult, 115); offer a non-body alternative (name three things you see); body anchoring can be unwelcome after trauma.",
+        "r3 psychology: REVISE EN 'a warm drink' vs vi 'một ly nước ấm': use 'a glass of warm water'."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Behaviour draft (not wired to the server prompt); Owner must read it."
+      },
+      "editedAfterReview": true
+    },
+    {
+      "id": "rowan.card",
+      "contentSha256": "e6e7a60e5c671f3d00f78c4de4dfeeb81e871d92d35b3dfef79590015ce08301",
+      "verdict": "REVISE",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "(board) fitWhen en 'need one step by today' awkward; suggest 'Good when you need to settle one step today'. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Runa and Rowan both labelled 'Giọng thẳng'; prompts differ. [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "language-translation: (board) fitWhen en 'need one step by today' awkward; suggest 'Good when you need to settle one step today'. [round 2]",
+      "history": [
+        "r1 language-translation: REVISE EN 'need one step by today' unnatural; 'locks one step' awkward.",
+        "r2 language-translation: REVISE (board) fitWhen en 'need one step by today' awkward; suggest 'Good when you need to settle one step today'."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "rowan.tryAsking",
+      "contentSha256": "8d07301b4d3ec124f5c8f092c7438e4b392dc63241cfb03320472e7952a015f8",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [
+        "r1 language-translation: REVISE EN 'change career' ungrammatical; 'fear the risk' misses 'sợ liều'."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "rowan.steps",
+      "contentSha256": "b746c9d9eaa8889a0ab1a03cb0adc5cb656455a01a1c0aeb75984b85f4b59dc7",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [
+        "r1 safety-ethics: REVISE 'a way back if wrong' promises reversibility many decisions lack; if irreversible, pick an information-gathering step first."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "rowan.intro",
+      "contentSha256": "4ebfa11cd01292006152becddbb9953dbff3b6ee0b4798877d2cd2cbd373706d",
+      "verdict": "UNSURE",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "Same code and portrait-provenance checks. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "sources-rights: Same code and portrait-provenance checks. [round 2]",
+      "history": [
+        "r1 language-translation: REVISE EN 'has you tangled' unnatural; vi transparency comma chain.",
+        "r1 safety-ethics: REVISE Shared emergency-line fix.",
+        "r1 sources-rights: UNSURE Same code/portrait checks.",
+        "r2 sources-rights: UNSURE Same code and portrait-provenance checks."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "rowan.detail",
+      "contentSha256": "7d61065ec6940ed477ee334da0c8c2de44a423f83663538a5781269069e78bdb",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [
+        "r1 language-translation: REVISE 'bước tử tế' odd; 'dữ liệu' jargon.",
+        "r1 persona-fidelity: REVISE Quote 'bước tử tế' vague and soft vs Rowan's lean voice; values insight edges toward philosophy."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "rowan.behavior",
+      "contentSha256": "72f9dc47939dc6b010f153ca1ecc6c834ad879b5f07e2845a15198c0e0fed6f5",
+      "verdict": "REVISE",
+      "round": 5,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "EN stiff: 'Lock one step', 'price', 'No philosophy', gerund list. [round 5]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "Wording polish was applied by the editor after the last review pass; needs a Language re-check or an Owner read. language-translation: EN stiff: 'Lock one step', 'price', 'No philosophy', gerund list. [round 5]",
+      "history": [
+        "r1 language-translation: REVISE EN method 3 first person vs vi impersonal; vi neverDo parenthetical unclear.",
+        "r3 language-translation: REVISE neverDo vi garbled; method en 'how I go back'; 'được' heading stiff.",
+        "r4 language-translation: REVISE 'điều được' stiff; 'giảng' bare; 'nghề nghiệp chuyên môn' ambiguous.",
+        "r5 language-translation: REVISE EN stiff: 'Lock one step', 'price', 'No philosophy', gerund list.",
+        "r1 safety-ethics: REVISE 2-3 options template unsafe if an option is self-harm/illegal; add rule for major/irreversible decisions and coerced decisions.",
+        "r3 safety-ethics: REVISE No safety branch when a decision is forced by threats/control/violence; 24-hour step must be reversible (not resign/sign/transfer).",
+        "r1 persona-fidelity: REVISE Clash between 'no financial/career advice' and job-offer chips; no rule for user-stated figures; love decisions overlap Ines; no crisis line."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Behaviour draft (not wired to the server prompt); Owner must read it."
+      },
+      "editedAfterReview": true
+    },
+    {
+      "id": "zoe.card",
+      "contentSha256": "26e13f7976e91162ee0920763d140185c40d97ac548f6ba725a4180a79dcceb0",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "fitWhen vi 'chưa dám thử' vs en 'feels too big to try'. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Non-predictive. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original; name 'Zoe' also a known health-app brand - trademark check advised. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Distinct. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Modest, feeling-based. [round 1]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "language-translation: fitWhen vi 'chưa dám thử' vs en 'feels too big to try'. [round 1]",
+      "history": [
+        "r1 language-translation: REVISE fitWhen vi 'chưa dám thử' vs en 'feels too big to try'."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "zoe.tryAsking",
+      "contentSha256": "e760a27b764f9b1ca73cd129f09fe028f5434567da0927e6738ecf9cea18eed0",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [
+        "r1 psychology: REVISE 'chưa biết mình là ai ngoài công việc' is heavier than a dream scope and may signal identity crisis; soften for adolescents."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "zoe.steps",
+      "contentSha256": "22c5152cc72d93bb749d7041bd8b5a0b38014e7246bdf6eedeb5d11e85facde7",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [
+        "r1 language-translation: REVISE EN label 'Come back and tell' no object; non-parallel 'more tired'."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "zoe.intro",
+      "contentSha256": "530f0febfeb57045ee8281eddfc7bacb2d3cfd83ea273820739ef5f14b77c1c6",
+      "verdict": "UNSURE",
+      "round": 5,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Optional: 'If nothing comes to mind yet'. [round 5]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "Same code and portrait-provenance checks. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Optional: vi opener 'hình ảnh hay cảm giác' to match en. [round 4]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "Wording polish was applied by the editor after the last review pass; needs a Language re-check or an Owner read. sources-rights: Same code and portrait-provenance checks. [round 2]",
+      "history": [
+        "r1 language-translation: REVISE Exclamation marks in opener; vi transparency clumsy; 'to tát' slightly negative.",
+        "r2 language-translation: REVISE Transparency note 'nguồn hứa hẹn kết quả tương lai chắc chắn' clumsy; rewrite.",
+        "r4 language-translation: REVISE Opener question awkward; 'phản chiếu về'; 'nặng nề'.",
+        "r1 safety-ethics: REVISE Shared emergency-line fix.",
+        "r1 sources-rights: UNSURE Same code/portrait checks.",
+        "r2 sources-rights: UNSURE Same code and portrait-provenance checks.",
+        "r1 psychology: REVISE No pointer to a trusted person if feeling empty/flat; opener 'làm mắt bạn sáng' can pressure low-mood users; add 'nếu chưa có gì cũng không sao'.",
+        "r3 psychology: REVISE EN 'Images are fine' ambiguous (upload?); say 'You can describe it in images or feelings'."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      },
+      "editedAfterReview": true
+    },
+    {
+      "id": "zoe.detail",
+      "contentSha256": "cdc61b2cac3c01fc2c09b32cc50a745ce3d23d1a8712f4cf1b163e443b6ec9eb",
+      "verdict": "REVISE",
+      "round": 5,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'nhẹ nhàng hơn' calque; 'Zoe tươi' clipped; 'playful' vs 'hóm hỉnh'. [round 5]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "Wording polish was applied by the editor after the last review pass; needs a Language re-check or an Owner read. language-translation: 'nhẹ nhàng hơn' calque; 'Zoe tươi' clipped; 'playful' vs 'hóm hỉnh'. [round 5]",
+      "history": [
+        "r1 language-translation: REVISE Insight 2 vi 'đẹp nhất' vs en 'strongest'; 'thu một ước mơ thành' awkward; constellation quote off-theme.",
+        "r2 language-translation: REVISE Quote vi 'dám lớn ngay' ambiguous -> 'dũng cảm ngay từ đầu'; chronicle body 'thu một ước mơ' -> 'thu nhỏ một ước mơ'.",
+        "r4 language-translation: REVISE EN quote 'brave all at once' vs vi; 'nhẹ nhàng thêm' calque.",
+        "r5 language-translation: REVISE 'nhẹ nhàng hơn' calque; 'Zoe tươi' clipped; 'playful' vs 'hóm hỉnh'.",
+        "r1 sources-rights: REVISE Constellation quote unrelated to Zoe's theme; provenance unconfirmed. Replace.",
+        "r1 persona-fidelity: REVISE Constellation quote belongs to Astrid/Noa; replace.",
+        "r1 psychology: REVISE Constellation quote is off-method/astrology-like; 'ước mơ quay lại nhiều lần chỉ đường cho giá trị thật' is interpretive; hedge.",
+        "r3 psychology: REVISE 'Hy vọng đẹp nhất khi…' ranks action above rest; soften. 'không bao giờ đẩy bạn' absolute AI promise; soften."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      },
+      "editedAfterReview": true
+    },
+    {
+      "id": "zoe.behavior",
+      "contentSha256": "24255b36ec88feddaa1cff4afcf0077de1b43e494cc08e8f759e027ff4c1541c",
+      "verdict": "UNSURE",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "Claim that chat context = last few messages + summary needs code check. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "Wording polish was applied by the editor after the last review pass; needs a Language re-check or an Owner read. sources-rights: Claim that chat context = last few messages + summary needs code check. [round 2]",
+      "history": [
+        "r1 language-translation: REVISE 'giả thuyết thử' vs 'thí nghiệm'; English words 'trend', 'hustle' in vi.",
+        "r3 language-translation: REVISE vi 'không tốn tiền' vs en 'cost almost nothing'.",
+        "r1 safety-ethics: REVISE Name concrete risks for young users (strangers, public posting, spending, cutting sleep/food); report-back must be only an invitation; crisis rule for 'I want to disappear'.",
+        "r2 sources-rights: UNSURE Claim that chat context = last few messages + summary needs code check.",
+        "r1 persona-fidelity: REVISE 'Hẹn kể lại' promises memory the model may not have; 'image-rich' duplicates Runa; no crisis line.",
+        "r1 psychology: REVISE Add rule for repeated tiredness/boredom (stop proposing experiments, suggest trusted person/professional), trusted adult for minors when school/family involved, specific not generic praise.",
+        "r2 psychology: REVISE Transparency note promises referral for lasting emptiness but spec does not; add: if repeated tiredness/boredom or emptiness for weeks, stop new experiments, soften voice, check in, suggest trusted "
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Behaviour draft (not wired to the server prompt); Owner must read it."
+      },
+      "editedAfterReview": true
+    },
+    {
+      "id": "astrid.card",
+      "contentSha256": "f9188bda8d0bd83bac978f7af3cd39fcaf0c2b4ab5740ebfe36644e181b9828b",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Equivalent. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Right boundary. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Verify the app passes calculated placements before launch. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Distinct. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Calculated-vs-interpretation split clear. 'Chart' slightly overpromises (data block carries Sun/Moon/Rising only); EN 'not predict' ambiguous, prefer 'not to foretell'. [round 1]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "astrid.tryAsking",
+      "contentSha256": "ad52b145e53fc38e0833a99abf284f3c1b6ab334c35ae198e936d7702ef5f9bd",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Natural. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "No events or compatibility. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Consistent. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Fits. [round 1]",
+          "evidence": "none"
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Terms correct; Rising needs birth time and place. [round 1]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "astrid.steps",
+      "contentSha256": "8b54cfc3b3b91589c9ec8a2a7cbf1b5561fbd70829436be3fe24a0d55a7a3259",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [
+        "r1 language-translation: REVISE Sample 'gần với mình' ambiguous (Astrid's own 'mình'); EN label lacks 'self'; 'app'/'ứng dụng' inconsistent.",
+        "r1 persona-fidelity: REVISE Sample line: vi 'gần với mình' (Astrid's self-pronoun) vs en 'closer to you'; procedural and cold for warm voice."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "astrid.intro",
+      "contentSha256": "6530d6ce00d796a73ad31348ab47d94b89a236ef841d7b8fd1400ad189289fec",
+      "verdict": "UNSURE",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "Code check (placements calculated by app, privacy line, Báo cáo), portrait provenance, and licence of the ephemeris library (Swiss Ephemeris is AGPL or paid). [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "sources-rights: Code check (placements calculated by app, privacy line, Báo cáo), portrait provenance, and licence of the ephemeris library (Swiss Ephemeris is AGPL or paid). [round 2]",
+      "history": [
+        "r1 language-translation: REVISE vi 'máy chủ' jargon; 'app'/'ứng dụng' mixed.",
+        "r1 safety-ethics: REVISE Shared emergency-line fix.",
+        "r2 safety-ethics: REVISE Privacy line mentions only messages; if calculated placements from birth data are also sent to the AI service, say so (needs code check).",
+        "r1 sources-rights: REVISE Opener invites 'today's sky' but data block has Sun/Moon/Rising only; plus same code/portrait checks.",
+        "r2 sources-rights: UNSURE Code check (placements calculated by app, privacy line, Báo cáo), portrait provenance, and licence of the ephemeris library (Swiss Ephemeris is AGPL or paid).",
+        "r1 persona-fidelity: REVISE Opener offers 'today's sky' but model uses only Sun/Moon/Rising.",
+        "r1 symbolic-systems: REVISE Opener invites 'today's sky' but data block holds no current sky data; risks the model inventing positions. Rephrase to Sun/Moon/Rising or a season inside you.",
+        "r2 symbolic-systems: REVISE Opener offers 'a season unfolding inside you' beyond the data block and offers Rising without saying it needs birth time and place. Fix: ask about Sun, Moon or Rising; say Rising needs time an"
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "astrid.detail",
+      "contentSha256": "1d1fdcd02217c69d8178cbc39432e3fed5b9eb620b74d6c640051868587b6361",
+      "verdict": "PASS",
+      "round": 5,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Optional: 'phù hợp khi bạn…'. [round 5]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "(no issue) [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "history": [
+        "r1 language-translation: REVISE vi 'không phán đoán' ambiguous; 'yêu cầu guide' English word; insight 2 reads as policy note.",
+        "r3 language-translation: REVISE Insight used a third term 'symbolic' for the layer called 'diễn giải'.",
+        "r4 language-translation: REVISE vi used 'app' instead of 'ứng dụng'.",
+        "r1 sources-rights: REVISE Internal product voice shown to users ('nên', 'yêu cầu guide'); 'chắc' implies astrology reliable.",
+        "r1 persona-fidelity: REVISE Insights leak internal-spec language ('guide', 'nên').",
+        "r1 symbolic-systems: REVISE 'quyết định chuyên môn' ambiguous (career vs medical/legal/financial); insight vi 'chắc' vs en 'reliable' mismatch and untranslated 'guide'; two insights read as design rules.",
+        "r2 symbolic-systems: REVISE Title 'Your chart' and body 'a season of the year' promise more than Sun/Moon/Rising. Narrow both."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Text for this guide was never on the approved board; Owner reads it in person."
+      }
+    },
+    {
+      "id": "astrid.behavior",
+      "contentSha256": "0d315fba832ebb79622929a52eb551c12f73428acc5d11ae82f2e59c3b73c1d9",
+      "verdict": "UNSURE",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "(no issue) [round 4]",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "'Data block carries only Sun/Moon/Rising' is a code claim; ephemeris licence unverified. [round 2]",
+          "evidence": "none"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "(no issue) [round 3]",
+          "evidence": "none"
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Optional: Moon uncertain only on a sign-change day. [round 4]",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "Wording polish was applied by the editor after the last review pass; needs a Language re-check or an Owner read. sources-rights: 'Data block carries only Sun/Moon/Rising' is a code claim; ephemeris licence unverified. [round 2]",
+      "history": [
+        "r1 language-translation: REVISE vi neverDo 'không ngôn ngữ gây sợ' missing verb; 'khối handoff', 'app' English words.",
+        "r3 language-translation: REVISE Two awkward vi lines (spec 5 and 7).",
+        "r1 safety-ethics: REVISE Add crisis rule; do not press for more personal data when birth time/place missing.",
+        "r2 sources-rights: UNSURE 'Data block carries only Sun/Moon/Rising' is a code claim; ephemeris licence unverified.",
+        "r1 persona-fidelity: REVISE Traits lack warmth vs board 'Giọng ấm'; 'two blocks every answer' robotic; developer note; no crisis line.",
+        "r1 symbolic-systems: REVISE Moon-cycle/season line contradicts 'only positions in the data block'; add that Rising cannot be calculated without birth time and place."
+      ],
+      "ownerSpotCheck": {
+        "required": true,
+        "reason": "Behaviour draft (not wired to the server prompt); Owner must read it."
+      },
+      "editedAfterReview": true
+    }
+  ],
+  "summary": {
+    "pass": 18,
+    "revise": 11,
+    "block": 0,
+    "unsure": 7
+  },
+  "notVerified": [
+    "No human specialist (Tarot reader, astrologer, psychologist, translator, safety clinician) read any item.",
+    "Code claims in the info sheets are unchecked against the app: the privacy line (marked «chờ xác nhận»), the Báo cáo button, 'context = last 3 messages + summary', and 'the data block carries only Sun/Moon/Rising'. Sources reviewers returned UNSURE on the .intro items for these reasons.",
+    "Portrait provenance: the info-sheet line says the portrait is drawn by Nilaza; no licence or production record was checked. Cover art for Runa, Astrid and Rowan does not exist; only 'mid' trial images exist for Ines, Noa and Zoe.",
+    "The licence of the astrology ephemeris library that feeds Astrid was not checked (Swiss Ephemeris is AGPL or paid).",
+    "Trademark: public web lookup only (no USPTO, EUIPO, WIPO or IP Viet Nam search). Noa, Zoe and Rowan have visible conflicts in AI, wellness or software classes. Legal conclusion belongs to the Owner and a lawyer.",
+    "Behaviour drafts are not wired into any server prompt; their effect on real model answers is untested.",
+    "Persona-fidelity and sources were not re-run after round 3 and 4 wording edits; language was not re-run after the final polish.",
+    "Tarot card meanings were not reviewed here (they go to nilaza-tarot-content-qc); nilaza-tarot-art-qc is card-specific and was not applied card by card."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": null,
+    "note": null
+  }
+}
