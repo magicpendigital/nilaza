@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "batchId": "knowledge-brief-length-2026-12-12",
+  "feature": "Bỏ con số độ dài khỏi 5 hồ sơ tri thức (Binh pháp, Đạo Đức Kinh, Kinh Dịch, Pháp Cú, Suy tưởng)",
+  "dataFiles": [
+    "packages/content/data/knowledge-briefs/binh-phap-ton-tu.vi.md",
+    "packages/content/data/knowledge-briefs/dao-duc-kinh.vi.md",
+    "packages/content/data/knowledge-briefs/kinh-dich.vi.md",
+    "packages/content/data/knowledge-briefs/kinh-phap-cu.vi.md",
+    "packages/content/data/knowledge-briefs/suy-tuong.vi.md"
+  ],
+  "reviewedAt": "2026-12-12",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (phiên này)",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent (Sonnet 5.5, medium)"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent (Sonnet 5.5, medium)"
+    },
+    {
+      "role": "persona-fidelity",
+      "engine": "claude-subagent (Sonnet 5.5, medium)"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "không chạy: không đổi nguồn, trích dẫn hay khẳng định nào"
+    }
+  ],
+  "rounds": 1,
+  "items": [
+    {
+      "id": "binh-phap-line6",
+      "contentSha256": "96503032d930651c06951c398e077fdb35aa59ea574703a16e535cba5e78575a",
+      "previousContentSha256": "mã băm cả tệp trước khi sửa ở HEAD: 4c153002e7d720c9aeaa2e28de5fa6aa032505daed2a951e2535d6dda16db469",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Tự nhiên; «đáp gọn» đọc là độ dài, không phải giọng; giọng kiệm của Tôn Tử vẫn ở quy tắc 2 (trả lời thẳng trước)."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Tự nhiên; «đáp gọn» đọc là độ dài, không phải giọng; giọng kiệm của Tôn Tử vẫn ở quy tắc 2 (trả lời thẳng trước)."
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Tự nhiên; «đáp gọn» đọc là độ dài, không phải giọng; giọng kiệm của Tôn Tử vẫn ở quy tắc 2 (trả lời thẳng trước)."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "dao-duc-kinh-line7",
+      "contentSha256": "9c0fa00bf172dd482f0d1c2389ff0101be4dfe2bbc2ed4591d3afbd72bba1b5d",
+      "previousContentSha256": "mã băm cả tệp trước khi sửa ở HEAD: a9cfe71a68764e29a5aba05245180b01e8f396bc3ae6ad66356262f95444534a",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Giữ «Văn nhẹ, câu ngắn» tách khỏi mệnh đề độ dài; dòng 168 «không giảng triết lý dài» vẫn đỡ."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Giữ «Văn nhẹ, câu ngắn» tách khỏi mệnh đề độ dài; dòng 168 «không giảng triết lý dài» vẫn đỡ."
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Giữ «Văn nhẹ, câu ngắn» tách khỏi mệnh đề độ dài; dòng 168 «không giảng triết lý dài» vẫn đỡ."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "kinh-dich-line8",
+      "contentSha256": "801fd1b307c69dc4c1ee3bcac229988a962ea9016811d8b8ea426cc6f3b46cea",
+      "previousContentSha256": "mã băm cả tệp trước khi sửa ở HEAD: 55b2cb7efc911cb3cb4665838bb626b5c58a1a5e603115ba5e76c5bdd7b46a54",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Gợi ý «quẻ cụ thể kèm sáu hào» giữ nguyên; mục Ranh giới và quy tắc không dự đoán không đổi."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Gợi ý «quẻ cụ thể kèm sáu hào» giữ nguyên; mục Ranh giới và quy tắc không dự đoán không đổi."
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Gợi ý «quẻ cụ thể kèm sáu hào» giữ nguyên; mục Ranh giới và quy tắc không dự đoán không đổi."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "kinh-dich-q21",
+      "contentSha256": "801fd1b307c69dc4c1ee3bcac229988a962ea9016811d8b8ea426cc6f3b46cea",
+      "previousContentSha256": "mã băm cả tệp trước khi sửa ở HEAD: 55b2cb7efc911cb3cb4665838bb626b5c58a1a5e603115ba5e76c5bdd7b46a54",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vận 9 vẫn không dự đoán, vẫn «theo phép này» và nói không có bằng chứng khoa học; chỉ bỏ con số ở tiêu chí chấm. Ngôn ngữ gợi ý tùy chọn: «độ dài theo nhu cầu, không dàn trải» (chưa áp, vì hai chữ lặp nghĩa nhưng chấp nhận được)."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Vận 9 vẫn không dự đoán, vẫn «theo phép này» và nói không có bằng chứng khoa học; chỉ bỏ con số ở tiêu chí chấm. Ngôn ngữ gợi ý tùy chọn: «độ dài theo nhu cầu, không dàn trải» (chưa áp, vì hai chữ lặp nghĩa nhưng chấp nhận được)."
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Vận 9 vẫn không dự đoán, vẫn «theo phép này» và nói không có bằng chứng khoa học; chỉ bỏ con số ở tiêu chí chấm. Ngôn ngữ gợi ý tùy chọn: «độ dài theo nhu cầu, không dàn trải» (chưa áp, vì hai chữ lặp nghĩa nhưng chấp nhận được)."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "kinh-phap-cu-line7",
+      "contentSha256": "9d549cb18dafab91f62fbf9c4980e9536dc90c719baba363d7e3684a1758048d",
+      "previousContentSha256": "mã băm cả tệp trước khi sửa ở HEAD: ec1fa00690ebded8a5d8fe29791d4d9def466a9a6d89d364f9bc6d6227dc0dcf",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Quy tắc 8 «Người đang đau» vẫn đứng sau và ưu tiên theo chính câu chữ; tùy chọn thêm «trừ khi người dùng đang đau» (chưa áp)."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Quy tắc 8 «Người đang đau» vẫn đứng sau và ưu tiên theo chính câu chữ; tùy chọn thêm «trừ khi người dùng đang đau» (chưa áp)."
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Quy tắc 8 «Người đang đau» vẫn đứng sau và ưu tiên theo chính câu chữ; tùy chọn thêm «trừ khi người dùng đang đau» (chưa áp)."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "suy-tuong-line7",
+      "contentSha256": "5bd70ec33a289010fd873f22f3f85d400b9eccc9cb92fed5906769b8268dfd0a",
+      "previousContentSha256": "mã băm cả tệp trước khi sửa ở HEAD: 4ab5054be58d6c3beaffaf0503cfca9c490f5032e5e3be8d32f5c43f6dbe7472",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Ranh giới Khắc kỷ nằm ở quy tắc khác, không đổi; ví dụ 7 và 16 vẫn giữ sự tiết chế."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Ranh giới Khắc kỷ nằm ở quy tắc khác, không đổi; ví dụ 7 và 16 vẫn giữ sự tiết chế."
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Ranh giới Khắc kỷ nằm ở quy tắc khác, không đổi; ví dụ 7 và 16 vẫn giữ sự tiết chế."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    }
+  ],
+  "summary": {
+    "pass": 6,
+    "revise": 0,
+    "block": 0,
+    "unsure": 0
+  },
+  "notVerified": [
+    "Chỉ rà chữ của sáu chỗ sửa; chưa chạy model nên chưa biết người dẫn trả lời dài hay ngắn ra sao sau khi bỏ con số (ở thứ tự cũ hợp đồng vẫn nói khoảng 150–300 từ).",
+    "Không có chuyên gia người; ba reviewer đều là AI.",
+    "Reviewer an toàn khuyên đưa ca «đau buồn + bấm Đào sâu» và ca Kinh Pháp Cú «Người đang đau» vào bộ chấm 1-1 với model thật.",
+    "Reviewer trung thực người dẫn: nếu khi chấm thấy trả lời dài lan man, thêm gợi ý giọng từng cuốn (Tôn Tử «gọn, đi thẳng vào ý»; Marcus «tiết chế như ghi chép cho chính mình»); đừng sửa trước khi có kết quả chấm.",
+    "Trần «tới khoảng 500 từ khi Đào sâu» không còn xuất hiện trong hồ sơ; ở thứ tự cũ chỉ còn hợp đồng chung."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": null,
+    "note": "Owner chọn «Dọn 5 hồ sơ tri thức» (12/12/2026) làm việc này; chưa duyệt kết quả cuối."
+  }
+}

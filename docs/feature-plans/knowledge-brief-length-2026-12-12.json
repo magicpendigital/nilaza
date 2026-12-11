@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "taskId": "knowledge-brief-length-2026-12-12",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Content lane + Backend/AI: bỏ con số độ dài khỏi 5 hồ sơ tri thức (Binh pháp, Đạo Đức Kinh, Kinh Dịch, Pháp Cú, Suy tưởng); thứ tự cũ đổi đúng 5 dòng; chưa deploy.",
+  "goal": "Hết dòng «Độ dài ... 150–300 từ» trong năm hồ sơ tri thức để lớp Vai theo ngữ cảnh (độ dài theo nhu cầu, không số) là nơi duy nhất nói về độ dài ở thứ tự B2, mà vẫn giữ gợi ý riêng của từng cuốn (đi sâu khi bấm «Đào sâu», đáp gọn với câu sự kiện).",
+  "successCriteria": [
+    "Năm tệp hồ sơ không còn con số độ dài trong phần gửi cho model (mục 2–9); mỗi tệp chỉ đổi đúng một dòng «Độ dài» (Kinh Dịch thêm một dòng ở mục 10, câu thử số 21, không gửi cho model).",
+    "knowledge-briefs.generated.ts sinh lại bằng npm run knowledge:briefs:generate và `knowledge:briefs:check` qua.",
+    "Hai bộ mã băm vàng (cũ và B2) chỉ đổi ở các khóa kiểu tri thức của đúng 5 người dẫn; mọi khóa khác giữ nguyên.",
+    "Bộ chấm tĩnh: danh sách hồ sơ còn con số độ dài thành rỗng (ratchet siết chặt).",
+    "Ba reviewer độc lập (ngôn ngữ, an toàn, trung thực người dẫn) rà các dòng đã sửa; bản ghi docs/content-reviews/knowledge-brief-length-2026-12-12.json.",
+    "Toàn bộ Deno, admin:check, validate:backend, supabase:check, preflight qua."
+  ],
+  "writeScope": [
+    "packages/content/data/knowledge-briefs/binh-phap-ton-tu.vi.md",
+    "packages/content/data/knowledge-briefs/dao-duc-kinh.vi.md",
+    "packages/content/data/knowledge-briefs/kinh-dich.vi.md",
+    "packages/content/data/knowledge-briefs/kinh-phap-cu.vi.md",
+    "packages/content/data/knowledge-briefs/suy-tuong.vi.md",
+    "supabase/functions/_shared/knowledge-briefs.generated.ts",
+    "supabase/functions/_shared/persona-prompt-golden.json",
+    "supabase/functions/_shared/persona-prompt-golden-b2.json",
+    "supabase/functions/_shared/persona-prompt-static-eval_test.ts",
+    "docs/content-reviews/knowledge-brief-length-2026-12-12.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "ai-persona-chat và mọi Edge Function (không deploy)",
+    "supabase/functions/_shared/persona-prompt-assembler.ts (hợp đồng kiểu tri thức \"150 đến 300 từ\" ở thứ tự cũ giữ nguyên)",
+    "Cơ sở dữ liệu, SQL, biến môi trường, PERSONA_PROMPT_B2_PERCENT",
+    "Giao diện app và Admin",
+    "index.json của hồ sơ tri thức (không đổi trạng thái hay phiên bản khai báo; mã băm tự gắn vào phiên bản)"
+  ],
+  "impact": {
+    "entryPoint": "Không có màn hình hay lối vào mới.",
+    "dataWrite": "Không ghi dữ liệu mới; chỉ sửa chữ trong năm hồ sơ tri thức và mô-đun sinh ra từ chúng.",
+    "backendContract": "Chỉ chữ trong năm hồ sơ tri thức. Ở thứ tự cũ, hợp đồng kiểu tri thức vẫn nói «khoảng 150 đến 300 từ» nên độ dài mặc định không đổi, chỉ mất câu lặp «tới khoảng 500 từ khi Đào sâu / dưới 100 từ với câu sự kiện». Ở thứ tự B2 (tắt) đoạn «Độ dài theo nhu cầu» là nguồn duy nhất. Mã sinh ra đổi nên chỉ có hiệu lực ở môi trường thật sau khi deploy ai-persona-chat (cần Owner duyệt riêng kèm mã băm).",
+    "adminVisibility": "Không đổi; Admin không chỉnh dòng này.",
+    "privacySafety": "Không dữ liệu người dùng; không đổi quy tắc an toàn hay nguồn trích dẫn trong hồ sơ.",
+    "observability": "Phiên bản hồ sơ trong truy vết đổi theo mã băm mới (version + 8 ký tự đầu).",
+    "rollback": "Revert PR; mô-đun sinh ra và mã băm vàng trở về bản cũ; chưa deploy nên chưa ảnh hưởng người dùng.",
+    "surfacesUntouched": "Hội đồng, mobile, Admin giao diện, SQL, ai-persona-chat, bộ ghép."
+  },
+  "canonicalContracts": [
+    "supabase/functions/_shared/persona-prompt-assembler.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "packages/content/data/knowledge-briefs/binh-phap-ton-tu.vi.md",
+      "sha256": "96503032d930651c06951c398e077fdb35aa59ea574703a16e535cba5e78575a",
+      "reason": "Hồ sơ tri thức, mã băm lúc lập hồ sơ (trước khi sửa)."
+    },
+    {
+      "path": "packages/content/data/knowledge-briefs/dao-duc-kinh.vi.md",
+      "sha256": "9c0fa00bf172dd482f0d1c2389ff0101be4dfe2bbc2ed4591d3afbd72bba1b5d",
+      "reason": "Hồ sơ tri thức, mã băm lúc lập hồ sơ (trước khi sửa)."
+    },
+    {
+      "path": "packages/content/data/knowledge-briefs/kinh-dich.vi.md",
+      "sha256": "801fd1b307c69dc4c1ee3bcac229988a962ea9016811d8b8ea426cc6f3b46cea",
+      "reason": "Hồ sơ tri thức, mã băm lúc lập hồ sơ (trước khi sửa)."
+    },
+    {
+      "path": "packages/content/data/knowledge-briefs/kinh-phap-cu.vi.md",
+      "sha256": "9d549cb18dafab91f62fbf9c4980e9536dc90c719baba363d7e3684a1758048d",
+      "reason": "Hồ sơ tri thức, mã băm lúc lập hồ sơ (trước khi sửa)."
+    },
+    {
+      "path": "packages/content/data/knowledge-briefs/suy-tuong.vi.md",
+      "sha256": "5bd70ec33a289010fd873f22f3f85d400b9eccc9cb92fed5906769b8268dfd0a",
+      "reason": "Hồ sơ tri thức, mã băm lúc lập hồ sơ (trước khi sửa)."
+    },
+    {
+      "path": "supabase/functions/_shared/knowledge-briefs.generated.ts",
+      "sha256": "2b45f2038eca82ec49209df79808aa48a5438299b9b52319ace2be0134433070",
+      "reason": "Mô-đun sinh từ hồ sơ."
+    },
+    {
+      "path": "supabase/functions/_shared/persona-prompt-golden.json",
+      "sha256": "96a4d1327ee32275bbda22e1b9b8ae7b0f04aa5a54a005e7f6d66c03aeb7a064",
+      "reason": "Mã băm vàng thứ tự cũ."
+    },
+    {
+      "path": "supabase/functions/_shared/persona-prompt-golden-b2.json",
+      "sha256": "b476e1710e74fb3535d6e192b27f4c5782fc49356d67f98ca383d52d97d03557",
+      "reason": "Mã băm vàng thứ tự B2."
+    },
+    {
+      "path": "supabase/functions/_shared/persona-prompt-static-eval_test.ts",
+      "sha256": "035ba4455ccccbe45b7edc76f4f029627b0ede2f2eced25410c527ee8855505a",
+      "reason": "Bộ chấm tĩnh có ratchet."
+    },
+    {
+      "path": "scripts/build-knowledge-briefs.mjs",
+      "sha256": "c977d994516fcd4d7d022026e504043d86977b6179aaefba15215ca759797d83",
+      "reason": "Bộ sinh và kiểm."
+    },
+    {
+      "path": "supabase/functions/_shared/persona-prompt-assembler.ts",
+      "sha256": "456bf262dd30f3e06382ba1973492d2eae477931f297ae3b1f20a2a30dcbdf62",
+      "reason": "Bộ ghép; chỉ đọc, không sửa."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "supabase/functions/_shared/prompt-compiler.ts",
+      "sha256": "36e8fe87fcd9b87b1321199344b931aed1a17fe72379a5bc8d255ff338985315",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "docs/design/council/length-and-order-decisions-2026-12-10.vi.md",
+      "sha256": "afed65fe2595b61d2c24eec71f40bf2fe7f7004c635f34fe4c59e0278c55ec83",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ và preflight lập TRƯỚC khi sửa hồ sơ tri thức."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Đọc bộ ghép: hợp đồng kiểu tri thức ở thứ tự cũ vẫn giữ 150–300 từ; lô này chỉ bỏ con số lặp trong hồ sơ."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Ba reviewer độc lập (ngôn ngữ, an toàn, trung thực người dẫn) rà sáu chỗ sửa, một vòng, cả sáu PASS; hồ sơ docs/content-reviews/knowledge-brief-length-2026-12-12.json. Sources không chạy vì không đổi nguồn."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API ngoài; chỉ TypeScript trong repo và Deno chuẩn."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written; sub-agent personas and reviewers saw only design text and sanitized copy.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy that the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "packages/content/data/knowledge-briefs/binh-phap-ton-tu.vi.md",
+      "packages/content/data/knowledge-briefs/dao-duc-kinh.vi.md",
+      "packages/content/data/knowledge-briefs/kinh-dich.vi.md",
+      "packages/content/data/knowledge-briefs/kinh-phap-cu.vi.md",
+      "packages/content/data/knowledge-briefs/suy-tuong.vi.md",
+      "supabase/functions/_shared/knowledge-briefs.generated.ts",
+      "supabase/functions/_shared/persona-prompt-golden.json",
+      "supabase/functions/_shared/persona-prompt-golden-b2.json",
+      "supabase/functions/_shared/persona-prompt-static-eval_test.ts",
+      "docs/content-reviews/knowledge-brief-length-2026-12-12.json",
+      "docs/feature-plans/knowledge-brief-length-2026-12-12.json",
+      "PLAN.md"
+    ],
+    "note": "Nhánh claude/knowledge-brief-length-2026-12-12 cắt từ origin/main d220502. Hồ sơ này lập và preflight TRƯỚC khi sửa năm tệp tri thức; các mã băm sourceReview được làm mới sau khi sửa."
+  },
+  "validationCommands": [
+    "npm run knowledge:briefs:check",
+    "npx --yes deno@2 test --allow-read --allow-env supabase/functions/",
+    "npm run admin:check",
+    "npm run validate:backend",
+    "npm run supabase:check",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "npx --yes deno@2 test --allow-read --allow-env supabase/functions/_shared/persona-prompt-static-eval_test.ts supabase/functions/_shared/persona-prompt-golden_test.ts",
+  "residualRisk": "Chưa chạy model thật: không biết model có theo «đi sâu hơn khi Đào sâu» tốt như câu có con số hay không; ở thứ tự cũ hợp đồng vẫn có 150–300 từ nên rủi ro nhỏ, nhưng mã sinh ra chỉ có hiệu lực sau khi deploy ai-persona-chat. Rà nội dung chỉ do AI, không có chuyên gia người; hồ sơ tri thức gốc đã được Owner duyệt 25/11 và dòng sửa nằm ngoài nội dung kinh điển.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Owner chọn «Dọn 5 hồ sơ tri thức» 12/12/2026 (lô nội dung riêng, ghi ở lô 1b).",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Refactor backend không đổi màn hình hay luồng người dùng."
+  }
+}
