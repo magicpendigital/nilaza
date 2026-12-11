@@ -513,7 +513,7 @@
   },
   {
     "path": "supabase/functions/_shared/persona-prompt-assembler.ts",
-    "sha256": "5d57dbd6c37125df32a4d623da2a81e1c917f2734f53428cb7c1e36115f03076"
+    "sha256": "456bf262dd30f3e06382ba1973492d2eae477931f297ae3b1f20a2a30dcbdf62"
   },
   {
     "path": "supabase/functions/_shared/prompt-composition/compose.mjs",

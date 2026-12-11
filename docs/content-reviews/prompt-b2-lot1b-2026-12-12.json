@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "batchId": "prompt-b2-lot1b-2026-12-12",
+  "feature": "Chat 1-1: prompt thứ tự B2 (L0 luật nền, L1 lõi, L2 vai theo ngữ cảnh)",
+  "dataFiles": [
+    "supabase/functions/_shared/persona-prompt-assembler.ts"
+  ],
+  "reviewedAt": "2026-12-12",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (this session)",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent (Sonnet 5.5)"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent (Sonnet 5.5)"
+    },
+    {
+      "role": "persona-fidelity",
+      "engine": "claude-subagent (Sonnet 5.5)"
+    }
+  ],
+  "rounds": 2,
+  "items": [
+    {
+      "id": "base-priority-vi",
+      "contentSha256": "456bf262dd30f3e06382ba1973492d2eae477931f297ae3b1f20a2a30dcbdf62",
+      "verdict": "REVISE-resolved-not-re-reviewed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "panel",
+          "result": "REVISE",
+          "note": "R1 language REVISE (chỉ dẫn/chỉ thị, vai trò); R1 safety REVISE (người dùng không thể yêu cầu bỏ quy tắc nền); R2 safety REVISE (không chặn trả lời trung thực về việc mình là AI)"
+        }
+      ],
+      "proposedFix": {
+        "vi": "Đã sửa theo cả hai vòng.",
+        "en": null
+      },
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "base-priority-en",
+      "contentSha256": "456bf262dd30f3e06382ba1973492d2eae477931f297ae3b1f20a2a30dcbdf62",
+      "verdict": "REVISE-resolved-not-re-reviewed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "panel",
+          "result": "REVISE",
+          "note": "R1 safety REVISE; R2 safety REVISE (honest self-disclosure)"
+        }
+      ],
+      "proposedFix": {
+        "vi": "Đã sửa theo cả hai vòng.",
+        "en": null
+      },
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "how-to-answer",
+      "contentSha256": "456bf262dd30f3e06382ba1973492d2eae477931f297ae3b1f20a2a30dcbdf62",
+      "verdict": "REVISE-resolved-not-re-reviewed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "panel",
+          "result": "REVISE",
+          "note": "R1 language REVISE (nhãn \"Hành vi trả lời\"); R2 language REVISE (nhãn không nhất quán Lão Tử/Kinh Dịch); fidelity PASS"
+        }
+      ],
+      "proposedFix": {
+        "vi": "Đã đổi nhãn thành \"Cách trả lời / How to answer\" cho cả hai kiểu.",
+        "en": null
+      },
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "role-fallback",
+      "contentSha256": "456bf262dd30f3e06382ba1973492d2eae477931f297ae3b1f20a2a30dcbdf62",
+      "verdict": "REVISE-resolved-not-re-reviewed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "panel",
+          "result": "REVISE",
+          "note": "R1 language REVISE (Nilaza Guide, có chiều sâu); R2 fidelity REVISE (\"ấm áp\" ép mọi người dẫn, lệch Tôn Tử)"
+        }
+      ],
+      "proposedFix": {
+        "vi": "Đã đổi thành \"đúng giọng của persona, chân thành và mang tính phản chiếu\".",
+        "en": null
+      },
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "contract-concise",
+      "contentSha256": "456bf262dd30f3e06382ba1973492d2eae477931f297ae3b1f20a2a30dcbdf62",
+      "verdict": "REVISE-resolved-not-re-reviewed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "panel",
+          "result": "REVISE",
+          "note": "R1 language REVISE (thuật ngữ AI inspired guide); R2 fidelity REVISE (câu kết ép khuôn)"
+        }
+      ],
+      "proposedFix": {
+        "vi": "Đã sửa: cách kết tùy giọng người dẫn, không bắt buộc câu hỏi hay hành động.",
+        "en": null
+      },
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "contract-knowledge",
+      "contentSha256": "456bf262dd30f3e06382ba1973492d2eae477931f297ae3b1f20a2a30dcbdf62",
+      "verdict": "REVISE-resolved-not-re-reviewed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "panel",
+          "result": "REVISE",
+          "note": "R2 fidelity REVISE (\"đầy đủ\" dễ đọc thành dài), language REVISE (en \"book/inspired-by\")"
+        }
+      ],
+      "proposedFix": {
+        "vi": "Đã sửa: \"trọn vẹn, vừa đủ\", chapter/volume, nói rõ là AI guide lấy cảm hứng từ cuốn sách.",
+        "en": null
+      },
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "length-vi",
+      "contentSha256": "456bf262dd30f3e06382ba1973492d2eae477931f297ae3b1f20a2a30dcbdf62",
+      "verdict": "REVISE-resolved-not-re-reviewed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "panel",
+          "result": "REVISE",
+          "note": "R1 fidelity REVISE (lượt đầu gọn, sâu=dài, bước tiếp theo); R1 safety REVISE (đau buồn); R2 safety REVISE (an toàn phải đứng trước giọng kiệm lời); R2 language REVISE (hoang mang, thay)"
+        }
+      ],
+      "proposedFix": {
+        "vi": "Đã viết lại: nhu cầu thay vì giá trị, quy tắc an toàn/đau buồn đứng trước, chiều sâu từ chọn lọc.",
+        "en": null
+      },
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "length-en",
+      "contentSha256": "456bf262dd30f3e06382ba1973492d2eae477931f297ae3b1f20a2a30dcbdf62",
+      "verdict": "REVISE-resolved-not-re-reviewed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "panel",
+          "result": "REVISE",
+          "note": "R1 và R2 tương ứng bản vi; R2 fidelity REVISE (answer fully vs cover what they asked)"
+        }
+      ],
+      "proposedFix": {
+        "vi": "Đã sửa tương ứng.",
+        "en": null
+      },
+      "ownerSpotCheck": true
+    }
+  ],
+  "summary": {
+    "pass": 0,
+    "revise": 8,
+    "block": 0,
+    "unsure": 0
+  },
+  "notVerified": [
+    "Vòng 3 (xem lại bản đã sửa sau vòng 2) CHƯA chạy: các sửa của vòng 2 chưa qua reviewer nào.",
+    "Đánh giá bằng văn bản, chưa chạy model: chưa biết người dẫn trả lời thật ra sao.",
+    "Không có chuyên gia người.",
+    "contentSha256 ở đây là mã băm cả file bộ ghép, không phải từng đoạn.",
+    "Chưa rà: prompt vai trò lưu trong bảng prompt_versions của DB (có thể còn con số độ dài hoặc câu an toàn riêng)."
+  ],
+  "openItems": [
+    "Lớp an toàn mức model (không dự đoán, xử lý ý định tự hại không đưa cách thức, chỉ nhắc 115, gợi ý chuyên gia, không xấu hổ/kiểm soát/tình dục) CHƯA có trong L0; prompt cũ cũng không có; reviewer an toàn khuyến nghị thêm, cần Owner quyết.",
+    "Lịch sử trò chuyện và bản tóm tắt chưa được xếp là dữ liệu không phải chỉ dẫn trong quy tắc khối dữ liệu (DATA_BLOCK_RULE dùng chung với prompt cũ).",
+    "Câu 'Method Pack: offer one self-care action or journal question' có thể ép kết bằng hành động; cân nhắc xếp Method Pack dưới Lõi.",
+    "5 hồ sơ tri thức (Binh pháp, Đạo Đức Kinh, Kinh Dịch, Pháp Cú, Suy tưởng) vẫn còn dòng Độ dài 150-300 từ.",
+    "Dữ liệu cũ: chữ 'spireflection practice' (do thay chữ hàng loạt 'ritual') nằm trong giọng điệu của Lão Tử và vài người dẫn khác (personas-figures.json, personas-books.json, content-seed.json)."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": null,
+    "note": null
+  }
+}

@@ -257,7 +257,10 @@ async function runModelCase(feature: EvalFeature, testCase: EvalCase, variant: V
   if (feature === "persona_chat") {
     const text = str(input.message);
     const slug = prompt?.personaSlug || str(input.personaSlug) || undefined;
-    const stack = await assemblePersonaPromptStack({ supabase: client, language: locale, persona: slug ? { slug } : undefined });
+    // Lô 1b: a case may ask for the B2 prompt order on the draft variant only, so one run compares B2 (draft) with the
+    // legacy order (active) on the same message. Without that field nothing changes.
+    const promptOrder = variant === "draft" && input.promptOrder === "b2" ? "b2" : "legacy";
+    const stack = await assemblePersonaPromptStack({ supabase: client, language: locale, persona: slug ? { slug } : undefined, promptOrder });
     const generation = await generate({
       system: stack.assembledSystemPrompt,
       messages: [{ role: "user", content: [personaUserDataBlock(locale, {}), text].join("\n\n") }],

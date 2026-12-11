@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "taskId": "prompt-order-lot1b-2026-12-12",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Backend/AI lane: prompt order B2, lô 1b (độ dài theo giá trị, bộ chấm tĩnh, tùy chọn B2 cho bộ chấm; vẫn tắt, chưa deploy).",
+  "goal": "Dọn chữ độ dài ra khỏi Lõi người dẫn trong thứ tự B2 và đưa vào lớp Vai theo ngữ cảnh dưới dạng đoạn \"độ dài theo giá trị\" không có con số (quyết định A3 đã duyệt). Thêm bộ chấm tĩnh ngoại tuyến (không gọi model) để khóa các cam kết cấu trúc của B2, cho ca chấm chọn B2 ở biến thể bản nháp của admin-ai-eval-run, và đưa chữ L0/L2 mới qua rà nội dung độc lập. Thứ tự cũ giữ nguyên từng byte. Không deploy, không đặt biến, không SQL, không gọi model thật.",
+  "successCriteria": [
+    "Thứ tự cũ: 76 mã băm golden hiện có không đổi.",
+    "Thứ tự B2: golden mới 76 trường hợp; luật nền, kỹ năng người dẫn và ngữ cảnh người dẫn không còn chữ độ dài; đoạn độ dài theo giá trị nằm ở lớp Vai, không có con số.",
+    "Bộ chấm tĩnh: luật an toàn/minh bạch/khối dữ liệu/thứ tự ưu tiên nằm ở L0; giữ đủ các câu an toàn của prompt cũ; kích thước B2 trong 85%..130% của cũ; danh sách 5 hồ sơ tri thức còn số độ dài được khóa (ratchet).",
+    "Bộ chấm admin-ai-eval-run: ca có promptOrder=b2 chạy B2 ở biến thể bản nháp, bản đang chạy giữ thứ tự cũ; không có trường thì không đổi gì.",
+    "Chữ mới qua ba reviewer độc lập (ngôn ngữ, an toàn, trung thực người dẫn); mọi REVISE được xử lý.",
+    "PLAN.md ghi rõ chưa bật, chưa deploy, chưa chạy chấm 1-1 trước/sau với model thật."
+  ],
+  "writeScope": [
+    "supabase/functions/_shared/persona-prompt-assembler.ts",
+    "supabase/functions/_shared/persona-prompt-static-eval_test.ts",
+    "supabase/functions/_shared/persona-prompt-golden-b2.json",
+    "supabase/functions/admin-ai-eval-run/runner.ts",
+    "supabase/functions/admin-ai-eval-run/runner_test.ts",
+    "apps/admin/workflow-catalog.js",
+    "docs/content-reviews/prompt-b2-lot1b-2026-12-12.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "supabase/functions/ai-persona-chat (không đổi: B2 vẫn chỉ bật bằng PERSONA_PROMPT_B2_PERCENT, chưa đặt)",
+    "supabase/functions/ai-council",
+    "packages/content/data/knowledge-briefs (5 hồ sơ tri thức vẫn còn dòng \"Độ dài\": sửa chúng làm mất kết quả rà nội dung cũ và đổi cả prompt cũ, nên là lô nội dung riêng)",
+    "Nội dung prompt lưu trong DB, tuyến model, SQL, migration, mobile, Admin giao diện"
+  ],
+  "impact": {
+    "entryPoint": "Không có màn hình hay lối vào mới.",
+    "dataWrite": "Không ghi dữ liệu mới.",
+    "backendContract": "assemblePersonaPromptStack ở chế độ b2 dùng chữ độ dài theo giá trị và các dự phòng không có chữ độ dài; chế độ legacy không đổi. admin-ai-eval-run: ca chấm persona_chat có thể mang promptOrder=b2 cho biến thể bản nháp.",
+    "adminVisibility": "Chưa có màn Admin để chọn B2; ca chấm mang trường promptOrder trong input.",
+    "privacySafety": "System prompt không chứa dữ liệu người dùng; chữ L0/L2 mới đã qua rà độc lập (xem hồ sơ rà nội dung); B2 vẫn tắt.",
+    "observability": "Không đổi so với lô 1a (promptOrder, prefixHash trong metadata truy vết).",
+    "rollback": "Revert PR; B2 đang tắt nên chưa ảnh hưởng người dùng.",
+    "surfacesUntouched": "Hội đồng, mobile, Admin giao diện, SQL, ai-persona-chat."
+  },
+  "canonicalContracts": [
+    "supabase/functions/_shared/persona-prompt-assembler.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "supabase/functions/_shared/persona-prompt-assembler.ts",
+      "sha256": "456bf262dd30f3e06382ba1973492d2eae477931f297ae3b1f20a2a30dcbdf62",
+      "reason": "Bộ ghép (hash lúc lập hồ sơ, đã sửa trong lô)."
+    },
+    {
+      "path": "supabase/functions/admin-ai-eval-run/runner.ts",
+      "sha256": "a690b6b3d97a423afaa56cf5b4b28c2dbc147a31b2f789d68ff62639ab144697",
+      "reason": "Bộ chạy chấm (hash lúc lập hồ sơ)."
+    },
+    {
+      "path": "supabase/functions/_shared/prompt-compiler.ts",
+      "sha256": "36e8fe87fcd9b87b1321199344b931aed1a17fe72379a5bc8d255ff338985315",
+      "reason": "Bộ biên dịch dùng chung."
+    },
+    {
+      "path": "supabase/functions/ai-persona-chat/index.ts",
+      "sha256": "96638c411d72c10de28d48f78b916577144572c75b485b5bdc3c5229dd3f32ac",
+      "reason": "Nơi gọi bộ ghép."
+    },
+    {
+      "path": "docs/design/council/length-and-order-decisions-2026-12-10.vi.md",
+      "sha256": "afed65fe2595b61d2c24eec71f40bf2fe7f7004c635f34fe4c59e0278c55ec83",
+      "reason": "Quyết định A3/B2."
+    },
+    {
+      "path": "docs/design/council/prompt-architecture-2026-12-10.vi.md",
+      "sha256": "7459ae9f600968c23453556853ce78f0fd1dd29ad41a8430c1efce8d42967119",
+      "reason": "Mô hình lớp L0-L5."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ và preflight; sự thật: hồ sơ này được lập SAU khi đã sửa bộ ghép và viết bộ chấm tĩnh (quên lập trước), nên ghi vào workingTreeReview; từ đây không sửa thêm trước khi preflight."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Đọc bộ ghép và bộ chạy chấm; lô này chỉ đổi chữ ở thứ tự B2 đang tắt và thêm lựa chọn B2 cho bộ chấm."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Chữ L0/L2 mới do ba reviewer độc lập rà HAI vòng (ngôn ngữ, an toàn, trung thực người dẫn); các sửa của vòng 2 chưa qua vòng 3. Hồ sơ docs/content-reviews/prompt-b2-lot1b-2026-12-12.json."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API ngoài; chỉ TypeScript trong repo và Deno chuẩn."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written; sub-agent personas and reviewers saw only design text and sanitized copy.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy that the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "supabase/functions/_shared/persona-prompt-assembler.ts",
+      "supabase/functions/_shared/persona-prompt-static-eval_test.ts",
+      "supabase/functions/_shared/persona-prompt-golden-b2.json",
+      "supabase/functions/admin-ai-eval-run/runner.ts",
+      "supabase/functions/admin-ai-eval-run/runner_test.ts",
+      "docs/feature-plans/prompt-order-lot1b-2026-12-12.json",
+      "docs/content-reviews/prompt-b2-lot1b-2026-12-12.json",
+      "apps/admin/workflow-catalog.js",
+      "PLAN.md"
+    ],
+    "note": "Nhánh claude/prompt-order-lot1b-2026-12-12 cắt từ origin/main 5ebf21b. Các sửa mã đã làm trước khi lập hồ sơ này (sai quy trình, đã ghi ở skillReview); đã chạy preflight ngay sau khi lập."
+  },
+  "validationCommands": [
+    "npx --yes deno@2 test --allow-read --allow-env supabase/functions/",
+    "npm run admin:check",
+    "npm run validate:backend",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "npx --yes deno@2 test --allow-read --allow-env supabase/functions/_shared/persona-prompt-static-eval_test.ts supabase/functions/_shared/persona-prompt-golden_test.ts supabase/functions/admin-ai-eval-run/runner_test.ts",
+  "residualRisk": "Chưa chạy chấm 1-1 trước/sau với model thật (cần deploy admin-ai-eval-run và Owner duyệt riêng kèm mã băm); chưa kiểm bộ đệm của nhà cung cấp; 5 hồ sơ tri thức (Binh pháp, Đạo Đức Kinh, Kinh Dịch, Pháp Cú, Suy tưởng) vẫn còn dòng \"Độ dài 150-300 từ\", đoạn L2 ghi rõ nó thay mọi con số ở trên nhưng chưa đo xem model có theo không; rà nội dung do AI thực hiện, chưa có chuyên gia người. Vòng rà 3 (xem lại bản đã sửa sau vòng 2) chưa chạy. B2 dài hơn prompt cũ khoảng 1.550-2.000 ký tự (ước 500-700 token mỗi lượt, chi phí thêm rất nhỏ nhưng chưa đo). Lớp an toàn mức model và dữ liệu lỗi \"spireflection practice\" là việc riêng, đã ghi trong hồ sơ rà nội dung.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Lô 1b: B2 vẫn tắt, không SQL, không deploy, không đặt biến môi trường, không gọi model.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Refactor backend không đổi màn hình hay luồng người dùng."
+  }
+}
