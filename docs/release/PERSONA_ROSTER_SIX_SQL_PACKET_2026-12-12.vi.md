@@ -1,0 +1,36 @@
+# Gói «sáu Người dẫn mới»: một tệp SQL, chưa áp · 12/12/2026
+
+Trạng thái: **CHƯA ÁP, CHƯA DEPLOY.** Chờ Owner xác nhận đúng gói này (mã SHA-256 bên dưới) sau khi PR được gộp vào `main`. Toàn bộ chữ trong gói vẫn là **bản nháp, chờ Owner duyệt** (`status draft`, `reviewStatus pending-owner`); gói SQL này chỉ nên chạy sau khi Owner đã đọc bản rà nội dung và các câu hỏi mở.
+
+## 1. Việc làm
+
+| Phần | Tệp | Việc làm |
+|---|---|---|
+| Dữ liệu trong repo | `packages/content/data/personas-archetypes.json`, `persona-short-names.json`, `persona-detail-content.json`, `oracle-guide-reasons.json`, `persona-roster-v4.json` (mới) | Sáu người dẫn mang tên mới Ines (`archetype-the-love-oracle`), Runa (`archetype-the-mystic`), Noa (`archetype-inner-child-healer`), Rowan (`archetype-the-clear-strategist`), Zoe (`archetype-the-star-weaver`), Astrid (`archetype-the-astrologer`). Id và slug giữ nguyên để lịch sử trò chuyện vẫn mở được; hạng vẫn `free`. |
+| Hạt giống sinh tự động | `supabase/seed.generated.sql`, `apps/admin/generated/content-seed.json`, `supabase/functions/_shared/oracle-guides.generated.ts` | Sinh lại từ dữ liệu trên bằng các bộ sinh của repo. |
+| Hash prompt chuẩn | `supabase/functions/_shared/persona-prompt-golden.json`, `persona-prompt-golden-b2.json` | Đổi đúng 24 trường hợp ở mỗi tệp, chỉ của sáu id trên (đã kiểm). Tính lại bằng bản Node của bài kiểm Deno vì máy này không có Deno. |
+| SQL (48 câu lệnh) | `supabase/content-packets/persona-roster-six/persona-roster-six-20261212.sql` | Với mỗi người dẫn: 1 câu `insert … on conflict (slug) do update` cho bảng `personas` (tên, mô tả ngắn, ghi chú minh bạch, chủ đề, giọng); rồi với mỗi ngôn ngữ vi/en: xóa bản `prompt_versions` cùng phiên bản, lưu trữ bản đang dùng, thêm bản mới; cuối cùng gắn `active_prompt_version_id`. Bọc trong `begin; … commit;`. Không đụng 13 người dẫn khác. |
+
+SHA-256 tệp SQL (LF): `06e034f859bfda47d4e5742f0203e1887130fe5f8207df0d38339e5d539cefed`. Tệp đổi dù một ký tự thì lời duyệt hết hiệu lực.
+
+Hai điều Owner cần biết trước khi duyệt:
+- **Áp gói này đổi tên thật và nội dung prompt của sáu người dẫn trên máy chủ ngay lập tức** (tên Ines, Runa, Noa, Rowan, Zoe, Astrid hiện ở mọi nơi đọc từ bảng `personas`). Tên Việt cũ và «Healer» của Noa bị thay.
+- Các Edge Function `ai-persona-chat`, `ai-oracle-turn`, `ai-tarot-reading` đóng gói sẵn dữ liệu người dẫn làm dự phòng và để gợi ý người dẫn. Muốn dự phòng khớp thì cần deploy lại; đây là quyết định riêng của Owner, không nằm trong gói SQL.
+
+## 2. Đã kiểm chứng và chưa kiểm chứng
+
+Đã kiểm chứng:
+- `validate-data`, kiểm tra sinh tệp (`generate-oracle-guides --check`, `build-knowledge-briefs --check`, `build-prompt-consumers --check`), `validate:backend`, `supabase:check`, `validate:governance`, kiểm hợp đồng thiết kế, `tsc` và toàn bộ bài kiểm mobile (kèm bài mới `personaRosterV4.test.ts`) đạt.
+- Bản rà nội dung độc lập (6 người rà, Sonnet 5.5, nhiều vòng): xem `docs/content-reviews/persona-roster-six-guides-2026-12-12.json`. Không mục nào bị BLOCK.
+- Hash prompt chuẩn: chỉ sáu id người dẫn đổi.
+- Tệp SQL chỉ chứa 6 slug (mỗi slug đúng 8 câu lệnh); mới đọc bằng mắt và đếm, chưa chạy.
+
+Chưa kiểm chứng:
+- Chưa chạy SQL, chưa deploy, chưa đọc cơ sở dữ liệu thật hôm nay. Chưa thử chạy trên bản sao.
+- Chưa có chuyên gia người nào đọc chữ; các dòng trong bảng thông tin về quyền riêng tư và nút «Báo cáo» chưa đối chiếu với mã; quyền dùng ảnh đại diện và giấy phép thư viện thiên văn của Astrid chưa kiểm; nhãn hiệu mới tra công khai sơ bộ.
+- Bản nháp hành vi (phương pháp, quy tắc) chưa nối vào prompt máy chủ; prompt thật vẫn do Admin/AI Studio quản.
+- Sáu người dẫn cũ (shadow-mirror, calm-living-mentor, communication-mentor, harmony-guide, stoic-journal, strategic-thinker) còn `active`, nên Oracle vẫn có thể gợi ý chúng cho tới lô giao diện PR2c.
+
+## 3. Hoàn tác
+
+Không có «tên cũ» để suy ra bằng SQL. Trước khi áp, chạy mục kiểm tra «TRƯỚC» ở cuối tệp SQL (chỉ đọc) và lưu kết quả sáu dòng `personas` cùng các bản `prompt_versions` đang dùng; hoàn tác là khôi phục từ bản lưu đó (hoặc áp lại hạt giống của commit trước khi gộp PR này). Rồi deploy lại bản Edge Function trước đó nếu đã deploy.

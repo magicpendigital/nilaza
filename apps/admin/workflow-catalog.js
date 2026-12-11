@@ -629,7 +629,7 @@
   },
   {
     "path": "packages/content/data/personas-archetypes.json",
-    "sha256": "8dc12fdcf91b5e7ad889adc6d66742945e0c4e7d4a10375f95dee24e6bf06e9e"
+    "sha256": "f8eebb32fffa8abe57f80e6a5835220d069a7ecdb4a40aff81916bfc51d91d5c"
   },
   {
     "path": "supabase/functions/ai-numerology-message/index.ts",

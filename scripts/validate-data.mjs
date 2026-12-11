@@ -661,6 +661,43 @@ for (const [id, entry] of Object.entries(personaShortNames.personas)) {
   assertLocalized(entry.opener, `persona-short-names.${id}.opener`);
   assert(entry.opener.vi.length <= 240 && entry.opener.en.length <= 240, `persona-short-names.${id}.opener must stay under 240 characters`);
 }
+// Persona roster v4 (12/12/2026): the six Nilaza guides. Draft data: it must stay draft/pending-owner until the Owner approves it,
+// every guide must exist with the same id and slug as its persona record, and every user-facing string needs vi and en.
+const rosterV4 = readJson("packages/content/data/persona-roster-v4.json");
+assert(rosterV4.status === "draft" && rosterV4.reviewStatus === "pending-owner" && rosterV4.approval === null, "persona-roster-v4.json must stay draft / pending-owner until the Owner approves it");
+const rosterGuideIds = ["archetype-the-love-oracle", "archetype-the-mystic", "archetype-inner-child-healer", "archetype-the-clear-strategist", "archetype-the-star-weaver", "archetype-the-astrologer"];
+assert(Object.keys(rosterV4.guides).length === rosterGuideIds.length && rosterGuideIds.every((id) => rosterV4.guides[id]), "persona-roster-v4.json must hold exactly the six Nilaza guides");
+const rosterTagIds = new Set(rosterV4.needTagCatalog.map((tag) => tag.id));
+const rosterNames = new Set();
+for (const id of rosterGuideIds) {
+  const guide = rosterV4.guides[id];
+  const label = "persona-roster-v4." + id;
+  const persona = allPersonas.find((item) => item.id === id);
+  assert(persona && persona.slug === guide.slug && persona.accessTier === "free" && guide.tier === "free", label + " must match its persona record (id, slug) and stay free");
+  assert(persona.name.vi === guide.name && persona.name.en === guide.name, label + " name must match the persona record");
+  assert(!rosterNames.has(guide.name), label + " name must be unique");
+  rosterNames.add(guide.name);
+  assert(guide.status === "draft" && guide.reviewStatus === "pending-owner" && guide.workingName === true, label + " must stay draft / pending-owner");
+  for (const key of ["role", "voice", "tagline", "fitWhen", "promise", "opener"]) assertLocalized(guide[key], label + "." + key);
+  assert(guide.tagline.vi.length <= 40 && guide.fitWhen.vi.length <= 60 && guide.opener.vi.length <= 240 && guide.opener.en.length <= 240, label + " strings are too long for the card");
+  assert(guide.opener.vi.includes(guide.name) && guide.opener.en.includes(guide.name), label + " opener must introduce the guide by name");
+  assertLocalizedList(guide.tryAsking, label + ".tryAsking");
+  assert(guide.tryAsking.vi.length === 3 && guide.tryAsking.en.length === 3, label + " needs exactly three Thử hỏi per language");
+  assert(guide.steps.items.length === 3, label + " needs exactly three steps");
+  assertLocalized(guide.steps.title, label + ".steps.title");
+  for (const step of guide.steps.items) { assertLocalized(step.label, label + ".steps.label"); assertLocalized(step.text, label + ".steps.text"); }
+  assertLocalized(guide.voiceSample, label + ".voiceSample");
+  assert(guide.needTags.length >= 1 && guide.needTags.every((tag) => rosterTagIds.has(tag.id) && ["board", "inferred"].includes(tag.source)), label + " needTags must use the catalog and say where each tag comes from");
+  assert(guide.alsoFits.ids.length >= 1 && guide.alsoFits.ids.every((otherId) => allPersonas.some((item) => item.id === otherId) && otherId !== id), label + " alsoFits must point at other existing personas");
+  assert(guide.infoSheet.lines.length >= 7 && guide.infoSheet.lines.every((line) => line.vi && line.en), label + " info sheet needs vi and en lines");
+  assert(guide.infoSheet.lines.some((line) => line.key === "emergency" && line.vi.includes("115")) && guide.infoSheet.lines.some((line) => line.key === "report"), label + " info sheet must keep the emergency and report lines");
+  assert(guide.behavior.method.vi.length === 3 && guide.behavior.method.en.length === 3 && guide.behavior.spec.vi.length >= 4 && guide.behavior.neverDo.vi.length >= 4 && guide.behavior.neverDo.en.length >= 4 && guide.behavior.blockCApplies === true, label + " behaviour draft is incomplete");
+  assert(Array.isArray(guide.onBoard) && guide.onBoard.length >= 4, label + " must say which strings are on the approved board");
+  const detailText = JSON.stringify(personaDetailContent.filter((section) => section.ownerId === id));
+  assert(!/The (Love Oracle|Mystic|Astrologer|Clear Strategist|Star Weaver)|Inner Child Healer/.test(detailText), label + " detail sections still use the old guide name");
+  assert(personaShortNames.personas[id].short.vi === guide.name && personaShortNames.personas[id].opener.vi === guide.opener.vi && personaShortNames.personas[id].tagline.vi === guide.tagline.vi && personaShortNames.personas[id].reviewStatus === "pending-owner", label + " must match persona-short-names.json and stay pending-owner there");
+}
+assert(rosterV4.blockC.vi.length === rosterV4.blockC.en.length && rosterV4.blockC.vi.length >= 6, "persona-roster-v4.json blockC must list the shared rules in vi and en");
 // Quotes attributed to a figure or a book must be labelled paraphrases, never presented as verbatim lines.
 for (const section of personaDetailContent) {
   const owner = allPersonas.find((persona) => persona.id === section.ownerId);
