@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceVersion": "79812e347420bd358e666c312b431b8dc3fa169de669f958dbabf0f291801166",
+  "sourceVersion": "0747c4008b3ecce9d1b10ad126da716fd833e7f43e6154bc1dff1f0f1231fea3",
   "sourcePaths": [
     "packages/content/data/personas-figures.json",
     "packages/content/data/personas-books.json",
@@ -555,7 +555,7 @@
       "type": "book_inspired_guide",
       "slug": "dhammapada",
       "status": "active",
-      "accessTier": "premium-preview",
+      "accessTier": "free",
       "name": {
         "vi": "Người Dẫn Đường Kinh Pháp Cú",
         "en": "Dhammapada Guide"

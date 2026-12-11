@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "ownerAgent": "orchestrator_claude_session",
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "canonicalContracts": [
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "packages/agent-config/account-tier-policy.json"
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record and preflight before the first edit; delivery rule: report and ask once before merge."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Registry entry persona-roster-v4-2026-12-07 is owner-approved (10/12/2026); boards persona-v4-Hub, Hub-2, States and council-v3-FreeLabel read for this lot; UX notes: value before ask (open guides first, locks only on what is not open), no countdown or fake discount, every lock has a text label as well as an icon."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Panel record docs/customer-reviews/persona-page-2026-12-06.md covers v3; panel on the v4 build is not yet run (to be run on the build before release)."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No new package; reuses React Native, Ionicons and the existing tier helpers."
+ },
+ "externalSourceReview": [],
+ "taskId": "persona-roster-kpc-free-2026-12-12",
+ "lane": "Lane A content data: Kinh Pháp Cú becomes a free guide (Owner decision 10/12/2026, persona roster v4); no UI change.",
+ "goal": "Set Kinh Pháp Cú (book-dhammapada) to free in the bundled content, the Admin seed and the server fallback, and prepare the exact SQL and deploy packet that bring the content database and ai-persona-chat in line. The six new Nilaza guides, need chips, For-you strip, 2-column cards, detail page and chat header are separate lots: they need Owner-gated content, names, covers and a content review.",
+ "successCriteria": [
+  "personas-books.json and the regenerated Admin seed list book-dhammapada as free; every other guide tier is unchanged.",
+  "Tủ sách shelf counter for a free account with Premium on sale reads 1 miễn phí · 1 cần Premium (I Ching stays premium-preview).",
+  "Server fallback bundledPersonaTier(\"dhammapada\") returns free; tests for persona-access, personaContent and the Admin seed pass.",
+  "SQL packet is one UPDATE of public.personas.access_tier for slug dhammapada, guarded by the old value, with a verify query; nothing is applied until the Owner confirms the packet hash.",
+  "premiumOnSale stays off, so no tester-visible change today."
+ ],
+ "writeScope": [
+  "packages/content/data/personas-books.json",
+  "apps/admin/generated/content-seed.json",
+  "supabase/seed.generated.sql",
+  "supabase/content-packets/persona-kpc-free/",
+  "docs/release/PERSONA_KPC_FREE_SQL_PACKET_2026-12-12.vi.md",
+  "apps/mobile/src/__tests__/personaContent.test.ts",
+  "supabase/functions/_shared/persona-access_test.ts",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Mobile UI files (no layout or flow change)",
+  "Premium-on-sale switch and tier policy",
+  "Other guides tiers; the six new guides; prompts; knowledge briefs",
+  "Admin screens"
+ ],
+ "impact": {
+  "entryPoint": "Trò chuyện list and Kinh Pháp Cú detail; Tủ sách shelf counter.",
+  "dataWrite": "Bundled content and seed; later one personas.access_tier row (packet, not yet applied).",
+  "backendContract": "persona-access.ts reads the database first and the bundled JSON second; ai-persona-chat bundles the JSON, so it needs a redeploy for the fallback to match.",
+  "adminVisibility": "Admin Gói truy cập shows Kinh Pháp Cú as Free after the seed and the row change.",
+  "privacySafety": "No user data.",
+  "observability": "No new event or counter; existing guide-open events are unchanged.",
+  "rollback": "UPDATE back to premium-preview and redeploy the previous ai-persona-chat version.",
+  "surfacesUntouched": "UI, Tarot, Astrology, Council."
+ },
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "packages/content/data/personas-books.json",
+   "sha256": "cbe90366e58bb7eccc40a7ea37bfd6202044dda2e73447a89b6217169f3f88d8",
+   "reason": "Guide data to edit."
+  },
+  {
+   "path": "supabase/functions/_shared/persona-access.ts",
+   "sha256": "c4b40587b7bb8a8d159a2da4062f149601896a5417464b6b8161e35328228b87",
+   "reason": "Server tier lookup and bundled fallback."
+  },
+  {
+   "path": "docs/release/ACCESS_EVENTS_SQL_PACKET_2026-12-06.vi.md",
+   "sha256": "77c463fc62ade5b1a93cefd75155ff887fc6cd7cc1c9aadc3aed4aefacaae39f",
+   "reason": "Packet format used before."
+  }
+ ],
+ "securityReview": {
+  "authzRls": "Server still re-checks every AI call; only the tier value changes.",
+  "sensitiveData": "No user data is read or written; only a guide tier label changes.",
+  "secretsLogging": "No secret read; .env not read.",
+  "externalInput": "None: the value comes from the repository content files.",
+  "dependencies": "No package is added or changed.",
+  "migrationRelease": "This pull request changes files only. The SQL packet and the ai-persona-chat deploy are applied afterwards, only when the Owner confirms the packet hash, and are recorded in a separate rollout receipt.",
+  "stopCondition": "Stop if the UPDATE would touch more than one row or any other column.",
+  "unresolvedHighRisks": []
+ },
+ "validationCommands": [
+  "npm run admin:seed",
+  "npm run validate:data",
+  "npm run admin:check",
+  "npm run admin:test",
+  "npx --yes deno@2 test supabase/functions/_shared/persona-access_test.ts",
+  "npm --prefix apps/mobile test -- --silent",
+  "node scripts/feature-preflight.mjs --ci --base origin/main"
+ ],
+ "managerTestPath": "Admin > Gói truy cập: Kinh Pháp Cú hiện Free. Trong app, khi Premium đang bán, tài khoản miễn phí mở được Kinh Pháp Cú. Hôm nay chưa thấy khác vì mọi tài khoản thử đều Premium.",
+ "residualRisk": "Database row and function deploy are separate steps; until both are done the server and Admin may disagree for a short time (harmless while Premium is not on sale).",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ }
+}

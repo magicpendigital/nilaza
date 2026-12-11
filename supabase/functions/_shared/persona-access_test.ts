@@ -9,9 +9,9 @@ const event = parseAccessEventRow({ starts_at: "2026-12-21T01:00:00Z", ends_at: 
 const inside = Date.parse("2026-12-22T00:00:00Z");
 const tiers = (entries: Array<[string, "free" | "premium"]>) => new Map(entries);
 
-Deno.test("bundled content: the six Xem thử guides are Premium, the rest free, unknown free", () => {
-  for (const slug of ["marcus-aurelius", "sun-tzu", "i-ching", "dhammapada", "stoic-journal", "harmony-guide"]) assertEquals(bundledPersonaTier(slug), "premium", slug);
-  for (const slug of ["aristotle", "confucius", "laozi", "communication-mentor", "calm-living-mentor", "strategic-thinker", "never-heard-of"]) assertEquals(bundledPersonaTier(slug), "free", slug);
+Deno.test("bundled content: the five Xem thử guides are Premium, the rest free (Kinh Pháp Cú is free since 12/2026), unknown free", () => {
+  for (const slug of ["marcus-aurelius", "sun-tzu", "i-ching", "stoic-journal", "harmony-guide"]) assertEquals(bundledPersonaTier(slug), "premium", slug);
+  for (const slug of ["aristotle", "confucius", "laozi", "dhammapada", "communication-mentor", "calm-living-mentor", "strategic-thinker", "never-heard-of"]) assertEquals(bundledPersonaTier(slug), "free", slug);
 });
 
 Deno.test("keys: slug and id without prefix, both checked; junk dropped", () => {
