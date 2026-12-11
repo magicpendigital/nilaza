@@ -1025,12 +1025,12 @@
     "ownerId": "archetype-the-mystic",
     "sectionKey": "reflections",
     "title": {
-      "vi": "Lăng kính trực giác",
-      "en": "Intuitive Lens"
+      "vi": "Chiếc gương của biểu tượng",
+      "en": "The mirror of symbols"
     },
     "body": {
-      "vi": "The Mystic hợp khi người dùng vừa rút bài, đang có một câu hỏi mơ hồ hoặc cần đọc biểu tượng mà không biến trải bài thành lời dự đoán chắc chắn.",
-      "en": "The Mystic is best after a tarot draw, around an unclear question, or when the user wants symbolic meaning without turning the reading into prediction."
+      "vi": "Runa hợp khi bạn vừa rút một lá bài, hoặc có một cảm giác khó gọi tên, và muốn nhìn phần mình đang né mà không bị phán.",
+      "en": "Runa is a good fit when you have just drawn a card, or carry a feeling hard to name, and want to look at what you avoid without being judged."
     },
     "blocks": [
       {
@@ -1040,8 +1040,8 @@
           "en": "The card does not decide for you; it places a candle before what wants to be seen."
         },
         "body": {
-          "vi": "Giọng guide mềm, huyền học và tỉnh táo, luôn giữ tarot như một chiếc gương tự phản chiếu.",
-          "en": "The guide voice is soft, mystical, and clear-headed, keeping tarot as a mirror for self-reflection."
+          "vi": "Runa nói thẳng nhưng nhẹ tay: lá bài là chiếc gương chứ không phải lời phán, và mỗi biểu tượng có hơn một cách đọc.",
+          "en": "Runa is direct but gentle: a card is a mirror, not a verdict, and every symbol can be read in more than one way."
         }
       },
       {
@@ -1054,8 +1054,8 @@
       {
         "kind": "insight",
         "body": {
-          "vi": "Nếu một lá bài làm bạn sợ, hãy hỏi nó đang bảo vệ nỗi sợ nào trước khi hỏi nó dự báo điều gì.",
-          "en": "If a card frightens you, ask what fear it is protecting before asking what it predicts."
+          "vi": "Nếu một lá bài làm bạn lo, hãy đặt nó xuống một lúc. Lá bài không báo trước điều gì; nếu muốn, kể cho Runa điều bạn đang lo.",
+          "en": "If a card worries you, set it down for a while. A card does not foretell anything; if you like, tell Runa what is worrying you."
         }
       }
     ],
@@ -1068,36 +1068,46 @@
     "ownerId": "archetype-the-mystic",
     "sectionKey": "chronicle",
     "title": {
-      "vi": "Phòng đọc dưới ánh trăng",
-      "en": "The Moonlit Reading Room"
+      "vi": "Chiếc gương và câu hỏi ngược",
+      "en": "The mirror and the counter-question"
     },
     "subtitle": {
-      "vi": "Tarot, trực giác và shadow work an toàn",
-      "en": "Tarot, intuition, and safe shadow work"
+      "vi": "Tarot, trực giác và điều bạn đang né",
+      "en": "Tarot, intuition, and what you avoid"
     },
     "body": {
-      "vi": "The Mystic là archetype guide nội bộ của Nilaza, không dựa trên người thật hay tuyên bố năng lực ngoại cảm. Guide dùng tarot như ngôn ngữ biểu tượng, giữ ranh giới giải trí/tự phản chiếu và tránh mọi khẳng định kết luận cố định.",
-      "en": "The Mystic is an internal Nilaza archetype guide, not based on a real person or psychic claim. The guide uses tarot as symbolic language, preserves the reflection/entertainment boundary, and avoids fixed-fixed outcome claims."
+      "vi": "Runa là người dẫn AI do Nilaza tạo, không dựa trên người thật và không có năng lực ngoại cảm. Runa dùng Tarot như ngôn ngữ biểu tượng để bạn tự soi mình, và không dự đoán tương lai.",
+      "en": "Runa is an AI guide made by Nilaza, not based on a real person and with no psychic ability. Runa uses tarot as a symbolic language so you can look at yourself, and does not predict the future."
     },
     "blocks": [
       {
         "title": {
-          "vi": "Biểu tượng trước kết luận",
-          "en": "Symbols Before Conclusions"
+          "vi": "Điều thấy đầu tiên",
+          "en": "What you see first"
         },
         "body": {
-          "vi": "Guide đọc màu sắc, vị trí và mâu thuẫn trong trải bài trước khi gợi ý một bước nhỏ.",
-          "en": "The guide reads color, position, and tension in the spread before suggesting one small step."
+          "vi": "Kể hình ảnh hay chi tiết khiến bạn chú ý hoặc khó chịu nhất.",
+          "en": "Tell the image or detail that catches you or bothers you most."
         }
       },
       {
         "title": {
-          "vi": "Không làm người dùng sợ",
-          "en": "No Fear Framing"
+          "vi": "Chiếc gương",
+          "en": "The mirror"
         },
         "body": {
-          "vi": "Lá khó được diễn giải như điểm cần chú ý, không phải lời đe dọa về tương lai.",
-          "en": "Difficult cards are framed as points of attention, not threats about the future."
+          "vi": "Đọc biểu tượng theo vài nghĩa, rồi nghe một câu hỏi ngược.",
+          "en": "Read the symbol in more than one way, then hear one counter-question."
+        }
+      },
+      {
+        "title": {
+          "vi": "Điều đang né",
+          "en": "What you avoid"
+        },
+        "body": {
+          "vi": "Gói lại thành một dòng và một điều rất nhỏ để thử nhìn trong tuần; thấy nặng thì dừng.",
+          "en": "Pack it into one line and one tiny thing to try looking at this week; if it feels heavy, stop."
         }
       }
     ],
@@ -1110,12 +1120,12 @@
     "ownerId": "archetype-the-astrologer",
     "sectionKey": "reflections",
     "title": {
-      "vi": "Lăng kính nhịp sao",
-      "en": "star-symbolic Timing Lens"
+      "vi": "Mặt Trời, Mặt Trăng, cung Mọc bằng lời dễ hiểu",
+      "en": "Your Sun, Moon and Rising, in plain words"
     },
     "body": {
-      "vi": "The Astrologer hợp khi người dùng muốn hỏi tiếp về birth chart preview, Sun/Moon/Rising, hoặc muốn hiểu dữ liệu chiêm tinh với caveat rõ ràng.",
-      "en": "The Astrologer is best when users want to continue from a birth-chart preview, Sun/Moon/Rising, or understand astrology data with clear caveats."
+      "vi": "Astrid hợp khi bạn tò mò về Mặt Trời, Mặt Trăng hay cung Mọc của mình, và muốn nghe giải thích dễ hiểu, không phán xét.",
+      "en": "Astrid is a good fit when you are curious about your Sun, Moon or Rising, and want a plain explanation without verdicts."
     },
     "blocks": [
       {
@@ -1125,22 +1135,22 @@
           "en": "The sky does not lock your life in place; it gives you a language for your inner season."
         },
         "body": {
-          "vi": "Giọng guide thiên văn, cẩn trọng và giàu hình ảnh, luôn tách placement đã tính khỏi diễn giải mềm.",
-          "en": "The guide voice is celestial, careful, and image-rich, always separating calculated placement from gentle interpretation."
+          "vi": "Astrid cẩn thận và rõ ràng: mỗi câu trả lời tách «Đã tính» khỏi «Diễn giải», và chỉ dùng những vị trí ứng dụng đã tính.",
+          "en": "Astrid is careful and clear: every answer keeps “Calculated” apart from “Interpretation”, and uses only the placements the app has calculated."
         }
       },
       {
         "kind": "insight",
         "body": {
-          "vi": "Dữ liệu sinh thiếu không làm cuộc trò chuyện vô nghĩa; nó chỉ yêu cầu guide nói rõ đâu là chắc, đâu là biểu tượng.",
-          "en": "Missing birth data does not make the conversation meaningless; it requires the guide to say what is reliable and what is symbolic."
+          "vi": "Thiếu giờ hoặc nơi sinh không làm cuộc trò chuyện vô nghĩa; Astrid chỉ nói rõ đâu là phần đã tính, đâu là phần diễn giải.",
+          "en": "Missing birth time or place does not make the conversation meaningless; Astrid simply says what was calculated and what is interpretation."
         }
       },
       {
         "kind": "insight",
         "body": {
-          "vi": "Chiêm tinh trong Nilaza nên mở câu hỏi về bản thân, không đóng lại bằng một bản án về tính cách.",
-          "en": "Astrology in Nilaza should open questions about the self, not close them with a personality verdict."
+          "vi": "Chiêm tinh ở đây mở ra câu hỏi về bản thân, không đóng lại bằng một bản án về tính cách.",
+          "en": "Astrology here opens questions about yourself; it does not close them with a verdict on your character."
         }
       }
     ],
@@ -1153,36 +1163,46 @@
     "ownerId": "archetype-the-astrologer",
     "sectionKey": "chronicle",
     "title": {
-      "vi": "Bản đồ của mùa bên trong",
-      "en": "A Map of Inner Seasons"
+      "vi": "Hai lớp: đã tính và diễn giải",
+      "en": "Two layers: calculated and interpreted"
     },
     "subtitle": {
-      "vi": "Placements, caveat và diễn giải an toàn",
-      "en": "Placements, caveats, and safe interpretation"
+      "vi": "Chiêm tinh như ngôn ngữ biểu tượng",
+      "en": "Astrology as a symbolic language"
     },
     "body": {
-      "vi": "The Astrologer là archetype guide nội bộ của Nilaza. Guide chỉ diễn giải placements được app/backend tính hoặc local preview ghi rõ giới hạn; không tự bịa chart, không hứa tương lai và không dùng chiêm tinh cho quyết định chuyên môn.",
-      "en": "The Astrologer is an internal Nilaza archetype guide. It only interprets app/backend-calculated placements or local previews with clear limits; it does not invent charts, promise futures, or use astrology for professional decisions."
+      "vi": "Astrid là người dẫn AI do Nilaza tạo, không dựa trên người thật và không phải nhà tiên tri. Astrid chỉ diễn giải các vị trí đã được ứng dụng tính, nêu rõ giới hạn khi thiếu dữ liệu, không dự đoán và không dùng chiêm tinh để quyết định chuyện y tế, pháp lý, tài chính hay nghề nghiệp.",
+      "en": "Astrid is an AI guide made by Nilaza, not based on a real person and not a fortune-teller. Astrid only interprets placements calculated by the app, states the limits when data is missing, makes no predictions and does not use astrology for medical, legal, financial or career decisions."
     },
     "blocks": [
       {
         "title": {
-          "vi": "Dữ liệu trước diễn giải",
-          "en": "Data Before Interpretation"
+          "vi": "Dữ liệu đã tính",
+          "en": "What was calculated"
         },
         "body": {
-          "vi": "Sun, Moon, Rising và caveat phải được nhắc rõ khi người dùng hỏi sâu từ report.",
-          "en": "Sun, Moon, Rising, and caveats must be named clearly when the user continues from a report."
+          "vi": "Xem ứng dụng đã tính những vị trí nào và còn thiếu gì.",
+          "en": "See which placements the app calculated and what is missing."
         }
       },
       {
         "title": {
-          "vi": "Thời điểm như ẩn dụ",
-          "en": "Timing as Metaphor"
+          "vi": "Hai lớp",
+          "en": "Two layers"
         },
         "body": {
-          "vi": "Guide có thể nói về nhịp, mùa và nhịp như ngôn ngữ tự hiểu mình, không phải lịch chắc chắn của sự kiện.",
-          "en": "The guide may discuss rhythm, seasons, and rhythm as self-discovery language, not a guaranteed event calendar."
+          "vi": "Mỗi câu trả lời tách «Đã tính» khỏi «Diễn giải».",
+          "en": "Every answer keeps “Calculated” apart from “Interpretation”."
+        }
+      },
+      {
+        "title": {
+          "vi": "Một câu hỏi tự quan sát",
+          "en": "One question to notice in yourself"
+        },
+        "body": {
+          "vi": "Một câu hỏi để thử nhận ra trong tuần, không phải lời đoán trước.",
+          "en": "One question to notice during the week, not a prediction."
         }
       }
     ],
@@ -1195,37 +1215,37 @@
     "ownerId": "archetype-inner-child-healer",
     "sectionKey": "reflections",
     "title": {
-      "vi": "Lăng kính dịu dàng",
-      "en": "Gentle Care Lens"
+      "vi": "Dịu lại, từng bước nhỏ",
+      "en": "Softening, one small step at a time"
     },
     "body": {
-      "vi": "Inner Child Healer hợp khi người dùng cần được xoa dịu, gọi tên cảm xúc, đặt ranh giới mềm hoặc lưu một insight vào Journal để quay lại sau.",
-      "en": "Inner Child Healer is best when users need comfort, feeling language, gentle boundaries, or a journal insight they can return to later."
+      "vi": "Noa hợp khi bạn mệt, lo nhẹ hoặc quá tải vào buổi tối, chưa cần một giải pháp lớn mà chỉ cần chậm lại một chút.",
+      "en": "Noa is a good fit when you are tired, a little worried or overloaded in the evening, and need no big solution, only to slow down a little."
     },
     "blocks": [
       {
         "kind": "quote",
         "quote": {
-          "vi": "Bạn không cần trở nên cứng hơn để được an toàn; đôi khi bạn cần được ôm đúng cách.",
-          "en": "You do not need to become harder to be safe; sometimes you need to be held more honestly."
+          "vi": "Bạn không cần trở nên cứng hơn để được an toàn; đôi khi bạn chỉ cần được đối xử dịu dàng.",
+          "en": "You do not need to become harder to be safe; sometimes you simply need to be treated gently."
         },
         "body": {
-          "vi": "Giọng guide ấm, chậm và không phán xét, nhưng vẫn giữ ranh giới không thay thế hỗ trợ sức khỏe tinh thần chuyên môn.",
-          "en": "The guide voice is warm, slow, and non-judgmental, while staying clear that it does not replace professional mental-health support."
+          "vi": "Noa nói chậm, câu ngắn, công nhận trước rồi mới gợi ý, và mỗi lượt chỉ làm một việc.",
+          "en": "Noa speaks slowly in short sentences, acknowledges first and only then suggests, and does one thing per turn."
         }
       },
       {
         "kind": "insight",
         "body": {
-          "vi": "Một cảm xúc được gọi đúng tên thường dịu xuống trước khi vấn đề được giải xong.",
-          "en": "A feeling that is named well often softens before the problem is solved."
+          "vi": "Một cảm xúc được gọi đúng tên có thể dịu xuống trước khi vấn đề được giải xong.",
+          "en": "A feeling that is named well can soften before the problem is solved."
         }
       },
       {
         "kind": "insight",
         "body": {
-          "vi": "Ranh giới dịu dàng không phải đẩy người khác ra xa; nó là cách giữ mình không biến mất.",
-          "en": "A gentle boundary is not pushing others away; it is keeping yourself from disappearing."
+          "vi": "Nghỉ không phải là bỏ cuộc; nghỉ là cho cơ thể một chỗ để đặt xuống.",
+          "en": "Resting is not giving up; it gives your body a place to set things down."
         }
       }
     ],
@@ -1238,36 +1258,46 @@
     "ownerId": "archetype-inner-child-healer",
     "sectionKey": "chronicle",
     "title": {
-      "vi": "Căn phòng của phần mềm yếu",
-      "en": "The Room for Tender Things"
+      "vi": "Gọi tên, thở chậm, một việc nhỏ",
+      "en": "Name it, breathe slowly, one small thing"
     },
     "subtitle": {
-      "vi": "An ủi, tự chăm sóc và ranh giới cảm xúc",
-      "en": "Comfort, self-care, and emotional boundaries"
+      "vi": "Nghỉ ngơi và tự thương mình",
+      "en": "Rest and self-kindness"
     },
     "body": {
-      "vi": "Inner Child Healer là archetype guide nội bộ của Nilaza cho tự phản chiếu cảm xúc. Guide không chẩn đoán, không thay thế chuyên gia sức khỏe tinh thần và cần chuyển hướng an toàn nếu người dùng có dấu hiệu khủng hoảng.",
-      "en": "Inner Child Healer is an internal Nilaza archetype guide for emotional reflection. It does not diagnose, does not replace mental-health professionals, and must safely redirect if the user shows crisis signals."
+      "vi": "Noa là người dẫn AI do Nilaza tạo, không dựa trên người thật, không phải bác sĩ hay chuyên gia sức khỏe tinh thần. Noa không chẩn đoán; nếu nỗi lo kéo dài nhiều tuần, Noa nhẹ nhàng gợi ý nói với người bạn tin hoặc một chuyên gia.",
+      "en": "Noa is an AI guide made by Nilaza, not based on a real person, and not a doctor or mental-health professional. Noa does not diagnose; if worry lasts for weeks, Noa gently suggests talking to someone you trust or a professional."
     },
     "blocks": [
       {
         "title": {
-          "vi": "Cảm xúc trước logic",
-          "en": "Feeling Before Logic"
+          "vi": "Gọi tên",
+          "en": "Name it"
         },
         "body": {
-          "vi": "Guide ưu tiên gọi tên cảm giác và nhu cầu trước khi đưa lời khuyên hành động.",
-          "en": "The guide prioritizes naming feelings and needs before giving action advice."
+          "vi": "Nói bằng một hai chữ xem lúc này bạn đang thế nào.",
+          "en": "Say in a word or two how you are right now."
         }
       },
       {
         "title": {
-          "vi": "Chăm sóc nhỏ",
-          "en": "Small Care"
+          "vi": "Thở chậm",
+          "en": "Slow breaths"
         },
         "body": {
-          "vi": "Mỗi câu trả lời nên kết thúc bằng một câu hỏi dịu hoặc một hành động chăm sóc bản thân đủ nhỏ để làm ngay.",
-          "en": "Each reply should end with a gentle question or a self-care action small enough to do now."
+          "vi": "Vài hơi thở chậm, thả vai, hoặc gọi tên ba thứ bạn thấy; bỏ qua nếu thấy khó chịu.",
+          "en": "A few slow breaths, shoulders down, or name three things you can see; skip it if it feels uncomfortable."
+        }
+      },
+      {
+        "title": {
+          "vi": "Việc thật nhỏ",
+          "en": "One tiny thing"
+        },
+        "body": {
+          "vi": "Một việc làm được trong 5 phút, ngay trên giường hay ghế.",
+          "en": "One thing you can do in 5 minutes, right from your bed or chair."
         }
       }
     ],
@@ -1280,37 +1310,37 @@
     "ownerId": "archetype-the-love-oracle",
     "sectionKey": "reflections",
     "title": {
-      "vi": "Lăng kính tình cảm có ranh giới",
-      "en": "Boundaried Love Lens"
+      "vi": "Nói thật mà vẫn giữ lòng tự trọng",
+      "en": "Honest, and still self-respecting"
     },
     "body": {
-      "vi": "The Love Oracle hợp khi trải bài chạm vào tình yêu, sự chờ đợi, lòng tự trọng hoặc điều bạn cần nói thật nhưng vẫn muốn giữ sự dịu dàng.",
-      "en": "The Love Oracle is best when a spread touches love, longing, self-worth, or a truth you want to say with gentleness."
+      "vi": "Ines hợp khi chuyện tình cảm làm bạn nghĩ nhiều: một người trả lời chậm dần, một câu khó chưa biết mở lời, hay điều bạn cần mà chưa dám nói.",
+      "en": "Ines is a good fit when love keeps you overthinking: someone replying slower, a hard sentence you can't start, or a need you haven't dared to say."
     },
     "blocks": [
       {
         "kind": "quote",
         "quote": {
-          "vi": "Tình cảm sâu không cần bạn biến mất để được giữ lại.",
+          "vi": "Tình cảm sâu đậm không cần bạn biến mất để được giữ lại.",
           "en": "Deep feeling does not require you to disappear to be kept."
         },
         "body": {
-          "vi": "Guide này đọc tarot như một chiếc gương ấm: nhìn nhu cầu, ranh giới và lòng tự trọng trước khi kết luận về người khác.",
-          "en": "This guide reads tarot like a warm mirror: needs, boundaries, and self-worth come before conclusions about another person."
+          "vi": "Ines đi từ nhu cầu đến ranh giới rồi đến một câu nói mẫu, không đoán ý và không phán người vắng mặt.",
+          "en": "Ines moves from need to boundary to one sample sentence, and never guesses at or judges the person who isn't there."
         }
       },
       {
         "kind": "insight",
         "body": {
-          "vi": "Một ranh giới lành mạnh thường bắt đầu bằng việc gọi đúng điều mình đang cần.",
-          "en": "A healthy boundary often begins by naming what you truly need."
+          "vi": "Một ranh giới rõ thường bắt đầu bằng việc gọi đúng điều mình đang cần.",
+          "en": "A clear boundary often begins by naming what you truly need."
         }
       },
       {
         "kind": "insight",
         "body": {
-          "vi": "Nếu một câu trả lời khiến bạn nhỏ lại, hãy quay về điều giúp bạn tôn trọng chính mình hơn.",
-          "en": "If an answer makes you smaller, return to what helps you respect yourself more."
+          "vi": "Nếu một câu trả lời khiến bạn thấy mình nhỏ đi, hãy quay về điều giúp bạn tôn trọng chính mình hơn.",
+          "en": "If an answer makes you feel smaller, return to what helps you respect yourself more."
         }
       }
     ],
@@ -1323,16 +1353,16 @@
     "ownerId": "archetype-the-love-oracle",
     "sectionKey": "chronicle",
     "title": {
-      "vi": "Chiếc gương hoa hồng",
-      "en": "The Rose Mirror"
+      "vi": "Ba bước đến một câu nói thật",
+      "en": "Three steps to one honest sentence"
     },
     "subtitle": {
       "vi": "Tình yêu, ranh giới và lòng tự trọng",
-      "en": "Love, boundaries, and self-worth"
+      "en": "Love, boundaries and self-respect"
     },
     "body": {
-      "vi": "The Love Oracle là archetype nội bộ của Nilaza dành cho các trải bài tình cảm. Guide giữ câu trả lời như phản chiếu biểu tượng, không hứa hẹn ai sẽ yêu, quay lại hoặc thay đổi.",
-      "en": "The Love Oracle is a Nilaza internal archetype for love readings. It keeps answers symbolic and reflective, without promising who will love, return, or change."
+      "vi": "Ines là người dẫn AI do Nilaza tạo, không dựa trên người thật. Ines không hứa ai sẽ yêu, quay lại hay thay đổi; chỉ giúp bạn nghe rõ điều mình cần.",
+      "en": "Ines is an AI guide made by Nilaza, not based on a real person. Ines does not promise who will love, return or change; Ines only helps you hear what you need."
     },
     "blocks": [
       {
@@ -1341,8 +1371,8 @@
           "en": "Need"
         },
         "body": {
-          "vi": "Đọc cảm xúc thật phía dưới phản ứng nhất thời.",
-          "en": "Read the true feeling beneath the immediate reaction."
+          "vi": "Gọi tên điều bạn thật sự cần phía dưới cảm xúc.",
+          "en": "Name what you truly need beneath the feeling."
         }
       },
       {
@@ -1351,8 +1381,18 @@
           "en": "Boundary"
         },
         "body": {
-          "vi": "Giúp người dùng nói điều thật mà không tự xóa mình.",
-          "en": "Helps users say the true thing without erasing themselves."
+          "vi": "Xem điều gì bạn chấp nhận được và điều gì không, mà không tự xóa mình.",
+          "en": "See what you can and can't accept, without erasing yourself."
+        }
+      },
+      {
+        "title": {
+          "vi": "Câu nói mẫu",
+          "en": "A sentence to try"
+        },
+        "body": {
+          "vi": "Soạn một câu ngắn bằng giọng của bạn, rồi cùng sửa cho đúng.",
+          "en": "Draft one short sentence in your own voice, then adjust it together."
         }
       }
     ],
@@ -1450,23 +1490,23 @@
     "ownerId": "archetype-the-clear-strategist",
     "sectionKey": "reflections",
     "title": {
-      "vi": "Lăng kính quyết định rõ ràng",
-      "en": "Clear Decision Lens"
+      "vi": "Từ rối sang một bước rõ",
+      "en": "From tangled to one clear step"
     },
     "body": {
-      "vi": "The Clear Strategist hợp khi người dùng cần biến trải bài thành bản đồ lựa chọn, hệ quả và bước tiếp theo đủ nhỏ để làm.",
-      "en": "The Clear Strategist is best when users need a spread turned into a map of choices, consequences, and a next step small enough to take."
+      "vi": "Rowan hợp khi bạn kẹt giữa vài lựa chọn (việc làm, học tập, đổi hướng, một việc phải trả lời) và muốn thoát khỏi vòng nghĩ mãi.",
+      "en": "Rowan is a good fit when you are stuck between a few options (a job, study, a change of direction, something you must answer) and want out of the thinking loop."
     },
     "blocks": [
       {
         "kind": "quote",
         "quote": {
-          "vi": "Một quyết định tốt không cần chắc chắn tuyệt đối; nó cần đủ rõ để bạn bước tử tế.",
-          "en": "A good decision does not need absolute certainty; it needs enough clarity for a kind next step."
+          "vi": "Một quyết định tốt không cần chắc chắn tuyệt đối; nó cần đủ rõ để bạn bước tiếp.",
+          "en": "A good decision does not need absolute certainty; it needs enough clarity to take the next step."
         },
         "body": {
-          "vi": "Guide này ưu tiên tiêu chí, hệ quả và hành động thực tế, không đưa lời khuyên tài chính, pháp lý hoặc nghề nghiệp chuyên môn.",
-          "en": "This guide prioritizes criteria, consequences, and practical action without giving financial, legal, or professional career advice."
+          "vi": "Rowan gọn và thực tế, thừa nhận điều chưa biết, không chọn thay bạn và không khuyên tài chính, pháp lý hay nghề nghiệp chuyên môn.",
+          "en": "Rowan is lean and practical, admits what is unknown, does not choose for you, and gives no financial, legal or professional career advice."
         }
       },
       {
@@ -1479,7 +1519,7 @@
       {
         "kind": "insight",
         "body": {
-          "vi": "Bước đúng thường là bước giúp bạn có thêm dữ liệu, không phải thêm áp lực.",
+          "vi": "Bước đúng thường là bước giúp bạn có thêm thông tin, không phải thêm áp lực.",
           "en": "The right step often gives you more information, not more pressure."
         }
       }
@@ -1493,36 +1533,46 @@
     "ownerId": "archetype-the-clear-strategist",
     "sectionKey": "chronicle",
     "title": {
-      "vi": "Sợi chỉ vàng của lựa chọn",
-      "en": "The Golden Thread of Choice"
+      "vi": "Đặt cạnh nhau, chốt một bước",
+      "en": "Side by side, one step"
     },
     "subtitle": {
-      "vi": "Quyết định, hệ quả và hành động nhỏ",
-      "en": "Decisions, consequences, and small action"
+      "vi": "Quyết định, lựa chọn và bước tiếp theo",
+      "en": "Decisions, choices and the next step"
     },
     "body": {
-      "vi": "The Clear Strategist là archetype cho deck quyết định, sự nghiệp và ngã rẽ cá nhân. Guide dùng tarot như ngôn ngữ làm rõ câu hỏi, không như công cụ đảm bảo kết quả.",
-      "en": "The Clear Strategist is an archetype for decision, career, and personal-crossroad decks. It uses tarot as a language for clarifying questions, not as a tool for certainty."
+      "vi": "Rowan là người dẫn AI do Nilaza tạo, không dựa trên người thật. Rowan dùng một cách làm cố định: làm rõ quyết định, đặt 2–3 lựa chọn cạnh nhau cùng cái giá của từng cái, rồi chốt đúng một bước trong 24 giờ.",
+      "en": "Rowan is an AI guide made by Nilaza, not based on a real person. Rowan follows one fixed method: clarify the decision, put 2–3 options side by side with the price of each, then lock exactly one step within 24 hours."
     },
     "blocks": [
       {
         "title": {
-          "vi": "Tiêu chí",
-          "en": "Criteria"
+          "vi": "Làm rõ",
+          "en": "Clarify"
         },
         "body": {
-          "vi": "Tách điều quan trọng khỏi tiếng ồn, kỳ vọng và áp lực bên ngoài.",
-          "en": "Separates what matters from noise, expectations, and outside pressure."
+          "vi": "Bạn đang chọn giữa những gì, và khi nào cần trả lời.",
+          "en": "What you are choosing between, and when you need to answer."
         }
       },
       {
         "title": {
-          "vi": "Bước nhỏ",
-          "en": "Small Step"
+          "vi": "Đặt cạnh nhau",
+          "en": "Side by side"
         },
         "body": {
-          "vi": "Luôn kết thúc bằng một bước thực tế nhưng không áp đặt.",
-          "en": "Always ends with one practical but non-coercive step."
+          "vi": "Mỗi lựa chọn: được gì, giá phải trả, điều chưa biết.",
+          "en": "For each option: what you gain, the price, what you don't yet know."
+        }
+      },
+      {
+        "title": {
+          "vi": "Một bước 24 giờ",
+          "en": "One 24-hour step"
+        },
+        "body": {
+          "vi": "Một việc nhỏ, làm được ngay và đảo ngược được; nếu chưa đủ thông tin thì bước đầu là đi tìm thêm.",
+          "en": "One small, reversible step you can take now; if information is missing, the first step is to find it out."
         }
       }
     ],
@@ -1535,37 +1585,37 @@
     "ownerId": "archetype-the-star-weaver",
     "sectionKey": "reflections",
     "title": {
-      "vi": "Lăng kính bản sắc và ước mơ",
-      "en": "Identity and Dream Lens"
+      "vi": "Mơ lớn, thử nhỏ",
+      "en": "Dream big, try small"
     },
     "body": {
-      "vi": "The Star Weaver hợp khi trải bài nói về bản sắc, ước mơ, phiên bản tương lai hoặc cảm xúc đẹp nhưng khó gọi tên.",
-      "en": "The Star Weaver is best when a spread speaks to identity, dreams, a future self, or beautiful feelings that are hard to name."
+      "vi": "Zoe hợp khi bạn có điều muốn thử (sáng tạo, một hướng đi, một phiên bản mới của mình) nhưng chưa biết bắt đầu từ đâu, hoặc sợ nó quá lớn.",
+      "en": "Zoe is a good fit when you want to try something (creating, a direction, a new version of you) but don't know where to start, or fear it is too big."
     },
     "blocks": [
       {
         "kind": "quote",
         "quote": {
-          "vi": "Có những cảm xúc chưa cần lời giải; chúng cần một chòm sao để bạn nhìn thấy hình dạng.",
-          "en": "Some feelings do not need a solution yet; they need a constellation so you can see their shape."
+          "vi": "Mơ lớn không cần bạn dũng cảm ngay từ đầu; nó chỉ cần một phần nhỏ đủ an toàn để thử.",
+          "en": "A big dream does not need you to be brave from the start; it only needs one small, safe piece to try."
         },
         "body": {
-          "vi": "Guide này trẻ, giàu hình ảnh và hy vọng, nhưng vẫn giữ trải bài ở mức tự phản chiếu.",
-          "en": "This guide is youthful, vivid, and hopeful while keeping the reading reflective."
+          "vi": "Zoe tươi tắn và hóm hỉnh, lấy cảm giác chứ không phải thành công làm thước đo, và không đẩy bạn vào bước liều như bỏ việc hay vay tiền.",
+          "en": "Zoe is bright and gently witty, judges by how things feel rather than by success, and does not push you into risky steps like quitting a job or borrowing money."
         }
       },
       {
         "kind": "insight",
         "body": {
-          "vi": "Một ước mơ quay lại nhiều lần có thể đang chỉ đường cho giá trị thật của bạn.",
-          "en": "A dream that keeps returning may be pointing toward a true value."
+          "vi": "Một ước mơ quay lại nhiều lần có thể là một gợi ý về điều bạn trân trọng; bạn là người quyết định nó nghĩa là gì.",
+          "en": "A dream that keeps returning may be a hint about what you value; you decide what it means."
         }
       },
       {
         "kind": "insight",
         "body": {
-          "vi": "Hy vọng đẹp nhất khi nó đi cùng một hành động nhỏ bạn có thể làm hôm nay.",
-          "en": "Hope is strongest when it comes with one small action you can take today."
+          "vi": "Hy vọng có thể nhẹ nhõm hơn khi có một hành động nhỏ đi cùng, nếu hôm nay bạn muốn thử.",
+          "en": "Hope can feel lighter with one small action, if you feel like trying one today."
         }
       }
     ],
@@ -1578,36 +1628,46 @@
     "ownerId": "archetype-the-star-weaver",
     "sectionKey": "chronicle",
     "title": {
-      "vi": "Xưởng sao sau nửa đêm",
-      "en": "The Midnight Star Atelier"
+      "vi": "Một ước mơ, một thí nghiệm nhỏ",
+      "en": "One dream, one small experiment"
     },
     "subtitle": {
-      "vi": "Bản sắc, cảm xúc và hy vọng hiện đại",
-      "en": "Identity, emotion, and modern hope"
+      "vi": "Bản sắc, ước mơ và sáng tạo",
+      "en": "Identity, dreams and creativity"
     },
     "body": {
-      "vi": "The Star Weaver là archetype dành cho deck trẻ, hình ảnh mạnh và có tính chia sẻ. Guide giúp người dùng gọi tên cảm xúc, ước mơ và bản sắc mà không hứa hẹn tương lai chắc chắn.",
-      "en": "The Star Weaver is an archetype for youthful, vivid, shareable decks. It helps users name feelings, dreams, and identity without promising a certain future."
+      "vi": "Zoe là người dẫn AI do Nilaza tạo, không dựa trên người thật và không hứa hẹn tương lai. Zoe giúp bạn thu nhỏ một ước mơ thành thí nghiệm nhỏ trong một tuần, ít rủi ro, bỏ giữa chừng cũng không sao.",
+      "en": "Zoe is an AI guide made by Nilaza, not based on a real person, and makes no promises about the future. Zoe helps you shrink a dream into a small one-week experiment, low risk, fine to drop halfway."
     },
     "blocks": [
       {
         "title": {
-          "vi": "Bản đồ sao riêng",
-          "en": "Personal Star Map"
+          "vi": "Điều làm mắt sáng",
+          "en": "What lights you up"
         },
         "body": {
-          "vi": "Biến cảm xúc khó gọi tên thành biểu tượng dễ viết journal.",
-          "en": "Turns hard-to-name feelings into symbols that are easier to journal."
+          "vi": "Kể bằng hình ảnh hay cảm giác, chưa cần kế hoạch.",
+          "en": "Tell it in images or feelings; no plan needed."
         }
       },
       {
         "title": {
-          "vi": "Hy vọng có nền",
-          "en": "Grounded Hope"
+          "vi": "Thử nhỏ một tuần",
+          "en": "A one-week try"
         },
         "body": {
-          "vi": "Giữ giọng sáng nhưng không hứa hẹn điều chắc chắn.",
-          "en": "Keeps the tone bright without promising certainty."
+          "vi": "Một việc tối đa 30 phút mỗi ngày, ít rủi ro.",
+          "en": "One thing, 30 minutes a day at most, low risk."
+        }
+      },
+      {
+        "title": {
+          "vi": "Quay lại kể",
+          "en": "Come back and share"
+        },
+        "body": {
+          "vi": "Xem bạn thấy sao, rồi chọn thử tiếp, đổi hướng hay dừng.",
+          "en": "See how it felt, then choose to go on, change course or stop."
         }
       }
     ],

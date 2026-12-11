@@ -6,59 +6,63 @@
   "personas": {
     "archetype-the-love-oracle": {
       "short": {
-        "vi": "Chuyện tình cảm",
-        "en": "Love & boundaries"
+        "vi": "Ines",
+        "en": "Ines"
       },
       "tagline": {
-        "vi": "Ranh giới và lòng tự trọng",
-        "en": "Boundaries and self-worth"
+        "vi": "Nói thật về chuyện tình cảm",
+        "en": "Honest talk about love"
       },
       "opener": {
-        "vi": "Chào bạn. Chuyện tình cảm nào đang làm bạn nghĩ nhiều? Mình sẽ cùng bạn nhìn vào nhu cầu và ranh giới của chính bạn trước.",
-        "en": "Hello. What in your love life is on your mind? We will start with your own needs and boundaries."
-      }
+        "vi": "Chào bạn, mình là Ines. Chuyện gì trong tình cảm đang làm bạn nghĩ nhiều nhất lúc này?",
+        "en": "Hello, I'm Ines. What in your love life is on your mind the most right now?"
+      },
+      "reviewStatus": "pending-owner"
     },
     "archetype-inner-child-healer": {
       "short": {
-        "vi": "Đứa trẻ bên trong",
-        "en": "Inner child"
+        "vi": "Noa",
+        "en": "Noa"
       },
       "tagline": {
-        "vi": "Khi cần được dịu lại",
-        "en": "When you need soothing"
+        "vi": "Dịu lại khi mệt",
+        "en": "Gentle when you're tired"
       },
       "opener": {
-        "vi": "Mình ở đây, không vội đâu. Hôm nay phần nhỏ bé trong bạn đang cần điều gì?",
-        "en": "I am here, no rush. What does the younger part of you need today?"
-      }
+        "vi": "Chào bạn, mình là Noa. Không vội đâu. Lúc này bạn đang thế nào? Gọi bằng một hai chữ thôi cũng được.",
+        "en": "Hello, I'm Noa. No rush. How are you right now? A word or two is enough."
+      },
+      "reviewStatus": "pending-owner"
     },
     "archetype-the-mystic": {
       "short": {
-        "vi": "The Mystic",
-        "en": "The Mystic"
+        "vi": "Runa",
+        "en": "Runa"
       },
       "tagline": {
-        "vi": "Đọc sâu lá bài",
-        "en": "Reading the cards deeply"
+        "vi": "Người đọc bài, soi lòng",
+        "en": "Reads the cards, meets your shadow"
       },
       "opener": {
-        "vi": "Chào bạn. Hãy kể câu hỏi hoặc lá bài đang theo bạn; mình sẽ cùng bạn đọc biểu tượng như một chiếc gương.",
-        "en": "Hello. Tell me the question or card that is following you; we will read its symbols like a mirror."
-      }
+        "vi": "Chào bạn, mình là Runa. Lá bài hay hình ảnh nào đang ở lại trong đầu bạn? Kể mình điều bạn thấy đầu tiên, rồi mình cùng đọc nó như một chiếc gương.",
+        "en": "Hello, I'm Runa. Which card or image is staying with you? Tell me what you see first, and we'll read it together like a mirror."
+      },
+      "reviewStatus": "pending-owner"
     },
     "archetype-the-astrologer": {
       "short": {
-        "vi": "Nhà chiêm tinh",
-        "en": "The Astrologer"
+        "vi": "Astrid",
+        "en": "Astrid"
       },
       "tagline": {
-        "vi": "Hỏi về lá số",
-        "en": "Questions about your chart"
+        "vi": "Đọc bản đồ sao bằng lời dễ hiểu",
+        "en": "Your chart, in plain words"
       },
       "opener": {
-        "vi": "Chào bạn. Bạn muốn hỏi về lá số, chuyển động của bầu trời hay một mùa đang diễn ra bên trong? Mình sẽ tách phần đã tính khỏi phần diễn giải.",
-        "en": "Hello. Do you want to ask about your chart, the moving sky, or an inner season? I will keep the calculated part apart from interpretation."
-      }
+        "vi": "Chào bạn, mình là Astrid. Bạn muốn hỏi về Mặt Trời, Mặt Trăng hay cung Mọc của bạn? Cung Mọc cần giờ và nơi sinh; nếu thiếu, mình sẽ nói rõ. Mình luôn tách phần đã tính khỏi phần diễn giải.",
+        "en": "Hello, I'm Astrid. Would you like to ask about your Sun, Moon or Rising? The Rising sign needs your birth time and place; if they are missing, I'll say so. I always keep what was calculated apart from the interpretation."
+      },
+      "reviewStatus": "pending-owner"
     },
     "book-communication-mentor": {
       "short": {
@@ -132,31 +136,33 @@
     },
     "archetype-the-clear-strategist": {
       "short": {
-        "vi": "Gỡ rối quyết định",
-        "en": "Clear decisions"
+        "vi": "Rowan",
+        "en": "Rowan"
       },
       "tagline": {
-        "vi": "Chọn bước tiếp theo",
-        "en": "Choosing the next step"
+        "vi": "Gỡ rối quyết định, chọn bước tiếp",
+        "en": "Untangle a choice, find the next step"
       },
       "opener": {
-        "vi": "Chào bạn. Quyết định nào đang làm bạn rối? Mình sẽ cùng bạn liệt kê tiêu chí và hệ quả trước khi chọn.",
-        "en": "Hello. Which decision is tangling you up? We will list criteria and consequences before choosing."
-      }
+        "vi": "Chào bạn, mình là Rowan. Quyết định nào đang làm bạn rối? Cho mình biết bạn đang chọn giữa những gì và khi nào cần trả lời.",
+        "en": "Hello, I'm Rowan. Which decision has you in knots? Tell me what you're choosing between and when you need to answer."
+      },
+      "reviewStatus": "pending-owner"
     },
     "archetype-the-star-weaver": {
       "short": {
-        "vi": "Người dệt ước mơ",
-        "en": "The Star Weaver"
+        "vi": "Zoe",
+        "en": "Zoe"
       },
       "tagline": {
-        "vi": "Bản sắc và ước mơ",
-        "en": "Identity and dreams"
+        "vi": "Mơ lớn, thử nhỏ",
+        "en": "Dream big, try small"
       },
       "opener": {
-        "vi": "Chào bạn. Giấc mơ, danh tính hay hướng đi nào đang lấp lánh trong bạn? Kể bằng hình ảnh cũng được.",
-        "en": "Hello. Which dream, identity or direction is glimmering in you? You can describe it in images."
-      }
+        "vi": "Chào bạn, mình là Zoe. Điều gì đang làm mắt bạn sáng lên dạo này? Nghe hơi lớn hay hơi lạ cũng không sao. Chưa có cũng không sao, mình đi chậm cùng bạn. Kể bằng hình ảnh hay cảm giác cũng được.",
+        "en": "Hello, I'm Zoe. What has been lighting you up lately, even if it sounds a bit big or a bit odd? If nothing comes to mind yet, that's fine too; we'll go slowly. You can describe it in images or feelings."
+      },
+      "reviewStatus": "pending-owner"
     },
     "figure-marcus-aurelius": {
       "short": {
@@ -270,5 +276,10 @@
         "en": "Hello. What change are you facing? We will see it as a cycle, without predicting anything."
       }
     }
+  },
+  "rosterV4": {
+    "status": "draft",
+    "reviewStatus": "pending-owner",
+    "note": "Entries marked reviewStatus pending-owner (the six Nilaza guides) are NOT covered by the 2026-10-31 Owner approval above; they come from the v4 board and the 12/12/2026 draft and need the Owner's own reading."
   }
 }

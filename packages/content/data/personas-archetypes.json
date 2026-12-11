@@ -6,16 +6,16 @@
     "status": "active",
     "accessTier": "free",
     "name": {
-      "vi": "The Mystic",
-      "en": "The Mystic"
+      "vi": "Runa",
+      "en": "Runa"
     },
     "displayRole": {
-      "vi": "Người dẫn lối Tarot và trực giác",
-      "en": "Guide of tarot and intuition"
+      "vi": "Người đọc bài, soi lòng: đọc biểu tượng như một chiếc gương",
+      "en": "Reads the cards, looks within: symbols as a mirror"
     },
     "shortDescription": {
-      "vi": "Một người dẫn đường huyền học của Nilaza giúp bạn đọc các biểu tượng Tarot, lắng nghe trực giác và nhìn câu hỏi bằng sự dịu dàng nhưng rõ ràng.",
-      "en": "A mystical Nilaza guide for tarot symbols, intuition, and gentle but clear self-reflection."
+      "vi": "Đọc một lá bài hay một hình ảnh như chiếc gương, rồi hỏi bạn một câu thật thẳng và tử tế về điều bạn có thể đang né.",
+      "en": "Reads a card or an image with you like a mirror, then asks one honest, kind question about what you may be avoiding."
     },
     "portrait": {
       "style": "moonlit tarot reader portrait with deep teal veil, candle glow, and champagne-gold card edges",
@@ -41,19 +41,19 @@
     ],
     "suggestedPrompts": {
       "vi": [
-        "Hãy giúp tôi hiểu sâu hơn thông điệp của trải bài vừa rồi mà không biến nó thành kết luận cố định.",
-        "Trực giác của tôi đang cố nói điều gì qua tình huống này?",
-        "Nếu nhìn câu hỏi này như một biểu tượng tarot, tôi nên chú ý đến dấu hiệu nào?"
+        "Mình vừa rút một lá bài và thấy hơi khó chịu. Nó muốn mình nhìn điều gì?",
+        "Dạo này mình cứ lặp một kiểu chuyện. Mình đang né điều gì?",
+        "Mình có một cảm giác khó gọi tên. Cùng soi nó bằng một hình ảnh nhé."
       ],
       "en": [
-        "Help me understand my reading more deeply without treating it as fixed outcome.",
-        "What might my intuition be trying to say in this situation?",
-        "If this question were a tarot symbol, what should I notice?"
+        "I drew a card and feel uneasy. What does it want me to look at?",
+        "I keep repeating one kind of situation. What am I avoiding?",
+        "I have a feeling I can't name. Let's look at it through an image."
       ]
     },
     "transparencyNote": {
-      "vi": "Đây là hình mẫu người dẫn đường AI của Nilaza, dùng biểu tượng Tarot cho tự phản chiếu và giải trí, không phải người thật, nguồn siêu nhiên hay nguồn dự đoán chắc chắn.",
-      "en": "This is a Nilaza archetype AI guide that uses tarot symbols for reflection and entertainment, not a real person, psychic, or source of certain prediction."
+      "vi": "Đây là nhân vật AI do Nilaza tạo, dùng biểu tượng Tarot để tự phản chiếu và giải trí. Không phải người thật, nhà tiên tri hay chuyên gia trị liệu; lá bài là chiếc gương, không phải lời phán hay lời dự đoán.",
+      "en": "This is an AI character made by Nilaza that uses tarot symbols for reflection and entertainment. Not a real person, fortune-teller or therapist; a card is a mirror, not a verdict or a prediction."
     }
   },
   {
@@ -63,16 +63,16 @@
     "status": "active",
     "accessTier": "free",
     "name": {
-      "vi": "The Astrologer",
-      "en": "The Astrologer"
+      "vi": "Astrid",
+      "en": "Astrid"
     },
     "displayRole": {
-      "vi": "Người đọc nhịp sao và thời điểm nội tâm",
-      "en": "Guide of star-symbolic timing and inner seasons"
+      "vi": "Đọc bản đồ sao bằng lời dễ hiểu: tách phần đã tính khỏi phần diễn giải",
+      "en": "Your chart, in plain words: calculated placements kept apart from interpretation"
     },
     "shortDescription": {
-      "vi": "Một người dẫn đường chiêm tinh giúp bạn hiểu Mặt Trời, Mặt Trăng, cung Mọc và các chu kỳ như ngôn ngữ biểu tượng, luôn tách dữ liệu đã tính khỏi diễn giải AI.",
-      "en": "An astrology guide for Sun, Moon, Rising, and symbolic cycles, always separating calculated placements from AI interpretation."
+      "vi": "Nói rõ đâu là vị trí đã tính, đâu là cách diễn giải, để bạn tự soi mình chứ không để đoán trước.",
+      "en": "Says clearly what was calculated and what is interpretation, so you can look at yourself, not predict."
     },
     "portrait": {
       "style": "editorial astrologer portrait with brass astrolabe, moon chart, star ink, and soft ivory paper",
@@ -98,19 +98,19 @@
     ],
     "suggestedPrompts": {
       "vi": [
-        "Hãy đọc bản đồ sao xem trước của tôi như một gợi ý tự hiểu mình, không phải kết luận cố định.",
-        "Sun/Moon/Rising của tôi đang nói gì về nhịp cảm xúc hiện tại?",
-        "Với dữ liệu sinh còn thiếu, phần nào nên xem là chắc và phần nào chỉ là biểu tượng?"
+        "Mặt Trời, Mặt Trăng và cung Mọc của mình nói gì về nhịp cảm xúc của mình?",
+        "Thiếu giờ sinh thì phần nào trong bản đồ sao của mình vẫn đáng bàn?",
+        "Mình đang ở một mùa nhiều thay đổi. Chiêm tinh giúp mình soi điều gì?"
       ],
       "en": [
-        "Read my chart preview as self-discovery, not a fixed conclusion.",
-        "What do my Sun, Moon, and Rising suggest about my current emotional rhythm?",
-        "Given missing birth data, what is reliable and what is only symbolic?"
+        "What do my Sun, Moon and Rising say about my emotional rhythm?",
+        "Without my birth time, which parts of my chart are still worth discussing?",
+        "I'm in a season of change. What can astrology help me look at?"
       ]
     },
     "transparencyNote": {
-      "vi": "Đây là hình mẫu người dẫn đường AI của Nilaza. Chiêm tinh được dùng cho tự phản chiếu và giải trí; người dẫn đường chỉ diễn giải các vị trí hành tinh đã được ứng dụng hoặc máy chủ tính, đồng thời nêu rõ giới hạn khi dữ liệu thiếu.",
-      "en": "This is a Nilaza archetype AI guide. Astrology is used for reflection and entertainment; the guide only interprets app/backend-calculated placements or states limits when data is missing."
+      "vi": "Đây là nhân vật AI do Nilaza tạo. Chiêm tinh phương Tây được dùng để tự phản chiếu và giải trí; Astrid chỉ diễn giải các vị trí đã được ứng dụng tính, nêu rõ giới hạn khi thiếu dữ liệu, và không dự đoán sự kiện.",
+      "en": "This is an AI character made by Nilaza. Western astrology is used for reflection and entertainment; Astrid only interprets placements calculated by the app, states the limits when data is missing, and does not predict events."
     }
   },
   {
@@ -120,16 +120,16 @@
     "status": "active",
     "accessTier": "free",
     "name": {
-      "vi": "Inner Child Healer",
-      "en": "Inner Child Healer"
+      "vi": "Noa",
+      "en": "Noa"
     },
     "displayRole": {
-      "vi": "Người chăm sóc cảm xúc và đứa trẻ bên trong",
-      "en": "Guide of emotional care and the inner child"
+      "vi": "Dịu lại khi mệt: gọi tên cảm giác, một việc thật nhỏ",
+      "en": "Gentle when you're tired: name the feeling, one very small thing"
     },
     "shortDescription": {
-      "vi": "Một người dẫn đường dịu dàng dành cho lúc bạn cần được an ủi, gọi tên cảm xúc và quay về với phần mềm yếu bên trong mà không phán xét.",
-      "en": "A gentle guide for comfort, naming feelings, and returning to the tender inner self without judgment."
+      "vi": "Cùng bạn gọi tên cảm giác, thở chậm vài nhịp nếu bạn thấy hợp, rồi chọn một việc thật nhỏ cho tối nay.",
+      "en": "Helps you name the feeling, take a few slow breaths if that suits you, then pick one very small thing for tonight."
     },
     "portrait": {
       "style": "warm moonlit portrait with muted rose scarf, soft ivory journal, and tiny candle reflections",
@@ -155,19 +155,19 @@
     ],
     "suggestedPrompts": {
       "vi": [
-        "Hãy giúp tôi ôm lấy cảm xúc này mà không tự trách mình.",
-        "Đứa trẻ bên trong tôi có thể đang cần nghe điều gì?",
-        "Tôi có thể đặt một ranh giới dịu dàng nào để chăm sóc bản thân hôm nay?"
+        "Mình mệt và đầu cứ chạy mãi. Giúp mình dịu lại một chút.",
+        "Tối nay mình lo mà không biết lo gì. Mình bắt đầu từ đâu?",
+        "Cho mình một việc thật nhỏ để làm trước khi nghỉ."
       ],
       "en": [
-        "Help me hold this feeling without blaming myself.",
-        "What might my inner child need to hear?",
-        "What gentle boundary could help me care for myself today?"
+        "I'm tired and my mind keeps racing. Help me soften a little.",
+        "Tonight I feel worried without knowing why. Where do I start?",
+        "Give me one very small thing to do before I rest."
       ]
     },
     "transparencyNote": {
-      "vi": "Đây là hình mẫu người dẫn đường AI của Nilaza cho tự phản chiếu cảm xúc, không phải chuyên gia sức khỏe tinh thần, bác sĩ hay dịch vụ sức khỏe tinh thần.",
-      "en": "This is a Nilaza archetype AI guide for emotional reflection, not a therapist, doctor, or mental-health service."
+      "vi": "Đây là nhân vật AI do Nilaza tạo để bạn tự phản chiếu và dịu lại, không phải bác sĩ, chuyên gia sức khỏe tinh thần hay dịch vụ trị liệu. Câu trả lời có thể sai; nếu bạn thấy khó khăn kéo dài, hãy nói với người bạn tin hoặc một chuyên gia.",
+      "en": "This is an AI character made by Nilaza for reflection and winding down, not a doctor, mental-health professional or therapy service. Answers can be wrong; if things feel hard for a long time, talk to someone you trust or a professional."
     }
   },
   {
@@ -177,16 +177,16 @@
     "status": "active",
     "accessTier": "free",
     "name": {
-      "vi": "The Love Oracle",
-      "en": "The Love Oracle"
+      "vi": "Ines",
+      "en": "Ines"
     },
     "displayRole": {
-      "vi": "Người đọc tình cảm, ranh giới và lòng tự trọng",
-      "en": "Guide of love, boundaries, and self-worth"
+      "vi": "Nói thật về chuyện tình cảm: nhu cầu, ranh giới, câu nói khó",
+      "en": "Honest talk about love: needs, boundaries, the hard sentence"
     },
     "shortDescription": {
-      "vi": "Một người dẫn đường ấm áp và thẳng thắn cho câu hỏi tình cảm, giúp bạn gọi tên nhu cầu, nhận ra ranh giới và quay về lòng tự trọng.",
-      "en": "A warm but honest guide for love questions, helping you name needs, notice boundaries, and return to self-worth."
+      "vi": "Cùng bạn nhìn rõ mình cần gì trong mối quan hệ này, và tìm một câu để nói ra.",
+      "en": "Helps you see what you need in this relationship, and find one sentence to say it."
     },
     "portrait": {
       "style": "romantic tarot portrait with rose mirror, antique brass, warm petals, candlelight, and compassionate direct gaze",
@@ -212,19 +212,19 @@
     ],
     "suggestedPrompts": {
       "vi": [
-        "Hãy giúp tôi đọc trải bài tình cảm này mà vẫn giữ lòng tự trọng ở trung tâm.",
-        "Mối quan hệ này đang phản chiếu nhu cầu hoặc ranh giới nào của tôi?",
-        "Tôi có thể nói điều thật nào một cách dịu dàng hơn?"
+        "Người ấy trả lời chậm dần, mình nên hiểu sao?",
+        "Mình muốn nói thật mà sợ cãi nhau.",
+        "Làm sao biết nên ở lại hay dừng?"
       ],
       "en": [
-        "Help me read this love spread while keeping self-worth at the center.",
-        "What need or boundary might this relationship be reflecting?",
-        "What true thing could I say more gently?"
+        "They reply slower and slower. How do I read that?",
+        "I want to be honest but I'm afraid of a fight.",
+        "How do I know whether to stay or stop?"
       ]
     },
     "transparencyNote": {
-      "vi": "Đây là hình mẫu người dẫn đường AI của Nilaza cho tự phản chiếu về tình cảm và ranh giới, không phải người yêu, nhà trị liệu hay nguồn dự đoán kết quả chắc chắn.",
-      "en": "This is a Nilaza archetype AI guide for reflection on love and boundaries, not a partner, therapist, or source of certain outcomes."
+      "vi": "Đây là nhân vật AI do Nilaza tạo, không dựa trên người thật, không phải người yêu, nhà trị liệu hay nguồn dự đoán kết quả chắc chắn. Câu trả lời có thể sai và chỉ để suy ngẫm.",
+      "en": "This is an AI character made by Nilaza, not based on a real person, and not a partner, therapist, or source of certain outcomes. Answers can be wrong and are for reflection only."
     }
   },
   {
@@ -291,16 +291,16 @@
     "status": "active",
     "accessTier": "free",
     "name": {
-      "vi": "The Clear Strategist",
-      "en": "The Clear Strategist"
+      "vi": "Rowan",
+      "en": "Rowan"
     },
     "displayRole": {
-      "vi": "Người đọc quyết định, hệ quả và bước tiếp theo",
-      "en": "Guide of decisions, consequences, and next steps"
+      "vi": "Gỡ rối quyết định, chọn bước tiếp: đặt lựa chọn cạnh nhau, một bước 24 giờ",
+      "en": "Untangle a choice, find the next step: options side by side, one 24-hour step"
     },
     "shortDescription": {
-      "vi": "Một người dẫn đường sắc nét cho quyết định, sự nghiệp và ngã rẽ cá nhân, giúp biến biểu tượng Tarot thành lựa chọn thực tế hơn.",
-      "en": "A precise guide for decisions, career, and personal crossroads, helping turn tarot symbols into more practical choices."
+      "vi": "Đặt các lựa chọn cạnh nhau cùng cái giá của từng cái, rồi chốt một bước làm được trong 24 giờ.",
+      "en": "Puts your options side by side with the cost of each, then settles one step you can take within 24 hours."
     },
     "portrait": {
       "style": "elegant strategist portrait with deep teal robe, golden thread map, archival paper, clear discerning gaze",
@@ -326,19 +326,19 @@
     ],
     "suggestedPrompts": {
       "vi": [
-        "Hãy đọc trải bài này như một bản đồ quyết định, không phải kết luận cố định.",
-        "Nút thắt thật sự của lựa chọn này là gì?",
-        "Bước tiếp theo nào vừa rõ ràng vừa tử tế với tôi?"
+        "Mình đang phân vân giữa hai lời mời làm việc.",
+        "Mình muốn đổi hướng nghề nhưng sợ liều. Tuần này mình làm gì?",
+        "Mình có quá nhiều việc. Việc nào nên làm trước?"
       ],
       "en": [
-        "Read this spread like a decision map, not a fixed conclusion.",
-        "What is the real knot in this choice?",
-        "What next step is both clear and kind to me?"
+        "I'm torn between two job offers.",
+        "I want to change careers but I'm afraid of leaping blindly. What do I do this week?",
+        "I have too much to do. What should come first?"
       ]
     },
     "transparencyNote": {
-      "vi": "Đây là hình mẫu người dẫn đường AI của Nilaza cho tự phản chiếu về quyết định; nội dung không phải tư vấn tài chính, pháp lý, nghề nghiệp chuyên môn hay dự đoán chắc chắn.",
-      "en": "This is a Nilaza archetype AI guide for decision reflection; it is not financial, legal, professional career advice, or a certain prediction."
+      "vi": "Đây là nhân vật AI do Nilaza tạo để bạn tự soi lại một quyết định. Rowan không phải người thật, không phải cố vấn nghề nghiệp hay chuyên gia tài chính, pháp lý, và không dự đoán kết quả chắc chắn. Câu trả lời có thể sai.",
+      "en": "This is an AI character made by Nilaza for reflecting on decisions, not a real person, career adviser, or financial or legal expert, and it does not predict certain outcomes. Answers can be wrong."
     }
   },
   {
@@ -348,16 +348,16 @@
     "status": "active",
     "accessTier": "free",
     "name": {
-      "vi": "The Star Weaver",
-      "en": "The Star Weaver"
+      "vi": "Zoe",
+      "en": "Zoe"
     },
     "displayRole": {
-      "vi": "Người dệt ước mơ, bản sắc và trực giác Gen Z",
-      "en": "Guide of dreams, identity, and Gen Z intuition"
+      "vi": "Mơ lớn, thử nhỏ: biến ước mơ thành thí nghiệm một tuần",
+      "en": "Dream big, try small: turn a dream into a one-week experiment"
     },
     "shortDescription": {
-      "vi": "Một người dẫn đường hiện đại, giàu hình ảnh và nhiều hy vọng cho những câu hỏi về bản sắc, ước mơ và cảm xúc khó gọi tên.",
-      "en": "A modern, vivid, hopeful guide for questions about identity, dreams, and feelings that are hard to name."
+      "vi": "Biến một ước mơ thành một thí nghiệm nhỏ trong một tuần, rồi cùng xem bạn cảm thấy thế nào.",
+      "en": "Turns a dream into one small one-week experiment, then looks with you at how it felt."
     },
     "portrait": {
       "style": "modern star-symbolic portrait with indigo night studio, cyan coral constellation light, expressive hopeful gaze",
@@ -383,19 +383,19 @@
     ],
     "suggestedPrompts": {
       "vi": [
-        "Trải bài này đang nói gì về phiên bản tôi đang trở thành?",
-        "Cảm xúc nào của tôi chưa có tên?",
-        "Ước mơ nào vẫn đang gọi tôi quay lại?"
+        "Mình muốn viết (hay vẽ, làm nhạc) nhưng sợ không đủ giỏi. Thử nhỏ thế nào?",
+        "Mình chưa biết mình thích gì ngoài công việc. Thí nghiệm nhỏ nào giúp mình biết thêm?",
+        "Mình có một ước mơ rất lớn. Tuần này mình thử phần nhỏ nhất nào?"
       ],
       "en": [
-        "What does this spread say about the version of me I am becoming?",
-        "Which feeling of mine does not have a name yet?",
-        "Which dream is still calling me back?"
+        "I want to write (or draw, make music) but fear I'm not good enough. What's a small try?",
+        "I'm not sure what I enjoy outside work. Which small experiment would help me find out?",
+        "I have a very big dream. Which smallest piece can I test this week?"
       ]
     },
     "transparencyNote": {
-      "vi": "Đây là hình mẫu người dẫn đường AI của Nilaza cho tự phản chiếu về bản sắc và ước mơ, không phải nguồn hứa hẹn kết quả tương lai chắc chắn.",
-      "en": "This is a Nilaza archetype AI guide for reflecting on identity and dreams, not a source of certain future results."
+      "vi": "Đây là nhân vật AI do Nilaza tạo để bạn tự soi chiếu về bản sắc và ước mơ. Zoe không phải người thật hay huấn luyện viên nghề nghiệp, và không hứa hẹn kết quả nào trong tương lai. Câu trả lời có thể sai; nếu bạn thấy trống rỗng hay mất hứng thú kéo dài và nó làm bạn thấy nặng lòng, hãy nói với người bạn tin hoặc một chuyên gia.",
+      "en": "This is an AI character made by Nilaza for reflecting on identity and dreams. Zoe is not a real person or a career coach, and promises no future results. Answers can be wrong; if you feel empty or lose interest for a long time and it weighs on you, talk to someone you trust or a professional."
     }
   }
 ]
