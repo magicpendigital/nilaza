@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "taskId": "plan-sync-2026-12-11",
+  "ownerAgent": "backend_ai_agent",
+  "lane": "Docs: PLAN.md sync across parallel sessions (merge-marker cleanup)",
+  "goal": "Remove the merge-conflict markers and stale duplicate paragraphs that reached main (via PR 164, still present after PR 166), keep one copy of each status line, add the parallel-session rule and table. Docs only.",
+  "successCriteria": [
+    "PLAN.md has no conflict marker line and one copy of N2, N3 and each GR paragraph.",
+    "Header carries the 11/12 Council/Admin entry and the 10/12 access-events entries unchanged in meaning.",
+    "validate:governance and feature:preflight pass."
+  ],
+  "writeScope": [
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No code, SQL, Edge Function, secret or setting. Registry and design files untouched. Other sessions' branches untouched."
+  ],
+  "impact": {
+    "entryPoint": "PLAN.md only (read first by every agent and the Owner).",
+    "dataWrite": "None: documentation text only, no local, Supabase or Admin data written.",
+    "backendContract": "None: no endpoint, Edge Function or migration is touched.",
+    "adminVisibility": "None; Admin staging rebuilds on push as for any main push.",
+    "privacySafety": "None: no user data, no secret and no personal detail is added to the file.",
+    "observability": "None: no event, counter or log changes; Admin staging only rebuilds on push.",
+    "rollback": "git revert of the single commit."
+  },
+  "canonicalContracts": [
+    "CLAUDE.md delivery rule",
+    "PLAN.md update rules 1-5"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Rules and the two sessions' PLAN.md changes.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Rules and the two sessions' PLAN.md changes.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Rules and the two sessions' PLAN.md changes.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/feature-plans/council-admin-design-2026-12-11.json",
+      "reason": "Rules and the two sessions' PLAN.md changes.",
+      "sha256": "e822c2e4c7ff7478c3471c06282d1541137a7031dacd27c11fa29a1892c8040d"
+    },
+    {
+      "path": "docs/feature-plans/access-events-rollout-2026-12-10.json",
+      "reason": "Rules and the two sessions' PLAN.md changes.",
+      "sha256": "7905d3530f5ec4d90aeafdce98fbd6713761840d4007872219d99296ba93adaf"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before code edits; delivery rule followed."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Sign-in, quota and switch on every model call; output validated inside the router; sensitive route with zdr/data_collection deny; only used context sent."
+    },
+    {
+      "name": "nilaza-brand-experience",
+      "decision": "verified-current",
+      "evidence": "Public privacy page and in-app consent copy only: plain accented Vietnamese and English, no command tone, checked with validate:brand and validate:public-content."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Reuses repository router, providers and price book; no new package or provider."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Tables closed to anon and authenticated; Admin functions check ai.manage / content.draft; verify_jwt stays on.",
+    "sensitiveData": "No user data in the new tables.",
+    "secretsLogging": "No secret read or written; .env not read.",
+    "externalInput": "Admin RPCs validate every field; times UTC; overlap blocked by exclusion constraint.",
+    "dependencies": "No package added.",
+    "migrationRelease": "Migration applied and function deployed under the Owner approval of 10/12 by hash; premiumOnSale and any event stay Owner actions.",
+    "stopCondition": "Stop if the hash differs, the readback fails or the unauthenticated call is not 401.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "PLAN.md edited before this record was committed; record written right after, same branch from origin/main adfeec0 (11/12/2026).",
+    "paths": [
+      "PLAN.md"
+    ]
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở PLAN.md: không còn dòng bắt đầu bằng <<<<<<<, =======, >>>>>>>; mục N2/N3 chỉ một bản; dòng đầu có mục 11/12 và 10/12; quy tắc 6 và bảng phiên song song nằm dưới quy tắc cập nhật.",
+  "residualRisk": "Phiên Data safety (commit cục bộ 343e1a4) và phiên Hội đồng/Admin còn có thể sửa PLAN.md; họ cần gộp origin/main trước. Dòng đầu rất dài, chưa tách.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}
