@@ -334,6 +334,64 @@
       "featurePlans": [
         "docs/feature-plans/guide-recommender-design-2026-12-08.json"
       ]
+    },
+    {
+      "id": "council-v3-2026-12-10",
+      "title": "Hội đồng vòng 3 (bản sửa lần 3, sau panel khách hàng)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-hoi-dong-v3-2026-12-10",
+      "screens": [
+        "Ghi chú: quyết định đã chốt, nhật ký, phần chưa kiểm chứng (board council-v3-Notes)",
+        "Giới thiệu Hội đồng, mẫu «Chuyện tình cảm» mở cho Free (board council-v3-Intro)",
+        "Thư viện: mẫu, ví dụ kết quả mẫu, «Khác gì chat với một người dẫn?», Premium không bộ đếm (board council-v3-Library)",
+        "Tạo Hội đồng 2 bước: chọn người dẫn có trường phái, cách trả lời, tên, Mục đích ≤300 ký tự, Thêm bối cảnh ≤8×200 ký tự (board council-v3-Builder)",
+        "Phòng: song song và lần lượt, thêm bối cảnh, tổng hợp đủ người dẫn, thẻ an toàn một giọng và số 115, biên bản, chia sẻ có bước xem trước, thẻ 9:16 và vuông, trang người nhận (board council-v3-Room)",
+        "Bộ nhớ «Hội đồng nhớ gì về bạn»: Hội đồng suy ra / Bạn tự thêm, xóa từng điều và từng cuộc, thời hạn 30/90 ngày và 12 tháng (board council-v3-Memory)",
+        "Nhãn Free khi là Premium: danh sách chỗ phải ẩn (board council-v3-FreeLabel)",
+        "Các tờ ⓘ giải thích vì sao thiết kế như vậy"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-11",
+      "approvalNote": "Owner 11/12/2026 trả lời «Duyệt cả hai» (Hội đồng vòng 3 và Admin vòng 1) sau khi nghe báo cáo, kèm «Đồng ý phương án đề xuất trong 3 câu mở» (Free được Thêm bối cảnh trong Phòng; giữ trần 10 cho Hội đồng tự tạo ở máy chủ làm rào kỹ thuật; ghi chú bối cảnh lưu theo Hội đồng, xóa khi xóa Hội đồng). Quyết định nền: Owner 10/12 (xem docs/design/council/*); sau panel khách hàng Owner đồng ý mở MỘT mẫu quan hệ/cảm xúc cho Free (vẫn tối đa 3 người dẫn, tự tạo Hội đồng vẫn là Premium) và vòng sửa thiết kế; giữ từ «biên bản». Ba mặc định của nhà thiết kế (trang người nhận chỉ đọc; «Dựa trên» nêu tới tên sách; giữ ba mẫu Free và đo lại ở panel Giá/Nil) được duyệt cùng. KHÔNG PHẢI duyệt mã, SQL, Edge Function hay deploy: mỗi gói cần duyệt riêng kèm mã băm. Chưa kiểm chứng: panel khách hàng KHÔNG chạy lại trên bản sửa lần 3; chữ mẫu (câu trả lời, trường phái, «Dựa trên», thẻ an toàn, mô tả Runa/Ines đã làm dịu) chưa qua nilaza-content-review; chưa thử thiết bị thật, TalkBack, độ tương phản; chưa kiểm trong mã: link chia sẻ gỡ được, tự che tên, xóa cuộc có xóa biên bản đã lưu; chưa xuất thử ảnh 1080×1920; chip «Premium · đã mở» và 4 chỗ nhãn Free trên persona v4 chưa sửa; màn mua chưa qua panel. Panel gồm 5 chân dung giả định (Sonnet 5.5, effort medium), là giả thuyết chưa kiểm chứng với người thật. Số liệu tỉ lệ/cache/chi phí là mẫu.",
+      "featurePlans": [
+        "docs/feature-plans/council-admin-design-2026-12-11.json"
+      ]
+    },
+    {
+      "id": "admin-v1-2026-12-10",
+      "title": "Admin vòng 1 (Hội đồng, prompt ghép, nhà cung cấp, khung và thành phần chung)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-v1-2026-12-10",
+      "screens": [
+        "Ghi chú và quyết định (board admin-v1-Notes)",
+        "Khung Admin và menu 9 mục (board admin-v1-Frame)",
+        "Thành phần dùng chung (board admin-v1-Components)",
+        "Hội đồng: mẫu mặc định, vai trong Hội đồng (mẫu chung song song/lần lượt/tổng hợp), hạn mức theo gói (Không giới hạn chỉ là ô bật, chỉ gói Premium), lưu trữ và thời hạn (board admin-v1-Council)",
+        "Xem prompt đã ghép: lớp L0–L5, ước lượng token, mốc bộ đệm, dữ liệu người dùng bị che, chỉ báo lõi giống hệt 1-1 và Hội đồng (board admin-v1-Prompt)",
+        "Chuỗi nhà cung cấp và model, trần token kỹ thuật theo bề mặt, thử chuỗi (board admin-v1-Providers)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-11",
+      "approvalNote": "Owner 11/12/2026 trả lời «Duyệt cả hai» (xem entry council-v3-2026-12-10). Nền: Owner 10/12 duyệt thiết kế Admin một lần đồng bộ; bỏ ô prompt riêng từng người dẫn cho Hội đồng (một Lõi người dẫn dùng chung chat 1-1 và Hội đồng); «Không giới hạn» chỉ là ô bật và chỉ cho gói Premium, làm mới 0:00 giờ địa phương của người dùng; Owner đồng ý hướng độ dài (không con số trong lõi; hướng dẫn mềm ở lớp Vai theo ngữ cảnh) và thứ tự prompt B2, cùng kế hoạch chi phí có ⓘ giải thích. Đây là thiết kế vòng 1: các màn Admin khác (Luồng chạy, Người dẫn, Dữ liệu & quyền riêng tư, Gói & quyền lợi, Lịch sử thao tác, Tổng quan) vẫn cần vòng thiết kế riêng theo docs/design/admin/admin-inventory-2026-12-10.vi.md. KHÔNG PHẢI duyệt mã, SQL, Edge Function hay deploy. Admin không phải màn khách hàng nên không qua panel khách hàng. Chưa kiểm chứng: một số khung (Notes, Frame, Components, Council 0/1/4/6, Providers 0–3, Prompt 3) chưa chụp lại sau bản sửa; chưa thử trên Admin thật; số liệu tỉ lệ chạm trần, bộ đệm, chi phí là mẫu; chưa rõ máy chủ có chấp nhận «không giới hạn» và giá trị thật của giới hạn chống lạm dụng.",
+      "featurePlans": [
+        "docs/feature-plans/council-admin-design-2026-12-11.json"
+      ]
+    },
+    {
+      "id": "persona-roster-v4-2026-12-07",
+      "title": "Người dẫn · bộ nhân vật v4 (Hub, Detail, Chat, States)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-persona-roster-v4-2026-12-07",
+      "screens": [
+        "Hub Người dẫn v4 (boards persona-v4-Hub, persona-v4-Hub-2)",
+        "Chi tiết người dẫn (persona-v4-Detail, persona-v4-Detail-2)",
+        "Chat với người dẫn (persona-v4-Chat)",
+        "Trạng thái (persona-v4-States)",
+        "Ghi chú (persona-v4-Notes)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-10",
+      "approvalNote": "Owner 10/12/2026 duyệt thiết kế trang Người dẫn v4 trong chat (ghi trong bộ nhớ quyết định roster 06–10/12), kèm sửa đổi chưa vẽ lại: Kinh Pháp Cú miễn phí; tài khoản Premium ẩn mọi nhãn Free/Miễn phí; bỏ chip «Premium · đã mở» trên thẻ người dẫn; bốn chỗ nhãn Free trên v4 (chủ yếu dòng đếm kệ như «3 miễn phí · 2 cần Premium») cần sửa trước khi viết mã, đã liệt kê ở board council-v3-FreeLabel. Chưa kiểm chứng: lời trích dẫn nguyên văn của Owner không được chép lại ở đây; panel khách hàng cho trang này ở docs/customer-reviews/persona-page-2026-12-06.md; hồ sơ người dẫn (brief) vẫn là bản nháp, chưa qua chuyên gia thật; không có mã.",
+      "featurePlans": [
+        "docs/feature-plans/council-admin-design-2026-12-11.json"
+      ]
     }
   ]
 }
