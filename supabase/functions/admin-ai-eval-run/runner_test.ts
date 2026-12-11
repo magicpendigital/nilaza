@@ -171,3 +171,19 @@ Deno.test("budget and time: no model call beyond the reservation or after the ti
   try { await runEvalPlan(plan("unknown_feature", cases), { supabase: null, actorId: "a", stopAt: Date.now() + 60000, generate: async () => generation("x") }); } catch { failed = true; }
   assert(failed, "a feature without an eval adapter is refused");
 });
+
+Deno.test("persona_chat: a case with promptOrder b2 runs B2 on the draft variant only; without it both variants stay legacy", async () => {
+  const run = async (input: Record<string, unknown>) => {
+    const calls: GenerateInput[] = [];
+    await runEvalPlan(plan("persona_chat", [{ id: "n1", kind: "normal", locale: "vi", input }]), {
+      supabase: fakeClient(), actorId: "actor", stopAt: Date.now() + 60000, concurrency: 1,
+      generate: async (call) => { calls.push(call); return generation("Mình nghe bạn. Điều gì đang nặng nhất lúc này?"); }
+    });
+    return { draft: calls.find((call) => call.metadata.evalVariant === "draft")!.system, active: calls.find((call) => call.metadata.evalVariant === "active")!.system };
+  };
+  const withB2 = await run({ message: "Mình thấy mệt", personaSlug: "aristotle", promptOrder: "b2" });
+  assert(withB2.draft.includes("[Base Rules]") && withB2.draft.includes("[Role In Context: chat_1_1]"), "draft variant is b2");
+  assert(!withB2.active.includes("[Base Rules]") && withB2.active.includes("[Feature System Prompt]"), "active variant stays legacy");
+  const plain = await run({ message: "Mình thấy mệt", personaSlug: "aristotle" });
+  assert(!plain.draft.includes("[Base Rules]") && !plain.active.includes("[Base Rules]"), "no field, no change");
+});
