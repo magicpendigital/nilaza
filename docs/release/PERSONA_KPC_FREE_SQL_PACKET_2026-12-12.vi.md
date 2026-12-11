@@ -1,6 +1,6 @@
 # Gói «Kinh Pháp Cú miễn phí»: một lệnh SQL và một lần deploy · 12/12/2026
 
-Trạng thái: **CHƯA ÁP, CHƯA DEPLOY.** Chờ Owner xác nhận đúng gói này (mã SHA-256 bên dưới) sau khi PR được gộp vào `main`.
+Trạng thái: **ĐÃ ÁP VÀ ĐÃ DEPLOY ngày 12/12/2026** theo Owner duyệt «Duyệt cả ba»: SQL chạy đúng mã `838b56f4…22a7` (đọc lại: `dhammapada` = free, các guide khác không đổi); `ai-persona-chat` v21 → v22. Biên nhận: `docs/release/singapore-edge-functions-2026-11-09/kpc-free-rollout-2026-12-12.json`. Chưa thử bằng tài khoản đăng nhập thật.
 
 ## 1. Việc làm
 

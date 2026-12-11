@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "title": "Kinh Phap Cu free: one guarded UPDATE applied and ai-persona-chat redeployed (v21 -> v22) on Singapore",
+ "date": "2026-12-12",
+ "target": {
+  "projectRef": "etfajmrwyywokgafzxsb",
+  "label": "production (Owner decision 2026-11-12); same target as every earlier Owner-approved rollout."
+ },
+ "ownerApproval": "Owner approved in chat on 2026-12-12 ('Duyệt cả ba') the report that named: merge PR #172, apply the SQL packet SHA-256 838b56f46bf7014f21c1bf09ec4de7e6c9d41c884fc9f41de09173bbc95a22a7, and redeploy ai-persona-chat.",
+ "sourceCommit": "4cb244c (origin/main after PR #172)",
+ "sql": {
+  "file": "supabase/content-packets/persona-kpc-free/persona-kpc-free-20261212.sql",
+  "sha256": "838b56f46bf7014f21c1bf09ec4de7e6c9d41c884fc9f41de09173bbc95a22a7",
+  "hashCheckedBeforeRun": "sha256 of the file read from origin/main matched the approved hash.",
+  "method": "npx supabase@2.108.0 db query --linked -f <file>, exit 0, rows []. A first attempt through the read-only connector was refused ('cannot execute UPDATE in a read-only transaction'), so nothing was written by it.",
+  "readback": "Read-only SELECT after the run: dhammapada = free (updated_at 2026-12-11 18:12:11 UTC); i-ching, marcus-aurelius, sun-tzu = premium-preview unchanged; aristotle = free unchanged. Only one row changed.",
+  "ledger": "No migration file, no ledger row (content packet, not a migration)."
+ },
+ "functions": {
+  "method": "npx supabase@2.108.0 functions deploy ai-persona-chat --project-ref etfajmrwyywokgafzxsb --use-api from a clean worktree of origin/main 4cb244c. No secret set or read.",
+  "deployed": [
+   {
+    "name": "ai-persona-chat",
+    "versionBefore": 21,
+    "versionAfter": 22,
+    "ezbrSha256Before": "405cb497055581a76261be62eb25aa241216a7c9a66fe3bb0ef22e5eddba4f30",
+    "ezbrSha256After": "f089422adb2cd3f262c695496f172fd90ad0e916abd9c651194ab38c3a546b29",
+    "verifyJwt": true,
+    "status": "ACTIVE"
+   }
+  ],
+  "otherFunctions": "The other 27 functions were listed after the deploy: versions and hashes unchanged."
+ },
+ "verification": {
+  "done": [
+   "SQL exit 0 and read-only readback as above",
+   "functions list: ai-persona-chat ACTIVE, version 22, verify_jwt true",
+   "unauthenticated POST to ai-persona-chat returns 401"
+  ],
+  "notDone": [
+   "No signed-in call of ai-persona-chat v22 (no test account; creating one needs the Owner)",
+   "No device test; closed-test testers are all Premium and premiumOnSale is false, so nobody sees a change today",
+   "Admin staging deploy of PR #172 not opened by hand"
+  ]
+ },
+ "rollback": "update public.personas set access_tier='premium-preview', updated_at=now() where slug='dhammapada' and access_tier='free'; then redeploy ai-persona-chat from a main commit before PR #172 (needs a new Owner approval).",
+ "residual": "Server fallback JSON and DB now agree (free). Switching premiumOnSale on stays a separate Owner action."
+}

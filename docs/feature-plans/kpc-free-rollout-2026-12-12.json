@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "taskId": "kpc-free-rollout-2026-12-12",
+ "ownerAgent": "backend_ai_agent",
+ "lane": "Release: Kinh Pháp Cú miễn phí rollout receipt (Owner approved SQL apply and the ai-persona-chat deploy on 12/12/2026)",
+ "goal": "Record the Owner-approved apply of the SQL packet persona-kpc-free-20261212 (sha256 838b56f4…22a7) and the deploy of ai-persona-chat v22 on Singapore, and update PLAN.md and the packet note. Docs only.",
+ "successCriteria": [
+  "Receipt lists method, hash, readback, function versions, verified and not verified, rollback.",
+  "PLAN.md and the packet doc show SQL applied and function deployed, with not-verified items."
+ ],
+ "writeScope": [
+  "docs/release/singapore-edge-functions-2026-11-09/kpc-free-rollout-2026-12-12.json",
+  "docs/release/PERSONA_KPC_FREE_SQL_PACKET_2026-12-12.vi.md",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "No code change; this PR writes no database (apply and deploy were done before it and are recorded in the receipt).",
+  "premiumOnSale stays false; no event created; no secret set or read; no app code."
+ ],
+ "impact": {
+  "entryPoint": "No new entry point; Kinh Pháp Cú is already listed in the app and its tier now reads free.",
+  "dataWrite": "One row of public.personas (slug dhammapada, access_tier premium-preview to free).",
+  "backendContract": "ai-persona-chat v22 reads the tier from the database first, then the bundled JSON fallback, both free.",
+  "adminVisibility": "Admin guide tier for dhammapada shows free.",
+  "privacySafety": "No user data touched; no secret read or set.",
+  "observability": "Function list and read-only SELECT readback recorded in the receipt.",
+  "rollback": "Rollback UPDATE in the receipt; redeploy ai-persona-chat from a main commit before PR #172."
+ },
+ "canonicalContracts": [
+  "supabase/content-packets/persona-kpc-free/persona-kpc-free-20261212.sql",
+  "docs/release/PERSONA_KPC_FREE_SQL_PACKET_2026-12-12.vi.md"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "reason": "Rollout evidence and receipt template.",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "reason": "Rollout evidence and receipt template.",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "reason": "Rollout evidence and receipt template.",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+  },
+  {
+   "path": "supabase/content-packets/persona-kpc-free/persona-kpc-free-20261212.sql",
+   "reason": "Rollout evidence and receipt template.",
+   "sha256": "838b56f46bf7014f21c1bf09ec4de7e6c9d41c884fc9f41de09173bbc95a22a7"
+  },
+  {
+   "path": "supabase/functions/_shared/persona-access.ts",
+   "reason": "Rollout evidence and receipt template.",
+   "sha256": "c4b40587b7bb8a8d159a2da4062f149601896a5417464b6b8161e35328228b87"
+  },
+  {
+   "path": "docs/release/singapore-edge-functions-2026-11-09/access-events-rollout-2026-12-10.json",
+   "reason": "Rollout evidence and receipt template.",
+   "sha256": "9fdd0d10e3102686e7a3e9b5e6d47dd1f7be675d4887902b673da17dd3f8a952"
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record and preflight before code edits; delivery rule followed."
+  },
+  {
+   "name": "nilaza-ai-runtime",
+   "decision": "verified-current",
+   "evidence": "Sign-in, quota and switch on every model call; output validated inside the router; sensitive route with zdr/data_collection deny; only used context sent."
+  },
+  {
+   "name": "nilaza-brand-experience",
+   "decision": "verified-current",
+   "evidence": "Public privacy page and in-app consent copy only: plain accented Vietnamese and English, no command tone, checked with validate:brand and validate:public-content."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "Reuses repository router, providers and price book; no new package or provider."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Single UPDATE on public.personas by the project owner role through the CLI; verify_jwt stays on.",
+  "sensitiveData": "No user data in the change.",
+  "secretsLogging": "No secret read or written; .env not read.",
+  "externalInput": "Packet file hash checked before run; no free-text input.",
+  "dependencies": "No package added.",
+  "migrationRelease": "SQL and deploy under the Owner approval of 12/12 by hash; premiumOnSale stays an Owner action.",
+  "stopCondition": "Stop if the hash differs, the readback fails or the unauthenticated call is not 401.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "note": "Record written after the Owner-approved apply and deploy, before committing the receipt (12/12/2026, branch from origin/main 4cb244c).",
+  "paths": [
+   "docs/release/singapore-edge-functions-2026-11-09/kpc-free-rollout-2026-12-12.json",
+   "docs/release/PERSONA_KPC_FREE_SQL_PACKET_2026-12-12.vi.md",
+   "PLAN.md"
+  ]
+ },
+ "validationCommands": [
+  "npm run validate:governance",
+  "node scripts/feature-preflight.mjs --ci --base origin/main"
+ ],
+ "managerTestPath": "Mở biên nhận và PLAN.md: SQL đã áp, ai-persona-chat v22; chưa thử bằng tài khoản đăng nhập thật.",
+ "residualRisk": "Chat v22 not exercised signed-in; closed-test testers are all Premium so no visible change today; premiumOnSale stays off.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ }
+}
