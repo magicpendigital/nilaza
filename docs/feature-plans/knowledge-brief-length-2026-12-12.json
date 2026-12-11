@@ -81,12 +81,12 @@
     },
     {
       "path": "supabase/functions/_shared/persona-prompt-golden.json",
-      "sha256": "96a4d1327ee32275bbda22e1b9b8ae7b0f04aa5a54a005e7f6d66c03aeb7a064",
+      "sha256": "e1bc81894ad84a34502e5a0291792f17def9a59571e7ecc5a873e2aea5751c8d",
       "reason": "Mã băm vàng thứ tự cũ."
     },
     {
       "path": "supabase/functions/_shared/persona-prompt-golden-b2.json",
-      "sha256": "b476e1710e74fb3535d6e192b27f4c5782fc49356d67f98ca383d52d97d03557",
+      "sha256": "7b1911128a36be7ea9069cadf4fcdac3cd89cbc2d5dde83b2ece0e8968c84d68",
       "reason": "Mã băm vàng thứ tự B2."
     },
     {
