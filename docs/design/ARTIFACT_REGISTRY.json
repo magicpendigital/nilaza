@@ -376,6 +376,25 @@
       ]
     },
     {
+      "id": "admin-v2-2026-12-11",
+      "title": "Admin vòng 2 (Luồng chạy và Người dẫn)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-v2-2026-12-11",
+      "screens": [
+        "Luồng chạy: sơ đồ khối ngữ cảnh cho chat 1-1 và Hội đồng lần lượt, sổ biến (nguồn, mức riêng tư, token ước tính, lớp L3-L5), Sổ ghi nhớ chỉ có số tổng, xem prompt đã ghép, phiên bản, phát hành và quay lại (board admin-v2-Flow)",
+        "Luồng chạy các trạng thái: trống, đang tải, lỗi, chưa phát hành, chờ xem lại, vai Biên tập, vai chỉ xem, xung đột và lỗi lưu, văn bản dài, giá trị vượt mã (board admin-v2-FlowStates)",
+        "Người dẫn: danh sách và bộ lọc, hồ sơ, Lõi dùng chung có băm L0+L1 và dấu Lõi giống hệt, hạng model và gói, lịch sử phiên bản, phát hành Lõi, chạy bộ chấm song hành (board admin-v2-Guides)",
+        "Người dẫn các trạng thái: trống, lọc không ra, đang tải, lỗi, Lõi chưa phát hành, chờ xem lại, băm lệch chặn phát hành, song hành chưa đạt, đang chạy song hành, xung đột và lỗi lưu (board admin-v2-GuideStates)",
+        "Điện thoại 390px: menu, sơ đồ Luồng chạy, khung chỉnh khối, sổ biến dạng thẻ, Người dẫn, Lõi, hạng model, hộp phát hành (board admin-v2-Phone)",
+        "Ghi chú cho Owner: vẽ gì, cần quyết gì, chưa kiểm chứng gì (board admin-v2-Notes)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-11",
+      "approvalNote": "Owner 11/12/2026 trả lời năm câu của nhà thiết kế rồi «Duyệt vòng 2» (docs/design/admin/admin-v2-owner-decisions-2026-12-11.vi.md): hạng model áp dụng cho cả chat 1-1 và Hội đồng; giữ Prompt người dẫn cũ trong lịch sử và cho Admin chủ động xóa phiên bản cũ; Sổ ghi nhớ hết hạn sau 90 ngày không tương tác, kèm đề xuất giới hạn nén (docs/design/council/memory-compaction-limits-2026-12-11.vi.md, ngưỡng là đề xuất chưa chốt); người dẫn hạng Tri thức sâu theo bản vẽ, Admin sửa sau; đồng ý bảng B6 vòng 1 bị thay thế. Hai chỉnh sửa (câu 1 và 2) đã được nhà thiết kế cập nhật trên các bảng admin-v2-* (canvas phiên bản 1797002787-c11d, 11/12/2026): hạng model áp dụng cả Hội đồng, lịch sử Lõi giữ mọi bản kèm số liệu mẫu và nút Xóa khỏi lịch sử (hộp xác nhận không hoàn tác; không xóa được bản đang áp dụng và bản liền trước). Owner đã xác nhận cả hai giả định của nhà thiết kế (11/12/2026): bước tổng hợp Hội đồng dùng chuỗi model riêng của Hội đồng, từng người dẫn trong Hội đồng dùng model theo cấu hình của chính người dẫn đó; quyền xóa bản cũ cho cả Quản trị lẫn Owner theo đúng bản vẽ. CHƯA kiểm chứng: chưa thử trên Admin thật hay điện thoại; chưa đọc mã apps/admin để biết dữ liệu đang áp dụng và băm L0+L1 đã có đường lấy chưa; chưa đo tương phản và kích thước chạm; chưa chạy bảng khách hàng (màn Admin không hướng tới khách); mọi số trong bản vẽ là số mẫu; còn lại màn Dữ liệu và quyền riêng tư, Gói và quyền lợi, Lịch sử thao tác, Tổng quan cần vòng thiết kế riêng.",
+      "featurePlans": [
+        "docs/feature-plans/admin-v2-design-2026-12-11.json"
+      ]
+    },
+    {
       "id": "persona-roster-v4-2026-12-07",
       "title": "Người dẫn · bộ nhân vật v4 (Hub, Detail, Chat, States)",
       "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-persona-roster-v4-2026-12-07",

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "taskId": "admin-v2-design-2026-12-11",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane Design records: Admin vòng 2 (Luồng chạy, Người dẫn) registry entry and docs only.",
+  "goal": "Ghi nhận Owner duyệt (11/12/2026) thiết kế Admin vòng 2 (Luồng chạy và Người dẫn) cùng năm quyết định của Owner, và đề xuất giới hạn nén bộ nhớ có tính toán. Chỉ tài liệu và sổ đăng ký, không mã.",
+  "successCriteria": [
+    "Sổ đăng ký có entry admin-v2-2026-12-11 owner-approved, nêu rõ phần chưa kiểm chứng.",
+    "Hai tài liệu mới: quyết định của Owner và đề xuất giới hạn nén, mỗi con số ghi rõ là ước tính.",
+    "feature:preflight, validate governance và CI xanh; không có mã app, SQL hay Edge Function."
+  ],
+  "writeScope": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/admin/admin-v2-owner-decisions-2026-12-11.vi.md",
+    "docs/design/council/memory-compaction-limits-2026-12-11.vi.md",
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js"
+  ],
+  "untouchedSurfaces": [
+    "apps/mobile, apps/admin, supabase (mã, migration, Edge Function)",
+    "Prompt và tuyến model đang chạy",
+    "Cài đặt Supabase/Vercel/GitHub/EAS/Play"
+  ],
+  "impact": {
+    "entryPoint": "Không có: chỉ tài liệu thiết kế.",
+    "dataWrite": "Không ghi dữ liệu; chỉ tệp markdown và JSON trong docs/.",
+    "backendContract": "Không đổi API, Edge Function, SQL hay hợp đồng client. Mọi thay đổi code, SQL, deploy là lô riêng cần duyệt riêng kèm mã băm.",
+    "adminVisibility": "Không đổi Admin; thiết kế Admin vòng 2 chỉ là bản vẽ.",
+    "privacySafety": "Không dữ liệu người dùng thật; bản vẽ dùng số mẫu; màn Admin không hướng tới khách nên không chạy bảng khách hàng.",
+    "observability": "Không đổi sự kiện, bộ đếm hay nhật ký nào; chỉ tài liệu thiết kế và sổ đăng ký.",
+    "rollback": "Revert commit.",
+    "surfacesUntouched": "Mã app, Admin, backend, prompt."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "0ce9b4572ada80c36f6dbf4dd7c7c74c84f258c49e1c0ec3d3144180ec8fe9fc",
+      "reason": "Sổ đăng ký thiết kế."
+    },
+    {
+      "path": "docs/design/council/prompt-architecture-2026-12-10.vi.md",
+      "sha256": "7459ae9f600968c23453556853ce78f0fd1dd29ad41a8430c1efce8d42967119",
+      "reason": "Lớp L0-L5, Sổ ghi nhớ và ngữ cảnh."
+    },
+    {
+      "path": "docs/design/council/council-architecture-2026-12-07.vi.md",
+      "sha256": "ac1a90b893b7ff21d05cd829785e0e8daa02e61e69425582f0683becd7b16e4c",
+      "reason": "Bảng giá và thiết kế Sổ ghi nhớ."
+    },
+    {
+      "path": "docs/design/admin/admin-inventory-2026-12-10.vi.md",
+      "sha256": "f63b9036c9529b37a6ef28de7593b06f9fd1bb859043939a4c1d6474b21405ff",
+      "reason": "Kiểm kê Admin và thứ tự vòng thiết kế."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief and record before commit; delivery rule (no merge without Owner approval)."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Context, provider and fallback, safety order and cost reviewed for the classifier."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Steps 1-7: impact, registry lookup, UX analysis, prototype on the canvas, customer panel, registry and contract sync; no UI code."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Five synthetic personas, findings are hypotheses, designer debate recorded."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Language, safety and psychology reviewers briefed fresh; verdicts merged in the record."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Prices come from the repo's own pricing document (checked 05/12/2026); no package, API or price page was fetched. Gemini Decision 1 output price is an assumption and marked as such."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written; sub-agent personas and reviewers saw only design text and sanitized copy.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy that the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/admin/admin-v2-owner-decisions-2026-12-11.vi.md",
+      "docs/design/council/memory-compaction-limits-2026-12-11.vi.md",
+      "PLAN.md",
+      "docs/feature-plans/admin-v2-design-2026-12-11.json",
+      "apps/admin/workflow-catalog.js"
+    ],
+    "note": "Nhánh claude/admin-v2-record-2026-12-11 cắt từ origin/main a097752; hồ sơ lập trước khi commit."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/admin-v2-design-2026-12-11.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y rồi vào trang «Admin vòng 2 (11/12)»; đọc docs/design/admin/admin-v2-owner-decisions-2026-12-11.vi.md và docs/design/council/memory-compaction-limits-2026-12-11.vi.md.",
+  "residualRisk": "Bản vẽ chưa thử trên Admin thật; hai chỉnh sửa theo trả lời Owner đang do nhà thiết kế cập nhật; các ngưỡng nén là đề xuất ước tính; không có mã.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Ghi nhận duyệt thiết kế Admin vòng 2 ngày 11/12/2026 và đề xuất giới hạn nén. Không SQL, không deploy, không bí mật. Kèm sửa CI nhỏ: làm mới mã băm apps/mobile/App.tsx trong danh mục Admin (PR #170 của phiên khác đổi App.tsx mà chưa làm mới).",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ ghi tài liệu và sổ đăng ký thiết kế; không viết mã giao diện. Entry admin-v2-2026-12-11 ghi Owner duyệt bản vẽ 11/12/2026; mọi hồ sơ triển khai Luồng chạy hoặc Người dẫn sau này phải mang designReview owner-approved với tham chiếu duyệt và phải có bản cập nhật hai chỉnh sửa theo trả lời Owner."
+  }
+}
