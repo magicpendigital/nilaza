@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "taskId": "prompt-compiler-lot0-2026-12-11",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Backend/AI lane: shared prompt compiler, lô 0 (không đổi hành vi).",
+  "goal": "Tách phần ghép các lớp prompt của chat 1-1 ra một bộ biên dịch dùng chung (supabase/functions/_shared/prompt-compiler.ts), đầu ra giống hệt từng byte so với hôm nay, có test khóa đầu ra (golden) cho nhiều người dẫn. Đây là lô 0 của kiến trúc prompt đã được Owner duyệt hướng (B2): chưa sắp lại thứ tự, chưa đổi chữ, chưa đổi Hội đồng.",
+  "successCriteria": [
+    "assembledSystemPrompt của assemblePersonaPromptStack giống hệt từng byte trước và sau (test golden viết và chạy TRƯỚC khi tách, vẫn xanh SAU khi tách).",
+    "Có test riêng cho bộ biên dịch (bỏ dòng trống, giữ thứ tự, nhãn lớp).",
+    "Test Deno hiện có của persona-prompt-assembler vẫn xanh; validate:backend, supabase:check đạt.",
+    "Không đổi Edge Function nào đã deploy: mã chỉ có hiệu lực sau khi Owner duyệt deploy riêng.",
+    "PLAN.md không còn dấu xung đột merge (PR #166 để sót)."
+  ],
+  "writeScope": [
+    "supabase/functions/_shared/prompt-compiler.ts",
+    "supabase/functions/_shared/prompt-compiler_test.ts",
+    "supabase/functions/_shared/persona-prompt-assembler.ts",
+    "supabase/functions/_shared/persona-prompt-golden_test.ts",
+    "PLAN.md",
+    "supabase/functions/_shared/persona-prompt-golden.json",
+    "apps/admin/workflow-catalog.js"
+  ],
+  "untouchedSurfaces": [
+    "supabase/functions/ai-council (Hội đồng giữ một lần gọi như hôm nay)",
+    "supabase/functions/ai-persona-chat (chỉ gọi lại bộ ghép, không sửa)",
+    "Nội dung prompt, thứ tự lớp, độ dài, tuyến model, SQL, migration, Admin, mobile"
+  ],
+  "impact": {
+    "entryPoint": "Không có màn hình hay lối vào mới; chat 1-1 gọi cùng hàm assemblePersonaPromptStack như cũ.",
+    "dataWrite": "Không ghi dữ liệu.",
+    "backendContract": "Chữ ký và đầu ra của assemblePersonaPromptStack giữ nguyên; chỉ thêm một mô-đun nội bộ. Không đổi API, SQL hay hợp đồng client.",
+    "adminVisibility": "Không đổi Admin. Bộ biên dịch là nền cho trình xem prompt đã ghép ở lô sau.",
+    "privacySafety": "Không thêm dữ liệu người dùng vào system prompt; test dùng người dẫn và bản tóm lược có sẵn trong repo, không dữ liệu thật.",
+    "observability": "Không đổi sự kiện hay nhật ký; mã băm tiền tố và chỉ số tỉ lệ chạm trần là lô sau.",
+    "rollback": "Revert commit; chưa deploy nên không ảnh hưởng bản đang chạy.",
+    "surfacesUntouched": "Hội đồng, bộ chấm eval, tuyến model, mobile, Admin."
+  },
+  "canonicalContracts": [
+    "supabase/functions/_shared/persona-prompt-assembler.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "supabase/functions/_shared/persona-prompt-assembler.ts",
+      "sha256": "d80be93c26b4924dded12d27d084f5f8f60d767d6af48e7fe9d6cc73d10465a9",
+      "reason": "Hàm ghép hiện tại cần tách, đọc đủ 383 dòng. (mã băm là bản sau khi tách; bản trước tách là origin/main adfeec0.)"
+    },
+    {
+      "path": "supabase/functions/_shared/persona-prompt-assembler_test.ts",
+      "sha256": "bfbd2ca69601a60b479633e83811035d1a78c2f89375c1000bca54a084e41bf7",
+      "reason": "Test hiện có phải giữ xanh."
+    },
+    {
+      "path": "docs/design/council/prompt-architecture-2026-12-10.vi.md",
+      "sha256": "7459ae9f600968c23453556853ce78f0fd1dd29ad41a8430c1efce8d42967119",
+      "reason": "Kiến trúc prompt và lô 0 đã được Owner duyệt hướng."
+    },
+    {
+      "path": "docs/design/council/length-and-order-decisions-2026-12-10.vi.md",
+      "sha256": "afed65fe2595b61d2c24eec71f40bf2fe7f7004c635f34fe4c59e0278c55ec83",
+      "reason": "Quyết định độ dài A3 và thứ tự B2: lô 0 không đổi hành vi."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ và preflight trước khi sửa mã; quy tắc giao việc về main cần Owner duyệt."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Đã đọc bộ ghép và các điểm nối; lô này không đổi prompt, tuyến model hay ngữ cảnh gửi model."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API ngoài; chỉ TypeScript trong repo và Deno chuẩn."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written; sub-agent personas and reviewers saw only design text and sanitized copy.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy that the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "supabase/functions/_shared/prompt-compiler.ts",
+      "supabase/functions/_shared/prompt-compiler_test.ts",
+      "supabase/functions/_shared/persona-prompt-assembler.ts",
+      "supabase/functions/_shared/persona-prompt-golden_test.ts",
+      "PLAN.md",
+      "supabase/functions/_shared/persona-prompt-golden.json",
+      "apps/admin/workflow-catalog.js",
+      "docs/feature-plans/prompt-compiler-lot0-2026-12-11.json"
+    ],
+    "note": "Nhánh claude/prompt-compiler-lot0-2026-12-11 cắt từ origin/main adfeec0; hồ sơ lập trước khi sửa mã. Hồ sơ lập trước khi sửa; sau đó assembler được sửa đúng phạm vi ghi ở writeScope."
+  },
+  "validationCommands": [
+    "npx --yes deno@2 test supabase/functions/_shared/",
+    "npm run validate:backend",
+    "npm run supabase:check",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Chạy npx --yes deno@2 test supabase/functions/_shared/persona-prompt-golden_test.ts supabase/functions/_shared/prompt-compiler_test.ts supabase/functions/_shared/persona-prompt-assembler_test.ts",
+  "residualRisk": "Chỉ kiểm bằng test cục bộ trên người dẫn trong repo, chưa so với prompt từ bảng prompt_versions thật (dữ liệu DB không đọc). Mã chỉ có hiệu lực sau khi deploy ai-persona-chat và admin-ai-eval-run, cần Owner duyệt riêng.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Lô 0 của kiến trúc prompt. Không SQL, không deploy, không bí mật. CI Admin contract báo digest cũ của persona-prompt-assembler.ts nên cập nhật mã băm trong apps/admin/workflow-catalog.js (chỉ một giá trị digest, không đổi nội dung catalog).",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Refactor backend không đổi màn hình hay luồng người dùng."
+  }
+}
