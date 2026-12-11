@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "taskId": "council-admin-design-2026-12-11",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane Design records: Council v3 + Admin v1 + persona v4 registry entries and docs only.",
+  "goal": "Ghi nhận vào kho thiết kế: Owner duyệt (11/12/2026) thiết kế Hội đồng vòng 3 và Admin vòng 1, cùng các tài liệu phân tích (kiến trúc prompt, độ dài và thứ tự prompt, kiểm kê Admin, rà soát nhà cung cấp và lưu trữ) và biên bản panel khách hàng. Chỉ tài liệu và sổ đăng ký, không mã.",
+  "successCriteria": [
+    "Sổ đăng ký có 3 entry mới (council-v3, admin-v1, persona-roster-v4) với approvedOn và approvalNote nêu rõ phần chưa kiểm chứng.",
+    "Tài liệu thiết kế và biên bản panel nằm trong docs/.",
+    "feature:preflight, validate governance và CI xanh; không có mã app, SQL hay Edge Function."
+  ],
+  "writeScope": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/council/admin-provider-retention-audit-2026-12-10.vi.md",
+    "docs/design/council/council-architecture-2026-12-07.vi.md",
+    "docs/design/council/length-and-order-decisions-2026-12-10.vi.md",
+    "docs/design/council/prompt-architecture-2026-12-10.vi.md",
+    "docs/design/admin/admin-inventory-2026-12-10.vi.md",
+    "docs/customer-reviews/council-v3-2026-12-10.md",
+    "docs/customer-reviews/persona-page-2026-12-06.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/mobile, apps/admin, supabase (mã, migration, Edge Function)",
+    "Prompt và tuyến model đang chạy",
+    "Cài đặt Supabase/Vercel/GitHub/EAS/Play"
+  ],
+  "impact": {
+    "entryPoint": "Không có: chỉ tài liệu thiết kế.",
+    "dataWrite": "Không ghi dữ liệu; chỉ tệp markdown và JSON trong docs/.",
+    "backendContract": "Không đổi API, Edge Function, SQL hay hợp đồng client. Mọi thay đổi code, SQL, deploy là lô riêng cần duyệt riêng kèm mã băm.",
+    "adminVisibility": "Không đổi Admin; thiết kế Admin vòng 1 chỉ là bản vẽ.",
+    "privacySafety": "Không dữ liệu người dùng thật; panel dùng chân dung giả định.",
+    "observability": "Không đổi sự kiện, bộ đếm hay nhật ký nào; chỉ tài liệu thiết kế và sổ đăng ký.",
+    "rollback": "Revert commit.",
+    "surfacesUntouched": "Mã app, Admin, backend, prompt."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "e1335f3f2f90c91d07cb90f000421491f377c6d0bd9fe1a377d008590591e6bd",
+      "reason": "Registry the three new entries are added to."
+    },
+    {
+      "path": "docs/design/council/prompt-architecture-2026-12-10.vi.md",
+      "sha256": "7459ae9f600968c23453556853ce78f0fd1dd29ad41a8430c1efce8d42967119",
+      "reason": "Prompt architecture the Admin and Council designs follow."
+    },
+    {
+      "path": "docs/customer-reviews/council-v3-2026-12-10.md",
+      "sha256": "77635b3b1c649387500cfa296a383ebec1f4c46c63c133d81e1f03b0da3f7cc0",
+      "reason": "Customer panel record for Council v3."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief and record before commit; delivery rule (no merge without Owner approval)."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Context, provider and fallback, safety order and cost reviewed for the classifier."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Steps 1-7: impact, registry lookup, UX analysis, prototype on the canvas, customer panel, registry and contract sync; no UI code."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Five synthetic personas, findings are hypotheses, designer debate recorded."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Language, safety and psychology reviewers briefed fresh; verdicts merged in the record."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Prices come from the repo's own pricing document (checked 05/12/2026); no package, API or price page was fetched. Gemini Decision 1 output price is an assumption and marked as such."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written; sub-agent personas and reviewers saw only design text and sanitized copy.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy that the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/council/admin-provider-retention-audit-2026-12-10.vi.md",
+      "docs/design/council/council-architecture-2026-12-07.vi.md",
+      "docs/design/council/length-and-order-decisions-2026-12-10.vi.md",
+      "docs/design/council/prompt-architecture-2026-12-10.vi.md",
+      "docs/design/admin/admin-inventory-2026-12-10.vi.md",
+      "docs/customer-reviews/council-v3-2026-12-10.md",
+      "docs/customer-reviews/persona-page-2026-12-06.md",
+      "PLAN.md",
+      "docs/feature-plans/council-admin-design-2026-12-11.json"
+    ],
+    "note": "Tài liệu và sổ đăng ký chỉnh trên nhánh claude/council-admin-design-records-2026-12-11 cắt từ origin/main 09e4bc6; tài liệu được chép từ thư mục làm việc persona-ux-wt (chưa từng commit)."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/guide-recommender-design-2026-12-08.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y rồi vào trang «Hội đồng vòng 3 (10/12)» và «Admin vòng 1 (10/12)»; đọc docs/design/council/*.md và docs/customer-reviews/council-v3-2026-12-10.md.",
+  "residualRisk": "Panel chưa chạy lại trên bản sửa lần 3; chữ mẫu chưa qua nilaza-content-review; chưa thử thiết bị; panel là giả thuyết, không phải nghiên cứu người thật.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Ghi nhận duyệt thiết kế 11/12/2026. Không SQL, không deploy, không bí mật.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ ghi tài liệu và sổ đăng ký thiết kế; không viết mã giao diện. Các entry council-v3-2026-12-10, admin-v1-2026-12-10 và persona-roster-v4-2026-12-07 ghi Owner đã duyệt bản vẽ; mọi hồ sơ triển khai sau này phải mang designReview owner-approved với tham chiếu duyệt."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/council-v3-2026-12-10.md",
+    "purchasePsychology": "Premium mở khóa tự tạo Hội đồng, tối đa 5 người dẫn và lưu biên bản không trần riêng; Free được 3 mẫu (có một mẫu quan hệ), tối đa 3 người dẫn, lưu 3 biên bản; không đếm ngược, không giảm giá giả, không dọa, hết mức thì báo giờ mở lại 0:00 và gợi ý Premium nhẹ; Premium không thấy nhãn Free hay bộ đếm; không số tiền hay Nil trong vòng này.",
+    "shareMotivation": "Chia sẻ có bước xem trước: mặc định chỉ một câu và bước nhỏ, ẩn câu hỏi gốc, bối cảnh và tên người khác; thẻ 9:16 và vuông; trang người nhận chỉ đọc."
+  }
+}
