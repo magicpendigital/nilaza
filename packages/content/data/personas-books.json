@@ -274,7 +274,7 @@
     "type": "book_inspired_guide",
     "slug": "dhammapada",
     "status": "active",
-    "accessTier": "premium-preview",
+    "accessTier": "free",
     "name": {
       "vi": "Người Dẫn Đường Kinh Pháp Cú",
       "en": "Dhammapada Guide"
