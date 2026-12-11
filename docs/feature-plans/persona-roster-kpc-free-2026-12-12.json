@@ -85,7 +85,7 @@
   },
   {
    "path": "packages/content/data/personas-books.json",
-   "sha256": "cbe90366e58bb7eccc40a7ea37bfd6202044dda2e73447a89b6217169f3f88d8",
+   "sha256": "11fd72e49e5880c274021d38d3aea910dfef4ad2f2357407a45b12402d10e167",
    "reason": "Guide data to edit."
   },
   {
@@ -123,5 +123,11 @@
  "externalActions": {
   "databaseWrite": false,
   "productionRelease": false
+ },
+ "workingTreeReview": {
+  "note": "Record and preflight passed first; then personas-books.json was edited (one tier value) inside the declared writeScope, and its sourceReview hash refreshed after the edit.",
+  "paths": [
+   "packages/content/data/personas-books.json"
+  ]
  }
 }
