@@ -17,7 +17,8 @@
     "supabase/functions/_shared/persona-prompt-assembler.ts",
     "supabase/functions/_shared/persona-prompt-golden_test.ts",
     "PLAN.md",
-    "supabase/functions/_shared/persona-prompt-golden.json"
+    "supabase/functions/_shared/persona-prompt-golden.json",
+    "apps/admin/workflow-catalog.js"
   ],
   "untouchedSurfaces": [
     "supabase/functions/ai-council (Hội đồng giữ một lần gọi như hôm nay)",
@@ -112,6 +113,7 @@
       "supabase/functions/_shared/persona-prompt-golden_test.ts",
       "PLAN.md",
       "supabase/functions/_shared/persona-prompt-golden.json",
+      "apps/admin/workflow-catalog.js",
       "docs/feature-plans/prompt-compiler-lot0-2026-12-11.json"
     ],
     "note": "Nhánh claude/prompt-compiler-lot0-2026-12-11 cắt từ origin/main adfeec0; hồ sơ lập trước khi sửa mã. Hồ sơ lập trước khi sửa; sau đó assembler được sửa đúng phạm vi ghi ở writeScope."
@@ -129,7 +131,7 @@
     "productionRelease": false,
     "databaseRead": "None."
   },
-  "note": "Lô 0 của kiến trúc prompt. Không SQL, không deploy, không bí mật.",
+  "note": "Lô 0 của kiến trúc prompt. Không SQL, không deploy, không bí mật. CI Admin contract báo digest cũ của persona-prompt-assembler.ts nên cập nhật mã băm trong apps/admin/workflow-catalog.js (chỉ một giá trị digest, không đổi nội dung catalog).",
   "designReview": {
     "exempt": true,
     "exemptReason": "Refactor backend không đổi màn hình hay luồng người dùng."
