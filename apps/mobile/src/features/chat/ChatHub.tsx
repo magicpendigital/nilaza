@@ -5,8 +5,11 @@ import { layout, radius, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 
-// Trò chuyện hub (ChatHub design, 2026-10-31): continue, Oracle, Council, then the guide grid.
+// Trò chuyện hub (ChatHub design, 2026-10-31): continue, Oracle, Council, then the guides. Guides sit on three shelves with a counter
+// (persona roster v4, Owner-approved 10/12/2026); the plan labels follow the account (see shelfCounterLabel).
 export type HubCategory = "all" | "love" | "healing" | "sages" | "books";
+export type HubShelf = "masters" | "nilaza" | "books";
+const shelfOrder: HubShelf[] = ["masters", "nilaza", "books"];
 
 export type HubGuide = {
   id: string;
@@ -16,23 +19,35 @@ export type HubGuide = {
   comingSoon: boolean;
   /** "book" cards carry a book badge and say "Sách" to screen readers, so books and characters are told apart without colour. */
   kind?: "book" | "guide";
+  /** Which shelf the guide sits on; a guide without one goes to "Người dẫn của Nilaza". */
+  shelf?: HubShelf;
+  /** Needs a plan the viewer does not have, and Premium is on sale: the card carries the "Premium" label. Never set for a Premium account. */
+  premiumLocked?: boolean;
   /** Tint over borrowed placeholder art so two guides sharing one image still look different (until their own art exists). */
   artTint?: string;
 };
 
 export type HubRecent = { title: string; snippet: string; updatedAt: string; thumbnail?: ImageSourcePropType; icon: "sparkles-outline" | "people-outline" | "chatbubble-ellipses-outline" };
 
-// Guides shown before "Xem cả": the order of the design canvas.
-export const hubFeaturedIds = [
-  "archetype-the-love-oracle",
-  "archetype-inner-child-healer",
-  "archetype-the-mystic",
-  "archetype-the-astrologer",
-  "book-communication-mentor",
-  "book-calm-living-mentor",
-  "figure-aristotle",
-  "figure-laozi"
-];
+/**
+ * Counter on a shelf header. A Premium account (or any account while Premium is not on sale) sees a plain count, never a
+ * "miễn phí / free" word; only a free account that can buy Premium sees how many guides are open and how many need it.
+ */
+export function shelfCounterLabel(total: number, locked: number, showPlanLabels: boolean, language: Language) {
+  const vi = language === "vi";
+  if (!showPlanLabels) return vi ? `${total} người dẫn` : `${total} ${total === 1 ? "guide" : "guides"}`;
+  const open = total - locked;
+  const parts: string[] = [];
+  if (open > 0) parts.push(vi ? `${open} miễn phí` : `${open} free`);
+  if (locked > 0) parts.push(vi ? `${locked} cần Premium` : `${locked} need Premium`);
+  return parts.join(" · ");
+}
+
+const shelfText: Record<HubShelf, { vi: [string, string]; en: [string, string] }> = {
+  masters: { vi: ["Bậc thầy xưa", "AI lấy cảm hứng từ sách của các nhà tư tưởng xưa"], en: ["Great Minds", "AI inspired by the books of past thinkers"] },
+  nilaza: { vi: ["Người dẫn của Nilaza", "Nhân vật AI do Nilaza tạo, mỗi người một cách đi cùng bạn"], en: ["Nilaza Guides", "AI characters made by Nilaza, each with their own way"] },
+  books: { vi: ["Tủ sách", "AI trò chuyện quanh một cuốn sách kinh điển"], en: ["The Bookshelf", "AI that talks around one classic book"] }
+};
 
 export function relativeDayLabel(iso: string, now: Date, language: Language) {
   const vi = language === "vi";
@@ -48,20 +63,20 @@ export function relativeDayLabel(iso: string, now: Date, language: Language) {
 // The hub unmounts whenever the reader switches tabs or opens a guide; the chosen filter lives here so it survives
 // until the app is closed (Owner device test 28/11: the "Sách" filter reset after a tab switch).
 let rememberedCategory: HubCategory = "all";
-let rememberedShowAll = false;
 
 /** Test helper: forget the remembered filter. */
 export function resetChatHubMemory() {
   rememberedCategory = "all";
-  rememberedShowAll = false;
 }
 
-export function ChatHub({ language, now, recent, councilThumbnails, guides, matches, onOpenRecent, onOracle, onCouncil, onOpenGuide }: {
+export function ChatHub({ language, now, recent, councilThumbnails, guides, showPlanLabels = false, matches, onOpenRecent, onOracle, onCouncil, onOpenGuide }: {
   language: Language;
   now: Date;
   recent?: HubRecent;
   councilThumbnails: ImageSourcePropType[];
   guides: HubGuide[];
+  /** True only for a free account while Premium is on sale: shows "miễn phí / cần Premium" in the shelf counters. */
+  showPlanLabels?: boolean;
   matches: (guideId: string, category: HubCategory, query: string) => boolean;
   onOpenRecent: () => void;
   onOracle: () => void;
@@ -74,18 +89,40 @@ export function ChatHub({ language, now, recent, councilThumbnails, guides, matc
   const [category, setCategoryState] = useState<HubCategory>(rememberedCategory);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [showAll, setShowAllState] = useState(rememberedShowAll);
   const setCategory = (next: HubCategory) => {
     rememberedCategory = next;
     setCategoryState(next);
   };
-  const setShowAll = (next: boolean) => {
-    rememberedShowAll = next;
-    setShowAllState(next);
-  };
-  const filtered = guides.filter((guide) => matches(guide.id, category, query));
-  const collapsed = !showAll && category === "all" && !query.trim();
-  const visible = collapsed ? hubFeaturedIds.map((id) => filtered.find((guide) => guide.id === id)).filter((guide): guide is HubGuide => !!guide) : filtered;
+  // Open guides first, locked ones last; the original order is kept inside each group.
+  const openFirst = (list: HubGuide[]) => [...list.filter((guide) => !guide.premiumLocked), ...list.filter((guide) => guide.premiumLocked)];
+  const visible = openFirst(guides.filter((guide) => matches(guide.id, category, query)));
+  const shelved = category === "all" && !query.trim();
+  const shelves = shelfOrder
+    .map((shelf) => ({ shelf, items: visible.filter((guide) => (guide.shelf ?? "nilaza") === shelf) }))
+    .filter((entry) => entry.items.length > 0);
+  const renderGuide = (guide: HubGuide) => (
+    <Pressable key={guide.id} accessibilityRole="button"
+      accessibilityLabel={`${guide.kind === "book" ? (vi ? "Sách: " : "Book: ") : ""}${guide.name}. ${guide.tagline}${guide.comingSoon ? (vi ? ". Sắp ra mắt" : ". Coming soon") : ""}${guide.premiumLocked ? (vi ? ". Cần Premium, chạm để xem trước" : ". Needs Premium, tap to preview") : ""}`}
+      onPress={() => onOpenGuide(guide.id)} style={s.cell}>
+      <View style={[s.avatarWrap, guide.comingSoon && s.dim]}>
+        <Image source={guide.thumbnail} style={s.gridAvatar} />
+        {guide.artTint ? <View testID={`hub-art-tint-${guide.id}`} style={[s.artTint, { backgroundColor: guide.artTint }]} /> : null}
+        {guide.kind === "book" ? (
+          <View testID={`hub-book-badge-${guide.id}`} style={s.bookBadge}>
+            <Ionicons name="book-outline" size={13} color={colors.gold} />
+          </View>
+        ) : null}
+      </View>
+      <Text numberOfLines={2} style={s.gridName}>{guide.name}</Text>
+      <Text numberOfLines={2} style={s.gridTagline}>{guide.comingSoon ? (vi ? "Sắp ra mắt" : "Coming soon") : guide.tagline}</Text>
+      {guide.premiumLocked ? (
+        <View testID={`hub-lock-${guide.id}`} style={s.lockPill}>
+          <Ionicons name="lock-closed" size={11} color={colors.labelGold} />
+          <Text style={s.lockText}>Premium</Text>
+        </View>
+      ) : null}
+    </Pressable>
+  );
   const categories: { id: HubCategory; label: string }[] = [
     { id: "all", label: vi ? "Tất cả" : "All" },
     { id: "love", label: vi ? "Tình cảm" : "Love" },
@@ -166,31 +203,16 @@ export function ChatHub({ language, now, recent, councilThumbnails, guides, matc
             );
           })}
         </ScrollView>
-        <View style={s.grid}>
-          {visible.map((guide) => (
-            <Pressable key={guide.id} accessibilityRole="button"
-              accessibilityLabel={`${guide.kind === "book" ? (vi ? "Sách: " : "Book: ") : ""}${guide.name}. ${guide.tagline}${guide.comingSoon ? (vi ? ". Sắp ra mắt" : ". Coming soon") : ""}`}
-              onPress={() => onOpenGuide(guide.id)} style={s.cell}>
-              <View style={[s.avatarWrap, guide.comingSoon && s.dim]}>
-                <Image source={guide.thumbnail} style={s.gridAvatar} />
-                {guide.artTint ? <View testID={`hub-art-tint-${guide.id}`} style={[s.artTint, { backgroundColor: guide.artTint }]} /> : null}
-                {guide.kind === "book" ? (
-                  <View testID={`hub-book-badge-${guide.id}`} style={s.bookBadge}>
-                    <Ionicons name="book-outline" size={13} color={colors.gold} />
-                  </View>
-                ) : null}
-              </View>
-              <Text numberOfLines={2} style={s.gridName}>{guide.name}</Text>
-              <Text numberOfLines={2} style={s.gridTagline}>{guide.comingSoon ? (vi ? "Sắp ra mắt" : "Coming soon") : guide.tagline}</Text>
-            </Pressable>
-          ))}
-          {collapsed && guides.length > visible.length ? (
-            <Pressable accessibilityRole="button" onPress={() => setShowAll(true)} style={[s.cell, s.moreCell]}>
-              <Text style={s.moreTitle}>{vi ? `Xem cả ${guides.length}` : `See all ${guides.length}`}</Text>
-              <Text style={s.meta}>{vi ? "người dẫn" : "guides"}</Text>
-            </Pressable>
-          ) : null}
-        </View>
+        {shelved ? shelves.map(({ shelf, items }) => (
+          <View key={shelf} style={s.shelf}>
+            <View style={s.shelfHead}>
+              <Text accessibilityRole="header" style={s.shelfTitle}>{shelfText[shelf][vi ? "vi" : "en"][0]}</Text>
+              <Text style={s.shelfCount}>{shelfCounterLabel(items.length, items.filter((guide) => guide.premiumLocked).length, showPlanLabels, language)}</Text>
+            </View>
+            <Text style={s.meta}>{shelfText[shelf][vi ? "vi" : "en"][1]}</Text>
+            <View style={s.grid}>{items.map(renderGuide)}</View>
+          </View>
+        )) : <View style={s.grid}>{visible.map(renderGuide)}</View>}
         {!visible.length ? (
           <Text style={s.meta}>
             {category === "books"
@@ -245,7 +267,11 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   dim: { opacity: 0.55 },
   gridName: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5, lineHeight: 17, textAlign: "center" },
   gridTagline: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 16, textAlign: "center" },
-  moreCell: { minHeight: 140, justifyContent: "center", borderWidth: 1, borderStyle: "dashed", borderColor: colors.accentBorder, borderRadius: radius.card },
-  moreTitle: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
+  shelf: { gap: 4, marginTop: 10 },
+  shelfHead: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: 10 },
+  shelfTitle: { flexShrink: 1, color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 26 },
+  shelfCount: { color: colors.textSmall, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5, lineHeight: 17, textAlign: "right" },
+  lockPill: { flexDirection: "row", alignItems: "center", gap: 4, minHeight: 22, paddingHorizontal: 8, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.accentBorder },
+  lockText: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11.5, lineHeight: 15 },
   note: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 18, marginTop: 8 }
 });

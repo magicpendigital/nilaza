@@ -1,0 +1,183 @@
+{
+ "schemaVersion": 1,
+ "taskId": "persona-roster-list-2026-12-11",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane B mobile app UI: Trò chuyện hub (danh sách Người dẫn) to the Owner-approved persona roster v4 board, label part only.",
+ "goal": "Show the Premium label on locked guides, group the list into the v4 shelves (Bậc thầy xưa, Người dẫn của Nilaza, Tủ sách) with a shelf counter that changes with the account type, put open guides before locked ones, and make sure a Premium account never sees a Free/Miễn phí label or a 'Premium đã mở' mark. Roster data (the six new Nilaza guides, Kinh Pháp Cú free), need chips, the For-you strip and the detail page are later lots.",
+ "successCriteria": [
+  "Free account with premiumOnSale on: locked guide cards carry a 'Premium' lock label and the accessibility text 'Cần Premium, chạm để xem trước'; open guides carry no label.",
+  "Premium account: no lock label, no 'miễn phí' or 'free' text and no 'đã mở' mark anywhere on the list; shelf counters read 'N người dẫn' (EN 'N guides').",
+  "Free account with premiumOnSale on: shelf counters read '3 miễn phí · 2 cần Premium' or '6 miễn phí' (EN '3 free · 2 need Premium'). With premiumOnSale off the counters stay neutral ('N người dẫn') and locked guides keep the existing 'Sắp ra mắt' wording because nothing can be bought yet.",
+  "Category chips and search show one grid, open guides first and locked guides last; the old 'Xem cả N' collapse is removed because every guide sits on a shelf.",
+  "Unit tests cover counters (Free, Premium, premiumOnSale off, vi and en), badge presence per account, ordering and the shelf layout; tsc, the mobile test suite, validate:data and design:contract-check pass.",
+  "Premium accounts see no change that depends on closed-test policy: in the closed test every signed-in account is Premium, so testers see shelf headings and 'N người dẫn' counters only; tell the Owner."
+ ],
+ "writeScope": [
+  "apps/mobile/src/features/chat/ChatHub.tsx",
+  "apps/mobile/src/features/chat/__tests__/ChatHub.test.tsx",
+  "apps/mobile/App.tsx",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Persona data, seed and server tiers (Kinh Pháp Cú free and the six new guides are a data lot with its own Owner approvals)",
+  "Edge Functions, SQL, Admin, prompts and the access-event server gate",
+  "Guide detail page, chat room, Council hub (the Council row gets no lock badge because the code does not gate Council by plan yet)",
+  "Need chips, For-you strip, search copy and the Oracle/Council placement (later lot)"
+ ],
+ "impact": {
+  "entryPoint": "Trò chuyện tab list (mode list in App.tsx); tapping a guide still opens the existing detail page.",
+  "dataWrite": "None: display only, no AsyncStorage key, table or seed row is written or changed by this lot.",
+  "backendContract": "None: the client lock rule canViewContentTier is reused; the server still re-checks every AI call.",
+  "adminVisibility": "Not shown in Admin; premiumOnSale and tier policy stay Owner controls in Admin.",
+  "privacySafety": "Labels only; no new data collected; the AI-not-a-real-person note on the hub stays as it is.",
+  "observability": "No new event; existing guide-open events are unchanged.",
+  "rollback": "Revert the PR; the list returns to the 8 featured guides with 'Xem cả N'.",
+  "surfacesUntouched": "Backend, Admin, detail page, chat room, Council, Tarot, Astrology."
+ },
+ "canonicalContracts": [
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "packages/agent-config/account-tier-policy.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "docs/customer-reviews/persona-page-2026-12-06.md",
+   "sha256": "004350f8763833da841e0dcd3e56d0a748e9034fccb772a448868209b2b5b722",
+   "reason": "Customer panel record of the persona page (synthetic hypotheses)."
+  },
+  {
+   "path": "apps/mobile/src/features/chat/ChatHub.tsx",
+   "sha256": "503806919eda2fd9ea2d9364c8ba2158ff6cb1bd66d20687ed21dd41bd184155",
+   "reason": "Current guide list screen."
+  },
+  {
+   "path": "apps/mobile/src/features/chat/__tests__/ChatHub.test.tsx",
+   "sha256": "5b3d4f160431c0dff33a3b0ad1050580e4179107ca43943c3d59ab4613078ba0",
+   "reason": "Current hub tests."
+  },
+  {
+   "path": "apps/mobile/src/features/owner/tierPreview.ts",
+   "sha256": "23e4c06581d1987ef0ad8edbaaf4001f393ffe87ea7ef90d74793e65eb8e2de6",
+   "reason": "canViewContentTier: how the client decides lock."
+  },
+  {
+   "path": "apps/mobile/src/features/owner/accountTierPolicy.ts",
+   "sha256": "4f2a154dee0317e8b0bf51b8dd98ed75e54f54f17bedb95eec749707f08b8a2f",
+   "reason": "premiumOnSale and resolveAccountTier."
+  },
+  {
+   "path": "docs/design/SCREEN_CONTRACTS.json",
+   "sha256": "e4d667ca104c736f7193a204ff7090b7c50629c57dea30211b317f5a86fd8ef0",
+   "reason": "Screen contract to extend with the persona v4 page."
+  },
+  {
+   "path": "docs/design/ARTIFACT_REGISTRY.json",
+   "sha256": "e1335f3f2f90c91d07cb90f000421491f377c6d0bd9fe1a377d008590591e6bd",
+   "reason": "Registry entry persona-roster-v4-2026-12-07 (owner-approved 10/12)."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record and preflight before the first edit; delivery rule: report and ask once before merge."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Registry entry persona-roster-v4-2026-12-07 is owner-approved (10/12/2026); boards persona-v4-Hub, Hub-2, States and council-v3-FreeLabel read for this lot; UX notes: value before ask (open guides first, locks only on what is not open), no countdown or fake discount, every lock has a text label as well as an icon."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Panel record docs/customer-reviews/persona-page-2026-12-06.md covers v3; panel on the v4 build is not yet run (to be run on the build before release)."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No new package; reuses React Native, Ionicons and the existing tier helpers."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Client display only; server persona-access.ts keeps the real gate.",
+  "sensitiveData": "No user data read or written.",
+  "secretsLogging": "No secret read; .env not read.",
+  "externalInput": "Guide data comes from bundled seed; no new input.",
+  "dependencies": "No package added.",
+  "migrationRelease": "No migration, no deploy; merging to main redeploys Admin staging only.",
+  "stopCondition": "Stop if the list would show a lock label to a Premium account or promise a purchase while premiumOnSale is off.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "note": "Record and preflight passed first (PR1 plan), then the code was written inside the declared writeScope: ChatHub.tsx (shelves, counters, Premium label), its test, App.tsx (passes shelf, premiumLocked, showPlanLabels) and PLAN.md. sourceReview hashes of the edited files were refreshed after the edit; the contract rows were added earlier because contractScreens needs them.",
+  "paths": [
+   "apps/mobile/App.tsx",
+   "apps/mobile/src/features/chat/ChatHub.tsx",
+   "apps/mobile/src/features/chat/__tests__/ChatHub.test.tsx",
+   "docs/design/SCREEN_CONTRACTS.json",
+   "PLAN.md"
+  ]
+ },
+ "validationCommands": [
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "npm run validate:data",
+  "npm run design:contract:test",
+  "npm run design:contract-check",
+  "npm run validate:governance",
+  "node scripts/feature-preflight.mjs --ci --base origin/main"
+ ],
+ "managerTestPath": "Mở app > Trò chuyện: danh sách chia ba kệ (Bậc thầy xưa, Người dẫn của Nilaza, Tủ sách), mỗi kệ có dòng đếm. Tài khoản thử nghiệm hiện đều là Premium nên chỉ thấy 'N người dẫn' và không có nhãn khóa. Chưa kiểm chứng trên điện thoại Android thật.",
+ "residualRisk": "Chưa thử trên điện thoại thật; bố cục ba cột tròn cũ vẫn khác thẻ 4:5 hai cột của bản vẽ v4 (lô sau); dữ liệu app còn 19 người dẫn cũ, chưa có sáu Người dẫn của Nilaza; Kinh Pháp Cú chưa miễn phí trong dữ liệu.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": null,
+ "designReview": {
+  "status": "owner-approved",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-persona-roster-v4-2026-12-07",
+  "screens": [
+   "Hub Người dẫn v4 (persona-v4-Hub, persona-v4-Hub-2)",
+   "Trạng thái (persona-v4-States)",
+   "Nhãn Free/Premium (council-v3-FreeLabel)"
+  ],
+  "contractScreens": [
+   "persona-v4-Hub",
+   "persona-v4-Hub-2",
+   "persona-v4-States"
+  ],
+  "ownerApprovalReference": "Owner 10/12/2026 duyệt trang Người dẫn v4 kèm sửa đổi chưa vẽ lại (ghi trong registry entry persona-roster-v4-2026-12-07); 11/12/2026 Owner: 'Mã thẳng từ v4'."
+ },
+ "customerReview": {
+  "personas": [
+   "gen_z_discovery_customer_qa_agent",
+   "emotional_reflection_customer_qa_agent",
+   "wisdom_mentor_customer_qa_agent",
+   "social_sharer_customer_qa_agent",
+   "premium_buyer_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/persona-page-2026-12-06.md",
+  "purchasePsychology": "Open guides come first and carry no label; the Premium label appears only on what is not open, with a text word as well as an icon; no countdown, no fake discount, no price on the list; while Premium is not on sale the list says 'Sắp ra mắt' instead of promising a purchase.",
+  "shareMotivation": "Not a sharing surface; the list shows no second person's data."
+ }
+}

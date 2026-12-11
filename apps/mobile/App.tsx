@@ -7464,15 +7464,22 @@ function ChatScreen({
           icon: latest.kind === "oracle" ? "sparkles-outline" : latest.kind === "council" ? "people-outline" : "chatbubble-ellipses-outline"
         } : undefined}
         councilThumbnails={councilRoomProps.personas.map((persona) => getPersonaThumbnail(persona))}
-        guides={personas.map((persona) => ({
-          id: persona.id,
-          name: personaBookTitle(persona, language) ?? personaShortName(persona, language),
-          tagline: personaTagline(persona, language),
-          thumbnail: getPersonaThumbnail(persona),
-          comingSoon: !canViewContentTier(persona.accessTier, displayedTier),
-          kind: persona.type === "book_inspired_guide" ? "book" : "guide",
-          artTint: personaPlaceholderArtTint(persona)
-        }))}
+        guides={personas.map((persona) => {
+          const locked = !canViewContentTier(persona.accessTier, displayedTier);
+          return {
+            id: persona.id,
+            name: personaBookTitle(persona, language) ?? personaShortName(persona, language),
+            tagline: personaTagline(persona, language),
+            thumbnail: getPersonaThumbnail(persona),
+            // While Premium is not on sale a locked guide says "Sắp ra mắt"; once it is on sale it carries the "Premium" label.
+            comingSoon: locked && !premiumOnSale,
+            premiumLocked: locked && premiumOnSale,
+            shelf: persona.type === "historical_figure" ? "masters" as const : persona.type === "book_inspired_guide" ? "books" as const : "nilaza" as const,
+            kind: persona.type === "book_inspired_guide" ? "book" as const : "guide" as const,
+            artTint: personaPlaceholderArtTint(persona)
+          };
+        })}
+        showPlanLabels={displayedTier === "free" && premiumOnSale}
         matches={(id, category, query) => {
           const persona = personasById[id];
           return !!persona && personaMatchesChatCategory(persona, category) && personaMatchesSearch(persona, language, query);
