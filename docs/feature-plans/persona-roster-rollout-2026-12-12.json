@@ -1,0 +1,194 @@
+{
+ "schemaVersion": 1,
+ "taskId": "persona-roster-rollout-2026-12-12",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane A content data + release: record the Owner's approval of the six guides' content (12/12/2026), fix the SQL packet (FK blocked the first attempt), keep the rollback backup and prepare the rollout. No UI code.",
+ "goal": "After PR #175, the Owner approved the content and asked to roll it out. The first run of the SQL packet was blocked by foreign key personas_active_prompt_version_fk and rolled back by itself (nothing changed). Add a Step 0 that clears the active prompt pointers, regenerate the packet (new SHA-256), store the read-only backup of the six rows and twelve prompt versions, and mark the six guides owner-approved in data and validators. The new SQL hash needs a fresh Owner confirmation before it runs.",
+ "successCriteria": [
+  "persona-roster-v4.json, persona-short-names.json and the review record carry the Owner approval text of 12/12/2026; names still marked as working names.",
+  "validate-data and personaRosterV4 tests check the approved state; generated seed, Admin seed and golden hashes stay unchanged (prompt text did not change).",
+  "The SQL packet has Step 0, its new SHA-256 is in the release doc, and the doc says plainly that the first attempt failed and changed nothing.",
+  "The backup JSON of the six personas rows and twelve persona_chat prompt versions is stored for rollback.",
+  "No SQL is applied and nothing is deployed by this PR; the new hash is applied only after a fresh Owner yes."
+ ],
+ "writeScope": [
+  "packages/content/data/persona-roster-v4.json",
+  "packages/content/data/persona-short-names.json",
+  "scripts/validate-data.mjs",
+  "apps/mobile/src/__tests__/personaRosterV4.test.ts",
+  "docs/content-reviews/persona-roster-six-guides-2026-12-12.json",
+  "supabase/content-packets/persona-roster-six/",
+  "docs/release/PERSONA_ROSTER_SIX_SQL_PACKET_2026-12-12.vi.md",
+  "docs/release/persona-roster-six-rollout-2026-12-12/",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "All UI code (PR2c runs in its own session)",
+  "Edge Function code and deploys, SQL application, secrets, Supabase/Vercel/EAS/Play settings",
+  "Prompt text and generated seeds"
+ ],
+ "impact": {
+  "entryPoint": "Trò chuyện list and guide detail read persona names and openers from the bundled data; chat opens by the same ids.",
+  "dataWrite": "Bundled JSON status fields and a regenerated SQL packet file; the server table changes only after a fresh Owner yes on the new hash.",
+  "backendContract": "No prompt text or function code changes; golden hashes unchanged.",
+  "adminVisibility": "Admin content seed shows the new names after regeneration.",
+  "privacySafety": "New text is fixed copy, no user data. The info-sheet privacy line is marked 'chờ xác nhận' against the code and goes to the Owner.",
+  "observability": "No new event.",
+  "rollback": "Revert the PR; server rollback uses the stored backup JSON (needs Owner approval).",
+  "surfacesUntouched": "Backend code, Tarot, Astrology, Council, billing."
+ },
+ "canonicalContracts": [
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "packages/agent-config/account-tier-policy.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "docs/design/persona-roster/roster-v2-2026-12-06.vi.md",
+   "sha256": "a7d2edd2c8724ebef79c20e76a4fb69166e2b78b6dbc04bb8ac63f31931507ec",
+   "reason": "Roster decisions 06/12 (names, shelves, which old guides fold into which new one)."
+  },
+  {
+   "path": "docs/design/persona-roster/persona-cards-draft.md",
+   "sha256": "c0301b0471e87e53c78e008df76ab38b2db55935cc42904acc5a0d89aa6ab919",
+   "reason": "Draft persona cards 06/12 (method, behaviour spec, never-do list): unreviewed draft, the source of the strings not on the approved boards."
+  },
+  {
+   "path": "docs/design/ARTIFACT_REGISTRY.json",
+   "sha256": "0ce9b4572ada80c36f6dbf4dd7c7c74c84f258c49e1c0ec3d3144180ec8fe9fc",
+   "reason": "Registry entry persona-roster-v4-2026-12-07 (owner-approved 10/12)."
+  },
+  {
+   "path": "packages/content/data/personas-archetypes.json",
+   "sha256": "f8eebb32fffa8abe57f80e6a5835220d069a7ecdb4a40aff81916bfc51d91d5c",
+   "reason": "The six guides' current records (slug and id stay)."
+  },
+  {
+   "path": "packages/content/data/persona-short-names.json",
+   "sha256": "6c37ed388a122009610f800fa95099cfa8c1927c343b7c263a623fd878978e55",
+   "reason": "Grid name, tagline and opener per guide."
+  },
+  {
+   "path": "packages/content/data/persona-detail-content.json",
+   "sha256": "f35612bfa2a8be03e4e86e19bf82465bd56a31297e11372db8b7be5cdb9feef6",
+   "reason": "Detail-page sections that name the old guides."
+  },
+  {
+   "path": "packages/content/data/oracle-guide-reasons.json",
+   "sha256": "c3678628168fedfeb56ef39873d6b271cb9ae29c33d1dd6537cf9fbe23d0d479",
+   "reason": "One-line reasons used by the Oracle guide picker."
+  },
+  {
+   "path": "scripts/validate-data.mjs",
+   "sha256": "27de27e5ab785a826834cdff3294bcb3d89d681d2016b52035e639ccc3804b4b",
+   "reason": "Data validation rules to extend."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record and preflight before the first edit; delivery rule: report and ask once before merge."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Registry entry persona-roster-v4-2026-12-07 is owner-approved (10/12/2026); boards persona-v4-Hub, Hub-2, States and council-v3-FreeLabel read for this lot; UX notes: value before ask (open guides first, locks only on what is not open), no countdown or fake discount, every lock has a text label as well as an icon."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Panel record docs/customer-reviews/persona-page-2026-12-06.md covers v3; panel on the v4 build is not yet run (to be run on the build before release)."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No new package. Name lookup (trademark/meaning) is a public search recorded for the Owner; the legal conclusion is not ours."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Data only; server persona-access.ts keeps the real gate. All six stay free tier.",
+  "sensitiveData": "No user data read or written.",
+  "secretsLogging": "No secret read; .env not read.",
+  "externalInput": "Public web lookup for names only; fetched pages treated as data.",
+  "dependencies": "No package added.",
+  "migrationRelease": "SQL packet prepared and hashed, not applied; no deploy; merging to main redeploys Admin staging only.",
+  "stopCondition": "Stop if any string would be marked owner-approved by this lot, or if a SQL statement would run.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "note": "Record and preflight run before PR edits are committed; every path edited by this lot is listed.",
+  "paths": [
+   "PLAN.md",
+   "apps/mobile/src/__tests__/personaRosterV4.test.ts",
+   "docs/content-reviews/persona-roster-six-guides-2026-12-12.json",
+   "docs/feature-plans/persona-roster-rollout-2026-12-12.json",
+   "docs/release/PERSONA_ROSTER_SIX_SQL_PACKET_2026-12-12.vi.md",
+   "docs/release/persona-roster-six-rollout-2026-12-12/backup-before-2026-12-12.json",
+   "docs/release/persona-roster-six-rollout-2026-12-12/rollout-2026-12-12.json",
+   "packages/content/data/persona-roster-v4.json",
+   "packages/content/data/persona-short-names.json",
+   "scripts/validate-data.mjs",
+   "supabase/content-packets/persona-roster-six/persona-roster-six-20261212.sql"
+  ]
+ },
+ "validationCommands": [
+  "node scripts/validate-data.mjs",
+  "npm run admin:check",
+  "npm --prefix apps/mobile test -- --silent",
+  "node scripts/feature-preflight.mjs --ci --base origin/main"
+ ],
+ "managerTestPath": "Không có gì để bấm trong PR này. Sau khi Owner xác nhận mã SQL mới và SQL được áp, mở Trò chuyện: sáu Người dẫn hiện tên mới.",
+ "residualRisk": "Chuỗi không có trên bản vẽ do AI soạn và rà bằng AI, Owner duyệt «Nội dung ok» nhưng chưa có chuyên gia người. Máy chủ vẫn giữ tên cũ tới khi Owner xác nhận mã SQL mới. Dòng riêng tư, nút Báo cáo, quyền ảnh, giấy phép thư viện thiên văn, nhãn hiệu vẫn chưa kiểm chứng.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": null,
+ "designReview": {
+  "status": "owner-approved",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-persona-roster-v4-2026-12-07",
+  "screens": [
+   "Hub Người dẫn v4 (persona-v4-Hub, persona-v4-Hub-2)",
+   "Trạng thái (persona-v4-States)",
+   "Nhãn Free/Premium (council-v3-FreeLabel)"
+  ],
+  "contractScreens": [
+   "persona-v4-Hub",
+   "persona-v4-Hub-2",
+   "persona-v4-Detail",
+   "persona-v4-Detail-2"
+  ],
+  "ownerApprovalReference": "Owner 10/12/2026 duyệt trang Người dẫn v4; 12/12/2026 Owner: 'Nội dung ok, hãy triển khai theo phương án đề xuất'."
+ },
+ "customerReview": {
+  "personas": [
+   "gen_z_discovery_customer_qa_agent",
+   "emotional_reflection_customer_qa_agent",
+   "wisdom_mentor_customer_qa_agent",
+   "social_sharer_customer_qa_agent",
+   "premium_buyer_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/persona-page-2026-12-06.md",
+  "purchasePsychology": "Open guides come first and carry no label; the Premium label appears only on what is not open, with a text word as well as an icon; no countdown, no fake discount, no price on the list; while Premium is not on sale the list says 'Sắp ra mắt' instead of promising a purchase.",
+  "shareMotivation": "Not a sharing surface; the list shows no second person's data."
+ }
+}
