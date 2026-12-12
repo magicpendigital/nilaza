@@ -23,7 +23,7 @@ serve(async (req) => {
     const selectedPersonas = input.selectedPersonas ?? [
       { id: "figure-aristotle", slug: "aristotle", name: { vi: "Aristotle", en: "Aristotle" } },
       { id: "figure-confucius", slug: "confucius", name: { vi: "Khổng Tử", en: "Confucius" } },
-      { id: "book-calm-living-mentor", slug: "calm-living-mentor", name: { vi: "Guide Sống Bình Tâm", en: "Calm Living Mentor" } }
+      { id: "archetype-inner-child-healer", slug: "inner-child-healer", name: { vi: "Noa", en: "Noa" } }
     ];
     const userMessage = input.userMessage ?? input.message ?? "";
 

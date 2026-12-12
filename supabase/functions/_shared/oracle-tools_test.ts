@@ -1,6 +1,7 @@
 import figures from "../../../packages/content/data/personas-figures.json" with { type: "json" };
 import books from "../../../packages/content/data/personas-books.json" with { type: "json" };
 import archetypes from "../../../packages/content/data/personas-archetypes.json" with { type: "json" };
+import classics from "../../../packages/content/data/persona-roster-v4-classics.json" with { type: "json" };
 import { ORACLE_GUIDES, ORACLE_MAX_REPLY_CHARS, oracleActionsFromTools, oracleToolInstructions, oracleToolReminder, parseOracleToolOutput, type OracleHandoff } from "./oracle-tools.ts";
 
 function equal(a: unknown, b: unknown) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`mismatch: ${JSON.stringify(a)} != ${JSON.stringify(b)}`); }
@@ -82,13 +83,27 @@ Deno.test("instructions name the reply language and the JSON contract", () => {
   assert(oracleToolInstructions("en").includes("\"tools\""), "contract missing");
 });
 
-Deno.test("Oracle can suggest every active persona, including the previously missing guides", () => {
-  const slugs = [...figures, ...books, ...archetypes].filter((persona: { status: string }) => persona.status === "active").map((persona: { slug: string }) => persona.slug);
+const hiddenSlugs: string[] = classics.hiddenGuides.map((entry: { slug: string }) => entry.slug);
+
+Deno.test("Oracle can suggest every active persona that roster v4 does not hide, including the previously missing guides", () => {
+  const slugs = [...figures, ...books, ...archetypes].filter((persona: { status: string; slug: string }) => persona.status === "active" && !hiddenSlugs.includes(persona.slug)).map((persona: { slug: string }) => persona.slug);
   equal(Object.keys(ORACLE_GUIDES).sort(), [...slugs].sort());
-  for (const slug of ["confucius", "sun-tzu", "strategic-thinker", "harmony-guide", "stoic-journal", "dhammapada", "i-ching"]) {
+  for (const slug of ["confucius", "sun-tzu", "dhammapada", "i-ching"]) {
     assert(slug in ORACLE_GUIDES, `${slug} missing from Oracle guides`);
   }
   const output = parseOracleToolOutput(JSON.stringify({ reply: "Ok.", tools: [{ tool: "ask_guide", guide: "i-ching" }] }));
   equal(output.output!.tools, [{ tool: "ask_guide", guide: "i-ching" }]);
   assert(oracleToolInstructions("en").includes("dhammapada"), "instructions must list the new guides");
+});
+
+Deno.test("Oracle never offers a hidden old guide and maps an old slug to its replacement", () => {
+  assert(hiddenSlugs.length === 6, "expected six hidden guides in the roster v4 table");
+  const instructions = oracleToolInstructions("vi");
+  for (const entry of classics.hiddenGuides as Array<{ slug: string; replacedBy: { slug: string } }>) {
+    assert(!(entry.slug in ORACLE_GUIDES), `${entry.slug} must not be offered`);
+    assert(entry.replacedBy.slug in ORACLE_GUIDES, `${entry.replacedBy.slug} must be offered`);
+    assert(!instructions.includes(entry.slug + " ("), `${entry.slug} must not be listed in the instructions`);
+    const { output } = parseOracleToolOutput(JSON.stringify({ reply: "Ok.", tools: [{ tool: "ask_guide", guide: entry.slug }] }));
+    equal(output!.tools, [{ tool: "ask_guide", guide: entry.replacedBy.slug }]);
+  }
 });

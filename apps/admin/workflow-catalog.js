@@ -537,7 +537,7 @@
   },
   {
     "path": "supabase/functions/ai-council/index.ts",
-    "sha256": "a5801ab92f199972dae11ad1b04f919f510f9be3f58367b85358609d947877b7"
+    "sha256": "f535c163bda9503e8ef64daa4de5bfdda9b323984f624fb11625ea71ee4a0709"
   },
   {
     "path": "supabase/functions/ai-daily-insight/index.ts",
@@ -549,7 +549,7 @@
   },
   {
     "path": "supabase/functions/ai-oracle-turn/handler.ts",
-    "sha256": "6c5788da0f0bb0cff37f9315ba24d520aa08ef22e0516697f47458f71525c0fc"
+    "sha256": "84883a7686675725168ecb63b55b7905a8516674371997f5541cbfe21450a4d2"
   },
   {
     "path": "supabase/functions/ai-oracle-turn/index.ts",
