@@ -1,0 +1,117 @@
+{
+ "schemaVersion": 1,
+ "taskId": "council-roster-sql-2026-12-13",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane C backend data: SQL packet that makes the stored Council roster match the roster v4 code (no execution in this PR).",
+ "goal": "Prepare, simulate (read-only) and hash one SQL packet that replaces communication-mentor with the-love-oracle in the stored Council templates and defaults. The packet is applied only after the Owner approves its exact hash.",
+ "successCriteria": [
+  "The packet changes only ai_council_template_versions.roster for the four templates and runtime_config default/fallback slugs of version 2026-06-26-council-builder-v1; no row added or removed.",
+  "A read-only SELECT simulation of the same expressions gives the expected rosters (order, roles and purposes kept; no duplicate guide).",
+  "The document states the SHA-256, verified and not-verified items, rollback; nothing is applied by this PR."
+ ],
+ "writeScope": [
+  "supabase/content-packets/council-roster-v4/council-roster-v4-20261213.sql",
+  "docs/release/COUNCIL_ROSTER_V4_SQL_PACKET_2026-12-13.vi.md",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Execution of the SQL (Owner approves the exact hash first)",
+  "Persona rows, prompts, the PR2b rename packet, Edge Functions, mobile and Admin code"
+ ],
+ "impact": {
+  "entryPoint": "AI Council rooms started from templates.",
+  "dataWrite": "None in this PR; the packet, once approved, updates 4 template rows and 1 config row.",
+  "backendContract": "None; ai-council already maps old slugs on read.",
+  "adminVisibility": "Admin Council config will show Ines instead of the old guide after the packet is applied.",
+  "privacySafety": "No user data touched.",
+  "observability": "Read-back SELECTs listed in the packet.",
+  "rollback": "Swap the slug back at the listed positions; the old guide stays an active persona.",
+  "surfacesUntouched": "All code."
+ },
+ "canonicalContracts": [
+  "packages/agent-config/ai-council.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record rules."
+  },
+  {
+   "path": "packages/agent-config/ai-council.json",
+   "sha256": "f99c65e2f6827dac743f3b3d21e4532984ef192efd3128866fe4667ce3ea965f",
+   "reason": "Council config already updated by PR #184."
+  },
+  {
+   "path": "docs/release/PERSONA_SPIREFLECTION_SQL_PACKET_2026-12-13.vi.md",
+   "sha256": "fe8046f869cbaa7558e9c184290c9238240af5aa968a19e28593893e5100b702",
+   "reason": "Packet format and approval-by-hash precedent."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record and preflight before first edit; deploy only after Owner merge approval."
+  },
+  {
+   "name": "nilaza-ai-runtime",
+   "decision": "verified-current",
+   "evidence": "Checked router, guide-fit and Council paths; no prompt, route or quota change."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No new package."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Unchanged; server persona-access still gates every call.",
+  "sensitiveData": "No user data read or written.",
+  "secretsLogging": "No secret read; .env not read.",
+  "externalInput": "Slugs from model output and requests are only mapped through a fixed bundled table or dropped.",
+  "dependencies": "No package added.",
+  "migrationRelease": "No SQL executed by this PR. Applying needs the Owner's approval of the exact SHA-256 in the document; merging to main redeploys Admin staging only.",
+  "stopCondition": "Stop if the live rows differ from the repo config beyond the old slug, or a roster would contain a duplicate guide.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "note": "Record and preflight first ran before the packet and document were written; hashes refreshed afterwards.",
+  "paths": [
+   "supabase/content-packets/council-roster-v4/council-roster-v4-20261213.sql",
+   "docs/release/COUNCIL_ROSTER_V4_SQL_PACKET_2026-12-13.vi.md"
+  ]
+ },
+ "validationCommands": [
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "npm run validate:governance"
+ ],
+ "managerTestPath": "Sau khi Owner duyệt mã băm và gói được áp: mở Hội đồng chuyện tình cảm, thấy Ines, Lão Tử, Aristotle. Chưa kiểm chứng trên điện thoại thật.",
+ "residualRisk": "Gói chưa áp; trong lúc đó hàm ai-council đã deploy tự đổi tên cũ→mới khi đọc. Chưa thử phòng Hội đồng thật.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "Owner approved applying the exact SHA-256 on 13/12/2026; applied with supabase db query --linked after re-checking the hash; read-back verified. The record stays a plan of the packet; this PR itself adds files only.",
+ "designReview": {
+  "exempt": true,
+  "exemptReason": "Server-side lists only; no layout, copy or flow changes in the app."
+ },
+ "customerReview": {
+  "exempt": true,
+  "exemptReason": "No user-visible screen changes; the same guides appear, only replaced by their approved v4 successors."
+ }
+}
