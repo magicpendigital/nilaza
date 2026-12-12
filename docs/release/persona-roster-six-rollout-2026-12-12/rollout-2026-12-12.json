@@ -1,9 +1,12 @@
 {
  "schemaVersion": 1,
- "title": "Persona roster v4: six guides, SQL packet rollout log (attempt 1 failed safely; attempt 2 waits for a new hash approval)",
+ "title": "Persona roster v4: six guides, SQL packet applied (attempt 2) and ai-persona-chat v23 / ai-oracle-turn v18 deployed",
  "date": "2026-12-12",
- "target": { "projectRef": "etfajmrwyywokgafzxsb", "label": "production (same target as earlier Owner-approved rollouts)" },
- "ownerApproval": "Owner 2026-12-12 in chat: content OK ('Nội dung ok, hãy triển khai theo phương án đề xuất') and chose: apply SQL packet, redeploy Edge Functions, mark owner-approved, build the UI lot. The SQL approval named SHA-256 06e034f8…efed only.",
+ "target": {
+  "projectRef": "etfajmrwyywokgafzxsb",
+  "label": "production (same target as earlier Owner-approved rollouts)"
+ },
+ "ownerApproval": "Owner 2026-12-12 in chat: content OK ('Nội dung ok, hãy triển khai theo phương án đề xuất') and chose: apply SQL packet, redeploy Edge Functions, mark owner-approved, build the UI lot. The SQL approval named SHA-256 06e034f8…efed only. Then 'Duyệt cả ba' (12/12/2026) on the question: merge PR #177, apply SQL SHA-256 f2c57368…8f51, deploy the two functions.",
  "backup": {
   "file": "docs/release/persona-roster-six-rollout-2026-12-12/backup-before-2026-12-12.json",
   "method": "read-only select through npx supabase@2.108.0 db query --linked; 6 personas rows and 12 persona_chat prompt_versions",
@@ -20,9 +23,45 @@
   {
    "n": 2,
    "sqlSha256": "f2c57368425c694ba44912d9e550eab765a1b7212c988f707705b1782d778f51",
-   "result": "NOT RUN. Adds Step 0 (set active_prompt_version_id = null for the six slugs inside the same transaction). Needs a fresh Owner yes on this hash."
+   "result": "APPLIED, exit 0, rows []. File read from origin/main 6a84644, sha256 re-checked equal to f2c57368425c694ba44912d9e550eab765a1b7212c988f707705b1782d778f51 before the run. Method: npx supabase@2.108.0 db query --linked -f <file>.",
+   "readback": "Read-only SELECT after: names Ines, Runa, Noa, Rowan, Zoe, Astrid (vi and en); access_tier free, status active for all six; each has vi and en persona_chat version 2026-06-28-persona-skill-v1 (active); active_prompt_version_id points at the new vi row; prompt lengths changed (e.g. 1218->1206 for Runa vi). Whole table: 19 personas, 19 active, 0 without a prompt pointer."
   }
  ],
- "functions": { "deployed": [], "note": "Edge Functions are redeployed only after the SQL is applied; ai-persona-chat and ai-oracle-turn were named by the Owner." },
- "rollback": "Restore the six personas rows and twelve prompt versions from the backup file in one transaction (Owner approval needed), then redeploy the previous function versions if already deployed."
+ "functions": {
+  "method": "npx supabase@2.108.0 functions deploy <name> --project-ref etfajmrwyywokgafzxsb --use-api from a clean detached worktree of origin/main 6a84644 (removed afterwards). No secret set or read.",
+  "deployed": [
+   {
+    "name": "ai-persona-chat",
+    "versionBefore": 22,
+    "versionAfter": 23,
+    "ezbrSha256Before": "f089422adb2cd3f262c695496f172fd90ad0e916abd9c651194ab38c3a546b29",
+    "ezbrSha256After": "ff3953187fd398b24fed1d13f601cff0c5f53cd98fb8f6692500bcee16f1c892",
+    "verifyJwt": true,
+    "status": "ACTIVE"
+   },
+   {
+    "name": "ai-oracle-turn",
+    "versionBefore": 17,
+    "versionAfter": 18,
+    "ezbrSha256Before": "dc16d533f3ac2824860bff3443d98779c3a0a95bea539d03d829c3a00cb81444",
+    "ezbrSha256After": "346116a542ebe6b7bbbf1462d09abf819c7a5d5a74747437fcfb1502e1c67702",
+    "verifyJwt": true,
+    "status": "ACTIVE"
+   }
+  ],
+  "otherFunctions": "ai-tarot-reading (v22) was not redeployed: it also bundles reader-router, so its fallback guide list still has the old names until the Owner decides. Functions list after the deploy showed every other function with unchanged version and hash."
+ },
+ "rollback": "Restore the six personas rows and twelve prompt versions from backup-before-2026-12-12.json in one transaction, then redeploy ai-persona-chat and ai-oracle-turn from a main commit before PR #177 (each needs a new Owner approval).",
+ "verification": {
+  "done": [
+   "SQL exit 0 and read-only readback as above",
+   "functions list: both ACTIVE, versions 23 and 18, verify_jwt true",
+   "unauthenticated POST to both returns 401"
+  ],
+  "notDone": [
+   "No signed-in call (no test account; creating one needs the Owner)",
+   "No device test",
+   "The six old guides are still active until the UI lot (PR2c), so Oracle can still suggest them"
+  ]
+ }
 }
