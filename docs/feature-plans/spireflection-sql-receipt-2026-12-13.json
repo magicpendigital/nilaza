@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "taskId": "spireflection-sql-receipt-2026-12-13",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Release: receipt for the Owner-approved SQL apply fixing «spireflection practice» (docs only)",
+  "goal": "Record the Owner-approved apply of the SQL packet persona-spireflection-20261213 (sha256 fe3c1dfd…3dfe) with readback, and update the packet note and PLAN.md. Docs only.",
+  "successCriteria": [
+    "Receipt lists method, hash, readback, verified and not verified, rollback.",
+    "PLAN.md and the packet note show SQL applied, no deploy, with not-verified items."
+  ],
+  "writeScope": [
+    "docs/release/persona-spireflection-rollout-2026-12-13/rollout-2026-12-13.json",
+    "docs/release/PERSONA_SPIREFLECTION_SQL_PACKET_2026-12-13.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No code change; this PR writes no database (the apply was done before it and is recorded in the receipt).",
+    "No Edge Function deploy; no secret set or read."
+  ],
+  "impact": {
+    "entryPoint": "No new entry point; the Lão Tử and Harmony Guide prompts and their tone/theme labels lose a corrupted word once the Owner applies the packet.",
+    "dataWrite": "None by this PR; the apply (personas.tone/themes 3 cells, prompt_versions.prompt_text 4 rows) happened before it and is recorded.",
+    "backendContract": "ai-persona-chat reads the persona row and the active prompt from the database; no contract change. The bundled JSON fallback in v23 stays as is until a separate deploy decision.",
+    "adminVisibility": "Admin shows the corrected tone/theme labels and prompt text for the two guides after apply.",
+    "privacySafety": "No user data touched; no secret read or set; one word replaced.",
+    "observability": "Read-only readback queries are written in the packet and will be recorded in a receipt after apply.",
+    "rollback": "Per-row reverse edit of the listed lines and three arrays; no table-wide replace (see the note, section 4)."
+  },
+  "canonicalContracts": [
+    "supabase/content-packets/persona-spireflection/persona-spireflection-20261213.sql",
+    "docs/release/PERSONA_SPIREFLECTION_SQL_PACKET_2026-12-13.vi.md"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "supabase/content-packets/persona-spireflection/persona-spireflection-20261213.sql",
+      "sha256": "fe3c1dfd10ce4a5405a9305b2af934a32906ac837b21e6aeafb2a90a04ae3dfe",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "docs/feature-plans/spireflection-sql-2026-12-13.json",
+      "sha256": "1fa1a274aaec4a3c245153e0580b62a9062d6d8c1dfbc610671a28fe5f9f2c9e",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ và preflight lập TRƯỚC khi sửa."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Chỉ đổi một từ trong giọng điệu/chủ đề đi vào prompt; không đổi bộ ghép."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Một reviewer độc lập gộp ba vai rà ba chỗ sửa, cả ba PASS; hồ sơ docs/content-reviews/spireflection-fix-2026-12-12.json. Sources không chạy vì không đổi nguồn."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API ngoài; chỉ TypeScript trong repo và Deno chuẩn."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "After approval: two UPDATE statements run by the project owner role through the SQL runner; RLS and verify_jwt unchanged.",
+    "sensitiveData": "No user data in the change; only guide labels and prompt text.",
+    "secretsLogging": "No secret read or written; .env not read.",
+    "externalInput": "Packet hash checked before run; no free-text input.",
+    "dependencies": "No package added.",
+    "migrationRelease": "SQL applied under the Owner approval of 13/12 by hash; any Edge Function deploy is a separate decision.",
+    "stopCondition": "Stop if the receipt contradicts the readback.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Record written after the Owner-approved apply, before committing the receipt (13/12/2026, branch from origin/main afe9d4e).",
+    "paths": [
+      "docs/release/persona-spireflection-rollout-2026-12-13/rollout-2026-12-13.json",
+      "docs/release/PERSONA_SPIREFLECTION_SQL_PACKET_2026-12-13.vi.md",
+      "PLAN.md",
+      "docs/feature-plans/spireflection-sql-receipt-2026-12-13.json"
+    ]
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở biên nhận và PLAN.md: SQL đã áp, 0 chỗ còn chuỗi hỏng; chưa gọi thử người dẫn thật.",
+  "residualRisk": "No live call to the guides after the change; the bundled fallback in the deployed function still holds the old string until a separate deploy.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Receipt only.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Refactor backend không đổi màn hình hay luồng người dùng."
+  }
+}
