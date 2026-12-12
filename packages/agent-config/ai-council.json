@@ -15,13 +15,13 @@
   "defaultPersonaSlugs": [
     "the-mystic",
     "inner-child-healer",
-    "communication-mentor"
+    "the-love-oracle"
   ],
   "fallbackPersonaSlugs": [
     "the-mystic",
     "the-astrologer",
     "inner-child-healer",
-    "communication-mentor",
+    "the-love-oracle",
     "laozi",
     "aristotle"
   ],
@@ -97,7 +97,7 @@
       "synthesisMode": "gentle_consensus",
       "roster": [
         {
-          "personaSlug": "communication-mentor",
+          "personaSlug": "the-love-oracle",
           "role": "moderator",
           "purpose": {
             "vi": "Làm rõ cảm xúc, ranh giới và một câu nhắn an toàn nếu người dùng cần.",
@@ -170,7 +170,7 @@
           }
         },
         {
-          "personaSlug": "communication-mentor",
+          "personaSlug": "the-love-oracle",
           "role": "translator",
           "purpose": {
             "vi": "Biến xung đột bên trong thành câu hỏi hoặc thông điệp rõ ràng.",
@@ -235,7 +235,7 @@
           }
         },
         {
-          "personaSlug": "communication-mentor",
+          "personaSlug": "the-love-oracle",
           "role": "reality_checker",
           "purpose": {
             "vi": "Tách dữ kiện quan sát được khỏi diễn giải tưởng tượng.",
@@ -293,7 +293,7 @@
           }
         },
         {
-          "personaSlug": "communication-mentor",
+          "personaSlug": "the-love-oracle",
           "role": "stakeholder_lens",
           "purpose": {
             "vi": "Xem xét cuộc trò chuyện, ranh giới và những người liên quan.",

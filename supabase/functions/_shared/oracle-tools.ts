@@ -2,6 +2,7 @@
 // tools from the enabled catalog; the server validates every tool and parameter before the app sees it.
 import catalog from "../../../packages/agent-config/oracle-actions.json" with { type: "json" };
 import { ORACLE_GUIDES } from "./oracle-guides.generated.ts";
+import { replacementSlug } from "./guide-replacements.ts";
 
 export type OracleToolKind = "reflect_here" | "draw_tarot" | "ask_guide" | "open_council" | "cast_astrology" | "save_journal";
 export type OracleLocale = "vi" | "en";
@@ -142,7 +143,8 @@ export function parseOracleToolOutput(text: string): { output?: OracleToolOutput
       if (topic) tool.topic = topic;
     }
     if (kind === "ask_guide") {
-      const guide = oneOf(item.guide, Object.keys(ORACLE_GUIDES));
+      // A hidden old guide named by the model (or an older prompt) becomes its replacement.
+      const guide = oneOf(typeof item.guide === "string" ? replacementSlug(item.guide.trim()) : item.guide, Object.keys(ORACLE_GUIDES));
       if (guide) tool.guide = guide;
     }
     if (kind === "open_council") {

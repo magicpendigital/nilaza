@@ -49,7 +49,7 @@ function handoff(question: string): OracleHandoff {
   return {
     sourceType: "oracle" as const, sourceId: crypto.randomUUID(), userMessage: question,
     safeSummary: question.replace(/\s+/g, " ").trim().slice(0, 180),
-    suggestedPersonaSlug: love ? "communication-mentor" : career ? "aristotle" : "the-mystic",
+    suggestedPersonaSlug: love ? "the-love-oracle" : career ? "aristotle" : "the-mystic",
     suggestedCouncilTemplateId: love ? "love_confusion" : career ? "career_fog" : decision ? "big_decision" : "overthinking",
     suggestedTarotTopic: love ? "love" : career ? "career" : decision ? "decision" : "self",
     suggestedTarotSpread: decision || love || career ? "situation-challenge-advice" : "past-present-future",

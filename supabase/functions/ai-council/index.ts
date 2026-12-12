@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.7.1";
 import { generateWithModelRoute } from "../_shared/model-router.ts";
 import { safeJsonParse, sanitizeProviderMetadata } from "../_shared/model-provider.ts";
 import { councilContract } from "../_shared/council-contract.ts";
+import { replaceHiddenSlugs } from "../_shared/guide-replacements.ts";
 import { accountTierPolicy, councilAllowance, localDayStart } from "../_shared/account-tier-policy.ts";
 import { configuredDailyLimit, readActiveFeatureConfig } from "../_shared/feature-config.ts";
 import { safetyRedirectFor } from "../_shared/crisis-safety.ts";
@@ -233,19 +234,20 @@ function inputTemplate(input: CouncilInput): RuntimeCouncilTemplate {
     synthesisMode: input.councilTemplate?.synthesisMode ?? null,
     maxGuidesPerTurn: input.councilTemplate?.maxGuidesPerTurn ?? input.selectedPersonas?.length ?? 2,
     outputContract: input.councilTemplate?.outputContract ?? [],
-    rosterSlugs: input.councilTemplate?.guideRoles?.map((role) => role.personaSlug).filter((slug): slug is string => Boolean(slug)) ?? []
+    rosterSlugs: replaceHiddenSlugs(input.councilTemplate?.guideRoles?.map((role) => role.personaSlug).filter((slug): slug is string => Boolean(slug)) ?? [])
   };
 }
 
 function parseRosterSlugs(roster: unknown): string[] {
   if (!Array.isArray(roster)) return [];
-  return roster
+  // Roster v4: the stored template (database rows written before the swap) may still name a hidden guide; use its replacement.
+  return replaceHiddenSlugs(roster
     .map((member) => {
       if (!member || typeof member !== "object") return null;
       const slug = (member as { personaSlug?: unknown }).personaSlug;
       return typeof slug === "string" ? slug : null;
     })
-    .filter((slug): slug is string => Boolean(slug));
+    .filter((slug): slug is string => Boolean(slug)));
 }
 
 async function readPublishedCouncilConfig(

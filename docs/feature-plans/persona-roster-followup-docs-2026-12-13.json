@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "taskId": "persona-roster-followup-docs-2026-12-13",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Docs only: record Owner decisions after PR2c, paywall feedback for the paywall lot, voice-label analysis proposal.",
+  "goal": "Write down the Owner's 13/12/2026 decisions, the paywall feedback from the PR2c customer panel and the proposal for the «giọng» / «Nghe thử giọng» wording, in PLAN.md and one analysis document. No code, no UI change.",
+  "successCriteria": [
+    "PLAN.md records the decisions and the paywall feedback (item 11).",
+    "The voice-label analysis lists options A–D with a recommendation and says nothing was changed in the app.",
+    "preflight and governance pass."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/design/persona-roster/voice-labels-analysis-2026-12-13.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "SQL, migrations, Edge Functions (the server Oracle list oracle-guide-reasons.json still names the old six until the Owner approves regeneration and deploy)",
+    "Approved guide text of the six new guides (not edited), cover art (no image is generated; missing covers use the board fallback)",
+    "Locked-guide 'MẪU' sample panel, share cards, report sheet with note, 115 frame, three text buttons under answers, 'Lưu vào Nhật ký' (not in this lot)"
+  ],
+  "impact": {
+    "entryPoint": "Trò chuyện tab list, guide detail page, chat room header, Oracle and Council hand-offs that name a guide.",
+    "dataWrite": "None at runtime; two bundled JSON files gain display data (hidden list with replacements; classics card/detail strings from the approved boards).",
+    "backendContract": "None: no Edge Function or SQL change; server still gates every AI call by persona tier.",
+    "adminVisibility": "No new Admin field; hidden flag is bundled data, status stays active so seed and server gate are untouched.",
+    "privacySafety": "Info sheet states AI, report path and 115; no new data collected.",
+    "observability": "No new event.",
+    "rollback": "Revert the PR; the old grid and detail page return.",
+    "surfacesUntouched": "Backend, Admin, Tarot, Astrology, Journal, Council engine."
+  },
+  "canonicalContracts": [
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "packages/content/data/persona-roster-v4.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Read for this docs-only update.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Read for this docs-only update.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Read for this docs-only update.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "PLAN.md",
+      "reason": "Read for this docs-only update.",
+      "sha256": "d662aa58cd07c1314904e9161f898901380045ad2a45bbe47de56aae5decd869"
+    },
+    {
+      "path": "docs/customer-reviews/persona-roster-pr2c-2026-12-12.md",
+      "reason": "Read for this docs-only update.",
+      "sha256": "603e5950698ad87bae8ca35405904b66191bba64295ea1c5d61af7e172d865ce"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before first edit; delivery rule: report and ask Owner once before merge."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Registry entry persona-roster-v4-2026-12-07 owner-approved 10/12/2026; boards Hub, Hub-2, Detail, Detail-2, Chat, States, Notes read; screens without a board are not coded."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Panel to be run on the build; record at docs/customer-reviews/persona-roster-pr2c-2026-12-12.md."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Display only; server persona-access keeps the gate.",
+    "sensitiveData": "No user data read or written.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Bundled data only.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration, no deploy; merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop if a hidden guide would still be offered by a suggestion path or a Premium account would see a Free label.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Clean worktree at record time; PLAN.md and the analysis file are the only changes.",
+    "paths": []
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở PLAN.md dòng trạng thái đầu và mục 11, mở tài liệu phân tích nhãn giọng; không có thay đổi trong app.",
+  "residualRisk": "Chỉ là tài liệu; phương án sửa nhãn chưa được Owner chọn và chưa thử với người dùng thật.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
