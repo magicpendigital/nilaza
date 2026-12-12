@@ -1,0 +1,192 @@
+{
+ "schemaVersion": 1,
+ "taskId": "oracle-council-v4-2026-12-13",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane C backend/AI: Oracle guide list, Council templates and guide-fit follow the roster v4 hidden-guide table (no UI change, no SQL).",
+ "goal": "Stop the server from offering or naming the six hidden old guides: the Oracle guide list excludes classics hiddenGuides, any old slug an AI output, a handoff, a Council roster or a guide-fit request carries is mapped to its replacement from one data table, and the Council templates and defaults use the replacements. Owner approved the rebuild and deploy in words on 13/12/2026; deploy happens only after the merge approval.",
+ "successCriteria": [
+  "oracle-guide-reasons.json lists exactly the active, not-hidden personas; generate-oracle-guides.mjs and --check fail on any mismatch; oracle-guides.generated.ts has 13 guides and none of the six old slugs.",
+  "One table (persona-roster-v4-classics.json hiddenGuides) drives mobile, the generator and the server mapping helper; no second copy of old to new pairs in code.",
+  "Oracle handoff, ask_guide tool output, guide-fit candidates/current, Council roster slugs and the group-chat-orchestrator default never name an old slug; an old slug is mapped to its replacement without duplicates.",
+  "ai-council.json templates and default/fallback slugs use the-love-oracle in place of communication-mentor with no duplicate in any roster; Council UI unchanged.",
+  "council:contract:check, prompt:consumers:check, oracle:guides:check, validate:data, validate:backend, supabase:check, admin:check, validate:governance, mobile tsc and jest and Deno tests of the touched helpers pass; golden files change only with a recorded reason.",
+  "Tarot reader chooser is not changed unless it is a 1:1 swap; otherwise listed as an open question."
+ ],
+ "writeScope": [
+  "packages/agent-config/ai-council.json",
+  "packages/content/data/oracle-guide-reasons.json",
+  "scripts/generate-oracle-guides.mjs",
+  "supabase/functions/_shared/oracle-guides.generated.ts",
+  "supabase/functions/_shared/guide-replacements.ts",
+  "supabase/functions/_shared/guide-replacements_test.ts",
+  "supabase/functions/_shared/guide-fit.ts",
+  "supabase/functions/_shared/guide-fit_test.ts",
+  "supabase/functions/_shared/oracle-tools.ts",
+  "supabase/functions/_shared/oracle-tools_test.ts",
+  "supabase/functions/ai-oracle-turn/",
+  "supabase/functions/ai-council/",
+  "supabase/functions/group-chat-orchestrator/",
+  "supabase/seed.generated.sql",
+  "apps/admin/workflow-catalog.js",
+  "apps/admin/generated/content-seed.json",
+  "apps/mobile/src/features/council/__tests__/",
+  "apps/mobile/App.tsx",
+  "scripts/validate-data.mjs",
+  "scripts/generate-supabase-seed.mjs",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "SQL and migrations (the live ai_council_template_versions rows keep the old roster until a seed packet is approved; the server maps old slugs at read time instead)",
+  "Persona records, statuses and tiers; persona-roster-v4-classics.json content; cover assets; UI strings",
+  "Tarot reader chooser and readerSuggest (see open question)",
+  "Edge Function deploy (separate Owner-approved step after merge)"
+ ],
+ "impact": {
+  "entryPoint": "Oracle suggestions (ask_guide, handoff), guide-fit suggestions inside persona chat, Council rooms started from templates.",
+  "dataWrite": "None at runtime. Generated seed files change as artefacts only; no seed is applied.",
+  "backendContract": "Edge Functions ai-oracle-turn, ai-persona-chat (guide-fit, Oracle list), ai-council (roster slugs mapped at read time), group-chat-orchestrator (default list). Request and response shapes unchanged.",
+  "adminVisibility": "Admin content seed regenerated from ai-council.json; no new field.",
+  "privacySafety": "No user data touched; crisis path untouched.",
+  "observability": "No new events; existing Oracle and Council traces stay as they are.",
+  "rollback": "Revert the PR and redeploy the previous function versions; the old slugs still exist as active personas so nothing breaks either way.",
+  "surfacesUntouched": "Mobile UI, SQL, Tarot, Astrology, prompts."
+ },
+ "canonicalContracts": [
+  "packages/content/data/persona-roster-v4-classics.json",
+  "packages/agent-config/ai-council.json",
+  "packages/content/data/oracle-guide-reasons.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "packages/content/data/persona-roster-v4-classics.json",
+   "sha256": "16ad6e84f9a07671bcc8b2ec03684a8a9e124647bdb27ecb7aadd727c281638f",
+   "reason": "Hidden guide table (single source)."
+  },
+  {
+   "path": "packages/content/data/oracle-guide-reasons.json",
+   "sha256": "e9b4c84de171a6426c35b56c9e254726d31210e8f1deb7c0fa98a00f0fbb2d25",
+   "reason": "Current Oracle reasons."
+  },
+  {
+   "path": "scripts/generate-oracle-guides.mjs",
+   "sha256": "01f9e8c7d05915fb01c725c644ed9efbff6a587381e4d665c3c5b974d2ee778b",
+   "reason": "Generator to change."
+  },
+  {
+   "path": "packages/agent-config/ai-council.json",
+   "sha256": "f99c65e2f6827dac743f3b3d21e4532984ef192efd3128866fe4667ce3ea965f",
+   "reason": "Council templates."
+  },
+  {
+   "path": "supabase/functions/_shared/guide-fit.ts",
+   "sha256": "8c9cd6cd79f8d717e8aabf606465e508ffa8b65797777bfb025f2b8afbdcb8a3",
+   "reason": "Guide fit options and Council members."
+  },
+  {
+   "path": "supabase/functions/_shared/oracle-tools.ts",
+   "sha256": "d88cbb8fcecf8842a49e9645281f48ace3f10debd1a80e99b0d45d9ad876b40f",
+   "reason": "Oracle tool output parser."
+  },
+  {
+   "path": "supabase/functions/ai-oracle-turn/handler.ts",
+   "sha256": "84883a7686675725168ecb63b55b7905a8516674371997f5541cbfe21450a4d2",
+   "reason": "Oracle handoff."
+  },
+  {
+   "path": "supabase/functions/ai-council/index.ts",
+   "sha256": "f535c163bda9503e8ef64daa4de5bfdda9b323984f624fb11625ea71ee4a0709",
+   "reason": "Council roster from database."
+  },
+  {
+   "path": "supabase/functions/group-chat-orchestrator/index.ts",
+   "sha256": "e530a1ba7a53621fdda0f59682a90d94f4db402e6637f86b5cd43874d0baa953",
+   "reason": "Default personas."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record and preflight before first edit; deploy only after Owner merge approval."
+  },
+  {
+   "name": "nilaza-ai-runtime",
+   "decision": "verified-current",
+   "evidence": "Checked router, guide-fit and Council paths; no prompt, route or quota change."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No new package."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Unchanged; server persona-access still gates every call.",
+  "sensitiveData": "No user data read or written.",
+  "secretsLogging": "No secret read; .env not read.",
+  "externalInput": "Slugs from model output and requests are only mapped through a fixed bundled table or dropped.",
+  "dependencies": "No package added.",
+  "migrationRelease": "No SQL. Deploy of Edge Functions is a separate Owner-approved step; merging to main redeploys Admin staging only.",
+  "stopCondition": "Stop if a mapping could send a user to a guide their tier cannot open, or if a roster would contain a duplicate.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "note": "Record and preflight first ran on a clean worktree before any edit. The record was then regenerated after the work so sourceReview hashes match the finished files (checked by Deno tests, oracle:guides:check, council:contract:check, admin:check, mobile tsc and jest).",
+  "paths": [
+   "supabase/functions/_shared/oracle-tools.ts",
+   "supabase/functions/_shared/guide-fit.ts",
+   "supabase/functions/ai-oracle-turn/handler.ts",
+   "supabase/functions/ai-council/index.ts",
+   "supabase/functions/group-chat-orchestrator/index.ts",
+   "packages/agent-config/ai-council.json",
+   "packages/content/data/oracle-guide-reasons.json",
+   "scripts/generate-oracle-guides.mjs"
+  ]
+ },
+ "validationCommands": [
+  "npm run oracle:guides:check",
+  "npm run council:contract:check",
+  "npm run prompt:consumers:check",
+  "npm run validate:data",
+  "npm run validate:backend",
+  "npm run supabase:check",
+  "npm run admin:check",
+  "npm run validate:governance",
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "node scripts/feature-preflight.mjs --ci --base origin/main"
+ ],
+ "managerTestPath": "Sau khi deploy: hỏi Oracle một câu về tình cảm, nút Hỏi một guide phải mở Ines (the-love-oracle), không còn Người dẫn cũ; mở Hội đồng chuyện tình cảm thấy Ines, Lão Tử, Aristotle. Chưa kiểm chứng trên điện thoại thật.",
+ "residualRisk": "Bảng ai_council_template_versions trên máy chủ thật vẫn ghi người dẫn cũ cho đến khi Owner duyệt gói seed (SQL); trong lúc đó ai-council đổi tên cũ→mới khi đọc. Bộ chọn người đọc Tarot còn the-shadow-mirror (câu hỏi mở).",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": null,
+ "designReview": {
+  "exempt": true,
+  "exemptReason": "Server-side lists only; no layout, copy or flow changes in the app."
+ },
+ "customerReview": {
+  "exempt": true,
+  "exemptReason": "No user-visible screen changes; the same guides appear, only replaced by their approved v4 successors."
+ }
+}

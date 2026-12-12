@@ -9,6 +9,7 @@
 import councilConfig from "../../../packages/agent-config/ai-council.json" with { type: "json" };
 import type { ChatRouteStep, ModelGenerationResult, ModelRoute } from "./model-provider.ts";
 import { ORACLE_GUIDES } from "./oracle-guides.generated.ts";
+import { replaceHiddenSlugs, replacementSlug } from "./guide-replacements.ts";
 
 export const GUIDE_FIT_BUDGET_MS = 4_000;
 /** Newest message plus at most two earlier messages of the person (design 3.2; Owner 07/12 "3 recent messages"). */
@@ -78,8 +79,10 @@ export type GuideFitOptions = {
 export function guideFitOptions(input: { guide_fit_ok?: unknown; guide_fit_candidates?: unknown; guide_fit_council?: unknown }, currentSlug: unknown): GuideFitOptions | null {
   if (input.guide_fit_ok !== true) return null;
   const raw = Array.isArray(input.guide_fit_candidates) ? input.guide_fit_candidates.slice(0, GUIDE_FIT_MAX_CANDIDATES) : [];
-  const current = typeof currentSlug === "string" && Object.hasOwn(ORACLE_GUIDES, currentSlug) ? currentSlug : null;
-  const candidates = [...new Set(raw.filter((slug): slug is string => typeof slug === "string" && Object.hasOwn(ORACLE_GUIDES, slug) && slug !== current))];
+  // Roster v4: an old chat or request that names a hidden guide is treated as its replacement (never offered by its old slug).
+  const currentNew = typeof currentSlug === "string" ? replacementSlug(currentSlug) : currentSlug;
+  const current = typeof currentNew === "string" && Object.hasOwn(ORACLE_GUIDES, currentNew) ? currentNew : null;
+  const candidates = [...new Set(raw.map(slug => typeof slug === "string" ? replacementSlug(slug) : slug).filter((slug): slug is string => typeof slug === "string" && Object.hasOwn(ORACLE_GUIDES, slug) && slug !== current))];
   const council = input.guide_fit_council === true;
   if (!candidates.length && !council) return null;
   return { candidates, current, council };
@@ -133,7 +136,7 @@ export function checkGuideFitScores(text: string, slugs: string[]): { scores?: G
 export function councilMembers(template: string, current: string | null): string[] {
   const templates = (councilConfig as { councilTemplates?: Array<{ id: string; roster?: Array<{ personaSlug?: string }> }> }).councilTemplates ?? [];
   const roster = templates.find(item => item.id === template)?.roster?.map(member => member.personaSlug ?? "") ?? [];
-  const members = [...new Set([...(current ? [current] : []), ...roster])].filter(slug => Object.hasOwn(ORACLE_GUIDES, slug));
+  const members = replaceHiddenSlugs([...(current ? [current] : []), ...roster]).filter(slug => Object.hasOwn(ORACLE_GUIDES, slug));
   return members.slice(0, Math.min(GUIDE_FIT_COUNCIL_MAX_MEMBERS, GUIDE_FIT_COUNCIL_DEFAULT_MEMBERS));
 }
 
