@@ -27,6 +27,7 @@
   "supabase/functions/ai-council/",
   "supabase/functions/group-chat-orchestrator/",
   "supabase/seed.generated.sql",
+  "apps/admin/workflow-catalog.js",
   "apps/admin/generated/content-seed.json",
   "apps/mobile/src/features/council/__tests__/",
   "apps/mobile/App.tsx",
@@ -81,42 +82,42 @@
   },
   {
    "path": "packages/content/data/oracle-guide-reasons.json",
-   "sha256": "c3678628168fedfeb56ef39873d6b271cb9ae29c33d1dd6537cf9fbe23d0d479",
+   "sha256": "e9b4c84de171a6426c35b56c9e254726d31210e8f1deb7c0fa98a00f0fbb2d25",
    "reason": "Current Oracle reasons."
   },
   {
    "path": "scripts/generate-oracle-guides.mjs",
-   "sha256": "b062965d92252aa0d3b49b996de52d9044bf1d9f02f8fa798bfa2d082aeaf181",
+   "sha256": "01f9e8c7d05915fb01c725c644ed9efbff6a587381e4d665c3c5b974d2ee778b",
    "reason": "Generator to change."
   },
   {
    "path": "packages/agent-config/ai-council.json",
-   "sha256": "61829c5943a30e09353dac4e585a42fd0f5e5e119dbdc06052560ebf2d78f402",
+   "sha256": "f99c65e2f6827dac743f3b3d21e4532984ef192efd3128866fe4667ce3ea965f",
    "reason": "Council templates."
   },
   {
    "path": "supabase/functions/_shared/guide-fit.ts",
-   "sha256": "63c44434642929e2be72cdc13504db03768382c32c09c4d75289853b97fd2215",
+   "sha256": "8c9cd6cd79f8d717e8aabf606465e508ffa8b65797777bfb025f2b8afbdcb8a3",
    "reason": "Guide fit options and Council members."
   },
   {
    "path": "supabase/functions/_shared/oracle-tools.ts",
-   "sha256": "c5891c728c5f1f71daec0d590e45f6c8c270762c5ead0fe4da2b03f641b998eb",
+   "sha256": "d88cbb8fcecf8842a49e9645281f48ace3f10debd1a80e99b0d45d9ad876b40f",
    "reason": "Oracle tool output parser."
   },
   {
    "path": "supabase/functions/ai-oracle-turn/handler.ts",
-   "sha256": "6c5788da0f0bb0cff37f9315ba24d520aa08ef22e0516697f47458f71525c0fc",
+   "sha256": "84883a7686675725168ecb63b55b7905a8516674371997f5541cbfe21450a4d2",
    "reason": "Oracle handoff."
   },
   {
    "path": "supabase/functions/ai-council/index.ts",
-   "sha256": "a5801ab92f199972dae11ad1b04f919f510f9be3f58367b85358609d947877b7",
+   "sha256": "f535c163bda9503e8ef64daa4de5bfdda9b323984f624fb11625ea71ee4a0709",
    "reason": "Council roster from database."
   },
   {
    "path": "supabase/functions/group-chat-orchestrator/index.ts",
-   "sha256": "7b150f6d08051a700bb269b28d431c3ed523c646e30b3ab8709f7573e2c47d0a",
+   "sha256": "e530a1ba7a53621fdda0f59682a90d94f4db402e6637f86b5cd43874d0baa953",
    "reason": "Default personas."
   }
  ],
@@ -148,8 +149,17 @@
   "unresolvedHighRisks": []
  },
  "workingTreeReview": {
-  "note": "Record and preflight run on a clean worktree before any edit.",
-  "paths": []
+  "note": "Record and preflight first ran on a clean worktree before any edit. The record was then regenerated after the work so sourceReview hashes match the finished files (checked by Deno tests, oracle:guides:check, council:contract:check, admin:check, mobile tsc and jest).",
+  "paths": [
+   "supabase/functions/_shared/oracle-tools.ts",
+   "supabase/functions/_shared/guide-fit.ts",
+   "supabase/functions/ai-oracle-turn/handler.ts",
+   "supabase/functions/ai-council/index.ts",
+   "supabase/functions/group-chat-orchestrator/index.ts",
+   "packages/agent-config/ai-council.json",
+   "packages/content/data/oracle-guide-reasons.json",
+   "scripts/generate-oracle-guides.mjs"
+  ]
  },
  "validationCommands": [
   "npm run oracle:guides:check",
