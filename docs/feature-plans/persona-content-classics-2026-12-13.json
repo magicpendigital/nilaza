@@ -15,13 +15,14 @@
   "writeScope": [
     "packages/content/data/persona-roster-v4-classics.json",
     "scripts/validate-data.mjs",
-    "apps/admin/workflow-catalog.js",
+    "apps/mobile/src/features/chat/__tests__/guideRoster.test.ts",
+    "apps/mobile/src/features/persona/__tests__/GuideDetail.test.tsx",
     "docs/content-reviews/persona-roster-classics-2026-12-13.md",
     "docs/content-reviews/persona-roster-classics-2026-12-13.json",
     "PLAN.md"
   ],
   "untouchedSurfaces": [
-    "All app UI code (GuideDetail.tsx, guideRoster.ts, ChatHub.tsx, App.tsx): the detail page already renders every section from the Aristotle shape.",
+    "All app UI source code (GuideDetail.tsx, guideRoster.ts, ChatHub.tsx, App.tsx): the detail page already renders every section from the Aristotle shape. Only two tests change, because they asserted that Lão Tử has no detail page.",
     "Owner-approved text of the six Nilaza guides (persona-roster-v4.json) and the board-approved lines of Aristotle, Marcus, Pháp Cú; voice-label wording («giọng», «Nghe thử giọng»).",
     "Cover images and assets, oracle-guide-reasons.json, ai-council.json, supabase/functions, generate-oracle-guides.mjs, SQL, deploy, secrets."
   ],
@@ -61,7 +62,7 @@
     },
     {
       "path": "packages/content/data/persona-roster-v4-classics.json",
-      "sha256": "16ad6e84f9a07671bcc8b2ec03684a8a9e124647bdb27ecb7aadd727c281638f",
+      "sha256": "a666788c203f8cd7ac8a118009a6c4621197e4a40f68c252aa0943c70811f5ef",
       "reason": "Classics display data being extended."
     },
     {
@@ -81,7 +82,7 @@
     },
     {
       "path": "scripts/validate-data.mjs",
-      "sha256": "a079594a65ecfb0980dfe481ca2657cc0c0ab282556a7fa99b34470a38bca7ae",
+      "sha256": "a30dd9550b98f82df8ec9c68509124b5a431150e11e438d9269a186c016b2834",
       "reason": "Classics assertions to extend."
     },
     {
@@ -91,7 +92,7 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "11a6a62c7f1e0e29ec45c01a5383bf3ba3386b56f332866a39e75e3d1f6020f0",
+      "sha256": "eff8a229fb89915b62fb4bb865b0395ac8558fa7a41399d5a76b6fa940ad4ea5",
       "reason": "Current plan state."
     }
   ],
@@ -123,8 +124,14 @@
     "unresolvedHighRisks": []
   },
   "workingTreeReview": {
-    "note": "Record and preflight first run on a clean worktree before any edit.",
-    "paths": []
+    "note": "Record and preflight first run on a clean worktree before any edit. At the end PLAN.md (one sentence on the top status line) is the only uncommitted file in writeScope when preflight runs.",
+    "paths": [
+      "PLAN.md"
+    ]
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "No layout or flow change: only two Jest test files change, because they asserted that Lão Tử has no detail page. The detail page already renders every section from the Aristotle data shape; GuideDetail.tsx and guideRoster.ts are untouched."
   },
   "validationCommands": [
     "node scripts/validate-data.mjs",
