@@ -90,12 +90,12 @@
   },
   {
    "path": "apps/mobile/src/visualAssets.ts",
-   "sha256": "31d09464b4ba2afa5b00896b0fd376664ca57b9d65039b7cd755885582ed0422",
+   "sha256": "959ad58715e4c1b4bc00e281b84eb6a678c11486d90b70a530143eb5b6da1a55",
    "reason": "Where persona thumbnails and covers are registered."
   },
   {
    "path": "scripts/validate-mobile-runtime-assets.mjs",
-   "sha256": "f34daf6d23ac97f379c906f9193da63be16f030e806641260b927b5d851d2f3c",
+   "sha256": "0bcded5ab8d5731ad6d4ab684d20efc508f82b1cf61c85ebb4c1883576af1406",
    "reason": "Persona visual validator that currently demands -v2.jpg."
   },
   {
@@ -105,7 +105,7 @@
   },
   {
    "path": "PLAN.md",
-   "sha256": "11a6a62c7f1e0e29ec45c01a5383bf3ba3386b56f332866a39e75e3d1f6020f0",
+   "sha256": "6b8fa240e44d2271fb2f873702ae64fca9856439380b65f14a0871096ae7c4d0",
    "reason": "Current plan state."
   }
  ],
