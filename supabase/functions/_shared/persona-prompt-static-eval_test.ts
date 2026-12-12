@@ -1,6 +1,6 @@
 // Lô 1b (12/12/2026): the offline "static" check of the B2 prompt order. It needs no model call, so it can run in CI.
 // It does NOT replace the 1-1 quality eval (legacy vs b2 with real answers); it only proves the structural promises of
-// the approved design: no length wording in L0+L1, the length guidance lives in L2, nothing safety-related got lost,
+// the approved design: no length wording in L0+L1 (including the knowledge briefs, cleaned on 12/12/2026), the length guidance lives in L2, nothing safety-related got lost,
 // no user data in the system prompt, and the size stays close to today's.
 import { assemblePersonaPromptStack } from "./persona-prompt-assembler.ts";
 import books from "../../../packages/content/data/personas-books.json" with { type: "json" };
@@ -30,31 +30,9 @@ async function stacks() {
   return rows;
 }
 
-/** The prefix without the knowledge brief section: base rules, persona skill and guide context. */
-function withoutBrief(prefix: string) {
-  const start = prefix.indexOf("[Knowledge Brief:");
-  if (start < 0) return prefix;
-  const end = prefix.indexOf("[Guide Context]", start);
-  return prefix.slice(0, start) + prefix.slice(end);
-}
-
-Deno.test("static eval: base rules, persona skill and guide context of the b2 order carry no length wording", async () => {
-  const offenders = (await stacks()).filter((row) => LENGTH_WORDING.test(withoutBrief(row.prefix))).map((row) => `${row.key}: ${withoutBrief(row.prefix).match(LENGTH_WORDING)?.[0]}`);
-  assert(offenders.length === 0, `length wording found in L0+L1 (outside knowledge briefs): ${JSON.stringify(offenders.slice(0, 8))} (+${Math.max(0, offenders.length - 8)})`);
-});
-
-// OPEN ITEM (lô 1b): five knowledge briefs still carry their own "Độ dài ... 150-300 từ" line. Cleaning them edits reviewed
-// content (it voids their content-review PASS and also changes the legacy prompt), so it is a separate content lot. Until
-// then the L2 length paragraph says it replaces any figure above. This ratchet fails when the set changes, so the list
-// cannot silently grow, and when a brief is cleaned the expected list must shrink in the same PR.
-const BRIEFS_WITH_OWN_LENGTH = [
-  "book-dhammapada", "book-harmony-guide", "book-i-ching", "book-stoic-journal", "book-strategic-thinker"
-];
-Deno.test("static eval: only the known knowledge briefs still carry a length figure (ratchet)", async () => {
-  const found = new Set<string>();
-  for (const row of await stacks()) if (LENGTH_WORDING.test(row.prefix)) found.add(row.key.split("|")[0]);
-  const list = [...found].sort();
-  assert(JSON.stringify(list) === JSON.stringify([...BRIEFS_WITH_OWN_LENGTH].sort()), `briefs with a length figure changed: ${JSON.stringify(list)}`);
+Deno.test("static eval: L0 and L1 of the b2 order (base rules, persona skill, knowledge brief, guide context) carry no length wording", async () => {
+  const offenders = (await stacks()).filter((row) => LENGTH_WORDING.test(row.prefix)).map((row) => `${row.key}: ${row.prefix.match(LENGTH_WORDING)?.[0]}`);
+  assert(offenders.length === 0, `length wording found in L0+L1: ${JSON.stringify(offenders.slice(0, 8))} (+${Math.max(0, offenders.length - 8)})`);
 });
 
 Deno.test("static eval: the length guidance is a value-based paragraph in L2, with no number", async () => {

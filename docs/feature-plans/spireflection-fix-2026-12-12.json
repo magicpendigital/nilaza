@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "taskId": "spireflection-fix-2026-12-12",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Content lane: sửa chuỗi hỏng «spireflection practice» thành «spiritual» (giọng điệu và chủ đề của Lão Tử, Harmony Guide, Dhammapada-nhóm sách, một câu gợi ý Bản đồ sao); chưa deploy, chưa áp SQL.",
+  "goal": "Bỏ chuỗi hỏng «spireflection practice» (do một lần thay chữ hàng loạt «ritual» biến «spiritual» thành «spi»+«reflection practice») khỏi dữ liệu nguồn và các tệp sinh ra; trả về «spiritual», đúng nghĩa bản vi («năng lực tinh thần»).",
+  "successCriteria": [
+    "git grep -i spireflection chỉ còn trong tài liệu lịch sử, hồ sơ rà soát và PLAN.md (không còn trong dữ liệu nguồn, hạt giống Admin, seed SQL, mô-đun sinh ra).",
+    "Các tệp sinh ra được sinh lại bằng lệnh của repo (admin:seed, supabase:seed:generate, oracle:guides:generate) và kiểm tra --check qua.",
+    "Mã băm vàng chỉ đổi ở các khóa của đúng những người dẫn có chuỗi hỏng; mọi khóa khác giữ nguyên.",
+    "Một reviewer độc lập (ngôn ngữ, an toàn, trung thực người dẫn) rà các chỗ sửa; bản ghi docs/content-reviews/spireflection-fix-2026-12-12.json.",
+    "Deno, admin:check, admin:test, validate:data, validate:backend, supabase:check, preflight qua."
+  ],
+  "writeScope": [
+    "packages/content/data/personas-figures.json",
+    "packages/content/data/personas-books.json",
+    "packages/content/data/star-seeker-mvp-test-data.json",
+    "apps/admin/generated/content-seed.json",
+    "supabase/seed.generated.sql",
+    "supabase/functions/_shared/persona-prompt-golden.json",
+    "supabase/functions/_shared/persona-prompt-golden-b2.json",
+    "supabase/functions/_shared/oracle-guides.generated.ts",
+    "docs/content-reviews/spireflection-fix-2026-12-12.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "ai-persona-chat và mọi Edge Function (không deploy)",
+    "Cơ sở dữ liệu thật: bảng personas và prompt_versions vẫn mang chuỗi hỏng cho đến khi áp một gói SQL riêng (Owner duyệt riêng kèm mã băm)",
+    "Chữ tiếng Việt của dữ liệu, giao diện app và Admin",
+    "tài liệu lịch sử docs/mvp-remediation/** (bản chụp cũ, giữ nguyên)",
+    "Sáu người dẫn mới và phiếu persona v4 của phiên khác"
+  ],
+  "impact": {
+    "entryPoint": "Không có màn hình hay lối vào mới.",
+    "dataWrite": "Chỉ sửa chữ trong dữ liệu nguồn và tệp sinh ra; không ghi cơ sở dữ liệu.",
+    "backendContract": "Giọng điệu và chủ đề của vài người dẫn đi vào prompt (kỹ năng người dẫn); chữ «spiritual» thay chuỗi hỏng nên prompt của các người dẫn đó đổi một từ ở thứ tự cũ lẫn B2; có hiệu lực sau khi deploy ai-persona-chat và áp SQL seed (mỗi việc Owner duyệt riêng).",
+    "adminVisibility": "Hạt giống Admin (content-seed.json) hiển thị giọng điệu đã sửa sau khi sinh lại.",
+    "privacySafety": "Không dữ liệu người dùng; một từ trung tính.",
+    "observability": "Mã băm vàng đổi ở vài khóa người dẫn.",
+    "rollback": "Revert PR; chưa deploy nên chưa ảnh hưởng người dùng.",
+    "surfacesUntouched": "Hội đồng, mobile, SQL thật, ai-persona-chat."
+  },
+  "canonicalContracts": [
+    "supabase/functions/_shared/persona-prompt-assembler.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "packages/content/data/personas-figures.json",
+      "sha256": "b53431d7b138ef1afdbd3454843d903b2bded3df99f9f618d46d2e020a358dee",
+      "reason": "Dữ liệu nguồn hoặc tệp sinh, mã băm trước khi sửa."
+    },
+    {
+      "path": "packages/content/data/personas-books.json",
+      "sha256": "4e7c73c5b5a373581a3d027cc547340631de169e8f68683cec2e4cb431322c38",
+      "reason": "Dữ liệu nguồn hoặc tệp sinh, mã băm trước khi sửa."
+    },
+    {
+      "path": "packages/content/data/star-seeker-mvp-test-data.json",
+      "sha256": "57468d1dfd39a03251b0b4fdbdb2f1fa68bda330dc89bf959f470442a9a4aa20",
+      "reason": "Dữ liệu nguồn hoặc tệp sinh, mã băm trước khi sửa."
+    },
+    {
+      "path": "apps/admin/generated/content-seed.json",
+      "sha256": "19e62f2991b0d1eb51f9cdfe07fe145c3597ac450b56d76e64a85386b8fbf84f",
+      "reason": "Dữ liệu nguồn hoặc tệp sinh, mã băm trước khi sửa."
+    },
+    {
+      "path": "supabase/seed.generated.sql",
+      "sha256": "021221cd70fb1b6f469be64baedee7d556ea573f6382879d2f38de0e3afc7d04",
+      "reason": "Dữ liệu nguồn hoặc tệp sinh, mã băm trước khi sửa."
+    },
+    {
+      "path": "supabase/functions/_shared/persona-prompt-golden.json",
+      "sha256": "f28f799182f73d4383117bd7dd5159618c69e8fcc7c7005bd9409762ea149886",
+      "reason": "Dữ liệu nguồn hoặc tệp sinh, mã băm trước khi sửa."
+    },
+    {
+      "path": "supabase/functions/_shared/persona-prompt-golden-b2.json",
+      "sha256": "79ce0382b9eeebb68a4ac5ded4109d4463b65fafb26189a2af2c6fcd829d0aae",
+      "reason": "Dữ liệu nguồn hoặc tệp sinh, mã băm trước khi sửa."
+    },
+    {
+      "path": "supabase/functions/_shared/oracle-guides.generated.ts",
+      "sha256": "ade7cb6e4f5acb51559e7b6dce105ea668aafce6a005f7b096fb8b43186d5e26",
+      "reason": "Dữ liệu nguồn hoặc tệp sinh, mã băm trước khi sửa."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ và preflight lập TRƯỚC khi sửa."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Chỉ đổi một từ trong giọng điệu/chủ đề đi vào prompt; không đổi bộ ghép."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Một reviewer độc lập gộp ba vai rà ba chỗ sửa, cả ba PASS; hồ sơ docs/content-reviews/spireflection-fix-2026-12-12.json. Sources không chạy vì không đổi nguồn."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API ngoài; chỉ TypeScript trong repo và Deno chuẩn."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written; sub-agent personas and reviewers saw only design text and sanitized copy.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy that the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "packages/content/data/personas-figures.json",
+      "packages/content/data/personas-books.json",
+      "packages/content/data/star-seeker-mvp-test-data.json",
+      "apps/admin/generated/content-seed.json",
+      "supabase/seed.generated.sql",
+      "supabase/functions/_shared/persona-prompt-golden.json",
+      "supabase/functions/_shared/persona-prompt-golden-b2.json",
+      "supabase/functions/_shared/oracle-guides.generated.ts",
+      "docs/content-reviews/spireflection-fix-2026-12-12.json",
+      "PLAN.md",
+      "docs/feature-plans/spireflection-fix-2026-12-12.json"
+    ],
+    "note": "Nhánh claude/spireflection-fix-2026-12-12 cắt từ origin/main mới nhất. Hồ sơ lập và preflight TRƯỚC khi sửa; mã băm sourceReview làm mới sau khi sửa."
+  },
+  "validationCommands": [
+    "npm run validate:data",
+    "npm run admin:check",
+    "npm run oracle:guides:check",
+    "npx --yes deno@2 test --allow-read --allow-env supabase/functions/",
+    "npm run validate:backend",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "git grep -i spireflection -- packages apps supabase  (không còn kết quả); npx --yes deno@2 test --allow-read --allow-env supabase/functions/_shared/persona-prompt-golden_test.ts",
+  "residualRisk": "Cơ sở dữ liệu thật vẫn mang chuỗi hỏng (cả bảng personas lẫn prompt_versions) cho đến khi áp SQL; reviewer chỉ là AI; chưa chạy model thật.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Owner chọn «Sửa lỗi spireflection» 12/12/2026.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Refactor backend không đổi màn hình hay luồng người dùng."
+  }
+}

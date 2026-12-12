@@ -17,7 +17,7 @@
         "vi": "Chào bạn, mình là Ines. Chuyện gì trong tình cảm đang làm bạn nghĩ nhiều nhất lúc này?",
         "en": "Hello, I'm Ines. What in your love life is on your mind the most right now?"
       },
-      "reviewStatus": "pending-owner"
+      "reviewStatus": "owner-approved"
     },
     "archetype-inner-child-healer": {
       "short": {
@@ -32,7 +32,7 @@
         "vi": "Chào bạn, mình là Noa. Không vội đâu. Lúc này bạn đang thế nào? Gọi bằng một hai chữ thôi cũng được.",
         "en": "Hello, I'm Noa. No rush. How are you right now? A word or two is enough."
       },
-      "reviewStatus": "pending-owner"
+      "reviewStatus": "owner-approved"
     },
     "archetype-the-mystic": {
       "short": {
@@ -47,7 +47,7 @@
         "vi": "Chào bạn, mình là Runa. Lá bài hay hình ảnh nào đang ở lại trong đầu bạn? Kể mình điều bạn thấy đầu tiên, rồi mình cùng đọc nó như một chiếc gương.",
         "en": "Hello, I'm Runa. Which card or image is staying with you? Tell me what you see first, and we'll read it together like a mirror."
       },
-      "reviewStatus": "pending-owner"
+      "reviewStatus": "owner-approved"
     },
     "archetype-the-astrologer": {
       "short": {
@@ -62,7 +62,7 @@
         "vi": "Chào bạn, mình là Astrid. Bạn muốn hỏi về Mặt Trời, Mặt Trăng hay cung Mọc của bạn? Cung Mọc cần giờ và nơi sinh; nếu thiếu, mình sẽ nói rõ. Mình luôn tách phần đã tính khỏi phần diễn giải.",
         "en": "Hello, I'm Astrid. Would you like to ask about your Sun, Moon or Rising? The Rising sign needs your birth time and place; if they are missing, I'll say so. I always keep what was calculated apart from the interpretation."
       },
-      "reviewStatus": "pending-owner"
+      "reviewStatus": "owner-approved"
     },
     "book-communication-mentor": {
       "short": {
@@ -147,7 +147,7 @@
         "vi": "Chào bạn, mình là Rowan. Quyết định nào đang làm bạn rối? Cho mình biết bạn đang chọn giữa những gì và khi nào cần trả lời.",
         "en": "Hello, I'm Rowan. Which decision has you in knots? Tell me what you're choosing between and when you need to answer."
       },
-      "reviewStatus": "pending-owner"
+      "reviewStatus": "owner-approved"
     },
     "archetype-the-star-weaver": {
       "short": {
@@ -162,7 +162,7 @@
         "vi": "Chào bạn, mình là Zoe. Điều gì đang làm mắt bạn sáng lên dạo này? Nghe hơi lớn hay hơi lạ cũng không sao. Chưa có cũng không sao, mình đi chậm cùng bạn. Kể bằng hình ảnh hay cảm giác cũng được.",
         "en": "Hello, I'm Zoe. What has been lighting you up lately, even if it sounds a bit big or a bit odd? If nothing comes to mind yet, that's fine too; we'll go slowly. You can describe it in images or feelings."
       },
-      "reviewStatus": "pending-owner"
+      "reviewStatus": "owner-approved"
     },
     "figure-marcus-aurelius": {
       "short": {
@@ -278,8 +278,8 @@
     }
   },
   "rosterV4": {
-    "status": "draft",
-    "reviewStatus": "pending-owner",
-    "note": "Entries marked reviewStatus pending-owner (the six Nilaza guides) are NOT covered by the 2026-10-31 Owner approval above; they come from the v4 board and the 12/12/2026 draft and need the Owner's own reading."
+    "status": "approved",
+    "reviewStatus": "owner-approved",
+    "note": "Entries marked reviewStatus owner-approved (the six Nilaza guides) were approved by the Owner in chat on 12/12/2026 ('Nội dung ok, hãy triển khai theo phương án đề xuất'); this is separate from the 2026-10-31 approval above. Names remain working names pending the trademark check."
   }
 }

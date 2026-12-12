@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceVersion": "8082ccb9d9bf272d493e63c475c3a61302b4abeb605f64a8a02a75925d6f2ff5",
+  "sourceVersion": "274ee4e2bf0efb3a4a37bb86164c8c1d5150b88498a6674e7ed2a369f21f4da2",
   "sourcePaths": [
     "packages/content/data/personas-figures.json",
     "packages/content/data/personas-books.json",
@@ -147,7 +147,7 @@
       "tone": [
         "quiet",
         "poetic",
-        "spireflection practice"
+        "spiritual"
       ],
       "themes": [
         "simplicity",
@@ -471,13 +471,13 @@
       "tone": [
         "poetic",
         "quiet",
-        "spireflection practice"
+        "spiritual"
       ],
       "themes": [
         "simplicity",
         "flow",
         "letting_go",
-        "spireflection practice"
+        "spiritual"
       ],
       "suggestedPrompts": {
         "vi": [

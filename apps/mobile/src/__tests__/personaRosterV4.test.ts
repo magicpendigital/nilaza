@@ -24,7 +24,7 @@ const blockC = (roster as unknown as { blockC: { vi: string[]; en: string[] } })
 const ids = Object.keys(guides);
 const OLD_NAMES = ["The Love Oracle", "The Mystic", "Inner Child Healer", "The Clear Strategist", "The Star Weaver", "The Astrologer"];
 
-describe("persona roster v4 (six guides, working names, draft)", () => {
+describe("persona roster v4 (six guides, working names, owner-approved)", () => {
   it("covers exactly the six guides and keeps ids, slugs and the free tier", () => {
     expect(ids.sort()).toEqual([
       "archetype-inner-child-healer",
@@ -45,12 +45,13 @@ describe("persona roster v4 (six guides, working names, draft)", () => {
     }
   });
 
-  it("stays a draft: nothing is marked owner-approved by the data lot", () => {
-    expect((roster as { status: string }).status).toBe("draft");
-    expect((roster as { approval: unknown }).approval).toBeNull();
+  it("carries the Owner approval of 12/12/2026 and still marks the names as working names", () => {
+    expect((roster as { status: string }).status).toBe("approved");
+    expect(typeof (roster as { approval: unknown }).approval).toBe("string");
     for (const id of ids) {
-      expect(guides[id].status).toBe("draft");
-      expect(guides[id].reviewStatus).toBe("pending-owner");
+      expect(guides[id].status).toBe("approved");
+      expect(guides[id].reviewStatus).toBe("owner-approved");
+      expect((guides[id] as { workingName: boolean }).workingName).toBe(true);
     }
   });
 
