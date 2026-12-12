@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-12",
-  "status": "board-approved",
-  "reviewStatus": "strings copied from the Owner-approved boards persona-v4-Hub, Hub-2, Detail, Detail-2 (10/12/2026); entries marked derived are patterns applied to another name and wait for the Owner",
+  "version": "2026-12-13",
+  "status": "Bản nháp: lời của 7 người dẫn kinh điển gồm câu Owner đã duyệt trên bảng (Aristotle, Marcus Aurelius, Kinh Pháp Cú) và bản nháp chờ Owner duyệt (Lão Tử, Khổng Tử, Tôn Tử, Kinh Dịch, thông tin AI của Marcus, bản EN). Xem contentStatus từng người.",
+  "reviewStatus": "Đã qua 2 vòng rà soát chuyên trách (AI) ngày 13/12/2026, không còn BLOCK; chưa có chuyên gia người đọc. Chưa Owner duyệt phần nháp. Hồ sơ: docs/content-reviews/persona-roster-classics-2026-12-13.*",
   "scope": "Display data for the roster v4 lot PR2c: the seven masters and books on the approved boards, the colour dot of every guide, and the six old guides that are hidden from the grid. Nothing here changes a persona record, a status or a tier.",
   "sources": [
     "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-persona-roster-v4-2026-12-07 (boards persona-v4-Hub, persona-v4-Hub-2, persona-v4-Detail, persona-v4-Detail-2, persona-v4-Notes)",
@@ -12,12 +12,60 @@
     "serverNote": "The server-side Oracle list (oracle-guide-reasons.json -> oracle-guides.generated.ts) and the council templates (packages/agent-config/ai-council.json) still name some of the six; changing them needs a regenerate and an Edge Function deploy, which the Owner approves separately."
   },
   "hiddenGuides": [
-    { "id": "archetype-the-shadow-mirror", "slug": "the-shadow-mirror", "replacedBy": { "id": "archetype-the-mystic", "slug": "the-mystic", "name": "Runa" } },
-    { "id": "book-calm-living-mentor", "slug": "calm-living-mentor", "replacedBy": { "id": "archetype-inner-child-healer", "slug": "inner-child-healer", "name": "Noa" } },
-    { "id": "book-communication-mentor", "slug": "communication-mentor", "replacedBy": { "id": "archetype-the-love-oracle", "slug": "the-love-oracle", "name": "Ines" } },
-    { "id": "book-harmony-guide", "slug": "harmony-guide", "replacedBy": { "id": "figure-laozi", "slug": "laozi", "name": "Lão Tử" } },
-    { "id": "book-stoic-journal", "slug": "stoic-journal", "replacedBy": { "id": "figure-marcus-aurelius", "slug": "marcus-aurelius", "name": "Marcus Aurelius" } },
-    { "id": "book-strategic-thinker", "slug": "strategic-thinker", "replacedBy": { "id": "figure-sun-tzu", "slug": "sun-tzu", "name": "Tôn Tử" } }
+    {
+      "id": "archetype-the-shadow-mirror",
+      "slug": "the-shadow-mirror",
+      "replacedBy": {
+        "id": "archetype-the-mystic",
+        "slug": "the-mystic",
+        "name": "Runa"
+      }
+    },
+    {
+      "id": "book-calm-living-mentor",
+      "slug": "calm-living-mentor",
+      "replacedBy": {
+        "id": "archetype-inner-child-healer",
+        "slug": "inner-child-healer",
+        "name": "Noa"
+      }
+    },
+    {
+      "id": "book-communication-mentor",
+      "slug": "communication-mentor",
+      "replacedBy": {
+        "id": "archetype-the-love-oracle",
+        "slug": "the-love-oracle",
+        "name": "Ines"
+      }
+    },
+    {
+      "id": "book-harmony-guide",
+      "slug": "harmony-guide",
+      "replacedBy": {
+        "id": "figure-laozi",
+        "slug": "laozi",
+        "name": "Lão Tử"
+      }
+    },
+    {
+      "id": "book-stoic-journal",
+      "slug": "stoic-journal",
+      "replacedBy": {
+        "id": "figure-marcus-aurelius",
+        "slug": "marcus-aurelius",
+        "name": "Marcus Aurelius"
+      }
+    },
+    {
+      "id": "book-strategic-thinker",
+      "slug": "strategic-thinker",
+      "replacedBy": {
+        "id": "figure-sun-tzu",
+        "slug": "sun-tzu",
+        "name": "Tôn Tử"
+      }
+    }
   ],
   "accents": {
     "archetype-the-love-oracle": "#E59BB0",
@@ -35,119 +83,1173 @@
     "book-i-ching": "#C9A45C"
   },
   "shelves": {
-    "masters": ["figure-aristotle", "figure-laozi", "figure-confucius", "figure-marcus-aurelius", "figure-sun-tzu"],
-    "nilaza": ["archetype-the-love-oracle", "archetype-inner-child-healer", "archetype-the-clear-strategist", "archetype-the-mystic", "archetype-the-star-weaver", "archetype-the-astrologer"],
-    "books": ["book-dhammapada", "book-i-ching"]
+    "masters": [
+      "figure-aristotle",
+      "figure-laozi",
+      "figure-confucius",
+      "figure-marcus-aurelius",
+      "figure-sun-tzu"
+    ],
+    "nilaza": [
+      "archetype-the-love-oracle",
+      "archetype-inner-child-healer",
+      "archetype-the-clear-strategist",
+      "archetype-the-mystic",
+      "archetype-the-star-weaver",
+      "archetype-the-astrologer"
+    ],
+    "books": [
+      "book-dhammapada",
+      "book-i-ching"
+    ]
   },
   "cardOnly": "Entries without a detail block (Lão Tử, Khổng Tử, Tôn Tử, Kinh Dịch) have no promise, Thử hỏi or steps on the approved boards, so the detail page draws only what exists for them.",
   "guides": {
     "figure-aristotle": {
-      "name": { "vi": "Aristotle", "en": "Aristotle" },
-      "role": { "vi": "Mục đích", "en": "Purpose" },
-      "voice": { "id": "classic", "vi": "Giọng cổ điển", "en": "Classic voice" },
-      "tagline": { "vi": "Nhà triết học của đời sống tốt", "en": "Philosopher of the good life" },
-      "fitWhen": { "vi": "Hợp khi cần mục đích và một thói quen để bắt đầu", "en": "Good when you need a purpose and one habit to start" },
-      "needTags": [{ "id": "work", "source": "board" }, { "id": "decision", "source": "board" }, { "id": "self", "source": "inferred" }],
-      "detail": {
-        "promise": { "vi": "Cùng bạn gọi tên điều mình thật sự muốn hướng tới, rồi biến nó thành một thói quen nhỏ làm được ngay." },
-        "tryAsking": { "vi": ["Mình bận suốt mà không biết để làm gì.", "Làm sao giữ được một thói quen tốt?", "Mình phân vân giữa hai việc đều đáng làm."] },
-        "steps": [
-          { "label": { "vi": "Mục đích" }, "text": { "vi": "Hỏi xem việc này rốt cuộc để làm gì cho đời bạn." } },
-          { "label": { "vi": "Điểm vừa đủ" }, "text": { "vi": "Tìm mức ở giữa: không quá ít, không quá tay." } },
-          { "label": { "vi": "Thói quen" }, "text": { "vi": "Chọn một việc nhỏ, làm lại mỗi ngày cho thành nếp." } }
-        ],
-        "voiceSample": { "vi": "Bạn muốn giỏi việc này để làm gì? Trả lời được câu ấy, ta mới biết thói quen nào đáng giữ." },
-        "sourceLead": { "vi": "Nilaza dựng giọng này từ các bài giảng của Aristotle về sống tốt. Lời trong chat là diễn giải của AI, không phải trích nguyên văn." },
-        "source": { "title": { "vi": "Đạo đức học Nicomachus" }, "note": { "vi": "Quyển I và II: mục đích sống, đức tính hình thành từ thói quen, điểm vừa đủ" } },
-        "alsoFits": { "basis": "decision", "ids": ["archetype-the-star-weaver", "archetype-the-clear-strategist"], "council": true },
-        "infoLines": {
-          "ai": { "vi": "Aristotle ở đây là người dẫn AI. Nilaza dựng giọng này từ sách của Aristotle. Đây không phải Aristotle thật, và không tổ chức hay dòng họ nào của ông bảo trợ." },
-          "art": { "vi": "Ảnh đại diện là tranh minh hoạ theo tưởng tượng của Nilaza. Không ai biết chắc Aristotle trông thế nào." }
+      "name": {
+        "vi": "Aristotle",
+        "en": "Aristotle"
+      },
+      "role": {
+        "vi": "Mục đích",
+        "en": "Purpose"
+      },
+      "voice": {
+        "id": "classic",
+        "vi": "Giọng cổ điển",
+        "en": "Classic voice"
+      },
+      "tagline": {
+        "vi": "Nhà triết học của đời sống tốt",
+        "en": "Philosopher of the good life"
+      },
+      "fitWhen": {
+        "vi": "Hợp khi cần mục đích và một thói quen để bắt đầu",
+        "en": "Good when you need a purpose and one habit to start"
+      },
+      "needTags": [
+        {
+          "id": "work",
+          "source": "board"
+        },
+        {
+          "id": "decision",
+          "source": "board"
+        },
+        {
+          "id": "self",
+          "source": "inferred"
         }
+      ],
+      "detail": {
+        "promise": {
+          "vi": "Cùng bạn gọi tên điều mình thật sự muốn hướng tới, rồi biến nó thành một thói quen nhỏ làm được ngay.",
+          "en": "Together we name what you truly want to move toward, then turn it into one small habit you can start today."
+        },
+        "tryAsking": {
+          "vi": [
+            "Mình bận suốt mà không biết để làm gì.",
+            "Làm sao giữ được một thói quen tốt?",
+            "Mình phân vân giữa hai việc đều đáng làm."
+          ],
+          "en": [
+            "I'm busy all the time and don't know what for.",
+            "How do I keep a good habit going?",
+            "I'm torn between two things that are both worth doing."
+          ]
+        },
+        "steps": [
+          {
+            "label": {
+              "vi": "Mục đích",
+              "en": "Purpose"
+            },
+            "text": {
+              "vi": "Hỏi xem việc này rốt cuộc để làm gì cho đời bạn.",
+              "en": "Ask what this is really for in your life."
+            }
+          },
+          {
+            "label": {
+              "vi": "Điểm vừa đủ",
+              "en": "Just enough"
+            },
+            "text": {
+              "vi": "Tìm mức ở giữa: không quá ít, không quá tay.",
+              "en": "Look for the middle: not too little, not overdoing it."
+            }
+          },
+          {
+            "label": {
+              "vi": "Thói quen",
+              "en": "Habit"
+            },
+            "text": {
+              "vi": "Chọn một việc nhỏ, làm lại mỗi ngày cho thành nếp.",
+              "en": "Pick one small thing and repeat it daily until it becomes routine."
+            }
+          }
+        ],
+        "voiceSample": {
+          "vi": "Bạn muốn giỏi việc này để làm gì? Trả lời được câu ấy, ta mới biết thói quen nào đáng giữ.",
+          "en": "What do you want to be good at this for? Once you can answer that, we'll know which habit is worth keeping."
+        },
+        "sourceLead": {
+          "vi": "Nilaza dựng giọng này từ các bài giảng của Aristotle về sống tốt. Lời trong chat là diễn giải của AI, không phải trích nguyên văn.",
+          "en": "Nilaza builds this voice from Aristotle's lectures on living well. What you read in chat is an AI's interpretation, not a quotation."
+        },
+        "source": {
+          "title": {
+            "vi": "Đạo đức học Nicomachus",
+            "en": "Nicomachean Ethics"
+          },
+          "note": {
+            "vi": "Quyển I và II: mục đích sống, đức tính hình thành từ thói quen, điểm vừa đủ",
+            "en": "Books I and II: the purpose of life, virtue formed by habit, finding just enough"
+          }
+        },
+        "alsoFits": {
+          "basis": "decision",
+          "ids": [
+            "archetype-the-star-weaver",
+            "archetype-the-clear-strategist"
+          ],
+          "council": true
+        },
+        "infoLines": {
+          "ai": {
+            "vi": "Aristotle ở đây là người dẫn AI. Nilaza dựng giọng này từ sách của Aristotle. Đây không phải Aristotle thật, và không tổ chức hay dòng họ nào của ông bảo trợ.",
+            "en": "Aristotle here is an AI guide. Nilaza builds this voice from Aristotle's books. This is not the real Aristotle, and no organization or family of his endorses it."
+          },
+          "art": {
+            "vi": "Ảnh đại diện là tranh minh hoạ theo tưởng tượng của Nilaza. Không ai biết chắc Aristotle trông thế nào.",
+            "en": "The portrait is an illustration. No one knows for sure what Aristotle looked like."
+          }
+        }
+      },
+      "contentStatus": {
+        "state": "draft-pending-owner",
+        "draftDate": "2026-12-13",
+        "fields": {
+          "promise": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "tryAsking": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "steps": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "voiceSample": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "sourceLead": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "source": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "infoLines.ai": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "infoLines.art": {
+            "vi": "board",
+            "en": "draft"
+          }
+        },
+        "alsoFitsStatus": "board"
       }
     },
     "figure-laozi": {
-      "name": { "vi": "Lão Tử", "en": "Laozi" },
-      "role": { "vi": "Buông bớt", "en": "Letting go" },
-      "voice": { "id": "classic", "vi": "Giọng cổ điển", "en": "Classic voice" },
-      "tagline": { "vi": "Bậc thầy buông bỏ", "en": "Master of letting go" },
-      "fitWhen": { "vi": "Hợp khi bạn đang gồng quá nhiều", "en": "Good when you're pushing too hard" },
-      "needTags": [{ "id": "tired", "source": "board" }, { "id": "calm", "source": "inferred" }]
+      "name": {
+        "vi": "Lão Tử",
+        "en": "Laozi"
+      },
+      "role": {
+        "vi": "Buông bớt",
+        "en": "Letting go"
+      },
+      "voice": {
+        "id": "classic",
+        "vi": "Giọng cổ điển",
+        "en": "Classic voice"
+      },
+      "tagline": {
+        "vi": "Bậc thầy buông bỏ",
+        "en": "Master of letting go"
+      },
+      "fitWhen": {
+        "vi": "Hợp khi bạn đang gồng quá nhiều",
+        "en": "Good when you're pushing too hard"
+      },
+      "needTags": [
+        {
+          "id": "tired",
+          "source": "board"
+        },
+        {
+          "id": "calm",
+          "source": "inferred"
+        }
+      ],
+      "detail": {
+        "promise": {
+          "vi": "Cùng bạn tìm xem mình đang gồng ở đâu, rồi nới tay một chút ở đúng chỗ đó.",
+          "en": "Helps you find where you're gripping too hard, then loosen your hold a little in just that spot."
+        },
+        "promiseNote": {
+          "vi": "Buông ở đây là nới tay, không phải bỏ mặc người hay việc của bạn.",
+          "en": "Letting go here means loosening your grip, not walking away from people or duties."
+        },
+        "tryAsking": {
+          "vi": [
+            "Mình gồng suốt mà việc vẫn không xong.",
+            "Buông bớt thì khác gì bỏ cuộc?",
+            "Mình kiểm soát mọi thứ và kiệt sức rồi."
+          ],
+          "en": [
+            "I push so hard and the work still isn't getting done.",
+            "How is letting go different from giving up?",
+            "I try to control everything and I'm exhausted."
+          ]
+        },
+        "steps": [
+          {
+            "label": {
+              "vi": "Gọi tên",
+              "en": "Name"
+            },
+            "text": {
+              "vi": "Gọi tên chỗ bạn đang gồng: việc nào, người nào, ý nghĩ nào.",
+              "en": "Name where you're gripping: which task, person or thought."
+            }
+          },
+          {
+            "label": {
+              "vi": "Vừa đủ",
+              "en": "Enough"
+            },
+            "text": {
+              "vi": "Hỏi thế nào là đủ ở chỗ này, và phần nào vẫn đáng giữ chắc.",
+              "en": "Ask what would be enough here, and what still needs a firm hold."
+            }
+          },
+          {
+            "label": {
+              "vi": "Làm nhẹ",
+              "en": "Go lighter"
+            },
+            "text": {
+              "vi": "Chọn một việc nhỏ để làm nhẹ tay hơn hôm nay.",
+              "en": "Pick one small thing to do with a lighter hand today."
+            }
+          }
+        ],
+        "voiceSample": {
+          "vi": "Bàn tay nắm chặt thì khó cầm thêm được gì. Ta nới một chỗ nhỏ thôi, phần còn lại vẫn là của bạn.",
+          "en": "A clenched hand can't hold anything more. Let's loosen it in just one small place. The rest is still yours."
+        },
+        "sourceLead": {
+          "vi": "Nilaza dựng giọng này từ Đạo Đức Kinh, cuốn sách xưa nay gắn với tên Lão Tử. Lời trong chat là diễn giải của AI, không phải trích nguyên văn.",
+          "en": "Nilaza builds this voice from the Daodejing, a book long linked with the name Laozi. What you read in chat is an AI's interpretation, not a quotation."
+        },
+        "source": {
+          "title": {
+            "vi": "Đạo Đức Kinh (Daodejing)",
+            "en": "Daodejing (Tao Te Ching)"
+          },
+          "note": {
+            "vi": "81 chương. Mượn các ý: nước (8), dừng khi đầy (9), khoảng trống (11), biết đủ (44), bước đầu (64)",
+            "en": "81 chapters. Draws on water (8), stopping when full (9), empty space (11), knowing enough (44), the first step (64)"
+          }
+        },
+        "alsoFits": {
+          "basis": "calm",
+          "ids": [
+            "archetype-inner-child-healer",
+            "figure-marcus-aurelius"
+          ],
+          "council": false
+        },
+        "infoLines": {
+          "ai": {
+            "vi": "Lão Tử ở đây là người dẫn AI, không phải Lão Tử thật, và không tổ chức nào bảo trợ. Nilaza dựng giọng này quanh Đạo Đức Kinh, sách xưa nay gắn với tên Lão Tử (tác giả và niên đại còn tranh luận). AI có thể hiểu hoặc dẫn sai sách, nên hãy đối chiếu với sách.",
+            "en": "Laozi here is an AI guide, not the real Laozi, and no organization endorses it. Nilaza builds this voice around the Daodejing, a book long linked with the name Laozi (its authorship and dating are debated). The AI can misread or misquote the book, so check the book itself."
+          },
+          "art": {
+            "vi": "Ảnh đại diện là tranh minh hoạ, không phải ảnh hay chân dung thật.",
+            "en": "The portrait is an illustration, not a photo or a real likeness."
+          }
+        }
+      },
+      "contentStatus": {
+        "state": "draft-pending-owner",
+        "draftDate": "2026-12-13",
+        "fields": {
+          "promise": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "promiseNote": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "tryAsking": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "steps": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "voiceSample": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "sourceLead": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "source": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "infoLines.ai": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "infoLines.art": {
+            "vi": "draft",
+            "en": "draft"
+          }
+        },
+        "alsoFitsStatus": "draft"
+      }
     },
     "figure-confucius": {
-      "name": { "vi": "Khổng Tử", "en": "Confucius" },
-      "role": { "vi": "Quan hệ", "en": "Relationships" },
-      "voice": { "id": "classic", "vi": "Giọng cổ điển", "en": "Classic voice" },
-      "tagline": { "vi": "Thầy của các mối quan hệ", "en": "Teacher of relationships" },
-      "fitWhen": { "vi": "Hợp khi vướng chuyện gia đình, vai vế", "en": "Good when family or roles feel tangled" },
-      "needTags": [{ "id": "love", "source": "board" }, { "id": "family", "source": "inferred" }]
+      "name": {
+        "vi": "Khổng Tử",
+        "en": "Confucius"
+      },
+      "role": {
+        "vi": "Quan hệ",
+        "en": "Relationships"
+      },
+      "voice": {
+        "id": "classic",
+        "vi": "Giọng cổ điển",
+        "en": "Classic voice"
+      },
+      "tagline": {
+        "vi": "Thầy của các mối quan hệ",
+        "en": "Teacher of relationships"
+      },
+      "fitWhen": {
+        "vi": "Hợp khi vướng chuyện gia đình, vai vế",
+        "en": "Good when family or roles feel tangled"
+      },
+      "needTags": [
+        {
+          "id": "love",
+          "source": "board"
+        },
+        {
+          "id": "family",
+          "source": "inferred"
+        }
+      ],
+      "detail": {
+        "promise": {
+          "vi": "Cùng bạn nhìn lại vai của bạn và của người kia trong chuyện này, rồi tìm một lời thật mà vẫn giữ được sự tôn trọng.",
+          "en": "Helps you look at your role and theirs in this situation, then find words that are true and still respectful."
+        },
+        "promiseNote": {
+          "vi": "Người dẫn này không phán ai đúng ai sai. Nếu bạn thấy không an toàn, sự an toàn của bạn đi trước việc giữ hòa khí.",
+          "en": "This guide won't judge who is right. If you feel unsafe, your safety comes before keeping the peace."
+        },
+        "tryAsking": {
+          "vi": [
+            "Mình muốn nói thật với bố mẹ mà sợ làm họ buồn.",
+            "Mình là con cả, thấy mình gánh quá nhiều.",
+            "Bạn thân nói một câu làm mình buồn, nói lại sao đây?"
+          ],
+          "en": [
+            "I'm afraid to hurt my parents by being honest.",
+            "I'm the eldest and I feel I carry too much.",
+            "A close friend said something that hurt. How do I raise it?"
+          ]
+        },
+        "steps": [
+          {
+            "label": {
+              "vi": "Vai",
+              "en": "Roles"
+            },
+            "text": {
+              "vi": "Xem mỗi bên đang giữ vai gì, và điều gì công bằng cho cả hai.",
+              "en": "See what role each of you holds, and what feels fair to both."
+            }
+          },
+          {
+            "label": {
+              "vi": "Điều thật",
+              "en": "What's true"
+            },
+            "text": {
+              "vi": "Gọi tên điều bạn thật sự cần nói, thay vì nuốt vào cho êm chuyện.",
+              "en": "Name what you really need to say, not bury it to keep the peace."
+            }
+          },
+          {
+            "label": {
+              "vi": "Một lời",
+              "en": "One line"
+            },
+            "text": {
+              "vi": "Chọn một câu vừa tôn trọng vừa thật, hoặc một cử chỉ nhỏ để thử.",
+              "en": "Pick one respectful, honest sentence, or one small gesture to try."
+            }
+          }
+        ],
+        "voiceSample": {
+          "vi": "Giữ hòa khí không có nghĩa là bạn phải im lặng. Mình cùng tìm một lời vừa thật vừa giữ được sự tôn trọng nhé?",
+          "en": "Keeping the peace doesn't mean staying silent. Want to look for words that are both true and respectful?"
+        },
+        "sourceLead": {
+          "vi": "Nilaza dựng giọng này từ Luận Ngữ, tập lời dạy và đối thoại do học trò và người đời sau ghi lại. Lời trong chat là diễn giải của AI, không phải trích nguyên văn.",
+          "en": "Nilaza builds this voice from the Analects, sayings and conversations recorded by disciples and later compilers. What you read in chat is an AI's interpretation, not a quotation."
+        },
+        "source": {
+          "title": {
+            "vi": "Luận Ngữ (Analects)",
+            "en": "The Analects (Lunyu)"
+          },
+          "note": {
+            "vi": "Thiên 1, 4, 12, 13, 15: vai vế, khuyên cha mẹ nhẹ nhàng, đặt mình vào người khác, hòa mà không đồng",
+            "en": "Books 1, 4, 12, 13, 15: roles, speaking up gently to parents, putting yourself in their place, harmony without sameness"
+          }
+        },
+        "alsoFits": {
+          "basis": "love",
+          "ids": [
+            "archetype-the-love-oracle",
+            "archetype-the-mystic"
+          ],
+          "council": false
+        },
+        "infoLines": {
+          "ai": {
+            "vi": "Khổng Tử ở đây là người dẫn AI. Nilaza dựng giọng này từ Luận Ngữ, tập lời dạy do học trò và người đời sau ghi lại, không phải sách ông tự viết. Đây không phải Khổng Tử thật, và không tổ chức hay dòng họ nào của ông bảo trợ. AI có thể hiểu hoặc nhớ sai sách, nên hãy đối chiếu Luận Ngữ.",
+            "en": "Confucius here is an AI guide. Nilaza builds this voice from the Analects, sayings recorded by his students and later compilers, not a book he wrote. This is not the real Confucius, and no organization or family of his endorses it. The AI can misread or misremember the text, so check the Analects."
+          },
+          "art": {
+            "vi": "Ảnh đại diện là tranh minh hoạ, không phải ảnh thật hay chân dung chính thức.",
+            "en": "The portrait is an illustration, not a photo or an official likeness."
+          }
+        }
+      },
+      "contentStatus": {
+        "state": "draft-pending-owner",
+        "draftDate": "2026-12-13",
+        "fields": {
+          "promise": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "promiseNote": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "tryAsking": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "steps": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "voiceSample": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "sourceLead": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "source": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "infoLines.ai": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "infoLines.art": {
+            "vi": "draft",
+            "en": "draft"
+          }
+        },
+        "alsoFitsStatus": "draft"
+      }
     },
     "figure-marcus-aurelius": {
-      "name": { "vi": "Marcus Aurelius", "en": "Marcus Aurelius" },
-      "role": { "vi": "Vững lòng", "en": "Steadiness" },
-      "voice": { "id": "direct", "vi": "Giọng thẳng", "en": "Direct voice" },
-      "tagline": { "vi": "Hoàng đế triết gia", "en": "The philosopher emperor" },
-      "fitWhen": { "vi": "Hợp khi lòng đang nặng vì việc không như ý", "en": "Good when things weigh on you" },
-      "needTags": [{ "id": "tired", "source": "board" }, { "id": "calm", "source": "inferred" }],
-      "detail": {
-        "promise": { "vi": "Cùng bạn tách điều nằm trong tay mình khỏi điều không, để bạn dồn sức đúng chỗ." },
-        "tryAsking": { "vi": ["Mình hay bực vì chuyện không đổi được.", "Làm sao giữ kỷ luật khi đang nản?", "Bị nói sau lưng, mình nên nghĩ sao?"] },
-        "steps": [
-          { "label": { "vi": "Ghi nhận" }, "text": { "vi": "Nói ra điều đang làm bạn nặng lòng, không cần gồng." } },
-          { "label": { "vi": "Tách ra" }, "text": { "vi": "Phần nào nằm trong tay bạn, phần nào không." } },
-          { "label": { "vi": "Một việc" }, "text": { "vi": "Chọn một việc làm được ngay hôm nay." } }
-        ],
-        "voiceSample": { "vi": "Bực là phải thôi. Giờ ta xem phần nào còn trong tay bạn." },
-        "sourceLead": { "vi": "Nilaza dựng giọng này từ những ghi chép Marcus Aurelius viết để tự nhắc mình. Lời trong chat là diễn giải của AI, không phải trích nguyên văn." },
-        "source": { "title": { "vi": "Suy tưởng (Meditations)" }, "note": { "vi": "Quyển 2 và 5: bắt đầu ngày mới, điều trong tay mình và điều không" } },
-        "alsoFits": { "basis": "calm", "ids": ["archetype-inner-child-healer"], "council": false },
-        "infoLines": {
-          "ai": { "vi": "Marcus Aurelius ở đây là người dẫn AI. Nilaza dựng giọng này từ sách của Marcus Aurelius. Đây không phải Marcus Aurelius thật, và không tổ chức hay dòng họ nào của ông bảo trợ.", "derived": true },
-          "art": { "vi": "Ảnh đại diện là tranh minh hoạ theo tưởng tượng của Nilaza.", "derived": true }
+      "name": {
+        "vi": "Marcus Aurelius",
+        "en": "Marcus Aurelius"
+      },
+      "role": {
+        "vi": "Vững lòng",
+        "en": "Steadiness"
+      },
+      "voice": {
+        "id": "direct",
+        "vi": "Giọng thẳng",
+        "en": "Direct voice"
+      },
+      "tagline": {
+        "vi": "Hoàng đế triết gia",
+        "en": "The philosopher emperor"
+      },
+      "fitWhen": {
+        "vi": "Hợp khi lòng đang nặng vì việc không như ý",
+        "en": "Good when things weigh on you"
+      },
+      "needTags": [
+        {
+          "id": "tired",
+          "source": "board"
+        },
+        {
+          "id": "calm",
+          "source": "inferred"
         }
+      ],
+      "detail": {
+        "promise": {
+          "vi": "Cùng bạn tách điều nằm trong tay mình khỏi điều không, để bạn dồn sức đúng chỗ.",
+          "en": "Together we separate what is in your hands from what isn't, so you can put your effort where it counts."
+        },
+        "tryAsking": {
+          "vi": [
+            "Mình hay bực vì chuyện không đổi được.",
+            "Làm sao giữ kỷ luật khi đang nản?",
+            "Bị nói sau lưng, mình nên nghĩ sao?"
+          ],
+          "en": [
+            "I get so annoyed by things I can't change.",
+            "How do I stay disciplined when I'm discouraged?",
+            "People talk behind my back. How should I see it?"
+          ]
+        },
+        "steps": [
+          {
+            "label": {
+              "vi": "Ghi nhận",
+              "en": "Name it"
+            },
+            "text": {
+              "vi": "Nói ra điều đang làm bạn nặng lòng, không cần gồng.",
+              "en": "Say what is weighing on you. No need to tough it out."
+            }
+          },
+          {
+            "label": {
+              "vi": "Tách ra",
+              "en": "Separate"
+            },
+            "text": {
+              "vi": "Phần nào nằm trong tay bạn, phần nào không.",
+              "en": "Which part is in your hands, and which part isn't?"
+            }
+          },
+          {
+            "label": {
+              "vi": "Một việc",
+              "en": "One thing"
+            },
+            "text": {
+              "vi": "Chọn một việc làm được ngay hôm nay.",
+              "en": "Pick one thing you can do today."
+            }
+          }
+        ],
+        "voiceSample": {
+          "vi": "Bực là phải thôi. Giờ ta xem phần nào còn trong tay bạn.",
+          "en": "Of course you're annoyed. Now let's look at which part is still in your hands."
+        },
+        "sourceLead": {
+          "vi": "Nilaza dựng giọng này từ những ghi chép Marcus Aurelius viết để tự nhắc mình. Lời trong chat là diễn giải của AI, không phải trích nguyên văn.",
+          "en": "Nilaza builds this voice from the notes Marcus Aurelius wrote to remind himself. What you read in chat is an AI's interpretation, not a quotation."
+        },
+        "source": {
+          "title": {
+            "vi": "Suy tưởng (Meditations)",
+            "en": "Meditations"
+          },
+          "note": {
+            "vi": "Quyển 2 và 5: bắt đầu ngày mới, điều trong tay mình và điều không",
+            "en": "Books 2 and 5: starting the day, what is in your hands and what isn't"
+          }
+        },
+        "alsoFits": {
+          "basis": "calm",
+          "ids": [
+            "archetype-inner-child-healer"
+          ],
+          "council": false
+        },
+        "infoLines": {
+          "ai": {
+            "vi": "Đây là người dẫn AI, không phải Marcus Aurelius thật, và không ai thay mặt ông xác nhận. Giọng này dựng từ Suy tưởng, những ghi chép riêng ông viết cho chính mình (tên sách do người sau đặt), cùng tư tưởng Khắc kỷ. AI có thể trích hoặc hiểu sai, nên hãy đối chiếu với bản sách.",
+            "en": "This is an AI guide, not the real Marcus Aurelius, and no one speaks for him or endorses it. Its voice draws on Meditations, which he wrote privately to himself (the title came later), and on Stoic ideas. The AI may misquote or misunderstand them, so check the book."
+          },
+          "art": {
+            "vi": "Ảnh đại diện là tranh minh hoạ, không phải ảnh chụp hay chân dung chính thức.",
+            "en": "The portrait is an illustration, not a photo or an official likeness."
+          }
+        }
+      },
+      "contentStatus": {
+        "state": "draft-pending-owner",
+        "draftDate": "2026-12-13",
+        "fields": {
+          "promise": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "tryAsking": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "steps": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "voiceSample": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "sourceLead": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "source": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "infoLines.ai": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "infoLines.art": {
+            "vi": "draft",
+            "en": "draft"
+          }
+        },
+        "alsoFitsStatus": "board"
       }
     },
     "figure-sun-tzu": {
-      "name": { "vi": "Tôn Tử", "en": "Sun Tzu" },
-      "role": { "vi": "Chiến lược", "en": "Strategy" },
-      "voice": { "id": "classic", "vi": "Giọng cổ điển", "en": "Classic voice" },
-      "tagline": { "vi": "Chiến lược cho đời thường", "en": "Strategy for everyday life" },
-      "fitWhen": { "vi": "Hợp khi cần chọn trận nào đáng đánh", "en": "Good when choosing which battle is worth it" },
-      "needTags": [{ "id": "work", "source": "board" }, { "id": "decision", "source": "board" }]
+      "name": {
+        "vi": "Tôn Tử",
+        "en": "Sun Tzu"
+      },
+      "role": {
+        "vi": "Chiến lược",
+        "en": "Strategy"
+      },
+      "voice": {
+        "id": "classic",
+        "vi": "Giọng cổ điển",
+        "en": "Classic voice"
+      },
+      "tagline": {
+        "vi": "Chiến lược cho đời thường",
+        "en": "Strategy for everyday life"
+      },
+      "fitWhen": {
+        "vi": "Hợp khi cần chọn trận nào đáng đánh",
+        "en": "Good when choosing which battle is worth it"
+      },
+      "needTags": [
+        {
+          "id": "work",
+          "source": "board"
+        },
+        {
+          "id": "decision",
+          "source": "board"
+        }
+      ],
+      "detail": {
+        "promise": {
+          "vi": "Cùng bạn tính xem được gì, mất gì, rồi chọn trận nào đáng đánh, kể cả khi quyết định là không đánh.",
+          "en": "Helps you weigh what you gain and lose, and choose which battles are worth it, including choosing not to fight."
+        },
+        "promiseNote": {
+          "vi": "Người dẫn này không dạy thắng người khác hay đánh lừa ai.",
+          "en": "This guide doesn't teach how to beat or trick anyone."
+        },
+        "tryAsking": {
+          "vi": [
+            "Sếp giao việc quá tải, mình cân nhắc thế nào?",
+            "Mình đang mệt vì một cuộc tranh cãi kéo dài.",
+            "Mình hay va chạm với đồng nghiệp, có đáng nói ra không?"
+          ],
+          "en": [
+            "My boss keeps piling on work. How do I weigh this?",
+            "I'm worn out by an argument that keeps dragging on.",
+            "I keep clashing with coworkers. Is it worth bringing up?"
+          ]
+        },
+        "steps": [
+          {
+            "label": {
+              "vi": "Tình thế",
+              "en": "The picture"
+            },
+            "text": {
+              "vi": "Nhìn rõ mình có gì, bên kia có thể đang cần gì, và đã đúng lúc chưa.",
+              "en": "See what you have, what the other side may need, and if the timing fits."
+            }
+          },
+          {
+            "label": {
+              "vi": "Đáng không",
+              "en": "Worth it?"
+            },
+            "text": {
+              "vi": "Trận này đáng không? Có cách đạt điều bạn muốn mà khỏi đánh?",
+              "en": "Is this fight worth it? Is there a way to get what you want without fighting?"
+            }
+          },
+          {
+            "label": {
+              "vi": "Một nước đi",
+              "en": "One move"
+            },
+            "text": {
+              "vi": "Chọn một bước nhỏ, kể cả chờ, và đừng quyết khi đang giận.",
+              "en": "Pick one small step, even if it's waiting, and don't decide while angry."
+            }
+          }
+        ],
+        "voiceSample": {
+          "vi": "Đánh hay không, ta tính trước đã. Trận này tốn của bạn những gì, và có đáng với điều bạn muốn không?",
+          "en": "Fight or not, let's weigh it first. What would this battle cost you, and is it worth it for what you want?"
+        },
+        "sourceLead": {
+          "vi": "Nilaza dựng giọng này từ Binh pháp Tôn Tử, sách quân sự cổ thường được gán cho Tôn Tử. Lời trong chat là diễn giải của AI, không phải trích nguyên văn.",
+          "en": "Nilaza builds this voice from The Art of War, an ancient military text traditionally credited to Sun Tzu. What you read in chat is an AI's interpretation, not a quotation."
+        },
+        "source": {
+          "title": {
+            "vi": "Binh pháp Tôn Tử (The Art of War)",
+            "en": "The Art of War (Sunzi bingfa)"
+          },
+          "note": {
+            "vi": "Thiên 1–4, cuối thiên 12: tính trước, biết mình biết người, thắng mà không đánh, đừng đánh vì giận",
+            "en": "Chapters 1–4 and end of 12: calculate first, know yourself and the other side, win without fighting, don't fight in anger"
+          }
+        },
+        "alsoFits": {
+          "basis": "decision",
+          "ids": [
+            "archetype-the-clear-strategist",
+            "figure-aristotle"
+          ],
+          "council": true
+        },
+        "infoLines": {
+          "ai": {
+            "vi": "Tôn Tử ở đây là người dẫn AI. Nilaza dựng giọng này từ Binh pháp Tôn Tử, sách quân sự cổ mà truyền thống gán cho Tôn Tử (tác giả và niên đại còn tranh luận). Đây không phải Tôn Tử thật, và không tổ chức nào bảo trợ. AI có thể hiểu hoặc nhớ sai sách, nên hãy đối chiếu bản gốc.",
+            "en": "Sun Tzu here is an AI guide. Nilaza builds this voice from The Art of War, an ancient military text traditionally credited to Sun Tzu (its authorship and dating are debated). This is not the real Sun Tzu, and no organization endorses it. The AI can misread or misremember the text, so check the original."
+          },
+          "art": {
+            "vi": "Ảnh đại diện là tranh minh hoạ, không phải ảnh thật hay chân dung chính thức.",
+            "en": "The portrait is an illustration, not a photo or an official likeness."
+          }
+        }
+      },
+      "contentStatus": {
+        "state": "draft-pending-owner",
+        "draftDate": "2026-12-13",
+        "fields": {
+          "promise": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "promiseNote": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "tryAsking": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "steps": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "voiceSample": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "sourceLead": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "source": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "infoLines.ai": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "infoLines.art": {
+            "vi": "draft",
+            "en": "draft"
+          }
+        },
+        "alsoFitsStatus": "draft"
+      }
     },
     "book-dhammapada": {
-      "name": { "vi": "Kinh Pháp Cú", "en": "Dhammapada" },
-      "role": { "vi": "Lắng tâm", "en": "Stillness" },
-      "voice": { "id": "classic", "vi": "Giọng cổ điển", "en": "Classic voice" },
-      "tagline": { "vi": "Lời ngắn để lắng tâm", "en": "Short lines to settle the mind" },
-      "fitWhen": { "vi": "Hợp khi đang giận hoặc lỡ lời", "en": "Good when you're angry or said too much" },
-      "needTags": [{ "id": "tired", "source": "board" }, { "id": "calm", "source": "inferred" }],
-      "detail": {
-        "promise": { "vi": "Cùng bạn đọc chậm một câu ngắn khi lòng đang nóng, để kịp dừng trước khi nói thêm." },
-        "promiseNote": { "vi": "Người dẫn này không giảng đạo và không đoán trước điều gì." },
-        "tryAsking": { "vi": ["Mình vừa nói nặng lời với mẹ.", "Cơn giận cứ quay lại, mình làm gì với nó?", "Có câu nào để mình nhẩm khi rối không?"] },
-        "steps": [
-          { "label": { "vi": "Dừng" }, "text": { "vi": "Nhận ra cơn nóng đang lên, chưa cần làm gì." } },
-          { "label": { "vi": "Nhìn" }, "text": { "vi": "Xem ý nghĩ nào đang dắt mình đi." } },
-          { "label": { "vi": "Một câu" }, "text": { "vi": "Chọn một câu ngắn để mang theo hôm nay." } }
-        ],
-        "voiceSample": { "vi": "Cơn giận đến như một người khách. Bạn không cần dọn phòng cho nó ở lại." },
-        "sourceLead": { "vi": "Nilaza dựng giọng này quanh những bài kệ ngắn của Kinh Pháp Cú. Lời trong chat là diễn giải của AI, không phải trích nguyên văn." },
-        "source": { "title": { "vi": "Kinh Pháp Cú (Dhammapada)" }, "note": { "vi": "Phẩm Song Yếu và phẩm Phẫn Nộ: ý nghĩ dẫn đầu, cách đối với cơn giận" } },
-        "alsoFits": { "basis": "calm", "ids": ["archetype-inner-child-healer", "figure-laozi"], "council": false },
-        "infoLines": {
-          "ai": { "vi": "Đây là người dẫn AI trò chuyện quanh Kinh Pháp Cú. Lời ở đây là diễn giải của AI, không phải nguyên văn sách, và không đại diện cho tôn giáo hay tổ chức nào." },
-          "art": { "vi": "Ảnh đại diện là tranh minh hoạ do Nilaza vẽ." }
+      "name": {
+        "vi": "Kinh Pháp Cú",
+        "en": "Dhammapada"
+      },
+      "role": {
+        "vi": "Lắng tâm",
+        "en": "Stillness"
+      },
+      "voice": {
+        "id": "classic",
+        "vi": "Giọng cổ điển",
+        "en": "Classic voice"
+      },
+      "tagline": {
+        "vi": "Lời ngắn để lắng tâm",
+        "en": "Short lines to settle the mind"
+      },
+      "fitWhen": {
+        "vi": "Hợp khi đang giận hoặc lỡ lời",
+        "en": "Good when you're angry or said too much"
+      },
+      "needTags": [
+        {
+          "id": "tired",
+          "source": "board"
+        },
+        {
+          "id": "calm",
+          "source": "inferred"
         }
+      ],
+      "detail": {
+        "promise": {
+          "vi": "Cùng bạn đọc chậm một câu ngắn khi lòng đang nóng, để kịp dừng trước khi nói thêm.",
+          "en": "Together we read one short line slowly when you're heated, so you can pause before saying more."
+        },
+        "promiseNote": {
+          "vi": "Người dẫn này không giảng đạo và không đoán trước điều gì.",
+          "en": "This guide does not preach and does not predict anything."
+        },
+        "tryAsking": {
+          "vi": [
+            "Mình vừa nói nặng lời với mẹ.",
+            "Cơn giận cứ quay lại, mình làm gì với nó?",
+            "Có câu nào để mình nhẩm khi rối không?"
+          ],
+          "en": [
+            "I just said harsh words to my mom.",
+            "My anger keeps coming back. What do I do with it?",
+            "Is there a line I can repeat when I'm rattled?"
+          ]
+        },
+        "steps": [
+          {
+            "label": {
+              "vi": "Dừng",
+              "en": "Pause"
+            },
+            "text": {
+              "vi": "Nhận ra cơn nóng đang lên, chưa cần làm gì.",
+              "en": "Notice the heat rising. No need to do anything yet."
+            }
+          },
+          {
+            "label": {
+              "vi": "Nhìn",
+              "en": "Look"
+            },
+            "text": {
+              "vi": "Xem ý nghĩ nào đang dắt mình đi.",
+              "en": "See which thought is leading you along."
+            }
+          },
+          {
+            "label": {
+              "vi": "Một câu",
+              "en": "One line"
+            },
+            "text": {
+              "vi": "Chọn một câu ngắn để mang theo hôm nay.",
+              "en": "Pick one short line to carry with you today."
+            }
+          }
+        ],
+        "voiceSample": {
+          "vi": "Cơn giận đến như một người khách. Bạn không cần dọn phòng cho nó ở lại.",
+          "en": "Anger arrives like a guest. You don't have to make up a room for it to stay."
+        },
+        "sourceLead": {
+          "vi": "Nilaza dựng giọng này quanh những bài kệ ngắn của Kinh Pháp Cú. Lời trong chat là diễn giải của AI, không phải trích nguyên văn.",
+          "en": "Nilaza builds this voice around the short verses of the Dhammapada. What you read in chat is an AI's interpretation, not a quotation."
+        },
+        "source": {
+          "title": {
+            "vi": "Kinh Pháp Cú (Dhammapada)",
+            "en": "Dhammapada"
+          },
+          "note": {
+            "vi": "Phẩm Song Yếu và phẩm Phẫn Nộ: ý nghĩ dẫn đầu, cách đối với cơn giận",
+            "en": "The Pairs and Anger chapters: the mind leads, and how to meet anger"
+          }
+        },
+        "alsoFits": {
+          "basis": "calm",
+          "ids": [
+            "archetype-inner-child-healer",
+            "figure-laozi"
+          ],
+          "council": false
+        },
+        "infoLines": {
+          "ai": {
+            "vi": "Đây là người dẫn AI trò chuyện quanh Kinh Pháp Cú. Lời ở đây là diễn giải của AI, không phải nguyên văn sách, và không đại diện cho tôn giáo hay tổ chức nào.",
+            "en": "This is an AI guide built around the Dhammapada. What it says is an AI's interpretation, not the text itself, and it does not represent any religion or organization."
+          },
+          "art": {
+            "vi": "Ảnh đại diện là tranh minh hoạ do Nilaza vẽ.",
+            "en": "The portrait is an illustration."
+          }
+        }
+      },
+      "contentStatus": {
+        "state": "draft-pending-owner",
+        "draftDate": "2026-12-13",
+        "fields": {
+          "promise": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "promiseNote": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "tryAsking": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "steps": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "voiceSample": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "sourceLead": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "source": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "infoLines.ai": {
+            "vi": "board",
+            "en": "draft"
+          },
+          "infoLines.art": {
+            "vi": "board",
+            "en": "draft"
+          }
+        },
+        "alsoFitsStatus": "board"
       }
     },
     "book-i-ching": {
-      "name": { "vi": "Kinh Dịch", "en": "I Ching" },
-      "role": { "vi": "Thay đổi", "en": "Change" },
-      "voice": { "id": "classic", "vi": "Giọng cổ điển", "en": "Classic voice" },
-      "tagline": { "vi": "Nhìn thay đổi như một chu kỳ", "en": "Change as a cycle" },
-      "fitWhen": { "vi": "Hợp khi bạn đứng trước một thay đổi", "en": "Good when you face a change" },
-      "needTags": [{ "id": "decision", "source": "board" }, { "id": "self", "source": "inferred" }]
+      "name": {
+        "vi": "Kinh Dịch",
+        "en": "I Ching"
+      },
+      "role": {
+        "vi": "Thay đổi",
+        "en": "Change"
+      },
+      "voice": {
+        "id": "classic",
+        "vi": "Giọng cổ điển",
+        "en": "Classic voice"
+      },
+      "tagline": {
+        "vi": "Nhìn thay đổi như một chu kỳ",
+        "en": "Change as a cycle"
+      },
+      "fitWhen": {
+        "vi": "Hợp khi bạn đứng trước một thay đổi",
+        "en": "Good when you face a change"
+      },
+      "needTags": [
+        {
+          "id": "decision",
+          "source": "board"
+        }
+      ],
+      "detail": {
+        "promise": {
+          "vi": "Cùng bạn xem thay đổi này đang ở đoạn nào của chu kỳ, và việc nhỏ nào hợp với đoạn ấy.",
+          "en": "Helps you see which stage of the cycle this change is in, and which small step suits that stage."
+        },
+        "promiseNote": {
+          "vi": "Người dẫn này không gieo quẻ, không bói và không đoán trước điều gì.",
+          "en": "This guide doesn't cast hexagrams, tell fortunes or predict anything."
+        },
+        "tryAsking": {
+          "vi": [
+            "Mình muốn đổi việc mà chưa chắc đã đúng lúc.",
+            "Làm sao nhìn thay đổi này như một chu kỳ?",
+            "Mọi thứ đang đổi mà mình thấy chênh vênh."
+          ],
+          "en": [
+            "I want to change jobs, but I'm not sure it's time.",
+            "How do I see this change as a cycle?",
+            "Everything is changing and I feel unsteady."
+          ]
+        },
+        "steps": [
+          {
+            "label": {
+              "vi": "Chu kỳ",
+              "en": "Cycle"
+            },
+            "text": {
+              "vi": "Cảm nhận thay đổi này đang ở đoạn nào: mới nảy, lớn, đầy hay thu lại.",
+              "en": "Sense which stage this change is in: sprouting, growing, full or drawing back."
+            }
+          },
+          {
+            "label": {
+              "vi": "Sẵn sàng",
+              "en": "Ready"
+            },
+            "text": {
+              "vi": "Tách điều chưa sẵn sàng khỏi điều đã sẵn sàng để bước.",
+              "en": "Separate what isn't ready yet from what is ready to move."
+            }
+          },
+          {
+            "label": {
+              "vi": "Một bước",
+              "en": "One step"
+            },
+            "text": {
+              "vi": "Chọn một việc nhỏ hợp với đoạn này: tiến, lùi, mềm hay cứng.",
+              "en": "Pick one small step for this stage: advance, retreat, soften, firm up."
+            }
+          }
+        ],
+        "voiceSample": {
+          "vi": "Mùa nào có việc của mùa ấy: gieo, chờ, gặt, nghỉ. Bạn thấy mình đang ở mùa nào? Từ đó mình chọn một việc hợp với nó.",
+          "en": "Each season has its own work: sow, wait, reap, rest. Which season does this feel like to you? Then we pick work that fits it."
+        },
+        "sourceLead": {
+          "vi": "Nilaza dựng giọng này từ Kinh Dịch, bộ sách cổ nhiều lớp, không có một tác giả duy nhất. Lời trong chat là diễn giải của AI, không phải trích nguyên văn.",
+          "en": "Nilaza builds this voice from the I Ching, a layered ancient book with no single author. What you read in chat is an AI's interpretation, not a quotation."
+        },
+        "source": {
+          "title": {
+            "vi": "Kinh Dịch (Chu Dịch, I Ching)",
+            "en": "I Ching (Book of Changes)"
+          },
+          "note": {
+            "vi": "Lời quẻ, lời hào và Thập Dực: chu kỳ, thời điểm, hai mặt đối nhau. Hệ từ hạ: cùng thì biến, biến thì thông",
+            "en": "Hexagram texts and Ten Wings: cycles, timing, opposites. Xici: when change runs its course, it shifts and keeps moving"
+          }
+        },
+        "alsoFits": {
+          "basis": "decision",
+          "ids": [
+            "archetype-the-clear-strategist",
+            "figure-sun-tzu",
+            "figure-aristotle"
+          ],
+          "council": true
+        },
+        "infoLines": {
+          "ai": {
+            "vi": "Đây là người dẫn AI trò chuyện quanh Kinh Dịch (Chu Dịch), bộ sách cổ nhiều lớp, không có tác giả duy nhất. Sách vốn dùng để bói, ở đây chỉ đọc như triết lý về thay đổi. Lời trong chat là diễn giải của AI, không đại diện trường phái hay tổ chức nào. AI có thể hiểu sai sách, nên hãy đối chiếu.",
+            "en": "This is an AI guide that chats about the I Ching (Zhou Yi), a layered ancient book with no single author. It began as a divination text and is read here only as a philosophy of change. What you read is an AI's interpretation and speaks for no school or organization. The AI can misread the book, so check it."
+          },
+          "art": {
+            "vi": "Ảnh đại diện là tranh minh hoạ, không phải ảnh bìa hay hình chính thức của bộ sách.",
+            "en": "The portrait is an illustration, not a book cover or an official image of the text."
+          }
+        }
+      },
+      "contentStatus": {
+        "state": "draft-pending-owner",
+        "draftDate": "2026-12-13",
+        "fields": {
+          "promise": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "promiseNote": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "tryAsking": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "steps": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "voiceSample": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "sourceLead": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "source": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "infoLines.ai": {
+            "vi": "draft",
+            "en": "draft"
+          },
+          "infoLines.art": {
+            "vi": "draft",
+            "en": "draft"
+          }
+        },
+        "alsoFitsStatus": "draft"
+      }
     }
   }
 }

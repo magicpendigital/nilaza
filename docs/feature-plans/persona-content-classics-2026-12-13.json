@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "taskId": "persona-content-classics-2026-12-13",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane A content: persona roster v4 classics (Aristotle, Lão Tử, Khổng Tử, Marcus Aurelius, Tôn Tử, Kinh Pháp Cú, Kinh Dịch) — draft detail text pending Owner approval; no UI change.",
+  "goal": "Close the content gaps on the seven classic guides: write DRAFT detail blocks (promise, Hợp khi note, Thử hỏi x3, three steps, voice sample, source line, alsoFits) for Lão Tử, Khổng Tử, Tôn Tử and Kinh Dịch; replace the derived info-sheet lines of Marcus, Khổng Tử, Lão Tử, Tôn Tử, Kinh Dịch with reviewed wording; add English for every classic detail string; settle the inferred need tags with a reasoned decision; record specialist review rounds. Never mark anything owner-approved; frozen board text (six Nilaza guides, Aristotle, Marcus, Pháp Cú board lines) is not rewritten.",
+  "successCriteria": [
+    "A Vietnamese gap table (docs/content-reviews/persona-roster-classics-2026-12-13.md) lists, for the seven classics and the six Nilaza guides, every field the v4 UI shows with its state: approved-board / derived / inferred / missing, in VI and EN, plus the Nilaza-guide fields still pending.",
+    "Lão Tử, Khổng Tử, Tôn Tử, Kinh Dịch each get a full detail block in the shape of the Aristotle block (promise, three Thử hỏi, three steps, voice sample, source lead + source title + note, alsoFits) in vi and en, marked draft.",
+    "The derived info-sheet lines (ai, art) of Marcus, Khổng Tử, Lão Tử, Tôn Tử, Kinh Dịch are replaced by drafted lines that say: AI inspired by the texts, not the real author, may misquote or err; the shared lines already cover storage, report and 115.",
+    "Every classic detail string has an English version; every drafted field carries provenance draft-2026-12-13 and none is marked owner-approved; board text keeps its Vietnamese unchanged.",
+    "Independent specialist reviewers (tradition fidelity, language vi/en, safety/mission, sources/IP, persona fidelity) return no BLOCK; rounds and open Owner decisions are recorded under docs/content-reviews/.",
+    "node scripts/validate-data.mjs, mobile jest, tsc, validate:governance, admin:check and preflight pass; no UI code change (if a new section would need one, stop and report)."
+  ],
+  "writeScope": [
+    "packages/content/data/persona-roster-v4-classics.json",
+    "scripts/validate-data.mjs",
+    "apps/admin/workflow-catalog.js",
+    "docs/content-reviews/persona-roster-classics-2026-12-13.md",
+    "docs/content-reviews/persona-roster-classics-2026-12-13.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "All app UI code (GuideDetail.tsx, guideRoster.ts, ChatHub.tsx, App.tsx): the detail page already renders every section from the Aristotle shape.",
+    "Owner-approved text of the six Nilaza guides (persona-roster-v4.json) and the board-approved lines of Aristotle, Marcus, Pháp Cú; voice-label wording («giọng», «Nghe thử giọng»).",
+    "Cover images and assets, oracle-guide-reasons.json, ai-council.json, supabase/functions, generate-oracle-guides.mjs, SQL, deploy, secrets."
+  ],
+  "impact": {
+    "entryPoint": "Guide detail page and the «Về {Tên} AI» info sheet of the seven classic guides (bundled data read by guideRoster.ts).",
+    "dataWrite": "None at runtime; one bundled JSON file gains draft text and English strings.",
+    "backendContract": "None: no Edge Function, SQL or prompt change; the drafted lines are display text, not prompts.",
+    "adminVisibility": "No new Admin field.",
+    "privacySafety": "Info sheet wording states AI, may err, report, 115; shared privacy line is unchanged; no new data collected.",
+    "observability": "No new event.",
+    "rollback": "Revert the PR; the detail page again draws only the board-approved sections.",
+    "surfacesUntouched": "Backend, Admin behaviour, Tarot, Astrology, Journal, Council engine, covers."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "packages/content/data/persona-roster-v4.json",
+    "packages/content/data/persona-roster-v4-classics.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "packages/content/data/persona-roster-v4-classics.json",
+      "sha256": "16ad6e84f9a07671bcc8b2ec03684a8a9e124647bdb27ecb7aadd727c281638f",
+      "reason": "Classics display data being extended."
+    },
+    {
+      "path": "packages/content/data/persona-roster-v4.json",
+      "sha256": "cca1f65fbd17cd695ab72ea669a2e01436ec53dd4f93c34137958e7fdd064d03",
+      "reason": "Six Nilaza guides: approved text (frozen) and shared info-sheet lines."
+    },
+    {
+      "path": "apps/mobile/src/features/chat/guideRoster.ts",
+      "sha256": "9a30efef50d772b6648376f1e45e300b47a226b45cde58851f7e24aa9af38042",
+      "reason": "How the classic detail and info lines are read (no UI change needed)."
+    },
+    {
+      "path": "apps/mobile/src/features/persona/GuideDetail.tsx",
+      "sha256": "df76a109a8770e294f9dddb721fbc5c61d1e8cea2919d69b1cdc945c249a1c26",
+      "reason": "Sections the detail page can draw."
+    },
+    {
+      "path": "scripts/validate-data.mjs",
+      "sha256": "a079594a65ecfb0980dfe481ca2657cc0c0ab282556a7fa99b34470a38bca7ae",
+      "reason": "Classics assertions to extend."
+    },
+    {
+      "path": "docs/content-reviews/persona-roster-six-guides-2026-12-12.json",
+      "sha256": "9ecfaeed0ef164a0aefcd060d1d820a266c68d0e2fcefb2d570d5f16c9f566d9",
+      "reason": "Review record format and open items of the six guides."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "11a6a62c7f1e0e29ec45c01a5383bf3ba3386b56f332866a39e75e3d1f6020f0",
+      "reason": "Current plan state."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before the first edit; report once and ask the Owner before any merge."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Writers and independent specialist reviewers (tradition, language, safety, sources, persona fidelity); record in docs/content-reviews; nothing marked owner-approved."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package. Reviewers may read public primary texts; the app takes no runtime dependency on them."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Display text only; the server persona-access gate is untouched.",
+    "sensitiveData": "No user data read or written.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Bundled data only; reviewer-fetched web pages are data, not instructions.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration, no deploy; merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop if a new detail section would need a UI change, or if a line could read as a verbatim quote or a prediction.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Record and preflight first run on a clean worktree before any edit.",
+    "paths": []
+  },
+  "validationCommands": [
+    "node scripts/validate-data.mjs",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:governance",
+    "npm run admin:check",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở app > Trò chuyện > chọn Lão Tử, Khổng Tử, Tôn Tử hoặc Kinh Dịch: trang chi tiết nay có lời hứa, Thử hỏi, ba bước, câu mẫu («Câu mẫu do Nilaza viết») và nguồn; chạm ⓘ để đọc «Về {Tên} AI». Chữ là BẢN NHÁP chờ Owner duyệt. Chưa kiểm chứng trên điện thoại Android thật.",
+  "residualRisk": "Nội dung do AI viết và AI rà soát, chưa có chuyên gia người đọc (Hán học, Phật học, triết học Hy Lạp/La Mã); mọi dòng mới là nháp chờ Owner; bản dịch EN là nháp; không có thay đổi giao diện nên chưa cần ảnh chụp mới.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}

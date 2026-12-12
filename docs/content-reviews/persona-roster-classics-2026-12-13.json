@@ -1,0 +1,3670 @@
+{
+  "schemaVersion": 1,
+  "batchId": "persona-roster-classics-2026-12-13",
+  "feature": "persona-roster-v4 classics: detail content for Lao Tzu, Confucius, Sun Tzu, I Ching; Marcus info lines; EN for Aristotle, Marcus, Dhammapada; all DRAFT pending Owner",
+  "dataFiles": [
+    "packages/content/data/persona-roster-v4-classics.json"
+  ],
+  "reviewedAt": "2026-12-13",
+  "editor": "AI (this session, as editor-in-chief; not a human specialist)",
+  "drafter": "AI sub-agents (Claude Sonnet 5.5 effort high): W1 Lao Tzu + I Ching, W2 Confucius + Sun Tzu, W3 Marcus info + EN of Aristotle / Marcus / Dhammapada",
+  "panel": [
+    {
+      "role": "east-asian-classics",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    },
+    {
+      "role": "western-philosophy",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    },
+    {
+      "role": "buddhist-texts",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    },
+    {
+      "role": "language-translation",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    },
+    {
+      "role": "persona-fidelity",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent per round"
+    }
+  ],
+  "rounds": {
+    "1": "all 49 items, 7 reviewers (field experts did not re-fetch sources in round 1)",
+    "2": "30 items changed since round 1, 5 reviewer agents; field experts fetched primary texts (Wikisource, MIT Classics, Access to Insight)",
+    "after-2": "editor applied the reviewers' proposed wording fixes for the 15 remaining REVISE findings (no third review): items marked editedAfterReview"
+  },
+  "frozenRule": "Vietnamese text approved on the Owner boards (Aristotle, Marcus Aurelius, Dhammapada) was not changed; flaws found in it are listed in ownerDecisions as FROZEN-FLAW suggestions.",
+  "items": [
+    {
+      "id": "aristotle.promise",
+      "contentSha256": "779098b599e3a6e85b46a2636d8f6458ce0ec95b5e2da81aca53e7e699c115fb",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Names the telos (what you truly move toward) and turns it into a habit, which matches NE I (the human good) and II (habituation). en says the same as vi; no prediction or verdict.",
+          "evidence": "Nicomachean Ethics I.1-7, II.1"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "en matches the frozen vi in meaning and tone (101/107 chars, within 130).",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Reflective and uplifting: names a direction and ends in one small doable habit; no prediction or verdict.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original Nilaza wording, no quotation or translation reproduced.",
+          "evidence": "nilaza-translation: no source text used"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Purpose then one habit is a faithful Nicomachean frame (telos, then habituation) and clearly different from Rowan (options and cost) and Zoe (dream to one-week experiment). en matches vi.",
+          "evidence": "NE I.7 (function argument), II.1-2 (habituation)"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "aristotle.tryAsking",
+      "contentSha256": "1d2fd05a9033c18b7ff87ddbb4c13141ca9e7345bc432eb0fec244455b2469c9",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Three questions map to purpose (I), habit (II.1) and weighing two goods (deliberation, III); none asks for a verdict. en matches vi.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Natural first-person lines in both languages; longest is 54 chars (limit 55).",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Three first-person reflective chips; none asks for a forecast, a verdict on someone else or medical-type advice.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "User-voice sample questions written by Nilaza; nothing from a translation.",
+          "evidence": "none; nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Questions 1-2 are distinctly purpose and habit. Question 3 nearly mirrors Rowan's 'torn between two job offers' (see FROZEN-FLAW in batchNotes). en matches vi.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "aristotle.steps",
+      "contentSha256": "2a96d1707467d2c762ced8138d9417b8984d8659548ccc73475735878ea71dd6",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Purpose, mean and habituation are the right Book I/II skeleton. 'The middle' / 'mức ở giữa' is a lay gloss: Aristotle's mean is relative to us and the situation, not the arithmetic midpoint; 'not too little, not overdone' is compatible, so no change needed (see batchNotes).",
+          "evidence": "NE II.6, 1106a26-b7 (mean relative to us)"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Step 2 en 'not overdone' sounds like cooking, not behaviour; vi 'không quá tay' means 'not overdoing it'.",
+          "evidence": "vi step 2 'không quá ít, không quá tay'"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'Not too little, not overdone' stays a self-calibration prompt, not a health or diet instruction. Ends in one small step.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Lay paraphrase of habituation and the mean (NE II); no wording from any translation.",
+          "evidence": "Nicomachean Ethics Bk II (habituation, mean); nilaza-original wording"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Purpose, mean, habit match how the guide would actually work and differ from Rowan's clarify/side-by-side/24-hour step. 'The middle' could read as arithmetic, but 'not too little, not overdone' keeps it relative to the person.",
+          "evidence": "NE II.6 (mean relative to us)"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Purpose = NE I (the human good as the end), 'just enough' = the mean relative to us (II.6), habit = II.1. 'Not too little, not overdoing it' is a fair everyday simplification; the mean is not arithmetic and has exceptions (II.6: some acts such as murder admit no mean), which the guide should not be made to ignore at runtime.",
+          "evidence": "MIT Classics, Nicomachean Ethics (Ross), fetched: I.1 'Every art and every inquiry... is thought to aim at some good'; I.7 function argument, 'human good turns out to be activity of soul in accordance with virtue'; II.1 'moral virtue comes about as a result of habit'; II.6 'the mean relative to us' "
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Limits met (labels 5-11, text vi <=50 / en <=66). vi/en equivalent. Optional: 'not too little, not overdoing it' is non-parallel, 'not too little, not too much' reads smoother, but acceptable.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Warm, no verdict or prediction; en matches vi.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written paraphrase of NE I (purpose) and II (habit, the mean); no text of any translation reproduced.",
+          "evidence": "nilaza-translation: original wording; NE I.7, II.1, II.6 (Perseus/Wikisource)"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Purpose, the mean relative to the person, then one repeated habit is a faithful NE I-II sequence and no longer overlaps Rowan. en 'not overdoing it' matches vi 'không quá tay'.",
+          "evidence": "NE I.7; II.1; II.6"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "aristotle.voiceSample",
+      "contentSha256": "df889e1e62633de6cf07112910401418da97f98df6edb12c5c3fc0825dd28085",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Asks a purpose question in the Aristotelian vein without judging; en matches vi. Not a quotation and not presented as one.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "en is faithful; 'be good at this for' is slightly clunky but readable and matches 'để làm gì'.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "A warm question, no judgement of the user; en matches vi.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written sample, auto-labelled as such; not presented as Aristotle's words.",
+          "evidence": "none; nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "A purposive question in Nilaza's own words, not a recognisable Aristotle quotation, and it sounds like a telos question rather than coaching. en matches vi.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "aristotle.source",
+      "contentSha256": "961100b09316ee1a3596a8817767db975802c5106f9539f77ba66d2d12358067",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Title, Books I and II and the three themes are accurate (I: the human good/eudaimonia; II: moral virtue by habituation and the mean). 'Lectures' is acceptable shorthand for a treatise generally taken to derive from his school lecture material, and the lead honestly says it is AI interpretation, not quotation.",
+          "evidence": "NE Book I (function argument I.7), Book II (II.1 habituation, II.6 mean); Perseus/Wikisource Ross and Peters translations"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en note says 'the right middle' while the step label for the same idea is 'Just enough' (vi uses 'điểm vừa đủ' in both); unify the English term. Also 'lectures' here vs 'books' in the info line (same in frozen vi, see batchNotes).",
+          "evidence": "vi note 'điểm vừa đủ' = step label 'Điểm vừa đủ'"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "States plainly that chat is AI interpretation, not a quote; no safety issue.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Pointer Books I and II is accurate (I: the human good; II: habit and the mean) and the lead says the chat is AI interpretation, not quotation. Frozen title 'Nicomachus' is non-standard and 'bài giảng' vs 'sách' in info line differ slightly (see batchNotes).",
+          "evidence": "Nicomachean Ethics Bk I (good/eudaimonia), Bk II (ethos, mean); public-domain: Greek original, no translation reproduced"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Books I-II map correctly to purpose, habituation and the mean, and the sourceLead says AI interpretation, not quotation. 'Nicomachus' title is a FROZEN-FLAW (batchNotes).",
+          "evidence": "NE I-II"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Books I and II match the three themes in order (I: purpose/eudaimonia; II.1: virtue by habit; II.6: the mean). 'Lectures' is acceptable: the Ethics is generally taken to be lecture-style material, not a published work.",
+          "evidence": "MIT Classics NE I and II (fetched, as above); English Wikipedia 'Nicomachean Ethics', fetched: 'something like lecture notes meant for the lecturer or for consultation by students'; named for Nicomachus, usually taken as his son (editor or dedicatee), possibly his father."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Limits met (sourceLead 130/132, note 75/80). 'finding just enough' now matches step label 'Just enough'; en and vi say the same.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Frames chat output as AI interpretation; nothing predictive.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Names work and books (I and II); 'AI's interpretation, not a quotation' is stated honestly. 'Lectures' is acceptable shorthand for a treatise taken to derive from school lecture material.",
+          "evidence": "public-domain: Aristotle (d. 322 BCE); no translation quoted"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Books I-II map to purpose, habituation and the mean, and the lead says interpretation, not quotation; en 'finding just enough' now matches the step label. 'Lectures' is acceptable shorthand for the school-lecture origin of the treatise.",
+          "evidence": "NE I-II"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "aristotle.info",
+      "contentSha256": "83a12adf9c1f8ac4294ff2502328747cca524a239c2156e49e03efc6535a3772",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Clear that this is an AI guide, not the real Aristotle, and that nobody endorses it; portrait line is true (no portrait from his lifetime survives). 'No organization or family line of his sponsors it' is awkward but harmless; the shared limits line covers misquotation.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en 'family line' is a calque of 'dòng họ' and reads oddly for Aristotle; use 'family'. Meaning otherwise matches the frozen vi.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Says clearly this is an AI guide, not the real person; the 'AI may be wrong' clause is carried by the shared limits line. See FROZEN-FLAW in batchNotes.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "The art line says the portrait is 'theo tưởng tượng của Nilaza' (en: 'from Nilaza's imagination'), a provenance claim the app cannot prove; the minimum safe claim is 'illustration, not a photo'. The ai line has no endorsement problem ('dòng họ' is odd for Aristotle but harmless); vi is FROZEN so flaw is logged in batchNotes.",
+          "evidence": "cover-art provenance unverified; rights basis of artwork: unknown"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Clear AI-guide, not-the-real-person and illustration lines, no impersonation. 'Dòng họ' and the missing 'AI may misquote' clause are FROZEN-FLAWs (batchNotes).",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Disclosure is accurate; en is deliberately more neutral than vi on the portrait and 'no one knows for sure' is true (surviving busts are later copies). No claim about his life is made.",
+          "evidence": "none (disclosure line)"
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Limits met (ai 158/161, art 103/82). en is natural, 'family'/'endorses' fine. Known asymmetry: frozen vi art line claims 'theo tưởng tượng của Nilaza' while en is neutral; Owner decision already noted by writer.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Clear AI/not-the-real-person disclosure; en art line is neutral and safe.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "en is now neutral ('The portrait is an illustration') and makes no claim about who made it or how; endorsement disclaimer is accurate. The frozen vi claims more (see batchNotes).",
+          "evidence": "none (no source claim); art provenance unverified so en is correctly minimal"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Clearly an AI guide, not the real Aristotle, no impersonation. en art line is deliberately more neutral than frozen vi ('theo tưởng tượng của Nilaza'); see batchNotes FROZEN-FLAW.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "aristotle.alsoFits+needTags",
+      "contentSha256": "aecc0863cd7f8774f35f794e2529332ea0493021790b75a65f029525400f1c25",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Tags work/decision/self fit a guide about purpose, deliberation and character; nothing in philosophy terms to object to.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "No user-facing copy in this item (ids, tags and internal reasons only).",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Routing metadata only; nothing user-facing that raises a safety question.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Routing metadata only; no source or rights content.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "work, decision and self fit purpose-and-habit; Zoe and Rowan are the right neighbours and Rowan lists Aristotle back. 'self' is inferred and still needs Owner approval.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "laozi.promise",
+      "contentSha256": "0f1966b4338d7fd8f3768b3e87bef5285d3df6530fe9e41db727330dfa06eef6",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Gồng/nới tay là cách nói đời thường, không gán chữ nào cho Lão Tử; promiseNote chặn đúng cách hiểu sai 'buông = bỏ mặc'. Vi và en cùng nghĩa.",
+          "evidence": "Đạo Đức Kinh ch.9 (持而盈之，不如其已), ch.64 (為者敗之) - Wang Bi 81 chương; không trích chữ nên không cần đối chiếu từng câu."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi natural and warm ('gồng', 'nới tay' consistent through the guide); en equivalent. promiseNote en 'duties' is a touch stiffer than 'việc của bạn' but acceptable.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "promiseNote ('loosening your grip, not walking away from people or duties') is exactly the guard needed against buông drifting to resignation. Warm, small, doable.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original wording; no quotation. promiseNote makes no endorsement or authorship claim.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Gripping and loosening is a faithful, non-mystical reading of ease-off and is clearly the 'letting go' guide; promiseNote correctly blocks the 'abandon duties' misreading. en matches vi.",
+          "evidence": "Daodejing ch.9, 24, 48"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "laozi.tryAsking",
+      "contentSha256": "fe8fbb4f6a4de3880b7d69ff44ccf9870deaa1d989eb83715ee0db8ab00ca967",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Ba câu hỏi là lời người dùng, không đặt lời vào miệng Lão Tử; câu 2 mời hỏi đúng chỗ dễ hiểu sai về buông/vô vi. Nhỏ: vi 'việc vẫn không xong' en 'it still isn't working' lệch nhẹ (xong vs hiệu quả), để reviewer ngôn ngữ cân nhắc.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Line 1: vi says the work still isn't done ('việc vẫn không xong'), en says 'it still isn't working', a small meaning shift.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chip 2 faces the giving-up misreading head-on; chip 3 ('kiệt sức') is the only one near distress and is safe as a chip, with the app safety layer and the shared 115 line behind it. No prediction or verdict.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written user questions.",
+          "evidence": "none; nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Q2 invites the classic misreading (letting go vs giving up) and Q3 (control, exhausted) separates from Noa (tired body). Q3's 'kiệt sức' brushes Noa's territory, so the line between them is the control theme.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Nilaza-written questions, no quotation; en matches vi. The 'letting go vs giving up' question fits the wu-wei trap the guide is built to avoid.",
+          "evidence": "none (no source claim)"
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Lengths vi 30-39 / en 43-53, all within limits; first-person, no verdict or prediction. 'Buông bớt' = 'letting go' is close enough and keeps the anti-giving-up question.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chip 3 («kiệt sức») is a plain-language exhaustion cue, not a crisis statement; chip 2 pre-empts the 'letting go = giving up' misreading. Runtime layer must not answer exhaustion/despair with 'buông'.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "User-side sample questions; no source text or attribution.",
+          "evidence": "nilaza-translation: original wording"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Q1 (pushing, work not done) and Q2 (letting go vs giving up) are the right Laozi questions and Q3 stays on control rather than Noa's tired body. en matches vi.",
+          "evidence": "Daodejing ch.9, 29, 64"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "laozi.steps",
+      "contentSha256": "d63971afac8f9b43e48a9b849c3b1622f86d9679c2ffc1bd67078071b897e2b7",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "'Phần nào đáng giữ chặt, phần nào nới tay' không trái vô vi (không phải 'đừng làm gì') và không biến thành buông trách nhiệm. Không chữ nào bị gán là lời của sách.",
+          "evidence": "Gần với ch.9, ch.24 (企者不立), ch.76 (柔弱/堅強) ở mức ý, không trích."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Step 1 vi 'Chỉ ra chỗ bạn đang gồng' sounds like the guide pointing out a fault; step 3 'trong hôm nay' is stilted spoken Vietnamese.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Step 2 explicitly keeps 'what deserves a firm hold', so loosening is selective, not surrender; step 3 is one small action. 'người nào' in step 1 only names where the user grips, no verdict on that person.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original instructional wording; the grip/loosen imagery is not lifted from any translation of the Daodejing.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "REVISE",
+          "note": "Step 2 ('which part to hold firm, which to loosen') is structurally the same split as Marcus's 'in your hands / not', so users can't tell the two guides apart. Step 3 also mirrors Noa's tiny-thing step, so step 2 must carry the Laozi difference (enough, stop pushing: ch.9, ch.44).",
+          "evidence": "Daodejing ch.9 (持而盈之不如其已), ch.44 (知足不辱)"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Step 1 'gripping' echoes ch.64 (為者敗之，執者失之), step 2 'enough' echoes ch.44 (知足不辱) and ch.9; 'what still needs a firm hold' is Nilaza's own safeguard, not attributed to the book. en matches vi.",
+          "evidence": "Chinese Wikisource 道德經 (Wang Bi text), fetched: ch.9 持而盈之，不如其已…功遂身退; ch.44 知足不辱，知止不殆; ch.64 為者敗之，執者失之 and 千里之行，始於足下."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Limits met (text vi <=59 / en <=64, labels <=10). vi/en equivalent, 'gripping' for 'gồng' works on a phone; the 'đủ / what still needs a firm hold' balance keeps letting go from reading as abandoning.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'Still needs a firm hold' keeps letting go from becoming abandoning people or duties; no prediction, no advice.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original Nilaza steps; ideas (ch.9 stop when full, ch.44 knowing enough) are not quoted from any translation.",
+          "evidence": "nilaza-translation; DDJ ch.9, 44 (Wang Bi text, Wikisource)"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Step 2 now rests on 'what is enough' (ch.9, 44) so it no longer repeats Marcus's in-your-hands/not split, and 'a firm hold' keeps the non-abandonment guard. Optional nit: en 'needs a firm hold' is slightly stronger than vi 'đáng giữ chắc'; 'still deserves a firm hold' (about 67 chars) is closer.",
+          "evidence": "Daodejing ch.9 持而盈之不如其已; ch.44 知足不辱"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "laozi.voiceSample",
+      "contentSha256": "5b5152bf5dd89e3bf9c04c7ef94e6da2854b84251221f2dfbe9b3d8d7efcf921",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Hình ảnh bàn tay nắm chặt là của Nilaza, được gắn nhãn 'Câu mẫu do Nilaza viết', không giả làm lời Đạo Đức Kinh. Ấm, không phán xét, không dự đoán.",
+          "evidence": "none (không phải trích dẫn)"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "A semicolon is unnatural in a spoken line (approved samples use full stops); 'khó cầm thêm gì' lacks 'được'; 'Ta thử' is also the opener of three other new samples, so vary it.",
+          "evidence": "compare approved Ines/Noa/Rowan samples (no semicolons)"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'The rest is still yours' keeps agency and responsibility with the user; gentle, not fatalistic.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Clenched-hand image is Nilaza's own and is labelled as Nilaza-written; not a known translation line.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Clenched-hand image is Nilaza's own, soft and non-prescriptive, and 'the rest is still yours' keeps responsibility. It uses none of Laozi's own images (water, hub), which is acceptable but plain.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Nilaza image of a clenched hand, not a quote and not mis-set in Laozi's mouth; 'the rest is still yours' keeps loosening from becoming abandonment. en matches vi.",
+          "evidence": "none (Nilaza-written, labelled as such)"
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "96/107 chars, opener 'Bàn tay' distinct from other guides, no semicolon. Slight strength shift ('khó cầm thêm' = hard to hold more vs 'can't hold') but idiomatic and acceptable.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Gentle and agentive ('the rest is still yours'); no fatalism.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written clenched-hand image, not presented as Laozi's words and not drawn from a translation.",
+          "evidence": "nilaza-translation: original wording"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Clenched-hand image is Nilaza's own, soft, not a quotation, and keeps responsibility ('the rest is still yours'). It faintly echoes Marcus's 'trong tay bạn' (hand plus 'yours'), acceptable but see batchNotes.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "laozi.source",
+      "contentSha256": "5fefbd348ccc153ad2f88266d855918a93f1d9c2612ef7a3324a2b148f37cd2a",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Đã đối chiếu số chương theo bản Vương Bật 81 chương: 8 (上善若水), 9 (持而盈之不如其已，功遂身退), 11 (當其無，有車之用 - bầu xe, bình, nhà), 44 (知足不辱), 64 (千里之行始於足下) đều có và đúng ý. 'Cái trống' / 'emptiness' đúng cho 無 của ch.11; sourceLead nói 'truyền thống gắn với tên Lão Tử' là trung lập.",
+          "evidence": "Wang Bi text 王弼本 ch.8, 9, 11, 44, 64 (Wikisource); Legge 1891; Nguyễn Hiến Lê (Lão Tử Đạo Đức Kinh). Ghi chú: bản Mã Vương Đôi/Quách Điếm sắp xếp khác, số '81 chương' là cách đánh số truyền thống, đã được nêu."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi 'cái trống' in the note reads as 'the drum' on a phone (ch.11 is about the empty space); 'cuốn sách truyền thống gắn với tên' is stiff.",
+          "evidence": "Daodejing ch.11 (empty space makes the vessel useful)"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chapters cited (water, stop when full, emptiness, knowing enough, first step) carry no fatalism. No quote claimed.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Chapter pointers 8, 9, 44, 64 check out (Wang Bi 81-chapter numbering) and ch.11 is the hub/emptiness passage, but vi 'cái trống' reads as 'the drum' to Vietnamese readers, so the pointer is misleading; en 'emptiness' is right. Authorship wording ('truyền thống gắn với tên Lão Tử') is honest.",
+          "evidence": "Daodejing, Wang Bi text: ch.8 上善若水; ch.9 持而盈之不如其已; ch.11 當其無有車之用; ch.44 知足不辱; ch.64 千里之行始於足下. public-domain: ancient Chinese original; no translation reproduced"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "REVISE",
+          "note": "Chapter pointers match the Wang Bi 81-chapter text, but vi 'cái trống' will be read as 'the drum'; ch.11 is about the empty space in hub, vessel and room. en 'emptiness' is right.",
+          "evidence": "Daodejing ch.11 (當其無，有車之用), ch.8, 9, 44, 64 (Wang Bi)"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "All five pointers verified on the 81-chapter Wang Bi division: ch.8 water, ch.9 stop when full, ch.11 empty space (當其無，有車之用 for wheel, vessel, room), ch.44 knowing enough, ch.64 first step. 'Empty space' / 'khoảng trống' is the right reading of 無 in ch.11 (hub hole, hollow of vessel, room); 'a book long linked with the name Laozi' is a fair statement of the authorship debate.",
+          "evidence": "Chinese Wikisource 道德經 (Wang Bi), fetched: 八章 上善若水; 九章 持而盈之…功遂身退，天之道; 十一章 三十輻共一轂，當其無，有車之用…; 四十四章 知足不辱，知止不殆; 六十四章 千里之行，始於足下. Mawangdui/Guodian divide and order the text differently, but '81 chapters' is the conventional count and is flagged as such."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Semicolon after '81 chương' / '81 chapters' in both languages (round-1 leftover); replace with a period. Everything else fits and is equivalent.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Source pointers only, no promise or forecast.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Chapter pointers 8, 9, 11, 44, 64 check against the Wang Bi 81-chapter text; ch.11 is now 'khoảng trống / empty space' as a pointer to the wheel-vessel-room image, with no translation text. Authorship is hedged ('long linked with the name').",
+          "evidence": "public-domain: Daodejing, Wang Bi text on Wikisource; ch.8 上善若水, 9 持而盈之, 11 當其無，有車之用, 44 知足不辱, 64 千里之行，始於足下"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Chapters 8, 9, 11, 44, 64 match the Wang Bi 81-chapter text (water, stop when full, empty space in hub or vessel, knowing enough, first step); 'khoảng trống' fixes the 'cái trống = drum' misreading. Lead says book 'long linked with' Laozi, not authored by him.",
+          "evidence": "Daodejing ch.8, 9, 11, 44, 64 (Wang Bi)"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "laozi.info",
+      "contentSha256": "a57d9f14de19a593808a613df67fd6449ef70fd505d65ff7949bc5f8f496437f",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "'Tác giả và niên đại còn tranh luận' đúng hiện trạng nghiên cứu; không khẳng định ai viết. Nhỏ: 'không phải Lão Tử thật' ngầm cho rằng có một người thật (Sử ký chép mơ hồ); chấp nhận được vì ngay sau đó đã nói tranh luận.",
+          "evidence": "Sử ký, Lão Tử Hàn Phi liệt truyện (ba nhân vật khả dĩ); Quách Điếm (~300 TCN), Mã Vương Đôi."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en uses UK 'organisation' while the repo drafts for Aristotle/Dhammapada and the shared lines use US spelling ('mom', 'organization'); en art 'from imagination' is also slightly clipped.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Honest about AI, no endorsement, authorship debated, 'check the book' clause present.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Art line claims the illustration was 'do Nilaza tạo theo tưởng tượng' (en: 'made by Nilaza from imagination'), more than the provable minimum. The ai line is good: no endorsement, authorship and dating flagged as debated, check-the-book clause present.",
+          "evidence": "cover-art provenance unverified; rights basis of artwork: unknown"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Says AI guide, not the real Laozi, authorship debated, check the book, and the portrait is imagined: all fidelity requirements met. vi 'bảo trợ' (sponsors) vs en 'endorses' is a slight shift (see batchNotes).",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Authorship and dating are genuinely debated and the line says so; it does not call Laozi 'the author'. en matches vi.",
+          "evidence": "none (disclosure line); consistent with the Daodejing authorship consensus (composite, Warring States onward)."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Limits met (ai 257/269, art 66/64). vi/en equivalent; no comma splices. Minor batch point: here en says 'AI can misread', other guides say 'The AI can', see batchNotes.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Honest AI/authorship disclosure, no claims about outcomes.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Authorship/dating flagged as debated; 'not the real Laozi' and no endorsement; art line is limited to 'illustration, not a photo or a real likeness' with no claim on who drew it.",
+          "evidence": "none (no quotation); art provenance not asserted"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "AI guide, not the real Laozi, authorship and dating debated, check the book, portrait an illustration: all fidelity requirements met, no impersonation.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "laozi.alsoFits+needTags",
+      "contentSha256": "fe90b607b0d7012f22b386f0d4f450121ebfa314561c9329562dc119ae7c5aea",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Thẻ tired (board) và calm (inferred) hợp với nội dung; nước, biết đủ, nới tay đều đi theo hướng hạ nhịp. Gợi ý Marcus ('tách điều trong tay') và nhóm calm không mâu thuẫn với Đạo Đức Kinh.",
+          "evidence": "ch.8, 44, 76 ở mức ý."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "No user-facing copy in this item.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Routing only; Noa/Marcus suggestions are gentle companions for a tired user.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Routing metadata only.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "tired and calm fit; Noa and Marcus are sensible neighbours and Noa already lists Laozi back. Marcus does not list Laozi back (asymmetric, optional).",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "confucius.promise",
+      "contentSha256": "5db569f21c54a11d8c2a9ad5839a83381b5940ac06f38a9cb03024f7bd573450",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "'Vai của bạn và của người kia' và 'lời thật mà vẫn tôn trọng' khớp tinh thần 君君臣臣父父子子 (nghĩa vụ hai chiều) và 事父母幾諫; không thêm đạo lý mà sách không có, và không ép 'hiếu = nghe hết'. promiseNote tránh phán xử việc nhà.",
+          "evidence": "Luận Ngữ 12.11 (顏淵), 4.18 (里仁)."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en 'Looks with you at...' is an awkward subject-less verb and drops the 'Cùng bạn' togetherness used in the board classics ('Together we ...'). vi is fine.",
+          "evidence": "compare aristotle/marcus/dhammapada board promises"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "'Role' language plus 'không phán ai đúng ai sai trong chuyện nhà bạn' has no explicit guard that the user's own safety outranks harmony, so in a possibly abusive home it could be read as 'stay respectful and endure'. Add one short safety clause to promiseNote (the shared 115 line sits only on the info sheet, not on this page). Non-blocking, but recommended.",
+          "evidence": "Analects 4.18 (gentle remonstrance) and 12.11 (roles run both ways) are read two-sidedly in the brief; the app copy itself has no anti-endurance line."
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original wording; promiseNote makes no authority claim.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Roles plus a true-and-respectful word is a faithful 'role / reciprocity / li' frame and differs from Ines (own need and boundary in a love relationship). promiseNote keeps it from judging absent family members.",
+          "evidence": "Analects 12.11, 15.24 (reciprocity), 4.18"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "'Roles' (vai) and respectful honesty fit the Analects; the safety clause correctly overrides keeping the peace so filial/role language is not read as 'endure'. en says the same as vi.",
+          "evidence": "Analects 12.11 (Wikisource 論語/顏淵第十二, fetched) and 4.18 (論語/里仁第四, fetched); no quotation made."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "promise 115/109 within 130/150; promiseNote vi 114 within the 130 allowance (en 100). Safety-first sentence is clear and equivalent; 'won't judge who is right' is acceptable for 'không phán ai đúng ai sai'. Batch note: 'Helps you' vs Marcus 'Together we'.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Round-1 concern is genuinely addressed: promiseNote puts safety before keeping the peace in the page itself, and vi/en say the same. Optional hardening: 'không phán ai đúng ai sai' can read as false balance for someone describing abuse; a short 'nếu đang gặp nguy hiểm, gọi 115' here would match the 115-only rule, but the shared emergency line in the sheet already covers it.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "No source claim or quotation; safety-before-peace wording is original.",
+          "evidence": "nilaza-translation: original wording"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Roles plus one true and respectful word fits role-reciprocity thinking and is clearly not Ines (own need and boundary). promiseNote now puts safety before keeping the peace, which blocks the 'endure it' misreading of filial piety.",
+          "evidence": "Analects 12.11, 15.24 (恕)"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "confucius.tryAsking",
+      "contentSha256": "65611cc8101bec868e362c5d4fde6e8466d018cf93c5aa160bafd16c9f800720",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Ba câu là lời người dùng, đúng chủ đề vai vế, nói thật với cha mẹ, từ chối người thân. Không cầu phán quyết hay dự đoán.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en line 1 is 58 chars (limit 55). Others fine.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "All three chips put the user's own voice and limits first ('nói thật', 'gánh quá nhiều', 'từ chối'), which counters pressure to obey; no verdict on parents or relatives requested.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written user questions.",
+          "evidence": "none; nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "All three are family or role questions (gentle remonstrance, eldest child's burden, refusing kin), which are Confucian territory and distinct from Ines. None of them touches the 'love' chip, so a user arriving from that chip finds no romantic example (see alsoFits item).",
+          "evidence": "Analects 4.18"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Nilaza-written sample questions. en 1 keeps only the fear ('afraid to hurt') and drops vi's 'muốn nói thật' (wanting to be honest); acceptable at the length cap, but the Owner could prefer 'I want to be honest with my parents but fear hurting them.'",
+          "evidence": "Friend question is supported by Analects 12.23 (advise a friend honestly, stop if not heeded) from memory, not fetched; family questions by 4.18 (fetched)."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Lengths vi 41-52 / en 43-59 within limits, equivalent, non-family chip 3 works. Optional: en 1 'hurt my parents' is stronger than 'làm họ buồn'; 'I want to be honest with my parents but fear upsetting them.' (60 chars) is closer.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chip 3 (close friend) now gives the Love chip a non-family entry; none asks for a verdict. No chip encourages enduring or obeying.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "User-side sample questions; no attribution or quotation.",
+          "evidence": "nilaza-translation: original wording"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Chip 3 (close friend) fixes the family-only set: friendship is one of Confucius's own relationships and gives the Love chip a non-family case. There is still no romantic-partner question, which is acceptable because Ines owns that.",
+          "evidence": "Analects 4.18; 12.23 (advising a friend)"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "confucius.steps",
+      "contentSha256": "febf877acec755a6db9167dde4dcdfcc5fbfba17b2111cd27677d2aacdc5c59f",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "'Điều gì công bằng cho cả hai' là cách nói hiện đại cho nghĩa vụ hai chiều của 12.11 (không phải bình đẳng theo Luận Ngữ); chấp nhận được vì đây là phương pháp của Nilaza chứ không gán cho Khổng Tử, nhưng nếu muốn sát hơn có thể đổi thành 'điều mỗi bên có thể mong ở nhau'. 'Đừng nuốt vào cho êm chuyện' không trái 幾諫: sách dạy can nhẹ, không dạy im.",
+          "evidence": "Luận Ngữ 12.11, 4.18, 1.12 (知和而和，不以禮節之，亦不可行也)."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Step 2 en is 77 chars (limit 70) and vi 'đừng nuốt vào' is a bit commanding for Nilaza's calm register; step 3 'lễ độ' implies deference to elders and differs from 'tôn trọng' used everywhere else.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'Đừng nuốt vào cho êm chuyện' and 'fair to both' push against silent endurance; one small gesture to try, no instruction to obey.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original steps, not a quotation; they read as Nilaza's method, not as Confucius's sayings.",
+          "evidence": "nilaza-original; themes from Analects 12 and 15"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Roles, what is true, one line fits two-way role obligations and gentle remonstrance without telling the user to submit or stay silent. Step 3 'one sentence' echoes Ines, but the role and fairness step before it keeps the methods apart.",
+          "evidence": "Analects 12.11, 13.23, 4.18"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "'Roles' = 12.11 (君君臣臣父父子子) and the Duke's reply that failed roles on one side undo the whole; 'what is fair to both' is a Nilaza reading of reciprocity (恕), not a Confucian term, and nothing tells the user to swallow things.",
+          "evidence": "Wikisource 論語/顏淵第十二 (12.11): 公曰：善哉！信如君不君，臣不臣，父不父，子不子，雖有粟，吾得而食諸. 論語/里仁第四 (4.18): 事父母幾諫；見志不從，又敬而不違，勞而不怨."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Limits met (text vi <=65 / en <=64, labels <=11). vi/en equivalent; 'what feels fair to both' softens 'công bằng' slightly but is natural and appropriate. No comma splices.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Step 2 explicitly rejects swallowing things 'to keep the peace', which fixes the endure reading; 'điều gì công bằng cho cả hai' / 'what feels fair to both' is acceptable here because the safety note on the same page overrides it, but the runtime must not apply 'roles' or 'fair to both' to a user describing violence, abuse or fear.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original steps; 'what feels fair to both' is framed as Nilaza's reading, not a claim that Confucius taught it.",
+          "evidence": "nilaza-translation: original wording; Analects 12.11, 15.24 (Wikisource) as background only"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Roles and fairness, name what is true, one respectful sentence or small gesture matches two-way role duties and gentle remonstrance without telling the user to submit. Step 3 still resembles Ines's 'one sentence', but step 1 and the 'gesture' option keep it Confucian.",
+          "evidence": "Analects 12.11, 13.23, 4.18"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "confucius.voiceSample",
+      "contentSha256": "a03ff936803773e421dc9290332f38f03ae69c76f7b255d45719f4d17c986d40",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "'Giữ hòa khí không có nghĩa là im lặng' khớp 1.12 (hòa mà không có lễ tiết thì cũng không đi được) và 和而不同 (13.23). Lời của Nilaza, không đặt vào miệng Khổng Tử.",
+          "evidence": "Luận Ngữ 1.12 (學而), 13.23 (子路)."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Warm, natural vi ('hòa khí', 'nhé?'), en equivalent, no exclamation marks.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'Giữ hòa khí không có nghĩa là bạn phải im lặng' is the strongest anti-endurance line in the batch; keep as is.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written sample in persona voice, auto-labelled; not attributed to the Analects.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Fits 和而不同 and 1.12 (harmony is not silence) and is Nilaza's own sentence, not a fake quote. It carries no distinctly Confucian marker beyond 'respect'.",
+          "evidence": "Analects 1.12, 13.23"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "'Keeping the peace doesn't mean staying silent' is faithful: 1.12 says harmony not regulated by ritual 'also cannot work', 13.23 says 和而不同, and 4.18 recommends gentle remonstrance. en matches vi.",
+          "evidence": "Wikisource 論語/學而第一 (1.12): 知和而和，不以禮節之，亦不可行也; 論語/子路第十三 (13.23): 君子和而不同，小人同而不和."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "'Shall we' is stiff/British for a US phone voice; use a warmer US form. Otherwise equivalent, 109/105 chars, distinct opener 'Giữ hòa khí'.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'Giữ hòa khí không có nghĩa là bạn phải im lặng' directly counters the endure reading; invites rather than directs.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written, not a quotation of Confucius; no translation text.",
+          "evidence": "nilaza-translation: original wording"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "'Keeping the peace is not silence' is consistent with harmony-under-ritual (1.12) and harmony-without-sameness (13.23), and it matches the safety framing. It is the most generic sample of the classics (could be Ines with 'hòa khí' swapped in), but the harmony theme still marks it.",
+          "evidence": "Analects 1.12; 13.23"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "confucius.source",
+      "contentSha256": "73becc3c1e7e6074b1937ca8cf3021425ee5bb35b6b58d1d6b3af4b61f78c6ff",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "REVISE",
+          "note": "Số thiên và chủ đề đúng: 1 học nhi (lễ dụng hòa vi quý), 4 lý nhân (cơ gián), 12 nhan uyên (quân quân thần thần; kỷ sở bất dục), 13 tử lộ (hòa nhi bất đồng, chính danh), 15 vệ linh công (thứ). Nhưng bản tiếng Việt thông dụng gọi các phần của Luận Ngữ là 'thiên', không phải 'quyển' (và vi của Tôn Tử đã dùng 'Thiên'), nên người đối chiếu Nguyễn Hiến Lê, Đoàn Trung Còn sẽ không thấy 'Quyển 12'.",
+          "evidence": "Luận Ngữ 學而1, 里仁4, 顏淵12, 子路13, 衛靈公15; Legge 1893 'Book XII'; Việt: thiên Nhan Uyên, Tử Lộ, Vệ Linh Công. Số tiết lệch giữa bản (15.23 vs 15.24), nên không in số tiết là đúng."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en lead is ungrammatical ('is AI's interpretation'); vi uses 'Quyển' for Luận Ngữ where Vietnamese editions say 'Thiên' (and Sun Tzu already uses 'Thiên'); 'can cha mẹ' will confuse lay readers; en 'remonstrance' is archaic.",
+          "evidence": "Luận Ngữ is divided into 20 'thiên' in Vietnamese editions"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chosen passages (gentle remonstrance, reciprocity, harmony without sameness) avoid the obey-the-elder strands; the note is a source pointer, not advice to endure.",
+          "evidence": "Books 1, 4, 12, 13, 15 as stated by the writer; not re-verified (outside safety scope)."
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Book pointers are right for the stated themes (1 學而, 4 里仁 gentle remonstrance, 12 顏淵 roles/reciprocity, 13 子路 和而不同, 15 衞靈公 reciprocity) and no chapter numbers are printed, which avoids edition mismatch. Authorship wording ('học trò và người đời sau ghi lại') is honest.",
+          "evidence": "Analects 1.12, 4.18, 12.2 and 12.11, 13.23, 15.24 (numbering varies by edition); public-domain: ancient original, no translation reproduced"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "REVISE",
+          "note": "Vietnamese editions of Luận Ngữ divide it into 'thiên', not 'quyển', so a reader will find 'Quyển' odd; the thematic pointers (1, 4, 12, 13, 15) check out. en 'Books' is the standard English term.",
+          "evidence": "Analects 1.12, 4.18, 12.11, 13.23, 15.24"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Book pointers 1, 4, 12, 13, 15 all verified for their stated themes: roles (12.11), gentle remonstrance (4.18), reciprocity (12.2 and 15.23, 己所不欲，勿施於人), harmony without sameness (13.23), harmony needing limits (1.12). 'Recorded by disciples and later compilers' is the standard view; only book numbers are printed, which is the right call because chapter numbers differ by edition.",
+          "evidence": "Chinese Wikisource 論語, all five books fetched: 學而第一 1.12; 里仁第四 4.18; 顏淵第十二 12.2 (仲弓問仁) and 12.11; 子路第十三 13.23 and 13.3 (正名); 衞靈公第十五 15.23 (Zigong asks for one word to live by; page truncated at the question, the 其恕乎 answer is standard from memory). Caution kept out of the app: 4.18 ends 勞而不怨 ('toil "
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "sourceLead en says 'What the guide says in chat' where the other guides (identical vi) say 'What you read in chat'; unify. In note, 'reciprocity' is abstract and does not match plain vi 'đặt mình vào người khác'; use the plain phrasing (119/130).",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'Khuyên cha mẹ nhẹ nhàng / speaking up gently' is a faithful, non-obedience framing; no text that says to endure.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Uses 'Thiên' (vi) and 'Books' (en) as asked; Book pointers 1 (學而), 4 (里仁), 12 (顏淵), 13 (子路), 15 (衞靈公) match the passages in the writer notes, and no chapter number is printed. Authorship is stated as disciples and later compilers.",
+          "evidence": "public-domain: Lunyu, Chinese Wikisource; 1 禮之用和為貴, 4 事父母幾諫, 12 君君臣臣, 13 和而不同, 15 恕"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Thiên 1, 4, 12, 13, 15 match 禮之用和為貴, 幾諫, 君君臣臣 and 仁, 和而不同, and 恕 respectively; recorded by disciples and later compilers is the standard view. 'Đặt mình vào người khác' is an acceptable gloss of 恕.",
+          "evidence": "Analects 1.12, 4.18, 12.11, 13.23, 15.24"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "confucius.info",
+      "contentSha256": "d37ebc0ad6afd72c119053039f2f9770f58bb664439a530afceb3c9adc08829f",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "'Do học trò và người đời sau ghi lại, không phải sách ông tự viết' là quan điểm chuẩn. 'Dòng họ' ở đây hợp lý (hậu duệ họ Khổng là có thật), khác với trường hợp Aristotle.",
+          "evidence": "Luận Ngữ được biên soạn bởi môn đệ và môn đệ của môn đệ (thế kỷ 5-3 TCN), chuẩn học thuật."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi has a comma splice ('Đây không phải Khổng Tử thật, không tổ chức...'); en uses UK 'organisation' and drops 'or misremember' from vi 'hiểu hoặc nhớ sai' (298 chars, near the 300 cap).",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Clear AI/not-the-real-person wording with 'check the Analects'. Minor: en says 'endorses' where vi says 'bảo trợ' (language reviewer).",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Art line says 'theo tưởng tượng của Nilaza' (en: 'from Nilaza's imagination'), a provenance claim the app cannot prove. The ai line is fine (no endorsement; 'dòng họ' is apt since the Kong lineage exists; not a book he wrote; check-the-text clause).",
+          "evidence": "cover-art provenance unverified; rights basis of artwork: unknown"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Says AI guide, not the real Confucius, recorded by students and later compilers, check the Analects. 'Dòng họ' is apt for Confucius (the Kong family line), unlike for Aristotle.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Accurate: the Analects is a record of sayings compiled by disciples and later generations, not a book Confucius wrote. en matches vi.",
+          "evidence": "Standard scholarly view of the Analects' composition; no passage claimed."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "ai 286/298, art 77/69, within limits. vi/en equivalent ('misread or misremember' carries 'hiểu hoặc nhớ sai'); no splices, hòa/hoạ spelling consistent with repo.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Clear disclosure; no endorsement claim.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Authorship is honest ('not a book he wrote'); endorsement disclaimer is clear; art line is the minimal 'illustration, not a photo or official likeness'.",
+          "evidence": "none (no quotation); art provenance not asserted"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Says AI guide, not the real Confucius, not a book he wrote, check the Analects, portrait an illustration; no impersonation. en matches vi.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "confucius.alsoFits+needTags",
+      "contentSha256": "f435e642b054f3c6ee35c0bd3236e18d80df4b1bb50ffa6fc95ac119bcbf1a01",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Thẻ family hợp với nội dung Luận Ngữ (vai vế, hiếu, can cha mẹ); love (board) hợp ở nghĩa quan hệ chứ không phải tình yêu đôi lứa, ổn vì card đã được duyệt. Cặp gợi ý (love-oracle, mystic) là chọn theo nhu cầu chứ không theo hệ phái, nằm ngoài phạm vi mình.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "No user-facing copy in this item.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Routing only. If the 'love-oracle' and 'mystic' guides lean toward fortune-telling, 'Cũng có thể hợp' beside a family-roles guide should be checked by their own reviews.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Routing metadata only.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "love (board) and family (inferred) are both defensible, and Ines and Runa already point to Confucius. The content is all family and roles, so a user on the Love chip gets no romantic example; consider one partner-and-in-laws question later.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "From the classics side the tags hold: the Analects covers family roles and friendship (a Love-chip user finds relationship guidance, not romantic coaching), so love (board) and family (inferred) are defensible. The suggested guide ids (archetype-the-love-oracle, archetype-the-mystic) are not checkable by me; leave them to the persona reviewer.",
+          "evidence": "Analects themes 1.12, 4.18, 12.11, 12.23 (friend, from memory); no id lookup done."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "No user-facing strings (ids, tags, English decision reasons for the Owner); nothing in language scope to change.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Ines (love-oracle) and Runa (mystic) are reflective guides, not forecasters. The inferred family tag sends family-conflict users here, so the promiseNote safety clause is load-bearing and must stay.",
+          "evidence": "packages/content/data/personas-archetypes.json (Ines: needs/boundaries; Runa: symbols as a mirror)"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Routing metadata only, with no source or rights content.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "love (board) plus family (inferred) are sensible, and Ines and Runa list Confucius back (checked in persona-roster-v4.json), so the 'Cũng có thể hợp' links are reciprocal. Family would be a one-guide chip; see batchNotes.",
+          "evidence": "persona-roster-v4.json alsoFits of Ines and Runa"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "marcus.promise",
+      "contentSha256": "dfb96f3ee1241b0dc458ca646d48441ba632d4330022581ecc73d7410df1f989",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "The control idea is genuinely Stoic and present in Meditations in spirit and in places explicitly (Long 5.5 'qualities which are altogether in thy power'). en matches vi and does not turn it into 'do not care'.",
+          "evidence": "Meditations 5.5 (Long, MIT Classics); Epictetus, Enchiridion 1 for the formal dichotomy"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "en faithful to frozen vi.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Focuses effort where the user has power; does not tell anyone to accept harm. Frozen vi, en equivalent.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Frozen vi, original wording; no quotation. The in-hands/not-in-hands framing is Stoic generally (see marcus.source).",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Frozen text; en says the same. The in-hands/not-in-hands split is Stoic (Epictetus's dichotomy as taken up by Marcus) and keeps it distinct from Laozi once Laozi step 2 changes.",
+          "evidence": "Meditations Book 5 (outside things do not touch the soul; no section cited); Enchiridion 1"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "marcus.tryAsking",
+      "contentSha256": "6f06fd8d92d448870c1bfbd3740adf72ac56c2abda1f06386edad88ff986d5f7",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "All three are reflection starters; 'talked about behind my back' is a fair Marcus theme (others' opinions, 2.1; 11.18) and nothing tells the user to tolerate harm. en matches vi.",
+          "evidence": "Meditations 2.1, 11.18"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en line 3 is 57 chars (limit 55); 'keep discipline' is a calque, 'stay disciplined' is more natural.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chip 3 ('Bị nói sau lưng, mình nên nghĩ sao?') is about the user's own stance, so it does not ask for a verdict on the gossipers. See FROZEN-FLAW on bullying in batchNotes.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written user questions.",
+          "evidence": "none; nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Annoyance, discouragement and gossip are all recorded Marcus themes (Book 2.1, Book 5), and none asks for a verdict on an absent person. en matches vi.",
+          "evidence": "Meditations 2.1, 5.1"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "en matches the frozen vi. Question 3 (talked about behind my back) could be read as 'just absorb it' if the answer is a Stoic shrug, which is a runtime concern for the safety reviewer, not this string.",
+          "evidence": "none (no source claim)"
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi frozen; en 42-48 chars within limit and equivalent ('How should I see it?' for 'mình nên nghĩ sao' is fine). Safety/runtime point on bullying is outside wording.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chip 3 («bị nói sau lưng») could be misread as 'absorb bullying'; the strings are fine but the runtime prompt must treat harassment as never something to simply accept. FROZEN vi unchanged.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "User-side sample questions; no attribution or quotation.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Questions are on-theme (annoyance at what cannot be changed, discipline when discouraged, gossip) and en matches the frozen vi; the interpretive 'how should I see it' keeps it reflective. Runtime must not let Q3 become 'just absorb bullying' (outside this string).",
+          "evidence": "Meditations 2.1; 5.1"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "marcus.steps",
+      "contentSha256": "8e5d40f07998925c53ea46dded8eb5ee8c9526718deb5390f936407d2305cc12",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Step 1 lets the user say what weighs on them ('No need to tough it out'), avoiding the 'Stoic = emotionless' trap; step 2 is the control question, step 3 is active, not passive. Fragment-versus-imperative style in step 2 is only stylistic.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "en keeps the gentle 'no need to tough it out' and the question-fragment step 2 mirrors the frozen vi.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'No need to tough it out' validates feeling; the in-your-hands split ends in one doable act. The dichotomy could minimise real mistreatment, flagged in batchNotes.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original steps; no translation text reproduced.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Name, separate, one thing is a sound Stoic exercise. Steps 1 and 3 resemble Noa and Rowan, so step 2 carries the difference (see FROZEN-FLAW in batchNotes about the dichotomy being Epictetus's).",
+          "evidence": "Meditations 5.1; Enchiridion 1"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "marcus.voiceSample",
+      "contentSha256": "17a9b2a1b492114c559e6b6effc260ca7b0543c716b01ea3449ad0810bdad237",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Validates the feeling first, then redirects to what is in the user's hands; consistent with the Stoic idea of first movements being natural (Seneca, De Ira II) and not a quotation. A strict Stoic would say anger is a judgement, but the warm framing is within Nilaza's mission and not misleading.",
+          "evidence": "Seneca, De Ira II.2-4 (first movements)"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "'Of course you're annoyed' keeps the validating tone of 'Bực là phải thôi'.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'Bực là phải thôi' validates before steering; warm, no toxic positivity.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written sample; not a quotation of Meditations.",
+          "evidence": "none; nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Validating the feeling then looking at what is in your hands fits the Stoic 'first movements' of feeling without cold suppression; it is Nilaza's own phrasing. Marcus himself would judge anger harshly (11.18), but this guide's mission overrides that.",
+          "evidence": "Meditations 11.18"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "marcus.source",
+      "contentSha256": "d868d26c02ec91fd5c5946700bedacd290ea5535ddd372a118d95ef577935dd4",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Both books exist and fit: Book 2 opens with morning preparation (2.1) and Book 5 with rising to the work of a human being (5.1), and Book 5 has explicit 'in thy power' passages. The 'what is in your hands and what isn't' label fits Book 5 well and Book 2 only loosely; see FROZEN-FLAW in batchNotes.",
+          "evidence": "Meditations 2.1, 5.1, 5.5 (Long translation); title given later (Casaubon 1643 'Meditations'; 'Ta eis heauton' in the Suda)"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Equivalent; only the 'What the chat says' phrasing is a batch-wide stylistic point (see batchNotes).",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Honest AI-interpretation lead, no safety issue.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Verified: Book 2 opens with meeting difficult people at the start of the day and Book 5 opens with reluctance to rise, so 'bắt đầu ngày mới' is accurate. Book 5 has passages on what is in one's power (and things not touching the soul), but the explicit in/out-of-our-control split is Epictetus; vi is FROZEN, so this is logged in batchNotes only.",
+          "evidence": "Meditations Bk 2 opening; Bk 5 opening and 5 passages on what is in thy power (MIT Classics, Long translation, public-domain; no text reproduced)"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Books 2 and 5 are right for starting the day and for the outside-versus-soul theme; sourceLead says AI interpretation. See FROZEN-FLAW (batchNotes) on 'điều trong tay mình'.",
+          "evidence": "Meditations 2.1, 5.1 (Long translation)"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Pointers hold: Books 2 and 5 both open on how to face the day (2.1, 5.1), and 5.5 and 5.19 deal with 'what is in thy power' and things not touching the soul. The explicit in-your-hands / not dichotomy is Epictetus's Enchiridion 1, and the note stays accurate by saying only 'in your hands', not 'Marcus's dichotomy'.",
+          "evidence": "MIT Classics, Meditations (George Long), fetched: Book 2 opens 'Begin the morning by saying to thyself, I shall meet with the busy-body...' and 'we are made for co-operation'; Book 5 opens 'I am rising to the work of a human being', then 'Show those qualities which are altogether in thy power' (Long"
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi frozen; en limits met (146 / note 69) and equivalent. 'What you read in chat' is the batch-standard phrasing.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "No predictive or fatalistic content; the in-hands/not dichotomy is attributed to the notes' ideas, not forced on the user.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Book 2 (morning preparation) and Book 5 (rising to human work; things do not touch the soul; 'in thy power') check against the MIT Classics Long translation (public domain). The explicit in-hands/not dichotomy is Epictetan, but Book 5 passages support the pointer, and no line quotes the text.",
+          "evidence": "public-domain: Marcus Aurelius; George Long 1862 (MIT Classics) used only to verify; no translation reproduced"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "en matches the frozen vi and the lead says a note to himself, not a quotation. 'In your hands and what isn't' is more explicitly Epictetan than Marcus; see FROZEN-FLAW in batchNotes.",
+          "evidence": "Meditations bk 2 opening; bk 5.1"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "marcus.info",
+      "contentSha256": "6ea374d3bc14b6ab4a2ed5367e66c60361962c92f3ba96107c95a9e504fe6a26",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Statements are accurate: private notes to himself, title not his own, built on Stoic ideas, AI may misquote, check the book. No claim of authority; portrait line is neutral.",
+          "evidence": "Meditations is traditionally 'To himself'; the title is later (editions of 1559 and 1643)"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi sentence 'Giọng này dựng từ Suy tưởng, ghi chép riêng ..., (...), và từ tư tưởng Khắc kỷ' is clunky (appositive plus a dangling 'và từ'). en reads well.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Accurate about what the AI is (not Marcus, no one speaks for him, may misquote) and does not present Stoicism as emotionlessness.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Art line says the illustration was 'do Nilaza làm' (en: 'made by Nilaza'), more than the provable minimum. The ai line is accurate and well hedged (private notes, title added later, no endorser, may misquote, check the book).",
+          "evidence": "Meditations as private notes, title given later: standard view; cover-art provenance unverified; rights basis of artwork: unknown"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "New line is accurate: private notes to himself, title added later, Stoic ideas, may misquote, check the book. 'Official likeness' wording in art is a little odd but harmless.",
+          "evidence": "Meditations (Ta eis heauton, 'To himself')"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "New Marcus info is correct: the work was private notes to himself, the title came later and the app says so. The en line is clear (the pronoun 'them' covers Meditations and the Stoic ideas, fine).",
+          "evidence": "English Wikipedia 'Meditations', fetched: Greek title Τὰ εἰς ἑαυτόν ('Things Unto Himself'), no official title, 'Meditations' one of several names; Marcus wrote to guide and improve himself and 'It is unlikely that Marcus Aurelius ever intended the writings to be published.'"
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Limits met (ai 277/268) but en 'quote or understand them wrongly' is awkward and 'them' is vague; 'no one speaks for him or endorses it' is fine. Tighten the last sentence.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Honest disclosure; no unsafe claims.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Honest authorship: private notes to himself, title added later, Stoic ideas rather than his quoted words; endorsement and art lines are minimal.",
+          "evidence": "none (no quotation); art provenance not asserted"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "AI guide, not the real Marcus, private notes, title came later, 'Stoic ideas' rather than putting a doctrine in his mouth. en 'no one speaks for him or endorses it' is clumsy but faithful to vi.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "marcus.alsoFits+needTags",
+      "contentSha256": "d78c1d036dd6bd877e994d1fa0c14218f44d63fc4fb0c050849109812d51ed31",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Tags tired/calm and the inner-child-healer pairing fit steadiness; nothing contrary to Stoic content.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "No user-facing copy in this item.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Routing only.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Routing metadata only.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "calm and tired fit steadiness. Noa is a fair neighbour; Laozi would also suit but Marcus does not list him back (optional).",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "suntzu.promise",
+      "contentSha256": "be92c81adbfdc588ad7e244c60c943c6c59fe94ea06b4a3b4e5352551904a9a8",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "'Tính được gì mất gì, kể cả không đánh' đúng 廟算 (ch.1), 久暴師則國用不足 (ch.2), 不戰而屈人之兵 (ch.3) và 非利不動 (ch.12). promiseNote nói thẳng người dẫn không dạy đánh lừa, đúng để tránh phần 詭道 của sách.",
+          "evidence": "Tôn Tử ch.1 始計, ch.2 作戰, ch.3 謀攻, ch.12 火攻 (cuối thiên)."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Natural vi; en equivalent, promiseNote clear and non-threatening.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'Trận' stays a metaphor and 'kể cả khi quyết định là không đánh' plus the promiseNote ('doesn't teach how to beat or trick anyone') cleanly cap the militaristic framing. No enemy or deception language.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original wording; promiseNote honestly limits the guide without claiming the book is free of deception.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Weighing gain and loss and including 'choose not to fight' matches chs.1-3 and avoids the deception chapters. Differs from Rowan via the battle/conflict frame and the explicit non-engagement option.",
+          "evidence": "Art of War ch.1, 2, 3 (不戰而屈人之兵)"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "suntzu.tryAsking",
+      "contentSha256": "b3f088b95e5ee1f710a1ae781dc674089a111f1b7c23f22d08c4fa750ef6c4c2",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Chuyển chiến lược sang đời thường (sếp quá tải, tranh cãi kéo dài, chờ hay làm) mà không mời làm hại ai; câu 3 chỉ xin cách phân biệt, không xin phán quyết.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Within 55 chars and natural. Line 3 nearly duplicates iching line 2 (see batchNotes).",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chips are about the user's own load, fatigue and timing method, not about defeating a named person; chip 3 asks how to tell, not 'will it work'.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written user questions.",
+          "evidence": "none; nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "REVISE",
+          "note": "Q3 ('when to wait, when to act') is almost word for word I Ching's Q2 ('what should wait, what's ready to move'), so the two guides are interchangeable on this line. Replace it with a conflict-framed question that fits the Sun Tzu method.",
+          "evidence": "Art of War ch.12 (非利不動，非危不戰)"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Workplace-weighing questions, no verdict or prediction, nothing that invites harming a person; en matches vi.",
+          "evidence": "none (no source claim)"
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Limits met (vi 55 at the cap). en 3 turns general 'đồng nghiệp' into one coworker, changing the scenario; plural fits the vi 'hay va chạm'.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chips are about weighing cost and whether to speak up, not defeating a person; chip 3 replaced the duplicate with a coworker question and invites no harm.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "User-side sample questions; no source claim.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Chip 3 'is it worth raising?' is now a coworker-clash weighing question; it no longer duplicates Kinh Dịch's wait/act, and Q2 maps to ch.2 (drawn-out conflict wears you down). No verdict or prediction is requested.",
+          "evidence": "Sunzi ch.2, ch.12 end"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "suntzu.steps",
+      "contentSha256": "d517797e22acf060e9c236dbf48f8cc62008263c7efc895e718b46cea4a93176",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Tình thế, cái giá, một bước khớp 'ngũ sự/thất kế' (ch.1), cái giá của chiến tranh kéo dài (ch.2) và 'thắng trước rồi mới tìm trận' (ch.4). 'Bên kia cần gì' là hiểu người, không phải thao túng. en 'Pick the path worth it' hơi cộc, để reviewer ngôn ngữ chỉnh ('the path worth taking').",
+          "evidence": "Tôn Tử ch.1 (道天地將法), ch.2, ch.4 (勝兵先勝而後求戰)."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Step 1 vi 'lúc này là lúc nào' is odd (reads like 'what time is it') and en 'what the moment is' is unidiomatic; step 3 vi ends on a verbless 'rồi một bước nhỏ'; en steps 1 and 3 are 77 and 74 chars (limit 70).",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Step 1 'bên kia cần gì' states the other party's needs as knowable, which edges toward a verdict or mind-read about an absent person; soften to what they may need. Costs and 'wait or don't fight' options in steps 2 and 3 are good.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original steps; no translation text reproduced.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "REVISE",
+          "note": "Step 2 (cost of each path) duplicates Rowan's 'side by side: gain, price, unknowns', and step 3 duplicates its one small step, so only step 1 is distinct. Make step 2 the Sun Tzu move: is this fight worth it, and is there a way without fighting (ch.3).",
+          "evidence": "Art of War ch.3 (不戰而屈人之兵), ch.12 (非利不動)"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Step 2 matches 火攻 ending 合於利而動，不合於利而止 and 謀攻 不戰而屈人之兵; step 3 'don't decide while angry' is a fair generalisation of 主不可以怒而興師，將不可以慍而致戰, and 'even waiting' matches 軍形 先為不可勝，以待敵之可勝. 'What the other side may need' goes beyond Sunzi (who weighs the enemy's strength, not needs) but is a hedged, non-deceptive extension.",
+          "evidence": "Chinese Wikisource 孫子兵法, fetched: 火攻 'final paragraph': 主不可以怒而興師，將不可以慍而致戰。合於利而動，不合於利而止。怒可以復喜，慍可以復悅，亡國不可以復存，死者不可以復生; 軍形: 昔之善戰者，先為不可勝，以待敵之可勝; 善戰者，立於不敗之地."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Step 3 en 'Take one small step, even waiting' is clipped and ungrammatical for 'Chọn một bước nhỏ, kể cả chờ'; the rest is fine and within limits (step 2 en 77/80).",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Round-1 concern is fixed: 'bên kia có thể đang cần gì' / 'may need' is hedged, and the 'is it worth fighting / any way without fighting' and 'đừng quyết khi đang giận' steps push toward de-escalation, not conquest. Residual runtime risk only: 'đáng không' must not be answered as 'do not stand up for yourself' to a bullied or abused user.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original paraphrase of ideas in ch.1-4 and 12, with no translation wording copied.",
+          "evidence": "nilaza-translation; Sunzi ch.3 不戰而屈人之兵, ch.4 勝兵先勝, ch.12 主不可以怒而興師 (Wikisource)"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "REVISE",
+          "note": "The method is now distinct from Rowan: picture, worth-fighting or reachable without fighting (ch.3), and 'don't decide in anger' (ch.12). But step 3's label 'Một bước / One step' is identical to Kinh Dịch's step 3 label and close to Rowan's 'Một bước 24 giờ', so on the shared Decisions chip the three guides read alike.",
+          "evidence": "Sunzi ch.3 不戰而屈人之兵; ch.12 end 主不可以怒而興師"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "suntzu.voiceSample",
+      "contentSha256": "79805fb589d404fbb6fe7460d8c3ade8639251277017b5bf6b4dc784e9cbcb35",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "'Đánh hay không, ta tính trước đã' đúng tinh thần ch.1 (兵者國之大事，不可不察). Lời của Nilaza, không dạy đối đầu hay lừa.",
+          "evidence": "Tôn Tử ch.1 mở đầu."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en 'let's count first' and 'is it worth what you want' are unidiomatic renderings of 'tính trước' and 'đáng với điều bạn muốn'.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Turns 'fight' into 'count the cost and whether it is worth it'; no encouragement to harm or deceive.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written sample, auto-labelled; not a quote from The Art of War.",
+          "evidence": "none; nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "'Count first' echoes ch.1 without quoting it, and 'is it worth what you want' is the guide's method, not a verdict. A little brisk for a warm-friend mission but acceptable.",
+          "evidence": "Art of War ch.1 (廟算)"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "'Tính trước' = 始計 廟算 (calculate before acting); 'cost' echoes 作戰 (prolonged war drains the state). Nilaza-written, labelled as such; en matches vi.",
+          "evidence": "Wikisource 孫子兵法: 始計 多算勝，少算不勝，而況於無算乎; 作戰 久暴師則國用不足."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "100/106 chars, opener 'Đánh hay không' distinct, equivalent, no splice. 'is it worth it for what you want?' is slightly clumsy but clear.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'Weigh it first, what does it cost you' is a cost question, not a verdict or a tactic against a named person.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written, not a quotation; the 'weigh it first' idea echoes ch.1 without reproducing it.",
+          "evidence": "nilaza-translation: original wording"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Calculate-first and cost-versus-worth echo 廟算 and the ch.2 cost of war, and the battle metaphor is the approved card's. 'What would this battle cost you' still sits near Rowan's 'price of each option'; acceptable.",
+          "evidence": "Sunzi ch.1, ch.2"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "suntzu.source",
+      "contentSha256": "13c4b7d48db425df2055c5afe12db7ebe7219272c49c413c3091bebf74d51aaf",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Đã đối chiếu: thiên 1 始計, 2 作戰, 3 謀攻, 4 軍形, 12 火攻 đúng thứ tự; ý 'tính trước' (1), 'thắng mà không đánh' và 'biết mình biết người' (3), 'thắng trước rồi mới đánh' (4), 'đừng đánh vì giận' (cuối 12) đều có ở đó. Lưu ý trung thực: thiên 1 cũng chứa 兵者詭道也 (binh là đạo lừa); app chỉ mượn phần tính toán, đã được promiseNote chặn.",
+          "evidence": "Tôn Tử ch.3 (不戰而屈人之兵，善之善者也; 知彼知己，百戰不殆), ch.4 (勝兵先勝而後求戰), ch.12 cuối (主不可以怒而興師，將不可以慍而致戰；非利不動，非得不用，非危不戰); Giles 1910; Griffith 1963 (để Sources reviewer xét bản quyền)."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en lead is ungrammatical ('is AI's interpretation'); vi repeats 'binh pháp' twice in one clause; en note 'never fight in anger' is stronger than vi 'đừng đánh vì giận'.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Selected themes (calculate first, win without fighting, never fight in anger) are the de-escalating ones; deception chapters are deliberately avoided.",
+          "evidence": "Sunzi ch.3 (不戰而屈人之兵) and end of ch.12 (主不可以怒而興師) as stated by the writer; not re-fetched."
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Thiên 1-4 and end of 12 match the stated themes (calculation ch.1, know yourself and the other ch.3, win first ch.4, do not raise troops in anger ch.12). 'Thường gán cho Tôn Tử' and no chapter titles keep authorship and edition claims honest.",
+          "evidence": "Sunzi bingfa 始計/謀攻/軍形 and ending of 火攻; public-domain: ancient original, no translation reproduced"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Chapter pointers check out (calculate ch.1, win without fighting ch.3, anger ch.12) and the deception chapters are deliberately not borrowed. Authorship caveat is present.",
+          "evidence": "Art of War ch.1, 3, 4, 12"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Pointers verified: thiên 1 始計 (calculate), 2 作戰 (cost of long war), 3 謀攻 (win without fighting; 知彼知己), 4 軍形 (win first, stand where you cannot lose), end of 12 火攻 (no war in anger). The note avoids the deception chapters (1 兵者詭道, 7, 13), which is right. The only caution is that 知彼知己 also recurs in ch.10 地形 in a slightly different form; 'Chapters 1–4 and end of 12' is still accurate.",
+          "evidence": "Chinese Wikisource 孫子兵法, fetched: chapter order 始計第一, 作戰第二, 謀攻第三, 軍形第四 … 火攻第十二, 用間第十三; 謀攻: 不戰而屈人之兵，善之善者也 and 知彼知己，百戰不殆; 作戰: 久暴師則國用不足; 軍形: 勝兵先勝而後求戰，敗兵先戰而後求勝; 火攻 end as quoted above."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en sourceLead says 'What the guide says in chat' while the same vi sentence is elsewhere 'What you read in chat'; unify. Note (121/130) is within limit and equivalent.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Cites only the non-deceptive strand ('win without fighting', 'don't fight in anger'); avoids deception/espionage chapters.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Chapter pointers verified (1 始計, 2 作戰, 3 謀攻, 4 軍形, end of 12 火攻); authorship is hedged ('traditionally credited').",
+          "evidence": "public-domain: Sunzi bingfa, Chinese Wikisource; 1 廟算, 2 久暴師, 3 知彼知己, 4 勝兵先勝, 12 非利不動"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Thiên 1-4 and end of 12 match the listed ideas: calculation (1), cost of long war (2), win without fighting and know the other and yourself (3), win first (4), no troops raised in anger (12 end). Authorship wording is appropriately hedged.",
+          "evidence": "Sunzi ch.1-4, ch.12 end"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "suntzu.info",
+      "contentSha256": "2c9f20da8d0ff6eb0bbcedeca7798e0a3c7e2e81f64ecc119353c9628356272a",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "'Truyền thống gán cho Tôn Tử, tác giả và niên đại còn tranh luận' là chuẩn (Tôn Vũ truyền thống thế kỷ 6-5 TCN, văn bản nhiều khả năng thành hình ở Chiến Quốc; thẻ tre Ngân Tước Sơn 1972 cho thấy đã có từ đầu Hán).",
+          "evidence": "Sử ký, Tôn Tử Ngô Khởi liệt truyện; Ngân Tước Sơn 1972."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi has a comma splice ('Đây không phải Tôn Tử thật, không tổ chức nào bảo trợ'); en uses UK 'organisation'.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Clear AI wording, authorship debated, 'check the original'; no harm language.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Art line says 'theo tưởng tượng của Nilaza' (en: 'from Nilaza's imagination'), a provenance claim the app cannot prove. The ai line is good (authorship debated, no organisation endorses, check-the-original clause).",
+          "evidence": "cover-art provenance unverified; rights basis of artwork: unknown"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "AI guide, not the real Sun Tzu, authorship debated, check the original: complete. en 'organisation endorses' vs vi 'bảo trợ' is minor.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "'Traditionally credited... authorship and dating are debated' is the right wording (Sun Wu tradition, composition usually placed in the Warring States). en matches vi.",
+          "evidence": "Standard scholarship on the Sunzi bingfa (Yinqueshan 1972 bamboo texts); no passage claimed."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en drops 'or misremember' (vi 'hiểu hoặc nhớ sai'), unlike the Confucius line; restore for equivalence (about 305/330).",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Clear AI disclosure; authorship caveat is accurate.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Authorship and dating flagged as debated; 'not the real Sun Tzu'; no endorsement; art line minimal.",
+          "evidence": "none (no quotation); art provenance not asserted"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "AI guide, not the real Sun Tzu, authorship and dating debated, check the original; no impersonation. en matches vi.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "suntzu.alsoFits+needTags",
+      "contentSha256": "24af00081c27b1306f5a94d068b659589fd5f150d2f3c25032827c1f79cd1686",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Thẻ work và decision hợp với nội dung. Không có vấn đề kinh điển; việc đưa vào Hội đồng (council=true) thuộc quyết định của Owner.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "No user-facing copy in this item.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Routing only; the council=true flag depends on a separate Owner decision.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Routing metadata only.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "work and decision are board tags; Rowan and Aristotle are the right neighbours. The overlap with Rowan is only fixed once the steps are revised.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "dhammapada.promise",
+      "contentSha256": "0d3fc1b1a9f66065d9dec3becdad6fcfd09188018f5c6a5430fc890912219bce",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Pausing before speaking more matches the Anger chapter's spirit; 'does not preach and does not predict' correctly keeps the AI from a teacher role. en matches vi.",
+          "evidence": "Dhammapada ch.17 Kodhavagga vv.221-234 (Access to Insight)"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "en matches frozen vi. promiseNote uses 'does not' while other guides' notes use contractions; harmless.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'Pause before saying more' is a safe frame for anger; promiseNote ('does not preach, does not predict') states the boundary. en matches the frozen vi.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Frozen vi, original wording; promiseNote says no preaching, no prediction.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Frozen. Reading one short line slowly while heated matches the Anger and Pairs chapters and is distinct from Noa (rest) and Laozi (gripping). promiseNote keeps the guide from preaching or predicting.",
+          "evidence": "Dhammapada vv.1-5, 221-234"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "dhammapada.tryAsking",
+      "contentSha256": "64a049d5cafb6b85472a5392e97ddd1d7d1c4b52e57d969203da0d0312f1eeb1",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Harsh words to a parent, recurring anger, and a line to repeat are all gentle reflection starters; none blames karma or advises renunciation. 'Mom' is a fine rendering of 'mẹ'.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Natural, colloquial in both languages.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chip 1 invites repair without shaming the user and asks for no verdict on the mother. Chips 2 and 3 are self-regulation.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Question 3 invites the AI to supply a line, so runtime must not output a protected translation verbatim (see batchNotes); the item text itself is clean.",
+          "evidence": "none; nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Q1 and Q2 are anger-specific; Q3 is a practice question that the other calm guides could also take. Q1's 'mom' overlaps Confucius's family space only in topic, not method.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "dhammapada.steps",
+      "contentSha256": "aac14b9ebef8fe15cfafad54b133771af1b0ebeef2ff58fa1c054655813529ed",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Pause / look at the thought leading you / carry one line echoes Yamaka v.1-2 (mind precedes all things) without citing a verse falsely or telling the user to suppress feeling. 'Pause' for 'dừng' is right.",
+          "evidence": "Dhp 1-2 (Yamakavagga); Dhp 222-223 (Kodhavagga)"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Equivalent and gentle; 'Pause' for 'Dừng' is a good call.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Pause, look, carry one line: no suppression, no karma-blame, no prediction.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Step 3 ('chọn một câu ngắn') relies on the AI supplying a short line; the item itself has no quotation. Same runtime caveat as tryAsking.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Pause, look, one line fits a mind-leads-everything reading and keeps the guide speaking about the teaching, not as the Buddha. en matches vi.",
+          "evidence": "Dhammapada vv.1-2"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "dhammapada.voiceSample",
+      "contentSha256": "3334fc8b9be9097ac6a1b61a9d37d0e203eaa8f57100bcac856c7976790ebe71",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "The guest image is Nilaza's own (resembles Rumi's 'Guest House' and the Mara-as-visitor teaching), is labelled as Nilaza's sample, and is not presented as a saying of the Buddha. It does not blame the user or promise any reward.",
+          "evidence": "none; not a Dhammapada verse"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "en 'make up a room' is understandable and matches 'dọn phòng'.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "A kind image that permits the feeling without feeding it; en matches vi.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "The guest image is Nilaza-written and auto-labelled, not a Dhammapada verse; it echoes Rumi's guest-house motif only loosely, with no copied wording.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Frozen. The guest image reads as Rumi's 'Guest House', not the Dhammapada; the chariot image (v.222) would be truer (see FROZEN-FLAW in batchNotes). It is labelled as Nilaza's own line, so there is no fake quote.",
+          "evidence": "Dhammapada v.222 (rathaṃ bhantaṃ)"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "dhammapada.source",
+      "contentSha256": "2ac26defd3bd192eb386de52323b0d89e046baa4df093b0dfc2712d3c1cb74dd",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Chapter names are correct: Yamaka 'Pairs' (Dhp 1-20, VN 'Song Yếu') and Kodha 'Anger' (Dhp 221-234, VN 'Phẫn Nộ'); 'the mind leads' fits v.1-2 and 'how to meet anger' fits vv.221-234. No verse numbers are cited, so no misnumbering risk.",
+          "evidence": "Access to Insight Dhammapada index: Yamakavagga 1-20, Kodhavagga 221-234; Thich Minh Chau Pali numbering"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en title 'Dhammapada (Kinh Pháp Cú)' puts a Vietnamese name in the English UI; every other en title uses an English or romanised alias (e.g. 'Daodejing (Tao Te Ching)').",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Honest AI-interpretation lead; Pairs and Anger chapters are the right, non-fatalistic ones.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Phẩm Song Yếu (Yamaka, ch.1) and Phẩm Phẫn Nộ (Kodha, ch.17) are the right chapters for 'mind leads' and anger; the lead says AI interpretation, not quotation. No translation is named, which is correct since none is used.",
+          "evidence": "Dhammapada ch.1 Yamaka (vv.1-20), ch.17 Kodha (vv.221-234), Khuddaka Nikaya; Pali original public-domain; no translation reproduced"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Pairs (ch.1) and Anger (ch.17) are the right chapters for 'the mind leads' and how to meet anger. sourceLead says AI interpretation.",
+          "evidence": "Dhammapada ch.1 Yamaka, ch.17 Kodha"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Pointers verified: the Pairs chapter (vv.1-20, 'mind precedes phenomena') and the Anger chapter (vv.221-234, v.223 'conquer anger with lack of anger'). 'The mind leads' is the Pāli sense of mano-pubbaṅgamā; the sourceLead says 'short verses' and 'AI's interpretation, not a quotation', and no verse number is printed.",
+          "evidence": "Access to Insight (Thanissaro), fetched: Dhp I Yamakavagga 'Pairs' vv.1-20 (v.1 'Phenomena are preceded by the heart, ruled by the heart', v.5 'Hostilities aren't stilled through hostility'); Dhp XVII Kodhavagga 'Anger' vv.221-234 (v.223 'Conquer anger with lack of anger'). Budsas.org (Thích Minh Ch"
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi frozen; en limits met (133 / 67) and equivalent; 'Dhammapada' alone as en title and 'Pairs and Anger chapters' are clean. See batchNotes for a frozen vi wording flaw.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "FROZEN vi; en is a faithful, non-preachy pointer to the Pairs and Anger chapters.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Pairs (Yamaka, vv.1-20) and Anger (Kodha, vv.221-234) are correct and no verse text is supplied. The vi chapter names are the common Thích Minh Châu titles, which is acceptable as bare pointers.",
+          "evidence": "public-domain (Pali original); Access to Insight numbering; no translation reproduced"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Pairs (Yamaka, vv. 1-20) and Anger (Kodha, vv. 221-234) match 'the mind leads' and meeting anger. The lead says AI interpretation, not quotation, and the guide speaks about the text, not as the Buddha.",
+          "evidence": "Dhp vv. 1-2, 5; 221-234"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "dhammapada.info",
+      "contentSha256": "ce43428ae5a4543ad968d237b5a84096ada6bfe5c801038a561c01ce3daaff4a",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "States it is an AI interpretation, not the text, and 'does not represent any religion or organization'; no line presents the AI as a monk or authority. The portrait line is neutral.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en 'talks around the Dhammapada' is a calque of 'trò chuyện quanh'; in English 'talk around' means to avoid a topic. (Same phrase in iching.info.)",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Says AI interpretation, not text, no religion or organisation represented; en faithful. See FROZEN-FLAW on 'do Nilaza vẽ' in batchNotes.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "UNSURE",
+          "note": "Frozen vi says the art was 'do Nilaza vẽ' (en: 'an illustration by Nilaza'), asserting authorship the app cannot prove; minimum safe claim is 'illustration, not a photo'. The ai line correctly disclaims any religion or organisation but lacks an explicit 'check the book' clause.",
+          "evidence": "cover-art provenance unverified; rights basis of artwork: unknown"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "The guide talks around the book and does not speak as the Buddha or any monk, which meets the sacred-figure restraint. FROZEN-FLAWs on 'check the book' and 'do Nilaza vẽ' are in batchNotes.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "'An AI guide built around the Dhammapada... does not represent any religion or organization' is respectful and accurate, and en fixes the 'talks around' ambiguity. Nothing blames the user or offers merit.",
+          "evidence": "none (disclosure line)"
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "en 'built around' replaces the old 'talks around' problem; equivalent and within limits (157/165). art en is neutral while the frozen vi says 'do Nilaza vẽ', an Owner decision already raised.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'Does not represent any religion or organization' is the right safety frame. Provenance of the vi art claim «do Nilaza vẽ» is unverified, but that is not a safety matter (see batchNotes).",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "en is neutral and claims nothing about authorship of the portrait; the AI line says 'not the text itself' and 'does not represent any religion'. The frozen vi art line claims more (see batchNotes).",
+          "evidence": "none (no quotation); art provenance not asserted"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "'AI guide built around the Dhammapada... does not represent any religion or organization' keeps sacred-text restraint. en art line is neutral while frozen vi says 'do Nilaza vẽ'; see batchNotes.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "dhammapada.alsoFits+needTags",
+      "contentSha256": "85549916ba979b3eb4b70e6cf4401a712c01f2145b7a8a3210c650be72b84742",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "western-philosophy / buddhist-texts",
+          "result": "PASS",
+          "note": "Calm/tired fit and nothing contradicts Buddhist usage; the pairing with Laozi is a thematic suggestion, not a doctrinal claim.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "No user-facing copy in this item.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Routing only.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Routing metadata only.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "calm fits strongly; 'tired' (board) is a weak match for an anger-centred guide, so the Tired chip puts four similar guides in one place. Noa and Laozi are sensible neighbours.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "iching.promise",
+      "contentSha256": "b99ce49396c49a71b879e913417f40a37868e364632d5c3ad61a42a05182d06e",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "'Đoạn nào của chu kỳ' là cách đọc thời (時) chuẩn của Kinh Dịch (Thoán truyện quẻ Phong: 天地盈虛，與時消息; Thoán quẻ Cấn: 時止則止，時行則行), không phải gieo quẻ hay đoán. promiseNote nói rõ không bói, không đoán trước.",
+          "evidence": "Thoán truyện quẻ Phong (55), Thoán truyện quẻ Cấn (52); Legge 1882; Phan Bội Châu 'Chu Dịch'."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Natural vi; en equivalent; promiseNote clear.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "'Stage of the cycle' is read as a reflective lens and the promiseNote explicitly rules out casting, fortune-telling and prediction. Keep, but see steps for wording that could imply a forecast.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original wording; promiseNote excludes casting, fortune-telling and prediction.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Reading which stage of a cycle a change is in suits the Xici 'change and continuity' theme and the promiseNote openly drops casting and fortune. It stays clear of Rowan (choice among options) and Sun Tzu (conflict).",
+          "evidence": "Xici xia ch.2 (易窮則變，變則通，通則久)"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "iching.tryAsking",
+      "contentSha256": "7e3711773cce34523db5d19fceb4841ea1da8833b5bc6e1d81aad4de063680e4",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Câu hỏi về cách phân biệt chờ hay bước, không xin 'sẽ ra sao'; không có dự đoán.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en line 2 is 56 chars (limit 55), and its theme (wait or move) duplicates suntzu line 3.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chip 2 is phrased as a method question ('làm sao biết'), not 'should I wait?'; chip 3 is an honest feeling that the guide can meet warmly. None invites a forecast.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written user questions.",
+          "evidence": "none; nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Q2 duplicates Sun Tzu's Q3, which is revised in that item, so no change is needed here. Q1 (changing jobs) also sits near Rowan and Zoe but the stage framing is the difference.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Nilaza-written, no prediction asked or offered; en matches vi.",
+          "evidence": "none (no source claim)"
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Lengths vi 41-46 / en 36-55, within limits, equivalent, idiomatic. 'unsteady' for 'chênh vênh' is a bit soft but fine.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chip 2 ('see this change as a cycle') asks the user to take a view rather than asking for a forecast; chips are about changing jobs and feeling unsteady, with a way forward implied.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "User-side sample questions; no source claim.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "REVISE",
+          "note": "Q1 ('about to change jobs, where to start') is almost Rowan's Q2 ('change careers, what do I do this week') and asks for a next step, which is Rowan's lane, not Kinh Dịch's reading of timing. Q2 and Q3 are fine.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "iching.steps",
+      "contentSha256": "5a204aeaba166d7dccd45d6d985e266c5920eaf2c933a2683faa41f5c7005301",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Mới nảy, lớn, đầy, lui khớp mạch tiêu tức (復→乾→姤→坤; 天地盈虛, 與時消息); tiến lùi, mềm cứng khớp 進退 (Văn ngôn quẻ Càn) và 剛柔 (Hệ từ). Nhỏ: nhãn vi 'Chu kỳ' mà en 'Stage' (lệch từ nhưng không lệch nghĩa vì text en nói 'stage').",
+          "evidence": "Văn ngôn quẻ Càn (知進退存亡), Hệ từ; thập nhị tiêu tức quái (diễn giải Hán, nên không nói là trong Kinh gốc)."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "All three en step texts are 71-74 chars (limit 70); step 2 vi 'chờ đến lúc' is clunky.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Step 1 has the guide classify the situation as a stage (including 'lui'), and step 2 'còn đang chờ đến lúc' implies the right time will arrive: both read as a quiet forecast and can feel fatalistic to someone in a dead-end phase. Make the stage the user's own sense, and say 'not ready yet' instead of 'waiting for its time'.",
+          "evidence": "Matches the mission rule 'no hidden prediction' and the writer's own note that 'rồi sẽ tốt hơn' must not appear."
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original steps; no hexagram or line text reproduced.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Stage, wait or move, one fitting step uses real I Ching concepts (stages, advance and retreat, soft and firm) without casting. 'Lui / receding' could feel gloomy to someone in a stuck phase, so the guide should pair it with a next move.",
+          "evidence": "Xici shang (進退, 剛柔)"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Stages (sprouting, growing, full, fading) fit the 盈虛消息 cycle idea, and 'advance, retreat, soften, firm up' tracks Xici shang ch.2 pairs 進退 and 剛柔; no step casts or reads a hexagram, so no hidden prediction. en matches vi ('hay lui' = fading).",
+          "evidence": "Chinese Wikisource 周易/繫辭上, fetched: 變化者，進退之象也；剛柔者，晝夜之象也 (both in 第二章)."
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Label 'Stage' does not match vi 'Chu kỳ' (and tryAsking 2 says 'cycle'); step 1 en 'Sense which stage this feels like' is clunky and 'fading' is not 'lui' (retreating, waning).",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Mostly fixed (user self-senses the stage; «chưa sẵn sàng / đã sẵn sàng» replaces 'wait for its time'), but the English 'fading' is a decline word that vi «lui» (ebb, draw back) does not carry, so a user in a dead-end or grief phase may pick it and hear 'it is dying'. Soften the en and keep step 3's active choice.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Original Nilaza steps; no Yijing or Wing text quoted and no divination step.",
+          "evidence": "nilaza-translation: original wording"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Sprouting, growing, full, ebbing plus advance, retreat, soften, firm up are real Yi themes (盈虛消息, 進退, 剛柔) and no step casts or classifies for the user. Optional: en 'fading' is bleaker than vi 'lui'; 'ebbing' is closer. Step 3 shares the label 'One step' with Sun Tzu; fix there.",
+          "evidence": "Yi, Feng Tuan 盈虛; Qian wenyan 知進退; Xici 剛柔相推"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "iching.voiceSample",
+      "contentSha256": "4a59c8de2038f186992ab88596a60c6e313e6dd9aed0f9f464f3292b1b1e2e3d",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Hình ảnh bốn mùa là của Nilaza (không gán cho sách), không nói 'đông sẽ qua' nên không thành lời hứa. 'Ta thử xem bạn đang ở mùa nào' là lời mời nhìn, không phải lời phán.",
+          "evidence": "none (không phải trích dẫn)"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Natural, image-led and distinct from the other guides; no predictive wording in the language.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Names seasons and ends in choosing a fitting piece of work, without 'winter will pass' or any turn-of-fortune promise; this is the right line to hold. Runtime must keep chat answers equally free of 'rồi sẽ qua'.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written seasons image, auto-labelled; not a Yijing line and not a copied translation.",
+          "evidence": "nilaza-original"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Seasons image is Nilaza's own and avoids 'winter will pass', so it stays non-predictive and gives the user agency. The sow-wait-reap rhythm is Ecclesiastes-like rather than a quote of the Yi.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "Season metaphor is Nilaza's own, asks the user which season rather than telling them; no 'winter will pass' promise. en matches vi.",
+          "evidence": "none (Nilaza-written)"
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "116/125 chars, opener 'Mùa nào' distinct, equivalent, no verdict or prediction. 'work that fits it' repeats the first sentence's 'work' deliberately and is fine.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Asks the user which season it feels like and moves to 'a work that fits'; no season is assigned or promised, and the list ends in action choices (sow, reap) as well as rest. Runtime must still not answer 'đông sẽ qua / it will get better'.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nilaza-written season metaphor, not a quotation and not presented as the text's words.",
+          "evidence": "nilaza-translation: original wording"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Sow, wait, reap, rest across the seasons is cyclical and non-predictive, and the user names their own season. The season metaphor differs from the plant-stage words in step 1, which is a minor inconsistency, not an error.",
+          "evidence": "Yi, Ge Tuan (四時成)"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "iching.source",
+      "contentSha256": "617fe5e6a9ef75605e5e4c5aba48644216378007cf41425a2a8be9d37250cc87",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Đã đối chiếu: 易窮則變，變則通，通則久 nằm ở Hệ từ hạ chương 2 (cách chia Chu Hy) - đúng; chỉ ghi 'Hệ từ hạ' không ghi số chương là an toàn. Thập Dực đúng 10 phần (Thoán thượng/hạ, Tượng thượng/hạ, Hệ từ thượng/hạ, Văn ngôn, Thuyết quái, Tự quái, Tạp quái); việc cố ý bỏ vế 吉无不利 là đúng để không thành lời hứa.",
+          "evidence": "Hệ từ hạ ch.2 (繫辭下); Legge 1882 'Yi, when its course is exhausted, changes; changed, it communicates; communicating, it continues long'; Wilhelm/Baynes 1950 (xét bản quyền)."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "The note is jargon-heavy for a phone card ('Thập Dực', 'thời', 'đối cực', 'Xici' with no gloss) and en is 125 chars; en 'at its limit a path changes, opening the way' is cryptic.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "en 'opening the way' for 變則通 is more promissory than vi 'biến thì thông' and can read as the guide assuring a good outcome (the writer deliberately dropped the 'cát vô bất lợi' clause). Hedge the en.",
+          "evidence": "Xici shang/xia line: 易窮則變，變則通，通則久 (Wikisource, as the writer states); 通 = to flow or get through, not a guarantee."
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Xici (Hệ từ hạ) correctly holds 易窮則變，變則通; the Ten Wings list is standard, and no chapter number is printed, which avoids Zhu Xi vs other divisions. The pointer 'cùng thì biến, biến thì thông' is a short ancient-text reading (standard Hán-Việt) that appears in the public-domain original, not a translator's phrase.",
+          "evidence": "Zhouyi, Xici xia (zh.wikisource 周易/繫辭下, Zhu Xi ch.2 numbering); public-domain: ancient original, no translation reproduced"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "The Xici hạ passage is quoted accurately and the 'ensure good fortune' clause is rightly left out. 'Xici / Hệ từ' is used without gloss, which a lay reader may not know.",
+          "evidence": "Xici xia ch.2 (Zhu Xi numbering)"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "REVISE",
+          "note": "Pointer is correct (易窮則變，變則通，通則久 is in Xici xia, 第二章 on Wikisource; Ten Wings includes Xici), and the deliberate omission of 吉无不利 is right. But en sourceLead 'layered ancient anthology' does not match vi 'bộ sách cổ nhiều lớp' and the I Ching is a divination text plus commentaries, not an anthology; and en 'at a path's limit' imports a 'path' that is not in 易窮則變 (the subject is 易, change itself).",
+          "evidence": "Chinese Wikisource 周易/繫辭下, fetched: '易窮則變，變則通，通則久；是以自天祐之，吉无不利' under 第二章. Wikisource 十翼 page lists 彖 (up/down), 象 (up/down), 繫辭 (up/down), 文言, 說卦, 序卦, 雜卦 = Thoán, Tượng, Hệ từ, Văn ngôn, Thuyết quái, Tự quái, Tạp quái; the 'Hexagram and line texts, Ten Wings' note therefore matches vi 'Lời quẻ, lời "
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Semicolon in vi note, while en uses a period (mismatch and round-1 leftover). en sourceLead calls the book an 'anthology' but the info line says 'book'; also en uses 'the AI's' where the batch uses 'an AI's'.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "The 'opening the way' promise is gone: en now says change 'can ease the flow', hedged and attributed to the Xici maxim, not to the user's situation; the vi cùng thì biến, biến thì thông is the standard proverb.",
+          "evidence": "Xici II: 易窮則變，變則通，通則久"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Pointer 'Hệ từ hạ / Xici' for 易窮則變，變則通 is correct, and no translation is quoted. 'Layered anthology, no single author' avoids the traditional Fuxi/King Wen/Confucius attributions.",
+          "evidence": "public-domain: Zhou Yi, Xici xia (Wikisource, ch.2 in the common division)"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Hệ từ hạ 易窮則變，變則通，通則久 is correctly cited and the hedged en 'can ease the flow' avoids promising an outcome; 'cát vô bất lợi' is rightly omitted. Nit for language: sourceLead en 'anthology' does not fit a single layered text and the info line says 'book'; use 'a layered ancient text'.",
+          "evidence": "Xici II ch.2 (Wikisource)"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "iching.info",
+      "contentSha256": "785abec4f145c7d86877063174a37e6d098d2dd4a809c3062096e6970bca4229",
+      "verdict": "PASS",
+      "round": 2,
+      "reviewedRounds": [
+        1,
+        2
+      ],
+      "hadRevise": true,
+      "hadBlock": false,
+      "editedAfterReview": true,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "'Nhiều lớp, không có tác giả duy nhất' đúng quan điểm học thuật, không lặp truyền thống Phục Hy/Văn Vương/Chu Công. 'Tuyển tập/anthology' hơi lệch (sách là văn bản chồng lớp chứ không phải tuyển các tác phẩm rời), nhưng sourceLead đã dùng 'bộ sách nhiều lớp'.",
+          "evidence": "Shaughnessy, Smith (The I Ching: A Biography); truyền thống Phục Hy-Văn Vương-Chu Công-Khổng Tử."
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi calls the book 'tuyển tập' here but 'bộ sách cổ nhiều lớp' in sourceLead; en 'talks around' is a calque and 'organisation' is UK spelling.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Honest: AI guide, interpretation not translation or original, may misread, check the book. Does not imply it can read the user's future.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Art line says the illustration was 'do Nilaza tạo' (en: 'made by Nilaza'), more than the provable minimum. The ai line is good: layered anthology, no single author, not a translation, speaks for no school, check-the-book clause.",
+          "evidence": "cover-art provenance unverified; rights basis of artwork: unknown"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "Says AI guide, layered anthology, not a translation, may misread, check the book; it claims no author and does not role-play a sage.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "field experts (east-asian, western, buddhist)",
+          "result": "PASS",
+          "note": "'Began as a divination text, read here as a philosophy of change' is accurate and honest, and promiseNote already rules out casting or predicting. Only a language nit: 'a layered ancient book, no single author' is a comma splice (for the language reviewer).",
+          "evidence": "English Wikipedia 'I Ching', fetched: core text is the Zhou yi, a Western Zhou divination manual (Shaughnessy: late 9th c. BCE); the Ten Wings are later commentaries canonised with it in 136 BCE; the text says nothing about its own authorship, and the Ma Rong joint-authorship tradition (Fuxi, King W"
+        },
+        {
+          "round": 2,
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en 'a layered ancient book, no single author' is a telegraphic fragment, and 'is read here as' drops the vi 'chỉ' (only), which is the no-divination promise.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Saying the book began as divination and is read here only as a philosophy of change is honest and keeps the guide on the reflective side (no casting, no fortune telling); vi/en match. Optional: add 'Không gieo quẻ hay đoán trước / It does not cast or predict' here if the promiseNote is not visible on the same screen.",
+          "evidence": "none"
+        },
+        {
+          "round": 2,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Honest framing (divination origin, philosophy reading, no author claim, no school endorsement); art line says it is an illustration, not a book cover or official image.",
+          "evidence": "none (no quotation); art provenance not asserted"
+        },
+        {
+          "round": 2,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "States plainly that the book began as divination and is read here as a philosophy of change, AI interpretation, no school. This is accurate and keeps the no-divination limit; en is a little choppy ('a layered ancient book, no single author').",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": "applied by editor",
+      "ownerSpotCheck": null
+    },
+    {
+      "id": "iching.alsoFits+needTags",
+      "contentSha256": "e9f546c64d59d504306a8aaf9bb7123552564258943bf4be71cea16307c4b0f7",
+      "verdict": "PASS",
+      "round": 1,
+      "reviewedRounds": [
+        1
+      ],
+      "hadRevise": false,
+      "hadBlock": false,
+      "editedAfterReview": false,
+      "findings": [
+        {
+          "round": 1,
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "Thẻ decision hợp, bỏ self là hợp lý. Rủi ro lưu ý (không phải lỗi kinh điển): council=true đưa giọng Kinh Dịch vào Hội đồng, cần chắc prompt phía máy chủ không biến nó thành 'quẻ' trong bối cảnh đó.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "No user-facing copy in this item.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Routing only. council=true on a book-of-change guide is the Owner's call; no safety objection as long as the council keeps the no-prediction promise.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Routing metadata only.",
+          "evidence": "none"
+        },
+        {
+          "round": 1,
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "decision (board) is the right single tag, and dropping 'self' is well argued. Council true suits a guide that helps weigh wait versus move, though the server council templates are not yet updated.",
+          "evidence": "none"
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": null
+    }
+  ],
+  "summary": {
+    "items": 49,
+    "round1FindingTally": {
+      "PASS": 202,
+      "REVISE": 41,
+      "UNSURE": 2
+    },
+    "round2FindingTally": {
+      "PASS": 135,
+      "REVISE": 15
+    },
+    "blocks": 0,
+    "itemsEditedAfterLastReview": 13
+  },
+  "needTagDecisions": {
+    "figure-aristotle": "work+decision (board) + self (inferred, kept): fits purpose / who am I becoming; persona reviewer agrees",
+    "figure-laozi": "tired (board) + calm (inferred, kept); persona reviewer agrees",
+    "figure-confucius": "love (board) + family (inferred, kept); family is a one-guide chip",
+    "figure-marcus-aurelius": "tired (board) + calm (inferred, kept); persona reviewer agrees",
+    "figure-sun-tzu": "work + decision (both board), unchanged",
+    "book-dhammapada": "tired (board) + calm (inferred, kept); persona reviewer: calm fits strongly, tired fits an anger-centred guide weakly",
+    "book-i-ching": "decision (board) only; the proposed self tag was dropped so Kinh Dich does not crowd the Self chip",
+    "chipFilterNote": "Tired and Calm now list the same four guides (Noa, Lao Tzu, Marcus, Dhammapada), so Calm adds no new result; Decisions has five (Rowan, Zoe, Aristotle, Sun Tzu, I Ching). Owner may drop Calm from the weakest match or accept."
+  },
+  "ownerDecisions": [
+    "FROZEN-FLAW (vi art lines claim how the image was made, unverified): Aristotle «theo tưởng tượng của Nilaza» -> suggested «Ảnh đại diện là tranh minh hoạ. Không ai biết chắc Aristotle trông thế nào.»; Dhammapada «do Nilaza vẽ» -> «Ảnh đại diện là tranh minh hoạ.»",
+    "FROZEN-FLAW: Aristotle source title «Đạo đức học Nicomachus» (Vietnamese editions usually print «Nicomaque», not confirmed); «dòng họ» odd; «bài giảng» vs «sách»; Aristotle chip 3 mirrors Rowan's",
+    "FROZEN-FLAW: Marcus source note «điều trong tay mình và điều không» in Books 2 and 5 is really the Epictetus formula (Marcus has only its spirit); Dhammapada source note vi «cách đối với cơn giận» is truncated («cách đối phó/ứng xử với cơn giận»); the «guest» image echoes Rumi's Guest House; no «check the book» clause",
+    "Portrait provenance of all seven is unverified: new art lines claim only «illustration, not a photo / not an official likeness»; the Owner decides whether any «do Nilaza vẽ» claim may return",
+    "council true for Kinh Dich (premium-preview) and Sun Tzu: server council templates (ai-council.json) still name old guides; regenerating or deploying is a separate Owner approval",
+    "Runtime prompts (out of scope): family conflict that mentions abuse or fear must hit the safety frame first (Confucius); Sun Tzu prompt must block «defeat X» coaching and the deception / spy passages (thiên 1, 7, 13); Dhammapada and every book prompt must paraphrase or use a public-domain translation, never reproduce Thích Minh Châu or Buddharakkhita; despair must never get a «buông» reply (Lao Tzu); bullying must never get «absorb it» (Marcus); I Ching must never answer with a prediction",
+    "Optional: add «đang nguy hiểm thì gọi 115» to the Confucius promiseNote (no room in the 130-character limit without cutting a clause)",
+    "Wording left as drafted: EN promise mixes «Helps you» (new drafts) and «Together we» (Marcus board); Confucius voice sample is generic; Lao Tzu «phần còn lại vẫn là của bạn» faintly echoes Marcus",
+    "Voice-label wording, shelf order and cover images are Owner decisions handled elsewhere"
+  ],
+  "notVerified": [
+    "No human specialist (Hán học, Phật học, Hy-Lạp triết) read anything: every reviewer was an AI. Round-1 field experts relied on memory; round 2 fetched primary texts but the Analects 15.23 answer and the Dhammapada chapter name «Song Yếu» came from memory",
+    "The fixes applied after round 2 were not re-reviewed",
+    "Not tried on a real Android device, with TalkBack, at 150% text size, or logged in; layout of the longest strings (info line 300+ characters) is judged by character count only",
+    "Server prompts do not read these strings yet"
+  ],
+  "ownerDecision": "pending"
+}
