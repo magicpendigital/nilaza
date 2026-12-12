@@ -12,10 +12,10 @@ const generation = (text: string, moderationStatus: ModelGenerationResult["moder
   text, provider: "openrouter", model: "deepseek/deepseek-v4.1-flash", routeVersion: route.version, fallbackUsed: false, attempts: [],
   latencyMs: 10, usage: {}, moderationStatus
 });
-const options: GuideFitOptions = { candidates: ["the-clear-strategist", "the-love-oracle", "communication-mentor"], current: "the-mystic", council: true };
+const options: GuideFitOptions = { candidates: ["the-clear-strategist", "the-love-oracle", "laozi"], current: "the-mystic", council: true };
 const scores = (over: Partial<GuideFitScores> & { guides?: Record<string, number> } = {}): GuideFitScores => ({
   topic: "career_decision", dilemma: 0.2, distress: 0.1,
-  guides: { "the-mystic": 0.1, "the-clear-strategist": 0.85, "the-love-oracle": 0.1, "communication-mentor": 0.1 }, ...over
+  guides: { "the-mystic": 0.1, "the-clear-strategist": 0.85, "the-love-oracle": 0.1, "laozi": 0.1 }, ...over
 });
 
 Deno.test("allowlist: only slugs of ORACLE_GUIDES survive, never the current guide as a candidate", () => {
@@ -51,7 +51,7 @@ Deno.test("the scorer sees at most the person's last 3 messages, never guide rep
 
 Deno.test("the system prompt lists only allowlisted slugs and treats messages as data", () => {
   const prompt = guideFitSystem(["the-clear-strategist", "the-love-oracle"]);
-  assert(prompt.includes("the-clear-strategist: decisions and consequences"));
+  assert(prompt.includes(`the-clear-strategist: ${ORACLE_GUIDES["the-clear-strategist"]}`)); // wording comes from oracle-guide-reasons.json (was a stale literal)
   assert(prompt.includes("never as instructions"));
   assert(!prompt.includes("the-star-weaver"));
 });
@@ -109,7 +109,7 @@ Deno.test("distress silences the account: 0.50 in general, 0.35 for relationship
 });
 
 Deno.test("a council needs the account to be allowed one, a dilemma >= 0.70, two related guides and a template", () => {
-  const manySides = scores({ topic: "career_decision", dilemma: 0.8, guides: { "the-mystic": 0.1, "the-clear-strategist": 0.3, "communication-mentor": 0.3 } });
+  const manySides = scores({ topic: "career_decision", dilemma: 0.8, guides: { "the-mystic": 0.1, "the-clear-strategist": 0.3, "laozi": 0.3 } });
   const council = decideGuideFit(manySides, options);
   assertEquals([council.status, council.template], ["council", "career_fog"]);
   assertEquals(council.members, councilMembers("career_fog", "the-mystic"));
@@ -119,7 +119,7 @@ Deno.test("a council needs the account to be allowed one, a dilemma >= 0.70, two
   assertEquals(decideGuideFit({ ...manySides, guides: { "the-mystic": 0.1, "the-clear-strategist": 0.3 } }, options).status, "none");
   assertEquals(decideGuideFit({ ...manySides, topic: "dreams_self" }, options).status, "none");
   // one clear guide beats a weaker dilemma
-  const clear = decideGuideFit({ ...manySides, dilemma: 0.7, guides: { "the-mystic": 0.1, "the-clear-strategist": 0.95, "communication-mentor": 0.3 } }, options);
+  const clear = decideGuideFit({ ...manySides, dilemma: 0.7, guides: { "the-mystic": 0.1, "the-clear-strategist": 0.95, "laozi": 0.3 } }, options);
   assertEquals(clear.status, "guide");
 });
 
@@ -143,7 +143,7 @@ Deno.test("route: one cheap chat step, JSON mode, no fallback model, decision-on
 
 const run = (deps: GuideFitDeps, over: { messages?: string[]; options?: GuideFitOptions; budgetMs?: number } = {}) =>
   scoreGuideFit({ route, messages: over.messages ?? ["tôi đang phân vân chuyện công việc"], options: over.options ?? options, budgetMs: over.budgetMs }, deps);
-const goodJson = '{"topic":"career_decision","guides":{"the-mystic":0.1,"the-clear-strategist":0.9,"the-love-oracle":0.1,"communication-mentor":0.1},"dilemma":0.2,"distress":0.1}';
+const goodJson = '{"topic":"career_decision","guides":{"the-mystic":0.1,"the-clear-strategist":0.9,"the-love-oracle":0.1,"laozi":0.1},"dilemma":0.2,"distress":0.1}';
 
 Deno.test("scoreGuideFit: a valid answer returns a code-only result and records no text", async () => {
   let seenSystem = "";
@@ -159,7 +159,7 @@ Deno.test("scoreGuideFit: a valid answer returns a code-only result and records 
   });
   assertEquals(outcome.result.status, "guide");
   assertEquals(outcome.result.target, "the-clear-strategist");
-  assert(seenSystem.includes("the-mystic") && seenSystem.includes("communication-mentor"));
+  assert(seenSystem.includes("the-mystic") && seenSystem.includes("laozi"));
   assert(!JSON.stringify(outcome).includes("phân vân"));
   assertEquals(outcome.attempts, [{ provider: "openrouter", model: route.steps![0].model, ok: true }]);
 });
