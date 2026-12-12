@@ -102,7 +102,7 @@
  "managerTestPath": "Sau khi Owner duyệt mã băm và gói được áp: mở Hội đồng chuyện tình cảm, thấy Ines, Lão Tử, Aristotle. Chưa kiểm chứng trên điện thoại thật.",
  "residualRisk": "Gói chưa áp; trong lúc đó hàm ai-council đã deploy tự đổi tên cũ→mới khi đọc. Chưa thử phòng Hội đồng thật.",
  "externalActions": {
-  "databaseWrite": true,
+  "databaseWrite": false,
   "productionRelease": false
  },
  "note": "Owner approved applying the exact SHA-256 on 13/12/2026; applied with supabase db query --linked after re-checking the hash; read-back verified. The record stays a plan of the packet; this PR itself adds files only.",
