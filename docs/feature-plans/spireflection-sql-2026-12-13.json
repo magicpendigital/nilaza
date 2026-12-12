@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "taskId": "spireflection-sql-2026-12-13",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Backend/content data: SQL packet to fix the corrupted «spireflection practice» string in the live database (docs and SQL file only; not applied)",
+  "goal": "Write a one-file idempotent SQL packet and its note so the Owner can approve it by hash; it fixes the string on public.personas (tone, themes) and public.prompt_versions (prompt_text) for laozi and harmony-guide, in place. Nothing is applied or deployed by this change.",
+  "successCriteria": [
+    "The packet changes only rows that still hold the corrupted string and only for laozi and harmony-guide; no row is added or deleted and no pointer or version is changed.",
+    "Read-only checks on the live database confirm the scope (7 places, 0 outside) and the simulated result.",
+    "The note lists the SHA-256, verified and not verified, what is excluded (no Edge Function deploy) and rollback."
+  ],
+  "writeScope": [
+    "supabase/content-packets/persona-spireflection/persona-spireflection-20261213.sql",
+    "docs/release/PERSONA_SPIREFLECTION_SQL_PACKET_2026-12-13.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No app, Admin or Edge Function code; no deploy; no SQL applied by this change.",
+    "No secret or .env read; the live database was read only through SELECT.",
+    "Tarot and persona-detail «reflection practice» suspects stay untouched."
+  ],
+  "impact": {
+    "entryPoint": "No new entry point; the Lão Tử and Harmony Guide prompts and their tone/theme labels lose a corrupted word once the Owner applies the packet.",
+    "dataWrite": "After approval only: personas.tone (2 rows), personas.themes (1 row), prompt_versions.prompt_text (4 rows), edited in place. This change itself writes no database.",
+    "backendContract": "ai-persona-chat reads the persona row and the active prompt from the database; no contract change. The bundled JSON fallback in v23 stays as is until a separate deploy decision.",
+    "adminVisibility": "Admin shows the corrected tone/theme labels and prompt text for the two guides after apply.",
+    "privacySafety": "No user data touched; no secret read or set; one word replaced.",
+    "observability": "Read-only readback queries are written in the packet and will be recorded in a receipt after apply.",
+    "rollback": "Per-row reverse edit of the listed lines and three arrays; no table-wide replace (see the note, section 4)."
+  },
+  "canonicalContracts": [
+    "supabase/content-packets/persona-spireflection/persona-spireflection-20261213.sql",
+    "docs/release/PERSONA_SPIREFLECTION_SQL_PACKET_2026-12-13.vi.md"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "supabase/content-packets/persona-kpc-free/persona-kpc-free-20261212.sql",
+      "sha256": "838b56f46bf7014f21c1bf09ec4de7e6c9d41c884fc9f41de09173bbc95a22a7",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "docs/release/PERSONA_KPC_FREE_SQL_PACKET_2026-12-12.vi.md",
+      "sha256": "104c04a635f69e44a6c334243b2600d76bbbca6491d76847c36ae0669e69f3c5",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    },
+    {
+      "path": "docs/content-reviews/spireflection-fix-2026-12-12.json",
+      "sha256": "d99d99865a468286fe9194d5c67818d1c90b70174eacd25188024e437b06b2f2",
+      "reason": "Quy trình / hợp đồng liên quan, chỉ đọc."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ và preflight lập TRƯỚC khi sửa."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Chỉ đổi một từ trong giọng điệu/chủ đề đi vào prompt; không đổi bộ ghép."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Một reviewer độc lập gộp ba vai rà ba chỗ sửa, cả ba PASS; hồ sơ docs/content-reviews/spireflection-fix-2026-12-12.json. Sources không chạy vì không đổi nguồn."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API ngoài; chỉ TypeScript trong repo và Deno chuẩn."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "After approval: two UPDATE statements run by the project owner role through the SQL runner; RLS and verify_jwt unchanged.",
+    "sensitiveData": "No user data in the change; only guide labels and prompt text.",
+    "secretsLogging": "No secret read or written; .env not read.",
+    "externalInput": "Packet hash checked before run; no free-text input.",
+    "dependencies": "No package added.",
+    "migrationRelease": "SQL needs Owner approval by hash; any Edge Function deploy is a separate decision.",
+    "stopCondition": "Stop if the hash differs, if the count of changed rows is not 7 places (3 personas cells, 4 prompt rows), or if the readback still shows the string.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Record and preflight before writing the packet where possible; branch cut from origin/main at 9ed487b (13/12/2026).",
+    "paths": [
+      "supabase/content-packets/persona-spireflection/persona-spireflection-20261213.sql",
+      "docs/release/PERSONA_SPIREFLECTION_SQL_PACKET_2026-12-13.vi.md",
+      "PLAN.md",
+      "docs/feature-plans/spireflection-sql-2026-12-13.json"
+    ]
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở ghi chú gói SQL: đọc phạm vi, mã băm và phần «chưa kiểm chứng»; sau khi Owner duyệt và áp, đọc lại bằng hai truy vấn kiểm trong tệp SQL.",
+  "residualRisk": "SQL not applied; no live call after the change; the bundled fallback in the deployed function still holds the old string until a separate deploy; prompt quality before/after not measured.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "SQL packet and note only; applying it needs the Owner approval by hash.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Refactor backend không đổi màn hình hay luồng người dùng."
+  }
+}
