@@ -1,6 +1,6 @@
 # Gói «Hội đồng theo Người dẫn v4»: một tệp SQL · 13/12/2026
 
-Trạng thái: **CHỜ OWNER DUYỆT** đúng mã băm bên dưới. Chưa áp gì. Mã nguồn và các hàm `ai-oracle-turn`, `ai-persona-chat`, `ai-council` đã gộp (PR #184, `099007b`) và deploy lên project `etfajmrwyywokgafzxsb`.
+Trạng thái: **ĐÃ ÁP ngày 13/12/2026** theo Owner duyệt «Duyệt áp gói SQL» đúng mã băm bên dưới (`supabase@2.108.0 db query --linked -f`, project `etfajmrwyywokgafzxsb`, mã băm tệp kiểm lại bằng nhau ngay trước khi chạy, lệnh thoát thành công). Đọc lại chỉ-đọc sau khi áp: 0 chỗ còn `communication-mentor` ở cả bốn mẫu và cấu hình; `love_confusion` = the-love-oracle, laozi, aristotle; `career_fog` = aristotle, the-love-oracle, laozi; `big_decision` = aristotle, the-love-oracle, laozi; `overthinking` = laozi, the-love-oracle; mặc định = the-mystic, inner-child-healer, the-love-oracle; dự phòng = the-mystic, the-astrologer, inner-child-healer, the-love-oracle, laozi, aristotle. Mã nguồn và các hàm `ai-oracle-turn`, `ai-persona-chat`, `ai-council` đã gộp (PR #184, `099007b`) và deploy lên project `etfajmrwyywokgafzxsb`.
 
 ## 1. Việc làm
 
@@ -20,7 +20,7 @@ Vì sao cần: hàm `ai-council` đọc đội hình từ bảng này. Bản đ�
 - Gói chỉ cập nhật dòng có `communication-mentor` nên chạy lại lần hai không đổi gì.
 
 Chưa kiểm chứng:
-- Chưa gọi thử một phòng Hội đồng thật trước và sau khi áp.
+- Chưa gọi thử một phòng Hội đồng thật (cần đăng nhập) trước và sau khi áp.
 - Chưa kiểm bảng có trigger hay không (gói không thêm hay xóa dòng).
 
 ## 3. Việc KHÔNG nằm trong gói này
