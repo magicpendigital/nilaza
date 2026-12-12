@@ -104,7 +104,7 @@ export function validateTarotManifest({ decks, cards, appSource, visualSource, l
 }
 
 // Active personas are a product surface, not a best-effort artwork lookup. Keep
-// every active persona explicitly mapped to its reviewed v2 thumbnail and cover,
+// every active persona explicitly mapped to its reviewed v2 or v3 thumbnail and cover,
 // so a renamed seed cannot silently fall back to another guide's portrait.
 export function validatePersonaManifest({ personas, visualSource, isFile, masterFile, imageSize }) {
   const errors = [];
@@ -150,14 +150,16 @@ export function validatePersonaManifest({ personas, visualSource, isFile, master
       ["thumbnail", "thumbnails", [800, 800]],
       ["cover", "covers", [1200, 1500]]
     ]) {
-      const expectedRuntime = `../assets/runtime/personas/${directory}/${persona.slug}-v2.jpg`;
       const actualRuntime = roles?.get(role);
+      // v3 art (13/12/2026) replaces v2 per guide; the v2 file stays in the repo for rollback.
+      const version = /-v3\.jpg$/.test(actualRuntime ?? "") ? "v3" : "v2";
+      const expectedRuntime = `../assets/runtime/personas/${directory}/${persona.slug}-${version}.jpg`;
       if (actualRuntime !== expectedRuntime) {
         errors.push(`${persona.slug}: ${role} must explicitly use ${expectedRuntime}`);
         continue;
       }
-      const runtimeAsset = `personas/${directory}/${persona.slug}-v2.jpg`;
-      const masterAsset = `personas/${directory}/${persona.slug}-v2.jpg`;
+      const runtimeAsset = `personas/${directory}/${persona.slug}-${version}.jpg`;
+      const masterAsset = `personas/${directory}/${persona.slug}-${version}.jpg`;
       if (!isFile(runtimeAsset)) errors.push(`${persona.slug}: missing runtime ${runtimeAsset}`);
       if (!masterFile(masterAsset)) {
         errors.push(`${persona.slug}: missing reviewed master ${masterAsset}`);
