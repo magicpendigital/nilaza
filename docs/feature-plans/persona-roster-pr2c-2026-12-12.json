@@ -90,7 +90,7 @@
   },
   {
    "path": "packages/content/data/persona-roster-v4.json",
-   "sha256": "bf40d1173e380fb3246fef6efba9635f533ec5d0d730afee8365a641019e2858",
+   "sha256": "cca1f65fbd17cd695ab72ea669a2e01436ec53dd4f93c34137958e7fdd064d03",
    "reason": "Roster data of the six new guides (PR2b)."
   },
   {
@@ -110,12 +110,12 @@
   },
   {
    "path": "apps/mobile/src/__tests__/personaRosterV4.test.ts",
-   "sha256": "888bfd2a2511dcca8f6a8b4903ba80529cb11912c5b8f9b47c25160d8f8bfca8",
+   "sha256": "6d433521008e92769f4ee6309dc8123b90ff6403f4f012f879b29827324edb87",
    "reason": "Roster tests."
   },
   {
    "path": "scripts/validate-data.mjs",
-   "sha256": "3293720d20e12a3edb99887efdb0ce92282231452285efc16b3f4731d4c4b3af",
+   "sha256": "a079594a65ecfb0980dfe481ca2657cc0c0ab282556a7fa99b34470a38bca7ae",
    "reason": "Roster data validation."
   },
   {
@@ -135,7 +135,7 @@
   },
   {
    "path": "PLAN.md",
-   "sha256": "ca8f2d86fc02653ca1a89f8c7de5f160d11680341ed3325982984b48c8ad59f6",
+   "sha256": "11a6a62c7f1e0e29ec45c01a5383bf3ba3386b56f332866a39e75e3d1f6020f0",
    "reason": "Current plan state."
   }
  ],
@@ -173,24 +173,7 @@
  },
  "workingTreeReview": {
   "note": "Record and preflight first ran on a clean worktree, before any code edit. The files below were then written by this same task and reviewed by the agent against the approved boards (tsc, jest, validate-data, design-contract checks, web-export screenshots, customer panel); the record was regenerated to add the dev-only preview route (apps/mobile/index.js, PersonaRosterPreview.tsx) used for web screenshots.",
-  "paths": [
-   "PLAN.md",
-   "apps/admin/workflow-catalog.js",
-   "apps/mobile/App.tsx",
-   "apps/mobile/index.js",
-   "apps/mobile/src/features/chat/ChatHub.tsx",
-   "apps/mobile/src/features/chat/__tests__/ChatHub.test.tsx",
-   "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
-   "docs/design/SCREEN_CONTRACTS.json",
-   "scripts/validate-data.mjs",
-   "apps/mobile/src/features/chat/__tests__/guideRoster.test.ts",
-   "apps/mobile/src/features/chat/guideRoster.ts",
-   "apps/mobile/src/features/persona/GuideDetail.tsx",
-   "apps/mobile/src/features/persona/PersonaRosterPreview.tsx",
-   "apps/mobile/src/features/persona/__tests__/GuideDetail.test.tsx",
-   "docs/customer-reviews/persona-roster-pr2c-2026-12-12.md",
-   "packages/content/data/persona-roster-v4-classics.json"
-  ]
+  "paths": []
  },
  "validationCommands": [
   "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
