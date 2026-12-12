@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "batchId": "persona-spireflection-rollout-2026-12-13",
+  "appliedOn": "2026-12-13",
+  "ownerApproval": "Owner approved applying the SQL packet by hash in chat on 13/12/2026 («Duyệt áp SQL»), after being shown the hash fe3c1dfd…3dfe, the scope (7 places) and the exclusion of any Edge Function deploy.",
+  "sql": {
+    "file": "supabase/content-packets/persona-spireflection/persona-spireflection-20261213.sql",
+    "sha256": "fe3c1dfd10ce4a5405a9305b2af934a32906ac837b21e6aeafb2a90a04ae3dfe",
+    "method": "npx supabase@2.108.0 db query --linked -f <file read from origin/main afe9d4e>, sha256 re-checked equal before the run (the read-only MCP SQL tool refused the UPDATE, so nothing was changed through it)",
+    "result": "APPLIED, exit 0, rows []"
+  },
+  "readback": {
+    "method": "read-only SELECT after the run",
+    "results": [
+      "personas with the old string: 0; prompt_versions with the old string: 0.",
+      "laozi tone {quiet,poetic,spiritual}; themes unchanged {simplicity,flow,letting_go,inner_peace}.",
+      "harmony-guide tone {poetic,quiet,spiritual}; themes {simplicity,flow,letting_go,spiritual}.",
+      "4 prompt rows (laozi and harmony-guide, vi and en): version 2026-06-28-persona-skill-v1, status active, active pointer unchanged (vi rows), CRLF kept, lengths 1103, 907, 1276, 1104 equal to the simulated result."
+    ]
+  },
+  "notDone": [
+    "No ai-persona-chat deploy (v23 stays; its bundled JSON fallback still holds the old string, visible only if the database cannot be read). A deploy would also ship the code of PR #174 and #176 and needs a separate Owner decision.",
+    "No call to the guides after the change; answer quality before/after not measured.",
+    "Two suspected «reflection practice» corruptions (Tarot art prompt, persona-detail list) untouched; the server was scanned only for «spireflection»."
+  ],
+  "rollback": "Per-row reverse edit of the lines and arrays named in docs/release/PERSONA_SPIREFLECTION_SQL_PACKET_2026-12-13.vi.md section 4; no table-wide replace."
+}
