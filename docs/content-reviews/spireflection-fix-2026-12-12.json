@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "batchId": "spireflection-fix-2026-12-12",
+  "feature": "Sửa chuỗi hỏng «spireflection practice» thành «spiritual»",
+  "dataFiles": [
+    "packages/content/data/personas-books.json",
+    "packages/content/data/personas-figures.json",
+    "packages/content/data/star-seeker-mvp-test-data.json"
+  ],
+  "reviewedAt": "2026-12-12",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (phiên này)",
+  "panel": [
+    {
+      "role": "combined: language-translation + safety-ethics + persona-fidelity",
+      "engine": "claude-subagent (Sonnet 5.5, medium), một lượt gộp ba vai vì chỉ đổi một từ"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "không chạy: không đổi nguồn hay trích dẫn"
+    }
+  ],
+  "rounds": 1,
+  "items": [
+    {
+      "id": "figure-laozi-tone",
+      "contentSha256": "b53431d7b138ef1afdbd3454843d903b2bded3df99f9f618d46d2e020a358dee",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "combined",
+          "result": "PASS",
+          "note": "Chuỗi hỏng đúng là «spiritual» bị thay «ritual»; hợp giọng Lão Tử cạnh «quiet, poetic»; không thêm dự đoán, tôn giáo hay y tế."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "harmony-guide-tone-and-theme",
+      "contentSha256": "4e7c73c5b5a373581a3d027cc547340631de169e8f68683cec2e4cb431322c38",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "combined",
+          "result": "PASS",
+          "note": "Cả giọng điệu lẫn chủ đề đều là «spiritual». Nhận xét nhỏ không chặn: ở danh sách chủ đề «spiritual» là tính từ trong khi các mục khác là danh từ (simplicity, flow, letting_go); có thể đổi thành «spirituality» hoặc «inner_peace» nếu Owner muốn, nhưng ý gốc là «spiritual»."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "star-seeker-test-sentence",
+      "contentSha256": "57468d1dfd39a03251b0b4fdbdb2f1fa68bda330dc89bf959f470442a9a4aa20",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "combined",
+          "result": "PASS",
+          "note": "Bản en nay khớp bản vi («năng lực tinh thần» = spiritual capabilities); chỉ là dữ liệu thử."
+        }
+      ],
+      "proposedFix": null,
+      "ownerSpotCheck": true
+    }
+  ],
+  "summary": {
+    "pass": 3,
+    "revise": 0,
+    "block": 0,
+    "unsure": 0
+  },
+  "notVerified": [
+    "Chỉ một reviewer AI gộp ba vai, một lượt; không có chuyên gia người.",
+    "Cơ sở dữ liệu thật (bảng personas, prompt_versions) vẫn mang chuỗi hỏng cho đến khi áp SQL riêng; prompt thật chỉ đổi sau khi deploy ai-persona-chat.",
+    "Chưa chạy model thật."
+  ],
+  "openItems": [
+    "Hai chỗ nghi cùng kiểu lỗi thay chữ hàng loạt «ritual» → «reflection practice», chưa sửa: tarot-card-designs.json dòng 4826 (lời nhắc vẽ ảnh, «intimate learning reflection practice», có lẽ gốc là «learning ritual») và persona-detail-content.json dòng 145 («traditions of character, reflection practice, learning»). Cần tra bản chụp gốc (commit 2b91794) và Owner quyết có sửa không.",
+    "Nên rà rộng hơn các thư mục dữ liệu khác tìm «reflection practice» làm dấu hiệu của lỗi thay hàng loạt."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": null,
+    "note": "Owner chọn «Sửa lỗi spireflection» (12/12/2026); chưa duyệt kết quả cuối."
+  }
+}
