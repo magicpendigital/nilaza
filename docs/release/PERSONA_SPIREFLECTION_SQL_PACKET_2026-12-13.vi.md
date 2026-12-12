@@ -1,6 +1,6 @@
 # Gói «sửa chuỗi hỏng spireflection»: một tệp SQL · 13/12/2026
 
-Trạng thái: **SOẠN XONG, CHƯA ÁP.** Chờ Owner duyệt đúng mã băm bên dưới. Chưa deploy gì.
+Trạng thái: **ĐÃ ÁP ngày 13/12/2026** theo Owner duyệt «Duyệt áp SQL» đúng mã băm bên dưới (Supabase CLI `db query --linked`, thoát 0; đọc lại: 0 chỗ còn chuỗi hỏng, 4 prompt và 3 ô tone/themes đúng như mô phỏng). Chưa deploy gì. Biên nhận: `docs/release/persona-spireflection-rollout-2026-12-13/rollout-2026-12-13.json`.
 
 ## 1. Việc làm
 
@@ -21,7 +21,7 @@ Mã nguồn đã sửa từ [PR #179]; gói này chỉ đưa cơ sở dữ liệ
 - Văn bản prompt trên máy chủ dùng ký tự xuống dòng kiểu CRLF còn seed trong repo dùng LF, nên chúng khác nhau 9–10 ký tự mỗi dòng. Gói chỉ thay đúng cụm hỏng nên giữ nguyên CRLF; không đổi gì khác.
 
 Chưa kiểm chứng:
-- Chưa chạy SQL. Chưa gọi thử người dẫn thật sau khi sửa.
+- (Trước khi áp) Chưa gọi thử người dẫn thật sau khi sửa; sau khi áp vẫn chưa gọi thử.
 - Prompt gửi cho model chỉ đổi đúng một chữ trong dòng giọng điệu/chủ đề; chưa đo chất lượng trả lời trước và sau.
 
 ## 3. Việc KHÔNG nằm trong gói này
