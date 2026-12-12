@@ -37,6 +37,10 @@ function NilazaRoot() {
     const NumerologyTimePreview = require("./src/features/numerology/NumerologyTimePreview").default;
     return <SafeAreaProvider initialMetrics={initialWindowMetrics}><NumerologyTimePreview /></SafeAreaProvider>;
   }
+  if (__DEV__ && previewPath === "/__preview/persona-roster") {
+    const PersonaRosterPreview = require("./src/features/persona/PersonaRosterPreview").default;
+    return <SafeAreaProvider initialMetrics={initialWindowMetrics}><PersonaRosterPreview /></SafeAreaProvider>;
+  }
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <App />

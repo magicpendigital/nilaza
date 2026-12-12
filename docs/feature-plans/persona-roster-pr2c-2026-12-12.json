@@ -1,0 +1,226 @@
+{
+ "schemaVersion": 1,
+ "taskId": "persona-roster-pr2c-2026-12-12",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane B mobile app UI: persona roster v4 lot PR2c (Trò chuyện hub, Dành cho bạn, guide detail page, chat header), coded only from the Owner-approved v4 boards.",
+ "goal": "Hide the six old guides from the grid, search, Council picks and suggestions (data flag, no SQL, old chats still open), add need chips with the 'Thêm 4' fold, the 'Dành cho bạn' strip, 4:5 two-column guide cards, the v4 guide detail page with the AI info sheet, and the chat header subtitle, from the approved boards persona-v4-Hub, Hub-2, Detail, Detail-2 and Chat.",
+ "successCriteria": [
+  "The six old guides (the-shadow-mirror, calm-living-mentor, communication-mentor, harmony-guide, stoic-journal, strategic-thinker) are listed in data as hidden with a replacement; they never appear in the grid, search, Council picks, guide-fit or Oracle handoff; opening an old chat by id still works; no SQL and no change to status.",
+  "Need chips (Tất cả, Tình cảm, Công việc, Quyết định, Mệt mỏi, Thêm 4 → Bình tâm, Hiểu mình, Gia đình, Chiêm tinh) filter the grid from needTagCatalog; selecting a chip hidden behind Thêm 4 opens that row.",
+  "'Dành cho bạn lúc này' shows the last chat first, then fixed suggestions Noa, Aristotle, Ines for a new or guest user.",
+  "Cards are 4:5 in two columns with four text lines (role · voice, name + AI, nickname, Hợp khi), no text over the cover except the lock badge.",
+  "Detail page shows promise, Thử hỏi (prefills chat), three steps, voice sample, source, Cũng có thể hợp, info sheet stating AI, Báo cáo and 115; sections without approved board text are not drawn.",
+  "Chat header shows 'Nhân vật AI do Nilaza tạo' (Nilaza guides) or 'AI lấy cảm hứng từ {Name}' (masters and books).",
+  "tsc, mobile tests, validate:data, validate:governance, admin:check, design:contract checks and preflight pass."
+ ],
+ "writeScope": [
+  "apps/mobile/App.tsx",
+  "apps/mobile/src/features/chat/ChatHub.tsx",
+  "apps/mobile/src/features/chat/guideRoster.ts",
+  "apps/mobile/src/features/chat/__tests__/ChatHub.test.tsx",
+  "apps/mobile/src/features/chat/__tests__/guideRoster.test.ts",
+  "apps/mobile/src/features/persona/GuideDetail.tsx",
+  "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+  "apps/mobile/src/features/persona/PersonaRosterPreview.tsx",
+  "apps/mobile/index.js",
+  "apps/admin/workflow-catalog.js",
+  "apps/mobile/src/features/persona/__tests__/GuideDetail.test.tsx",
+  "apps/mobile/src/features/tarot/readerSuggest.ts",
+  "apps/mobile/src/__tests__/personaRosterV4.test.ts",
+  "packages/content/data/persona-roster-v4.json",
+  "packages/content/data/persona-roster-v4-classics.json",
+  "scripts/validate-data.mjs",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/customer-reviews/persona-roster-pr2c-2026-12-12.md",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "SQL, migrations, Edge Functions (the server Oracle list oracle-guide-reasons.json still names the old six until the Owner approves regeneration and deploy)",
+  "Approved guide text of the six new guides (not edited), cover art (no image is generated; missing covers use the board fallback)",
+  "Locked-guide 'MẪU' sample panel, share cards, report sheet with note, 115 frame, three text buttons under answers, 'Lưu vào Nhật ký' (not in this lot)"
+ ],
+ "impact": {
+  "entryPoint": "Trò chuyện tab list, guide detail page, chat room header, Oracle and Council hand-offs that name a guide.",
+  "dataWrite": "None at runtime; two bundled JSON files gain display data (hidden list with replacements; classics card/detail strings from the approved boards).",
+  "backendContract": "None: no Edge Function or SQL change; server still gates every AI call by persona tier.",
+  "adminVisibility": "No new Admin field; hidden flag is bundled data, status stays active so seed and server gate are untouched.",
+  "privacySafety": "Info sheet states AI, report path and 115; no new data collected.",
+  "observability": "No new event.",
+  "rollback": "Revert the PR; the old grid and detail page return.",
+  "surfacesUntouched": "Backend, Admin, Tarot, Astrology, Journal, Council engine."
+ },
+ "canonicalContracts": [
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "packages/content/data/persona-roster-v4.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record and check rules."
+  },
+  {
+   "path": "docs/design/ARTIFACT_REGISTRY.json",
+   "sha256": "0ce9b4572ada80c36f6dbf4dd7c7c74c84f258c49e1c0ec3d3144180ec8fe9fc",
+   "reason": "Registry entry persona-roster-v4-2026-12-07 (owner-approved 10/12)."
+  },
+  {
+   "path": "docs/design/SCREEN_CONTRACTS.json",
+   "sha256": "0d7968a969214a45ce62a385c9dabce735b81c174029dc0e1f99b353a1a73194",
+   "reason": "Screen contract rows persona-v4-* to update."
+  },
+  {
+   "path": "docs/design/persona-roster/roster-v2-2026-12-06.vi.md",
+   "sha256": "a7d2edd2c8724ebef79c20e76a4fb69166e2b78b6dbc04bb8ac63f31931507ec",
+   "reason": "Mapping of the six hidden guides to their replacements (section 2d)."
+  },
+  {
+   "path": "packages/content/data/persona-roster-v4.json",
+   "sha256": "cca1f65fbd17cd695ab72ea669a2e01436ec53dd4f93c34137958e7fdd064d03",
+   "reason": "Roster data of the six new guides (PR2b)."
+  },
+  {
+   "path": "apps/mobile/src/features/chat/ChatHub.tsx",
+   "sha256": "74bdbadfff911faf1b882954c155678839dd90e4d174843d9bdd4b1aec6caa51",
+   "reason": "Current guide list screen."
+  },
+  {
+   "path": "apps/mobile/src/features/chat/__tests__/ChatHub.test.tsx",
+   "sha256": "995cf980aa23e2363d36d1840b5cfb37b5589f889549bfdf2b3c54e6f27b9acf",
+   "reason": "Current hub tests."
+  },
+  {
+   "path": "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+   "sha256": "4c785398b0a3a3738f99b2dc85ef41ab30d9c5e0b8e26ae6693b05bf1714da63",
+   "reason": "Chat room header."
+  },
+  {
+   "path": "apps/mobile/src/__tests__/personaRosterV4.test.ts",
+   "sha256": "6d433521008e92769f4ee6309dc8123b90ff6403f4f012f879b29827324edb87",
+   "reason": "Roster tests."
+  },
+  {
+   "path": "scripts/validate-data.mjs",
+   "sha256": "a079594a65ecfb0980dfe481ca2657cc0c0ab282556a7fa99b34470a38bca7ae",
+   "reason": "Roster data validation."
+  },
+  {
+   "path": "apps/mobile/App.tsx",
+   "sha256": "6031ad3f7f063f7208ce4511adae1a74f5c39710e7d31f5790186df713406edd",
+   "reason": "Chat tab list, detail page, suggestions."
+  },
+  {
+   "path": "apps/mobile/src/features/tarot/readerSuggest.ts",
+   "sha256": "94654708d87b257f29bf19eba59e4f01c8d2644964da1304fdf84d7a878be94c",
+   "reason": "Guide suggestions that point at old slugs."
+  },
+  {
+   "path": "docs/customer-reviews/persona-page-2026-12-06.md",
+   "sha256": "004350f8763833da841e0dcd3e56d0a748e9034fccb772a448868209b2b5b722",
+   "reason": "Customer panel record of the v3 persona page."
+  },
+  {
+   "path": "PLAN.md",
+   "sha256": "d5daa46dbca616b16b8382d86936ecba71fcce1020446f7e6d46ab03088ccd9f",
+   "reason": "Current plan state."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record and preflight before first edit; delivery rule: report and ask Owner once before merge."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Registry entry persona-roster-v4-2026-12-07 owner-approved 10/12/2026; boards Hub, Hub-2, Detail, Detail-2, Chat, States, Notes read; screens without a board are not coded."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Panel to be run on the build; record at docs/customer-reviews/persona-roster-pr2c-2026-12-12.md."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No new package."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Display only; server persona-access keeps the gate.",
+  "sensitiveData": "No user data read or written.",
+  "secretsLogging": "No secret read; .env not read.",
+  "externalInput": "Bundled data only.",
+  "dependencies": "No package added.",
+  "migrationRelease": "No migration, no deploy; merging to main redeploys Admin staging only.",
+  "stopCondition": "Stop if a hidden guide would still be offered by a suggestion path or a Premium account would see a Free label.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "note": "Record and preflight first ran on a clean worktree, before any code edit. The files below were then written by this same task and reviewed by the agent against the approved boards (tsc, jest, validate-data, design-contract checks, web-export screenshots, customer panel); the record was regenerated to add the dev-only preview route (apps/mobile/index.js, PersonaRosterPreview.tsx) used for web screenshots.",
+  "paths": []
+ },
+ "validationCommands": [
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "npm run validate:data",
+  "npm run validate:governance",
+  "npm run admin:check",
+  "npm run design:contract:test",
+  "npm run design:contract-check",
+  "node scripts/feature-preflight.mjs --ci --base origin/main"
+ ],
+ "managerTestPath": "Mở app > Trò chuyện: chip điều đang cần, dải Dành cho bạn, thẻ 4:5 hai cột; chạm một người dẫn để xem trang chi tiết (Thử hỏi điền sẵn ô chat), chạm ⓘ để xem 'Về {Tên} AI'; vào phòng chat xem dòng dưới tên. Chưa kiểm chứng trên điện thoại Android thật.",
+ "residualRisk": "Chưa thử trên điện thoại thật; Runa, Astrid, Rowan chưa có ảnh bìa riêng (dùng bìa cũ hoặc nền thay thế của bản vẽ); danh sách Oracle phía server còn sáu người dẫn cũ; Lão Tử, Khổng Tử, Tôn Tử, Kinh Dịch thiếu câu chữ chi tiết trên bản vẽ nên trang chi tiết chỉ vẽ phần có chữ đã duyệt.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": null,
+ "designReview": {
+  "status": "owner-approved",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-persona-roster-v4-2026-12-07",
+  "screens": [
+   "Hub Người dẫn v4 (persona-v4-Hub, persona-v4-Hub-2)",
+   "Chi tiết người dẫn (persona-v4-Detail, persona-v4-Detail-2)",
+   "Phòng chat, đầu trang (persona-v4-Chat)",
+   "Trạng thái (persona-v4-States)"
+  ],
+  "contractScreens": [
+   "persona-v4-Hub",
+   "persona-v4-Hub-2",
+   "persona-v4-States",
+   "persona-v4-Detail",
+   "persona-v4-Detail-2",
+   "persona-v4-Chat"
+  ],
+  "ownerApprovalReference": "Owner 10/12/2026 duyệt trang Người dẫn v4 kèm sửa đổi chưa vẽ lại (ghi trong registry entry persona-roster-v4-2026-12-07); 11/12/2026 Owner: 'Mã thẳng từ v4'."
+ },
+ "customerReview": {
+  "personas": [
+   "gen_z_discovery_customer_qa_agent",
+   "emotional_reflection_customer_qa_agent",
+   "wisdom_mentor_customer_qa_agent",
+   "social_sharer_customer_qa_agent",
+   "premium_buyer_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/persona-roster-pr2c-2026-12-12.md",
+  "purchasePsychology": "Open guides first; Premium label only on locked cards with a text word; no countdown, fake discount or price on the list; Premium accounts see no Free label.",
+  "shareMotivation": "No share surface in this lot (share cards deferred)."
+ }
+}

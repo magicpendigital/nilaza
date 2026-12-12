@@ -56,6 +56,11 @@ export type PersonaChatRoomProps = {
   openingLine?: string;
   /** What the guide is inspired by, e.g. "sách Kinh Dịch"; defaults to the guide's name. */
   personaInspiration?: string;
+  /** Roster v4 header (board persona-v4-Chat): "Ines AI" over "Nhân vật AI do Nilaza tạo" (or "AI lấy cảm hứng từ Aristotle"). Absent = the old header. */
+  headerTitle?: string;
+  headerSubtitle?: string;
+  /** The box was filled by a "Thử hỏi" tap: say so, so nothing is sent without the reader pressing Send. */
+  prefilledNote?: string;
   personaName: string;
   personaPrompts: string[];
   personaThumbnail: ImageSourcePropType;
@@ -98,6 +103,9 @@ export function PersonaChatRoom({
   onSend,
   openingLine,
   personaInspiration,
+  headerTitle,
+  headerSubtitle: headerSubtitleOverride,
+  prefilledNote,
   personaName,
   personaPrompts,
   personaThumbnail,
@@ -169,7 +177,7 @@ export function PersonaChatRoom({
   const titlePrefix = language === "vi" ? "Người dẫn đường AI lấy cảm hứng từ" : "AI guide inspired by";
   const inspiration = personaInspiration || personaName;
   // The header line stays short so it fits beside the buttons; the full brief is in the notice below it.
-  const headerSubtitle = language === "vi" ? `AI · lấy cảm hứng từ ${inspiration}` : `AI · inspired by ${inspiration}`;
+  const headerSubtitle = headerSubtitleOverride ?? (language === "vi" ? `AI · lấy cảm hứng từ ${inspiration}` : `AI · inspired by ${inspiration}`);
   const transparencyBrief = language === "vi"
     ? `${titlePrefix} ${inspiration}. Không phải ${personaInspiration ? "tác giả, cuốn sách" : "người thật"} hay đại diện chính thức.`
     : `${titlePrefix} ${inspiration}. Not ${personaInspiration ? "the author, the book" : "the real person"} or an official representative.`;
@@ -235,7 +243,7 @@ export function PersonaChatRoom({
             onResumeSession={onResumeSession}
             sessions={sessionSummaries}
             subtitle={headerSubtitle}
-            title={personaName}
+            title={headerTitle ?? personaName}
           />
         }
         composer={
@@ -255,6 +263,7 @@ export function PersonaChatRoom({
             {guideFit?.carry?.showRow ? (
               <GuideFitCarryRow language={language} ticked={guideFit.carry.ticked} onToggle={guideFit.carry.onToggle} onBack={guideFit.carry.onBack} />
             ) : null}
+            {prefilledNote && input.trim() ? <Text testID="persona-prefilled-note" style={styles.prefilledNote}>{prefilledNote}</Text> : null}
             {showThreadReplies ? <QuickReplyRail wrap prompts={quickReplies.slice(0, 2)} onSelect={(prompt) => onSend(prompt.label)} /> : null}
             <ChatComposer
               sendLabel={language === "vi" ? "Gửi" : "Send"}
@@ -560,5 +569,12 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     color: colors.gold,
     fontFamily: typography.bodySemiBoldFontFamily,
     fontSize: 13
+  },
+  prefilledNote: {
+    color: colors.textSmall,
+    fontFamily: typography.bodyFontFamily,
+    fontSize: 12.5,
+    lineHeight: 17,
+    marginBottom: spacing.xs
   }
 });
