@@ -698,6 +698,30 @@ for (const id of rosterGuideIds) {
   assert(personaShortNames.personas[id].short.vi === guide.name && personaShortNames.personas[id].opener.vi === guide.opener.vi && personaShortNames.personas[id].tagline.vi === guide.tagline.vi && personaShortNames.personas[id].reviewStatus === "pending-owner", label + " must match persona-short-names.json and stay pending-owner there");
 }
 assert(rosterV4.blockC.vi.length === rosterV4.blockC.en.length && rosterV4.blockC.vi.length >= 6, "persona-roster-v4.json blockC must list the shared rules in vi and en");
+// Roster v4 PR2c (12/12/2026): the old guides are hidden by a display flag (no status change, no SQL) and the classics get card/detail data.
+const rosterClassics = readJson("packages/content/data/persona-roster-v4-classics.json");
+const hiddenOldSlugs = ["the-shadow-mirror", "calm-living-mentor", "communication-mentor", "harmony-guide", "stoic-journal", "strategic-thinker"];
+assert(rosterClassics.hiddenGuides.length === hiddenOldSlugs.length && hiddenOldSlugs.every((slug) => rosterClassics.hiddenGuides.some((entry) => entry.slug === slug)), "persona-roster-v4-classics.json must hide exactly the six old guides");
+for (const entry of rosterClassics.hiddenGuides) {
+  const hidden = allPersonas.find((item) => item.id === entry.id);
+  const replacement = allPersonas.find((item) => item.id === entry.replacedBy.id);
+  assert(hidden && hidden.slug === entry.slug, `persona-roster-v4-classics hidden guide ${entry.id} must exist with the same slug`);
+  assert(replacement && replacement.slug === entry.replacedBy.slug, `persona-roster-v4-classics replacement ${entry.replacedBy.id} must exist with the same slug`);
+  assert(!rosterClassics.hiddenGuides.some((other) => other.id === replacement.id), `persona-roster-v4-classics replacement ${replacement.id} must not itself be hidden`);
+}
+const hiddenIdSet = new Set(rosterClassics.hiddenGuides.map((entry) => entry.id));
+const shelfIds = Object.values(rosterClassics.shelves).flat();
+assert(shelfIds.every((id) => allPersonas.some((item) => item.id === id) && !hiddenIdSet.has(id)), "persona-roster-v4-classics shelves must list existing, visible guides only");
+assert(allPersonas.filter((item) => !hiddenIdSet.has(item.id)).every((item) => shelfIds.includes(item.id)) && new Set(shelfIds).size === shelfIds.length, "persona-roster-v4-classics shelves must hold every visible guide exactly once");
+for (const id of shelfIds) assert(/^#[0-9A-Fa-f]{6}$/.test(rosterClassics.accents[id] ?? ""), `persona-roster-v4-classics needs an accent colour for ${id}`);
+for (const [id, guide] of Object.entries(rosterClassics.guides)) {
+  const label = "persona-roster-v4-classics." + id;
+  assert(allPersonas.some((item) => item.id === id) && !hiddenIdSet.has(id), label + " must be an existing visible guide");
+  assertLocalized(guide.name, label + ".name");
+  for (const key of ["role", "voice", "tagline", "fitWhen"]) assertLocalized(guide[key], label + "." + key);
+  assert(guide.needTags.length >= 1 && guide.needTags.every((tag) => rosterTagIds.has(tag.id) && ["board", "inferred"].includes(tag.source)), label + " needTags must use the catalog and say where each tag comes from");
+}
+assert(shelfIds.every((id) => rosterV4.guides[id] || rosterClassics.guides[id]), "every visible guide needs card data in persona-roster-v4.json or persona-roster-v4-classics.json");
 // Quotes attributed to a figure or a book must be labelled paraphrases, never presented as verbatim lines.
 for (const section of personaDetailContent) {
   const owner = allPersonas.find((persona) => persona.id === section.ownerId);

@@ -155,7 +155,9 @@ import { googleSignInEnabled, signInWithGoogleAccount } from "./src/auth/googleA
 import type { GoogleSignInOutcome } from "./src/auth/googleSignIn";
 import { AiCouncilRoom, type AiCouncilRoomProps, type AiCouncilSessionSummary, useAiCouncilRoom } from "./src/features/council";
 import { OracleRoom } from "./src/features/oracle";
-import { ChatHub } from "./src/features/chat/ChatHub";
+import { ChatHub, relativeDayLabel as hubDayLabel, type HubForYou } from "./src/features/chat/ChatHub";
+import { forYouItems, guideAccent, guideProfile, isHiddenGuide, replacementFor, replacementSlug } from "./src/features/chat/guideRoster";
+import { GuideDetail, type GuideDetailRelated } from "./src/features/persona/GuideDetail";
 import { JournalHome } from "./src/features/journal/JournalHome";
 import { savedReadingCards } from "./src/features/journal/savedReading";
 import { cardInline, cardSubtitle, cardTitle } from "./src/features/tarot/cardName";
@@ -1923,7 +1925,7 @@ const situationEntries: Array<{
   {
     id: "overthinking",
     icon: "cloudy-night-outline",
-    personaSlug: "calm-living-mentor",
+    personaSlug: "inner-child-healer",
     label: { vi: "Mình đang overthinking", en: "I'm overthinking" },
     detail: { vi: "Gỡ rối thành một bước dễ thở.", en: "Untangle it into one breathable step." },
     prompt: {
@@ -1934,7 +1936,7 @@ const situationEntries: Array<{
   {
     id: "text-someone",
     icon: "chatbubble-ellipses-outline",
-    personaSlug: "communication-mentor",
+    personaSlug: "the-love-oracle",
     label: { vi: "Giúp mình nhắn tin", en: "Help me text someone" },
     detail: { vi: "Nói thật nhưng vẫn tinh tế.", en: "Be honest without sounding harsh." },
     prompt: {
@@ -2168,7 +2170,7 @@ function buildOracleHandoffContext(text: string, intent: OracleIntent): OracleHa
     sourceId: nowId(),
     userMessage: text,
     safeSummary: summarizeForSafety(text),
-    suggestedPersonaSlug: loveSignal ? "communication-mentor" : careerSignal ? "aristotle" : "the-mystic",
+    suggestedPersonaSlug: loveSignal ? "the-love-oracle" : careerSignal ? "aristotle" : "the-mystic",
     suggestedCouncilTemplateId: loveSignal ? "love_confusion" : careerSignal ? "career_fog" : decisionSignal ? "big_decision" : "overthinking",
     suggestedTarotTopic: loveSignal ? "love" : careerSignal ? "career" : decisionSignal ? "decision" : "self",
     suggestedTarotSpread: decisionSignal || loveSignal || careerSignal ? "situation-challenge-advice" : "past-present-future",
@@ -4394,7 +4396,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   };
   const askBookQuoteGuide = (quote: BookQuoteOfDay) => {
     recordEvent("book_quote_chat_opened", { book: quote.book, feature: BOOK_QUOTE_FEATURE_ID });
-    openChat("room", quote.file.personaId, bookQuoteHandoff(quote, language));
+    // The old book guides are hidden from the hub (roster v4); the same book talks through its approved replacement.
+    openChat("room", replacementFor(quote.file.personaId)?.id ?? quote.file.personaId, bookQuoteHandoff(quote, language));
   };
   const writeBookQuoteJournal = (quote: BookQuoteOfDay) => {
     recordEvent("book_quote_journal_opened", { book: quote.book, feature: BOOK_QUOTE_FEATURE_ID });
@@ -4569,7 +4572,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       return;
     }
     if (action.kind === "ask_guide") {
-      const persona = personas.find((item) => item.slug === context.suggestedPersonaSlug) ?? personas.find((item) => item.slug === "the-mystic") ?? selectedPersona;
+      const persona = personas.find((item) => item.slug === replacementSlug(context.suggestedPersonaSlug ?? "")) ?? personas.find((item) => item.slug === "the-mystic") ?? selectedPersona;
       openChat("room", persona.id, buildOracleChatHandoffContext(context, language));
       recordEvent("oracle_handoff_completed", { target: "persona", personaId: persona.id });
       return;
@@ -4655,7 +4658,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   };
 
   const startSituation = (situation: (typeof situationEntries)[number]) => {
-    const persona = personas.find((item) => item.slug === situation.personaSlug) ?? recommendedPersonasForProfile(profile)[0] ?? personas[0];
+    const persona = personas.find((item) => item.slug === replacementSlug(situation.personaSlug)) ?? recommendedPersonasForProfile(profile)[0] ?? personas[0];
     const prompt = localizedText(situation.prompt, language);
     setChatHandoffContext(undefined);
     setSelectedPersonaId(persona.id);
@@ -6757,9 +6760,13 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             <Text style={styles.personaFloatingCtaText}>
               {!canViewContentTier(selectedPersona.accessTier, displayedTier)
                 ? c.upgrade
-                : language === "vi"
-                  ? (isOwnerPreviewActive ? "Xem trước chat" : "Bắt đầu chat")
-                  : (isOwnerPreviewActive ? "Preview chat" : "Start chat")}
+                : guideProfile(selectedPersona.id, language)
+                  ? language === "vi"
+                    ? `${isOwnerPreviewActive ? "Xem trước: trò" : "Trò"} chuyện với ${personaBookTitle(selectedPersona, language) ?? personaShortName(selectedPersona, language)}`
+                    : `${isOwnerPreviewActive ? "Preview: chat" : "Chat"} with ${personaBookTitle(selectedPersona, language) ?? personaShortName(selectedPersona, language)}`
+                  : language === "vi"
+                    ? (isOwnerPreviewActive ? "Xem trước chat" : "Bắt đầu chat")
+                    : (isOwnerPreviewActive ? "Preview chat" : "Start chat")}
             </Text>
             <Ionicons
               name={!canViewContentTier(selectedPersona.accessTier, displayedTier) ? "sparkles-outline" : "arrow-forward-outline"}
@@ -7147,7 +7154,8 @@ function personaGoalScore(persona: Persona, profile: Profile) {
 }
 
 function recommendedPersonasForProfile(profile: Profile) {
-  return [...personas]
+  return personas
+    .filter((persona) => !isHiddenGuide(persona.id))
     .map((persona) => ({ persona, score: personaGoalScore(persona, profile) }))
     .sort((a, b) => b.score - a.score)
     .filter((item) => item.score > 0)
@@ -7412,6 +7420,7 @@ function ChatScreen({
   const personaDomainVisuals = personaDomainVisualsFor(colors);
   const styles = useThemedStyles(makeStyles);
   const [detailTab, setDetailTab] = useState<PersonaDetailTab>("reflections");
+  const [prefilledFromDetail, setPrefilledFromDetail] = useState(false);
   const intro = language === "vi"
     ? "Cuộc trò chuyện này là mô phỏng AI lấy cảm hứng, không phải người thật hay đại diện chính thức."
     : "This is an inspired AI simulation, not the real person or an official representative.";
@@ -7452,39 +7461,66 @@ function ChatScreen({
       setSelectedPersonaId(personaId);
       setMode("detail");
     };
+    const visiblePersonas = personas.filter((persona) => !isHiddenGuide(persona.id));
+    const now = new Date();
+    const isGuideAvailable = (personaId: string) => visiblePersonas.some((persona) => persona.id === personaId);
+    const forYouGuide = (personaId: string, line: string, key: string): HubForYou | undefined => {
+      const persona = personasById[personaId];
+      if (!persona) return undefined;
+      return { key, name: personaBookTitle(persona, language) ?? personaShortName(persona, language), thumbnail: getPersonaThumbnail(persona), line, ai: true, onPress: () => openGuide(personaId) };
+    };
+    const forYou: HubForYou[] = [];
+    if (latest && latest.kind !== "persona") {
+      // The last chat was with Oracle or the Council: the strip shows it first, as "Tiếp tục".
+      forYou.push({
+        key: `recent-${latest.kind}`,
+        name: latest.kind === "oracle" ? "Oracle" : language === "vi" ? "Hội đồng" : "Council",
+        icon: latest.kind === "oracle" ? "sparkles-outline" : "people-outline",
+        line: `${language === "vi" ? "Tiếp tục" : "Continue"} · ${hubDayLabel(latest.updatedAt, now, language)}`,
+        ai: false,
+        onPress: () => onOpenRecentConversation(latest)
+      });
+    }
+    for (const item of forYouItems({ lastPersonaId: latest?.kind === "persona" ? latest.personaId : undefined, isAvailable: isGuideAvailable })) {
+      if (forYou.length >= 3) break;
+      const line = item.continueChat && latest
+        ? `${language === "vi" ? item.line.vi : item.line.en} · ${hubDayLabel(latest.updatedAt, now, language)}`
+        : language === "vi" ? item.line.vi : item.line.en;
+      const entry = forYouGuide(item.personaId, line, item.personaId);
+      if (entry) forYou.push(entry);
+    }
     return (
       <ChatHub
         language={language}
-        now={new Date()}
-        recent={latest ? {
-          title: latest.title,
-          snippet: latest.latestText ?? latest.preview,
-          updatedAt: latest.updatedAt,
-          thumbnail: latestPersona ? getPersonaThumbnail(latestPersona) : undefined,
-          icon: latest.kind === "oracle" ? "sparkles-outline" : latest.kind === "council" ? "people-outline" : "chatbubble-ellipses-outline"
-        } : undefined}
+        forYou={forYou}
         councilThumbnails={councilRoomProps.personas.map((persona) => getPersonaThumbnail(persona))}
-        guides={personas.map((persona) => {
+        guides={visiblePersonas.map((persona) => {
           const locked = !canViewContentTier(persona.accessTier, displayedTier);
+          const profile = guideProfile(persona.id, language);
           return {
             id: persona.id,
             name: personaBookTitle(persona, language) ?? personaShortName(persona, language),
-            tagline: personaTagline(persona, language),
+            tagline: profile?.tagline ?? personaTagline(persona, language),
             thumbnail: getPersonaThumbnail(persona),
+            cover: getPersonaCover(persona),
             // While Premium is not on sale a locked guide says "Sắp ra mắt"; once it is on sale it carries the "Premium" label.
             comingSoon: locked && !premiumOnSale,
             premiumLocked: locked && premiumOnSale,
             shelf: persona.type === "historical_figure" ? "masters" as const : persona.type === "book_inspired_guide" ? "books" as const : "nilaza" as const,
             kind: persona.type === "book_inspired_guide" ? "book" as const : "guide" as const,
-            artTint: personaPlaceholderArtTint(persona)
+            artTint: personaPlaceholderArtTint(persona),
+            role: profile?.role,
+            voice: profile?.voice,
+            accent: profile ? profile.accent : guideAccent(persona.id),
+            fitWhen: profile?.fitWhen,
+            needTags: profile?.needTags
           };
         })}
         showPlanLabels={displayedTier === "free" && premiumOnSale}
-        matches={(id, category, query) => {
+        matches={(id, query) => {
           const persona = personasById[id];
-          return !!persona && personaMatchesChatCategory(persona, category) && personaMatchesSearch(persona, language, query);
+          return !!persona && personaMatchesSearch(persona, language, query);
         }}
-        onOpenRecent={() => latest && onOpenRecentConversation(latest)}
         onOracle={() => setMode("oracle")}
         onCouncil={() => setMode("council")}
         onOpenGuide={openGuide}
@@ -7518,6 +7554,69 @@ function ChatScreen({
           setMode("room");
         }}
       />
+    );
+  }
+
+  const guideDetailProfile = mode === "detail" ? guideProfile(selectedPersona.id, language) : undefined;
+  if (mode === "detail" && guideDetailProfile) {
+    // Roster v4 detail page (boards persona-v4-Detail / Detail-2). Guides without an approved profile keep the older page below.
+    const detailLocked = !canViewContentTier(selectedPersona.accessTier, displayedTier);
+    const detailBookTitle = personaBookTitle(selectedPersona, language);
+    const detailName = detailBookTitle ?? personaShortName(selectedPersona, language);
+    const detailQuoteBook = bookQuoteBookForPersona(selectedPersona.id);
+    const related: GuideDetailRelated[] = (guideDetailProfile.detail?.alsoFits.ids ?? [])
+      .filter((id) => !isHiddenGuide(id) && !!personasById[id])
+      .map((id) => {
+        const other = personasById[id];
+        const otherProfile = guideProfile(id, language);
+        return {
+          id,
+          name: personaBookTitle(other, language) ?? personaShortName(other, language),
+          role: otherProfile?.role ?? "",
+          voice: otherProfile?.voice ?? "",
+          tagline: otherProfile?.tagline ?? personaTagline(other, language),
+          accent: guideAccent(id),
+          thumbnail: getPersonaThumbnail(other),
+          onPress: () => {
+            onClearHandoff();
+            setSelectedPersonaId(id);
+          }
+        };
+      });
+    return (
+      <GuideDetail
+        language={language}
+        name={detailName}
+        profile={guideDetailProfile}
+        cover={personaCover}
+        coverTint={personaPlaceholderArtTint(selectedPersona)}
+        locked={detailLocked}
+        related={related}
+        showCouncil={!!guideDetailProfile.detail?.alsoFits.council}
+        onOpenCouncil={() => setMode("council")}
+        onBack={() => setMode("list")}
+        onAsk={(prompt) => {
+          // The sentence is placed in the box only; nothing is sent until the reader presses Send.
+          onClearHandoff();
+          setChatInput(prompt);
+          setPrefilledFromDetail(true);
+          setMode("room");
+        }}
+      >
+        {detailQuoteBook && onOpenBookQuote ? (
+          <Pressable
+            testID="persona-book-quote"
+            accessibilityRole="button"
+            accessibilityLabel={`${bookQuoteFeatureTitle(language)}. ${language === "vi" ? `Một câu từ ${bookQuoteTitle(detailQuoteBook, language)}` : `A line from ${bookQuoteTitle(detailQuoteBook, language)}`}`}
+            style={styles.personaBookQuoteButton}
+            onPress={() => onOpenBookQuote(detailQuoteBook)}
+          >
+            <Ionicons name="book-outline" size={18} color={colors.gold} />
+            <Text style={styles.personaBookQuoteText}>{language === "vi" ? "Đọc một câu từ sách này" : "Read a line from this book"}</Text>
+            <Ionicons name="chevron-forward" size={16} color={colors.gold} />
+          </Pressable>
+        ) : null}
+      </GuideDetail>
     );
   }
 
@@ -7736,6 +7835,8 @@ function ChatScreen({
     );
   }
 
+  const roomProfile = guideProfile(selectedPersona.id, language);
+  const roomName = personaBookTitle(selectedPersona, language) ?? personaShortName(selectedPersona, language);
   return (
     <PersonaChatRoom
       chatError={chatError}
@@ -7754,8 +7855,8 @@ function ChatScreen({
       language={language}
       messages={currentMessages}
       activeSessionId={activePersonaSessionId}
-      onBack={() => setMode("detail")}
-      onChangeInput={setChatInput}
+      onBack={() => { setPrefilledFromDetail(false); setMode("detail"); }}
+      onChangeInput={(text) => { setPrefilledFromDetail(false); setChatInput(text); }}
       onNewChat={onNewChat}
       onReport={reportConversation}
       onResumeSession={onResumePersonaSession}
@@ -7784,12 +7885,15 @@ function ChatScreen({
         });
         onFeedback(language === "vi" ? "Cảm ơn bạn đã phản hồi." : "Thanks for the feedback.");
       }}
-      onSend={onSend}
+      onSend={(preset) => { setPrefilledFromDetail(false); onSend(preset); }}
       openingLine={personaOpener(selectedPersona, language)}
       personaInspiration={(() => {
         const title = personaBookTitle(selectedPersona, language);
         return title ? (language === "vi" ? `sách ${title}` : `the book ${title}`) : undefined;
       })()}
+      headerTitle={roomProfile ? `${roomName} AI` : undefined}
+      headerSubtitle={roomProfile?.chatHeaderSubtitle}
+      prefilledNote={prefilledFromDetail ? (language === "vi" ? "Câu đã sẵn, bấm Gửi khi bạn muốn." : "Sentence ready, press Send when you like.") : undefined}
       personaName={personaName}
       personaPrompts={personaPrompts}
       personaThumbnail={personaThumbnail}
