@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-13",
-  "status": "Bản nháp: lời của 7 người dẫn kinh điển gồm câu Owner đã duyệt trên bảng (Aristotle, Marcus Aurelius, Kinh Pháp Cú) và bản nháp chờ Owner duyệt (Lão Tử, Khổng Tử, Tôn Tử, Kinh Dịch, thông tin AI của Marcus, bản EN). Xem contentStatus từng người.",
-  "reviewStatus": "Đã qua 2 vòng rà soát chuyên trách (AI) ngày 13/12/2026, không còn BLOCK; chưa có chuyên gia người đọc. Chưa Owner duyệt phần nháp. Hồ sơ: docs/content-reviews/persona-roster-classics-2026-12-13.*",
+  "version": "2026-12-14",
+  "status": "approved",
+  "reviewStatus": "owner-approved",
   "scope": "Display data for the roster v4 lot PR2c: the seven masters and books on the approved boards, the colour dot of every guide, and the six old guides that are hidden from the grid. Nothing here changes a persona record, a status or a tier.",
   "sources": [
     "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-persona-roster-v4-2026-12-07 (boards persona-v4-Hub, persona-v4-Hub-2, persona-v4-Detail, persona-v4-Detail-2, persona-v4-Notes)",
@@ -150,12 +150,12 @@
           "vi": [
             "Mình bận suốt mà không biết để làm gì.",
             "Làm sao giữ được một thói quen tốt?",
-            "Mình phân vân giữa hai việc đều đáng làm."
+            "Hai việc đều hay, việc nào hợp điều mình hướng tới?"
           ],
           "en": [
             "I'm busy all the time and don't know what for.",
             "How do I keep a good habit going?",
-            "I'm torn between two things that are both worth doing."
+            "Both options are good. Which fits where I'm headed?"
           ]
         },
         "steps": [
@@ -195,12 +195,12 @@
           "en": "What do you want to be good at this for? Once you can answer that, we'll know which habit is worth keeping."
         },
         "sourceLead": {
-          "vi": "Nilaza dựng giọng này từ các bài giảng của Aristotle về sống tốt. Lời trong chat là diễn giải của AI, không phải trích nguyên văn.",
-          "en": "Nilaza builds this voice from Aristotle's lectures on living well. What you read in chat is an AI's interpretation, not a quotation."
+          "vi": "Nilaza dựng giọng này từ những tác phẩm của Aristotle về sống tốt. Lời trong chat là diễn giải của AI, không phải trích nguyên văn.",
+          "en": "Nilaza builds this voice from Aristotle's writings on living well. What you read in chat is an AI's interpretation, not a quotation."
         },
         "source": {
           "title": {
-            "vi": "Đạo đức học Nicomachus",
+            "vi": "Đạo đức học Nicomaque",
             "en": "Nicomachean Ethics"
           },
           "note": {
@@ -218,17 +218,17 @@
         },
         "infoLines": {
           "ai": {
-            "vi": "Aristotle ở đây là người dẫn AI. Nilaza dựng giọng này từ sách của Aristotle. Đây không phải Aristotle thật, và không tổ chức hay dòng họ nào của ông bảo trợ.",
-            "en": "Aristotle here is an AI guide. Nilaza builds this voice from Aristotle's books. This is not the real Aristotle, and no organization or family of his endorses it."
+            "vi": "Aristotle ở đây là người dẫn AI. Nilaza dựng giọng này từ sách của Aristotle. Đây không phải Aristotle thật, và không tổ chức nào bảo trợ. AI có thể trích hoặc hiểu sai sách, nên hãy đối chiếu với bản sách.",
+            "en": "Aristotle here is an AI guide. Nilaza builds this voice from Aristotle's books. This is not the real Aristotle, and no organization endorses it. The AI may misquote or misread the books, so check them."
           },
           "art": {
-            "vi": "Ảnh đại diện là tranh minh hoạ theo tưởng tượng của Nilaza. Không ai biết chắc Aristotle trông thế nào.",
-            "en": "The portrait is an illustration. No one knows for sure what Aristotle looked like."
+            "vi": "Ảnh đại diện do Nilaza AI minh hoạ, lấy cảm hứng từ tư tưởng của Aristotle. Không ai biết chắc ông trông thế nào.",
+            "en": "The portrait was illustrated by Nilaza AI, inspired by Aristotle’s ideas. No one knows for sure what he looked like."
           }
         }
       },
       "contentStatus": {
-        "state": "draft-pending-owner",
+        "state": "owner-approved",
         "draftDate": "2026-12-13",
         "fields": {
           "promise": {
@@ -236,7 +236,7 @@
             "en": "draft"
           },
           "tryAsking": {
-            "vi": "board",
+            "vi": "owner-edit",
             "en": "draft"
           },
           "steps": {
@@ -248,23 +248,24 @@
             "en": "draft"
           },
           "sourceLead": {
-            "vi": "board",
+            "vi": "owner-edit",
             "en": "draft"
           },
           "source": {
-            "vi": "board",
+            "vi": "owner-edit",
             "en": "draft"
           },
           "infoLines.ai": {
-            "vi": "board",
+            "vi": "owner-edit",
             "en": "draft"
           },
           "infoLines.art": {
-            "vi": "board",
+            "vi": "owner-edit",
             "en": "draft"
           }
         },
-        "alsoFitsStatus": "board"
+        "alsoFitsStatus": "board",
+        "approvedDate": "2026-12-14"
       }
     },
     "figure-laozi": {
@@ -384,13 +385,13 @@
             "en": "Laozi here is an AI guide, not the real Laozi, and no organization endorses it. Nilaza builds this voice around the Daodejing, a book long linked with the name Laozi (its authorship and dating are debated). The AI can misread or misquote the book, so check the book itself."
           },
           "art": {
-            "vi": "Ảnh đại diện là tranh minh hoạ, không phải ảnh hay chân dung thật.",
-            "en": "The portrait is an illustration, not a photo or a real likeness."
+            "vi": "Ảnh đại diện do Nilaza AI minh hoạ, lấy cảm hứng từ Đạo Đức Kinh. Không phải ảnh thật hay chân dung chính thức.",
+            "en": "The portrait was illustrated by Nilaza AI, inspired by the Daodejing. It is not a photo or an official likeness."
           }
         }
       },
       "contentStatus": {
-        "state": "draft-pending-owner",
+        "state": "owner-approved",
         "draftDate": "2026-12-13",
         "fields": {
           "promise": {
@@ -430,7 +431,8 @@
             "en": "draft"
           }
         },
-        "alsoFitsStatus": "draft"
+        "alsoFitsStatus": "draft",
+        "approvedDate": "2026-12-14"
       }
     },
     "figure-confucius": {
@@ -550,13 +552,13 @@
             "en": "Confucius here is an AI guide. Nilaza builds this voice from the Analects, sayings recorded by his students and later compilers, not a book he wrote. This is not the real Confucius, and no organization or family of his endorses it. The AI can misread or misremember the text, so check the Analects."
           },
           "art": {
-            "vi": "Ảnh đại diện là tranh minh hoạ, không phải ảnh thật hay chân dung chính thức.",
-            "en": "The portrait is an illustration, not a photo or an official likeness."
+            "vi": "Ảnh đại diện do Nilaza AI minh hoạ, lấy cảm hứng từ Luận Ngữ. Không phải ảnh thật hay chân dung chính thức.",
+            "en": "The portrait was illustrated by Nilaza AI, inspired by the Analects. It is not a photo or an official likeness."
           }
         }
       },
       "contentStatus": {
-        "state": "draft-pending-owner",
+        "state": "owner-approved",
         "draftDate": "2026-12-13",
         "fields": {
           "promise": {
@@ -596,7 +598,8 @@
             "en": "draft"
           }
         },
-        "alsoFitsStatus": "draft"
+        "alsoFitsStatus": "draft",
+        "approvedDate": "2026-12-14"
       }
     },
     "figure-marcus-aurelius": {
@@ -694,8 +697,8 @@
             "en": "Meditations"
           },
           "note": {
-            "vi": "Quyển 2 và 5: bắt đầu ngày mới, điều trong tay mình và điều không",
-            "en": "Books 2 and 5: starting the day, what is in your hands and what isn't"
+            "vi": "Quyển 2 và 5: bắt đầu ngày mới, giữ lòng vững trước điều không đổi được",
+            "en": "Books 2 and 5: starting the day, staying steady about what you can't change"
           }
         },
         "alsoFits": {
@@ -711,13 +714,13 @@
             "en": "This is an AI guide, not the real Marcus Aurelius, and no one speaks for him or endorses it. Its voice draws on Meditations, which he wrote privately to himself (the title came later), and on Stoic ideas. The AI may misquote or misunderstand them, so check the book."
           },
           "art": {
-            "vi": "Ảnh đại diện là tranh minh hoạ, không phải ảnh chụp hay chân dung chính thức.",
-            "en": "The portrait is an illustration, not a photo or an official likeness."
+            "vi": "Ảnh đại diện do Nilaza AI minh hoạ, lấy cảm hứng từ Suy tưởng của Marcus Aurelius. Không phải ảnh thật hay chân dung chính thức.",
+            "en": "The portrait was illustrated by Nilaza AI, inspired by Marcus Aurelius’s Meditations. It is not a photo or an official likeness."
           }
         }
       },
       "contentStatus": {
-        "state": "draft-pending-owner",
+        "state": "owner-approved",
         "draftDate": "2026-12-13",
         "fields": {
           "promise": {
@@ -741,7 +744,7 @@
             "en": "draft"
           },
           "source": {
-            "vi": "board",
+            "vi": "owner-edit",
             "en": "draft"
           },
           "infoLines.ai": {
@@ -753,7 +756,8 @@
             "en": "draft"
           }
         },
-        "alsoFitsStatus": "board"
+        "alsoFitsStatus": "board",
+        "approvedDate": "2026-12-14"
       }
     },
     "figure-sun-tzu": {
@@ -873,13 +877,13 @@
             "en": "Sun Tzu here is an AI guide. Nilaza builds this voice from The Art of War, an ancient military text traditionally credited to Sun Tzu (its authorship and dating are debated). This is not the real Sun Tzu, and no organization endorses it. The AI can misread or misremember the text, so check the original."
           },
           "art": {
-            "vi": "Ảnh đại diện là tranh minh hoạ, không phải ảnh thật hay chân dung chính thức.",
-            "en": "The portrait is an illustration, not a photo or an official likeness."
+            "vi": "Ảnh đại diện do Nilaza AI minh hoạ, lấy cảm hứng từ Binh pháp Tôn Tử. Không phải ảnh thật hay chân dung chính thức.",
+            "en": "The portrait was illustrated by Nilaza AI, inspired by The Art of War. It is not a photo or an official likeness."
           }
         }
       },
       "contentStatus": {
-        "state": "draft-pending-owner",
+        "state": "owner-approved",
         "draftDate": "2026-12-13",
         "fields": {
           "promise": {
@@ -919,7 +923,8 @@
             "en": "draft"
           }
         },
-        "alsoFitsStatus": "draft"
+        "alsoFitsStatus": "draft",
+        "approvedDate": "2026-12-14"
       }
     },
     "book-dhammapada": {
@@ -1021,7 +1026,7 @@
             "en": "Dhammapada"
           },
           "note": {
-            "vi": "Phẩm Song Yếu và phẩm Phẫn Nộ: ý nghĩ dẫn đầu, cách đối với cơn giận",
+            "vi": "Phẩm Song Yếu và phẩm Phẫn Nộ: ý nghĩ dẫn đầu, cách đối phó với cơn giận",
             "en": "The Pairs and Anger chapters: the mind leads, and how to meet anger"
           }
         },
@@ -1035,17 +1040,17 @@
         },
         "infoLines": {
           "ai": {
-            "vi": "Đây là người dẫn AI trò chuyện quanh Kinh Pháp Cú. Lời ở đây là diễn giải của AI, không phải nguyên văn sách, và không đại diện cho tôn giáo hay tổ chức nào.",
-            "en": "This is an AI guide built around the Dhammapada. What it says is an AI's interpretation, not the text itself, and it does not represent any religion or organization."
+            "vi": "Đây là người dẫn AI trò chuyện quanh Kinh Pháp Cú, tuyển tập kệ trong Kinh tạng Pali. Lời ở đây là diễn giải của AI, không phải nguyên văn, và không đại diện cho tôn giáo hay tổ chức nào. AI có thể hiểu sai, nên hãy đối chiếu với bản kinh.",
+            "en": "This is an AI guide built around the Dhammapada, a collection of verses in the Pali Canon. What it says is an AI’s interpretation, not the text itself, and it does not represent any religion or organization. The AI can misread it, so check the text."
           },
           "art": {
-            "vi": "Ảnh đại diện là tranh minh hoạ do Nilaza vẽ.",
-            "en": "The portrait is an illustration."
+            "vi": "Ảnh đại diện do Nilaza AI minh hoạ, lấy cảm hứng từ Kinh Pháp Cú. Không phải hình tượng chính thức của kinh hay của tôn giáo nào.",
+            "en": "The portrait was illustrated by Nilaza AI, inspired by the Dhammapada. It is not an official image of the text or of any religion."
           }
         }
       },
       "contentStatus": {
-        "state": "draft-pending-owner",
+        "state": "owner-approved",
         "draftDate": "2026-12-13",
         "fields": {
           "promise": {
@@ -1073,19 +1078,20 @@
             "en": "draft"
           },
           "source": {
-            "vi": "board",
+            "vi": "owner-edit",
             "en": "draft"
           },
           "infoLines.ai": {
-            "vi": "board",
+            "vi": "owner-edit",
             "en": "draft"
           },
           "infoLines.art": {
-            "vi": "board",
+            "vi": "owner-edit",
             "en": "draft"
           }
         },
-        "alsoFitsStatus": "board"
+        "alsoFitsStatus": "board",
+        "approvedDate": "2026-12-14"
       }
     },
     "book-i-ching": {
@@ -1202,13 +1208,13 @@
             "en": "This is an AI guide that chats about the I Ching (Zhou Yi), a layered ancient book with no single author. It began as a divination text and is read here only as a philosophy of change. What you read is an AI's interpretation and speaks for no school or organization. The AI can misread the book, so check it."
           },
           "art": {
-            "vi": "Ảnh đại diện là tranh minh hoạ, không phải ảnh bìa hay hình chính thức của bộ sách.",
-            "en": "The portrait is an illustration, not a book cover or an official image of the text."
+            "vi": "Ảnh đại diện do Nilaza AI minh hoạ, lấy cảm hứng từ Kinh Dịch. Không phải ảnh bìa hay hình chính thức của bộ sách.",
+            "en": "The portrait was illustrated by Nilaza AI, inspired by the I Ching. It is not a book cover or an official image of the text."
           }
         }
       },
       "contentStatus": {
-        "state": "draft-pending-owner",
+        "state": "owner-approved",
         "draftDate": "2026-12-13",
         "fields": {
           "promise": {
@@ -1248,8 +1254,10 @@
             "en": "draft"
           }
         },
-        "alsoFitsStatus": "draft"
+        "alsoFitsStatus": "draft",
+        "approvedDate": "2026-12-14"
       }
     }
-  }
+  },
+  "approval": "Owner duyệt trong chat ngày 14/12/2026: duyệt toàn bộ bản nháp của 7 người dẫn kinh điển (VI và EN), đồng ý sửa các lỗi chữ đã khóa (dòng ảnh, «Nicomaque», «bài giảng», «dòng họ», nguồn Marcus và Pháp Cú, chip Aristotle), dòng ảnh ghi «Nilaza AI minh hoạ, lấy cảm hứng từ …» trong chú thích ⓘ, bổ sung Tôn Tử và Kinh Dịch vào cờ mời Hội đồng. Rà soát bởi AI, chưa có chuyên gia người. contentStatus.fields ghi nguồn gốc từng dòng: board = bản vẽ Owner duyệt 10/12; draft = nháp 13/12; owner-edit = chữ bản vẽ đã được Owner cho sửa 14/12."
 }

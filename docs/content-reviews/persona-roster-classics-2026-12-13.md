@@ -1,6 +1,6 @@
 # Nội dung 7 người dẫn kinh điển: bảng khoảng trống và rà soát (13/12/2026)
 
-Trạng thái: **bản nháp chờ Owner duyệt**. Không dòng nào ở đây được ghi «Owner đã duyệt».
+Trạng thái: **Owner đã duyệt ngày 14/12/2026** (trả lời trong chat; xem mục 7). Rà soát chỉ do AI, chưa có chuyên gia người.
 Hồ sơ máy đọc được: [`persona-roster-classics-2026-12-13.json`](persona-roster-classics-2026-12-13.json).
 Dữ liệu: [`packages/content/data/persona-roster-v4-classics.json`](../../packages/content/data/persona-roster-v4-classics.json).
 
@@ -106,3 +106,12 @@ Cover ảnh còn thiếu của Runa, Astrid, Rowan và nhãn giọng («giọng�
 - 13 mục sửa sau vòng 2 chưa được rà lại.
 - Chưa thử trên máy Android thật, TalkBack, chữ cỡ 150% hay khi đã đăng nhập; độ dài dòng thông tin dài nhất (khoảng 300 ký tự) chỉ kiểm bằng đếm ký tự.
 - Prompt máy chủ chưa đọc các chuỗi này.
+
+## 7. Quyết định của Owner ngày 14/12/2026
+
+1. **Duyệt** các bản nháp của 7 người dẫn (VI và EN).
+2. **Sửa lỗi chữ đã khóa:** đã sửa Aristotle («Nicomaque», bỏ «dòng họ», «sách» thay «bài giảng», chip 3 mới), ghi chú nguồn Marcus (không còn nhận công thức của Epictetus), Pháp Cú («đối phó với cơn giận», nói rõ là tuyển tập kệ trong Kinh tạng Pali, thêm «đối chiếu với bản kinh»). Hình ảnh «vị khách» của Pháp Cú giữ nguyên vì Owner không yêu cầu đổi.
+3. **Dòng ảnh:** cả 7 người ghi «Ảnh đại diện do Nilaza AI minh hoạ, lấy cảm hứng từ …», chỉ hiện trong tờ thông tin khi bấm biểu tượng ⓘ, không hiện thẳng trên giao diện. Dòng ảnh của sáu người dẫn Nilaza (đã duyệt 12/12) **chưa đổi**: còn là việc để Owner quyết.
+4. **Hội đồng:** Tôn Tử và Kinh Dịch giữ cờ mời Hội đồng. Quy trình đã cập nhật: duyệt nhân vật mới = duyệt cập nhật máy chủ cho nhân vật đó (`CLAUDE.md`, mục 7 của `docs/HANDOFF_CURRENT_STATE.vi.md`).
+5. **Quy tắc prompt máy chủ:** Owner đồng ý. Đối chiếu và việc còn thiếu ở [persona-classics-server-rules-2026-12-14.md](persona-classics-server-rules-2026-12-14.md); **chưa áp lên máy chủ**.
+6. **Merge:** Owner duyệt gộp PR #186 vào `main`.

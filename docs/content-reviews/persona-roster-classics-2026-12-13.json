@@ -3664,7 +3664,25 @@
     "No human specialist (Hán học, Phật học, Hy-Lạp triết) read anything: every reviewer was an AI. Round-1 field experts relied on memory; round 2 fetched primary texts but the Analects 15.23 answer and the Dhammapada chapter name «Song Yếu» came from memory",
     "The fixes applied after round 2 were not re-reviewed",
     "Not tried on a real Android device, with TalkBack, at 150% text size, or logged in; layout of the longest strings (info line 300+ characters) is judged by character count only",
-    "Server prompts do not read these strings yet"
+    "Server prompts do not read these strings yet",
+    "Owner-approved fixes of 14/12 were applied by the orchestrator and were not re-reviewed by a second agent"
   ],
-  "ownerDecision": "pending"
+  "ownerDecision": "approved-2026-12-14",
+  "ownerDecisionRecord": {
+    "date": "2026-12-14",
+    "channel": "Owner chat reply",
+    "approved": [
+      "drafts of all 7 classics, VI and EN",
+      "merge of PR #186 into main"
+    ],
+    "fixesApplied": [
+      "Aristotle: Nicomaque, no «dòng họ», sách not bài giảng, chip 3 rewritten, source note kept",
+      "Marcus: source note no longer claims the Epictetus formula",
+      "Dhammapada: «cách đối phó với cơn giận», Pali collection stated, check-the-text clause added",
+      "Art lines of all 7 now «Nilaza AI minh hoạ, lấy cảm hứng từ …», shown only in the info sheet"
+    ],
+    "councilFlag": "Sun Tzu and I Ching keep alsoFits.council = true (app data only); server council templates unchanged",
+    "serverPromptRules": "accepted; coverage and gaps in persona-classics-server-rules-2026-12-14.md; not yet applied",
+    "process": "approving a new guide = approving the server update for that guide (CLAUDE.md, HANDOFF section 7)"
+  }
 }
