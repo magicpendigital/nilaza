@@ -2,31 +2,15 @@
  "schemaVersion": 1,
  "taskId": "persona-covers-v4-2026-12-13",
  "ownerAgent": "orchestrator_claude_session",
- "lane": "Lane B mobile app art assets: dedicated cover and thumbnail art for the v4 guides Runa (the-mystic), Astrid (the-astrologer) and Rowan (the-clear-strategist), made with the mca image capability (Codex imagegen) after Owner approval on 13/12/2026.",
- "goal": "Give Runa, Astrid and Rowan their own young, warm, glamorous v3 cover and matching avatar in the existing in-app painterly style, chosen by the Owner from two candidates each, registered next to the v2 files (v2 files kept), without any layout or text change.",
+ "lane": "Lane B mobile app art assets: trial of new v3 covers for Runa, Astrid and Rowan with the mca image capability (Codex imagegen); Owner decided on 14/12/2026 to KEEP the existing v2 art, so this PR now only records the candidates and the decision.",
+ "goal": "Record the v3 cover candidates, their provenance and the independent art review, and the Owner decision to keep the v2 covers for Runa, Astrid and Rowan. No app asset or code change.",
  "successCriteria": [
-  "Board check recorded: the approved v4 board shows the old v2 art for all six guides; Ines, Noa and Zoe already match it and are not regenerated.",
-  "Two candidates per guide are saved as small jpgs plus a contact sheet under docs/design/persona-roster/covers-v4-candidates/ for the Owner to choose.",
-  "The recommended candidate of each guide is wired as <slug>-v3.jpg (cover 1200x1500 master + 800x1000 runtime, thumbnail 800x800 master + 400x500 runtime) in apps/mobile/src/visualAssets.ts; v2 files are not deleted.",
-  "Images are fictional, young, warm (no near-black, not sad), no text, logo or watermark, face away from the 4:5 crop edges, legible at about 170 px wide; an independent art review passes.",
-  "validate:visual-assets, tsc and mobile tests pass."
+  "Board check recorded: the approved v4 board shows the old v2 art for all six guides.",
+  "Candidates, contact sheet, provenance brief and art review are saved under docs/ for later reference.",
+  "App assets, visualAssets.ts and validators are unchanged from main (v2 art stays in use).",
+  "PLAN.md states the Owner decision."
  ],
  "writeScope": [
-  "assets/personas/covers/the-mystic-v3.jpg",
-  "assets/personas/covers/the-astrologer-v3.jpg",
-  "assets/personas/covers/the-clear-strategist-v3.jpg",
-  "assets/personas/thumbnails/the-mystic-v3.jpg",
-  "assets/personas/thumbnails/the-astrologer-v3.jpg",
-  "assets/personas/thumbnails/the-clear-strategist-v3.jpg",
-  "apps/mobile/assets/runtime/personas/covers/the-mystic-v3.jpg",
-  "apps/mobile/assets/runtime/personas/covers/the-astrologer-v3.jpg",
-  "apps/mobile/assets/runtime/personas/covers/the-clear-strategist-v3.jpg",
-  "apps/mobile/assets/runtime/personas/thumbnails/the-mystic-v3.jpg",
-  "apps/mobile/assets/runtime/personas/thumbnails/the-astrologer-v3.jpg",
-  "apps/mobile/assets/runtime/personas/thumbnails/the-clear-strategist-v3.jpg",
-  "apps/mobile/src/visualAssets.ts",
-  "scripts/validate-mobile-runtime-assets.mjs",
-  "scripts/validate-mobile-runtime-assets.test.mjs",
   "docs/design/persona-roster/covers-v4-candidates/",
   "docs/art-provenance/persona-covers-v4-2026-12-13.brief.md",
   "docs/design/persona-roster/covers-v4-art-review-2026-12-13.md",
@@ -37,12 +21,12 @@
  ],
  "impact": {
   "entryPoint": "Guide cards (4:5), guide detail hero, chat header and list avatars of Runa, Astrid and Rowan.",
-  "dataWrite": "None at runtime; three static images swapped for three new static images.",
+  "dataWrite": "None: no app asset or code changes; only documentation and candidate images under docs/.",
   "backendContract": "None: no Edge Function, SQL or API change; images are bundled static files.",
   "adminVisibility": "None: the Admin does not show persona art from this bundle.",
   "privacySafety": "Fictional AI-generated characters only; no real likeness; no text or logo.",
   "observability": "None: no new event, log or metric.",
-  "rollback": "Point visualAssets.ts back at the -v2 files (still in the repo) or revert the PR.",
+  "rollback": "Revert the PR; nothing in the app depends on it.",
   "surfacesUntouched": "Backend, Admin, Tarot, Astrology, Journal, Council engine, layout."
  },
  "canonicalContracts": [
@@ -70,7 +54,7 @@
   },
   {
    "path": "docs/design/ARTIFACT_REGISTRY.json",
-   "sha256": "0ce9b4572ada80c36f6dbf4dd7c7c74c84f258c49e1c0ec3d3144180ec8fe9fc",
+   "sha256": "98b94a089bfb1429688719acee18266c62e48cf987bc9fb8a3482de5e74dab0c",
    "reason": "Entry persona-roster-v4-2026-12-07 (owner-approved 10/12): the board shows old v2 art for all six guides."
   },
   {
@@ -89,23 +73,13 @@
    "reason": "Roster data of the six guides."
   },
   {
-   "path": "apps/mobile/src/visualAssets.ts",
-   "sha256": "959ad58715e4c1b4bc00e281b84eb6a678c11486d90b70a530143eb5b6da1a55",
-   "reason": "Where persona thumbnails and covers are registered."
-  },
-  {
-   "path": "scripts/validate-mobile-runtime-assets.mjs",
-   "sha256": "0bcded5ab8d5731ad6d4ab684d20efc508f82b1cf61c85ebb4c1883576af1406",
-   "reason": "Persona visual validator that currently demands -v2.jpg."
-  },
-  {
    "path": "scripts/build-mobile-runtime-assets.ps1",
    "sha256": "c9f2a9e831da41af2735cecdc16bd5b121d4fa308b66844454e5faac45853e4b",
    "reason": "Runtime image sizes (cover 800x1000 q80, thumbnail 400x500 q80)."
   },
   {
    "path": "PLAN.md",
-   "sha256": "6b8fa240e44d2271fb2f873702ae64fca9856439380b65f14a0871096ae7c4d0",
+   "sha256": "a4dd88b610ba6c05e74716837c87ef5a1b47590d87aee9d40ea04b7af44e2277",
    "reason": "Current plan state."
   }
  ],

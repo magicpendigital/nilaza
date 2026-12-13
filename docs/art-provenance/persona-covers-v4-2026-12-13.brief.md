@@ -6,8 +6,9 @@ Owner duyệt 13/12/2026: "Sử dụng kỹ năng imagen qua mcp mca, hãy tạo
 - **Đối chiếu bảng đã duyệt** (`persona-roster-v4-2026-12-07`): bảng v4 vẫn dùng ảnh v2 cũ cho cả sáu Người dẫn mới. Ines, Noa, Zoe khớp bảng nên **giữ nguyên ảnh v2**; Runa, Astrid, Rowan được làm ảnh riêng mới (v3). Các tệp v2 vẫn nằm trong repo để quay lại.
 - **Số ảnh:** 2 ứng viên (A, B) cho mỗi người = 6 ảnh. Đã thử thêm ứng viên C (tông tối) nhưng hàng đợi mca kẹt nên đã huỷ; thay bằng bước chỉnh tông (xem dưới).
 - **Chỉnh tông sau khi tạo:** ảnh gốc sáng gấp đôi bộ v2 (độ sáng trung bình 102–140, bộ v2 là 36–81). Mỗi ảnh được làm tối bằng gamma 1.35, ấm nhẹ (đỏ ×1.04, xanh dương ×0.93), tối viền 35%, bão hoà ×1.05. Sau chỉnh: Runa B 86, Astrid A 73, Rowan A 77 (cùng khoảng với bộ v2, không còn vùng đen).
-- **Chọn (đề xuất):** Runa B, Astrid A, Rowan A. Chờ Owner chốt.
-- **Xử lý tệp:** cắt 4:5 từ đỉnh ảnh (1024×1280) rồi thu thành bìa gốc 1200×1500 (`assets/personas/covers/<slug>-v3.jpg`) và bìa app 800×1000; cắt vuông 1024×1024 (lệch xuống 100 px) rồi thu thành ảnh nhỏ gốc 800×800 và bản app 400×400. JPG chất lượng 76–84.
+- **Quyết định của Owner (14/12/2026):** xem hai ứng viên rồi chọn **giữ ảnh cũ (v2)** cho Runa, Astrid, Rowan vì đồng bộ phong cách Nilaza hơn. App không đổi ảnh; các ứng viên chỉ lưu để tham khảo. (Đề xuất ban đầu là Runa B, Astrid A, Rowan A.)
+- **Bài học:** ảnh imagegen mặc định sáng và rực gấp đôi bộ v2; muốn đúng tông thì brief phải nói tối, trầm, vàng cổ ngay từ đầu, và chỉnh tông sau không đủ.
+- **Xử lý tệp (đã thử, không đưa vào app):** cắt 4:5 từ đỉnh ảnh (1024×1280) rồi thu thành bìa gốc 1200×1500 (từng được tạo thành `<slug>-v3.jpg`, đã bỏ) và bìa app 800×1000; cắt vuông 1024×1024 (lệch xuống 100 px) rồi thu thành ảnh nhỏ gốc 800×800 và bản app 400×400. JPG chất lượng 76–84.
 - **Ứng viên so sánh:** `docs/design/persona-roster/covers-v4-candidates/` (A, B và bảng so sánh với v2).
 
 ## Quy tắc chung của mọi brief

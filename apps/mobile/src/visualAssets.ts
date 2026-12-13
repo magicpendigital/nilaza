@@ -146,14 +146,13 @@ const personaVisuals: Record<string, Record<PersonaVisualRole, ImageSourcePropTy
     thumbnail: require("../assets/runtime/personas/thumbnails/i-ching-v2.jpg"),
     cover: require("../assets/runtime/personas/covers/i-ching-v2.jpg")
   },
-  // Own art since 13/12/2026 (v3) for Runa, Astrid, Rowan; the v2 files stay in the repo for rollback.
   "the-mystic": {
-    thumbnail: require("../assets/runtime/personas/thumbnails/the-mystic-v3.jpg"),
-    cover: require("../assets/runtime/personas/covers/the-mystic-v3.jpg")
+    thumbnail: require("../assets/runtime/personas/thumbnails/the-mystic-v2.jpg"),
+    cover: require("../assets/runtime/personas/covers/the-mystic-v2.jpg")
   },
   "the-astrologer": {
-    thumbnail: require("../assets/runtime/personas/thumbnails/the-astrologer-v3.jpg"),
-    cover: require("../assets/runtime/personas/covers/the-astrologer-v3.jpg")
+    thumbnail: require("../assets/runtime/personas/thumbnails/the-astrologer-v2.jpg"),
+    cover: require("../assets/runtime/personas/covers/the-astrologer-v2.jpg")
   },
   "inner-child-healer": {
     thumbnail: require("../assets/runtime/personas/thumbnails/inner-child-healer-v2.jpg"),
@@ -168,8 +167,8 @@ const personaVisuals: Record<string, Record<PersonaVisualRole, ImageSourcePropTy
     cover: require("../assets/runtime/personas/covers/the-shadow-mirror-v2.jpg")
   },
   "the-clear-strategist": {
-    thumbnail: require("../assets/runtime/personas/thumbnails/the-clear-strategist-v3.jpg"),
-    cover: require("../assets/runtime/personas/covers/the-clear-strategist-v3.jpg")
+    thumbnail: require("../assets/runtime/personas/thumbnails/the-clear-strategist-v2.jpg"),
+    cover: require("../assets/runtime/personas/covers/the-clear-strategist-v2.jpg")
   },
   "the-star-weaver": {
     thumbnail: require("../assets/runtime/personas/thumbnails/the-star-weaver-v2.jpg"),

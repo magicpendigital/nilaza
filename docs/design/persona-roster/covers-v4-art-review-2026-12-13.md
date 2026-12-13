@@ -1,5 +1,7 @@
 # Rà soát ảnh bìa Runa, Astrid, Rowan (v3) — 13/12/2026
 
+> **Kết cục (14/12/2026):** Owner chọn giữ ảnh cũ (v2) cho cả ba, nên ảnh v3 không vào app. Tệp này chỉ lưu lại để tham khảo.
+
 Người rà: agent độc lập (Sonnet 5.5, mức suy luận cao), xem ảnh đầy đủ, phóng to tay, lá bài, kệ sách, đồng hồ và dải sáu thẻ ở cỡ thật (~170 px). Chưa có phản hồi của người dùng thật hay xem trên điện thoại.
 
 ## Kết quả theo ảnh
