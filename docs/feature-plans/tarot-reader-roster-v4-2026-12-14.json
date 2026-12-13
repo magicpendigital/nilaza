@@ -1,0 +1,141 @@
+{
+ "schemaVersion": 1,
+ "taskId": "tarot-reader-roster-v4-2026-12-14",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane A mobile + Lane C backend: Tarot reader chooser stops offering the hidden the-shadow-mirror (Owner approved option A on 14/12/2026).",
+ "goal": "Remove the hidden guide the-shadow-mirror from the Tarot reader chooser (5 readers left), make the astral-pop-atelier deck default to Runa (the-mystic) per the roster v4 old-to-new table, and let the server map an old slug sent by an older app build to its replacement.",
+ "successCriteria": [
+  "The chooser never lists a guide from hiddenGuides; the deck default and deck reason text for astral-pop-atelier point to the-mystic.",
+  "The server reader allowlist excludes hidden guides, but an older app that still sends the-shadow-mirror gets Runa instead of a 400, without duplicate candidates.",
+  "A test fails if a deck default or chooser slug is ever a hidden guide; the earlier red reader-router test passes.",
+  "No layout, flow or wording change other than one fewer reader card."
+ ],
+ "writeScope": [
+  "apps/mobile/App.tsx",
+  "apps/mobile/src/features/tarot/readerSuggest.ts",
+  "apps/mobile/src/features/tarot/__tests__/",
+  "supabase/functions/_shared/reader-router.ts",
+  "supabase/functions/_shared/reader-router_test.ts",
+  "apps/admin/workflow-catalog.js",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Persona data, SQL, migrations, Edge Function deploy (separate Owner approval)",
+  "Oracle, Council and chat code from PR #184",
+  "Tarot card art, copy of other readers"
+ ],
+ "impact": {
+  "entryPoint": "Tarot reader chooser and the reader suggestion after a draw.",
+  "dataWrite": "None: no local storage, table or seed is written.",
+  "backendContract": "ai-tarot-reading accepts old slugs and maps them; response slug is always a visible reader.",
+  "adminVisibility": "None: Admin shows no Tarot reader list, nothing to update.",
+  "privacySafety": "No new data sent; only slug mapping.",
+  "observability": "candidateCount in the trace now counts mapped candidates.",
+  "rollback": "Revert the PR and redeploy ai-tarot-reading; the old persona stays active.",
+  "surfacesUntouched": "Everything not listed in writeScope."
+ },
+ "canonicalContracts": [
+  "packages/content/data/persona-roster-v4-classics.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Repository rules."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Lane routing."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Record rules."
+  },
+  {
+   "path": "packages/content/data/persona-roster-v4-classics.json",
+   "sha256": "2de8f71a4f269f78840711ce7bc3d430c7a93b7ca5571a0c7b1fa21573f3eac0",
+   "reason": "hiddenGuides is the single old-to-new table."
+  },
+  {
+   "path": "apps/mobile/src/features/tarot/readerSuggest.ts",
+   "sha256": "3d32434d1f854015174bfd7cf16d419735ecd49a8c9579e4abb1fa25fc45fe4a",
+   "reason": "Deck defaults and reader copy."
+  },
+  {
+   "path": "supabase/functions/_shared/reader-router.ts",
+   "sha256": "353e3b91512acec3dfe9edaac38204ca60f4218dfb08180f9424eb3c4a79e848",
+   "reason": "Server allowlist and candidates."
+  },
+  {
+   "path": "supabase/functions/_shared/guide-replacements.ts",
+   "sha256": "c2b780d7d5269e2fd8a762040df9c1435247a95f3de11c82d9447bd172433e25",
+   "reason": "Server helper that maps old slugs."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Record and preflight before first edit; deploy only after Owner merge approval."
+  },
+  {
+   "name": "nilaza-ai-runtime",
+   "decision": "verified-current",
+   "evidence": "Checked router, guide-fit and Council paths; no prompt, route or quota change."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "No new package."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Unchanged; server persona-access still gates every call.",
+  "sensitiveData": "No user data read or written.",
+  "secretsLogging": "No secret read; .env not read.",
+  "externalInput": "Slugs from model output and requests are only mapped through a fixed bundled table or dropped.",
+  "dependencies": "No package added.",
+  "migrationRelease": "No SQL. Deploying ai-tarot-reading is a separate Owner-approved step; merging to main redeploys Admin staging only.",
+  "stopCondition": "Stop if a mapped slug could send a user to a reader their tier cannot open, or if the candidate list could contain a duplicate.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "note": "Record written before any edit; hashes refreshed after the edits.",
+  "paths": [
+   "apps/mobile/App.tsx",
+   "apps/mobile/src/features/tarot/readerSuggest.ts",
+   "supabase/functions/_shared/reader-router.ts"
+  ]
+ },
+ "validationCommands": [
+  "npx --yes deno@2 test -A supabase/functions/_shared/reader-router_test.ts supabase/functions/ai-tarot-reading",
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "npm run validate:data",
+  "npm run validate:backend",
+  "npm run supabase:check",
+  "npm run admin:check",
+  "npm run validate:governance",
+  "node scripts/feature-preflight.mjs --ci --base origin/main"
+ ],
+ "managerTestPath": "Mở Tarot, rút bài, vào bộ chọn người đọc: thấy 5 người (Runa, Noa, Ines, Rowan, Zoe), không còn The Shadow Mirror. Chưa kiểm chứng trên điện thoại thật (xếp 5 thẻ trên lưới).",
+ "residualRisk": "Chưa thử gợi ý người đọc thật có đăng nhập; chưa xem lưới 5 thẻ trên máy; hàm ai-tarot-reading chưa deploy cho tới khi Owner duyệt.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": null,
+ "designReview": {
+  "exempt": true,
+  "exemptReason": "Owner approved option A in chat on 14/12/2026: one reader card fewer in the same chooser; no layout, flow or wording change. The deck reason text is re-keyed to Runa without rewording."
+ },
+ "customerReview": {
+  "exempt": true,
+  "exemptReason": "Same chooser and reader suggestion; the hidden reader is replaced by the approved successor Runa."
+ }
+}
