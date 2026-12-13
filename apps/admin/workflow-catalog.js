@@ -445,7 +445,7 @@
   },
   {
     "path": "apps/mobile/App.tsx",
-    "sha256": "6031ad3f7f063f7208ce4511adae1a74f5c39710e7d31f5790186df713406edd"
+    "sha256": "66d78dc3a1540b5689dadad74718f381ebd3bed420e9a368f883cab0ebd96bb6"
   },
   {
     "path": "docs/FEATURE_PRD.md",
@@ -621,7 +621,7 @@
   },
   {
     "path": "supabase/functions/_shared/reader-router.ts",
-    "sha256": "f2831ee724126991cb28bdacd55ec8f5c87deb81aba552509f142a1293307291"
+    "sha256": "353e3b91512acec3dfe9edaac38204ca60f4218dfb08180f9424eb3c4a79e848"
   },
   {
     "path": "supabase/functions/_shared/providers/decisions.ts",

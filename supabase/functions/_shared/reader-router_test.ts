@@ -13,13 +13,20 @@ const generation = (text: string, moderationStatus: ModelGenerationResult["moder
 });
 
 Deno.test("allowlist: active free archetypes only; candidates must be a unique subset", () => {
-  assertEquals(Object.keys(READER_ALLOWLIST).length, 7);
-  assert(READER_ALLOWLIST["the-love-oracle"].startsWith("Guide of love"));
+  assertEquals(Object.keys(READER_ALLOWLIST).length, 6);
+  assert(!("the-shadow-mirror" in READER_ALLOWLIST));
+  assert(READER_ALLOWLIST["the-love-oracle"].startsWith("Honest talk about love"));
   assertEquals(readerCandidates(candidates), candidates);
   assertEquals(readerCandidates([]), null);
   assertEquals(readerCandidates(["the-love-oracle", "the-love-oracle"]), null);
   assertEquals(readerCandidates(["not-a-reader"]), null);
   assertEquals(readerCandidates("the-mystic"), null);
+});
+
+Deno.test("an old hidden reader from an older app build is mapped to its replacement, without duplicates", () => {
+  assertEquals(readerCandidates(["the-love-oracle", "the-shadow-mirror"]), ["the-love-oracle", "the-mystic"]);
+  assertEquals(readerCandidates(["the-mystic", "the-shadow-mirror", "the-clear-strategist"]), ["the-mystic", "the-clear-strategist"]);
+  assertEquals(readerCandidates(["the-shadow-mirror", "the-shadow-mirror"]), null);
 });
 
 Deno.test("state text carries only question, topic, spread and cards", () => {
