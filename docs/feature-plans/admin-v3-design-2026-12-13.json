@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "taskId": "admin-v3-design-2026-12-13",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane Design records: Admin vòng 3 (Giữ dữ liệu & Sổ ghi nhớ, Gói & quyền lợi, Lịch sử thao tác, Tổng quan) bản vẽ nháp và phân tích UX, chỉ tài liệu và sổ đăng ký.",
+  "goal": "Phân tích UX và ghi bản vẽ nháp Admin vòng 3 (trang canvas admin-v3-2026-12-13) để Owner duyệt trước khi viết mã. Chỉ tài liệu và sổ đăng ký, không mã giao diện.",
+  "successCriteria": [
+    "Có ghi chú phân tích UX docs/design/ux-analysis/admin-v3-2026-12-13.md gồm rà tác động, danh sách trạng thái và các câu hỏi cần Owner quyết.",
+    "Sổ đăng ký có entry admin-v3-2026-12-13 ở trạng thái draft (chưa owner-approved) cho tới khi Owner duyệt.",
+    "feature:preflight và CI xanh; không có mã app, SQL hay Edge Function."
+  ],
+  "writeScope": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md",
+    "docs/design/ux-analysis/admin-v3-2026-12-13.md",
+    "docs/customer-reviews/admin-v3-2026-12-13.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/mobile, apps/admin, supabase (mã, migration, Edge Function)",
+    "Prompt và tuyến model đang chạy",
+    "Cài đặt Supabase/Vercel/GitHub/EAS/Play"
+  ],
+  "impact": {
+    "entryPoint": "Không có: chỉ tài liệu thiết kế.",
+    "dataWrite": "Không ghi dữ liệu; chỉ tệp markdown và JSON trong docs/.",
+    "backendContract": "Không đổi API, Edge Function, SQL hay hợp đồng client. Mọi thay đổi code, SQL, deploy là lô riêng cần duyệt riêng kèm mã băm.",
+    "adminVisibility": "Không đổi Admin; thiết kế Admin vòng 2 chỉ là bản vẽ.",
+    "privacySafety": "Không dữ liệu người dùng thật; bản vẽ dùng số mẫu; màn Admin không hướng tới khách nên không chạy bảng khách hàng.",
+    "observability": "Không đổi sự kiện, bộ đếm hay nhật ký nào; chỉ tài liệu thiết kế và sổ đăng ký.",
+    "rollback": "Revert commit.",
+    "surfacesUntouched": "Mã app, Admin, backend, prompt."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "98b94a089bfb1429688719acee18266c62e48cf987bc9fb8a3482de5e74dab0c",
+      "reason": "Nguồn đọc trước khi lập bản vẽ vòng 3."
+    },
+    {
+      "path": "docs/design/admin/admin-inventory-2026-12-10.vi.md",
+      "sha256": "f63b9036c9529b37a6ef28de7593b06f9fd1bb859043939a4c1d6474b21405ff",
+      "reason": "Nguồn đọc trước khi lập bản vẽ vòng 3."
+    },
+    {
+      "path": "docs/design/admin/admin-v2-owner-decisions-2026-12-11.vi.md",
+      "sha256": "33249da502624c00006e00ec0182bd7d5b00e44efc1ac9300d589cb4aa20d616",
+      "reason": "Nguồn đọc trước khi lập bản vẽ vòng 3."
+    },
+    {
+      "path": "docs/design/council/memory-compaction-limits-2026-12-11.vi.md",
+      "sha256": "37e1801e536590075fd9dd12a47e5ffc826fde7e9cf65de5637a7215054da430",
+      "reason": "Nguồn đọc trước khi lập bản vẽ vòng 3."
+    },
+    {
+      "path": "docs/design/ux-analysis/nil-pricing-admin-2026-12-05.md",
+      "sha256": "6a16f113805c5b24072a1519bafea5a65745caffe722089a0a32c79e850e0bb8",
+      "reason": "Nguồn đọc trước khi lập bản vẽ vòng 3."
+    },
+    {
+      "path": "docs/design/ux-analysis/admin-event-2026-12-06.md",
+      "sha256": "3edbb237387b1ce2d920d2d7958eb58ca430bacfd26fbecadac4126756238503",
+      "reason": "Nguồn đọc trước khi lập bản vẽ vòng 3."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Nguồn đọc trước khi lập bản vẽ vòng 3."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Nguồn đọc trước khi lập bản vẽ vòng 3."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Nguồn đọc trước khi lập bản vẽ vòng 3."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief and record before commit; delivery rule (no merge without Owner approval)."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Context, provider and fallback, safety order and cost reviewed for the classifier."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Steps 1-7: impact, registry lookup, UX analysis, prototype on the canvas, customer panel, registry and contract sync; no UI code."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Five synthetic personas, findings are hypotheses, designer debate recorded."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Language, safety and psychology reviewers briefed fresh; verdicts merged in the record."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Prices come from the repo's own pricing document (checked 05/12/2026); no package, API or price page was fetched. Gemini Decision 1 output price is an assumption and marked as such."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written; sub-agent personas and reviewers saw only design text and sanitized copy.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy that the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/design/ux-analysis/admin-v3-2026-12-13.md",
+      "docs/customer-reviews/admin-v3-2026-12-13.md",
+      "docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "PLAN.md"
+    ],
+    "note": "Nhánh claude/admin-v3-design-2026-12-13 cắt từ origin/main 5520178, đã gộp origin/main 099007b; hồ sơ lập trước khi sửa tài liệu."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/admin-v2-design-2026-12-11.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y rồi vào trang «Admin vòng 3 (13/12)»; đọc docs/design/ux-analysis/admin-v3-2026-12-13.md.",
+  "residualRisk": "Bản vẽ chưa thử trên Admin thật; mọi con số mẫu; bảng khách hàng chỉ là giả định tổng hợp; không có mã, SQL hay deploy.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Phân tích UX và bản vẽ nháp Admin vòng 3. Không SQL, không deploy, không bí mật. Chưa owner-approved.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ ghi tài liệu và sổ đăng ký thiết kế; không viết mã giao diện. Entry admin-v3-2026-12-13 ghi Owner duyệt bản vẽ 14/12/2026 («Duyệt vòng 3») kèm chín mặc định; mọi hồ sơ triển khai Dữ liệu & quyền riêng tư, Gói & quyền lợi, Lịch sử thao tác, Tổng quan sau này phải mang designReview owner-approved với tham chiếu duyệt, và không bật xóa thật hay «sẵn sàng bán» khi chưa có màn phía khách."
+  },
+  "customerReview": {
+    "personas": [
+      "emotional_reflection_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/admin-v3-2026-12-13.md",
+    "purchasePsychology": "Admin không bán hàng; bản rút gọn kiểm hậu quả hướng khách của chế độ gói: dùng thử 24 giờ phải báo trước, công tắc «sẵn sàng bán» khóa tới khi có giá, chu kỳ, cách hủy; không đếm ngược, không giảm giá giả.",
+    "shareMotivation": "Không có màn chia sẻ ngoài; Admin nội bộ. Riêng tư: không màn nào hiện nội dung trò chuyện hay Sổ ghi nhớ."
+  }
+}
