@@ -816,7 +816,7 @@ const tarotGuideDeckReasons: Record<string, Record<string, LocalizedText>> = {
     }
   },
   "astral-pop-atelier": {
-    "the-shadow-mirror": {
+    "the-mystic": {
       vi: "Hợp với cảm xúc nhiều lớp, bản sắc và ngôn ngữ mới cho chính mình.",
       en: "Best for layered feelings, identity, and finding a new self-language."
     },
@@ -831,7 +831,6 @@ const defaultTarotGuideSlugs = [
   "the-mystic",
   "inner-child-healer",
   "the-love-oracle",
-  "the-shadow-mirror",
   "the-clear-strategist",
   "the-star-weaver"
 ];
@@ -874,7 +873,7 @@ function getTarotGuideOptions(deckId: string) {
     .filter((slug) => {
       if (seen.has(slug)) return false;
       seen.add(slug);
-      return true;
+      return !isHiddenGuide(slug);
     })
     .map(findPersonaBySlug)
     .filter((persona): persona is Persona => Boolean(persona))
