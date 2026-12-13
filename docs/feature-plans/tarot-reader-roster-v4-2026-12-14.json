@@ -58,7 +58,7 @@
   },
   {
    "path": "packages/content/data/persona-roster-v4-classics.json",
-   "sha256": "16ad6e84f9a07671bcc8b2ec03684a8a9e124647bdb27ecb7aadd727c281638f",
+   "sha256": "2de8f71a4f269f78840711ce7bc3d430c7a93b7ca5571a0c7b1fa21573f3eac0",
    "reason": "hiddenGuides is the single old-to-new table."
   },
   {
