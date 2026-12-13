@@ -3,7 +3,7 @@
   "taskId": "persona-content-classics-2026-12-13",
   "ownerAgent": "orchestrator_claude_session",
   "lane": "Lane A content: persona roster v4 classics (Aristotle, Lão Tử, Khổng Tử, Marcus Aurelius, Tôn Tử, Kinh Pháp Cú, Kinh Dịch) — draft detail text pending Owner approval; no UI change.",
-  "goal": "Close the content gaps on the seven classic guides: write DRAFT detail blocks (promise, Hợp khi note, Thử hỏi x3, three steps, voice sample, source line, alsoFits) for Lão Tử, Khổng Tử, Tôn Tử and Kinh Dịch; replace the derived info-sheet lines of Marcus, Khổng Tử, Lão Tử, Tôn Tử, Kinh Dịch with reviewed wording; add English for every classic detail string; settle the inferred need tags with a reasoned decision; record specialist review rounds. Never mark anything owner-approved; frozen board text (six Nilaza guides, Aristotle, Marcus, Pháp Cú board lines) is not rewritten.",
+  "goal": "Close the content gaps on the seven classic guides: write DRAFT detail blocks (promise, Hợp khi note, Thử hỏi x3, three steps, voice sample, source line, alsoFits) for Lão Tử, Khổng Tử, Tôn Tử and Kinh Dịch; replace the derived info-sheet lines of Marcus, Khổng Tử, Lão Tử, Tôn Tử, Kinh Dịch with reviewed wording; add English for every classic detail string; settle the inferred need tags with a reasoned decision; record specialist review rounds. Never mark anything owner-approved; frozen board text (six Nilaza guides, Aristotle, Marcus, Pháp Cú board lines) is not rewritten. Update 14/12/2026: the Owner approved the drafts, the frozen-text fixes, the Nilaza AI art line and the merge; this record covers those edits too.",
   "successCriteria": [
     "A Vietnamese gap table (docs/content-reviews/persona-roster-classics-2026-12-13.md) lists, for the seven classics and the six Nilaza guides, every field the v4 UI shows with its state: approved-board / derived / inferred / missing, in VI and EN, plus the Nilaza-guide fields still pending.",
     "Lão Tử, Khổng Tử, Tôn Tử, Kinh Dịch each get a full detail block in the shape of the Aristotle block (promise, three Thử hỏi, three steps, voice sample, source lead + source title + note, alsoFits) in vi and en, marked draft.",
@@ -19,6 +19,9 @@
     "apps/mobile/src/features/persona/__tests__/GuideDetail.test.tsx",
     "docs/content-reviews/persona-roster-classics-2026-12-13.md",
     "docs/content-reviews/persona-roster-classics-2026-12-13.json",
+    "docs/content-reviews/persona-classics-server-rules-2026-12-14.md",
+    "docs/HANDOFF_CURRENT_STATE.vi.md",
+    "CLAUDE.md",
     "PLAN.md"
   ],
   "untouchedSurfaces": [
@@ -62,7 +65,7 @@
     },
     {
       "path": "packages/content/data/persona-roster-v4-classics.json",
-      "sha256": "a666788c203f8cd7ac8a118009a6c4621197e4a40f68c252aa0943c70811f5ef",
+      "sha256": "2de8f71a4f269f78840711ce7bc3d430c7a93b7ca5571a0c7b1fa21573f3eac0",
       "reason": "Classics display data being extended."
     },
     {
@@ -82,7 +85,7 @@
     },
     {
       "path": "scripts/validate-data.mjs",
-      "sha256": "a30dd9550b98f82df8ec9c68509124b5a431150e11e438d9269a186c016b2834",
+      "sha256": "2455e5e29f9922d2c89b071e0a977a88c8192808a7d6a41d38201f47d73586d6",
       "reason": "Classics assertions to extend."
     },
     {
@@ -92,7 +95,7 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "f3bb286ba3414ccb637cd9eeb32d3c25c81458d54d93e8696c23338030363865",
+      "sha256": "831f73289ec6c6d46b1c7f9dba0aa7a9a02843b2e336a36ba5b311ea59a08fef",
       "reason": "Current plan state."
     }
   ],
