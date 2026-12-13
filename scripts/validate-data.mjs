@@ -721,6 +721,50 @@ for (const [id, guide] of Object.entries(rosterClassics.guides)) {
   for (const key of ["role", "voice", "tagline", "fitWhen"]) assertLocalized(guide[key], label + "." + key);
   assert(guide.needTags.length >= 1 && guide.needTags.every((tag) => rosterTagIds.has(tag.id) && ["board", "inferred"].includes(tag.source)), label + " needTags must use the catalog and say where each tag comes from");
 }
+// Classics detail (13/12/2026): every classic carries a full detail block in vi and en. Board lines stay as approved; every other line is a DRAFT pending the Owner and must say so.
+const classicsDetailIds = ["figure-aristotle", "figure-laozi", "figure-confucius", "figure-marcus-aurelius", "figure-sun-tzu", "book-dhammapada", "book-i-ching"];
+assert(Object.keys(rosterClassics.guides).length === classicsDetailIds.length && classicsDetailIds.every((id) => rosterClassics.guides[id]), "persona-roster-v4-classics.json must hold exactly the seven classics");
+assert(rosterClassics.reviewStatus === "owner-approved" && /14\/12\/2026/.test(rosterClassics.approval ?? ""), "persona-roster-v4-classics.json must carry the Owner approval of 14/12/2026 in approval; do not mark new lines owner-approved without it");
+const classicsLimit = (value, max, label) => assert(typeof value === "string" && value.trim().length > 0 && value.length <= max, `${label} must be 1-${max} characters`);
+for (const id of classicsDetailIds) {
+  const guide = rosterClassics.guides[id];
+  const label = "persona-roster-v4-classics." + id;
+  const detail = guide.detail;
+  assert(detail && typeof detail === "object", label + " needs a detail block");
+  assert(!/derived/.test(JSON.stringify(detail)), label + " detail must not keep a derived (mockup) line");
+  const status = guide.contentStatus;
+  assert(status && status.state === "owner-approved" && /^\d{4}-\d{2}-\d{2}$/.test(status.draftDate ?? "") && status.approvedDate === "2026-12-14" && ["board", "draft"].includes(status.alsoFitsStatus), label + " needs contentStatus: owner-approved with the draft date and the approval date 2026-12-14");
+  const statusFields = Object.entries(status.fields ?? {});
+  assert(statusFields.length >= 8 && statusFields.every(([, value]) => ["board", "draft", "owner-edit"].includes(value.vi) && value.en === "draft"), label + " contentStatus.fields must record the origin of each line: board, draft or owner-edit in vi, and draft in en");
+  for (const key of ["promise", "voiceSample", "sourceLead"]) assertLocalized(detail[key], `${label}.${key}`);
+  classicsLimit(detail.promise.vi, 130, label + ".promise.vi"); classicsLimit(detail.promise.en, 150, label + ".promise.en");
+  classicsLimit(detail.voiceSample.vi, 130, label + ".voiceSample.vi"); classicsLimit(detail.voiceSample.en, 150, label + ".voiceSample.en");
+  classicsLimit(detail.sourceLead.vi, 190, label + ".sourceLead.vi"); classicsLimit(detail.sourceLead.en, 210, label + ".sourceLead.en");
+  assert(/diễn giải của AI/.test(detail.sourceLead.vi) && /AI/.test(detail.sourceLead.en), label + " sourceLead must say the chat lines are the AI's interpretation, not a quotation");
+  if (detail.promiseNote) { assertLocalized(detail.promiseNote, label + ".promiseNote"); classicsLimit(detail.promiseNote.vi, 130, label + ".promiseNote.vi"); classicsLimit(detail.promiseNote.en, 150, label + ".promiseNote.en"); }
+  assertLocalizedList(detail.tryAsking, label + ".tryAsking");
+  assert(detail.tryAsking.vi.length === 3 && detail.tryAsking.en.length === 3, label + " needs exactly three Thử hỏi per language");
+  detail.tryAsking.vi.forEach((line, index) => classicsLimit(line, 55, `${label}.tryAsking.vi[${index}]`));
+  detail.tryAsking.en.forEach((line, index) => classicsLimit(line, 65, `${label}.tryAsking.en[${index}]`));
+  assert(Array.isArray(detail.steps) && detail.steps.length === 3, label + " needs exactly three steps");
+  for (const step of detail.steps) {
+    assertLocalized(step.label, label + ".steps.label"); assertLocalized(step.text, label + ".steps.text");
+    classicsLimit(step.label.vi, 14, label + ".steps.label.vi"); classicsLimit(step.label.en, 18, label + ".steps.label.en");
+    classicsLimit(step.text.vi, 70, label + ".steps.text.vi"); classicsLimit(step.text.en, 80, label + ".steps.text.en");
+  }
+  assertLocalized(detail.source?.title, label + ".source.title"); assertLocalized(detail.source?.note, label + ".source.note");
+  classicsLimit(detail.source.title.vi, 50, label + ".source.title.vi"); classicsLimit(detail.source.note.vi, 110, label + ".source.note.vi"); classicsLimit(detail.source.note.en, 130, label + ".source.note.en");
+  const detailTags = guide.needTags.map((tag) => tag.id);
+  assert(detail.alsoFits.ids.length >= 1 && detail.alsoFits.ids.length <= 3 && detail.alsoFits.ids.every((otherId) => otherId !== id && allPersonas.some((item) => item.id === otherId) && !hiddenIdSet.has(otherId)), label + " alsoFits must point at other visible personas");
+  assert(rosterTagIds.has(detail.alsoFits.basis) && detail.alsoFits.council === detailTags.includes("decision"), label + " alsoFits needs a catalog basis, and council is on only for guides tagged decision");
+  assert(guide.needTags.some((tag) => tag.source === "board"), label + " must keep at least one board need tag");
+  for (const key of ["ai", "art"]) { assertLocalized(detail.infoLines?.[key], `${label}.infoLines.${key}`); }
+  classicsLimit(detail.infoLines.ai.vi, 300, label + ".infoLines.ai.vi"); classicsLimit(detail.infoLines.ai.en, 330, label + ".infoLines.ai.en"); classicsLimit(detail.infoLines.art.vi, 130, label + ".infoLines.art.vi"); classicsLimit(detail.infoLines.art.en, 150, label + ".infoLines.art.en");
+  assert(/AI/.test(detail.infoLines.ai.vi) && /AI/.test(detail.infoLines.ai.en) && /(không phải|không đại diện)/.test(detail.infoLines.ai.vi) && /(\bnot\b|speaks for no)/i.test(detail.infoLines.ai.en), label + " info line must say it is an AI guide, not the real person, and speaks for no one");
+  if (status.fields["infoLines.ai"].vi !== "board") assert(/(nhầm|sai|đối chiếu)/.test(detail.infoLines.ai.vi) && /(misquote|misread|wrongly|check the)/i.test(detail.infoLines.ai.en), label + " drafted info line must warn the AI may misquote or misread and point to the text");
+}
+const roster4InfoLines = rosterV4.guides["archetype-the-love-oracle"].infoSheet.lines;
+assert(["limits", "privacy", "report", "emergency"].every((key) => roster4InfoLines.some((line) => line.key === key && line.vi && line.en)) && roster4InfoLines.find((line) => line.key === "emergency").vi.includes("115"), "the shared info lines (limits, privacy, report, emergency with 115) must still exist for the classics sheet");
 assert(shelfIds.every((id) => rosterV4.guides[id] || rosterClassics.guides[id]), "every visible guide needs card data in persona-roster-v4.json or persona-roster-v4-classics.json");
 // Quotes attributed to a figure or a book must be labelled paraphrases, never presented as verbatim lines.
 for (const section of personaDetailContent) {

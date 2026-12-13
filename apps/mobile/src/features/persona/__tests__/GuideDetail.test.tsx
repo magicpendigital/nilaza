@@ -62,12 +62,23 @@ test("the info sheet opens from ⓘ and from the about row, states AI, report an
   expect(screen.getByTestId("guide-info-sheet")).toBeTruthy();
 });
 
-test("a classic with no promise on the board renders only what exists", () => {
-  const { screen } = renderDetail("figure-laozi", { name: "Lão Tử" });
+test("a classic whose detail is empty renders only what exists", () => {
+  const profile = { ...guideProfile("figure-laozi", "vi")!, detail: undefined };
+  const { screen } = renderDetail("figure-laozi", { name: "Lão Tử", profile });
   expect(screen.getByText("Lão Tử")).toBeTruthy();
   expect(screen.queryByText("Thử hỏi")).toBeNull();
   expect(screen.queryByText("Nghe thử giọng")).toBeNull();
   expect(screen.getByTestId("guide-about-row")).toBeTruthy();
+});
+
+test("Lão Tử now has a full page: promise, three prompts, three steps, a labelled sample line and a source", () => {
+  const { profile, screen } = renderDetail("figure-laozi", { name: "Lão Tử" });
+  expect(screen.getByText(profile.detail!.promise)).toBeTruthy();
+  expect(screen.getByText("Thử hỏi")).toBeTruthy();
+  expect(screen.getByText("Câu mẫu do Nilaza viết.")).toBeTruthy();
+  expect(profile.detail!.tryAsking).toHaveLength(3);
+  expect(profile.detail!.steps).toHaveLength(3);
+  expect(profile.detail!.source?.title).toBeTruthy();
 });
 
 test("related guides and the Council row open their targets; the basis line names the topic", () => {
