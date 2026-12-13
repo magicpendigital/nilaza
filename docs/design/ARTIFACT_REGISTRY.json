@@ -411,6 +411,26 @@
       "featurePlans": [
         "docs/feature-plans/council-admin-design-2026-12-11.json"
       ]
+    },
+    {
+      "id": "admin-v3-2026-12-13",
+      "title": "Admin vòng 3 (Dữ liệu & quyền riêng tư, Gói & quyền lợi, Lịch sử thao tác, Tổng quan)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-v3-2026-12-13",
+      "screens": [
+        "Dữ liệu & quyền riêng tư: Giữ cuộc trò chuyện (ngưỡng 30/90 ngày, chạy thử chỉ là bộ đếm, bốn khóa cho xóa thật, báo trước cho người dùng, nhật ký nhúng) và Sổ ghi nhớ (chỉ số liệu tổng hợp, che nhóm dưới 10, thẻ đề xuất nén, điều kiện trước khi bật cho khách) (board admin-v3-Privacy)",
+        "Gói & quyền lợi: Chế độ gói, Theo tính năng, Sự kiện mở quyền (bỏ trường chết), lối vào Giá & Nil và Thu chi (không vẽ lại), điều kiện trước khi bật «sẵn sàng bán» (board admin-v3-Plans)",
+        "Lịch sử thao tác: một dòng thời gian gộp hai nhật ký, bộ lọc, chi tiết trước/sau, bảng nhúng (board admin-v3-History)",
+        "Tổng quan: Việc chờ bạn, chế độ gói, sức khỏe nhà cung cấp, lần chạy giữ dữ liệu, chi phí, trạng thái mọi thứ ổn (board admin-v3-Overview)",
+        "Vận hành và Tăng trưởng đồng bộ theo khung chung (boards admin-v3-Ops, admin-v3-Growth)",
+        "Các trạng thái: trống, đang tải, lỗi, chỉ xem, nháp, đang chạy, thành công, thất bại, xung đột, dưới ngưỡng ẩn danh, chưa có mã, xóa thật bị khóa, chạy thử bất thường, kết nối chập chờn (board admin-v3-States)",
+        "Điện thoại 390px (board admin-v3-Phone) và Ghi chú cho Owner (board admin-v3-Notes)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-14",
+      "approvalNote": "Owner 14/12/2026 «Duyệt vòng 3», duyệt bản vẽ và chín mặc định đề xuất (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md). Phân tích UX: docs/design/ux-analysis/admin-v3-2026-12-13.md. Bảng khách hàng rút gọn (hai chân dung giả định, hậu quả hướng khách): docs/customer-reviews/admin-v3-2026-12-13.md. Không vẽ lại Giá/Nil/Thu chi/Sự kiện (entry nil-pricing-2026-12-05). Không màn nào hiện nội dung cuộc trò chuyện hay Sổ ghi nhớ. Màn phía khách (thông báo lưu trữ/xóa, Sổ ghi nhớ của tôi, Gói Free của bạn, trang quyền riêng tư) chưa vẽ; xóa thật và công tắc «sẵn sàng bán» phải khóa tới khi các màn đó và điều kiện đi kèm xong. Số 30/90 ngày và mốc nhắc là đề xuất chưa chốt cuối.",
+      "featurePlans": [
+        "docs/feature-plans/admin-v3-design-2026-12-13.json"
+      ]
     }
   ]
 }
