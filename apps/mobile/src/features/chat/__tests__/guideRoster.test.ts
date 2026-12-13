@@ -71,14 +71,19 @@ describe("guide profiles", () => {
     expect(line?.text).toContain("115");
   });
 
-  it("the detail page shows only what the board has: Aristotle has a promise and prompts, Lão Tử does not", () => {
-    const aristotle = guideProfile("figure-aristotle", "vi")?.detail;
-    expect(aristotle?.promise).toBeTruthy();
-    expect(aristotle?.tryAsking.length).toBe(3);
-    expect(aristotle?.steps.length).toBe(3);
-    const laozi = guideProfile("figure-laozi", "vi")?.detail;
-    expect(laozi?.promise ?? "").toBe("");
-    expect(laozi?.tryAsking ?? []).toEqual([]);
+  it("every classic has a promise, three prompts, three steps, a voice sample and a source in both languages", () => {
+    for (const id of ["figure-aristotle", "figure-laozi", "figure-confucius", "figure-marcus-aurelius", "figure-sun-tzu", "book-dhammapada", "book-i-ching"]) {
+      for (const language of ["vi", "en"] as const) {
+        const detail = guideProfile(id, language)?.detail;
+        expect(detail?.promise).toBeTruthy();
+        expect(detail?.tryAsking).toHaveLength(3);
+        expect(detail?.steps).toHaveLength(3);
+        expect(detail?.voiceSample?.text).toBeTruthy();
+        expect(detail?.source?.title).toBeTruthy();
+      }
+    }
+    expect(guideProfile("figure-laozi", "vi")?.detail?.promise).toMatch(/gồng/);
+    expect(guideProfile("book-i-ching", "en")?.detail?.promiseNote).toMatch(/hexagrams/);
   });
 
   it("the six Nilaza guides have promise, three prompts, three steps and a voice sample", () => {
