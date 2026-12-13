@@ -58,17 +58,17 @@
     },
     {
       "path": "apps/mobile/src/features/home/HomeExperience.tsx",
-      "sha256": "0d2265f2fdc615a8a3edcc9e3d662517061d75484e1fd9d89d081874eab436f2",
+      "sha256": "31491644fb90250d023f5daa719cc10b438b992f65841f9194344a2f5618dfda",
       "reason": "Home screen: rail picture frame, zodiac strip, book quote card."
     },
     {
       "path": "apps/mobile/src/features/home/__tests__/HomeExperience.test.tsx",
-      "sha256": "2040f5b8ce713a656a9b004b3a390a55680376a3b864e84dd02fee1e7ea1865a",
+      "sha256": "af0334234d05ce34376935f74add3faa8ae9dbece016ebd07b7567570e34a8a6",
       "reason": "Existing test of the rail frame (aspectRatio 3:2, no fixed height) that this fix changes."
     },
     {
       "path": "PLAN.md",
-      "sha256": "bdd17255ec9fdcf0cf8cc6d2cd722483867ae6f3c46dd6b5832365ee5e35e764",
+      "sha256": "e8fde1685bab88a557a6a76f5df0c617eae9de0e86baf0fc3b2d50150b629bb7",
       "reason": "Current plan state."
     }
   ],
@@ -100,7 +100,7 @@
     "unresolvedHighRisks": []
   },
   "workingTreeReview": {
-    "note": "Record and preflight first ran on a clean worktree (passed) before any code edit here. HomeExperience.tsx, its test and PLAN.md were then edited by this same task and reviewed by the agent: tsc, the Home test file, the full mobile jest, validate-data, validate-governance, design-contract checks, and the same three edits seen on the Owner's phone in a throw-away QA build (never committed). The sourceReview hashes are of the base commit f484948 before the edit; PLAN.md is a CRLF file, so a local git diff --check flags the edited line until the change is committed.",
+    "note": "Record and preflight first ran on a clean worktree (passed) before any code edit here. HomeExperience.tsx, its test and PLAN.md were then edited by this same task and reviewed by the agent: tsc, the Home test file, the full mobile jest, validate-data, validate-governance, design-contract checks, and the same three edits seen on the Owner's phone in a throw-away QA build (never committed). The sourceReview hashes are of the final files after the edit (CRLF normalized to LF); PLAN.md is a CRLF file, so a local git diff --check flags the edited line until the change is committed.",
     "paths": []
   },
   "validationCommands": [
