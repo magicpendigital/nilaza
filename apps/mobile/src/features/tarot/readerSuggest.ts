@@ -65,7 +65,8 @@ export const TAROT_GUIDE_DECK_DEFAULTS: Record<string, string> = {
   "golden-thread": "the-clear-strategist",
   "star-seeker": "the-star-weaver",
   "stellar-mosaic": "the-clear-strategist",
-  "astral-pop-atelier": "the-shadow-mirror"
+  // Roster v4: The Shadow Mirror is hidden; its replacement in persona-roster-v4-classics.json is Runa (the-mystic).
+  "astral-pop-atelier": "the-mystic"
 };
 
 export const LOW_CONFIDENCE = 0.46;
@@ -232,7 +233,6 @@ const guideDomainCopy: Record<string, { domainVi: string; domainEn: string; ifVi
   "the-love-oracle": { domainVi: "tình cảm và ranh giới", domainEn: "love and boundaries", ifVi: "Nếu bạn muốn nhìn kỹ cảm xúc giữa hai người và nói điều thật một cách dịu dàng.", ifEn: "If you want to look closely at what passes between two people and say the true thing gently." },
   "the-clear-strategist": { domainVi: "công việc và quyết định", domainEn: "work and decisions", ifVi: "Nếu bạn muốn sắp xếp lựa chọn rõ ràng và tìm một bước tiếp theo cụ thể.", ifEn: "If you want to lay out the options clearly and find one concrete next step." },
   "inner-child-healer": { domainVi: "chữa lành và những cảm xúc mong manh", domainEn: "healing and tender feelings", ifVi: "Nếu bạn muốn được nâng đỡ trước, rồi mới tính chuyện làm gì.", ifEn: "If you want to feel supported first, before deciding what to do." },
-  "the-shadow-mirror": { domainVi: "phần bóng tối và bản sắc", domainEn: "the shadow side and identity", ifVi: "Nếu bạn muốn soi phần mình đang né tránh trong chuyện này.", ifEn: "If you want to see the part of this you may be avoiding." },
   "the-star-weaver": { domainVi: "ước mơ, hy vọng và trực giác hình ảnh", domainEn: "dreams, hope and imagery", ifVi: "Nếu bạn muốn nhìn chuyện này qua hình ảnh và một chút hy vọng.", ifEn: "If you want to see this through imagery and a little hope." },
   "the-mystic": { domainVi: "biểu tượng và trực giác", domainEn: "symbols and intuition", ifVi: "Nếu bạn muốn đọc sâu biểu tượng của từng lá và lắng nghe trực giác.", ifEn: "If you want to read deeper into each card's symbols and listen to intuition." }
 };

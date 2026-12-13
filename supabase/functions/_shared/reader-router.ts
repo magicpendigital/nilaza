@@ -9,6 +9,7 @@ import personas from "../../../packages/content/data/personas-archetypes.json" w
 import type { ModelGenerationResult, ModelRoute, ModelRouteStep, ChatRouteStep } from "./model-provider.ts";
 import { isChatStep, isDecisionProvider, sanitizeProviderMetadata } from "./model-provider.ts";
 import type { DecisionRequest, DecisionResult } from "./providers/decisions.ts";
+import { isHiddenGuideSlug, replaceHiddenSlugs } from "./guide-replacements.ts";
 
 export const READER_ROUTER_BUDGET_MS = 4_000;
 export const READER_ROUTER_DAILY_LIMIT = 20;
@@ -16,19 +17,21 @@ export const readerRouterOutputSchema = "reader_router_choice_v1";
 
 type Persona = { slug: string; status?: string; accessTier?: string; displayRole?: { en?: string; vi?: string }; themes?: string[] };
 
-/** Active, free reader archetypes; description = English role + themes (no prompt text, no persona voice). */
+/** Active, free reader archetypes that are not hidden by roster v4 (a hidden one is never offered to a model); description = English role + themes (no prompt text, no persona voice). */
 export const READER_ALLOWLIST: Readonly<Record<string, string>> = Object.freeze(Object.fromEntries(
   (personas as Persona[])
-    .filter(p => p.status === "active" && p.accessTier === "free" && typeof p.slug === "string")
+    .filter(p => p.status === "active" && p.accessTier === "free" && typeof p.slug === "string" && !isHiddenGuideSlug(p.slug))
     .map(p => [p.slug, `${p.displayRole?.en ?? p.slug}. Themes: ${(p.themes ?? []).join(", ")}`])
 ));
 
-/** Candidates from the request: 1 to 7 unique slugs, all in the allowlist; anything else is null (400). */
+/** Candidates from the request: 1 to 7 unique slugs. An old (hidden) slug from an older app build is mapped to its replacement (the single table is persona-roster-v4-classics.json), without duplicates; anything not in the allowlist is null (400). */
 export function readerCandidates(value: unknown): string[] | null {
   if (!Array.isArray(value) || value.length < 1 || value.length > 7) return null;
-  if (value.some(slug => typeof slug !== "string" || !Object.hasOwn(READER_ALLOWLIST, slug))) return null;
+  if (value.some(slug => typeof slug !== "string")) return null;
   if (new Set(value).size !== value.length) return null;
-  return value as string[];
+  const mapped = replaceHiddenSlugs(value as string[]);
+  if (mapped.some(slug => !Object.hasOwn(READER_ALLOWLIST, slug))) return null;
+  return mapped;
 }
 
 export type ReaderState = { question: string | null; topic: string; spread: string; cards: Array<{ name: string; positionKey: string; reversed: boolean }> };
