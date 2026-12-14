@@ -11,10 +11,12 @@ on:
       - "packages/agent-config/**"
       - "assets/**"
       - "scripts/generate-council-contract.mjs"
+      - "scripts/*report-spec*.mjs"
       - "scripts/validate-data.mjs"
       - "scripts/validate-agent-governance.mjs"
       - "scripts/validate-mobile-release-config.mjs"
       - "supabase/functions/_shared/council-contract.ts"
+      - "supabase/functions/_shared/report-spec-contract.generated.ts"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/mobile-quality.yml"
@@ -30,10 +32,12 @@ on:
       - "packages/agent-config/**"
       - "assets/**"
       - "scripts/generate-council-contract.mjs"
+      - "scripts/*report-spec*.mjs"
       - "scripts/validate-data.mjs"
       - "scripts/validate-agent-governance.mjs"
       - "scripts/validate-mobile-release-config.mjs"
       - "supabase/functions/_shared/council-contract.ts"
+      - "supabase/functions/_shared/report-spec-contract.generated.ts"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/mobile-quality.yml"
@@ -76,6 +80,8 @@ jobs:
           npm run astrology:accuracy:check
           npm run astrology:grid:check
           npm run council:contract:check
+          npm run report-spec:contract:check
+          npm run report-spec:contract:test
           npm run validate:governance
           npm run supabase:migration-ledger:check
           npm run mobile:release:config:check
