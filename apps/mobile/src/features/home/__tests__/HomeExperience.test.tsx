@@ -1,7 +1,7 @@
 import React from "react";
 import { Image, StyleSheet, Text } from "react-native";
 import { act, fireEvent, render } from "@testing-library/react-native";
-import { HomeExperience, homeGoalSuggestion, homeSubtitle } from "../HomeExperience";
+import { HomeExperience, SIGN_STRIP_HEIGHT, homeGoalSuggestion, homeSubtitle, signFocusY, signStripOffset } from "../HomeExperience";
 
 // The book quote card loads through bookQuoteService, which caches in device storage.
 jest.mock("@react-native-async-storage/async-storage", () => require("@react-native-async-storage/async-storage/jest/async-storage-mock"));
@@ -182,13 +182,33 @@ it("every Home card has a target and a visible action label", () => {
   expect(onWritePrompt).toHaveBeenCalledWith("Viết về một mối quan hệ");
 });
 
-it("shows the whole picture on the two rail picture cards: 3:2 frame, contain, no fixed height (Owner 03/12/2026, A1)", () => {
+it("shows the whole picture on the two rail picture cards: 3:2 frame of the 150-wide card, contain (Owner 03/12/2026, A1)", () => {
   const screen = render(<HomeExperience {...baseProps} primaryGoal="love" />);
-  const frames = screen.UNSAFE_getAllByType(Image).filter(image => image.props.resizeMode === "contain" && StyleSheet.flatten(image.props.style)?.aspectRatio === 3 / 2);
+  const frames = screen.UNSAFE_getAllByType(Image).filter(image => image.props.resizeMode === "contain" && StyleSheet.flatten(image.props.style)?.height === 100);
   expect(frames).toHaveLength(2);
   for (const frame of frames) {
     const style = StyleSheet.flatten(frame.props.style);
-    expect(style.height).toBeUndefined();
+    // A fixed 100 high on the 150-wide card is exactly 3:2. aspectRatio on this percent-width Image rendered about 600 high on the phone (13/12/2026).
+    expect(style.aspectRatio).toBeUndefined();
     expect(style.width).toBe("100%");
   }
+});
+
+it("slides each zodiac picture inside the 70-high strip so the subject shows, not the middle of the scene (Owner 13/12/2026, Ma Kết lost its head)", () => {
+  const signs = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"];
+  for (const sign of signs) expect(signFocusY[sign]).toBeGreaterThanOrEqual(0), expect(signFocusY[sign]).toBeLessThanOrEqual(1);
+  expect(Object.keys(signFocusY).sort()).toEqual([...signs].sort());
+  // Width 165: the full picture is 247.5 high; the horns and head of Ma Kết sit near the top, so the strip moves up by about 18% of the spare height.
+  expect(signStripOffset(165, "capricorn")).toBeCloseTo(-(165 * 1.5 - SIGN_STRIP_HEIGHT) * 0.18, 5);
+  expect(signStripOffset(165, "cancer")).toBeCloseTo(-(165 * 1.5 - SIGN_STRIP_HEIGHT), 5);
+  expect(signStripOffset(165, undefined)).toBeCloseTo(-(165 * 1.5 - SIGN_STRIP_HEIGHT) * 0.4, 5);
+});
+
+it("frames the sign tile picture in a 70-high strip and highlights the book quote card with the gold border token", async () => {
+  const load = jest.fn(async () => ({ status: "fresh" as const, quote: serverLine() as any }));
+  const screen = render(<HomeExperience {...baseProps} zodiac={{ hasBirthDate: true, sign: "Ma Kết", signId: "capricorn", line: "Một dòng." }} bookQuote={{ onPress: jest.fn(), load, now: homeNow }} />);
+  const quote = await screen.findByTestId("home-book-quote");
+  expect(StyleSheet.flatten(quote.props.style).borderColor).toBe("rgba(201, 164, 92, 0.38)");
+  const strip = screen.UNSAFE_getAllByType(Image).find(image => image.props.resizeMode === "cover" && StyleSheet.flatten(image.props.style)?.height === SIGN_STRIP_HEIGHT);
+  expect(strip).toBeTruthy();
 });
