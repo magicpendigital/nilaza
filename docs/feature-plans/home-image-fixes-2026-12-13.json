@@ -53,7 +53,7 @@
     },
     {
       "path": "docs/design/ARTIFACT_REGISTRY.json",
-      "sha256": "98b94a089bfb1429688719acee18266c62e48cf987bc9fb8a3482de5e74dab0c",
+      "sha256": "a54ac0accfed78a96ef7e1058038531454bd132430bb5069bd8429015545d694",
       "reason": "Entry lo0-thumbnail-2026-12-03 (owner-approved 03/12: rail picture frame 3:2, contain) and the canvas entry that holds the Main board."
     },
     {
@@ -68,7 +68,7 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "4c02f7a44e121fa822d8eb81fd09f593fa1d7e8428a7d4526b2a417bfb65d3ca",
+      "sha256": "14398a0d52e4e3a12f5edeb78da4a3e4a0a0f481abf1d391377352966b5ec698",
       "reason": "Current plan state."
     }
   ],
