@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "batchId": "persona-server-rules-classics-2026-12-14",
+  "feature": "Knowledge briefs for classic persona guides: new Analects brief (figure-confucius), six Owner-agreed prompt rules, re-keying of briefs and deep_knowledge tier to the live figure ids",
+  "dataFiles": [
+    "packages/content/data/knowledge-briefs/luan-ngu.vi.md",
+    "packages/content/data/knowledge-briefs/binh-phap-ton-tu.vi.md",
+    "packages/content/data/knowledge-briefs/dao-duc-kinh.vi.md",
+    "packages/content/data/knowledge-briefs/suy-tuong.vi.md",
+    "packages/content/data/knowledge-briefs/kinh-phap-cu.vi.md",
+    "packages/content/data/knowledge-briefs/kinh-dich.vi.md",
+    "packages/content/data/knowledge-briefs/index.json"
+  ],
+  "reviewedAt": "2026-12-14",
+  "editor": "AI (this session, as editor-in-chief; not a human specialist)",
+  "drafter": "AI sub-agent (Claude Sonnet 5.5 effort high) wrote the Analects brief; rule lines written by the editor",
+  "panel": [
+    {
+      "role": "east-asian-classics",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent; fetched Wikisource, Quote Investigator"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent"
+    },
+    {
+      "role": "language-translation + sources-rights",
+      "engine": "Claude Sonnet 5.5, effort high, independent sub-agent"
+    }
+  ],
+  "items": [
+    {
+      "id": "luan-ngu.vi.md",
+      "contentSha256": "9802c56fa22b86e6c23961c70f8f66bf33f817ca4fc5093f36abe5c11d0cba45",
+      "verdict": "REVISE-APPLIED",
+      "round": 1,
+      "editedAfterReview": true,
+      "note": "Round-1 findings applied by the editor; no second review round."
+    },
+    {
+      "id": "binh-phap-ton-tu.vi.md",
+      "contentSha256": "631d2b34eee6a3c57d810d552117e8f42112fe7d846fe822a66e8afc7fbc899e",
+      "verdict": "REVISE-APPLIED",
+      "round": 1,
+      "editedAfterReview": true,
+      "note": "Round-1 findings applied by the editor; no second review round."
+    },
+    {
+      "id": "dao-duc-kinh.vi.md",
+      "contentSha256": "6b0eb068bbfb3a1279858e2b1865b125e3a13608d65962ee7a126cc44b0eab0c",
+      "verdict": "REVISE-APPLIED",
+      "round": 1,
+      "editedAfterReview": true,
+      "note": "Round-1 findings applied by the editor; no second review round."
+    },
+    {
+      "id": "suy-tuong.vi.md",
+      "contentSha256": "f8e8e16dc107c4de86345f9c3dc90038541e1f81f8627ef58bf61dfe5f5e897d",
+      "verdict": "REVISE-APPLIED",
+      "round": 1,
+      "editedAfterReview": true,
+      "note": "Round-1 findings applied by the editor; no second review round."
+    },
+    {
+      "id": "kinh-phap-cu.vi.md",
+      "contentSha256": "0b19e8ce23d14ae212cd02c9c78fd4b51e3ab6e23867f219f308d11276503c4d",
+      "verdict": "REVISE-APPLIED",
+      "round": 1,
+      "editedAfterReview": true,
+      "note": "Round-1 findings applied by the editor; no second review round."
+    },
+    {
+      "id": "kinh-dich.vi.md",
+      "contentSha256": "58b467c5597a7e7580323fb1d388ef63b92afc61462074191fe437eaf63bb771",
+      "verdict": "REVISE-APPLIED",
+      "round": 1,
+      "editedAfterReview": true,
+      "note": "Round-1 findings applied by the editor; no second review round."
+    }
+  ],
+  "summary": {
+    "pass": 0,
+    "revise": 6,
+    "block": 0,
+    "unsure": 0
+  },
+  "notVerified": [
+    "No human specialist review.",
+    "No second review round after the editor applied the fixes.",
+    "Verse numbers follow the Yang Bojun / ctext system; ctext blocks automated access, so Legge numbers were checked through Wikisource and the mapping is partly inferred.",
+    "Chapters 18 and 19 of the Analects, Mencius 4A17 and 4A26, Tao Te Ching ch. 63, He Yan / Zhu Xi commentary, Zuozhuan, Han Feizi were not opened.",
+    "The four internet quotes marked 'not in the Analects' were not checked against a full-text search of all 20 books.",
+    "Max Mueller 1881 details stated from memory.",
+    "The briefs were not run against a live model with the blind-test questions."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": null,
+    "note": null
+  }
+}

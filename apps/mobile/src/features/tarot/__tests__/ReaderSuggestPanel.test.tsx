@@ -4,7 +4,7 @@ import { ReaderMismatchSheet } from "../ReaderMismatchSheet";
 import { ReaderSuggestPanel, resetReaderSuggestState, useReaderSuggestion, type ReaderOption, type ReaderSuggestReading } from "../ReaderSuggestPanel";
 import { suggestTarotReader } from "../readerSuggest";
 
-const SLUGS = ["the-mystic", "inner-child-healer", "the-love-oracle", "the-shadow-mirror", "the-clear-strategist", "the-star-weaver"];
+const SLUGS = ["the-mystic", "inner-child-healer", "the-love-oracle", "the-clear-strategist", "the-star-weaver"];
 const personas = (archetypes as Array<{ slug: string; themes: string[]; name: { vi: string; en: string } }>).filter((p) => SLUGS.includes(p.slug));
 const guides = personas.map((p) => ({ slug: p.slug, themes: p.themes, name: p.name }));
 const readers: ReaderOption[] = personas.map((p) => ({ slug: p.slug, name: p.name.vi, role: `role ${p.slug}`, image: { uri: `${p.slug}.png` } }));
