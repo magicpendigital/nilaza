@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "taskId": "advisor-report-pipeline-proposal-2026-12-05",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane AI runtime: analysis of Anthropic Advisor tool and a plan for a multi-chapter report pipeline (documentation only).",
+  "goal": "Give the Owner a written analysis of the Advisor tool against Nilaza AI features, a comparison with the Console Managed Agents route and an in-house pipeline, and a staged plan with the decisions the Owner must make. No behaviour changes.",
+  "successCriteria": [
+    "The proposal states what the Advisor tool does from the official documentation, with the access date.",
+    "The proposal separates what was verified in the repository from what was reported by a subagent and from what is unverified.",
+    "The proposal lists Owner decisions one by one with a recommendation and states that no cost figure is measured.",
+    "No application code, SQL, Edge Function, secret or setting is changed."
+  ],
+  "writeScope": [
+    "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Mobile app code",
+    "Edge Functions, model router, provider adapters and SQL migrations",
+    "Admin screens and prompt or route configuration",
+    "Anthropic Console agents (none created or edited)",
+    "EAS, Play Console, Supabase, Vercel settings"
+  ],
+  "impact": {
+    "entryPoint": "None; documentation only.",
+    "dataWrite": "None; documentation text only, no data is written anywhere.",
+    "backendContract": "None changed; the proposal describes a future Report Spec and role routes.",
+    "adminVisibility": "None changed; the proposal describes a future Admin editor and run inspector.",
+    "privacySafety": "Proposal flags that Managed Agents is not zero-data-retention eligible and that a temporary server-side job table needs an Owner decision and a Data safety update. No personal data in the document.",
+    "observability": "None changed; the proposal reuses the existing AI trace span types.",
+    "rollback": "Revert the documentation commit.",
+    "surfacesUntouched": "Mobile, backend, AI runtime, Admin, website."
+  },
+  "canonicalContracts": [
+    "packages/agent-config/model-routing.json",
+    "supabase/functions/_shared/model-router.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "supabase/functions/_shared/model-router.ts",
+      "sha256": "e91eee46a3888a08fe198d18abc63068cb15c5a613d694b12cd68aafc0543b42",
+      "reason": "Router limits (4 steps, 140 s deadline) and public API."
+    },
+    {
+      "path": "supabase/functions/_shared/providers/anthropic.ts",
+      "sha256": "9622da3c363ce4c59d3f29399351b2b8e04f4e8cfab8b0cdefca145748e79c5a",
+      "reason": "Adapter sends plain messages only: no beta header, no tools, usage read at top level only."
+    },
+    {
+      "path": "supabase/functions/ai-numerology-report/index.ts",
+      "sha256": "af2c56ea0b91ac633b2f48441539fe3056e78ee9c650bf6ee1027cf87d16e674",
+      "reason": "Current single-call report function."
+    },
+    {
+      "path": "packages/agent-config/model-routing.json",
+      "sha256": "a2cc12332251e13448d9f650bc0590d51c5aa24779f4b307b7add0bcc2f9f568",
+      "reason": "Code-default route for numerology_report."
+    },
+    {
+      "path": "docs/proposals/LLM_PROVIDERS_FALLBACK_2026-11-03.vi.md",
+      "sha256": "af435cd85373fb6f90ad667b7a1ed195992c77932fc25241f654f3e544d8f45d",
+      "reason": "Provider fallback design and privacy rules."
+    },
+    {
+      "path": "docs/proposals/ASTRO_NUMEROLOGY_SYNTHESIS_TWO_SYSTEMS_PLAN_2026-11-28.vi.md",
+      "sha256": "e0b7af1bec7bfa771cd8897649c963c46936548ab412d22c76d66b358dc878a4",
+      "reason": "Report design and cost assumptions."
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "sha256": "9efb9c5340185a0a3f6237319cb17826daf7b5d9e88d6ab21d2febffa964a245",
+      "reason": "Back handler, tarot reset, generation-activity bubble (11.2). (Section 11 analysed the code at 8e12d92; PR #192 changed this file afterwards and the hash is refreshed to the current main.)"
+    },
+    {
+      "path": "apps/mobile/src/backendClient.ts",
+      "sha256": "b33affa658bc35261dccf0384df5a649e811d8f0575ad61af1543de2ffe83f81",
+      "reason": "Abort only on timeout or account session (11.1). (Hash refreshed to the current main; section 11 conclusions about request cancellation were re-checked there.)"
+    },
+    {
+      "path": "apps/mobile/src/features/astrology/AstrologyExperience.tsx",
+      "sha256": "a3463cca4e81c12cdd661b8c131d5cb70132307dda1c66de559bfe445f8b4970",
+      "reason": "Result dropped after unmount (11.2). (Section 11 analysed the code at 8e12d92; PR #192 changed this file afterwards and the hash is refreshed to the current main.)"
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+      "sha256": "4d883ca4a93a048e2d925100f2022a1826bb0552941e86887177236f87064569",
+      "reason": "In-flight state kept in the screen, report still saved (11.2). (Section 11 analysed the code at 8e12d92; PR #192 changed this file afterwards and the hash is refreshed to the current main.)"
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/reportStore.ts",
+      "sha256": "684c3233998aebbddea84b5bf3853d9cf988504c876d85d1c270054b048e8022",
+      "reason": "Report saved on device only."
+    },
+    {
+      "path": "apps/mobile/src/features/astrology/dailySky.ts",
+      "sha256": "223681f8e5c7ce0eae549a1620be644d0b0852a7df9923ff7eac3737567316f4",
+      "reason": "Moon decan already computed on device (12.1)."
+    },
+    {
+      "path": "apps/mobile/src/features/tarot/cardGuide.ts",
+      "sha256": "c337d2535ed70bca65a1f38b4da714646c0d498feaedce78917ca2a6f9ae2e7f",
+      "reason": "Card guide carries Golden Dawn correspondences (12.1)."
+    },
+    {
+      "path": "docs/content-review/tarot-astrology-correspondences.json",
+      "sha256": "44bea533057c9d75cb02f8c208f84a64071dac6c429765843bb72c6baa8d76a8",
+      "reason": "78-card correspondence draft used to check the pasted wheel text (12.2)."
+    },
+    {
+      "path": "supabase/functions/ai-astrology-insight/handler.ts",
+      "sha256": "5e61a25a019758269508560a2222b27c40216c549a496c6b698c57e6c5e7a0a8",
+      "reason": "Stored completed report, report_in_progress, stale row release (11.3)."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, preflight record and PLAN.md update followed; documentation only."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Router, adapter, trace and Admin parity rules read; no AI runtime change made."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Advisor tool and Managed Agents behaviour (beta header, encrypted advisor results, ZDR eligibility, tool_choice limits) taken from the official Claude Platform documentation on 05/12/2026; nothing was run against the API."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool",
+      "reason": "Advisor tool parameters, result variants, ZDR eligibility, model pairs, cost and caching.",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+      "reason": "Managed Agents is stateful and not ZDR or HIPAA eligible.",
+      "checkedAt": "2026-12-05"
+    }
+  ],
+  "securityReview": {
+    "authzRls": "Not applicable; no code or table changed.",
+    "sensitiveData": "No personal data in the document; proposal covers birth-data handling as a future decision.",
+    "secretsLogging": "No secret read or set; Console was opened read-only and no agent was created or edited.",
+    "externalInput": "Not applicable.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release.",
+    "stopCondition": "Stop if the work needs a path outside writeScope or any Owner-approved action.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md"
+    ],
+    "note": "Edited in the existing worktree before this record was written; the record was then written and preflight run."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "git diff --check"
+  ],
+  "managerTestPath": "Mở docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md, đọc mục 0 và mục 8, trả lời 7 câu Q1–Q7.",
+  "residualRisk": "No cost or quality was measured; subagent-reported repository facts were not re-verified line by line; the live route models and the current Edge time limit are unknown. The Back-button finding comes from reading the mobile code and has not been reproduced on a device; the server keeps running after a phone disconnect is not verified against real logs.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Documentation only; every cost figure is an assumption to be measured. 14/12 addendum (sections 11-12) is from reading code, not from a device test.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Documentation only; no screen, layout or flow is changed."
+  }
+}
