@@ -59,7 +59,7 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "3f3e2e3c641284387630fe0d9b9361b367cc387ffa6124159d05c915c9b04d02",
+      "sha256": "4bda55e21ba80d43216e91de4bde7dfafeea6a64c58bd81175777c08ca810ec2",
       "reason": "Current plan state."
     }
   ],
@@ -86,11 +86,8 @@
     "unresolvedHighRisks": []
   },
   "workingTreeReview": {
-    "note": "PLAN.md is the only uncommitted file in writeScope when preflight runs.",
-    "paths": [
-      "PLAN.md",
-      "docs/release/persona-server-rules-2026-12-14/rollout-2026-12-14.json"
-    ]
+    "note": "All writeScope files are committed before preflight runs.",
+    "paths": []
   },
   "designReview": {
     "exempt": true,
