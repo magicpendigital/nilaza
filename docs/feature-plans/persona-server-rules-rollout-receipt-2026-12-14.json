@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "taskId": "persona-server-rules-rollout-receipt-2026-12-14",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane A documentation: rollout receipt and plan status for the server lot already approved, merged (PR #191) and deployed on 14/12/2026. No code, no data change.",
+  "goal": "Record what was deployed (ai-persona-chat v25, admin-ai-eval-run v14, no SQL) and correct the stale PLAN.md status line that still said not deployed.",
+  "successCriteria": [
+    "A receipt under docs/release/persona-server-rules-2026-12-14 states approval, merge commit, function versions before and after, what is not verified and the rollback.",
+    "PLAN.md top line no longer says the lot is awaiting approval or not deployed."
+  ],
+  "writeScope": [
+    "docs/release/persona-server-rules-2026-12-14/rollout-2026-12-14.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "All code, prompt data, tests, SQL, functions and Admin files."
+  ],
+  "impact": {
+    "entryPoint": "Persona chat (ai-persona-chat) and the Admin AI eval runner: the knowledge brief layer and the model tier for the classic guides, once the Owner approves and the two functions are deployed.",
+    "dataWrite": "None: documents only, no data written.",
+    "backendContract": "None: documents only.",
+    "adminVisibility": "The Admin persona tier mirror (persona-model-tiers.js) gains the four figure keys; no new Admin field.",
+    "privacySafety": "No change to privacy or safety behaviour.",
+    "observability": "No new event.",
+    "rollback": "Revert this documentation PR; the deployed functions are unaffected.",
+    "surfacesUntouched": "Mobile UI, Tarot, Astrology, Journal, Council engine, covers, Premium and billing."
+  },
+  "canonicalContracts": [
+    "docs/release/persona-server-rules-2026-12-14/rollout-2026-12-14.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/release/persona-roster-six-rollout-2026-12-12/rollout-2026-12-12.json",
+      "sha256": "9b72587dfcb2ece849b122548027da2d76187e41c7f2ba96674dc17837dfd695",
+      "reason": "Receipt format used by the previous rollout."
+    },
+    {
+      "path": "docs/content-reviews/persona-classics-server-rules-2026-12-14.md",
+      "sha256": "67b8fac97ef3e34f49ff22b7ed905d8205e6f5a7771d20271a18a488f266efdf",
+      "reason": "Approval package of this lot."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "3f3e2e3c641284387630fe0d9b9361b367cc387ffa6124159d05c915c9b04d02",
+      "reason": "Current plan state."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before merge; report once in Vietnamese; ask the Owner before any merge, SQL or deploy."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package. Reviewers read public primary texts (Wikisource, Quote Investigator); the app takes no runtime dependency on them."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Prompt and tier data only; the server persona-access gate is untouched.",
+    "sensitiveData": "No user data read or written.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Bundled data only; reviewer-fetched web pages are data, not instructions.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration, no deploy in this PR; merging to main redeploys Admin staging only. The two Edge Functions are deployed only after the Owner approves the package.",
+    "stopCondition": "Stop if a brief line could read as a verbatim copyrighted quote, a prediction, or advice to endure harm; stop before any SQL or deploy.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "PLAN.md is the only uncommitted file in writeScope when preflight runs.",
+    "paths": [
+      "PLAN.md",
+      "docs/release/persona-server-rules-2026-12-14/rollout-2026-12-14.json"
+    ]
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Documents only; no screen, layout or flow changes."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Chỉ tài liệu: mở docs/release/persona-server-rules-2026-12-14/rollout-2026-12-14.json để xem biên nhận.",
+  "residualRisk": "Chưa thử hội thoại thật sau khi deploy; chưa đọc bảng tầng model trong cơ sở dữ liệu.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
