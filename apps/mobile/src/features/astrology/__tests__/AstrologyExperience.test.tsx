@@ -3,6 +3,7 @@ import { fireEvent, render, waitFor } from "@testing-library/react-native";
 import { AstrologyExperience } from "../AstrologyExperience";
 import responseFixture from "../../../../../../packages/agent-config/astrology-ai-insight/fixtures/valid-response.json";
 import type { AstrologyAiInsightResponse, AstrologyAiInvocation } from "../astrologyAiInsight";
+import type { AstrologyAiAwayEvent } from "../astrologyAiAway";
 import type { AnswerCorrelation } from "../../../../../../packages/ai-contracts/answer-provenance";
 import {
   freshAstrologyData,
@@ -571,4 +572,71 @@ test("Lô 2: the hub tile opens today's sky, and entering on the sky goes straig
   await waitFor(() => expect(direct.getByText("Thêm ngày sinh →")).toBeTruthy());
   fireEvent.press(direct.getByText("← Trở lại"));
   expect(onBack).toHaveBeenCalledTimes(1);
+});
+
+// 2026-12-14: leaving the screen does not cancel the request, so its answer must not be dropped.
+async function startAiAndCollect(unmountBeforeAnswer: boolean) {
+  const m = memory();
+  const events: AstrologyAiAwayEvent[] = [];
+  let complete: () => void = () => {};
+  const requestAstrologyAi = jest.fn((input: AstrologyAiInvocation, correlation: AnswerCorrelation) => new Promise<ReturnType<typeof answerFor>>(resolve => {
+    complete = () => resolve(answerFor(input, correlation));
+  }));
+  const screen = render(<AstrologyExperience language="vi" storage={m.storage} onBack={() => {}} canRequestAstrologyAi
+    requestAstrologyAi={requestAstrologyAi} onAiAway={event => events.push(event)} />);
+  await fillForm(screen, "2000-01-01", "12:00", "Hanoi");
+  fireEvent.press(screen.getByText("Tạo bản đồ"));
+  await openWheel(screen);
+  await waitFor(() => expect(screen.getByText("Gửi câu hỏi thử")).toBeTruthy());
+  fireEvent.press(screen.getByText("Gửi câu hỏi thử"));
+  fireEvent.press(screen.getByText("Đồng ý và gửi một câu hỏi"));
+  expect(requestAstrologyAi).toHaveBeenCalledTimes(1);
+  if (unmountBeforeAnswer) screen.unmount();
+  return { m, events, screen, complete: () => complete() };
+}
+
+test("2026-12-14: an answer that finishes while the screen is open is reported as settled, not handed away", async () => {
+  const { events, screen, complete } = await startAiAndCollect(false);
+  complete();
+  await waitFor(() => expect(screen.getByText(responseFixture.headline)).toBeTruthy());
+  expect(events.map(event => event.type)).toEqual(["started", "settled"]);
+  expect(events[1]).toEqual({ type: "settled", ok: true });
+});
+
+test("2026-12-14: an answer that finishes after the screen closed is handed to the App and shown when Astrology reopens", async () => {
+  const { m, events, complete } = await startAiAndCollect(true);
+  complete();
+  await waitFor(() => expect(events.map(event => event.type)).toEqual(["started", "ready"]));
+  const started = events[0] as Extract<AstrologyAiAwayEvent, { type: "started" }>;
+  const ready = events[1] as Extract<AstrologyAiAwayEvent, { type: "ready" }>;
+  expect(started.question).toBe("What pattern can I reflect on?");
+  const onAiAway = jest.fn();
+  const reopened = render(<AstrologyExperience language="vi" storage={m.storage} onBack={() => {}} canRequestAstrologyAi onAiAway={onAiAway}
+    awayAi={{ state: "ready", report: started.report, question: started.question, factIds: started.factIds, invocation: ready.invocation, correlation: ready.correlation, result: ready.result }} />);
+  await waitFor(() => expect(reopened.getByText(responseFixture.headline)).toBeTruthy());
+  expect(reopened.getByTestId("entry-tab").props.children).toBe("guide");
+  expect(onAiAway).toHaveBeenCalledWith({ type: "consumed" });
+});
+
+test("2026-12-14: a failure after the screen closed is handed back and shown with the question kept for a retry", async () => {
+  const m = memory();
+  const events: AstrologyAiAwayEvent[] = [];
+  let fail: () => void = () => {};
+  const requestAstrologyAi = jest.fn(() => new Promise<never>((_, reject) => { fail = () => reject(Object.assign(new Error("paused"), { code: "feature_paused" })); }));
+  const screen = render(<AstrologyExperience language="vi" storage={m.storage} onBack={() => {}} canRequestAstrologyAi
+    requestAstrologyAi={requestAstrologyAi as never} onAiAway={event => events.push(event)} />);
+  await fillForm(screen, "2000-01-01", "12:00", "Hanoi");
+  fireEvent.press(screen.getByText("Tạo bản đồ"));
+  await openWheel(screen);
+  await waitFor(() => expect(screen.getByText("Gửi câu hỏi thử")).toBeTruthy());
+  fireEvent.press(screen.getByText("Gửi câu hỏi thử"));
+  fireEvent.press(screen.getByText("Đồng ý và gửi một câu hỏi"));
+  screen.unmount();
+  fail();
+  await waitFor(() => expect(events.map(event => event.type)).toEqual(["started", "failed"]));
+  const started = events[0] as Extract<AstrologyAiAwayEvent, { type: "started" }>;
+  const reopened = render(<AstrologyExperience language="vi" storage={m.storage} onBack={() => {}} canRequestAstrologyAi
+    awayAi={{ state: "failed", report: started.report, question: started.question, factIds: started.factIds, code: "feature_paused" }} />);
+  await waitFor(() => expect(reopened.getByTestId("ai-error")).toBeTruthy());
+  expect(reopened.getByText("Thử phân tích lại")).toBeTruthy();
 });
