@@ -23,17 +23,50 @@
         </div>
         <button type="button" class="button" id="timeline-reload">Tải lại</button>
       </header>
-      <div class="timeline-tools">
-        <label for="timeline-filter">Loại thao tác</label>
-        <select id="timeline-filter">
-          <option value="all">Tất cả</option>
-          <option value="content">Nội dung</option>
-          <option value="ai">Cài đặt AI</option>
-          <option value="safety">An toàn & quyền</option>
-        </select>
+      <p class="muted tl-readonly">Trang chỉ-xem (quyền hub.read). Thao tác đổi quyền thành viên chỉ hiện cho người có quyền quản lý thành viên.</p>
+      <div class="timeline-filters" id="timeline-filters" role="group" aria-label="Bộ lọc lịch sử thao tác">
+        <div class="tl-field">
+          <label for="timeline-filter">Khu vực</label>
+          <select id="timeline-filter">
+            <option value="all">Tất cả khu vực</option>
+            <option value="content">Nội dung</option>
+            <option value="ai">AI</option>
+            <option value="ops">Vận hành (An toàn &amp; quyền)</option>
+            <option value="other">Khác</option>
+          </select>
+        </div>
+        <div class="tl-field">
+          <label for="timeline-actor">Người thao tác</label>
+          <select id="timeline-actor"><option value="">Tất cả mọi người</option></select>
+        </div>
+        <div class="tl-field">
+          <label for="timeline-kind">Loại</label>
+          <select id="timeline-kind">
+            <option value="all">Tất cả loại</option>
+            <option value="publish">Phát hành</option>
+            <option value="draft">Lưu nháp</option>
+            <option value="rollback">Quay lại</option>
+            <option value="trial">Chạy thử</option>
+            <option value="role">Đổi quyền</option>
+            <option value="toggle">Bật/tắt</option>
+            <option value="safety">Duyệt an toàn</option>
+            <option value="other">Khác</option>
+          </select>
+        </div>
+        <div class="tl-field">
+          <label for="timeline-from">Từ ngày</label>
+          <input type="date" id="timeline-from" />
+        </div>
+        <div class="tl-field">
+          <label for="timeline-to">Đến ngày</label>
+          <input type="date" id="timeline-to" />
+        </div>
+        <button type="button" class="button" id="timeline-clear">Xóa bộ lọc</button>
       </div>
+      <p class="tl-summary" id="timeline-summary"></p>
       <p class="overview-status" id="timeline-status" role="status" aria-live="polite">Đang xác minh quyền…</p>
-      <section id="timeline-content" aria-live="polite"></section>
+      <section id="timeline-content" aria-label="Danh sách thao tác" aria-busy="false"></section>
+      <div id="timeline-more-slot"></div>
     </main>
     <script src="./timeline.js"></script>
   </body>
