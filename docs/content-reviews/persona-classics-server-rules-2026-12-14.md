@@ -65,7 +65,7 @@ Năm hồ sơ cũ đã sửa nên **mất bản duyệt 25/11/2026**: trạng th
 
 **d. Quyết định của Owner kèm theo (chi phí và mô hình):** đưa **Tôn Tử, Lão Tử, Marcus** (trả lại ý định ban đầu của 25/11) và **Khổng Tử** (đề xuất mới) lên tầng `deep_knowledge`: mô hình mạnh hơn, bật suy luận, tối đa 8.000 token ra, 12 lượt lịch sử, trần 0,03 USD mỗi tin, hạn 300 giây. Tốn hơn tầng thường. Nếu Owner chỉ muốn hồ sơ mà không muốn tầng này cho một người dẫn nào, bỏ khóa tương ứng khỏi `personaTiers` trước khi merge.
 
-**e. Chưa biết:** bảng `ai_persona_model_tiers` trong cơ sở dữ liệu có hàng đang bật hay không (đã không đọc cơ sở dữ liệu). Nếu Owner từng xuất bản một cấu hình trong Admin, nó ghi đè mặc định trong mã; khi đó cần xuất bản lại cấu hình có khóa người dẫn mới.
+**e. Đã biết sau đó (15/12/2026):** bảng `ai_persona_model_tiers` trong cơ sở dữ liệu production có **0 hàng** (đọc chỉ đọc), nên mặc định trong mã đang áp dụng. Câu hỏi ban đầu: bảng có hàng đang bật hay không (lúc viết chưa đọc cơ sở dữ liệu). Nếu Owner từng xuất bản một cấu hình trong Admin, nó ghi đè mặc định trong mã; khi đó cần xuất bản lại cấu hình có khóa người dẫn mới.
 
 **f. Hoàn tác:** revert PR rồi deploy lại hai hàm; không có thay đổi cơ sở dữ liệu cần lùi.
 
@@ -75,6 +75,6 @@ Năm hồ sơ cũ đã sửa nên **mất bản duyệt 25/11/2026**: trạng th
 
 ## 7. Việc còn mở
 
-- Aristotle chưa có hồ sơ tri thức (Owner chưa yêu cầu).
+- Aristotle chưa có hồ sơ tri thức: đã soạn ngày 15/12/2026, xem `persona-brief-aristotle-2026-12-15.md` (chờ Owner duyệt).
 - Đạo Đức Kinh còn bốn dấu gạch dài (2–9, 1–2, 1–37, 38–81) và dùng «» thay "…": lỗi nhỏ có từ bản đã duyệt, chưa sửa để khỏi đổi thêm bản đã duyệt.
 - Người am hiểu Hán học nên đối chiếu Luận Ngữ với bản gốc trước khi phát hành chính thức.
