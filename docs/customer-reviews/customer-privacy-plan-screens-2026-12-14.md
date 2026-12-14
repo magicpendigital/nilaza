@@ -112,7 +112,7 @@ Nhà thiết kế sửa theo N-A…N-H trên canvas live `1797192096-e725`; đi�
 - Số 90 ngày, 7 ngày báo trước và 14 ngày ân hạn là đề xuất.
 
 ## Decisions for the Owner
-- **Owner duyệt thiết kế 14/12/2026 («Duyệt thiết kế»)** trên canvas `1797192096-e725`; các giả thuyết dưới đây vẫn mở, và câu hỏi 11 cùng các sự thật ở C4 vẫn chờ Owner trả lời.
+- **Owner duyệt thiết kế 14/12/2026 («Duyệt thiết kế»)** trên canvas `1797192096-e725`; các giả thuyết dưới đây vẫn mở, và Owner đã trả lời hai việc còn nợ (14/12/2026): câu 11 = liên hệ xóa sớm qua email hỗ trợ do Owner chỉ định (chưa ghi địa chỉ vào repo, chưa vẽ), các sự thật ở C4 = giữ mặc định «chưa xác nhận» tới khi Owner/luật sư xác nhận từng câu, chữ phải qua `nilaza-content-review` trước khi viết mã. Câu 12 (đọc lại có tính hoạt động không) vẫn mở, chạy mặc định «không tính».
 - Changes made after the panel (screens affected): xem cột «Prototype change» ở trên.
 - Rejected P0/P1 with rationale: không có P0/P1 nào bị bác. Hai đề xuất P2 (khôi phục 7 ngày sau «Xóa ngay», nhắc ngoài app) chưa làm ở lô đầu vì cần máy chủ hoặc đổi quyết định đã chốt; chuyển Owner.
 - Still hypotheses to test with real users: cảm giác của thẻ nhắc lúc nửa đêm; mức hiểu «Giữ thêm 90 ngày»; Sổ ghi nhớ có đáng trả tiền không; độ tin của trang «Ai đọc được chuyện bạn kể» khi các ô còn «chúng tôi sẽ ghi rõ trước khi mở»; mọi nhận xét về màu và độ nổi nút (panel chỉ thấy chữ).
