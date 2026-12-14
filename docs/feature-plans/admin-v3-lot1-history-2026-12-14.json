@@ -18,7 +18,8 @@
     "apps/admin/timeline.css",
     "scripts/admin-v3-history.test.mjs",
     "package.json",
-    "PLAN.md"
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js"
   ],
   "untouchedSurfaces": [
     "apps/mobile: không đụng ứng dụng khách",
@@ -133,9 +134,10 @@
       "apps/admin/timeline.css",
       "scripts/admin-v3-history.test.mjs",
       "package.json",
-      "PLAN.md"
+      "PLAN.md",
+      "apps/admin/workflow-catalog.js"
     ],
-    "note": "Hồ sơ lập và qua preflight trước khi sửa mã (worktree sạch, cắt từ origin/main bd6ccec); các tệp này được tác tử viết mã sửa sau đó trong writeScope, tôi đã xem diff và chạy lại kiểm tra."
+    "note": "Hồ sơ lập và qua preflight trước khi sửa mã (worktree sạch, cắt từ origin/main bd6ccec); các tệp này được tác tử viết mã sửa sau đó trong writeScope, tôi đã xem diff và chạy lại kiểm tra. Sau khi gộp main (PR #192 đổi apps/mobile/App.tsx), mã băm ghim của App.tsx trong apps/admin/workflow-catalog.js lỗi thời và làm admin:check đỏ trên cả main; chỉ cập nhật đúng một mã băm (các tham chiếu đã duyệt \"disabled Face Reading feature card\" vẫn còn nguyên, validator chỉ báo stale source)."
   },
   "validationCommands": [
     "npm run feature:preflight -- --record docs/feature-plans/admin-v3-lot1-history-2026-12-14.json",
