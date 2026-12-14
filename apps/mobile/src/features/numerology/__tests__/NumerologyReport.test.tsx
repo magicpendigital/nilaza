@@ -144,3 +144,26 @@ test("report copy is bilingual and free of fate words", () => {
   expect(text.every((line) => line.trim().length > 0)).toBe(true);
   for (const line of text) expect(line).not.toMatch(/định mệnh|số phận|chắc chắn sẽ|destiny|fate|you will definitely/i);
 });
+
+test("2026-12-14: leaving while the report is being written, then coming back, shows it creating and sends nothing twice", async () => {
+  const storage = memoryStorage();
+  let finish: () => void = () => {};
+  const onRequestReport = jest.fn(() => new Promise<{ kind: "report"; report: typeof result }>((resolve) => { finish = () => resolve({ kind: "report", report: result }); }));
+  const first = render(<NumerologyReport map={map} language="vi" storage={storage} onRequestReport={onRequestReport} />);
+  fireEvent.press(first.getByTestId("numerology-report-open"));
+  fireEvent.press(first.getByTestId("numerology-report-action"));
+  await act(async () => { fireEvent.press(first.getByTestId("numerology-report-send")); });
+  expect(onRequestReport).toHaveBeenCalledTimes(1);
+  first.unmount(); // Back: the request is not cancelled
+
+  const again = render(<NumerologyReport map={map} language="vi" storage={storage} onRequestReport={onRequestReport} />);
+  fireEvent.press(again.getByTestId("numerology-report-open"));
+  await waitFor(() => expect(again.getByTestId("numerology-report-loading")).toBeTruthy());
+  expect(again.queryByTestId("numerology-report-action")).toBeNull();
+  expect(onRequestReport).toHaveBeenCalledTimes(1);
+
+  await act(async () => { finish(); });
+  await waitFor(() => expect(within(again.getByTestId("numerology-report-part-chart")).getByText("Đoạn AI về biểu đồ.")).toBeTruthy());
+  expect(readSavedReport(storage.data[numerologyReportStorageKey])?.numbersHash).toBe(currentHash());
+  expect(onRequestReport).toHaveBeenCalledTimes(1);
+});

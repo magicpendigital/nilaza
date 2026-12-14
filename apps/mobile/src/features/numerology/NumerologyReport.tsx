@@ -32,6 +32,10 @@ type Props = {
   onRequestReport?: (payload: ReportPayload) => Promise<NumerologyReportOutcome>;
 };
 
+// 2026-12-14: leaving the screen does not cancel the request. Remember it outside the screen so a reopened card shows
+// "creating" instead of an idle button (a second tap would send a second request), then picks up the saved report.
+let reportInFlight: { storage: ReportStorage; hash: string; done: Promise<void> } | null = null;
+
 export const formatReportDate = (iso: string, language: Language) => {
   const date = new Date(iso);
   return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString(language === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
@@ -52,16 +56,27 @@ export function NumerologyReport({ map, language, storage, onRequestReport }: Pr
     if (!storage) return;
     let live = true;
     void loadSavedReport(storage).then((report) => { if (live) setSaved(report); });
+    const pending = reportInFlight;
+    if (pending && pending.storage === storage && pending.hash === hash) {
+      setState({ kind: "loading" });
+      void pending.done.then(() => loadSavedReport(storage)).then((report) => {
+        if (!live) return;
+        setSaved(report);
+        setState({ kind: "idle" });
+      });
+    }
     return () => { live = false; };
-  }, [storage]);
+  }, [storage, hash]);
 
   const live = Boolean(onRequestReport && storage) && state.kind !== "soon";
   const current = saved !== null && saved.numbersHash === hash;
   const stale = saved !== null && !current;
 
   const send = async () => {
-    if (!onRequestReport || !storage || busy.current) return;
+    if (!onRequestReport || !storage || busy.current || reportInFlight) return;
     busy.current = true;
+    let finish: () => void = () => {};
+    reportInFlight = { storage, hash, done: new Promise<void>((resolve) => { finish = resolve; }) };
     setState({ kind: "loading" });
     let outcome: NumerologyReportOutcome;
     try { outcome = await onRequestReport(payload); } catch { outcome = { kind: "unavailable", reason: "busy" }; }
@@ -69,6 +84,8 @@ export function NumerologyReport({ map, language, storage, onRequestReport }: Pr
     if (outcome.kind === "report") {
       let next: SavedNumerologyReport = { schemaVersion: 1, numbersHash: hash, ...outcome.report };
       try { next = await saveReport(storage, outcome.report, hash); } catch { /* shown now; saving is retried on the next report */ }
+      reportInFlight = null;
+      finish();
       setSaved(next);
       setState({ kind: "idle" });
     } else if (outcome.kind === "soon") setState({ kind: "soon" });
@@ -76,6 +93,7 @@ export function NumerologyReport({ map, language, storage, onRequestReport }: Pr
     else if (outcome.kind === "daily_limit") setState({ kind: "limit" });
     else if (outcome.kind === "blocked") setState({ kind: "blocked" });
     else setState({ kind: "unavailable" });
+    if (reportInFlight) { reportInFlight = null; finish(); }
   };
 
   if (!open) {

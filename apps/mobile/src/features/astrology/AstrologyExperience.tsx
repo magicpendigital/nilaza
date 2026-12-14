@@ -59,6 +59,7 @@ import {
   type AstrologyAnswerReportTarget,
   type AstrologyAiInvocation,
 } from "./astrologyAiInsight";
+import type { AstrologyAiAway, AstrologyAiAwayEvent } from "./astrologyAiAway";
 import { createAnswerAttempt, parseAnswerProvenance, type AnswerCorrelation } from "../../../../../packages/ai-contracts/answer-provenance";
 import { validAstrologyAiResponse } from "./astrologyAiValidation";
 import type { AstrologyAiGuideAnswer, AstrologyAiGuideStatus } from "./AstrologyAiGuidePanel";
@@ -155,6 +156,8 @@ export function AstrologyExperience({
   initialStage,
   initialChartId,
   onWriteJournal,
+  awayAi,
+  onAiAway,
 }: {
   language: AstrologyLanguage;
   storage: AstrologyPersistence;
@@ -190,6 +193,9 @@ export function AstrologyExperience({
   initialChartId?: string;
   /** Opens Journal with the day's question prefilled. */
   onWriteJournal?: (prompt: string) => void;
+  /** 2026-12-14: an AI answer that was started, or finished, while this screen was closed (kept by the App). */
+  awayAi?: AstrologyAiAway | null;
+  onAiAway?: (event: AstrologyAiAwayEvent) => void;
 }) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
@@ -600,6 +606,30 @@ export function AstrologyExperience({
     setPendingAiQuestion("");
     setShowAiConsent(false);
   }, [report?.id]);
+  // 2026-12-14: pick up an AI answer that was started, or finished, while this screen was closed.
+  const awayKey = awayAi ? `${awayAi.state}:${awayAi.report.id}` : "";
+  useEffect(() => {
+    if (!awayAi || !loaded || report?.id === awayAi.report.id) return;
+    setReport(awayAi.report);
+    setChartEntryTab("guide");
+    setStage("chart");
+  }, [awayKey, loaded]);
+  useEffect(() => {
+    if (!awayAi || report?.id !== awayAi.report.id) return;
+    setPendingAiQuestion(awayAi.question);
+    setPendingAiFactIds([...awayAi.factIds]);
+    if (awayAi.state === "working") {
+      aiRequestInFlight.current = true;
+      setAiStatus("loading");
+      return;
+    }
+    aiRequestInFlight.current = false;
+    if (awayAi.state === "ready") {
+      try { applyAiResult(awayAi.report, awayAi.invocation, awayAi.correlation, awayAi.result); }
+      catch { showAiError(undefined); }
+    } else showAiError(awayAi.code);
+    onAiAway?.({ type: "consumed" });
+  }, [awayKey, report?.id]);
   const beginAiQuestion = (question: string, preferredFactIds: readonly string[] = [], retry = false) => {
     if (ownerPremiumPreview) return;
     if (!retry) aiInteractionId.current = undefined;
@@ -639,6 +669,51 @@ export function AstrologyExperience({
     setAiCrisis(false);
     setShowAiConsent(true);
   };
+  // Shared by the live request and by an answer handed back after the screen was reopened.
+  const applyAiResult = (activeReport: SavedChart, invocation: AstrologyAiInvocation, correlation: AnswerCorrelation, result: AstrologyAiInsightResult) => {
+    // Nil P1-B: on a replay the server returns the reading it stored for this chart and topic, checked
+    // against the facts it was written from; keep those facts with the saved reading.
+    const context = result.replayed && result.context
+      ? { chart: invocation.chart, selectedFactIds: result.context.selectedFactIds, facts: result.context.facts, caveats: result.context.caveats }
+      : { chart: invocation.chart, selectedFactIds: invocation.selectedFactIds, facts: invocation.facts, caveats: invocation.caveats };
+    if (!validAstrologyAiResponse(result.report, context, { requestId: invocation.requestId, language: invocation.language })) throw new Error("invalid_server_response");
+    const provenance = result.provenance === undefined ? undefined
+      : parseAnswerProvenance(result.provenance, { feature: "astrology_insight", locale: invocation.language, correlation });
+    if (result.provenance !== undefined && !provenance) throw new Error("invalid_answer_provenance");
+    const snapshot: SavedAstrologyAiInsight = {
+      schemaVersion: "nilaza.astrology.saved-ai-insight.v1", response: result.report, context,
+      ...(provenance ? { provenance } : {}), savedAt: new Date().toISOString(),
+    };
+    if (!validSavedAstrologyAiInsight(snapshot, activeReport.chart)) throw new Error("invalid_answer_snapshot");
+    setAiSnapshot(snapshot);
+    setAiAnswer(toAstrologyAiGuideAnswer(result.report, context.caveats, provenance));
+    setAiStatus("success");
+    if (result.replayed) setNotice(astrologyReplayNotice(language));
+  };
+  const showAiError = (code?: string) => {
+      const localized: Record<string, [string, string]> = {
+        authentication_required: ["Hãy đăng nhập để dùng Người dẫn đường AI.", "Sign in to use the AI guide."],
+        premium_required: ["Người dẫn đường AI chưa mở cho tài khoản này. Nilaza sẽ báo bạn khi tính năng sẵn sàng.", "The AI guide is not open for this account yet. Nilaza will let you know when it is ready."],
+        daily_limit_reached: ["Bạn đã dùng hết lượt AI Chiêm tinh hôm nay. Hãy thử lại vào ngày mai.", "You have reached today's Astrology AI limit. Please try again tomorrow."],
+        feature_paused: ["Đọc sâu với AI đang tạm nghỉ một chút. Lượt của bạn vẫn còn, hãy thử lại sau.", "Deep read with AI is resting for a while. Your turn is kept; please try again later."],
+        // ai-astrology-insight returns these before any usage or report row is written (UX review U4).
+        route_not_ready: ["Đọc sâu đang bảo trì, lượt của bạn chưa bị trừ. Hãy thử lại sau.", "Deep read is under maintenance; your turn has not been used. Please try again later."],
+        prompt_not_ready: ["Đọc sâu đang bảo trì, lượt của bạn chưa bị trừ. Hãy thử lại sau.", "Deep read is under maintenance; your turn has not been used. Please try again later."],
+        // Nil P1-B: another request for the same chart and topic is still being written.
+        report_in_progress: ["Nilaza vẫn đang viết bài đọc cho câu hỏi này. Chờ một chút rồi mở lại nhé, lượt của bạn chưa bị trừ thêm.", "Nilaza is still writing the reading for this question. Wait a moment and open it again; no extra turn is used."],
+        report_replay_unavailable: ["Chưa mở lại được bài đọc đã lưu. Hãy thử lại sau, lượt của bạn chưa bị trừ.", "The saved reading could not be opened yet. Please try again later; your turn has not been used."],
+        chart_facts_unavailable: ["AI cần giờ sinh chính xác để dùng các dữ kiện của bản đồ này.", "The AI guide needs an exact birth time to use this chart's facts."],
+        // Canonical crisis copy with 115 (UX review K5/U2); the screens also show the CrisisSupportCard.
+        crisis_support: [crisisSupportCopy("vi").body, crisisSupportCopy("en").body],
+        professional_advice_blocked: ["AI Chiêm tinh không thể thay thế tư vấn y tế, pháp lý hoặc tài chính. Hãy trao đổi với chuyên gia phù hợp.", "Astrology AI cannot replace medical, legal, or financial guidance. Please speak with a qualified professional."],
+      };
+      const pair = localized[code ?? ""];
+      setAiCrisis(code === "crisis_support");
+      setAiErrorMessage(pair ? pair[vi ? 0 : 1] : (vi
+        ? "Người dẫn đường chưa thể hoàn tất. Câu hỏi vẫn còn để bạn thử lại."
+        : "The guide could not complete the request. Your question is still here to retry."));
+      setAiStatus("error");
+  };
   const runAiQuestion = async () => {
     // State updates do not apply until the next render; keep consent double taps
     // from charging two provider requests in the same event turn.
@@ -664,6 +739,7 @@ export function AstrologyExperience({
       return;
     }
     aiRequestInFlight.current = true;
+    onAiAway?.({ type: "started", report: activeReport, question, factIds: pendingAiFactIds });
     const operation = ++aiGeneration.current;
     const account = accountGeneration.current;
     const includeQaTraceCapture = astrologyQaTraceCaptureEnabled && qaTraceConsentAccepted;
@@ -683,50 +759,20 @@ export function AstrologyExperience({
       const correlation = createAnswerAttempt("astrology_insight", invocation.language, aiInteractionId.current, invocation.requestId);
       aiInteractionId.current = correlation.interactionId;
       const result = await requestAstrologyAi(invocation, correlation);
-      if (!live.current || operation !== aiGeneration.current || account !== accountGeneration.current) return;
-      // Nil P1-B: on a replay the server returns the reading it stored for this chart and topic, checked
-      // against the facts it was written from; keep those facts with the saved reading.
-      const context = result.replayed && result.context
-        ? { chart: invocation.chart, selectedFactIds: result.context.selectedFactIds, facts: result.context.facts, caveats: result.context.caveats }
-        : { chart: invocation.chart, selectedFactIds: invocation.selectedFactIds, facts: invocation.facts, caveats: invocation.caveats };
-      if (!validAstrologyAiResponse(result.report, context, { requestId: invocation.requestId, language: invocation.language })) throw new Error("invalid_server_response");
-      const provenance = result.provenance === undefined ? undefined
-        : parseAnswerProvenance(result.provenance, { feature: "astrology_insight", locale: invocation.language, correlation });
-      if (result.provenance !== undefined && !provenance) throw new Error("invalid_answer_provenance");
-      const snapshot: SavedAstrologyAiInsight = {
-        schemaVersion: "nilaza.astrology.saved-ai-insight.v1", response: result.report, context,
-        ...(provenance ? { provenance } : {}), savedAt: new Date().toISOString(),
-      };
-      if (!validSavedAstrologyAiInsight(snapshot, activeReport.chart)) throw new Error("invalid_answer_snapshot");
-      setAiSnapshot(snapshot);
-      setAiAnswer(toAstrologyAiGuideAnswer(result.report, context.caveats, provenance));
-      setAiStatus("success");
-      if (result.replayed) setNotice(astrologyReplayNotice(language));
+      if (!live.current) {
+        // The screen was closed while the answer was being written: hand it to the App instead of dropping it.
+        onAiAway?.({ type: "ready", invocation, correlation, result });
+        return;
+      }
+      if (operation !== aiGeneration.current || account !== accountGeneration.current) { onAiAway?.({ type: "settled", ok: true }); return; }
+      applyAiResult(activeReport, invocation, correlation, result);
+      onAiAway?.({ type: "settled", ok: true });
     } catch (requestError) {
-      if (!live.current || operation !== aiGeneration.current || account !== accountGeneration.current) return;
       const code = (requestError as { code?: string })?.code;
-      const localized: Record<string, [string, string]> = {
-        authentication_required: ["Hãy đăng nhập để dùng Người dẫn đường AI.", "Sign in to use the AI guide."],
-        premium_required: ["Người dẫn đường AI chưa mở cho tài khoản này. Nilaza sẽ báo bạn khi tính năng sẵn sàng.", "The AI guide is not open for this account yet. Nilaza will let you know when it is ready."],
-        daily_limit_reached: ["Bạn đã dùng hết lượt AI Chiêm tinh hôm nay. Hãy thử lại vào ngày mai.", "You have reached today's Astrology AI limit. Please try again tomorrow."],
-        feature_paused: ["Đọc sâu với AI đang tạm nghỉ một chút. Lượt của bạn vẫn còn, hãy thử lại sau.", "Deep read with AI is resting for a while. Your turn is kept; please try again later."],
-        // ai-astrology-insight returns these before any usage or report row is written (UX review U4).
-        route_not_ready: ["Đọc sâu đang bảo trì, lượt của bạn chưa bị trừ. Hãy thử lại sau.", "Deep read is under maintenance; your turn has not been used. Please try again later."],
-        prompt_not_ready: ["Đọc sâu đang bảo trì, lượt của bạn chưa bị trừ. Hãy thử lại sau.", "Deep read is under maintenance; your turn has not been used. Please try again later."],
-        // Nil P1-B: another request for the same chart and topic is still being written.
-        report_in_progress: ["Nilaza vẫn đang viết bài đọc cho câu hỏi này. Chờ một chút rồi mở lại nhé, lượt của bạn chưa bị trừ thêm.", "Nilaza is still writing the reading for this question. Wait a moment and open it again; no extra turn is used."],
-        report_replay_unavailable: ["Chưa mở lại được bài đọc đã lưu. Hãy thử lại sau, lượt của bạn chưa bị trừ.", "The saved reading could not be opened yet. Please try again later; your turn has not been used."],
-        chart_facts_unavailable: ["AI cần giờ sinh chính xác để dùng các dữ kiện của bản đồ này.", "The AI guide needs an exact birth time to use this chart's facts."],
-        // Canonical crisis copy with 115 (UX review K5/U2); the screens also show the CrisisSupportCard.
-        crisis_support: [crisisSupportCopy("vi").body, crisisSupportCopy("en").body],
-        professional_advice_blocked: ["AI Chiêm tinh không thể thay thế tư vấn y tế, pháp lý hoặc tài chính. Hãy trao đổi với chuyên gia phù hợp.", "Astrology AI cannot replace medical, legal, or financial guidance. Please speak with a qualified professional."],
-      };
-      const pair = localized[code ?? ""];
-      setAiCrisis(code === "crisis_support");
-      setAiErrorMessage(pair ? pair[vi ? 0 : 1] : (vi
-        ? "Người dẫn đường chưa thể hoàn tất. Câu hỏi vẫn còn để bạn thử lại."
-        : "The guide could not complete the request. Your question is still here to retry."));
-      setAiStatus("error");
+      if (!live.current) { onAiAway?.({ type: "failed", code }); return; }
+      if (operation !== aiGeneration.current || account !== accountGeneration.current) { onAiAway?.({ type: "settled", ok: false }); return; }
+      showAiError(code);
+      onAiAway?.({ type: "settled", ok: false });
     } finally {
       if (operation === aiGeneration.current && account === accountGeneration.current) aiRequestInFlight.current = false;
     }
