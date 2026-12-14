@@ -16,9 +16,9 @@ function equal(actual: unknown, expected: unknown, label: string) {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error(`${label}: ${JSON.stringify(actual)} !== ${JSON.stringify(expected)}`);
 }
 
-const KNOWLEDGE_BOOKS = ["book-strategic-thinker", "book-harmony-guide", "book-stoic-journal", "book-dhammapada", "book-i-ching"];
+const KNOWLEDGE_BOOKS = ["book-strategic-thinker", "book-harmony-guide", "book-stoic-journal", "book-dhammapada", "book-i-ching", "figure-sun-tzu", "figure-laozi", "figure-marcus-aurelius", "figure-confucius"];
 
-Deno.test("tiers: the five knowledge books use deep_knowledge; every other persona keeps standard (today's route)", () => {
+Deno.test("tiers: the knowledge guides (five books and four classic figures) use deep_knowledge; every other persona keeps standard (today's route)", () => {
   const config = defaultPersonaTierConfig();
   assert(config.source === "code_default" && config.version === null, "code defaults");
   for (const id of KNOWLEDGE_BOOKS) {
