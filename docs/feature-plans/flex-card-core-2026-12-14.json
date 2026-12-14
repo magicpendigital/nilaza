@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "ownerAgent": "orchestrator_claude_session",
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Display only.",
+    "sensitiveData": "No user data read or written.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Bundled pictures only.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration, no deploy; merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop if the fix would change tile order, tile size or any tap target.",
+    "unresolvedHighRisks": []
+  },
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "taskId": "flex-card-core-2026-12-14",
+  "lane": "Lane B mobile app shared UI layer (a2ui): step 1 of the Owner-approved flexible card lot (proposal docs/proposals/FLEX_CARD_COMPONENT_PROPOSAL_2026-12-14.vi.md, plan A approved 14/12/2026). Pure logic only, no screen.",
+  "goal": "Add the single source of card numbers (cardSpec.ts) and the pure layout chooser chooseCardLayout (cardLayout.ts) with a table test, following the rules of boards lo0-Flex-Rules v2. No component, no screen, no copy; nothing in the app calls it yet.",
+  "successCriteria": [
+    "cardSpec.ts holds the numbers of board lo0-Flex-Rules (card widths 144/280/200, frame ratios, min row height 208, peek 28, thresholds 1.2 / 0.85 / 90 characters) and nothing else.",
+    "chooseCardLayout follows the board's order: missing required data -> invite; two or more parts or description over 90 characters -> expanded; no image -> data; image width/height >= 1.2 -> vertical, <= 0.85 -> horizontal, else compact; an image with unusable size falls back to vertical (picture shown whole, A1 rule).",
+    "A table test covers every rule, both thresholds at the edge, and bad input; the module imports nothing from React Native, features or storage (a2ui layer contract).",
+    "tsc, mobile tests, validate:data, validate:governance, design contract checks and preflight pass. No visible change in the app."
+  ],
+  "untouchedSurfaces": [
+    "Every screen and component: nothing imports the new files yet; no .tsx file is touched; no copy, data, backend, Admin, theme token or picture changes."
+  ],
+  "writeScope": [
+    "apps/mobile/src/a2ui/cardSpec.ts",
+    "apps/mobile/src/a2ui/cardLayout.ts",
+    "apps/mobile/src/a2ui/__tests__/cardLayout.test.ts",
+    "docs/proposals/FLEX_CARD_COMPONENT_PROPOSAL_2026-12-14.vi.md",
+    "PLAN.md"
+  ],
+  "impact": {
+    "entryPoint": "None: no screen or flow uses the new files in this step.",
+    "dataWrite": "None: no storage, table or setting is read or written.",
+    "backendContract": "None: no Edge Function, SQL or API call changes.",
+    "adminVisibility": "None: no Admin field, metric or setting is involved; Admin image size fields are a later step of the proposal.",
+    "privacySafety": "No user data read or written; pure functions on numbers.",
+    "observability": "No new event.",
+    "rollback": "Revert the PR; nothing depends on the files yet.",
+    "surfacesUntouched": "Everything outside apps/mobile/src/a2ui (new files only), the proposal doc and PLAN.md."
+  },
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before the first code edit in this worktree; delivery rule: report and ask the Owner once before merge."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "No UI code (no .tsx, no screen). Numbers and rules come from the Owner-approved direction of boards lo0-Flex-* (registry entry lo0-thumbnail-2026-12-03); the thresholds stay proposals until tested on a phone. Bước 0 (content review, customer panel rerun, zodiac board) is still required before any component or screen."
+    }
+  ],
+  "validationCommands": [
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "npm run validate:governance",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Không có gì để thấy trong app ở bước này. Kiểm: chạy npm --prefix apps/mobile test -- cardLayout; bảng ví dụ phải qua hết.",
+  "residualRisk": "Thresholds 1.2 / 0.85 / 90 are proposals from the board, not tested on a phone. The 'invite' card width and whether a compact card may sit in a rail are not fixed by the board (two rules read differently), so they are left open and flagged in the proposal. Image size for pictures from Admin is not covered yet.",
+  "note": "Docs and pure .ts only; written after the record and preflight.",
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Scoped paths and validation."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and preflight protocol."
+    },
+    {
+      "path": "apps/mobile/src/a2ui/README.md",
+      "sha256": "1a470d2fe13a1aa5156903ae0e8f67b501e288b1da264e86d0b284d9be4ff0c3",
+      "reason": "a2ui layer contract: primitives and patterns only, no feature data."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "98b94a089bfb1429688719acee18266c62e48cf987bc9fb8a3482de5e74dab0c",
+      "reason": "Owner approval note of lo0-thumbnail-2026-12-03: flexible card approved as direction."
+    },
+    {
+      "path": "docs/customer-reviews/home-thumbnail-a1-2026-12-03.md",
+      "sha256": "6f18365ffd0f927de32b20ed35f67796432cf89f777c0f6d2ddf48c307b652a4",
+      "reason": "Panel findings F1-F10 binding for the flexible card lot."
+    }
+  ],
+  "workingTreeReview": {
+    "note": "The proposal doc was written before this record by this same session and is in writeScope; it was reviewed against the boards lo0-Flex-Rules and lo0-Flex-Variants (read from the canvas) and a code inventory.",
+    "paths": [
+      "docs/proposals/FLEX_CARD_COMPONENT_PROPOSAL_2026-12-14.vi.md"
+    ]
+  }
+}
