@@ -284,6 +284,7 @@ import { createJournalDraftStore, journalDraftStorageKey, type JournalDraftStore
 import { buildLocalExport } from "./src/features/privacy/localExport";
 import { cleanupExportFiles, deliverExport } from "./src/features/privacy/deliverExport";
 import { AstrologyExperience } from "./src/features/astrology/AstrologyExperience";
+import { reduceAstrologyAiAway, type AstrologyAiAway, type AstrologyAiAwayEvent } from "./src/features/astrology/astrologyAiAway";
 import { clearAstrologyBirthData, removeSavedChart, type AstrologyPersistence, type SavedChart } from "./src/features/astrology/persistence";
 import { buildSafeAstrologyContext } from "./src/features/astrology/handoff";
 import { mapDailyInsight, mapJournalRows, mapPersonaMessages, mapProfileSnapshot, mergeById, resolveRestoredProfile, shouldReadRemoteProfile } from "./src/auth/personalData";
@@ -3184,6 +3185,9 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const [lastChatPrompt, setLastChatPrompt] = useState("");
   const [tarotGenerating, setTarotGenerating] = useState(false);
   const tarotGenerationInFlight = useRef(false);
+  // 2026-12-14: an Astrology AI answer that finishes while the screen is closed lives here until Astrology reopens.
+  const [astrologyAiAway, setAstrologyAiAway] = useState<AstrologyAiAway | null>(null);
+  const astrologyAiActivity = useRef<GenerationActivity | null>(null);
   const [tarotError, setTarotError] = useState("");
   // P1-A: the server draw waiting to be interpreted, and the clarifier request in flight.
   const serverTarotDrawRef = useRef<{ draw: TarotServerDraw; cards: DrawnTarotCard[] } | null>(null);
@@ -3221,6 +3225,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const chatModeRef = useRef(chatMode);
   const selectedPersonaIdRef = useRef(selectedPersonaId);
   screenRef.current = screen;
+  const readingRef = useRef(reading);
+  readingRef.current = reading;
   chatModeRef.current = chatMode;
   selectedPersonaIdRef.current = selectedPersonaId;
 
@@ -3792,7 +3798,10 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   useEffect(() => {
     if (!loaded) return;
     return subscribeToNotificationResponses((targetRoute) => {
-      if (targetRoute === "tarot") startTarot("intro");
+      if (targetRoute === "tarot") {
+        // A "your reading is ready" tap must show that reading, not wipe it by starting a new session.
+        if (readingRef.current) { setScreen("tarot"); setTarotStage("result"); } else startTarot("intro");
+      }
       else if (targetRoute === "astrology") startAstrology("hub");
       else if (targetRoute === "journal") navigate("journal");
       else if (targetRoute === "profile") navigate("profile");
@@ -3930,6 +3939,30 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     }
     recordEvent(status === "ready" ? "generation_activity_ready" : "generation_activity_failed", { feature: activity.feature });
   };
+
+  // Astrology keeps its request alive after Back; this gives the answer a home and the person a way back to it.
+  const handleAstrologyAiAway = (event: AstrologyAiAwayEvent) => {
+    if (!scope.active) return;
+    if (event.type === "started") {
+      astrologyAiActivity.current = beginGenerationActivity({
+        feature: "astrology_report",
+        title: { vi: "Người dẫn đường AI đang đọc bản đồ sao", en: "The AI guide is reading your chart" },
+        detail: { vi: "Bạn có thể tiếp tục khám phá", en: "You can keep exploring" },
+        targetRoute: "astrology"
+      });
+    } else if (event.type === "settled" || event.type === "ready" || event.type === "failed") {
+      const activity = astrologyAiActivity.current;
+      astrologyAiActivity.current = null;
+      const ok = event.type === "settled" ? event.ok : event.type === "ready";
+      if (activity) finishGenerationActivity(activity, ok ? "ready" : "failed");
+      if (event.type === "failed") showToast(language === "vi" ? "Người dẫn đường chưa hoàn tất. Mở Chiêm tinh để thử lại." : "The guide could not finish. Open Astrology to try again.");
+    }
+    setAstrologyAiAway((current) => reduceAstrologyAiAway(current, event));
+  };
+  useEffect(() => {
+    setAstrologyAiAway(null);
+    astrologyAiActivity.current = null;
+  }, [scope.key]);
 
   const openGenerationActivity = (activity: GenerationActivity) => {
     if (activity.feature === "persona_chat") {
@@ -4237,14 +4270,32 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     });
   };
 
-  const startTarot = (stage: TarotStage = "intro") => {
+  // 2026-12-14: a reading lives in memory until it is saved to the Journal, so opening a fresh Tarot session over an
+  // unsaved one must ask first (the same test and wording family as requestTarotStartOver).
+  const guardUnsavedTarotReading = (proceed: () => void) => {
+    const current = readingRef.current;
+    const unsavedReading = current && !journalEntriesRef.current.some((entry) => entry.sourceType === "tarot" && entry.sourceId === current.id);
+    if (!unsavedReading) {
+      proceed();
+      return;
+    }
+    requestConfirmation({
+      title: language === "vi" ? "Bỏ trải bài chưa lưu?" : "Leave the unsaved reading?",
+      body: language === "vi" ? "Trải bài gần nhất chưa được lưu vào Nhật ký. Nếu mở lượt mới, bạn sẽ không mở lại được nó." : "Your latest reading is not saved to your Journal yet. If you open a new one, you cannot reopen it.",
+      confirmLabel: language === "vi" ? "Mở lượt mới" : "Open a new reading",
+      tone: "danger",
+      onConfirm: () => confirmDestructiveAction(proceed)
+    });
+  };
+
+  const startTarot = (stage: TarotStage = "intro") => guardUnsavedTarotReading(() => {
     setTarotReturnScreen(currentTabOrHome());
     resetTarotSession();
     setScreen("tarot");
     const safeStage = isTarotStage(stage) ? stage : "intro";
     setTarotStage(safeStage);
     recordEvent("tarot_opened", { stage: safeStage });
-  };
+  });
 
   const startAstrology = (stage: AstrologyStage = "hub") => {
     setAstrologyReturnScreen(currentTabOrHome());
@@ -4258,7 +4309,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     if (screen !== "astrology") setAstrologyChartToOpen(undefined);
   }, [screen]);
 
-  const startQuickTarot = () => {
+  const startQuickTarot = () => guardUnsavedTarotReading(() => {
     setTarotReturnScreen(currentTabOrHome());
     resetTarotSession();
     setScreen("tarot");
@@ -4268,7 +4319,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setTarotKeepSelectedDeck(true);
     setTarotStage("topic");
     recordEvent("tarot_quick_opened", { deckId: selectedDeck.id });
-  };
+  });
 
   const goToTarotStage = (nextStage: TarotStage) => {
     if (tarotStage === nextStage) return;
@@ -5857,14 +5908,16 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   }, [authState.status]);
   const openGuestCarry = () => {
     if (!guestCarry || guestCarryBusy || !tarotServerMode) return;
-    setTarotReturnScreen(currentTabOrHome());
-    resetTarotSession();
-    setScreen("tarot");
-    setTarotTopic(guestCarry.topic as TarotTopic);
-    setTarotSpread(guestCarry.spread as TarotSpread);
-    setTarotQuestion("");
-    setGuestCarryBusy(true);
-    setGuestCarryRun(guestCarry); // runs below once the topic and spread above are committed
+    guardUnsavedTarotReading(() => {
+      setTarotReturnScreen(currentTabOrHome());
+      resetTarotSession();
+      setScreen("tarot");
+      setTarotTopic(guestCarry.topic as TarotTopic);
+      setTarotSpread(guestCarry.spread as TarotSpread);
+      setTarotQuestion("");
+      setGuestCarryBusy(true);
+      setGuestCarryRun(guestCarry); // runs below once the topic and spread above are committed
+    });
   };
   useEffect(() => {
     if (!guestCarryRun) return;
@@ -6352,6 +6405,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
           <AstrologyExperience key={scope.key} language={language} storage={storage} accountReady={loaded}
             initialStage={astrologyStage === "sky" ? "sky" : undefined}
             initialChartId={astrologyChartToOpen}
+            awayAi={astrologyAiAway}
+            onAiAway={handleAstrologyAiAway}
             onWriteJournal={(prompt) => { setJournalPrompt(prompt); setJournalEntryToOpen(null); navigate("journal"); }}
             onReportAnswer={setFeedbackTarget}
             onOpenShare={openShareSheet}

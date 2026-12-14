@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ai-result-persistence-2026-12-14",
+  "ownerAgent": "mobile_ux_fixes_agent",
+  "lane": "mobile_ai_result_persistence",
+  "goal": "Owner test 2026-12-14: pressing Back while an AI analysis is being written loses it. Code review shows Back does not cancel the request; the answer has no durable home. Tier 1 fix: Astrology hands a finished or failed answer to the always-mounted App (generation bubble, notification, reopen on the chart with the question kept); the Numerology report remembers its in-flight request so a reopened card shows 'creating' and cannot send twice; Tarot asks before wiping an unsaved reading and a 'reading ready' notification opens that reading instead of resetting it.",
+  "successCriteria": [
+    "Astrology: an answer that finishes after the screen closed is shown when Astrology reopens, with the question kept; a failure is shown with a retry.",
+    "Numerology: reopening during generation shows the creating state, sends no second request, then shows the saved report.",
+    "Tarot: opening a new session over an unsaved reading asks first; the ready-notification tap shows the reading.",
+    "Mobile typecheck and the touched Jest suites pass."
+  ],
+  "writeScope": [
+    "apps/mobile/App.tsx",
+    "apps/mobile/src/features/astrology/AstrologyExperience.tsx",
+    "apps/mobile/src/features/astrology/astrologyAiAway.ts",
+    "apps/mobile/src/features/astrology/__tests__/AstrologyExperience.test.tsx",
+    "apps/mobile/src/features/astrology/__tests__/astrologyAiAway.test.ts",
+    "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+    "apps/mobile/src/features/numerology/__tests__/NumerologyReport.test.tsx",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No backend, Edge Function, SQL, deploy, secret or setting change.",
+    "No new screen or layout; Pipeline and server-side storage of in-flight reports are a later lot.",
+    "Tarot AI prompt and the 78-card correspondence table are unchanged."
+  ],
+  "impact": {
+    "entryPoint": "Astrology deep read (chart > AI guide), Numerology report card, Tarot start entry points and the reading-ready notification.",
+    "dataWrite": "Memory only: the in-flight Astrology answer and the Numerology in-flight marker live in memory and are cleared on account change. Saved reports and journal data are written by the existing paths only.",
+    "backendContract": "No backend contract change; the requests are the same and are still not cancelled by leaving the screen.",
+    "canonicalContract": "Owner test 2026-12-14 and the Advisor report pipeline proposal, sections 11-12 (tier 1; that proposal is still on its own docs branch).",
+    "adminVisibility": "No Admin change.",
+    "privacySafety": "The handed-over answer is held in memory only and never logged; the notification text stays generic and carries no question or answer.",
+    "observability": "Reuses generation_activity_started/ready/failed events for astrology_report.",
+    "rollback": "Revert the PR commit; no data migration is involved.",
+    "surfacesIntentionallyUntouched": "ai-astrology-insight, ai-numerology-report, ai-tarot-reading Edge Functions and Admin AI Studio.",
+    "agentHandoff": "The delivery agent owns only the writeScope, runs validation, commits and pushes to the PR branch without merging or deploying."
+  },
+  "canonicalContracts": [
+    "Owner live test 2026-12-14: AI analysis lost after Back."
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Bug fix that keeps layout and flow: it reuses the existing generation bubble, in-app notification, toast, loading row and confirmation dialog; no new screen or control is added. The only new visible text is the Tarot confirmation body and two bubble lines."
+  },
+  "allowedDataClasses": [
+    "sanitized_project_context",
+    "synthetic_mobile_test_scenarios"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Guardrails and approval boundaries.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Mobile routes and owners.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Impact brief and validation matrix.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "reason": "Generation activity, Tarot start entry points and notification handling.",
+      "sha256": "9efb9c5340185a0a3f6237319cb17826daf7b5d9e88d6ab21d2febffa964a245"
+    },
+    {
+      "path": "apps/mobile/src/features/astrology/AstrologyExperience.tsx",
+      "reason": "AI request lifecycle and unmount guard.",
+      "sha256": "a3463cca4e81c12cdd661b8c131d5cb70132307dda1c66de559bfe445f8b4970"
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+      "reason": "Report request and saved-report flow.",
+      "sha256": "4d883ca4a93a048e2d925100f2022a1826bb0552941e86887177236f87064569"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, stop conditions and validation matrix applied; no workflow rule change."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Checked: bug fix reusing existing surfaces, recorded as an exemption with a reason."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Uses existing React state, refs and effects only."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No authorization or RLS change in this task.",
+    "sensitiveData": "The question and answer stay in memory on the device and are not written to logs or notifications.",
+    "secretsLogging": "No credentials, tokens or logs are added.",
+    "externalInput": "No new user input is sent anywhere; requests are unchanged.",
+    "dependencies": "No dependency change.",
+    "migrationRelease": "No migration, deploy or release.",
+    "stopCondition": "Stop if a change needs a deploy, SQL, settings or a new screen without approval, or if checks fail.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "apps/mobile/App.tsx",
+      "apps/mobile/src/features/astrology/AstrologyExperience.tsx",
+      "apps/mobile/src/features/astrology/__tests__/AstrologyExperience.test.tsx",
+      "apps/mobile/src/features/astrology/__tests__/astrologyAiAway.test.ts",
+      "apps/mobile/src/features/astrology/astrologyAiAway.ts",
+      "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+      "apps/mobile/src/features/numerology/__tests__/NumerologyReport.test.tsx",
+      "docs/feature-plans/ai-result-persistence-2026-12-14.json"
+    ],
+    "note": "Fresh worktree from origin/main 76fb944; only the writeScope files change."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --record docs/feature-plans/ai-result-persistence-2026-12-14.json",
+    "npm --workspace apps/mobile run check",
+    "npm --workspace apps/mobile test -- --runInBand src/features/astrology src/features/numerology"
+  ],
+  "managerTestPath": "Astrology: ask the AI guide a question, press Back to Home before the answer, wait for the bubble or notification, reopen Astrology: the chart opens on the AI guide with the answer. Numerology: start the report, leave and return: it shows 'creating' and no second tap is possible. Tarot: draw a reading without saving, then start a new Tarot from Home: the app asks first.",
+  "residualRisk": "Memory only: closing the app while a request is running still loses the in-flight answer (the server may replay it for the same chart and question; the server-side storage lot covers this). Tarot, Numerology and Astrology outcomes were tested with unit tests, not on a physical device.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}
