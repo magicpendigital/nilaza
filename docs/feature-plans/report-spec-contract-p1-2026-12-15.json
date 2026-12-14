@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "taskId": "report-spec-contract-p1-2026-12-15",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane AI runtime: lot P1 of the Advisor report pipeline - Report Spec contract, generated runtime copy and a drift check. No behaviour change.",
+  "goal": "Lot P1 of docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md (section 10; Owner chose direction 2 on 14/12/2026). Define the single source of truth for a multi-chapter report (chapters, dependencies, parallel groups, roles, policy, progress labels) as a JSON Schema plus one canonical draft spec that mirrors today's Numerology report (seven sections), a validator with semantic checks, a generated read-only copy for the Edge runtime, and a check command so the generated copy cannot drift. Nothing reads the spec at run time yet, so no behaviour changes.",
+  "successCriteria": [
+    "A Report Spec JSON Schema and a canonical draft spec for the Numerology report v2 exist under packages/agent-config/report-spec/ and validate.",
+    "The validator rejects: duplicate chapter ids, an unknown dependsOn target, a dependency cycle, a chapter that depends on a later parallel group member, words.min above words.max, an active spec without contentApprovedBy, an active spec with no free chapter, a role without a route reference, and a draft that claims to be active.",
+    "npm run report-spec:contract:check fails when the generated Edge copy is stale or missing and passes when it matches.",
+    "The canonical spec's chapter ids, order and word limits equal today's numerology report (REPORT_SECTION_IDS and NUMEROLOGY_REPORT_LIMITS), proven by a test, so v2 cannot silently diverge from v1.",
+    "No app, Admin, Edge Function behaviour, SQL, secret or setting changes."
+  ],
+  "writeScope": [
+    "packages/agent-config/report-spec/",
+    "scripts/validate-report-spec.mjs",
+    "scripts/generate-report-spec-contract.mjs",
+    "scripts/report-spec-contract.test.mjs",
+    "supabase/functions/_shared/report-spec-contract.generated.ts",
+    "scripts/feature-run.mjs",
+    "package.json",
+    ".github/workflows/mobile-quality.yml",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No Edge Function handler, model router, provider adapter, prompt, SQL migration, table or RLS change.",
+    "No app screen, Admin screen or generated copy for the app and Admin: they are generated in lots P4 and P5, when a consumer exists, because a generated file with no reader would break the rule that an editable field needs a real place of use.",
+    "The spec is status draft; nothing is active, so no route, quota, switch or Owner-visible behaviour is touched.",
+    "ai-usage-operation policy text ('no nested agents') is not changed; that needs Owner approval in lot P0."
+  ],
+  "impact": {
+    "entryPoint": "Developers and CI only: npm run report-spec:contract:generate / :check / :test.",
+    "dataWrite": "Repository files only. No database write.",
+    "backendContract": "Adds a generated read-only constant file under supabase/functions/_shared/ that no function imports yet. Existing contracts (numerology_report_v1) are unchanged.",
+    "canonicalContract": "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md sections 6 and 10 (lot P1). The schema location is packages/agent-config/report-spec/ (the proposal's tentative name packages/ai-contracts/report-spec.schema.json was left open until this record; agent-config already holds the other canonical JSON contracts and their generators).",
+    "adminVisibility": "No Admin change in this lot. The Report Spec editor and run viewer are lot P4 behind the design gate.",
+    "privacySafety": "No user data. The draft spec holds only chapter ids, titles that already exist in packages/content/data/numerology-report.json, word limits and policy numbers.",
+    "observability": "None added. The spec carries a version that later lots write into traces.",
+    "rollback": "Revert the PR commit; nothing depends on the new files.",
+    "surfacesIntentionallyUntouched": "ai-numerology-report and every other Edge Function, model-router, Admin AI Studio, mobile app.",
+    "agentHandoff": "The delivery agent owns only the writeScope, runs the validation commands, commits and pushes the PR branch without merging or deploying."
+  },
+  "canonicalContracts": [
+    "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md, sections 6.1 and 10 (lot P1)",
+    "supabase/functions/_shared/numerology-report-prompt.ts (NUMEROLOGY_REPORT_LIMITS) and numerology-payload.ts (REPORT_SECTION_IDS) as the v1 behaviour the draft must equal"
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Developer contract and tooling only. No screen, flow, copy shown to a user, Admin control or notification is added or changed."
+  },
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Guardrails and approval boundaries.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "AI runtime route and owners.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Impact brief and validation matrix.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md",
+      "reason": "Section 6 (Report Spec) and section 10 (lot P1 scope: contract, generated copy, check command, tests, no behaviour change).",
+      "sha256": "7ef473c25694e6361b293c4763b856d7e81418c33bf1a6d92a7bc809ccc3ff3e"
+    },
+    {
+      "path": "supabase/functions/_shared/numerology-report-prompt.ts",
+      "reason": "Word limits and rules of the report the draft spec must equal.",
+      "sha256": "a53945c86bef487257f840ece2734fc8a5071d79b42eba229d086e297d169d5f"
+    },
+    {
+      "path": "supabase/functions/_shared/numerology-payload.ts",
+      "reason": "Section ids and order.",
+      "sha256": "030435754d1f2f8c77f3e91b89982d78bb042187d3113584bda0581b1b001e90"
+    },
+    {
+      "path": "packages/content/data/numerology-report.json",
+      "reason": "Approved section titles the draft spec reuses.",
+      "sha256": "9fc06c745f69a8904f40f017b42c2aacab00ca05c7685e572cc3c225d610dd7e"
+    },
+    {
+      "path": "scripts/generate-astrology-ai-contract.mjs",
+      "reason": "Existing pattern for a canonical contract with Ajv validation and a generated Edge copy plus --check.",
+      "sha256": "ed1de628f0bbacabc6c25232cfe1e18fdd9e3ccef31cb2501130eeadcffd5087"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, stop conditions and validation matrix applied; no workflow rule change."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Checked: one source of truth for Admin, runtime and app, no vendor lock in the app, no editable field without a place of use; this lot adds no editable field."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Checked: no user-visible change, recorded as an exemption with a reason."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Uses Ajv already pinned in package.json and Node built-ins only."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No authorization or RLS change.",
+    "sensitiveData": "No user data in the spec or the tests.",
+    "secretsLogging": "No credentials, keys or logs.",
+    "externalInput": "No new input path; the generator reads repository files only.",
+    "dependencies": "No dependency change.",
+    "migrationRelease": "No migration, deploy or release.",
+    "stopCondition": "Stop if the lot would need an Edge deploy, SQL, a setting, an app or Admin screen, or if the draft spec cannot equal today's report.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      ".github/workflows/mobile-quality.yml",
+      "docs/feature-plans/report-spec-contract-p1-2026-12-15.json",
+      "package.json",
+      "packages/agent-config/report-spec/README.md",
+      "packages/agent-config/report-spec/report-spec.schema.json",
+      "packages/agent-config/report-spec/specs/numerology-report-v2.json",
+      "scripts/feature-run.mjs",
+      "scripts/generate-report-spec-contract.mjs",
+      "scripts/report-spec-contract.test.mjs",
+      "scripts/validate-report-spec.mjs",
+      "supabase/functions/_shared/report-spec-contract.generated.ts"
+    ],
+    "note": "Stacked on the docs commit of the proposal (sections 11-12) from origin/main 877b0f5; only the writeScope files change."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --record docs/feature-plans/report-spec-contract-p1-2026-12-15.json",
+    "npm run report-spec:contract:test",
+    "npm run report-spec:contract:check",
+    "npm run feature:run:test",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Run npm run report-spec:contract:check: it prints that the canonical spec is valid and the Edge copy matches. Edit a chapter title in the spec without regenerating and run it again: it fails and tells you to regenerate. No app or Admin screen changes in this lot.",
+  "residualRisk": "The draft spec is a faithful copy of today's seven sections, but nothing consumes it until lot P3, so correctness against real model output is untested. The Report Spec shape may need small changes when the Blueprint, Writer and Editor stages are built (lots P2-P3); the version field and the check command make such changes explicit. The generated copy is not yet imported by any Edge Function, so Deno type-checking of that file happens only when a function first imports it.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}

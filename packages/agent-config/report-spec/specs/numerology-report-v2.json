@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "numerology.report",
+  "version": "2026-12-15-numerology-report-v2-draft",
+  "status": "draft",
+  "feature": "numerology_report",
+  "contentApprovedBy": null,
+  "chapters": [
+    {
+      "id": "you",
+      "title": { "vi": "Con người bạn", "en": "Who you are" },
+      "purpose": "Join the approved ideas of the life path and birthday numbers into one reflective portrait of the reader.",
+      "requiredFactKinds": ["numerology.life_path", "numerology.birthday"],
+      "knowledgeBlockQuery": "numerology_report_blocks:you",
+      "words": { "min": 30, "max": 350, "askMin": 80, "askMax": 300 },
+      "dependsOn": [],
+      "parallelGroup": "core",
+      "tier": "free"
+    },
+    {
+      "id": "name",
+      "title": { "vi": "Họ tên của bạn", "en": "Your name" },
+      "purpose": "Join the approved ideas of the expression, soul urge and personality numbers; only written when the reader gave a name.",
+      "requiredFactKinds": ["numerology.expression", "numerology.soul_urge", "numerology.personality"],
+      "knowledgeBlockQuery": "numerology_report_blocks:name",
+      "words": { "min": 30, "max": 350, "askMin": 80, "askMax": 300 },
+      "dependsOn": [],
+      "parallelGroup": "core",
+      "tier": "free",
+      "optional": true
+    },
+    {
+      "id": "chart",
+      "title": { "vi": "Biểu đồ ngày sinh", "en": "Birth chart" },
+      "purpose": "Join the approved ideas of the digits present, the full arrows and the empty arrows of the birth chart.",
+      "requiredFactKinds": ["numerology.chart_digits", "numerology.chart_arrows"],
+      "knowledgeBlockQuery": "numerology_report_blocks:chart",
+      "words": { "min": 30, "max": 350, "askMin": 80, "askMax": 300 },
+      "dependsOn": [],
+      "parallelGroup": "core",
+      "tier": "free"
+    },
+    {
+      "id": "year",
+      "title": { "vi": "Năm nay và tháng này", "en": "This year and this month" },
+      "purpose": "Join the approved ideas of the personal year and personal month numbers without naming a calendar year.",
+      "requiredFactKinds": ["numerology.personal_year", "numerology.personal_month"],
+      "knowledgeBlockQuery": "numerology_report_blocks:year",
+      "words": { "min": 30, "max": 350, "askMin": 80, "askMax": 300 },
+      "dependsOn": [],
+      "parallelGroup": "core",
+      "tier": "free"
+    },
+    {
+      "id": "pinnacle",
+      "title": { "vi": "Chặng đang đi", "en": "The stage you are in" },
+      "purpose": "Join the approved ideas of the current pinnacle stage, its number and the challenge number.",
+      "requiredFactKinds": ["numerology.pinnacle", "numerology.challenge"],
+      "knowledgeBlockQuery": "numerology_report_blocks:pinnacle",
+      "words": { "min": 30, "max": 350, "askMin": 80, "askMax": 300 },
+      "dependsOn": [],
+      "parallelGroup": "core",
+      "tier": "free"
+    },
+    {
+      "id": "relationship",
+      "title": { "vi": "Trong các mối quan hệ", "en": "In relationships" },
+      "purpose": "Join the approved ideas of how the life path number tends to show up in relationships.",
+      "requiredFactKinds": ["numerology.life_path"],
+      "knowledgeBlockQuery": "numerology_report_blocks:relationship",
+      "words": { "min": 30, "max": 350, "askMin": 80, "askMax": 300 },
+      "dependsOn": [],
+      "parallelGroup": "core",
+      "tier": "free"
+    },
+    {
+      "id": "questions",
+      "title": { "vi": "Ba câu hỏi để viết", "en": "Three questions to write about" },
+      "purpose": "One short lead-in plus three open questions drawn from the approved question blocks, without repeating the earlier chapters.",
+      "requiredFactKinds": ["numerology.life_path", "numerology.birthday", "numerology.personal_year"],
+      "knowledgeBlockQuery": "numerology_report_blocks:questions",
+      "words": { "min": 5, "max": 80 },
+      "dependsOn": ["you", "name", "chart", "year", "pinnacle", "relationship"],
+      "parallelGroup": "closing",
+      "tier": "free"
+    }
+  ],
+  "roles": {
+    "blueprint": { "routeRef": "numerology_report.blueprint" },
+    "writer": { "routeRef": "numerology_report.writer" },
+    "editor": { "routeRef": "numerology_report.editor" }
+  },
+  "policy": {
+    "maxRevisionRounds": 1,
+    "maxStrongCalls": 2,
+    "maxCostMicro": 200000,
+    "specificity": { "minScore": 0.5 },
+    "safety": { "crisisBlock": true, "noPredictions": true, "noFourDigitNumbers": true }
+  },
+  "ui": {
+    "progressLabels": {
+      "vi": "Đang viết từng chương cho bạn",
+      "en": "Writing your chapters"
+    }
+  }
+}
