@@ -1,6 +1,6 @@
-# Gói «sáu Người dẫn mới»: một tệp SQL, chưa áp · 12/12/2026
+# Gói «sáu Người dẫn mới»: một tệp SQL, ĐÃ ÁP 12/12/2026 · 12/12/2026
 
-Trạng thái: **CHƯA ÁP, CHƯA DEPLOY.** Lần áp đầu (mã `06e034f8…efed`, 12/12/2026) bị khóa ngoại `personas_active_prompt_version_fk` chặn ở câu `delete` và tự hủy toàn bộ (một giao dịch, không đổi gì; đã đọc lại 6 dòng để chắc). Bản này thêm «Bước 0» gỡ con trỏ prompt đang dùng nên **mã mới khác mã cũ và cần Owner xác nhận lại**. Chữ trong gói đã được Owner duyệt nội dung ngày 12/12/2026.
+Trạng thái: **ĐÃ ÁP 12/12/2026** (lần 2, mã `f2c57368425c694ba44912d9e550eab765a1b7212c988f707705b1782d778f51`, thoát mã 0, đã đọc lại: sáu tên mới, 19/19 người dẫn có prompt) và **đã deploy** `ai-persona-chat` v23, `ai-oracle-turn` v18. Lần áp đầu (mã `06e034f8…efed`) bị khóa ngoại `personas_active_prompt_version_fk` chặn ở câu `delete` và tự hủy toàn bộ (một giao dịch, không đổi gì); bản sau thêm «Bước 0» gỡ con trỏ prompt đang dùng. Biên nhận: `docs/release/persona-roster-six-rollout-2026-12-12/rollout-2026-12-12.json`. Chữ trong gói đã được Owner duyệt nội dung ngày 12/12/2026.
 
 ## 1. Việc làm
 
