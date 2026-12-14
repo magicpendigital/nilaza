@@ -155,8 +155,8 @@ test("model tiers: no published version shows the code defaults, every tier fiel
   assert.equal(rows.length, 19);
   for (const persona of SEED.personas) assert.match($(h, `[data-pmt-persona-row="${persona.id}"]`).textContent, new RegExp(persona.name.vi.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.equal($(h, '[data-pmt-persona="book-i-ching"]').value, "deep_knowledge");
-  assert.equal($(h, '[data-pmt-persona="figure-laozi"]').value, "");
-  assert.match($(h, '[data-pmt-persona="figure-laozi"]').selectedOptions[0].textContent, /Mặc định \(Thường\)/);
+  assert.equal($(h, '[data-pmt-persona="figure-aristotle"]').value, "");
+  assert.match($(h, '[data-pmt-persona="figure-aristotle"]').selectedOptions[0].textContent, /Mặc định \(Thường\)/);
   assert.match($(h, "[data-pmt-errors]").textContent, /hợp lệ/);
   assert.match(h.c.textContent, /Bật\/tắt & hạn mức/);
 });
@@ -173,7 +173,7 @@ test("model tiers: editing marks unsaved, refuses invalid values before the RPC,
   assert.match($(h, '[data-pmt-wait="deep_knowledge"]').textContent, /Đặt 200 s nhưng gói Free chỉ cho 135 s/);
   setValue(h, '[data-pmt-tier="deep_knowledge"][data-pmt-path="costCapMicro"]', "0,05");
   choose(h, '[data-pmt-persona="book-i-ching"]', "");
-  choose(h, '[data-pmt-persona="figure-laozi"]', "deep_knowledge");
+  choose(h, '[data-pmt-persona="figure-aristotle"]', "deep_knowledge");
   setValue(h, "[data-pmt-note]", "Chờ lâu hơn");
   assert.equal($(h, "[data-pmt-review]").disabled, true, "publish waits for the draft to be saved");
   click(h, "[data-pmt-save]");
@@ -185,7 +185,7 @@ test("model tiers: editing marks unsaved, refuses invalid values before the RPC,
   assert.equal(params.config_input.tiers.deep_knowledge.timeoutMs, 200000);
   assert.equal(params.config_input.tiers.deep_knowledge.costCapMicro, 50000);
   assert.equal(params.config_input.personaTiers["book-i-ching"], undefined);
-  assert.equal(params.config_input.personaTiers["figure-laozi"], "deep_knowledge");
+  assert.equal(params.config_input.personaTiers["figure-aristotle"], "deep_knowledge");
   assert.deepEqual(params.config_input.platform, { wallClockMs: 150000 });
   assert.deepEqual(clone(h.api.validate(params.config_input)), []);
   assert.match($(h, "[data-pmt-message]").textContent, /Đã lưu nháp phiên bản 2/);
@@ -210,11 +210,11 @@ test("model tiers: own models toggle, step add/remove, premium tier add/remove a
   assert.equal(h.c.querySelector('[data-pmt-step="standard:0:model"]'), null);
   click(h, '[data-pmt-tier-add="premium"]');
   assert.ok(h.c.querySelector('[data-pmt-tier-card="premium"]'));
-  choose(h, '[data-pmt-persona="figure-confucius"]', "premium");
+  choose(h, '[data-pmt-persona="figure-aristotle"]', "premium");
   choose(h, "[data-pmt-platform]", "400000");
   assert.match($(h, '[data-pmt-wait="deep_knowledge"]').textContent, /tối đa 300 s khi chữ hiện dần/);
   click(h, '[data-pmt-tier-remove="premium"]');
-  assert.equal($(h, '[data-pmt-persona="figure-confucius"]').value, "", "persona moved back to the default tier");
+  assert.equal($(h, '[data-pmt-persona="figure-aristotle"]').value, "", "persona moved back to the default tier");
   assert.match($(h, "[data-pmt-message]").textContent, /1 người dẫn chuyển về Mặc định/);
   click(h, "[data-pmt-save]");
   await drain(h.dom);
