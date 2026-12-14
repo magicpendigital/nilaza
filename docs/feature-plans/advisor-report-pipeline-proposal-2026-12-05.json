@@ -86,23 +86,23 @@
     },
     {
       "path": "apps/mobile/App.tsx",
-      "sha256": "850791f96d1e778746cf4e8516cf4e0071bc646498eb91c43ad9c2ccfefcdff1",
-      "reason": "Back handler, tarot reset, generation-activity bubble (11.2)."
+      "sha256": "9efb9c5340185a0a3f6237319cb17826daf7b5d9e88d6ab21d2febffa964a245",
+      "reason": "Back handler, tarot reset, generation-activity bubble (11.2). (Section 11 analysed the code at 8e12d92; PR #192 changed this file afterwards and the hash is refreshed to the current main.)"
     },
     {
       "path": "apps/mobile/src/backendClient.ts",
-      "sha256": "455147bc9acb6fe3e7a7dfe5e1f35ec13c440e605c6dd48f458c2dfdb4a888d3",
-      "reason": "Abort only on timeout or account session (11.1)."
+      "sha256": "b33affa658bc35261dccf0384df5a649e811d8f0575ad61af1543de2ffe83f81",
+      "reason": "Abort only on timeout or account session (11.1). (Hash refreshed to the current main; section 11 conclusions about request cancellation were re-checked there.)"
     },
     {
       "path": "apps/mobile/src/features/astrology/AstrologyExperience.tsx",
-      "sha256": "30d5357a168a3dae45c12bb4740d05e62862486b50200915e31e9ba107700242",
-      "reason": "Result dropped after unmount (11.2)."
+      "sha256": "a3463cca4e81c12cdd661b8c131d5cb70132307dda1c66de559bfe445f8b4970",
+      "reason": "Result dropped after unmount (11.2). (Section 11 analysed the code at 8e12d92; PR #192 changed this file afterwards and the hash is refreshed to the current main.)"
     },
     {
       "path": "apps/mobile/src/features/numerology/NumerologyReport.tsx",
-      "sha256": "ae433ae7ba74b89c7f6caac06ed22b3b498c4038dc9236288295c8ea1496aa8a",
-      "reason": "In-flight state kept in the screen, report still saved (11.2)."
+      "sha256": "4d883ca4a93a048e2d925100f2022a1826bb0552941e86887177236f87064569",
+      "reason": "In-flight state kept in the screen, report still saved (11.2). (Section 11 analysed the code at 8e12d92; PR #192 changed this file afterwards and the hash is refreshed to the current main.)"
     },
     {
       "path": "apps/mobile/src/features/numerology/reportStore.ts",
