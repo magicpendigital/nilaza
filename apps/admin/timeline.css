@@ -1,12 +1,60 @@
-/* Lịch sử thao tác (A3): uses the overview.css tokens. */
-.timeline-tools { display: flex; align-items: center; gap: 10px; margin: 18px 0 6px; flex-wrap: wrap; }
-.timeline-tools label { color: var(--muted); font-size: 13px; font-weight: 700; }
-.timeline-tools select { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ivory); padding: 8px 12px; font: inherit; }
-.timeline-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.timeline-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); overflow-wrap: anywhere; }
-.timeline-row time { color: var(--muted); font-size: 13px; }
-.timeline-row strong { display: block; }
-.timeline-row .who, .timeline-row .target { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
-.timeline-row .note { display: block; margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--gold); line-height: 1.5; }
+/* Lịch sử thao tác (A3; Admin vòng 3 lô 1): uses the overview.css tokens. */
+.tl-readonly { margin: 14px 0 0; font-size: 13px; }
+.timeline-filters { display: flex; align-items: flex-end; gap: 12px; margin: 12px 0 6px; flex-wrap: wrap; }
+.timeline-filters[hidden] { display: none; }
+.tl-field { display: grid; gap: 4px; min-width: 0; }
+.tl-field label { color: var(--muted); font-size: 13px; font-weight: 700; }
+.timeline-filters select, .timeline-filters input { min-height: 44px; min-width: 150px; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ivory); padding: 8px 12px; font: inherit; }
+.timeline-filters select:focus-visible, .timeline-filters input:focus-visible, .tl-toggle:focus-visible, .tl-more-reason:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.tl-summary { margin: 6px 0 0; color: var(--ivory); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.tl-summary:empty { display: none; }
+.tl-table-wrap { max-width: 100%; margin-top: 8px; }
+.tl-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 14px; }
+.tl-table th { padding: 8px 10px; text-align: left; color: var(--muted); font-weight: 700; border-bottom: 1px solid var(--line); }
+.tl-table td { padding: 10px; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.tl-table th:nth-child(1) { width: 13%; } .tl-table th:nth-child(2) { width: 15%; } .tl-table th:nth-child(3) { width: 12%; }
+.tl-table th:nth-child(4) { width: 22%; } .tl-table th:nth-child(5) { width: 24%; } .tl-table th:nth-child(6) { width: 14%; }
+.tl-row:hover .tl-summary td { background: rgba(247, 241, 230, .03); }
+.tl-time { color: var(--muted); font-size: 13px; }
+.tl-action strong { display: block; }
+.tl-action .target { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
+.tl-toggle, .tl-more-reason { min-height: 44px; margin-top: 4px; padding: 6px 4px; border: 0; background: transparent; color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.tl-more-reason { min-height: 32px; margin-top: 2px; }
+.tl-reason { margin: 0; padding-left: 10px; border-left: 2px solid var(--gold); line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; white-space: pre-wrap; }
+.tl-reason.open { display: block; overflow: visible; }
+.tl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tl-chip { display: inline-block; padding: 2px 10px; border-radius: 12px; border: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+.tl-chip.tl-label { border-color: rgba(201, 164, 92, .7); color: #f6d58f; }
+.tl-chip.tl-source { color: var(--muted); }
+.tl-area-ai { border-color: rgba(14, 90, 90, .9); }
+.tl-area-ops { border-color: rgba(201, 130, 141, .7); }
+.tl-detail td { background: rgba(247, 241, 230, .03); }
+.tl-detail-body h3 { margin: 14px 0 6px; font-size: 14px; color: var(--muted); }
+.tl-facts, .tl-values { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 16px; }
+.tl-facts div, .tl-values div { min-width: 0; }
+.tl-facts dt, .tl-values dt { color: var(--muted); font-size: 12px; font-weight: 700; }
+.tl-facts dd, .tl-values dd { margin: 2px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.tl-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
+.tl-pair > div { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.tl-pair-head { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
+.tl-note { margin: 10px 0 0; font-size: 13px; }
+.tl-state { margin-top: 12px; }
+.tl-state p { margin: 0 0 8px; }
+.tl-inline-error { margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(201, 130, 141, .7); border-radius: 8px; }
+.tl-skeleton { display: grid; gap: 8px; margin-top: 12px; }
+.tl-skel-row { display: grid; grid-template-columns: 1fr 2fr 3fr; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.tl-skel-row span { height: 14px; border-radius: 4px; background: rgba(247, 241, 230, .1); }
 .timeline-more { margin-top: 12px; }
-@media (max-width: 560px) { .timeline-row { grid-template-columns: 1fr; gap: 4px; } }
+@media (max-width: 720px) {
+  .timeline-filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .timeline-filters select, .timeline-filters input { min-width: 0; width: 100%; }
+  .timeline-filters .button { grid-column: 1 / -1; }
+  .tl-table, .tl-table tbody, .tl-table tr, .tl-table td { display: block; width: 100%; }
+  .tl-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tl-table tbody { margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  .tl-table td { border-bottom: 0; padding: 6px 12px; }
+  .tl-summary td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+  .tl-summary td:first-child { padding-top: 12px; }
+  .tl-detail td { padding: 8px 12px 12px; }
+  .tl-skel-row { grid-template-columns: 1fr; }
+}

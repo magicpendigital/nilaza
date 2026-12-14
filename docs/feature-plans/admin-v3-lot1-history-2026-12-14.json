@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "taskId": "admin-v3-lot1-history-2026-12-14",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane Design records: Admin vòng 3 (Giữ dữ liệu & Sổ ghi nhớ, Gói & quyền lợi, Lịch sử thao tác, Tổng quan) bản vẽ nháp và phân tích UX, chỉ tài liệu và sổ đăng ký.",
+  "goal": "Lô mã Admin vòng 3 số 1: trang «Lịch sử thao tác» thành một dòng thời gian gộp (cả thao tác AI lẫn thao tác chung vì cả hai cùng đọc bảng admin_audit_logs), có cột Khu vực/Nhãn/Nguồn, bộ lọc khu vực-người-loại-khoảng ngày, dòng chi tiết chỉ hiện giá trị cấu hình, đủ trạng thái và bản 390px, theo bản vẽ đã duyệt (board admin-v3-History H1, H3, H4). Không SQL, không deploy.",
+  "successCriteria": [
+    "Trang apps/admin/timeline.html hiện một dòng thời gian từ RPC get_admin_timeline (đã gồm các dòng ai.*) với cột Thời gian, Người, Khu vực, Hành động, Lý do, Nhãn và nguồn; không thêm nguồn dữ liệu hay RPC mới.",
+    "Bộ lọc Khu vực, Người thao tác, Loại, Từ ngày/Đến ngày và «Xóa bộ lọc» chạy trên các dòng đã tải; dòng «Đang hiện: …» nói rõ bộ lọc và số dòng; «Xem cũ hơn» vẫn tải thêm.",
+    "Mỗi dòng mở được chi tiết chỉ gồm các trường cấu hình đã được hàm cho phép (phiên bản, tính năng, khóa, trạng thái, vai trò); khi không có thì hiện «Không có chi tiết trước/sau cho thao tác này», không bịa giá trị; không bao giờ hiện nội dung người dùng.",
+    "Có đủ trạng thái: đang tải, trống, không có kết quả lọc, lỗi kèm Thử lại, chưa áp dụng RPC (giữ như cũ), dòng lý do dài cắt ba dòng có «Xem thêm», chỉ-xem theo quyền; bản 390px không tràn ngang; điều khiển dùng được bằng bàn phím, có nhãn đọc màn hình; màu không là kênh duy nhất.",
+    "Mọi chuỗi từ dữ liệu được escape; có bài kiểm tự động cho hàm thuần (khu vực, nhãn, lọc, ngày) và cho việc render không chèn HTML; npm run admin:check và admin:test xanh.",
+    "Không migration, không Edge Function, không đổi cài đặt; lọc theo trang số, trước/sau đầy đủ, nút Quay lại bản cũ, bảng nhúng cuối màn và gỡ tab «Thao tác AI» là lô sau (ghi rõ trong PLAN.md)."
+  ],
+  "writeScope": [
+    "apps/admin/timeline.html",
+    "apps/admin/timeline.js",
+    "apps/admin/timeline.css",
+    "scripts/admin-v3-history.test.mjs",
+    "package.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/mobile: không đụng ứng dụng khách",
+    "supabase: không migration, không Edge Function, không SQL",
+    "apps/admin/app.js, shell.js và các trang Admin khác: tab «Thao tác AI» giữ nguyên",
+    "Cài đặt Supabase, Vercel, GitHub, EAS, Play: không đổi"
+  ],
+  "impact": {
+    "entryPoint": "Admin › Vận hành › Lịch sử thao tác (route timeline hiện có); không đổi menu, không đổi đường dẫn.",
+    "dataWrite": "Không ghi dữ liệu. Chỉ đọc RPC get_admin_timeline (hub.read) đang có.",
+    "backendContract": "Không đổi RPC, SQL hay Edge Function. Lọc theo khu vực, người, loại, ngày chạy phía trình duyệt trên các dòng đã tải; lọc phía máy chủ và đánh số trang cần hàm đọc mới ở lô sau (xin duyệt SQL riêng theo mã băm).",
+    "adminVisibility": "Cùng quyền hub.read như trang cũ; role.* vẫn chỉ hiện cho roles.manage (do hàm quyết định). Không thêm trường nào ra khỏi allowlist của hàm.",
+    "privacySafety": "Chỉ hiện giá trị cấu hình và lý do do nhân viên nhập; không có nội dung người dùng; đường dẫn sao chép chỉ chứa tên bộ lọc.",
+    "observability": "Không đổi sự kiện hay bộ đếm.",
+    "rollback": "Revert commit; trang cũ quay lại ngay. Không có migration để hoàn."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "supabase/migrations/20261113100100_admin_timeline.sql"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc agent."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Định tuyến việc Admin."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Giao thức kế hoạch và QC."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "98b94a089bfb1429688719acee18266c62e48cf987bc9fb8a3482de5e74dab0c",
+      "reason": "Entry admin-v3-2026-12-13 owner-approved."
+    },
+    {
+      "path": "docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md",
+      "sha256": "0599966bfdf36e2d9fbff1a6cea9500f4f3a7df024fb0572d3079bba0dd91f90",
+      "reason": "Quyết định Owner 14/12 cho vòng 3."
+    },
+    {
+      "path": "docs/design/ux-analysis/admin-v3-2026-12-13.md",
+      "sha256": "15fc836fd6bde07d66bcee84f7594f35c1ff0fdf0f598a4c74905ac241e00ade",
+      "reason": "Phân tích UX và ràng buộc của Lịch sử thao tác."
+    },
+    {
+      "path": "supabase/migrations/20261113100100_admin_timeline.sql",
+      "sha256": "fd7d0353c0c9bc06e57f8ce7fe7307804ee85d5e58f00f91acf934c5de83f3c4",
+      "reason": "Hàm get_admin_timeline: nguồn, quyền và trường được phép."
+    },
+    {
+      "path": "supabase/migrations/20261113095000_prompt_versions_admin_publish.sql",
+      "sha256": "94ec846618ee452a759519f514630ff7526a5407b300450675341d4aa2fbd90a",
+      "reason": "Hàm get_ai_admin_audit_events cùng đọc admin_audit_logs."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief and record before commit; delivery rule (no merge without Owner approval)."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Context, provider and fallback, safety order and cost reviewed for the classifier."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Steps 1-7: impact, registry lookup, UX analysis, prototype on the canvas, customer panel, registry and contract sync; no UI code."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Five synthetic personas, findings are hypotheses, designer debate recorded."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Language, safety and psychology reviewers briefed fresh; verdicts merged in the record."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Prices come from the repo's own pricing document (checked 05/12/2026); no package, API or price page was fetched. Gemini Decision 1 output price is an assumption and marked as such."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written; sub-agent personas and reviewers saw only design text and sanitized copy.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy that the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/admin/timeline.html",
+      "apps/admin/timeline.js",
+      "apps/admin/timeline.css",
+      "scripts/admin-v3-history.test.mjs",
+      "package.json",
+      "PLAN.md"
+    ],
+    "note": "Hồ sơ lập và qua preflight trước khi sửa mã (worktree sạch, cắt từ origin/main bd6ccec); các tệp này được tác tử viết mã sửa sau đó trong writeScope, tôi đã xem diff và chạy lại kiểm tra."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/admin-v3-lot1-history-2026-12-14.json",
+    "node --test scripts/admin-v3-history.test.mjs",
+    "npm run admin:check",
+    "npm run admin:test",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở Admin staging › Vận hành › Lịch sử thao tác: thấy một dòng thời gian, thử lọc khu vực, người, ngày, mở chi tiết một dòng, thu cửa sổ về 390px. Chưa kiểm chứng trên Admin thật khi chưa mở staging.",
+  "residualRisk": "Lọc chạy trên các dòng đã tải (50 một lần) nên có thể bỏ sót dòng cũ chưa tải; trước/sau đầy đủ và đánh số trang cần hàm đọc mới (SQL xin duyệt riêng). Chưa thử với dữ liệu thật nhiều dòng; chưa kiểm bằng người dùng thật.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "Chỉ đọc RPC get_admin_timeline trên Admin staging khi Owner mở trang; tôi không gọi."
+  },
+  "note": "Lô mã đầu tiên của Admin vòng 3. Không SQL, không deploy, không bí mật. Push vào main tự deploy Admin staging.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-v3-2026-12-13",
+    "screens": [
+      "admin-v3-History H1 (Lịch sử thao tác gộp, bộ lọc)",
+      "admin-v3-History H3 (chi tiết một dòng, chỉ phần chỉ-xem)",
+      "admin-v3-History H4 (dòng Thao tác AI)",
+      "admin-v3-States (trạng thái Lịch sử)",
+      "admin-v3-Phone (Lịch sử 390px)"
+    ],
+    "ownerApprovalReference": "Owner 14/12/2026 «Duyệt vòng 3» (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md; registry entry admin-v3-2026-12-13)"
+  },
+  "customerReview": {
+    "personas": [
+      "emotional_reflection_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/admin-v3-2026-12-13.md",
+    "purchasePsychology": "Màn Admin nội bộ, không có luồng mua; bảng khách hàng vòng 3 chỉ kiểm hậu quả hướng khách và không áp lên Lịch sử thao tác.",
+    "shareMotivation": "Không có chia sẻ ngoài; chỉ sao chép đường dẫn trong nhóm, không chứa dữ liệu người dùng."
+  }
+}
