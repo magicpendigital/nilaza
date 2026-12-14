@@ -431,6 +431,25 @@
       "featurePlans": [
         "docs/feature-plans/admin-v3-design-2026-12-13.json"
       ]
+    },
+    {
+      "id": "customer-privacy-plan-2026-12-14",
+      "title": "Màn phía khách: riêng tư và gói (thông báo lưu trữ/xóa, Sổ ghi nhớ của tôi, Gói Free của bạn, Ai đọc được chuyện bạn kể)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-cust-priv-2026-12-14",
+      "screens": [
+        "C1 Lưu trữ và xóa: thẻ nhắc ở Lịch sử (ngày 60, ngày 85), mục hộp thư, Xem và chọn (Giữ thêm 90 ngày, Tải về, Xóa ngay có hộp xác nhận), danh sách Đã lưu trữ chỉ đọc, thông báo ân hạn hai biến thể (đầy đủ và «chưa tải về được»), bản ra mắt đầu A10 (board cust-priv-Archive)",
+        "C2 Sổ ghi nhớ của tôi: giải thích, danh sách, sửa/xóa một dòng, công tắc tắt, Xóa tất cả (gõ XÓA), Free xem mô tả, khung Sổ mở nhưng máy chủ chưa xóa được M14 (board cust-priv-Memory)",
+        "C3 Gói Free của bạn: bản ra mắt đầu P1b «Premium đang được xây», khung tương lai Thử nghiệm kín, Dùng thử 24 giờ, Sự kiện, Free sau dùng thử, chưa bán (board cust-priv-Plan)",
+        "C4 Ai đọc được chuyện bạn kể: V1 có tài khoản, V2 chế độ khách, mục AI xử lý thế nào, bảng Dữ liệu nào ở đâu, chỗ chưa xác nhận (board cust-priv-Privacy)",
+        "Các trạng thái S1-S36: trống, đang tải, lỗi mạng, ngoại tuyến, khách, Free, Premium, tối và sáng, phông 150%, văn bản dài (board cust-priv-States)",
+        "Ghi chú cho Owner: hai câu chuyện «bản ra mắt đầu» và «khi tính năng có thật», mười hai câu hỏi, bảng nút-và-máy-chủ, câu cố định song ngữ (board cust-priv-Notes)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-14",
+      "approvalNote": "Owner 14/12/2026 «Duyệt thiết kế» (bản vẽ bốn màn phía khách và mặc định của mười hai câu hỏi trong Ghi chú; câu 11 và các sự thật ở C4 vẫn là việc của Owner). Chỉ duyệt thiết kế, KHÔNG duyệt SQL, deploy hay bật xóa thật. Canvas phiên bản 1797192096-e725 (vòng 5, sau hai lượt bảng khách hàng giả định: emotional, premium, wisdom). Phân tích UX: docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md. Bảng khách hàng: docs/customer-reviews/customer-privacy-plan-screens-2026-12-14.md. Không vẽ lại Giá/Nil (entry nil-pricing-2026-12-05). Chữ chưa qua nilaza-content-review (phải chạy trước khi viết mã). Câu về nhà cung cấp AI, việc lưu chữ, nhân viên truy cập là «chưa xác nhận» tới khi Owner (và luật sư) xác nhận. Số 30/90 ngày, mốc nhắc 60/85, 14 ngày ân hạn, 7 ngày báo trước là đề xuất.",
+      "featurePlans": [
+        "docs/feature-plans/customer-privacy-plan-screens-2026-12-14.json"
+      ]
     }
   ]
 }
