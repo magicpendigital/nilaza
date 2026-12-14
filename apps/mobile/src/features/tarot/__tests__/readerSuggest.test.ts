@@ -1,5 +1,6 @@
 import archetypes from "../../../../../../packages/content/data/personas-archetypes.json";
 import cardData from "../../../../../../packages/content/data/tarot-cards.json";
+import { hiddenGuideSlugs, replacementSlug } from "../../chat/guideRoster";
 import {
   detectQuestionIntents,
   foldVietnamese,
@@ -11,7 +12,7 @@ import {
   type ReaderSuggestInput
 } from "../readerSuggest";
 
-const TAROT_SLUGS = ["the-mystic", "inner-child-healer", "the-love-oracle", "the-shadow-mirror", "the-clear-strategist", "the-star-weaver"];
+const TAROT_SLUGS = ["the-mystic", "inner-child-healer", "the-love-oracle", "the-clear-strategist", "the-star-weaver"];
 const guides = (archetypes as Array<{ slug: string; themes: string[]; name: { vi: string; en: string } }>)
   .filter((persona) => TAROT_SLUGS.includes(persona.slug))
   .map((persona) => ({ slug: persona.slug, themes: persona.themes, name: persona.name }));
@@ -58,8 +59,8 @@ describe("suggestTarotReader: question keywords", () => {
     ["Mình đang kiệt sức, cần thay đổi điều gì?", "inner-child-healer"],
     ["Ba mẹ không hiểu mình từ hồi nhỏ", "inner-child-healer"],
     ["Sao mình hay tự ti và dễ tổn thương?", "inner-child-healer"],
-    ["Vì sao mình hay ghen tị với bạn bè?", "the-shadow-mirror"],
-    ["Rốt cuộc tôi là ai?", "the-shadow-mirror"]
+    ["Vì sao mình hay ghen tị với bạn bè?", "the-mystic"],
+    ["Rốt cuộc tôi là ai?", "the-mystic"]
   ])("open topic: %s → %s", (question, expected) => {
     expect(suggest({ question }).primary).toBe(expected);
   });
@@ -116,7 +117,7 @@ describe("suggestTarotReader: weights", () => {
   it("the deck only breaks ties: no signal keeps the deck reader", () => {
     const mixed = [card("minor-wands-three"), card("minor-cups-four"), card("minor-swords-four")];
     expect(suggest({ deckId: "rose-mirror", cards: mixed }).primary).toBe("the-love-oracle");
-    expect(suggest({ deckId: "astral-pop-atelier", cards: mixed }).primary).toBe("the-shadow-mirror");
+    expect(suggest({ deckId: "astral-pop-atelier", cards: mixed }).primary).toBe("the-mystic");
   });
 
   it("is deterministic", () => {
@@ -202,5 +203,14 @@ describe("mismatch helpers", () => {
     expect(isReaderMismatch(themesOf("the-love-oracle"), "love")).toBe(false);
     expect(isReaderMismatch(themesOf("inner-child-healer"), "career")).toBe(true);
     expect(isReaderMismatch(themesOf("the-mystic"), null)).toBe(false);
+  });
+});
+
+describe("roster v4: hidden guides", () => {
+  it("no deck default is a hidden guide, and the old Shadow Mirror default became its replacement", () => {
+    for (const [deck, slug] of Object.entries(TAROT_GUIDE_DECK_DEFAULTS)) {
+      expect({ deck, hidden: hiddenGuideSlugs.includes(slug) }).toEqual({ deck, hidden: false });
+    }
+    expect(TAROT_GUIDE_DECK_DEFAULTS["astral-pop-atelier"]).toBe(replacementSlug("the-shadow-mirror"));
   });
 });

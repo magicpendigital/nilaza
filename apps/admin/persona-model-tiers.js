@@ -55,7 +55,11 @@
       "book-harmony-guide": "deep_knowledge",
       "book-stoic-journal": "deep_knowledge",
       "book-dhammapada": "deep_knowledge",
-      "book-i-ching": "deep_knowledge"
+      "book-i-ching": "deep_knowledge",
+      "figure-sun-tzu": "deep_knowledge",
+      "figure-laozi": "deep_knowledge",
+      "figure-marcus-aurelius": "deep_knowledge",
+      "figure-confucius": "deep_knowledge"
     }
   });
   const MIGRATION = "20261125100000_persona_model_tiers.sql";

@@ -53,7 +53,8 @@ test("code defaults: standard keeps the active route; the five knowledge books u
   assert.deepEqual(deep.history, { turns: 12, chars: 2500 });
   assert.equal(deep.outputStyle, "knowledge");
   assert.deepEqual(Object.keys(SPEC.personaTiers).sort(), [
-    "book-dhammapada", "book-harmony-guide", "book-i-ching", "book-stoic-journal", "book-strategic-thinker"
+    "book-dhammapada", "book-harmony-guide", "book-i-ching", "book-stoic-journal", "book-strategic-thinker",
+    "figure-confucius", "figure-laozi", "figure-marcus-aurelius", "figure-sun-tzu"
   ]);
   for (const tier of Object.values(SPEC.personaTiers)) assert.ok(SPEC.tiers[tier], `persona mapped to missing tier ${tier}`);
   assert.ok(SPEC.platform.wallClockMsAllowed.includes(SPEC.platform.wallClockMs));
