@@ -1,0 +1,43 @@
+{
+ "schemaVersion": 1,
+ "title": "Server lot for the classic guides: PR #191 merged, ai-persona-chat v25 and admin-ai-eval-run v14 deployed",
+ "date": "2026-12-14",
+ "target": {
+  "projectRef": "etfajmrwyywokgafzxsb",
+  "label": "production (same target as earlier Owner-approved rollouts)"
+ },
+ "ownerApproval": "Owner 2026-12-14 in chat: clicked 'Duyệt gói' on the question 'Duyệt gói này để mình merge PR #191 và deploy hai hàm?'. The package (six briefs and bundle with SHA-256, no SQL file, two functions) is in docs/content-reviews/persona-classics-server-rules-2026-12-14.md section 5a.",
+ "sql": {
+  "applied": false,
+  "note": "No SQL file in this lot; no database write."
+ },
+ "merge": {
+  "pr": 191,
+  "mergeCommit": "55963b69d107fdeb3d3f2a66af98bcdb926968e7",
+  "checks": "all 5 green before merge"
+ },
+ "functions": {
+  "method": "npx supabase@2.108.0 functions deploy ai-persona-chat admin-ai-eval-run --project-ref etfajmrwyywokgafzxsb --use-api from a clean detached worktree of origin/main 55963b6 (removed afterwards). No secret set or read; the CLI used the Owner's existing login on this machine.",
+  "deployed": [
+   {
+    "name": "ai-persona-chat",
+    "versionBefore": 24,
+    "versionAfter": 25,
+    "status": "ACTIVE"
+   },
+   {
+    "name": "admin-ai-eval-run",
+    "versionBefore": 13,
+    "versionAfter": 14,
+    "status": "ACTIVE"
+   }
+  ],
+  "readback": "functions list after deploy: both ACTIVE, versions 25 and 14."
+ },
+ "notVerified": [
+  "No real conversation with Khổng Tử, Tôn Tử, Lão Tử or Marcus was run after the deploy; the 30-question test set was not run on a live model.",
+  "The ai_persona_model_tiers database table was not read: if it holds an active row it can override the code tiers, so the deep_knowledge tier for the four figures may not apply until that row is updated.",
+  "The deploy was not smoke-tested with a Premium or Free account."
+ ],
+ "rollback": "Revert PR #191 on main, then redeploy the same two functions from the reverted commit. No database change to undo."
+}
