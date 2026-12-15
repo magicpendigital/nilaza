@@ -124,5 +124,19 @@
     "file": "suy-tuong.vi.md",
     "oneLine": "Ghi chép riêng của một hoàng đế Khắc kỷ gửi chính mình trong 12 quyển: giữ tâm vững trước điều không kiểm soát được, đối xử với người khó, nhìn thời gian và cái chết.",
     "evalQuestionCount": 21
+  },
+  {
+    "slug": "dao-duc-hoc-nicomaque",
+    "personaId": "figure-aristotle",
+    "titleVi": "Đạo đức học Nicomaque",
+    "titleEn": "Nicomachean Ethics",
+    "author": "Aristotle",
+    "era": "Thế kỷ 4 TCN (Hy Lạp cổ đại; Aristotle khoảng 384 đến 322 TCN)",
+    "copyright": "public_domain_original",
+    "status": "draft_pending_owner",
+    "version": "2026-12-15-v2",
+    "file": "dao-duc-hoc-nicomaque.vi.md",
+    "oneLine": "Bài giảng đạo đức của Aristotle trong 10 quyển: sống tốt là biết mình hướng về điều gì, giữ mức vừa đủ trong cảm xúc và việc làm, và để việc tốt thành thói quen.",
+    "evalQuestionCount": 38
   }
 ]
