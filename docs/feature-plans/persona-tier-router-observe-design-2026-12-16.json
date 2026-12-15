@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "taskId": "persona-tier-router-observe-design-2026-12-16",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane Design records: Admin vòng 4, tab «Bộ chọn hạng» (giai đoạn quan sát 1a): phân tích UX, biên bản bảng khách hàng, ghi sổ đăng ký và hợp đồng màn hình; chỉ tài liệu.",
+  "goal": "Ghi lại việc Owner duyệt bản vẽ Admin vòng 4 (16/12/2026): phân tích UX, biên bản bảng khách hàng, entry sổ đăng ký owner-approved và hàng hợp đồng màn hình. Không mã giao diện, SQL hay deploy.",
+  "successCriteria": [
+    "Có docs/design/ux-analysis/persona-tier-router-observe-2026-12-15.md và docs/customer-reviews/persona-tier-router-observe-2026-12-15.md.",
+    "Sổ đăng ký có entry admin-v4-2026-12-15 owner-approved kèm trích lời duyệt và nêu rõ phạm vi chỉ thiết kế; hợp đồng màn hình có trang và ba bảng.",
+    "npm run design:contract:test, design:contract-check, feature:preflight xanh; không có mã app, SQL hay Edge Function."
+  ],
+  "writeScope": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/ux-analysis/persona-tier-router-observe-2026-12-15.md",
+    "docs/customer-reviews/persona-tier-router-observe-2026-12-15.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/mobile, apps/admin, supabase (mã, migration, Edge Function)",
+    "Prompt và tuyến model đang chạy",
+    "Cài đặt Supabase/Vercel/GitHub/EAS/Play"
+  ],
+  "impact": {
+    "entryPoint": "Không có: chỉ tài liệu thiết kế.",
+    "dataWrite": "Không ghi dữ liệu; chỉ tệp markdown và JSON trong docs/.",
+    "backendContract": "Không đổi API, Edge Function, SQL hay hợp đồng client. Mã 1a, SQL (nếu cần chỗ lưu cấu hình) và deploy là lô riêng cần duyệt riêng kèm mã băm.",
+    "adminVisibility": "Không đổi Admin; chỉ ghi bản vẽ đã duyệt.",
+    "privacySafety": "Không dữ liệu người dùng thật; bản vẽ dùng số mẫu; hai chân dung giả định chỉ thấy chữ hiển thị của bản vẽ.",
+    "observability": "Không đổi sự kiện, bộ đếm hay nhật ký nào.",
+    "rollback": "Revert commit.",
+    "surfacesUntouched": "Mã app, Admin, backend, prompt."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "b420d6d2445e0554156aff2c81d0d7eb20639aa62454204d9f3b86c6b423cde7",
+      "reason": "Nguồn đọc khi ghi bản vẽ đã duyệt."
+    },
+    {
+      "path": "docs/design/SCREEN_CONTRACTS.json",
+      "sha256": "9ca2b86126fa60673b68383187d613d2b7dd8e4c77bba48693210dac1f196c11",
+      "reason": "Nguồn đọc khi ghi bản vẽ đã duyệt."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Nguồn đọc khi ghi bản vẽ đã duyệt."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Nguồn đọc khi ghi bản vẽ đã duyệt."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Nguồn đọc khi ghi bản vẽ đã duyệt."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief and record before commit; delivery rule (no merge without Owner approval)."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Context, provider and fallback, safety order and cost reviewed for the classifier."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Steps 1-7: impact, registry lookup, UX analysis, prototype on the canvas, customer panel, registry and contract sync; no UI code."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Five synthetic personas, findings are hypotheses, designer debate recorded."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Language, safety and psychology reviewers briefed fresh; verdicts merged in the record."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không tra gói, API hay trang giá nào trong lô này; chỉ ghi sổ thiết kế. Giá và tài liệu Gemini nằm trong đề xuất PR #207, chưa kiểm chứng."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written; sub-agent personas and reviewers saw only design text and sanitized copy.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main deploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy that the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/design/ux-analysis/persona-tier-router-observe-2026-12-15.md",
+      "docs/customer-reviews/persona-tier-router-observe-2026-12-15.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "PLAN.md"
+    ],
+    "note": "Nhánh claude/design-admin-v4-router-observe-2026-12-16 cắt từ origin/main 171686a; hồ sơ lập trước khi commit."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-v4-2026-12-15 rồi đọc docs/design/ux-analysis/persona-tier-router-observe-2026-12-15.md.",
+  "residualRisk": "Bản vẽ chưa thử trên Admin thật hay thiết bị; mọi số là mẫu; bảng khách hàng chỉ là giả định tổng hợp (hai chân dung, hai vòng, phần trả lời của người thiết kế do orchestrator viết); không có mã, SQL hay deploy; cam kết «chỉ nâng, không hạ» còn là câu hỏi mở cho Owner.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Ghi sổ bản vẽ Admin vòng 4 đã được Owner duyệt 16/12/2026 («Duyệt bản vẽ»). Chỉ duyệt thiết kế. Không SQL, không deploy, không bí mật.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ ghi tài liệu và sổ đăng ký thiết kế; không viết mã giao diện. Entry admin-v4-2026-12-15 ghi Owner duyệt bản vẽ 16/12/2026; hồ sơ triển khai 1a sau này (mã ghi đo, khối Admin, deploy) phải mang designReview owner-approved với tham chiếu duyệt, và 1b Gemini Decision cần thiết kế màn báo trước người dùng cùng duyệt riêng."
+  },
+  "customerReview": {
+    "personas": [
+      "emotional_reflection_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/persona-tier-router-observe-2026-12-15.md",
+    "purchasePsychology": "Admin không bán hàng; không giá, không đếm ngược. Hậu quả hướng khách: 1a không đổi hạng nào của người dùng; cam kết «chỉ nâng, không hạ» chờ Owner.",
+    "shareMotivation": "Không có màn chia sẻ ngoài; không màn nào hiện nội dung tin nhắn."
+  }
+}
