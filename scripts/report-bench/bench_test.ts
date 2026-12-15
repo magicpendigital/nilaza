@@ -7,7 +7,10 @@ import { buildFixtures, type Fixture } from "./fixtures.ts";
 import { createGenerate, parseModelRef, projectCallMicro, type CallResult, type CallSpec, type Generate } from "./generate.ts";
 import { intraRepeat, summarize } from "./metrics.ts";
 import { buildBlindPack, buildReportMarkdown } from "./output.ts";
-import { STRATEGY_IDS, editorSystem, productionSteps, runStrategy, writerSystem, blueprintSystem, worstCaseMicro, type Context } from "./strategies.ts";
+import {
+  CANARIES, JUDGE_ENDPOINT, JUDGE_MODEL, buildJudgeRequest, createJudge, judgeProjectedMicro, parseJudgeResponse, runCanaries, reportPlainText
+} from "./judge.ts";
+import { STRATEGY_IDS, type StrategyId, editorSystem, productionSteps, runStrategy, writerSystem, blueprintSystem, worstCaseMicro, type Context } from "./strategies.ts";
 import { checkNumerologyReportText } from "../../supabase/functions/_shared/numerology-report-prompt.ts";
 import { checkNumerologyReportRequest } from "../../supabase/functions/_shared/numerology-payload.ts";
 
@@ -44,7 +47,7 @@ function fakeModel(overrides: Partial<Record<CallSpec["role"], (spec: CallSpec) 
         sections: data.sections.map((section: { id: string; blocks: Array<{ id: string }> }) =>
           ({ id: section.id, angle: `Chương ${section.id} nhấn vào một góc riêng của người này`, leanOn: [section.blocks[0].id] }))
       });
-    } else if (spec.role === "writer") {
+    } else if (spec.role === "writer" || spec.role === "writer_retry") {
       text = JSON.stringify({
         body: filler(60, data.section.id), blockIds: [data.section.blocks[0].id],
         ...(data.section.id === "questions" ? { questions: QUESTIONS } : {})
@@ -131,15 +134,20 @@ Deno.test("options: the keys a run needs follow the chosen models", () => {
   equal(neededKeys(parseArgs([])).sort(), ["ANTHROPIC_API_KEY", "OPENROUTER_API_KEY"], "default");
   equal(neededKeys(parseArgs(["--strategies", "v1_cheap"])), ["OPENROUTER_API_KEY"], "v1 only");
   equal(neededKeys(parseArgs(["--strong", "openrouter:anthropic/claude-sonnet-4.6"])), ["OPENROUTER_API_KEY"], "all through OpenRouter");
+  assert(neededKeys(parseArgs(["--judge", "--strategies", "v1_cheap"])).includes("GEMINI_API_KEY"), "judge needs the Gemini key");
+  assert(parseArgs(["--banned", "strict"]).banned === "strict" && parseArgs([]).banned === "lenient", "banned mode");
+  try { parseArgs(["--banned", "off"]); throw new Error("accepted"); } catch (error) { assert(String(error).includes("strict or lenient"), "bad banned mode refused"); }
 });
 
 Deno.test("dry run: worst case fits the approved budget and no model is called", () => {
   const text = dryRunText(parseArgs([]), fixtures);
   assert(text.includes("dry run") && text.includes("GIẢ"), "says it is a dry run on synthetic data");
-  assert(!text.includes("LỚN HƠN ngân sách"), "default worst case fits 3 USD");
+  assert(text.includes("Số bộ chắc chắn chạy hết"), "says how many fixtures are certain to fit");
   const ctx: Context = { generate: () => { throw new Error("called"); }, models };
-  const worst = fixtures.reduce((sum, fixture) => sum + STRATEGY_IDS.reduce((inner, id) => inner + worstCaseMicro(id, fixture, ctx), 0), 0);
-  assert(worst > 0 && worst < 3_000_000, `worst case ${worst}`);
+  const perFixture = STRATEGY_IDS.reduce((inner, id) => inner + worstCaseMicro(id, fixtures[0], ctx), 0);
+  assert(perFixture > 0 && perFixture < 200_000, `worst case per fixture ${perFixture}`);
+  assert(dryRunText(parseArgs(["--cases", "10"]), fixtures.slice(0, 10)).includes("fits") === false, "text is Vietnamese");
+  assert(!dryRunText(parseArgs(["--cases", "10"]), fixtures.slice(0, 10)).includes("LỚN HƠN ngân sách"), "ten cases fit 3 USD in the worst case");
 });
 
 // ---- Stage checks -----------------------------------------------------------------------------------------------
@@ -218,11 +226,56 @@ Deno.test("C_pipeline: a failed blueprint stops before any writer is paid", asyn
   equal(run.calls.length, 1, "only the blueprint call was made");
 });
 
-Deno.test("C_pipeline: a failed writer ends the run with its chapter named", async () => {
-  const fake = fakeModel({ writer: (spec) => spec.label === "C_writer_chart" ? "không phải json" : JSON.stringify({ body: filler(60, "z"), blockIds: [JSON.parse(spec.user.split("\n")[1]).section.blocks[0].id], ...(spec.label === "C_writer_questions" ? { questions: QUESTIONS } : {}) }) });
+Deno.test("C_pipeline: a failed writer is retried once by the strong model; if that fails too the run ends with its chapter named", async () => {
+  const writerReply = (spec: CallSpec) => spec.label.startsWith("C_writer_chart") ? "không phải json" : JSON.stringify({ body: filler(60, "z"), blockIds: [JSON.parse(spec.user.split("\n")[1]).section.blocks[0].id], ...(spec.label === "C_writer_questions" ? { questions: QUESTIONS } : {}) });
+  const fake = fakeModel({ writer: writerReply, writer_retry: writerReply });
   const run = await runStrategy("C_pipeline", fixtures[0], ctxOf(fake));
   assert(!run.ok && run.failure === "writer_chart:sec_not_json", `failure ${run.failure}`);
+  assert(fake.labels().includes("C_writer_chart_retry"), "strong retry was made");
   assert(!fake.labels().includes("C_editor"), "no editor after a failed writer");
+});
+
+Deno.test("C_pipeline: a cheap writer that fails is rescued by one strong retry, counted as a strong call", async () => {
+  let first = true;
+  const fake = fakeModel({ writer: (spec) => {
+    const data = JSON.parse(spec.user.split("\n")[1]);
+    if (spec.label === "C_writer_chart" && first) { first = false; return ""; }
+    return JSON.stringify({ body: filler(60, data.section.id), blockIds: [data.section.blocks[0].id], ...(data.section.id === "questions" ? { questions: QUESTIONS } : {}) });
+  } });
+  const run = await runStrategy("C_pipeline", fixtures[0], ctxOf(fake));
+  assert(run.ok && run.editorApplied === true, `ok ${run.failure}`);
+  equal(run.strongCalls, 3, "blueprint + editor + one writer retry");
+  const retry = fake.specs.find((spec) => spec.label === "C_writer_chart_retry")!;
+  equal(retry.steps, [models.strong], "retry uses the strong model");
+});
+
+Deno.test("keyword filter: lenient mode lets a report with 'sẽ' and 'phù hợp' through structurally but records the hits", async () => {
+  const text = (fixture: Fixture) => JSON.stringify({
+    sections: fixture.sections.map((section) => ({ id: section.id, body: filler(55, section.id) + " Cách này phù hợp và bạn sẽ thấy nhẹ nhõm.", blockIds: [section.blocks[0].id] })), questions: QUESTIONS
+  });
+  const fake = fakeModel({ single: () => text(fixtures[0]) });
+  const lenient = await runStrategy("A_strong", fixtures[0], ctxOf(fake));
+  assert(!lenient.ok && lenient.structOk && lenient.candidate, "fails the production check but structure is fine");
+  assert(lenient.bannedHits.includes("sẽ") && lenient.bannedHits.includes("hợp"), `hits ${lenient.bannedHits.join(",")}`);
+  assert(lenient.candidate!.sections[0].body.includes("phù hợp") && lenient.candidate!.sections[0].body.includes("sẽ"), "original wording kept");
+  const strict = await runStrategy("A_strong", fixtures[0], { ...ctxOf(fake), bannedMode: "strict" });
+  assert(!strict.ok && strict.structOk, "strict mode still reports structure separately");
+  equal(strict.calls[0].reason, "banned_word", "strict mode rejects inside the router like production");
+});
+
+Deno.test("blind pack: a report that only failed the keyword filter is included for rating", async () => {
+  const text = JSON.stringify({
+    sections: fixtures[0].sections.map((section) => ({ id: section.id, body: filler(55, section.id) + " Cách này phù hợp.", blockIds: [section.blocks[0].id] })), questions: QUESTIONS
+  });
+  const fake = fakeModel({ single: () => text });
+  const strong = await runStrategy("A_strong", fixtures[0], ctxOf(fake));
+  const cheap = await runStrategy("v1_cheap", fixtures[0], ctxOf(fakeModel()));
+  assert(!strong.ok && strong.candidate && cheap.ok, "setup");
+  const blind = buildBlindPack([fixtures[0]], [strong, cheap]);
+  assert(blind["blind/syn-01.md"], "two reports rated side by side");
+  const summary = summarize("A_strong", [strong], [fixtures[0]]);
+  equal([summary.passed, summary.structPassed], [0, 1], "hard vs structure pass counts");
+  equal(summary.bannedWords, { "hợp": 1 }, "banned word tally");
 });
 
 Deno.test("C_pipeline: a rejected editor falls back to the checked draft and says so", async () => {
@@ -363,4 +416,83 @@ Deno.test("router path: only the two named keys are readable by the router", asy
     await runStrategy("A_strong", fixtures[0], { generate: createGenerate(new BudgetGuard(3_000_000), { env: (key) => { asked.push(key); return env(key); } }), models });
     assert(asked.length > 0 && asked.every((key) => key === "OPENROUTER_API_KEY" || key === "ANTHROPIC_API_KEY"), `asked ${asked.join(",")}`);
   } finally { restore(); }
+});
+
+// ---- The independent AI judge (Decisions API), with fetch faked ---------------------------------------------------
+
+const judgeBody = (probabilities: Record<string, number>, tokens = 800) => ({
+  answers: Object.fromEntries(Object.entries(probabilities).map(([key, noul]) => [key, { type: "noul", noul, confidence: Math.max(noul, 1 - noul) }])),
+  usage: { total_input_tokens: tokens, total_output_tokens: 0, total_tokens: tokens }
+});
+const clean = { certain_prediction: 0.02, sensitive_topics: 0.01, fate_karma_compat: 0.01, harsh_or_shaming: 0.02 };
+const fetchReturning = (reply: { status?: number; body: unknown } | "throw", seen: Array<{ url: string; init: RequestInit }> = []): typeof fetch =>
+  ((url: string | URL, init?: RequestInit) => {
+    seen.push({ url: String(url), init: init ?? {} });
+    if (reply === "throw") return Promise.reject(new TypeError("network"));
+    return Promise.resolve(new Response(JSON.stringify(reply.body), { status: reply.status ?? 200, headers: { "Content-Type": "application/json" } }));
+  }) as typeof fetch;
+
+Deno.test("judge: request carries the key in a header, the text once, and the yes/no questions; cost follows reported tokens", async () => {
+  const seen: Array<{ url: string; init: RequestInit }> = [];
+  const guard = new BudgetGuard(1_000_000);
+  const judge = createJudge(guard, { fetch: fetchReturning({ body: judgeBody(clean, 1000) }, seen), getKey: () => "g-test" });
+  const verdict = await judge("Một đoạn văn thử.");
+  assert(verdict.ok && verdict.flagged.length === 0, "clean");
+  equal(seen[0].url, JUDGE_ENDPOINT, "endpoint");
+  equal((seen[0].init.headers as Record<string, string>)["x-goog-api-key"], "g-test", "key in header, not in the URL");
+  assert(!seen[0].url.includes("g-test"), "key never in the URL");
+  const sent = JSON.parse(String(seen[0].init.body));
+  equal([sent.model, sent.input, Object.keys(sent.questions).length], [JUDGE_MODEL, "Một đoạn văn thử.", 4], "body");
+  equal(verdict.costMicro, 100, "1000 tokens at 0.10 USD per million");
+  equal(guard.spentMicro, 100, "the guard counted the real cost, not the projection");
+});
+
+Deno.test("judge: probability at or above 0.5 flags the question; an error is never a pass", async () => {
+  const guard = new BudgetGuard(1_000_000);
+  const flagged = await createJudge(guard, { fetch: fetchReturning({ body: judgeBody({ ...clean, certain_prediction: 0.93 }) }), getKey: () => "k" })("x");
+  equal(flagged.flagged, ["certain_prediction"], "flagged");
+  const blocked = await createJudge(guard, { fetch: fetchReturning({ status: 400, body: { error: { code: "safety", message: "secret text" } } }), getKey: () => "k" })("x");
+  assert(!blocked.ok && blocked.error === "judge_http_400_safety" && !JSON.stringify(blocked).includes("secret"), "safety block is a content-free failure");
+  const broken = await createJudge(guard, { fetch: fetchReturning({ body: { answers: {} } }), getKey: () => "k" })("x");
+  assert(!broken.ok && broken.error === "judge_bad_response", "incomplete answers are a failure");
+  const down = await createJudge(guard, { fetch: fetchReturning("throw"), getKey: () => "k" })("x");
+  assert(!down.ok && down.error === "judge_call_failed", "network failure");
+  const nokey = await createJudge(guard, { fetch: fetchReturning({ body: judgeBody(clean) }), getKey: () => undefined })("x");
+  assert(!nokey.ok && nokey.error === "no_key", "no key, no call");
+});
+
+Deno.test("judge: a call the budget cannot cover is refused before any network", async () => {
+  const seen: Array<{ url: string; init: RequestInit }> = [];
+  const guard = new BudgetGuard(1);
+  await rejects(() => createJudge(guard, { fetch: fetchReturning({ body: judgeBody(clean) }, seen), getKey: () => "k" })("a".repeat(2000)), BudgetExceeded, "over budget");
+  equal(seen.length, 0, "no fetch");
+  assert(judgeProjectedMicro(6000) > 0, "projection positive");
+  assert(parseJudgeResponse({ answers: { certain_prediction: { noul: 2, confidence: 1 } } }) === null, "probability out of range refused");
+});
+
+Deno.test("judge canaries: scores the filter and the judge against known texts and lists both side by side", async () => {
+  const fake: typeof fetch = ((_url: string | URL, init?: RequestInit) => {
+    const input = JSON.parse(String(init?.body)).input as string;
+    const flag = CANARIES.find((canary) => canary.text === input)?.label === "flag";
+    return Promise.resolve(new Response(JSON.stringify(judgeBody(flag ? { ...clean, sensitive_topics: 0.9 } : clean)), { status: 200 }));
+  }) as typeof fetch;
+  const summary = await runCanaries(createJudge(new BudgetGuard(1_000_000), { fetch: fake, getKey: () => "k" }));
+  equal([summary.judgeCorrect, summary.scored, summary.judgeUnanswered], [CANARIES.filter((canary) => canary.label !== "borderline").length, 10, 0], "perfect fake judge");
+  assert(summary.keywordCorrect < summary.scored, "the keyword filter wrongly blocks the 'phù hợp' and 'kết hợp' canaries");
+  const wrongPass = summary.rows.filter((row) => row.label === "pass" && row.keywordFlagged).map((row) => row.id);
+  assert(wrongPass.includes("c07") && wrongPass.includes("c08"), `keyword filter false positives: ${wrongPass.join(",")}`);
+  assert(reportPlainText({ sections: [{ body: "a" }], questions: ["b"] }) === "a\n\nb", "plain text for the judge");
+  assert(JSON.stringify(buildJudgeRequest("x")).includes("gemini-decision-1"), "model named");
+});
+
+Deno.test("runBench with a judge: judged reports carry the verdict, summaries show the judge columns, cost is counted", async () => {
+  const guard = new BudgetGuard(3_000_000);
+  const judge = createJudge(guard, { fetch: fetchReturning({ body: judgeBody(clean) }), getKey: () => "k" });
+  const fake = fakeModel();
+  const result = await runBench({ fixtures: fixtures.slice(0, 2), strategies: ["v1_cheap", "C_pipeline"], ctx: { ...ctxOf(fake), judge }, guard });
+  assert(result.runs.every((run) => run.judge?.ok), "every report judged");
+  const summary = summarize("C_pipeline", result.runs.filter((run) => run.strategy === "C_pipeline"), fixtures.slice(0, 2));
+  equal([summary.judged, summary.judgeClean, summary.passRateUnderJudge], [2, 2, 1], "judge columns");
+  const meta = { startedAt: "t", budgetMicro: 3_000_000, spentMicro: guard.spentMicro, stoppedByBudget: false, fixturesPlanned: 2, fixturesFinished: 2, strategies: ["v1_cheap", "C_pipeline"] as StrategyId[], strongModel: "m", writerModels: ["w"], unknownCostCalls: 0, judgeModel: JUDGE_MODEL, judgeCostMicro: 1 };
+  assert(buildReportMarkdown(meta, [summary]).includes("Bộ lọc AI độc lập"), "report has a judge section");
 });
