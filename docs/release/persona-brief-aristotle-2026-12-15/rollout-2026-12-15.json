@@ -1,0 +1,44 @@
+{
+ "schemaVersion": 1,
+ "title": "Aristotle knowledge brief: PR #200 merged, ai-persona-chat v26 and admin-ai-eval-run v15 deployed",
+ "date": "2026-12-15",
+ "target": {
+  "projectRef": "etfajmrwyywokgafzxsb",
+  "label": "production (same target as earlier Owner-approved rollouts)"
+ },
+ "ownerApproval": "Owner 2026-12-15 in chat: clicked 'Duyệt gói' on the question 'Duyệt nội dung hồ sơ Aristotle để merge PR #200 và deploy hai hàm?'. The package (brief and bundle with SHA-256, no SQL file, two functions, cost decision left open) is in docs/content-reviews/persona-brief-aristotle-2026-12-15.md section 5.",
+ "sql": {
+  "applied": false,
+  "note": "No SQL file in this lot. One read-only SELECT on public.ai_persona_model_tiers returned 0 rows before the work; no database write."
+ },
+ "merge": {
+  "pr": 200,
+  "mergeCommit": "2450f1229f4c12dfc28ecaf3c605a3e808c1bcff",
+  "checks": "all 5 green before merge (re-run after merging main into the branch)"
+ },
+ "functions": {
+  "method": "npx supabase@2.108.0 functions deploy ai-persona-chat admin-ai-eval-run --project-ref etfajmrwyywokgafzxsb --use-api from a clean detached worktree of origin/main 2450f12 (removed afterwards). No secret set or read; the CLI used the Owner's existing login on this machine.",
+  "deployed": [
+   {
+    "name": "ai-persona-chat",
+    "versionBefore": 25,
+    "versionAfter": 26,
+    "status": "ACTIVE"
+   },
+   {
+    "name": "admin-ai-eval-run",
+    "versionBefore": 14,
+    "versionAfter": 15,
+    "status": "ACTIVE"
+   }
+  ],
+  "readback": "functions list after deploy: both ACTIVE, versions 26 and 15."
+ },
+ "notVerified": [
+  "No real conversation with Aristotle was run after the deploy; the 38-question test set was not run on a live model.",
+  "The brief had one AI-only review round and no human Greek-philosophy specialist; book and chapter numbers marked 'cần đối chiếu' are unchecked.",
+  "figure-aristotle stays on the default model tier; moving it to deep_knowledge is an open Owner cost decision.",
+  "The deploy was not smoke-tested with a Premium or Free account."
+ ],
+ "rollback": "Revert PR #200 on main, then redeploy the same two functions from the reverted commit. No database change to undo."
+}
