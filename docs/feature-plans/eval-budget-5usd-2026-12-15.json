@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "taskId": "eval-budget-5usd-2026-12-15",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane AI runtime / Admin: raise the monthly eval budget of admin-ai-eval-run from 1 USD to 5 USD (SQL prepared for Owner approval, not applied).",
+  "goal": "Owner request 15/12/2026: raise the admin-ai-eval-run budget to 5 USD per month or a level that fits the real workload. Prepare one migration that changes only nilaza_private.ai_eval_budget_cap_micro(), remove the now-false '1 USD' from the Admin error text, and write the approval dossier. Nothing is applied to any database by the agent.",
+  "successCriteria": [
+    "One migration redefines only ai_eval_budget_cap_micro() to 5000000 and keeps grants; no table, row, policy or other function changes.",
+    "The Admin budget-exhausted message no longer states an amount, and its test passes.",
+    "A Vietnamese dossier lists the file with its sha256, says no Edge function needs deploying, gives read-only post-apply checks and a rollback, and states what is not verified.",
+    "Preflight, admin:test and validate:backend pass; PLAN.md says the SQL waits for Owner approval."
+  ],
+  "writeScope": [
+    "supabase/migrations/20261215090000_ai_eval_budget_5usd.sql",
+    "apps/admin/ai-evals.js",
+    "scripts/admin-a6-evals.test.mjs",
+    "docs/proposals/EVAL_BUDGET_5USD_2026-12-15.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No Edge Function source (admin-ai-eval-run comment still says 1 USD to avoid drifting from the deployed bytes).",
+    "No mobile app, prompt row, route row, secret, setting or RLS rule.",
+    "The reservation estimate (0.02 USD per call), month window, lock and stale-run expiry."
+  ],
+  "impact": {
+    "entryPoint": "Admin > Chay thu (ai-evals). The budget pill reads capMicro from ai_eval_budget(), so it shows 5.00 USD after the SQL is applied.",
+    "dataWrite": "None by the agent. The SQL, once the Owner approves it, replaces one immutable function.",
+    "backendContract": "ai_eval_budget() and start_ai_eval_run read the cap only through ai_eval_budget_cap_micro(); admin-ai-eval-run is unchanged.",
+    "canonicalContract": "Owner decisions 14/11 (monthly budget) and 15/12 (5 USD).",
+    "adminVisibility": "Budget pill and refusal text; the refusal text no longer carries an amount.",
+    "privacySafety": "No user data involved.",
+    "observability": "Spend per run is already recorded in ai_eval_runs; the cap shows in Admin.",
+    "rollback": "Re-run the same create or replace with 1000000::bigint.",
+    "costEffect": "Up to 4 USD more per month of paid model calls, only when an Admin runs evals."
+  },
+  "canonicalContracts": [
+    "supabase/migrations/20261114090100_ai_eval_monthly_budget_astrology.sql",
+    "supabase/migrations/20261113110000_ai_eval_release_gate.sql"
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Factual correction of one error sentence: it drops a hard-coded amount that would become false. No screen, layout, flow or navigation changes; the Admin budget pill already shows the real cap from the server."
+  },
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Guardrails and approval boundaries.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Plan and QC protocol for preflight records.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Task routing for AI runtime and Admin work.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "supabase/migrations/20261114090100_ai_eval_monthly_budget_astrology.sql",
+      "reason": "Current definition of the 1 USD cap and both readers of it.",
+      "sha256": "0ef009784f2d39ddfb2b00db1134c1b4263ee734abf823c44cb27d3776bf240f"
+    },
+    {
+      "path": "supabase/migrations/20261113110000_ai_eval_release_gate.sql",
+      "reason": "start_ai_eval_run reservation rules (2 calls x 0.02 USD per normal case).",
+      "sha256": "5221e865557186cddfbb96bd6ca5fcce02441d2ca494187c3d48983e44520000"
+    },
+    {
+      "path": "apps/admin/ai-evals.js",
+      "reason": "Hard-coded '1 USD' in the budget-exhausted error text.",
+      "sha256": "bbfbae3de0a4c30169efba9ea26b9163c3538c4ede599757f3239a1defc0c29f"
+    },
+    {
+      "path": "scripts/admin-a6-evals.test.mjs",
+      "reason": "Test that asserts the budget-exhausted text.",
+      "sha256": "994814f8d2a6d20aca970ba093311a4f7918c4537da14c1b5739792a19a35aa2"
+    },
+    {
+      "path": "docs/feature-plans/eval-budget-astrology-2026-11-14.json",
+      "reason": "Record of the lot that introduced the monthly budget.",
+      "sha256": "89c61ffe6c304a93d6f025fa59ccb36aff15a2c25c0640ed57fb0cfc2f9c96d4"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, approval boundary and validation matrix applied."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Budget and quota rules read from the eval migrations; no key, route or prompt touched."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Checked: copy-only factual correction recorded as an exemption with a reason."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No external documentation used; the amount is an Owner decision and the call estimate is read from the repository migration."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No change; the function stays revoked from public, anon and authenticated.",
+    "sensitiveData": "No user data, personal data or secrets are read, sent or stored by this change.",
+    "secretsLogging": "No secret read or set.",
+    "externalInput": "No new input path; the cap is a constant inside one SQL function and the Admin text change is a static string.",
+    "dependencies": "No package or library change.",
+    "migrationRelease": "The migration is prepared only. Applying it needs the Owner's approval for this exact file (sha256 in the dossier). No Edge deploy.",
+    "stopCondition": "Stop if the change needs another function, table or grant, or if the agent would have to run the SQL.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "apps/admin/ai-evals.js",
+      "docs/feature-plans/eval-budget-5usd-2026-12-15.json",
+      "docs/proposals/EVAL_BUDGET_5USD_2026-12-15.vi.md",
+      "scripts/admin-a6-evals.test.mjs",
+      "supabase/migrations/20261215090000_ai_eval_budget_5usd.sql"
+    ],
+    "note": "Branch cut from origin/main e2e0cc4; only the writeScope files change."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --record docs/feature-plans/eval-budget-5usd-2026-12-15.json",
+    "npm run admin:test",
+    "npm run validate:backend"
+  ],
+  "managerTestPath": "After the Owner approves and the SQL runs: select nilaza_private.ai_eval_budget_cap_micro() returns 5000000, then Admin > Chay thu shows 'con ... / 5.00 USD'.",
+  "residualRisk": "The SQL has not been run on any database, so the live cap is still 1 USD until the Owner approves. The amount comes from the Owner's request, not from measured usage; review after one or two months. The comment in admin-ai-eval-run/index.ts still says 1 USD.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}
