@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "taskId": "home-image-fixes-2026-12-13",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane B mobile app UI: Home 'Hôm nay' picture display bugs found on the Owner's phone (QA build of main f484948), bug fix only.",
+  "goal": "Fix three Home display defects the Owner reported on 13/12/2026: (1) the 'Dành cho bạn' rail pictures render far too tall on device, (2) the zodiac strip crops the middle of a 2:3 portrait so Ma Kết and most other signs lose their subject, (3) the 'Lời người xưa' card has a plain hairline border while the design highlights it with a gold frame.",
+  "successCriteria": [
+    "Rail picture cards show a 150-wide card with a 3:2 picture frame (about 100 high) on the phone, contain, artWell background; no 600-high frames.",
+    "Each of the 12 zodiac pictures shows its subject (head or main figure) in the 70-high strip: a per-sign focal position replaces the plain centre crop; the strip height and the tile layout do not change.",
+    "The 'Lời người xưa' card uses the accentBorder token (gold in the dark theme, teal in the light theme) instead of the neutral hairline; text, size and tap target are unchanged.",
+    "tsc, mobile tests, validate:data, validate:governance, design contract checks and preflight pass; the three changes are seen on the Owner's phone in a QA build."
+  ],
+  "writeScope": [
+    "apps/mobile/src/features/home/HomeExperience.tsx",
+    "apps/mobile/src/features/home/__tests__/HomeExperience.test.tsx",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Layout and flow of Home (same tiles, same order, same taps), copy, data, backend, Admin, Tarot, Astrology, theme tokens, picture files.",
+    "The zodiac pictures themselves are not recropped or regenerated; only the visible window moves."
+  ],
+  "impact": {
+    "entryPoint": "Home tab 'Hôm nay': 'Dành cho bạn' rail, the sign tile next to 'Bầu trời hôm nay', the 'Lời người xưa' card.",
+    "dataWrite": "None: no storage, table or setting is read or written.",
+    "backendContract": "None: no Edge Function, SQL or API call changes.",
+    "adminVisibility": "None: no Admin field, metric or setting is involved.",
+    "privacySafety": "No user data read or written.",
+    "observability": "No new event.",
+    "rollback": "Revert the PR; the earlier frames return.",
+    "surfacesUntouched": "Everything outside HomeExperience.tsx and its test."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "a54ac0accfed78a96ef7e1058038531454bd132430bb5069bd8429015545d694",
+      "reason": "Entry lo0-thumbnail-2026-12-03 (owner-approved 03/12: rail picture frame 3:2, contain) and the canvas entry that holds the Main board."
+    },
+    {
+      "path": "apps/mobile/src/features/home/HomeExperience.tsx",
+      "sha256": "31491644fb90250d023f5daa719cc10b438b992f65841f9194344a2f5618dfda",
+      "reason": "Home screen: rail picture frame, zodiac strip, book quote card."
+    },
+    {
+      "path": "apps/mobile/src/features/home/__tests__/HomeExperience.test.tsx",
+      "sha256": "af0334234d05ce34376935f74add3faa8ae9dbece016ebd07b7567570e34a8a6",
+      "reason": "Existing test of the rail frame (aspectRatio 3:2, no fixed height) that this fix changes."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "792346158de46033a6d99d7e87a2e123038ec30d5efd3dc58b6bf502d8fbbf81",
+      "reason": "Current plan state."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before the first code edit in this worktree; delivery rule: report and ask the Owner once before merge."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Bug fix that restores the Owner-approved frame (registry entry lo0-thumbnail-2026-12-03, A1) and aligns the quote card border to the Main board; no layout or flow change, so the design exemption applies."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Display only.",
+    "sensitiveData": "No user data read or written.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Bundled pictures only.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration, no deploy; merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop if the fix would change tile order, tile size or any tap target.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Record and preflight first ran on a clean worktree (passed) before any code edit here. HomeExperience.tsx, its test and PLAN.md were then edited by this same task and reviewed by the agent: tsc, the Home test file, the full mobile jest, validate-data, validate-governance, design-contract checks, and the same three edits seen on the Owner's phone in a throw-away QA build (never committed). The sourceReview hashes are of the final files after the edit (CRLF normalized to LF); PLAN.md is a CRLF file, so a local git diff --check flags the edited line until the change is committed.",
+    "paths": []
+  },
+  "validationCommands": [
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "npm run validate:governance",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở app > Hôm nay: kéo xuống 'Dành cho bạn' (hai ảnh khung 3:2, không bị kéo dài); ô cung hoàng đạo hiện đầu/nhân vật chính của cung (Ma Kết thấy đầu và sừng dê); thẻ 'Lời người xưa' có viền vàng nhạt.",
+  "residualRisk": "Per-sign focal points were chosen by eye from a contact sheet of the 12 pictures; the root cause of the tall rail frames (aspectRatio on a percent-width Image in the new architecture) is inferred, not proven. Light theme and 150-200% font not yet checked on the phone.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null,
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Bug fix that keeps layout and flow: restores the Owner-approved rail picture frame (registry lo0-thumbnail-2026-12-03, A1, 3:2 contain) that renders about 600 high on device, moves only the visible window of the zodiac pictures inside the same 70-high strip, and gives the quote card the gold border the Main board already shows."
+  }
+}
