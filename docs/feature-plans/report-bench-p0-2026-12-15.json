@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "taskId": "report-bench-p0-2026-12-15",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane AI runtime: lot P0 of the Advisor report pipeline - an offline comparison bench (one strong call versus Blueprint-Writer-Editor) on synthetic data under a hard 3 USD cap, plus a proposed policy amendment. No app, Edge Function or database change.",
+  "goal": "Lot P0 of docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md section 10, with the Owner's test budget set to 3 USD on 15/12/2026 (question Q3). Build a small bench that runs the Numerology report on 20 synthetic requests with three strategies (v1 cheap single call as today; A strong single call; C Blueprint, chapter writers, Editor, one revision, deterministic final check), measures real cost, latency, calls and deterministic quality proxies, enforces the spend cap in code, writes a report and a blind-review pack. The existing admin-ai-eval-run cannot host it (it reserves cost from a 1 USD monthly DB budget, needs an Admin session and a fixed feature list), so the bench is a Deno tool that reuses the production router call path and runs on the Owner's machine with the Owner's own key. Strategy D (native Advisor tool) is not built here: the Anthropic adapter has no beta header or pause_turn handling until lot P2, and the proposal says Q5 (ZDR) is unverified.",
+  "successCriteria": [
+    "Twenty deterministic synthetic requests exist, each valid under checkNumerologyReportRequest and resolvable to approved blocks, with at least three that carry no name numbers; the tool accepts no other input, so no real person's data can be sent.",
+    "A budget guard refuses any call whose worst-case projection would push spend over the cap (3 USD by default), counts a call with unknown cost at its projection, and a run that hits the cap stops with partial results and says so.",
+    "Strategies v1_cheap, A_strong and C_pipeline run through an injected generate function; C makes exactly two strong calls plus one writer call per written chapter, at most one revision round, and its final report passes the same v1 output check as the single-call strategies.",
+    "Deterministic metrics (format pass, repetition between chapters, similarity to other fixtures, block coverage, cost, latency, call counts) and a blind pack with a separate key are written to an output folder.",
+    "A dry run prints the worst-case projected cost without any network call.",
+    "All tests pass with a faked provider; no network call is made in tests.",
+    "A Vietnamese guide tells the Owner how to run it with their own key and states what is not measured."
+  ],
+  "writeScope": [
+    "scripts/report-bench/",
+    "docs/proposals/REPORT_BENCH_P0_2026-12-15.vi.md",
+    "package.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No Edge Function, prompt row, route row, SQL migration, table, RLS rule, secret or setting is changed or read.",
+    "No app or Admin screen.",
+    "supabase/functions/_shared/ai-usage-operation.ts is not edited: the 'no nested agents' amendment is only written as a proposal in the guide, for the Owner to approve in a later lot.",
+    "The bench does not run in CI (the deno binary is not installed there because dependencies install with --ignore-scripts); its tests run locally."
+  ],
+  "impact": {
+    "entryPoint": "Developers only: deno run scripts/report-bench/bench.ts, and the Owner's own terminal for the paid run.",
+    "dataWrite": "Writes result files to a local output folder (default a temp or user-chosen path outside the repo). No database write.",
+    "backendContract": "Reads shared Edge modules (model-router, numerology payload and prompt) without changing them.",
+    "canonicalContract": "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md sections 4 and 10; Owner answer Q3 (3 USD, 15/12/2026).",
+    "adminVisibility": "None. Report Spec draft from lot P1 is read only to take chapter order and word limits.",
+    "privacySafety": "Synthetic numerology numbers only, no names, no dates of birth, no user text. Prompts and answers go to the model provider the Owner chooses, under the Owner's own key; the guide says to keep zero-data-retention settings in mind and that nothing real is sent.",
+    "observability": "Per-call cost, tokens and latency are written to the result file; no trace is persisted (no Supabase client).",
+    "rollback": "Delete the folder; nothing depends on it.",
+    "surfacesIntentionallyUntouched": "All Edge Functions, model routes, Admin AI Studio, mobile app.",
+    "agentHandoff": "The delivery agent owns only the writeScope, runs the tests, commits and pushes the PR branch without merging or deploying, and does not read or set any key."
+  },
+  "canonicalContracts": [
+    "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md, section 10 (lot P0) and section 8 (Q3, Q4, Q5)",
+    "supabase/functions/_shared/numerology-report-prompt.ts (v1 limits and output check) as the baseline and final gate",
+    "packages/agent-config/report-spec/specs/numerology-report-v2.json (chapters, groups, word ranges)"
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Developer measurement tool. No screen, flow or user-visible copy is added or changed."
+  },
+  "allowedDataClasses": [
+    "sanitized_project_context",
+    "synthetic_numerology_test_scenarios"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Guardrails and approval boundaries.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "AI runtime route and owners.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Impact brief and validation matrix.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md",
+      "reason": "Section 10 lot P0 scope and Owner questions Q1-Q4; strategies A, C, D.",
+      "sha256": "7ef473c25694e6361b293c4763b856d7e81418c33bf1a6d92a7bc809ccc3ff3e"
+    },
+    {
+      "path": "supabase/functions/admin-ai-eval-run/index.ts",
+      "reason": "Checked whether the existing eval run can host the comparison: it needs a DB-reserved run, the 1 USD monthly eval budget, an Admin session and a fixed feature list, so it cannot.",
+      "sha256": "4c62ab670b1c0961480195daa7bb61ac26c2fe654eb00cf22c3d9af2c7660d64"
+    },
+    {
+      "path": "supabase/functions/_shared/model-router.ts",
+      "reason": "generateWithModelRoute accepts an explicit route, env and a null Supabase client, so the bench reuses the production call path.",
+      "sha256": "e91eee46a3888a08fe198d18abc63068cb15c5a613d694b12cd68aafc0543b42"
+    },
+    {
+      "path": "supabase/functions/_shared/provider-registry.ts",
+      "reason": "Reference price book, callCost and projectCallCostMicro used for the budget guard.",
+      "sha256": "1f7aa57ef7feb34355939719d91a117a3ead8b4ba69e60b4df78c5df8570367d"
+    },
+    {
+      "path": "supabase/functions/_shared/numerology-report-prompt.ts",
+      "reason": "v1 prompt, limits and output check the bench reuses as the baseline and as the final gate.",
+      "sha256": "a53945c86bef487257f840ece2734fc8a5071d79b42eba229d086e297d169d5f"
+    },
+    {
+      "path": "supabase/functions/_shared/numerology-payload.ts",
+      "reason": "Request check and approved block resolution used to build valid synthetic fixtures.",
+      "sha256": "030435754d1f2f8c77f3e91b89982d78bb042187d3113584bda0581b1b001e90"
+    },
+    {
+      "path": "supabase/functions/_shared/ai-usage-operation.ts",
+      "reason": "Policy text 'no nested agents' that the proposal says needs an amendment (proposed in the doc, not edited).",
+      "sha256": "806a296df48b3dacbc6275dba43b4f3d7a2171fb3234c109ab7ac3140660edb4"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, approval boundary and validation matrix applied."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Reuses the router path; every real call needs the Owner's own key and budget; no key is read or set by the agent; output check runs in the router for the single-call strategies."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Checked: no user-visible change, recorded as an exemption with a reason."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No external documentation was consulted for this lot. Prices come from the repository reference book for the pre-call projection and from the provider receipt for real cost; a model without a book price is projected at a conservative 3 USD per million input and 15 USD per million output tokens. Strong-model slugs are a command-line choice, so a changed provider list is the Owner's check at run time (stated in the guide)."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No authorization or RLS change.",
+    "sensitiveData": "Synthetic data only; the tool has no input option for real data.",
+    "secretsLogging": "The key is read from the process environment by the existing provider adapter when the Owner runs the tool; the tool never prints it, never writes it to a file and the agent never reads it. Result files hold prompts' outputs and costs, not headers.",
+    "externalInput": "Command-line options are validated (budget, counts, model references).",
+    "dependencies": "No dependency change; Deno already listed as a dev dependency.",
+    "migrationRelease": "No migration, deploy or release.",
+    "stopCondition": "Stop if the lot would need SQL, an Edge deploy, a setting, reading a key, or real user data.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/feature-plans/report-bench-p0-2026-12-15.json",
+      "docs/proposals/REPORT_BENCH_P0_2026-12-15.vi.md",
+      "package.json",
+      "scripts/report-bench/bench.ts",
+      "scripts/report-bench/bench_test.ts",
+      "scripts/report-bench/budget.ts",
+      "scripts/report-bench/checks.ts",
+      "scripts/report-bench/fixtures.ts",
+      "scripts/report-bench/generate.ts",
+      "scripts/report-bench/metrics.ts",
+      "scripts/report-bench/output.ts",
+      "scripts/report-bench/strategies.ts"
+    ],
+    "note": "Fresh branch from origin/main 1cff358; only the writeScope files change."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --record docs/feature-plans/report-bench-p0-2026-12-15.json",
+    "npm run report-bench:test",
+    "npm run report-bench:dry-run"
+  ],
+  "managerTestPath": "Run npm run report-bench:dry-run: it lists the 20 synthetic cases, the three strategies and the worst-case cost against the 3 USD cap, and makes no network call. The paid run is done by the Owner as described in the guide.",
+  "residualRisk": "No real model call was made by the agent, so output quality, real cost and real latency are unmeasured until the Owner runs the bench. The deterministic quality proxies (repetition, similarity, block coverage) are not validated against human judgement; the blind pack exists for that. Strong-model slugs may not match the provider's current list. Strategy D is not covered. Tests do not run in CI.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}
