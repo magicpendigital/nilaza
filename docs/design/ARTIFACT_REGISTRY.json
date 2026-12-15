@@ -249,7 +249,9 @@
       "status": "owner-approved",
       "approvedOn": "2026-12-01",
       "approvalNote": "Owner 01/12/2026: \"Duyệt theo đề xuất.\" Explore kiểu A với \"Dùng cho:\"; đổi \"Giữ câu của tôi\" thành \"Giữ câu của mình\" trên thẻ đổi câu hỏi hiện có; thẻ Hội đồng để TG2b. Owner sửa thêm: bỏ nhãn \"tính ngay trên máy\" (thừa với người dùng mục tiêu, không lộ cách tính); TA-free còn \"Miễn phí\", thẻ Bản đồ số trên Khám phá bỏ câu \"Tính ngay trên máy.\" Canvas version 1796097946-f2bd.",
-      "featurePlans": ["docs/feature-plans/tg2a-hoi-dung-noi-2026-12-01.json"]
+      "featurePlans": [
+        "docs/feature-plans/tg2a-hoi-dung-noi-2026-12-01.json"
+      ]
     },
     {
       "id": "web1-2026-12-03",
@@ -272,7 +274,9 @@
       "status": "owner-approved",
       "approvedOn": "2026-12-03",
       "approvalNote": "Owner 03/12/2026 trong phiên: \"Duyệt thiết kế.\" sau khi trả lời 12 câu hỏi (An toàn chọn phương án B, giá lấy từ màn Premium, giữ nút lên đầu trang không che nội dung, hình minh họa vẽ bằng code, câu chỉ đường trạng thái 11 theo đề xuất). Canvas phiên bản 1796285922-7ce6.",
-      "featurePlans": ["docs/feature-plans/web1-2026-12-03.json"]
+      "featurePlans": [
+        "docs/feature-plans/web1-2026-12-03.json"
+      ]
     },
     {
       "id": "nil-pricing-2026-12-05",
@@ -467,6 +471,22 @@
       "approvalNote": "Owner 15/12/2026 «Duyệt thiết kế» (phòng chat bản 2) và chốt: Oracle là trợ lý AI tổng hợp kiến thức của cả Nilaza, giúp khám phá ứng dụng và nối người dùng tới tính năng và người dẫn AI phù hợp; bỏ nút «Ở lại đây» (nhắn tiếp là ở lại), mọi gợi ý phải dẫn tới hành động có ý nghĩa. Chỉ duyệt thiết kế, KHÔNG duyệt mã, SQL hay deploy. Phân tích UX: docs/design/ux-analysis/chat-room-v5-2026-12-15.md. Bảng khách hàng: docs/customer-reviews/chat-room-v5-2026-12-15.md (phần Oracle bản 3 chưa chạy lại bảng giả định). Bản chạy thử bấm được: https://claude.ai/artifact/8yUvmia5dmBi412Ub6dQkS. Chữ trong khung là chữ mẫu, chưa qua nilaza-content-review. Chưa thử trên máy thật (bàn phím, chữ 150%, TalkBack).",
       "featurePlans": [
         "docs/feature-plans/chat-room-v5-design-2026-12-15.json"
+      ]
+    },
+    {
+      "id": "admin-v4-2026-12-15",
+      "title": "Admin vòng 4: tab «Bộ chọn hạng» (giai đoạn quan sát 1a): cài đặt đo, kết quả đối chiếu, nút Gemini Decision khóa",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-v4-2026-12-15",
+      "screens": [
+        "Cài đặt đo quan sát: công tắc, tỷ lệ lấy mẫu, phạm vi, nháp rồi phát hành, câu nháp cho chính sách riêng tư; Kết quả đối chiếu 7 ngày theo người dẫn (nhóm dưới 10 lượt ẩn); Gemini Decision (1b) khóa kèm điều kiện mở (board admin-v4-Router)",
+        "Trạng thái: tắt, chưa có dữ liệu, đang tải, lỗi đọc, vai chỉ xem, hộp phát hành, dưới ngưỡng ẩn danh, Gemini chưa được duyệt, chữ dài, khung điện thoại 390px (board admin-v4-States)",
+        "Ghi chú: quyết định, điều bảng khách hàng đã đổi, câu hỏi mở, chưa kiểm chứng (board admin-v4-Notes)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-16",
+      "approvalNote": "Owner 16/12/2026 «Duyệt bản vẽ» (sau khi chọn «Làm 1a trước» ngày 15/12). Chỉ duyệt thiết kế của giai đoạn 1a (đo quan sát bằng luật nội bộ, không đổi câu trả lời, không gửi gì ra ngoài); KHÔNG duyệt mã, SQL, deploy, đặt khóa hay việc gửi tin sang Google (1b cần thiết kế và duyệt riêng, gồm màn báo trước người dùng). Phân tích UX: docs/design/ux-analysis/persona-tier-router-observe-2026-12-15.md. Bảng khách hàng (hai chân dung giả định, hai vòng): docs/customer-reviews/persona-tier-router-observe-2026-12-15.md. Câu hỏi mở cho Owner: cam kết công khai «chỉ nâng, không hạ». Mọi con số là số mẫu; chưa thử chữ 150–200%, TalkBack hay thiết bị thật.",
+      "featurePlans": [
+        "docs/feature-plans/persona-tier-router-observe-design-2026-12-16.json"
       ]
     }
   ]
