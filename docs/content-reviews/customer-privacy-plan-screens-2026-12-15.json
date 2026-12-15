@@ -1,0 +1,2834 @@
+{
+  "schemaVersion": 1,
+  "batchId": "customer-privacy-plan-screens-2026-12-15",
+  "feature": "Bốn màn phía khách: thông báo lưu trữ/xóa, Sổ ghi nhớ, Gói của bạn, Ai đọc được chuyện bạn kể (bản vẽ 14/12/2026, trang cust-priv-2026-12-14)",
+  "dataFiles": [
+    "docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md"
+  ],
+  "reviewedAt": "2026-12-15",
+  "editor": "editor-in-chief agent (Claude Code, phiên này)",
+  "drafter": "AI (nhà thiết kế sub-agent, phiên trước); bản tiếng Anh do sub-agent dịch; người rà là sub-agent độc lập, không thấy lập luận của nhà thiết kế",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "sources-claims (sources-rights mở rộng: đối chiếu mọi câu khẳng định với mã nguồn)",
+      "engine": "claude-subagent"
+    }
+  ],
+  "items": [
+    {
+      "id": "Arc-A1-00",
+      "frame": "A1 · Tối · Lịch sử",
+      "story": "Khi xóa thật được bật",
+      "contentSha256": "e0c71337623c21486275ac78d51e2e2a15d7769fcc4f20f662e7809b48ebd64d",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en «Open» for «Đang mở» reads like a button and en «Conversation» for the list header «Cuộc trò chuyện» is singular; vi «sẽ bị xóa vào 18/01/2027» is smoother as «vào ngày».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Cuộc trò chuyện ngày 20/10 với Người dẫn Tarot sẽ bị xóa vào ngày 18/01/2027» (same for the row «sẽ bị xóa 18/01/2027» -> «sẽ bị xóa ngày 18/01/2027»)",
+            "en": "«Open» -> «Active»; header «Conversation» -> «Conversations»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Hôm nay chưa có gì bị xóa.» is an absolute claim that becomes false on any day real deletion runs for other conversations; it should speak only about this conversation. «sắp bị xóa» in the heading also reads harsher than the gentle card intends.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Heading «Một cuộc trò chuyện sắp đến hạn xóa»; body «… sẽ được xóa vào 18/01/2027. Cuộc trò chuyện này vẫn còn nguyên cho tới ngày đó. Nếu muốn giữ, bấm «Xem và chọn» bên dưới.»",
+            "en": "Heading «A conversation is nearing its deletion date»; body «… will be deleted on 18/01/2027. This conversation stays as it is until then. If you want to keep it, tap «View and choose» below.»"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "Future frame (real delete ON): the «sẽ bị xóa vào 18/01/2027», «Đã lưu trữ» and «Đang mở» states do not exist in the repo and the 30/60/85/90-day marks behind them are Owner proposals, not decisions. «Hôm nay chưa có gì bị xóa» is true today.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. TRUE: nothing auto-deletes chats today. (b)/(d): none found: chat_sessions.status allows 'archived' (supabase/migrations/202606120001_mvp_schema.sql:154) but no function, cron or app code sets it (no archive/keep UI in apps/mobile/App.tsx; 'archived' hits in supabase/functions are unrelated config tables); docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch)",
+          "proposedFix": {
+            "vi": "Ship only when the archive status and the delete job really exist and the Owner has fixed the day marks; the date must be computed from the real last-message time, never hard-coded. No other text change.",
+            "en": "Same: ship only when archive and delete really exist and the Owner has fixed the day marks; compute the date from the real last message."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Arc-A2-01",
+      "frame": "A2 · Tối · Hộp thư",
+      "story": "Khi xóa thật được bật",
+      "contentSha256": "d01f199e763aec64af232f3b5e54ffc53ee4d827414583eb638f137159bbcd9b",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en «Guide: today's card» / «Guide · 12/10» clashes with the term Guide = Người dẫn (here it means a how-to); vi mixes «ngoài app» and «trong ứng dụng» in the same notice.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Nilaza không gửi thông báo ra ngoài ứng dụng. Thông báo về cuộc trò chuyện của bạn chỉ nằm trong ứng dụng.»",
+            "en": "«How-to: today's card» and «How-to · 12/10» (never «Guide» for a tutorial)"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«· hôm nay chưa có gì bị xóa» is an absolute statement that stops being true once real deletion is running. Scope it to this conversation.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«· cuộc trò chuyện này vẫn còn nguyên»",
+            "en": "«· this conversation is still intact»"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "«Nilaza không gửi thông báo ra ngoài app. Thông báo về cuộc trò chuyện của bạn chỉ nằm trong ứng dụng.» is false today: the app has opt-in push notifications (Expo push token registration, notification-dispatch). It reassures the user about where messages go, so it blocks.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. FALSE (b): apps/mobile/App.tsx:10005 (opt-in push exists: 'Thông báo đẩy là tùy chọn'), :4002-4018 (enablePushNotifications registers an Expo push token), apps/mobile/app.json:52 (expo-notifications plugin), supabase/functions/notification-dispatch/index.ts and notification-register-device/index.ts. TRUE: «Cài đặt thông báo» exists (apps/mobile/App.tsx:9995-10013).",
+          "proposedFix": {
+            "vi": "Thông báo về cuộc trò chuyện của bạn hiện trong hộp thư này. Thông báo ngoài app (thông báo đẩy) chỉ gửi khi bạn tự bật trong Cài đặt thông báo, và không chứa nội dung riêng tư. (Owner phải xác nhận thông báo lưu trữ/xóa không bao giờ đi qua thông báo đẩy trước khi dùng ý này.)",
+            "en": "Notifications about your conversations appear in this inbox. Notifications outside the app (push) are sent only if you turn them on in Notification settings, and never contain private content. (Owner must confirm archive/delete notices never go out as push before using this idea.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Arc-A3-02",
+      "frame": "A3 · Tối · Chi tiết",
+      "story": "Khi Tải về và Xóa ngay có thật",
+      "contentSha256": "3861dbbe4376b220edbecd12de8a95bcc12214ff21c8d6b8abf3753b1a8e030d",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en «the time is counted again from today» and «the last time you wrote in that conversation» are calques of «tính lại» and «nhắn»; en «Who can read what you share» changes «chuyện bạn kể» (what you confide) into social sharing.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": "«Keep for 90 more days:» «the conversation stays, and the time limit starts again from today.»; «The deadline is counted from the last message you sent in that conversation.»; link: «Who can read what you tell Nilaza»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Hôm nay chưa có gì bị xóa» is absolute (same issue as A1), and «Xóa ngay: xóa hẳn, không lấy lại được» promises total erasure, which touches unconfirmed retention (backups, AI provider copies). Button weights (Tải về / Xóa ngay equal) and the absence of any purchase or countdown are fine.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Cuộc trò chuyện này vẫn còn nguyên. Nếu muốn giữ, chọn «Giữ thêm 90 ngày» bên dưới.» và «Xóa ngay: xóa cuộc trò chuyện khỏi Nilaza, bạn không lấy lại được.» (chỉ giữ nếu máy chủ thật sự làm đúng như vậy)",
+            "en": "«This conversation stays as it is. If you want to keep it, choose «Keep for 90 more days» below.» and «Delete now: removes the conversation from Nilaza; you cannot get it back.» (only if the server truly does this)"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "Future frame: «Xóa ngay: xóa hẳn, không lấy lại được» claims complete erasure (backups, AI-provider copies) that nobody has confirmed, and «Giữ thêm 90 ngày» presents the proposed 90-day number as decided.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. TRUE as decision: clock from last message in that conversation (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch)). (c) erasure completeness unconfirmed: docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md:30 and PLAN.md:3 keep provider/retention facts «chưa xác nhận». (d) 90 days = proposal.",
+          "proposedFix": {
+            "vi": "Xóa ngay: xóa cuộc trò chuyện khỏi tài khoản của bạn; bạn không lấy lại được. (Số ngày trong «Giữ thêm … ngày» lấy từ giá trị Owner đã chốt.)",
+            "en": "Delete now: removes the conversation from your account; you cannot get it back. (The number in «Keep for … more days» comes from the value the Owner has fixed.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Arc-A4-03",
+      "frame": "A4 · Tối · Xóa ngay",
+      "story": "Khi Tải về và Xóa ngay có thật",
+      "contentSha256": "ce125faa95d00fd952e243b511b337181a4d12b07bed8dc12123462e3090a6db",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi «Phần ghi nhớ liên quan» does not use the agreed term «Sổ ghi nhớ»; «và Nilaza cũng không khôi phục được» is a retention/backup claim the Owner has not confirmed (field reviewer to confirm); en «wrote» again for «nhắn».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Sau khi xóa, bạn không lấy lại được. Các dòng liên quan trong Sổ ghi nhớ (nếu có) cũng được xóa cùng.»",
+            "en": "«Once deleted, you cannot get it back. Related lines in the Memory notebook (if any) are deleted along with it.» and «last message you sent in that conversation»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Nilaza cũng không khôi phục được» and the implied full erasure are retention claims the Owner has not confirmed (backups, logs, provider side); the sentence also adds weight to a destructive screen. Equal-weight buttons «Thôi, giữ lại» / «Xóa ngay» and the non-shaming tone are fine.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Sau khi xóa, bạn không lấy lại được cuộc trò chuyện này. Phần ghi nhớ liên quan (nếu có) cũng được xóa cùng.»",
+            "en": "«Once deleted, you cannot get this conversation back. Related memory (if any) is deleted along with it.»"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "«Nilaza cũng không khôi phục được» and «Phần ghi nhớ liên quan (nếu có) cũng được xóa cùng» are unconfirmed deletion/backup facts that reassure the user about privacy; nobody has confirmed backup retention or AI-provider copies, and the memory cascade does not exist.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. UNVERIFIABLE (c): no backup/retention statement in repo or Owner decisions; no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121). Owner left privacy facts «chưa xác nhận» (PLAN.md:3).",
+          "proposedFix": {
+            "vi": "Sau khi xóa, bạn không lấy lại được cuộc trò chuyện này trong ứng dụng. (Chỉ thêm câu về bản sao lưu và phần ghi nhớ sau khi Owner xác nhận.)",
+            "en": "Once deleted, you cannot get this conversation back in the app. (Add sentences about backups and related memory only after the Owner confirms them.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Arc-A5-04",
+      "frame": "A5 · Tối · Đã lưu trữ",
+      "story": "Khi xóa thật được bật",
+      "contentSha256": "aec871d3b8e58972c5edfef6ead1423be95b75702a5796c4be4131b245501962",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi «Việc xóa thật chỉ bắt đầu từ 15/01/2027 (ví dụ)» uses internal word «xóa thật» and a designer marker «Ngày trong danh sách là ví dụ»; en «the time is counted again from the start» is a calque.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Việc xóa chỉ bắt đầu từ 15/01/2027.» (drop «Ngày trong danh sách là ví dụ» from shipped copy); «Nhắn tiếp thì cuộc trò chuyện mở lại và thời hạn tính lại từ đầu.»",
+            "en": "«Deletion only starts from 15/01/2027.»; «If you write again, the conversation reopens and the time limit starts again.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Read-only list, factual dates, no pressure, no purchase invitation; the proposed day counts and the «ví dụ» tags must be removed or decided before shipping.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Nhắn tiếp thì cuộc trò chuyện mở lại và thời gian tính lại từ đầu» is an open Owner question (Q1 in the design notes), not a decision; the «Sẽ bị xóa vào …» dates rest on the proposed 90-day rule. The date arithmetic is consistent (20/10+90=18/01, 25/10+90=23/01, 01/11+90=30/01).",
+          "evidence": "rights: nilaza-original copy, no third-party quote. (c)/(d): no Owner answer recorded for Q1 (PLAN.md:3 records only Q11 and the privacy-facts answer); docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch); none found: chat_sessions.status allows 'archived' (supabase/migrations/202606120001_mvp_schema.sql:154) but no function, cron or app code sets it (no archive/keep UI in apps/mobile/App.tsx; 'archived' hits in supabase/functions are unrelated config tables)",
+          "proposedFix": {
+            "vi": "Keep the sentence only after the Owner answers Q1; until then drop «và thời gian tính lại từ đầu» or mark the frame draft.",
+            "en": "Keep the sentence only after the Owner answers Q1; until then drop «and the time is counted again from the start»."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Arc-A6-05",
+      "frame": "A6 · Tối · Mở chỉ đọc",
+      "story": "Khi xóa thật được bật",
+      "contentSha256": "8d9c93035818235fc0e9a45f1e063820e774428bf0b4b5998c5172c6b3450763",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi «Nội dung cuộc trò chuyện không vẽ ở đây. Chỉ xem, không có ô nhắn.» is a designer note (not user copy); «làm dài thời hạn» is a calque (use «kéo dài»); en «Only reading it again does not extend… writing again does reset the time» is stilted.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Delete the «không vẽ ở đây» line; «Đọc lại không kéo dài thời hạn; nhắn tiếp thì thời hạn tính lại.»",
+            "en": "«Reading it again does not extend the deadline; sending a message resets it.»; button «Message to reopen» -> «Write to reopen»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Nội dung cuộc trò chuyện không vẽ ở đây. Chỉ xem, không có ô nhắn.» is a design-board annotation, not user copy; shipped it would confuse. The rest is calm and honest.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Bỏ «Nội dung cuộc trò chuyện không vẽ ở đây.»; giữ «Chỉ xem, không có ô nhắn.»",
+            "en": "Remove «The conversation content is not drawn here.»; keep «View only, there is no message box.»"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Chỉ đọc lại không làm dài thời hạn; nhắn tiếp mới tính lại» answers an open Owner question (Q12); «Nội dung cuộc trò chuyện không vẽ ở đây. Chỉ xem, không có ô nhắn.» is a designer placeholder, not user copy.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. (c): Q12 unanswered in repo (PLAN.md:3; docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md).",
+          "proposedFix": {
+            "vi": "Remove the string «Nội dung cuộc trò chuyện không vẽ ở đây…» (the real text is shown instead); keep «Chỉ đọc lại không làm dài thời hạn» only after the Owner answers Q12.",
+            "en": "Remove the string «The conversation content is not drawn here…» (the real text is shown instead); keep «Only reading it again does not extend the deadline» only after the Owner answers Q12."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Arc-A7-06",
+      "frame": "A7 · Tối · Cách tính",
+      "story": "Khi xóa thật được bật",
+      "contentSha256": "4db99e4e8a8450a242f1610246e6ae639f6e11db3d6357199ddd86dfd9eb0827",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Mọi ngày ở đây là ví dụ. Mốc ngày 60 (19/12/2026) chưa tới vào hôm nay, 14/12/2026; thẻ nhắc chỉ hiện khi tới mốc.» is a designer note with today's draft date; «Việc xóa thật» is internal wording.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Remove the designer-note line; «Việc xóa chỉ bắt đầu từ 15/01/2027. Trước ngày đó chưa có gì bị xóa.»",
+            "en": "Remove the designer-note line; «Deletion only starts from 15/01/2027. Before that date, nothing is deleted.»; «not from when you open the app»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "The last line «Mọi ngày ở đây là ví dụ. Mốc ngày 60 (19/12/2026) chưa tới vào hôm nay, 14/12/2026; thẻ nhắc chỉ hiện khi tới mốc.» is a draft-day annotation and must not ship. «đồng hồ riêng / Đồng hồ bắt đầu từ đây» also adds a ticking-clock feel; the 30/60/85/90 steps are Owner proposals.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Bỏ dòng ghi chú cuối. Đổi «Mỗi cuộc trò chuyện có đồng hồ riêng. Đồng hồ tính từ…» thành «Mỗi cuộc trò chuyện có mốc thời gian riêng. Mốc tính từ…» và «Đồng hồ bắt đầu từ đây» thành «Mốc bắt đầu từ đây».",
+            "en": "Remove the final annotation line. Change «Each conversation has its own clock. The clock counts from…» to «Each conversation has its own timeline. It counts from…» and «The clock starts here» to «The timeline starts here»."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "The timeline presents proposed marks (day 30 archive, day 60 and 85 reminders, day 90 delete) as the rule, and the last line «Mọi ngày ở đây là ví dụ. Mốc ngày 60 (19/12/2026) chưa tới vào hôm nay, 14/12/2026» is a drafting note that must never ship. The clock rule «tính từ lần cuối bạn nhắn, không tính theo lần mở app» is Owner-approved.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. TRUE as decision: docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch). (d) 30/60/85/90 and the 15/01/2027 start are proposals. Arithmetic checked: day30=19/11, day60=19/12, day85=13/01/2027, day90=18/01/2027.",
+          "proposedFix": {
+            "vi": "Delete the line «Mọi ngày ở đây là ví dụ. Mốc ngày 60 … hôm nay, 14/12/2026…»; show the milestones only after the Owner fixes them, with dates computed per conversation.",
+            "en": "Delete the line «All dates here are examples. The day 60 milestone … today, 14/12/2026…»; show milestones only after the Owner fixes them, with dates computed per conversation."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Arc-A8-07",
+      "frame": "A8 · Tối · Hội đồng",
+      "story": "Khi xóa thật được bật",
+      "contentSha256": "c65c9c9d2d48c1042a49bb6458a4c1b127959bd16b6e177e9561b0c490197182",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Same en issues as the 1-1 History frame: «Open» for «Đang mở», singular «Conversation» header; vi «sẽ bị xóa vào 18/01/2027» lacks «ngày».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Cuộc Hội đồng ngày 20/10 sẽ bị xóa vào ngày 18/01/2027»",
+            "en": "«Open» -> «Active»; «Conversation» -> «Conversations»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Same absolute «Hôm nay chưa có gì bị xóa» and harsh «sắp bị xóa» as A1.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Heading «Một cuộc trò chuyện sắp đến hạn xóa»; «Cuộc trò chuyện này vẫn còn nguyên cho tới ngày đó.»",
+            "en": "Heading «A conversation is nearing its deletion date»; «This conversation stays as it is until then.»"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "Council history with a delete clock «từ câu hỏi cuối» is design only (Owner decision 8 covers per-conversation clocks, not a Council rule), and «6 câu» in one Council looks inconsistent with 1 council per day plus 4 follow-ups; the 30/60/85/90 numbers remain proposals.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. TRUE: Council exists (apps/mobile/src/features/chat/ChatHub.tsx:194; supabase/functions/ai-council/index.ts uses chat_sessions); packages/agent-config/account-tier-policy.json:11-13 (1 council/day, 4 follow-ups). (c) no Council history/archive screen or Council clock decision in repo; (d) docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch)",
+          "proposedFix": {
+            "vi": "Replace the example count with one that fits the limit (for example «Câu hỏi cuối 18/11 · 3 Người dẫn · 5 câu») and ship only after the Owner confirms the Council clock.",
+            "en": "Replace the example count with one that fits the limit (for example «Last question 18/11 · 3 Guides · 5 questions») and ship only after the Owner confirms the Council clock."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Arc-A9-08",
+      "frame": "A9 · Tối · Ân hạn",
+      "story": "Khi Tải về và Xóa ngay có thật",
+      "contentSha256": "ac12c6bc7d46d0a64c6c18762f5c9dfd9dd0f1f2e60f6b6293e58e9edf949967",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Last line «…ít nhất 7 ngày (đề xuất), không gửi cùng ngày bắt đầu.» is a designer note with «(đề xuất)»; «bạn mở app» vs «ứng dụng» inconsistent; en «Who can read what you share» shifts meaning.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Drop the last line; «Nilaza không gửi thông báo ra ngoài ứng dụng, nên bạn mở ứng dụng để xem.»",
+            "en": "Drop the last line; link «Who can read what you tell Nilaza»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "The last line «… ít nhất 7 ngày (đề xuất), không gửi cùng ngày bắt đầu.» is a designer note with «(đề xuất)» and must not be shown to users. A person who does not open the app within about 7+14 days will lose conversations without ever seeing the notice, so the Owner should know this before enabling real delete.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Thay bằng «Bạn nhận thông báo này trước ngày bắt đầu xóa ít nhất 7 ngày.» (chỉ khi đã quyết số 7)",
+            "en": "Replace with «You get this notice at least 7 days before deletion starts.» (only once 7 is decided)"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "«Nilaza không gửi thông báo ra ngoài app, nên bạn mở app để xem» is false today (opt-in push exists), and the user-facing line «… ít nhất 7 ngày (đề xuất)» leaks an undecided proposal; the 90-day rule and 14-day grace are also proposals shown as decided.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. FALSE (b): apps/mobile/App.tsx:10005 (opt-in push exists: 'Thông báo đẩy là tùy chọn'), :4002-4018 (enablePushNotifications registers an Expo push token), apps/mobile/app.json:52 (expo-notifications plugin), supabase/functions/notification-dispatch/index.ts and notification-register-device/index.ts. (d): docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch); 7-day notice and 14-day grace appear only as proposals in designNotes. Arithmetic ok: 08/01+7=15/01; 15/01+14=29/01.",
+          "proposedFix": {
+            "vi": "Hôm nay chưa có gì bị xóa. Bạn sẽ thấy báo trước này trong hộp thư; nếu bạn bật thông báo đẩy, bạn có thể nhận thêm một thông báo ngắn không chứa nội dung trò chuyện. (Bỏ «(đề xuất)»; mọi số ngày chỉ đưa lên sau khi Owner chốt.)",
+            "en": "Nothing has been deleted today. You will see this notice in your inbox; if you turned on push notifications you may also get a short notice with no conversation content. (Remove «(proposed)»; put numbers of days on screen only after the Owner fixes them.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Arc-A9-09",
+      "frame": "A9 · Tối · Chưa có tải về",
+      "story": "Khi xóa thật được bật, chưa có Tải về",
+      "contentSha256": "0bb5580b4c47519967854082af3c6d25e06a15ab86ee59a9e79ecc8f7977ae26",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Same as the full variant: last line «(đề xuất)» is a designer note, «app» vs «ứng dụng», and en «what you share» changes «chuyện bạn kể».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Drop the last line; «…nên bạn mở ứng dụng để xem.»",
+            "en": "Drop the last line; link «Who can read what you tell Nilaza»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Same «(đề xuất)» designer note in the last line. The honest «Bạn chưa tải về hoặc xóa được ở bản này» is good; the no-notice-outside-app and no-download combination still deserves an Owner decision.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Thay dòng cuối bằng «Bạn nhận thông báo này trước ngày bắt đầu xóa ít nhất 7 ngày.» (khi đã quyết)",
+            "en": "Replace the last line with «You get this notice at least 7 days before deletion starts.» (once decided)"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "Same false claim «Nilaza không gửi thông báo ra ngoài app» and the leaked «(đề xuất)» line; «Bạn chưa tải về hoặc xóa được ở bản này» is honest but «quá 90 ngày» and «14 ngày» are still proposals.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. FALSE (b): apps/mobile/App.tsx:10005 (opt-in push exists: 'Thông báo đẩy là tùy chọn'), :4002-4018 (enablePushNotifications registers an Expo push token), apps/mobile/app.json:52 (expo-notifications plugin), supabase/functions/notification-dispatch/index.ts and notification-register-device/index.ts. (d): docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch)",
+          "proposedFix": {
+            "vi": "Same fix as Arc-A9-08 for the push sentence and the «(đề xuất)» line; keep «Bạn chưa tải về hoặc xóa được ở bản này».",
+            "en": "Same fix as Arc-A9-08 for the push sentence and the «(proposed)» line; keep «You cannot download or delete yet in this version»."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Arc-A10-10",
+      "frame": "A10 · Tối · Bản ra mắt đầu",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "e4d387c09e601770ac25a7c404fb516548a679843b97c0418ab101d9e330f124",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en «the time is counted again from today» is a calque; en link «Who can read what you share» shifts the meaning of «chuyện bạn kể».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": "«the conversation stays, and the time limit starts again from today.»; «Who can read what you tell Nilaza»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "The label «Giữ thêm 90 ngày» and «thời gian tính lại từ hôm nay» imply a 90-day deletion clock that is only a proposal and does not run in this first release, while the same screen says nothing is deleted. The rest («Chưa có gì bị xóa… Bạn chưa xóa được ở bản này») is honest.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Nút «Giữ cuộc trò chuyện này» và mô tả «cuộc trò chuyện ở lại.» (bỏ số 90 và «tính lại từ hôm nay» cho tới khi Owner quyết)",
+            "en": "Button «Keep this conversation» and description «the conversation stays.» (drop the 90 and the «counted again from today» until the Owner decides)"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "«Cuộc trò chuyện này đã lâu chưa có tin mới, nên được cất vào mục «Đã lưu trữ»» and the «Giữ thêm 90 ngày» button describe an archive and keep function that does not exist: nothing in the repo sets status archived or resets a clock. «Nilaza sẽ báo trước khi bắt đầu xóa» is an unconfirmed promise.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. FALSE for first release (b): none found: chat_sessions.status allows 'archived' (supabase/migrations/202606120001_mvp_schema.sql:154) but no function, cron or app code sets it (no archive/keep UI in apps/mobile/App.tsx; 'archived' hits in supabase/functions are unrelated config tables). TRUE: nothing is auto-deleted today. (c) the promise «sẽ báo trước» has no Owner record; device-level «Xóa chat» exists (apps/mobile/App.tsx:6701), so «Bạn chưa xóa được ở bản này» is true only for server copies.",
+          "proposedFix": {
+            "vi": "If archive/keep is not built in the first release, show no card at all. If it is: «Cuộc trò chuyện này đã lâu chưa có tin mới nên nằm trong mục Đã lưu trữ. Chưa có gì bị xóa. Bạn chưa xóa được bản trên máy chủ ở bản này.» (drop the «báo trước» promise until the Owner confirms it).",
+            "en": "If archive/keep is not built in the first release, show no card at all. If it is: «This conversation has had no new messages for a while, so it sits in Archived. Nothing has been deleted. You cannot delete the server copy yet in this version.» (drop the «we will tell you first» promise until the Owner confirms it)."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M1-11",
+      "frame": "M1 · Tối · Trung tâm",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "bb56107941747d31198e0257b7f7ded423313391b3c007cda26a54c25d3b0fa9",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi «Vài dòng AI tóm tắt về bạn» is clipped (needs «do»); en row «Who can read what you share» shifts «chuyện bạn kể»; chip «Chờ xác nhận» does not say who confirms (acceptable as the Owner's agreed term, keep it identical everywhere).",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Vài dòng do AI tóm tắt về bạn · sắp có trong Premium»",
+            "en": "«Who can read what you tell Nilaza»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Subtitle «… ai đọc được, và cách bạn xóa» promises answers and deletion that do not exist in the first release (privacy facts unconfirmed, server cannot delete). The row «sắp có trong Premium» puts a plan pitch inside a privacy hub.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Subtitle «Nơi xem Nilaza lưu gì về bạn. Một số mục đang chờ xác nhận.» Row Sổ: «Vài dòng AI tóm tắt về bạn · sắp có» (bỏ «trong Premium»).",
+            "en": "Subtitle «Where you can see what Nilaza stores about you. Some items are awaiting confirmation.» Notebook row: «A few lines the AI summarizes about you · coming soon» (drop «in Premium»)."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "The row «Cuộc trò chuyện đã lưu trữ · 2 cuộc · xem và giữ thêm» points to an archive that does not exist in the first release, and the subtitle «…và cách bạn xóa» implies a deletion path the server does not have; only the device-level row «Xuất hoặc xóa dữ liệu trên máy» is real. «Chờ xác nhận» on the privacy row is honest.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. TRUE: apps/mobile/src/features/profile/ProfileHome.tsx:164 (the one existing row); apps/mobile/App.tsx:9960-9990 and :6713-6722 (export local JSON, delete device data; synced data is not deleted). FALSE (b): none found: chat_sessions.status allows 'archived' (supabase/migrations/202606120001_mvp_schema.sql:154) but no function, cron or app code sets it (no archive/keep UI in apps/mobile/App.tsx; 'archived' hits in supabase/functions are unrelated config tables); no Sổ ghi nhớ screen.",
+          "proposedFix": {
+            "vi": "Subtitle: «Những gì Nilaza lưu về bạn và ai đọc được.» Remove the archive row until archive exists; keep the notebook row only as «Sắp có», without the word Premium while the tier mode is all_premium.",
+            "en": "Subtitle: «What Nilaza stores about you and who can read it.» Remove the archive row until archive exists; keep the notebook row only as «Coming soon», without the word Premium while the tier mode is all_premium."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M2-12",
+      "frame": "M2 · Tối · Có mục",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "e2deecc3214301e46a2a61d92f677d40d272074009ed6ef78581737ad1ad20ba",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Khung thiết kế, chưa phải câu đưa lên app» is internal jargon visible on screen; «Người dẫn không dùng và không ghi thêm» sits under the toggle while it is «Bật» and reads as false; «mục» vs «dòng» for the same thing; «app» vs «ứng dụng»; line «Sổ hết hạn sau 90 ngày…» repeated twice.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Replace the jargon with «Chỗ lưu và thời hạn giữ còn đang chờ xác nhận.»; «Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.»; «Các dòng (4)»; «ứng dụng»; keep only one 90-day line.",
+            "en": "«Where it is stored and how long it is kept are still awaiting confirmation.»; «When off: Guides will not use it and will not add to it…»; «Lines (4)»; «You are getting into running on weekends and want to keep that habit.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Khung thiết kế, chưa phải câu đưa lên app: chỗ lưu và thời hạn còn chờ xác nhận.» is a board annotation. The body states storage place and «hết hạn sau 90 ngày không dùng app» as fact although both are unconfirmed, and «nằm trên máy chủ của Nilaza» can read as only Nilaza sees it while an AI provider answers.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Bỏ dòng «Khung thiết kế…». Thay hai câu về nơi lưu và 90 ngày bằng nội dung Owner đã xác nhận; trong lúc chờ: «Nơi lưu Sổ, thời hạn giữ và ai đọc được sẽ được ghi rõ ở «Ai đọc được chuyện bạn kể».»",
+            "en": "Remove the «Design frame…» line. Replace the storage and 90-day sentences with Owner-confirmed text; meanwhile: «Where the notebook is stored, how long it is kept and who can read it are stated in «Who can read what you share».»"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Sổ nằm trên máy chủ của Nilaza, cùng chỗ với cuộc trò chuyện», «khi cuộc trò chuyện đó bị xóa, các dòng từ cuộc đó bị xóa cùng» and «hết hạn sau 90 ngày không dùng app» are stated as fact but are unbuilt or unconfirmed (the frame's own line says storage and time limit await confirmation); «Khung thiết kế, chưa phải câu đưa lên app» is a designer note.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121); Owner decision 8 sets a separate notebook clock but the number is a proposal (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch)); chat messages live in Supabase chat_sessions/chat_messages (apps/mobile/src/backendClient.ts:1585,1608)",
+          "proposedFix": {
+            "vi": "Sổ ghi nhớ là vài dòng tóm tắt do AI viết sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào. (Chỉ thêm câu về nơi lưu, thời hạn 90 ngày và việc xóa theo cuộc trò chuyện sau khi Owner xác nhận và máy chủ làm đúng; bỏ dòng «Khung thiết kế, chưa phải câu đưa lên app».)",
+            "en": "The Memory notebook is a few summary lines written by the AI after your conversations, so that next time the Guide remembers who you are. Each line states which conversation it came from. You can view, edit or delete each line at any time. (Add the sentences about where it is stored, the 90-day limit and deletion with the conversation only after the Owner confirms them and the server does it; drop the line «Design frame, not yet text for the app».)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M3-13",
+      "frame": "M3 · Tối · Sửa",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "ab73f4dca62ef13af806722d8ef441be4092b6900d9e280d0f1c91a37d2a90a2",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi and en agree; labels are short and consistent with «Sổ ghi nhớ» / «Memory notebook».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Plain, honest edit sheet; «Bạn sửa thế nào, Người dẫn dùng đúng như vậy» is clear and non-pressuring.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Bạn sửa thế nào, Người dẫn dùng đúng như vậy» promises exact model behaviour that nobody can guarantee (the model may paraphrase); the feature does not exist yet.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. (c): no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121).",
+          "proposedFix": {
+            "vi": "Người dẫn sẽ dùng dòng bạn đã sửa trong các lần trò chuyện sau.",
+            "en": "The Guide will use the line you edited in later conversations."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M4-14",
+      "frame": "M4 · Tối · Xóa một dòng",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "b562b2df93f8f72fb040a78c5732e96af1646543363b559dcd2f8bd97dd74e69",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi and en carry the same strength; button labels «Thôi, giữ lại» / «Xóa dòng này» are short and calm.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Equal-weight «Thôi, giữ lại» / «Xóa dòng này», clear consequence, no fear or shaming, no purchase.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "Consequence text is accurate if the delete is a real hard delete inside the notebook; «Cuộc trò chuyện của bạn không bị ảnh hưởng» matches the design. Ship only when the server delete exists.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. Future frame, depends on a server delete that does not exist yet (no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121)). Backup retention is an Owner fact to confirm.",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Mem-M5-15",
+      "frame": "M5 · Tối · Xóa tất cả",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "b4b8093595a719c160a30ec188d763db70376552b030d1749a5cd152b7ffaa02",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Last string «…TalkBack khó giữ nút nên bản vẽ chọn cách gõ chữ» is a designer note; en says type DELETE but then says «xoa/Xóa/XÓA» work, which does not match the en prompt.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Gõ «xoa», «Xóa» hay «XÓA» đều được.» (remove the rest)",
+            "en": "««delete», «Delete» or «DELETE» all work.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "The last string «… TalkBack khó giữ nút nên bản vẽ chọn cách gõ chữ.» is a designer rationale and must not ship; the body also repeats the unconfirmed storage sentence from M2. Typing XÓA and the calm tone are acceptable.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Giữ «Gõ «xoa», «Xóa» hay «XÓA» đều được.»; bỏ phần «Cách khác… TalkBack…». Thay câu nơi lưu như ở M2.",
+            "en": "Keep «Typing «xoa», «Xóa» or «XÓA» all work.»; remove the «Alternative… TalkBack…» part. Replace the storage sentence as in M2."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "The last string «Cách khác: giữ nút «Xóa tất cả» hai giây; TalkBack khó giữ nút nên bản vẽ chọn cách gõ chữ» is a designer note, not user copy; the intro carries the unconfirmed storage and cascade claims.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121); Owner decision 8 sets a separate notebook clock but the number is a proposal (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch)); chat messages live in Supabase chat_sessions/chat_messages (apps/mobile/src/backendClient.ts:1585,1608)",
+          "proposedFix": {
+            "vi": "Delete the last string; keep only «Gõ «xoa», «Xóa» hay «XÓA» đều được.» Apply the intro fix of Mem-M2-12.",
+            "en": "Delete the last string; keep only «Typing «xoa», «Xóa» or «XÓA» all work.» Apply the intro fix of Mem-M2-12."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M9-16",
+      "frame": "M9 · Tối · Sau khi xóa",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "f899497313b089601bef7e51671e7531149a057e3ae956c3ad4211b2aa599cac",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Carries the visible jargon «Khung thiết kế, chưa phải câu đưa lên app», the misleading «Người dẫn không dùng…» under an «Bật» toggle, «mục» vs «dòng», and «app».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Same replacements as the notebook screen (jargon -> «Chỗ lưu và thời hạn giữ còn đang chờ xác nhận.»; «Khi tắt: …»; «Các dòng (3)»; «ứng dụng»)",
+            "en": "Same replacements; «Lines (3)»; «When off: Guides will not use it…»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Contains the board banner «Khung thiết kế, chưa phải câu đưa lên app» and the unconfirmed storage and 90-day statements (same as M2). The toast «Đã xóa một dòng. Không hoàn tác được.» is fine.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Bỏ banner; thay câu nơi lưu và 90 ngày như ở M2.",
+            "en": "Remove the banner; replace the storage and 90-day sentences as in M2."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Sổ nằm trên máy chủ của Nilaza, cùng chỗ với cuộc trò chuyện», «khi cuộc trò chuyện đó bị xóa, các dòng từ cuộc đó bị xóa cùng» and «hết hạn sau 90 ngày không dùng app» are stated as fact but are unbuilt or unconfirmed (the frame's own line says storage and time limit await confirmation); «Khung thiết kế, chưa phải câu đưa lên app» is a designer note. The toast «Đã xóa một dòng. Không hoàn tác được.» is fine.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121); Owner decision 8 sets a separate notebook clock but the number is a proposal (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch)); chat messages live in Supabase chat_sessions/chat_messages (apps/mobile/src/backendClient.ts:1585,1608)",
+          "proposedFix": {
+            "vi": "Sổ ghi nhớ là vài dòng tóm tắt do AI viết sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào. (Chỉ thêm câu về nơi lưu, thời hạn 90 ngày và việc xóa theo cuộc trò chuyện sau khi Owner xác nhận và máy chủ làm đúng; bỏ dòng «Khung thiết kế, chưa phải câu đưa lên app».)",
+            "en": "The Memory notebook is a few summary lines written by the AI after your conversations, so that next time the Guide remembers who you are. Each line states which conversation it came from. You can view, edit or delete each line at any time. (Add the sentences about where it is stored, the 90-day limit and deletion with the conversation only after the Owner confirms them and the server does it; drop the line «Design frame, not yet text for the app».)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M6-17",
+      "frame": "M6 · Tối · Trống",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "f93f74583927dd148d0c52eecc2612bd8d355cb20a810dd950d09d87760279e0",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Same visible jargon «Khung thiết kế…», toggle sentence reads false while «Bật», and empty-state title «Chưa có mục nào» uses «mục» where the rest says «dòng».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Chưa có dòng nào»; jargon and toggle sentence as in the notebook screen; «ứng dụng»",
+            "en": "«No lines yet»; same replacements"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Same board banner and unconfirmed storage and 90-day statements as M2. The empty state «Sau vài cuộc trò chuyện, AI sẽ tự thêm…» is fine only if the switch is the user's own choice, not on by default.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Bỏ banner; thay câu nơi lưu và 90 ngày như ở M2.",
+            "en": "Remove the banner; replace the storage and 90-day sentences as in M2."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Sổ nằm trên máy chủ của Nilaza, cùng chỗ với cuộc trò chuyện», «khi cuộc trò chuyện đó bị xóa, các dòng từ cuộc đó bị xóa cùng» and «hết hạn sau 90 ngày không dùng app» are stated as fact but are unbuilt or unconfirmed (the frame's own line says storage and time limit await confirmation); «Khung thiết kế, chưa phải câu đưa lên app» is a designer note. «Bạn luôn xem và xóa được» is true only when server edit/delete exists.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121); Owner decision 8 sets a separate notebook clock but the number is a proposal (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch)); chat messages live in Supabase chat_sessions/chat_messages (apps/mobile/src/backendClient.ts:1585,1608)",
+          "proposedFix": {
+            "vi": "Sổ ghi nhớ là vài dòng tóm tắt do AI viết sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào. (Chỉ thêm câu về nơi lưu, thời hạn 90 ngày và việc xóa theo cuộc trò chuyện sau khi Owner xác nhận và máy chủ làm đúng; bỏ dòng «Khung thiết kế, chưa phải câu đưa lên app».)",
+            "en": "The Memory notebook is a few summary lines written by the AI after your conversations, so that next time the Guide remembers who you are. Each line states which conversation it came from. You can view, edit or delete each line at any time. (Add the sentences about where it is stored, the 90-day limit and deletion with the conversation only after the Owner confirms them and the server does it; drop the line «Design frame, not yet text for the app».)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M7-18",
+      "frame": "M7 · Tối · Đã tắt",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "5bdad762f37012c56a48ddbe718ebae8b3183a1360ce1eaa802153e530752f53",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Visible jargon «Khung thiết kế, chưa phải câu đưa lên app»; «giữ tới» -> «giữ đến»; «app»; «mục» vs «dòng».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Drop the jargon line; «Các dòng đã có sẽ được giữ đến khi bạn xóa hoặc hết 90 ngày không dùng ứng dụng.»; «Các dòng (2)»",
+            "en": "«Existing lines are kept until you delete them or 90 days pass without using the app.»; «Lines (2)»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Board banner «Khung thiết kế, chưa phải câu đưa lên app» and «Mục đã có sẽ giữ tới khi bạn xóa hoặc hết 90 ngày không dùng app» state an unconfirmed retention rule. The off-state sentence itself is honest.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Bỏ banner; «Mục đã có sẽ được giữ tới khi bạn xóa chúng. Thời hạn giữ được ghi rõ ở «Ai đọc được chuyện bạn kể».»",
+            "en": "Remove the banner; «Existing entries are kept until you delete them. How long they are kept is stated in «Who can read what you share».»"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Sổ nằm trên máy chủ của Nilaza, cùng chỗ với cuộc trò chuyện», «khi cuộc trò chuyện đó bị xóa, các dòng từ cuộc đó bị xóa cùng» and «hết hạn sau 90 ngày không dùng app» are stated as fact but are unbuilt or unconfirmed (the frame's own line says storage and time limit await confirmation); «Khung thiết kế, chưa phải câu đưa lên app» is a designer note. «Mục đã có sẽ giữ tới khi bạn xóa hoặc hết 90 ngày» repeats the 90-day proposal as fact.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121); Owner decision 8 sets a separate notebook clock but the number is a proposal (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch)); chat messages live in Supabase chat_sessions/chat_messages (apps/mobile/src/backendClient.ts:1585,1608)",
+          "proposedFix": {
+            "vi": "Sổ ghi nhớ là vài dòng tóm tắt do AI viết sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào. (Chỉ thêm câu về nơi lưu, thời hạn 90 ngày và việc xóa theo cuộc trò chuyện sau khi Owner xác nhận và máy chủ làm đúng; bỏ dòng «Khung thiết kế, chưa phải câu đưa lên app».)",
+            "en": "The Memory notebook is a few summary lines written by the AI after your conversations, so that next time the Guide remembers who you are. Each line states which conversation it came from. You can view, edit or delete each line at any time. (Add the sentences about where it is stored, the 90-day limit and deletion with the conversation only after the Owner confirms them and the server does it; drop the line «Design frame, not yet text for the app».)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M8-19",
+      "frame": "M8 · Tối · Free",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "f6e5bdd35f9cb083bd3e17c0dc2c605b2661ec7fd34eea3f451f4d7b510078ed",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«chúng tôi sẽ ghi rõ» breaks the Nilaza voice used elsewhere; «Sắp có, đang làm» / «Coming soon, in progress» is contradictory and colloquial; «vẫn dùng như cũ» implies a previous state.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Nilaza sẽ ghi rõ trước khi mở.»; chip «Đang được xây dựng»; «mọi thứ trong gói Free vẫn dùng bình thường.»",
+            "en": "«Nilaza will state it clearly before it opens.»; chip «In the works»; «everything in the Free plan works as normal.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Khi Sổ mở, vài dòng tóm tắt do AI viết nằm trên máy chủ của Nilaza.» asserts a storage fact in the first release while M2 itself marks it as awaiting confirmation. The honest deferral «chúng tôi sẽ ghi rõ trước khi mở» is good.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Khi Sổ mở, chúng tôi sẽ ghi rõ các dòng tóm tắt do AI viết được lưu ở đâu, ai đọc được, và cách xem, xóa từng dòng.»",
+            "en": "«When the notebook opens, we will state clearly where the summary lines written by the AI are stored, who can read them, and how to view and delete each line.»"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "«Premium đang được xây. Hiện bạn dùng gói Free; mọi thứ trong gói Free vẫn dùng như cũ» is false while the shared policy is all_premium (every signed-in account is Premium); «Khi Sổ mở, … nằm trên máy chủ của Nilaza» states a storage fact that M1 itself says awaits confirmation; «Sắp có, đang làm» claims work in progress with no trace in the repo.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. FALSE (b): packages/agent-config/account-tier-policy.json:4 (mode all_premium), :6 (premiumOnSale false); apps/mobile/src/features/owner/accountTierPolicy.ts:42 (all_premium returns premium for every signed-in account); docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:10 (Owner keeps all_premium until payment is done). (c) storage unconfirmed (docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md:30); no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121).",
+          "proposedFix": {
+            "vi": "Sổ ghi nhớ sẽ giúp Người dẫn nhớ bạn qua các lần trò chuyện. Hiện chưa mở cho ai; mô tả có thể đổi. Cách xem và xóa từng dòng, nơi lưu và thời hạn giữ: chúng tôi sẽ ghi rõ trước khi mở. Dùng nhãn «Sắp có» và bỏ «Hiện bạn dùng gói Free …» cho tới khi Owner chốt chế độ gói của bản ra mắt.",
+            "en": "The Memory notebook will help the Guide remember you across conversations. It is not open to anyone yet; the description may change. How to view and delete each line, where it is stored and how long it is kept: we will state it before it opens. Use the label «Coming soon» and drop «For now you use the Free plan …» until the Owner fixes the plan mode for the first release."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M10-20",
+      "frame": "M10 · Tối · Lỗi",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "d6f38b8574ea860e3f20671b228f417e72274da2007d1eeddcc54cf0b05e71f8",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Visible jargon «Khung thiết kế…», toggle sentence reads false while «Bật»; en «Later» for «Để sau» is better as «Not now»; «Dữ liệu của bạn không mất» is a safety assurance for the field reviewer to confirm.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Same replacements as the notebook screen; «ứng dụng»",
+            "en": "Same replacements; button «Not now»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Dữ liệu của bạn không mất.» is a promise nobody can verify at a failed-load moment, and the board banner and unconfirmed storage and 90-day statements repeat from M2.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Chưa tải được Sổ ghi nhớ lúc này. Bạn thử lại sau nhé.» Bỏ banner; thay câu nơi lưu và 90 ngày như ở M2.",
+            "en": "«Could not load the Memory notebook right now. Please try again in a moment.» Remove the banner; replace the storage and 90-day sentences as in M2."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Dữ liệu của bạn không mất» promises data safety on a network error that cannot be guaranteed; the intro carries the same unconfirmed claims as M2.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. (c) no source guarantees it. no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121).",
+          "proposedFix": {
+            "vi": "Chưa tải được Sổ ghi nhớ lúc này. Hãy thử lại. (Intro: dùng bản sửa của Mem-M2-12.)",
+            "en": "Could not load the Memory notebook right now. Please try again. (Intro: use the fix of Mem-M2-12.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M11-21",
+      "frame": "M11 · Tối · Ngoại tuyến",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "9f82576ba8cf2bba169542e4bd27c8399a7a4bf9b8727b4528a01f5bf540f84a",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Nút bị mờ khi ngoại tuyến.» is a designer note; «mở lại màn này» is colloquial; «mục» vs «dòng».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Replace with a user line under the button: «Cần có mạng để xóa.»; «Khi có mạng lại, bạn hãy mở lại màn hình này.»; «Các dòng» / «Chưa tải được các dòng.»",
+            "en": "«A connection is needed to delete.»; «When you are back online, open this screen again.»; «Lines» / «Could not load the lines.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "The last string «Nút bị mờ khi ngoại tuyến.» is a design annotation and must not ship; the body repeats the unconfirmed storage sentence («Sổ nằm trên máy chủ»).",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Bỏ «Nút bị mờ khi ngoại tuyến.»; thay câu nơi lưu như ở M2.",
+            "en": "Remove «The button is dimmed while offline.»; replace the storage sentence as in M2."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "The intro carries the unconfirmed storage and cascade claims; «Nút bị mờ khi ngoại tuyến.» is a designer note. «Cần có mạng … vì Sổ nằm trên máy chủ» is plausible but unconfirmed.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121); Owner decision 8 sets a separate notebook clock but the number is a proposal (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch)); chat messages live in Supabase chat_sessions/chat_messages (apps/mobile/src/backendClient.ts:1585,1608)",
+          "proposedFix": {
+            "vi": "Delete the string «Nút bị mờ khi ngoại tuyến.»; apply the intro fix of Mem-M2-12; keep «Cần có mạng để xem và sửa Sổ ghi nhớ».",
+            "en": "Delete the string «The button is dimmed while offline.»; apply the intro fix of Mem-M2-12; keep «A connection is needed to view and edit the Memory notebook»."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M12-22",
+      "frame": "M12 · Tối · Đang xóa",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "7346d2d0a935cca31848940274562a41ab7c2945c20142ed9bb53be70e107634",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Visible jargon «Khung thiết kế…», toggle sentence reads false while «Bật», «mục» vs «dòng», «app».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Same replacements as the notebook screen; «Các dòng (4)»",
+            "en": "Same replacements; «Lines (4)»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Board banner «Khung thiết kế, chưa phải câu đưa lên app» plus the unconfirmed storage and 90-day statements, same as M2.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Bỏ banner; thay câu nơi lưu và 90 ngày như ở M2.",
+            "en": "Remove the banner; replace the storage and 90-day sentences as in M2."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Sổ nằm trên máy chủ của Nilaza, cùng chỗ với cuộc trò chuyện», «khi cuộc trò chuyện đó bị xóa, các dòng từ cuộc đó bị xóa cùng» and «hết hạn sau 90 ngày không dùng app» are stated as fact but are unbuilt or unconfirmed (the frame's own line says storage and time limit await confirmation); «Khung thiết kế, chưa phải câu đưa lên app» is a designer note.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121); Owner decision 8 sets a separate notebook clock but the number is a proposal (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch)); chat messages live in Supabase chat_sessions/chat_messages (apps/mobile/src/backendClient.ts:1585,1608)",
+          "proposedFix": {
+            "vi": "Sổ ghi nhớ là vài dòng tóm tắt do AI viết sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào. (Chỉ thêm câu về nơi lưu, thời hạn 90 ngày và việc xóa theo cuộc trò chuyện sau khi Owner xác nhận và máy chủ làm đúng; bỏ dòng «Khung thiết kế, chưa phải câu đưa lên app».)",
+            "en": "The Memory notebook is a few summary lines written by the AI after your conversations, so that next time the Guide remembers who you are. Each line states which conversation it came from. You can view, edit or delete each line at any time. (Add the sentences about where it is stored, the 90-day limit and deletion with the conversation only after the Owner confirms them and the server does it; drop the line «Design frame, not yet text for the app».)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M13-23",
+      "frame": "M13 · Tối · Hết 90 ngày",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "31e5002a2d17319b7e20f335f7ebab6aae047a0870f5558a2454cd0b773d3e8a",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi «Vì 90 ngày bạn không dùng app, các mục trong Sổ đã được xóa» is awkward and uses «app» and «mục».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Vì bạn không dùng ứng dụng trong 90 ngày, các dòng trong Sổ đã được xóa. Cuộc trò chuyện của bạn không bị ảnh hưởng.»; «Chưa có dòng nào»",
+            "en": "«Because you did not use the app for 90 days, the lines in the notebook were deleted. Your conversations are not affected.»; «No lines yet»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "UNSURE",
+          "note": "«Vì 90 ngày bạn không dùng app, các mục trong Sổ đã được xóa» asserts a retention rule that is unconfirmed and silently deletes user data without prior notice; wording is calm and honest otherwise. Needs an Owner decision on the 90 days and on a warning before expiry.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Vì 90 ngày bạn không dùng app, các mục trong Sổ đã được xóa» states the proposed 90-day rule as fact and an expiry job that does not exist; the Owner approved a separate notebook clock in principle, not the number.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. (d) docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:14 (row 8: 30/90 days and reminder marks still proposals); :7 (real delete needs four locks, OFF at launch); no expiry job in repo.",
+          "proposedFix": {
+            "vi": "Sổ ghi nhớ đã được xóa vì lâu bạn chưa dùng app. Cuộc trò chuyện của bạn không bị ảnh hưởng. (Con số ngày lấy từ giá trị Owner chốt.)",
+            "en": "The Memory notebook was deleted because you have not used the app for a long time. Your conversations are not affected. (The number of days comes from the value the Owner fixes.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Mem-M14-24",
+      "frame": "M14 · Tối · Bản ra mắt đầu",
+      "story": "Khi Sổ ghi nhớ mở nhưng máy chủ chưa xóa được",
+      "contentSha256": "29f3f6527583136718a5d033d42627b73ba87418ceea6b050aa2def4640905c4",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Last string «Khi máy chủ chưa xóa được, các nút Sửa, Xóa… được ẩn, không hiện nút bấm không làm gì» is a designer note; visible jargon «Khung thiết kế…»; «chúng tôi sẽ ghi rõ» breaks voice.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Drop the designer note; «Sửa và xóa từng dòng: sắp có, Nilaza sẽ ghi rõ trước khi mở.»; «Thời hạn giữ dòng: Nilaza sẽ ghi rõ trước khi mở.»",
+            "en": "Drop the designer note; «Editing and deleting each line: coming soon, Nilaza will state it clearly before it opens.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Board banner «Khung thiết kế, chưa phải câu đưa lên app» and the last string «Khi máy chủ chưa xóa được, các nút… được ẩn…» are designer notes that must not ship. Opening a notebook of AI-written lines about the user with no way to edit or delete them is a privacy risk; at minimum keep the switch off by default.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Bỏ banner và câu ghi chú cuối; giữ «Sửa và xóa từng dòng: sắp có, chúng tôi sẽ ghi rõ trước khi mở.»",
+            "en": "Remove the banner and the final note; keep «Editing and deleting each line: coming soon, we will state it clearly before it opens.»"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "Honest about «chưa sửa hay xóa từng dòng được», but the last string «Khi máy chủ chưa xóa được, các nút Sửa, Xóa… được ẩn…» and «Khung thiết kế…» are designer notes, and Owner decision 2 says the notebook must not open before users can view, edit and delete each line, so this view-only story may not be allowed.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:8 (notebook only with user screens to view/edit/delete each line and a plain sentence on who can read content); no memory-notebook table, function or screen exists (only a one-off chat handoff summary at supabase/functions/ai-persona-chat/index.ts:47,121).",
+          "proposedFix": {
+            "vi": "Remove the designer-note strings; do not ship this frame unless the Owner explicitly allows a view-only notebook. If allowed: «Ở bản này bạn xem được các dòng, chưa sửa hay xóa từng dòng được; muốn xóa sớm, hãy liên hệ hỗ trợ.» (support address only after the Owner confirms it is public).",
+            "en": "Remove the designer-note strings; do not ship this frame unless the Owner explicitly allows a view-only notebook. If allowed: «In this version you can view the lines but cannot edit or delete them yet; to delete early, contact support.» (support address only after the Owner confirms it is public)."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Pla-P1b-25",
+      "frame": "P1b · Tối · Bản đầu",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "64705ae19868f42a8b9a9ed7a3d103f49c035e5068b86141f9c2a71a8ab2bfc6",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Đọc kết hợp số liệu» (numbers/data) misnames numerology and «Bộ nhớ qua các phiên» uses «phiên» jargon and drops the term «Sổ ghi nhớ»; «Premium sẽ có chỉ là mô tả…» is ungrammatical; «Chưa có thanh toán nào» is unclear; «áp cho tài khoản, không áp cho khách» is ambiguous.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Đọc kết hợp con số»; «Sổ ghi nhớ giữa các cuộc trò chuyện»; «Premium đang được xây dựng»; «Bạn chưa bị tính phí.»; «Hạn mức tính theo từng tài khoản.»; footnote «Phần «Premium sẽ có» chỉ mô tả những gì đang được xây dựng, chưa dùng được hôm nay.»; «1 lần đọc bằng AI mỗi ngày»; chip «Đang được xây dựng»",
+            "en": "«Reading with your numbers»; «Memory notebook across conversations»; «You have not been charged.»; «Limits are counted per account.»; footnote «The «Premium will include» section only describes what is being built; you cannot use it today.»; chip «In the works»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Honest: states Premium is being built, not on sale, no price, no payment; no countdown, no discount, no shaming. Limits are labeled as changeable with advance notice.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "«Premium đang được xây. Hiện bạn dùng gói Free.» (and «Gói Free của bạn», «Gói Free gồm…») is false under the current policy: every signed-in account is Premium and Premium-gated features (numerology message and report, Astrology AI) are open to all; the three «Sắp có, đang làm» items have no code, and «Đọc kết hợp số liệu» exists only in design docs.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. FALSE (b): packages/agent-config/account-tier-policy.json:4 (mode all_premium), :6 (premiumOnSale false); apps/mobile/src/features/owner/accountTierPolicy.ts:42 (all_premium returns premium for every signed-in account); docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:10 (Owner keeps all_premium until payment is done); supabase/functions/ai-numerology-message/handler.ts:9 and ai-numerology-report/handler.ts:8 (Premium gate satisfied by the shared tier switch). TRUE: Tarot AI 1/day + 2 failed attempts and chat 5/day (account-tier-policy.json:21-27), premiumOnSale false (:6). (c) «đang làm»: no code for combined reading or memory.",
+          "proposedFix": {
+            "vi": "Bạn đang dùng Premium miễn phí trong giai đoạn thử nghiệm kín. Premium chưa mở bán, chưa có giá, chưa có thanh toán nào. (Dùng khung Pla-P1 đã sửa; hoặc đổi chế độ gói về «free» và xử lý các bản đọc Premium đang có: quyết định của Owner.)",
+            "en": "You are using Premium at no charge during the closed test. Premium is not on sale yet, has no price, and no payment has been made. (Use the corrected Pla-P1 frame; or switch the plan mode to «free» and handle the Premium readings that exist today: an Owner decision.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Pla-P1-26",
+      "frame": "P1 · Tối · Thử nghiệm kín",
+      "story": "Khi có tính năng Premium thật",
+      "contentSha256": "f8964fea3136de7605475b51886a337815f3e2ef6bd1cd0d51abea5473919c5c",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Thử nghiệm kín» (closed test) contradicts «mọi người dùng được»; the sentence «Hạn mức Free… vẫn áp dụng hay được nới: chúng tôi sẽ ghi rõ trước khi mở» is an unresolved placeholder; same terms «số liệu», «phiên», «áp cho», «Chưa có thanh toán nào».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Label «Giai đoạn thử nghiệm»; decide the limit sentence before shipping (or remove it); «Đọc kết hợp con số»; «Sổ ghi nhớ giữa các cuộc trò chuyện»; «Hạn mức tính theo từng tài khoản.»; «Bạn chưa bị tính phí.»",
+            "en": "«Testing period: everyone can use Premium»; same term fixes"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Hạn mức Free… vẫn áp dụng hay được nới: chúng tôi sẽ ghi rõ trước khi mở.» is an unresolved placeholder that would show users a non-answer; «Premium chưa mở bán» next to a free all-user Premium also needs a clear reason. Future frame, ship only with real Premium.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Thay bằng câu đã quyết, ví dụ «Trong thời gian này, hạn mức Free được nới như sau: …» hoặc «vẫn như cũ».",
+            "en": "Replace with the decided sentence, for example «During this period the Free limits are loosened as follows: …» or «stay as they are»."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "Closest to the repo today («mọi người dùng được Premium», no money) but «mọi người dùng ứng dụng» is wrong for guests (Premium needs sign-in), «Bộ nhớ qua các phiên … Dùng được» and «Đọc kết hợp số liệu … Dùng được» are not built, and «Hạn mức Free … vẫn áp dụng hay được nới: chúng tôi sẽ ghi rõ» is already knowable: limits are identical for all tiers.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. TRUE: account-tier-policy.json:4,6 and accountTierPolicy.ts:38-42 (signed-in only; guests are free); limits do not depend on tier (account-tier-policy.json:21-27; supabase/functions/ai-persona-chat/index.ts:197). FALSE as a «Dùng được» label today: memory and combined reading have no code; «Đọc sâu» exists only for Astrology (apps/mobile/src/features/astrology/AiDeepRead.tsx). (c) promise to notify in inbox: no code.",
+          "proposedFix": {
+            "vi": "Trong giai đoạn này, mọi tài khoản đã đăng nhập đều được mở Premium. Không thu tiền, không cần thẻ. Hạn mức hằng ngày như nhau ở mọi gói. Mỗi tính năng Premium chỉ ghi «Dùng được» khi nó thật sự chạy; còn lại ghi «Sắp có».",
+            "en": "During this period, every signed-in account has Premium unlocked. No money is charged, no card is needed. Daily limits are the same on every plan. Mark a Premium feature «Available» only when it really runs; otherwise «Coming soon»."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Pla-P2-27",
+      "frame": "P2 · Tối · Dùng thử 24 giờ",
+      "story": "Khi có tính năng Premium thật",
+      "contentSha256": "32b1f1f38246a53053a71c7173d6bfe0a42b497ea2bb743c9010576bd5626815",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Đọc kết hợp số liệu» and «Bộ nhớ qua các phiên» wording as in the other plan frames; «Hạn mức này áp cho tài khoản, không áp cho khách» ambiguous; «Chưa có thanh toán nào» unclear.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Đọc kết hợp con số»; «Sổ ghi nhớ giữa các cuộc trò chuyện»; «Hạn mức tính theo từng tài khoản.»; «Bạn chưa bị tính phí.»",
+            "en": "«Reading with your numbers»; «Memory notebook across conversations»; «Limits are counted per account.»; «You have not been charged.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«các dòng trong Sổ ghi nhớ của bạn được giữ; Người dẫn chỉ dùng chúng khi có Premium» promises retention that conflicts with the 90-day expiry and does not say the user can still view or delete them while on Free.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Khi hết giờ: các dòng trong Sổ ghi nhớ vẫn còn, bạn xem và xóa được; Người dẫn chỉ dùng chúng khi có Premium.» (chỉ khi đúng thật, kèm thời hạn giữ)",
+            "en": "«When time is up: the lines in your Memory notebook remain, you can view and delete them; Guides only use them when you have Premium.» (only if true, with the retention period)"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "The 24-hour trial mode exists in code, but «Nilaza sẽ nhắc bạn một lần» has no implementation, «các dòng trong Sổ ghi nhớ được giữ; Người dẫn chỉ dùng chúng khi có Premium» is not an Owner decision, and «Các lần đọc Premium đã tạo vẫn nằm trong Nhật ký» is not true as built (numerology message text is not stored).",
+          "evidence": "rights: nilaza-original copy, no third-party quote. TRUE: apps/mobile/src/features/owner/accountTierPolicy.ts:7,43-48 (new_account_trial, 24 h), account-tier-policy.json:5. FALSE/UNVERIFIED: supabase/functions/ai-numerology-message/handler.ts:13 (no message text stored); apps/mobile/src/features/numerology/NumerologyScreen.tsx:32 (Journal is only opened with a prompt). docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:13 (decision 7 only says existing accounts keep rights to the end of the current period).",
+          "proposedFix": {
+            "vi": "Hết giờ, bạn tự về gói Free, không cần làm gì. Nilaza không tự thu tiền. (Bỏ hai câu về Sổ ghi nhớ và Nhật ký cho tới khi Owner quyết và máy chủ làm đúng; câu nhắc một lần chỉ ghi khi đã có.)",
+            "en": "When time is up, you return to the Free plan by yourself, with nothing to do. Nilaza does not charge you automatically. (Drop the two sentences about the Memory notebook and the Journal until the Owner decides and the server does it; mention the one-time reminder only once it exists.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Pla-P3-28",
+      "frame": "P3 · Tối · Nhắc một lần",
+      "story": "Khi có tính năng Premium thật",
+      "contentSha256": "a4df845dd72445c5edd52620b058cf6122961d2c058409d2c45c0f7c014ab188",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi and en agree in meaning and calm tone; buttons «Đã hiểu» / «Xem gói của bạn» are short enough for 390px.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Các dòng trong Sổ ghi nhớ được giữ» is the same unconfirmed retention promise and omits user control. Tone, «Không có gì phải hủy» and single reminder are fine.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Các dòng trong Sổ ghi nhớ vẫn còn, bạn xem và xóa được; Người dẫn chỉ dùng chúng khi có Premium.» (khi đúng thật)",
+            "en": "«The lines in the Memory notebook remain, you can view and delete them; Guides only use them when you have Premium.» (when true)"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "Same unconfirmed promises as P2 («Các dòng trong Sổ ghi nhớ được giữ; Người dẫn chỉ dùng chúng khi có Premium», «Các lần đọc Premium đã tạo vẫn nằm trong Nhật ký»); the reminder has no sender in the repo. «Nilaza không tự thu tiền. Không có gì phải hủy.» is true while nothing is sold.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. TRUE: account-tier-policy.json:6 (premiumOnSale false). UNVERIFIED: see Pla-P2-27; no trial-end inbox notification code found.",
+          "proposedFix": {
+            "vi": "Bản dùng thử Premium sẽ kết thúc lúc … Đây là lần nhắc duy nhất. Nilaza không tự thu tiền. Không có gì phải hủy. Sau đó bạn ở gói Free. (Bỏ hai câu về Sổ ghi nhớ và Nhật ký như ở Pla-P2-27.)",
+            "en": "Your Premium trial will end at … This is the only reminder. Nilaza does not charge you automatically. There is nothing to cancel. After that you are on the Free plan. (Drop the two sentences about the Memory notebook and the Journal as in Pla-P2-27.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Pla-P4-29",
+      "frame": "P4 · Tối · Sau dùng thử",
+      "story": "Khi có tính năng Premium thật",
+      "contentSha256": "07e16c86d6c26038879fc74247d984294218b8727afc93f8cb4cd9ab5cd7c652",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Same plan-term issues: «số liệu», «phiên», «áp cho tài khoản, không áp cho khách», «Chưa có thanh toán nào».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Đọc kết hợp con số»; «Sổ ghi nhớ giữa các cuộc trò chuyện»; «Hạn mức tính theo từng tài khoản.»; «Bạn chưa bị tính phí.»",
+            "en": "«Reading with your numbers»; «Memory notebook across conversations»; «Limits are counted per account.»; «You have not been charged.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«các dòng trong Sổ ghi nhớ của bạn được giữ» is the same unconfirmed retention promise without view or delete control. Otherwise calm, no purchase button, no loss language.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Về những gì bạn đã có: các dòng trong Sổ ghi nhớ vẫn còn, bạn xem và xóa được; Người dẫn chỉ dùng chúng khi có Premium. …» (khi đúng thật)",
+            "en": "«About what you already have: the lines in your Memory notebook remain, you can view and delete them; Guides only use them when you have Premium. …» (when true)"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "Same unconfirmed claims about the Memory notebook and Journal after the trial, and «Có trong Premium» for memory and combined reading refers to features not built.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. UNVERIFIED: see Pla-P2-27; memory and combined reading have no code.",
+          "proposedFix": {
+            "vi": "Bản dùng thử Premium đã kết thúc. Mọi thứ trong gói Free vẫn dùng như trước. (Bỏ câu «Về những gì bạn đã có…» cho tới khi Owner quyết; chỉ liệt kê tính năng Premium đang có thật.)",
+            "en": "Your Premium trial has ended. Everything in the Free plan works as before. (Drop the sentence «About what you already have…» until the Owner decides; list only Premium features that really exist.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Pla-P5-30",
+      "frame": "P5 · Tối · Free, chưa bán",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "ab5bd9665a9bf0eb02290a88fefbd548ed9d63f5212055dd95f6c699751e93ad",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Same plan-term issues: «số liệu», «phiên», «áp cho», «Sắp có, đang làm» (contradictory chip), «Chưa có thanh toán nào», «chúng tôi sẽ ghi rõ» breaks voice.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Đọc kết hợp con số»; «Sổ ghi nhớ giữa các cuộc trò chuyện»; chip «Đang được xây dựng»; «Nilaza sẽ ghi rõ trước khi mở.»; «Hạn mức tính theo từng tài khoản.»; «Bạn chưa bị tính phí.»",
+            "en": "«Reading with your numbers»; «Memory notebook across conversations»; chip «In the works»; «Nilaza will state it clearly before it opens.»; «Limits are counted per account.»; «You have not been charged.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Calm, honest: Free plan content, Premium labeled coming soon, no price, no payment, no purchase button.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "«Bạn đang ở gói Free» and «Premium sẽ có … Sắp có, đang làm» are false under all_premium (signed-in accounts are Premium), with no evidence the three features are in progress; the limits (Tarot AI 1/day + 2 retries, chat 5/day) are true, but «không áp cho khách» hides that guests cannot use AI chat or AI Tarot at all.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. FALSE (b): packages/agent-config/account-tier-policy.json:4 (mode all_premium), :6 (premiumOnSale false); apps/mobile/src/features/owner/accountTierPolicy.ts:42 (all_premium returns premium for every signed-in account); docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md:10 (Owner keeps all_premium until payment is done). TRUE: account-tier-policy.json:21-27 and ai-persona-chat/index.ts:197. supabase/functions/_shared/ai-request-guard.ts:115-118 rejects signed-out and anonymous callers.",
+          "proposedFix": {
+            "vi": "Bạn đang dùng Premium miễn phí trong giai đoạn thử nghiệm kín. Premium chưa mở bán, chưa có giá, chưa có thanh toán nào. Hạn mức hằng ngày: Tarot AI 1 lần (thêm 2 lần thử lại nếu lỗi), trò chuyện 5 lượt; cần đăng nhập. (Hoặc chỉ giữ khung này khi Owner đổi chế độ gói về «free».)",
+            "en": "You are using Premium at no charge during the closed test. Premium is not on sale yet, has no price, and no payment has been made. Daily limits: Tarot AI 1 reading (plus 2 retries on error), chat 5 turns; sign-in required. (Or keep this frame only when the Owner switches the plan mode to «free».)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Pla-P6-31",
+      "frame": "P6 · Tối · Sự kiện",
+      "story": "Khi có tính năng Premium thật",
+      "contentSha256": "4384477ce4e591afd8394af3e90d409e70bf8c89d16745fff92bd79be7828369",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Same plan-term issues: «số liệu», «phiên», «áp cho», «Chưa có thanh toán nào».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Đọc kết hợp con số»; «Sổ ghi nhớ giữa các cuộc trò chuyện»; «Hạn mức tính theo từng tài khoản.»; «Bạn chưa bị tính phí.»",
+            "en": "«Reading with your numbers»; «Memory notebook across conversations»; «Limits are counted per account.»; «You have not been charged.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Specific end time instead of a countdown, no charge, returns to Free, one reminder; no pressure. Future frame, ship only with real Premium.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "An «event» plan mode does not exist (only all_premium, new_account_trial, free), the 24-hour reminder is a proposal, and «Bộ nhớ qua các phiên … Dùng được» / «Đọc kết hợp số liệu … Dùng được» are not built.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. (c): apps/mobile/src/features/owner/accountTierPolicy.ts:12 lists the three modes; (d) 24 h reminder = proposal in designNotes; labels: see Pla-P1-26.",
+          "proposedFix": {
+            "vi": "Keep only after an event mode exists; write «khoảng 24 giờ trước» only once the Owner fixes it; mark unbuilt features «Sắp có».",
+            "en": "Keep only after an event mode exists; write «about 24 hours before» only once the Owner fixes it; mark unbuilt features «Coming soon»."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Pla-P6-32",
+      "frame": "P6 · Tối · Nhắc sự kiện",
+      "story": "Khi có tính năng Premium thật",
+      "contentSha256": "baa2a7b4b9ff15a26127c87c73d125b84d32df6167cd7f2111e356f327ca053e",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi and en agree; calm, no pressure, term «Sổ ghi nhớ» / «Memory notebook» consistent.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Các dòng trong Sổ ghi nhớ được giữ» repeats the unconfirmed retention promise with no mention of user control.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Các dòng trong Sổ ghi nhớ vẫn còn, bạn xem và xóa được; các lần đọc Premium đã tạo vẫn nằm trong Nhật ký.» (khi đúng thật)",
+            "en": "«The lines in the Memory notebook remain, you can view and delete them; the Premium readings already created stay in your Journal.» (when true)"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "The event mode and its reminder do not exist, and the sentence about the Memory notebook and Premium readings staying in the Journal is unconfirmed and not true as built.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. (c) see Pla-P2-27 and Pla-P6-31.",
+          "proposedFix": {
+            "vi": "Sự kiện mở Premium cho mọi người sẽ kết thúc lúc … Đây là lần nhắc duy nhất. Nilaza không tự thu tiền. Sau đó bạn về gói Free. (Bỏ câu về Sổ ghi nhớ và Nhật ký.)",
+            "en": "The event opening Premium to everyone will end at … This is the only reminder. Nilaza does not charge you automatically. After that you return to the Free plan. (Drop the sentence about the Memory notebook and the Journal.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Pla-P7-33",
+      "frame": "P7 · Tối · Khách",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "e685014bd2f2723f2d0cce5d48c37151e720e8428feb4e0fdf1be2a30df0a064",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "vi «Bạn đang dùng không cần tài khoản» drops the object («ứng dụng») and reads as a fragment; «Gói gắn với tài khoản» is clipped; «giải bằng AI» vs «đọc» used elsewhere.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Bạn đang dùng ứng dụng khi chưa có tài khoản»; «Gói của bạn gắn với tài khoản. Bạn có thể tạo tài khoản khi nào muốn; mọi thứ trên máy này vẫn dùng bình thường.»; «1 lần đọc bằng AI mỗi ngày»",
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "UNSURE",
+          "note": "Other frames say the Free limits «không áp cho khách», yet here a guest is told «Bạn đang dùng… 1 lần… 5 lượt mỗi ngày», which looks contradictory; confirm the real guest limits before shipping. The «Tạo tài khoản» line is a soft, honest nudge.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "«Bạn đang dùng: Trải Tarot: 1 lần giải bằng AI mỗi ngày … Trò chuyện với Người dẫn: 5 lượt mỗi ngày» is false for guests: AI chat and AI Tarot readings reject signed-out and anonymous callers. Only «Lá bài hôm nay» is really available without an account.",
+          "evidence": "rights: nilaza-original copy, no third-party quote. FALSE (b): supabase/functions/_shared/ai-request-guard.ts:115-118 (401 authentication_required unless a verified non-anonymous user); apps/mobile/src/features/owner/accountTierPolicy.ts:38 (signed-out resolves to free).",
+          "proposedFix": {
+            "vi": "Bạn đang dùng Nilaza không cần tài khoản: lá bài hôm nay, mỗi ngày một lá để bắt đầu. Trải Tarot bằng AI và trò chuyện với Người dẫn cần tài khoản. Gói gắn với tài khoản; bạn tạo tài khoản khi nào muốn.",
+            "en": "You are using Nilaza without an account: today's card, one card a day to begin with. AI Tarot readings and chat with a Guide need an account. The plan is tied to an account; you can create one whenever you want."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Pri-V1-34",
+      "frame": "V1 · Tối · Có tài khoản",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "b97b2e3589da41fb98c061b7e90049e7bc550dbeed5a4d2ae835399945b65390",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Hội đồng có gửi không?» has no object (en «Does the Council send it?» is ambiguous); «Có, để Người dẫn nhớ bạn» states in the present tense a feature that is not open yet; «Chat với Người dẫn» uses English «chat» where the app says «cuộc trò chuyện». The three «Hiện chúng tôi chưa xác nhận điều này…» answers are understandable but stiff, and «điều này» points at nothing.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Hội đồng có gửi không?» -> «Hội đồng có gửi câu hỏi của bạn cho AI không?»; «Có, để Người dẫn nhớ bạn. Chúng tôi sẽ ghi rõ trước khi mở.» -> «Khi Sổ ghi nhớ mở, câu trả lời là có, để Người dẫn nhớ bạn. Chúng tôi sẽ ghi rõ trước khi mở.»; «Chat với Người dẫn» -> «Trò chuyện với Người dẫn»; «Dữ liệu nào ở đâu» -> «Dữ liệu của bạn nằm ở đâu»; «chữ trên trang này» -> «nội dung trang này»; the three unconfirmed answers -> «Chúng tôi chưa xác nhận được điều này. Nếu có điều bạn không muốn chia sẻ, bạn hãy cân nhắc trước khi gửi.»",
+            "en": "«Does the Council send it?» -> «Does the Council send my question to the AI?»; «Yes, so the Guide can remember you. We will state this clearly before it opens.» -> «Once the Memory notebook opens, yes, so the Guide can remember you. We will state this clearly before it opens.»; «Chat with a Guide» -> «Talk with a Guide»; «Which data is where» -> «Where your data is kept»; «the text on this page» -> «the content of this page»; unconfirmed answers -> «We have not been able to confirm this yet. If there is something you do not want to share, please think before you send it.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "The team-access block states unconfirmed internal practice as fact: «Hằng ngày, không. Một số ít người quản trị có quyền mở, nhưng không mở nội dung riêng của bạn trong công việc thường ngày… Mỗi lần mở đều ghi lại lý do.», plus its example «Nhân viên chỉ xem phần cần để sửa lỗi, và ghi lý do trước» and the summary line «một số ít người quản trị có thể mở khi thật cần»; Owner/lawyer have confirmed none of this, so it promises and denies. The «Chat với Người dẫn» row «Lưu nguyên văn, không mã hóa riêng cho từng người» also carries no «Chờ xác nhận» tag although its storage facts are unconfirmed. The page must stay blocked while the three «chưa xác nhận» boxes remain (designer's own gate is right).",
+          "evidence": "Owner decisions 14/12/2026 (privacy facts unconfirmed); designNotes: admin block follows section 6 of the policy still with the lawyer",
+          "proposedFix": {
+            "vi": "Dòng tóm tắt: «Chỉ tài khoản của bạn xem được trong app. AI đọc tin nhắn để trả lời bạn. Một số người quản trị có quyền kỹ thuật để mở nội dung; quy tắc cụ thể đang được xác nhận. Chi tiết bên dưới.» Mục «Đội Nilaza có đọc không?»: «Một số người quản trị có quyền kỹ thuật để mở nội dung khi cần vận hành hoặc hỗ trợ. Quy tắc cụ thể đang được soạn và chưa xác nhận; chúng tôi sẽ ghi rõ trước khi trang này được đưa lên app.» Bỏ dòng «Ví dụ: Bạn nhờ hỗ trợ… ghi lý do trước». Thêm nhãn «Chờ xác nhận» cho hàng «Chat với Người dẫn».",
+            "en": "Summary line: «Only your account can see it in the app. The AI reads your messages to reply to you. Some administrators have technical access to open content; the exact rules are still being confirmed. Details below.» «Does the Nilaza team read it?»: «Some administrators have technical access to open content when needed for operations or support. The exact rules are being drafted and are not confirmed yet; we will state them clearly before this page goes into the app.» Remove the example «You ask for support… records the reason first». Add the «Awaiting confirmation» tag to the «Chat with a Guide» row."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "Claims false or not yet true: «Mỗi lần mở đều ghi lại lý do.» and «Nhân viên chỉ xem phần cần để sửa lỗi, và ghi lý do trước.» (no case-by-case access or reason log exists; the draft policy itself says design only), «Nilaza không gửi thông báo ra ngoài app.» (the app has a local daily-card reminder and opt-in push), and «Có, để Người dẫn nhớ bạn» for the Memory notebook (no such feature or table exists). Also stated as fact though unconfirmed: «một số ít người quản trị», «tới một nhà cung cấp AI» (one provider; routes allow several providers, fallback, and OpenRouter as an intermediary), «Hiện chưa có việc tự xóa nào», and the proposed 30/90 days.",
+          "evidence": "rights: nilaza-original, no third-party quote. (a) TRUE: only own account reads chat in app, admin branch removed from RLS: supabase/migrations/202606120001_mvp_schema.sql:379-386 and supabase/migrations/20260902131408_owner_capability_boundary.sql:92-112; chat stored as plain text: supabase/functions/ai-persona-chat/index.ts:413-433; message goes to a model via the server: ai-persona-chat/index.ts:240-247,269-305; provider is configurable and several are possible: supabase/functions/_shared/model-provider.ts:1; journal syncs to the server when signed in: apps/mobile/App.tsx:3328, apps/mobile/src/backendClient.ts:1466-1476; numerology report saved on the phone: apps/mobile/src/features/numerology/reportStore.ts:14,73; local export/delete path exists: apps/mobile/src/features/profile/ProfileHome.tsx:164, apps/mobile/App.tsx:5274, 6698-6730; Council saves messages: supabase/functions/ai-council/index.ts:582. (b) FALSE/NOT YET TRUE: reason-logged opening is design only: docs/legal/PRIVACY_DRAFT_2026-12.vi.md:7 and section 6 (publish condition); push and local reminder exist: apps/mobile/src/features/profile/dailyReminder.ts:1-40, apps/mobile/App.tsx:10005; no memory notebook anywhere (no table, no code); server-side delete of chats is not built (App.tsx:228 accountDeleteLive=false; App.tsx:6698 says synced messages can come back). (c) UNVERIFIED: which provider, retention, training, who on the team can open content, backups. (d) PROPOSAL: 30/90 days, reminder before delete: docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md row 8; docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md section 11 item 4.",
+          "proposedFix": {
+            "vi": "(1) Câu mở: «Chỉ tài khoản của bạn xem được trong app. AI đọc tin nhắn để trả lời bạn. Một số người trong đội có thể có quyền truy cập kỹ thuật; chi tiết chúng tôi chưa xác nhận.» (2) «Đội Nilaza có đọc không?»: thay cả đoạn bằng «Hiện chúng tôi chưa xác nhận điều này. Đừng gửi điều bạn không muốn chia sẻ.»; chỉ đưa lại câu «chỉ mở khi có lý do rõ ràng… mỗi lần mở đều ghi lại lý do» khi cơ chế mở từng trường hợp và nhật ký đã chạy và được kiểm chứng; bỏ luôn dòng Ví dụ về nhân viên. (3) «AI có đọc không?»: «tới nhà cung cấp AI (có thể gồm nhiều bên)» thay cho «một nhà cung cấp AI»; bỏ «trang này sẽ cập nhật theo». (4) Mục Sổ ghi nhớ: đổi «Có, để Người dẫn nhớ bạn.» thành «Chưa mở. Khi mở, chúng tôi sẽ ghi rõ trước.» (5) «Giữ bao lâu?»: thay «Hiện chưa có việc tự xóa nào» bằng «Hiện chưa có cuộc trò chuyện hay Nhật ký nào tự động bị xóa»; mọi mốc ngày chỉ giữ khi Owner chốt, dán nhãn «đề xuất» cho cả câu Sổ ghi nhớ 90 ngày. (6) Bỏ «Nilaza không gửi thông báo ra ngoài app.» hoặc đổi: «Lời nhắc về việc xóa chỉ hiện trong app.» (chỉ khi thiết kế giữ đúng như vậy). (7) Bỏ «đang làm» ở «Sắp có, đang làm». (8) «Làm sao để xóa?»: ghi đúng, xóa Nhật ký trên máy cũng gửi yêu cầu xóa lên tài khoản khi có mạng.",
+            "en": "(1) Opening: «Only your account can see it in the app. The AI reads your messages to reply to you. A few people on the team may have technical access; we have not confirmed the details.» (2) «Does the Nilaza team read it?»: replace the whole paragraph with «We have not confirmed this yet. Do not send anything you do not want to share.»; only restore «they open it only for a clear reason… every time it is opened, the reason is recorded» once case-by-case access and the log really run and are verified; drop the staff example. (3) «Does the AI read it?»: «to AI providers (possibly more than one party)» instead of «an AI provider»; drop «this page will be updated accordingly». (4) Memory notebook: «Not open yet. When it opens, we will say so clearly first.» (5) «How long is it kept?»: «Right now no conversation or Journal is deleted automatically» instead of «nothing is deleted automatically»; keep every date mark only after the Owner decides, and label the Memory notebook 90 days «proposed» too. (6) Drop «Nilaza does not send notifications outside the app.» or use «Reminders about deletion appear only in the app.» (only if the design keeps that). (7) Drop «in progress». (8) «How do I delete?»: say that clearing the Journal on this device also sends a delete request to your account when online."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Pri-V2-35",
+      "frame": "V2 · Tối · Chế độ khách",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "2cd7695c0b1e841b55eb590ffae70da6de22aa68be624dd5691646bfca239888",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Máy chủ có lưu lại tin nhắn của khách không?» speaks about «khách» in the third person although Nilaza addresses «bạn» everywhere else; «Chat với Người dẫn» (see V1); the button «Tạo tài khoản để có bản lưu trên máy chủ» is about 40 characters and will wrap on a 390px phone.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Máy chủ có lưu lại tin nhắn của bạn không?»; «Trò chuyện với Người dẫn»; button «Tạo tài khoản để lưu trên máy chủ» (33 characters; shorter option «Tạo tài khoản để lưu lại»); apply the same unconfirmed-answer and «nội dung trang này» fixes as Pri-V1-34.",
+            "en": "«Does the server keep your messages?»; «Talk with a Guide»; button «Create an account to save on the server» (shorter option «Create an account to keep a copy»)."
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Phần còn lại của Nhật ký không bị gửi đi» is a flat denial that the designer notes do not show as verified (other AI features may read Journal text), and «Tạo tài khoản để có bản lưu trên máy chủ» promises a server copy while the account-mode page itself says Journal-on-server is «chờ xác nhận». The account button is also a nudge placed inside a privacy screen.",
+          "evidence": "Owner decisions 14/12/2026; V1 row «Nhật ký: Có tài khoản: trên máy chủ, chờ xác nhận»",
+          "proposedFix": {
+            "vi": "Bỏ câu «Phần còn lại của Nhật ký không bị gửi đi.» hoặc chỉ giữ khi kỹ thuật xác nhận từng tính năng AI; đổi nút thành liên kết thường «Về tài khoản» (không hứa bản lưu máy chủ) cho tới khi việc lưu Nhật ký trên máy chủ được xác nhận.",
+            "en": "Remove «The rest of the Journal is not sent.» unless engineering confirms it for every AI feature; change the button to a plain link «About accounts» (no server-copy promise) until Journal storage on the server is confirmed."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "False for the real guest mode: «Nhật ký lưu trên điện thoại này», «Dòng này chỉ có trên máy bạn» and «Tin nhắn gửi cho Người dẫn đi qua máy chủ» assume a guest has a Journal and Guide chat, but the guest preview is static content only (Journal and Guide chat need an account), and «Vào «Xuất hoặc xóa dữ liệu trên máy»» is not reachable without an account. Also «Nilaza không gửi thông báo ra ngoài app.» is false (local reminder and opt-in push exist), and «Phần còn lại của Nhật ký không bị gửi đi» is moot.",
+          "evidence": "rights: nilaza-original. (b) FALSE: guest has no Journal, no Guide chat, only static cards, a card draw issued by the server per device, and 12 signs: apps/mobile/src/features/guest/GuestPreview.tsx:9-16 (nothing calls AI or stores data except the optional device card) and :158 (account needed for guides and Journal); guest screen in App.tsx:6126-6145; AI features need sign-in: PLAN.md:26 and docs/HANDOFF_CURRENT_STATE.vi.md section 2 row 5; export and local delete need a signed-in scope: apps/mobile/App.tsx:5274-5276 (scope.userId) and the Profile page (ProfileHome.tsx:164) is for accounts. Push/local reminder exist: apps/mobile/src/features/profile/dailyReminder.ts:1-40. (c) UNVERIFIED: whether the server keeps the guest device card and for how long (supabase/functions/tarot-guest-draw/index.ts stores the draw per device).",
+          "proposedFix": {
+            "vi": "Viết lại đúng phiên bản khách thật: «Bạn đang xem Nilaza không cần tài khoản. Ở chế độ này bạn xem thư viện lá bài và 12 cung; Nhật ký và trò chuyện với Người dẫn cần tài khoản. Nếu bạn rút một lá, máy chủ ghi lá đó theo thiết bị này để giữ cho bạn khi đăng nhập (chúng tôi chưa xác nhận thời hạn lưu).» Bỏ các mục Nhật ký/Chat/Bản đồ số/Làm sao để xóa cho khách; bỏ «Nilaza không gửi thông báo ra ngoài app.» Giữ khối «Khi cần giúp ngay» và nút tạo tài khoản. Câu về lưu trên máy chủ: «Tạo tài khoản để lưu Nhật ký và trò chuyện.»",
+            "en": "Rewrite for the real guest mode: «You are viewing Nilaza without an account. In this mode you can browse the card library and the 12 signs; the Journal and chatting with a Guide need an account. If you draw a card, the server records that card for this device so it can be kept for you when you sign in (we have not confirmed how long it is kept).» Remove the Journal, Chat, Numerology report and How-do-I-delete sections for guests; remove «Nilaza does not send notifications outside the app.» Keep «When you need help right now» and the create-account button. Server-save line: «Create an account to keep a Journal and conversations.»"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S1-36",
+      "frame": "S1 · C1",
+      "story": "Khi xóa thật được bật",
+      "contentSha256": "3f92d954aa894f13661485cbb5a13e13a1834a0f0375fcc92876f32de31a69a5",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Chưa có nhắc. Hàng chỉ hiện ngày sẽ xóa.» is a designer annotation («Hàng» = row, «nhắc» = reminder card), not copy for the user; the row text «còn 45 ngày» is a countdown that contradicts the note that the row only shows the deletion date (escalate to the product-rule reviewer).",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Row: «Tin cuối 30/10 · sẽ được xóa vào 28/01/2027»; drop the «Chưa có nhắc…» line from the user copy.",
+            "en": "Row: «Last message 30 Oct · will be deleted on 28 Jan 2027»; drop the «No reminder yet…» line from the user copy."
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«còn 45 ngày» in the row is a countdown, contradicting the frame's own rule «Hàng chỉ hiện ngày sẽ xóa» and the no-countdown product rule; «bị xóa» is also harsher than needed. The 90/45-day figures must stay tagged as proposals until decided.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Tin cuối 30/10 · sẽ được xóa vào 28/01/2027",
+            "en": "Last message 30/10 · will be deleted on 28/01/2027"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«sẽ bị xóa 28/01/2027 · còn 45 ngày» presents the proposed 90-day deletion as decided and adds an explicit day count that rests on that unconfirmed number. Real delete is off and no Archive list exists in the app.",
+          "evidence": "rights: nilaza-original. (b) NOT YET TRUE: no archive or auto-delete exists: chat_sessions.status has 'archived' but nothing sets it and no archive screen is in apps/mobile (supabase/migrations/202606120001_mvp_schema.sql:154); real delete OFF: docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md row 1. (d) PROPOSAL: 30/90 days and marks, row 8 of the same file ('vẫn là đề xuất, chưa chốt cuối'). Arithmetic check: 30/10 + 90 days = 28/01/2027, 14/12 to 28/01 = 45 days (consistent).",
+          "proposedFix": {
+            "vi": "Tin cuối 30/10 · sẽ bị xóa 28/01/2027 (bỏ «· còn 45 ngày»); giữ chip «ví dụ» cho tới khi Owner chốt 90 ngày; ngày phải do hệ thống tính từ giá trị đã chốt, không gõ cứng.",
+            "en": "Last message 30/10 · will be deleted 28/01/2027 (drop «· 45 days left»); keep the «example» chip until the Owner confirms 90 days; the date must be computed from the confirmed value, never hard-coded."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S2-37",
+      "frame": "S2 · C1",
+      "story": "Khi xóa thật được bật",
+      "contentSha256": "6b3f82c017e1b42451d70abf1ea6baea535c0457279e531e34975ee9ed447c0c",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Một cuộc trò chuyện sắp bị xóa» (en «is about to be deleted») is blunter and more imminent than the real situation, which is about 30 days away; «bị» adds an adverse tone against the calm register. Parity of the rest is good.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Heading «Một cuộc trò chuyện sắp đến hạn xóa»; body «… sẽ được xóa vào 18/01/2027».",
+            "en": "Heading «A conversation is scheduled to be deleted»; body «… will be deleted on 18 Jan 2027»."
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Calm, states the date, says «Hôm nay chưa có gì bị xóa», one clear way to keep, no urgency or purchase. Keep the «ví dụ» tag until the 60/90-day proposal is decided.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "Future frame (only when real delete exists): the date is labelled «ví dụ» and no day count is stated; «Hôm nay chưa có gì bị xóa» is true today. Condition: the day-60 timing and the 90-day deletion date stay proposals until the Owner decides, and the reminder card must really exist.",
+          "evidence": "rights: nilaza-original. (d) PROPOSAL: day-60 reminder and 90 days, docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md row 8; (a) nothing is deleted today: PLAN.md and decisions row 1. Arithmetic: 20/10 + 90 days = 18/01/2027 (consistent).",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S3-38",
+      "frame": "S3 · C1",
+      "story": "Khi xóa thật được bật",
+      "contentSha256": "8c58f5204a007268e1062d51b4532161f18eb019887c8f9e0563c662f864172b",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Nhắc lần cuối» (Final reminder) adds finality and pressure, and «khoảng 5 ngày nữa» / «in about 5 days» is a countdown although the designer note says «chỉ nêu ngày»; same «sắp bị xóa» tone issue as S2.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Label «Nhắc lại»; heading «Một cuộc trò chuyện sắp đến hạn xóa»; body «Cuộc trò chuyện ngày 20/10 sẽ được xóa vào 18/01/2027. Hôm nay chưa có gì bị xóa. Nếu muốn giữ, bạn chạm «Xem và chọn» bên dưới.» (remove the 5-day phrase).",
+            "en": "Label «Reminder»; heading «A conversation is scheduled to be deleted»; body «Your conversation of 20 Oct will be deleted on 18 Jan 2027. Nothing has been deleted today. If you want to keep it, tap «Review and choose» below.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Nhắc lần cuối» frames the reminder as a final warning and «khoảng 5 ngày nữa» is a relative countdown, against the designer's own note «không đồng hồ, chỉ nêu ngày» and the no-fake-urgency rule.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Tiêu đề «Nhắc thêm một lần». Nội dung: «Cuộc trò chuyện ngày 20/10 sẽ bị xóa vào 18/01/2027 (ví dụ). Hôm nay chưa có gì bị xóa. Nếu muốn giữ, bấm «Xem và chọn» bên dưới.»",
+            "en": "Title «One more reminder». Body: «Your conversation of 20/10 will be deleted on 18/01/2027 (example). Nothing has been deleted today. If you want to keep it, tap «Review and choose» below.»"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«khoảng 5 ngày nữa» adds a day count tied to the proposed day-85 mark and the proposed 90-day deletion, presented as decided. Remove the count; the date alone is enough.",
+          "evidence": "rights: nilaza-original. (d) PROPOSAL: marks 60/85 and 90 days, docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md row 8; (a) 20/10 + 85 days = 13/01, 5 days before 18/01 (arithmetic consistent).",
+          "proposedFix": {
+            "vi": "Cuộc trò chuyện ngày 20/10 sẽ bị xóa vào 18/01/2027 (ví dụ). Hôm nay chưa có gì bị xóa. Nếu muốn giữ, bấm «Xem và chọn» bên dưới.",
+            "en": "Your conversation of 20/10 will be deleted on 18/01/2027 (example). Nothing has been deleted today. If you want to keep it, tap «Review and choose» below."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S4-39",
+      "frame": "S4 · C1",
+      "story": "Khi xóa thật được bật",
+      "contentSha256": "99a0ca48243c09dab939b7d014d05323f92224714376677190c2c4a2bc22db60",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Đã lưu trữ · chỉ đọc» and «Chỉ xem» use two terms for one state on the same screen; «Không có ô nhắn» is interface jargon («ô nhắn» = message box) and gives the user no reason.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Đã lưu trữ · chỉ đọc»; «Sẽ được xóa vào ngày 18/01/2027»; last line «Chỉ đọc. Bạn không nhắn thêm được trong cuộc trò chuyện này.»",
+            "en": "«Archived · read only»; «Will be deleted on 18 Jan 2027»; «Read only. You cannot add messages to this conversation.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Neutral status and date only; tells the user plainly it is read-only. No pressure.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "UNSURE",
+          "note": "«Chỉ xem. Không có ô nhắn.» contradicts the proposal in the analysis (item 1: messaging again reopens the conversation and restarts the clock) and the Owner has not answered; the date is a proposal-based example.",
+          "evidence": "rights: nilaza-original. (d) PROPOSAL, unanswered: docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md section 11 item 1 and item 12; no archive feature exists in the repo.",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S5-40",
+      "frame": "S5 · C1",
+      "story": "Khi xóa thật được bật",
+      "contentSha256": "1f11e8e7d9f3a61fef24cdf5dfa9ee8356334da5bc0325d7517a3d433e0c46cc",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Đồng hồ tính lại từ hôm nay» (en «The clock restarts») uses a countdown metaphor and is internal wording; the rest reads naturally and vi/en match.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Đã giữ thêm 90 ngày. Ngày xóa được tính lại từ hôm nay.»",
+            "en": "«Kept for 90 more days. The deletion date is counted again from today.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Cuộc trò chuyện ở lại. Bạn không cần làm gì thêm.» can read as kept permanently, while it is only kept 90 more days; «Đồng hồ tính lại» is also a clock metaphor.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Đã giữ thêm 90 ngày. Hạn được tính lại từ hôm nay. Cuộc trò chuyện ở lại thêm 90 ngày; bạn không cần làm gì thêm.",
+            "en": "Kept for 90 more days. The deadline restarts from today. The conversation stays for another 90 days; you do not need to do anything else."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Đã giữ thêm 90 ngày. Đồng hồ tính lại từ hôm nay.» states the 90-day extension as decided, and «Đồng hồ tính lại từ hôm nay» conflicts with the approved rule that the term counts from the last message in that conversation.",
+          "evidence": "rights: nilaza-original. (d) PROPOSAL: 90 days (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md row 8); counting rule: same row says 'tính từ lần cuối nhắn'. No keep-extra feature exists in the app.",
+          "proposedFix": {
+            "vi": "Đã giữ thêm {N} ngày. Cuộc trò chuyện ở lại đến {ngày}. Bạn không cần làm gì thêm. ({N} lấy từ giá trị Owner đã chốt; không dùng chữ «đồng hồ».)",
+            "en": "Kept for {N} more days. The conversation stays until {date}. You do not need to do anything else. ({N} comes from the value the Owner confirmed; avoid the word «clock».)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S6-41",
+      "frame": "S6 · C1",
+      "story": "Khi Tải về và Xóa ngay có thật",
+      "contentSha256": "acd20761f5a62ad8fdffc9affadcea03fb35599e5c1ecd1adbaa84e3d9037a1d",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«phần ghi nhớ liên quan» (en «the related memory») breaks the fixed term «Sổ ghi nhớ» / «Memory notebook» and is vague about what was deleted.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Cuộc trò chuyện và các dòng liên quan trong Sổ ghi nhớ đã được xóa. Không lấy lại được.»",
+            "en": "«The conversation and the related lines in your Memory notebook have been deleted. They cannot be recovered.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Cuộc trò chuyện và phần ghi nhớ liên quan đã bị xóa» claims complete removal, but copies at the AI provider or backups are unconfirmed; the claim must be scoped to what Nilaza really deletes. «bị xóa» is also a harsher passive than necessary on a confirmation the user chose.",
+          "evidence": "Owner decisions 14/12/2026 (provider retention unconfirmed)",
+          "proposedFix": {
+            "vi": "Cuộc trò chuyện và phần ghi nhớ liên quan đã được xóa khỏi tài khoản của bạn trên Nilaza. Không lấy lại được. (Chỉ giữ câu này khi xóa thật đã được kiểm chứng; không nói về bản sao ở nhà cung cấp AI cho tới khi xác nhận.)",
+            "en": "The conversation and the related memory have been deleted from your Nilaza account. They cannot be recovered. (Keep this wording only once real deletion is verified; say nothing about copies at the AI provider until confirmed.)"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Cuộc trò chuyện và phần ghi nhớ liên quan đã bị xóa. Không lấy lại được.» is a privacy reassurance that cannot be confirmed: backups, AI trace logs and the AI provider's copies are unconfirmed, and no per-conversation server delete or Memory notebook exists yet.",
+          "evidence": "rights: nilaza-original. (b) NOT YET TRUE: no server-side per-conversation delete (apps/mobile/App.tsx:6698-6704 says synced messages may reload; account delete UI is off at App.tsx:228); (c) UNVERIFIED: backups and provider retention; AI trace logs are separate tables with their own retention (supabase/migrations/20260909014614_ai_trace_observability.sql:21,212).",
+          "proposedFix": {
+            "vi": "Đã xóa cuộc trò chuyện khỏi tài khoản của bạn trên máy chủ Nilaza. Không lấy lại được từ app. Bỏ «và phần ghi nhớ liên quan» cho tới khi Sổ ghi nhớ có thật; chỉ phát hành khung này khi lệnh xóa đã chạy và được kiểm chứng, và Owner đã xác nhận chính sách bản sao lưu.",
+            "en": "The conversation was deleted from your account on the Nilaza server. It cannot be recovered from the app. Drop «and the related memory» until the Memory notebook exists; ship this frame only when the delete command really runs and is verified and the Owner has confirmed the backup policy."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S7-42",
+      "frame": "S7 · C1",
+      "story": "Khi Tải về và Xóa ngay có thật",
+      "contentSha256": "756a1fd952a84023edcf222463ede7b7d2631da477d565a57ccf269d8f5af72c",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi and en match; wording is calm and plain. Optional polish: «Tải cuộc trò chuyện» -> «Tải về cuộc trò chuyện» to match the «Tải về» label, en «Download this conversation».",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Calm progress text with no pressure; tells the user they can leave. Future frame, ships only when export exists.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "Future frame (export must exist first). Condition at build time: the file really lands in the in-app Inbox (the Inbox exists, an export file in it does not yet) and the «ít phút» estimate matches the real job.",
+          "evidence": "rights: nilaza-original. (a) Inbox exists: apps/mobile/App.tsx:322,3306,10005; (b) server export of chats does not exist (only local export): apps/mobile/src/features/privacy/localExport.ts:35, docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md section 11 item 2.",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Sta-S8-43",
+      "frame": "S8 · C1",
+      "story": "Khi Tải về và Xóa ngay có thật",
+      "contentSha256": "5e07113b7690310d6e5cd62ac54a2c62a2d433b08afbbdb22037a0b82767f312",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi and en match. Optional polish: «Tệp đã sẵn sàng.» and en «It contains only what you shared with this Guide.» to avoid the repeated subject.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Plain and accurate about what the file contains.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "Future frame. «Tệp chỉ có chuyện của bạn với Người dẫn này» is a specification of the file and must be verified against the real export when built; no third-party text.",
+          "evidence": "rights: nilaza-original. (b) server export not built: docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md section 11 item 2.",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Sta-S9-44",
+      "frame": "S9 · C1",
+      "story": "Khi Tải về và Xóa ngay có thật",
+      "contentSha256": "632820a57424437caad3bbbd22d9ffe46c1295835f7647adf75a023a89c6e60b",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Natural in both languages, no blame, clear that nothing was lost; «Thử lại» and «Để sau» are short enough for a 390px button.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Reassures that nothing was lost and offers retry or later at equal weight.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "Future frame. «Cuộc trò chuyện của bạn vẫn còn nguyên» is true by design for a failed export; verify when built.",
+          "evidence": "rights: nilaza-original. none (feature not built).",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Sta-S10-45",
+      "frame": "S10 · C1",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "0d1cf693f65b4ae9ab31e8774b32f2c917ae05fa546f3b9e0bd3ee21e798004b",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Khi máy chủ chưa xuất được tệp hoặc xóa được… Xem A10.» is a designer annotation with an internal reference code and must not be a user string; the screen also lists «Tải về» / «Tải cuộc trò chuyện» although the frame says these are hidden.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Keep only the visible button «Giữ thêm 90 ngày»; move the explanation to the designer notes (or, if a user line is wanted: «Tải về sẽ có sau, khi tính năng này sẵn sàng.»).",
+            "en": "Keep only the visible button «Keep for 90 more days»; move the explanation to the designer notes (or, if a user line is wanted: «Download will be available later, once the feature is ready.»)."
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "The last string «Khi máy chủ chưa xuất được tệp hoặc xóa được, nút… được ẩn… Xem A10.» is a designer note, not user copy, and «Giữ thêm 90 ngày» is misleading in the first release where nothing is deleted (it implies a deletion deadline and is a button that does nothing, which the frame itself forbids). A user wanting to delete on the server gets no honest explanation.",
+          "evidence": "story: real-delete OFF in first release",
+          "proposedFix": {
+            "vi": "Bỏ chuỗi ghi chú thiết kế và nút «Giữ thêm 90 ngày» khỏi bản đầu. Nếu cần một dòng cho người dùng: «Tải về và xóa trên máy chủ: sắp có, đang làm. Chúng tôi sẽ ghi rõ trước khi mở.» (khớp trang riêng tư).",
+            "en": "Remove the designer-note string and the «Keep for 90 more days» button from the first release. If a user line is needed: «Download and delete on the server: coming soon, in progress. We will state this clearly before it opens.» (matches the privacy page)."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "Story «Bản ra mắt đầu» but the frame offers «Giữ thêm 90 ngày», which implies a 90-day deletion timer that does not run in the first release (nothing is deleted automatically) and is only a proposal; it is also a button that does nothing, which the frame says must not exist. The caption refers to internal frame «A10» and is a designer note, not user text.",
+          "evidence": "rights: nilaza-original. (b) FALSE for the first release: real delete OFF (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md row 1), Privacy frame says nothing is auto-deleted; no archive or keep-extra feature in apps/mobile. (d) PROPOSAL: 90 days.",
+          "proposedFix": {
+            "vi": "Ở bản ra mắt đầu chỉ hiện «Tải cuộc trò chuyện» khi có xuất thật, nếu chưa có thì ẩn; bỏ nút «Giữ thêm 90 ngày» cho tới khi xóa thật được bật. Dòng giải thích «Khi máy chủ chưa xuất được tệp… Xem A10.» chuyển thành ghi chú thiết kế, không hiện cho người dùng.",
+            "en": "In the first release show «Download conversation» only when a real export exists, otherwise hide it; remove the «Keep for 90 more days» button until real deletion is switched on. Move the explanation «When the server cannot yet export files… See A10.» into the design notes, not user-facing text."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S11-46",
+      "frame": "S11 · C1",
+      "story": "Khi Tải về và Xóa ngay có thật",
+      "contentSha256": "3f2ee4a181844cf6a9c9bfd8af587f31b54fa9410677956ac1ea2fa6fbea61ea",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi/en match and the register is calm; «Báo trước» / «Advance notice» is slightly stiff but acceptable. Design check: the example end date 29/01/2027 does not follow from 14 days after the 18/01 or 28/01 dates used elsewhere.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Gentle, gives three equal choices and a date, no countdown beyond the stated end date, and states there are no notifications outside the app. The 14 days stays a proposal until decided, so keep the «ví dụ» tag.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "«Nilaza không gửi thông báo ra ngoài app.» is false for the app (local daily-card reminder and opt-in push exist), and «Bạn có thêm 14 ngày» presents the proposed grace period as decided. The three options (keep, download, delete) also depend on features not built.",
+          "evidence": "rights: nilaza-original. (b) FALSE: apps/mobile/src/features/profile/dailyReminder.ts:1-40 (scheduled system notification), apps/mobile/App.tsx:10005 (push is optional), supabase/functions/_shared/notification-provider.ts:1 (expo push); the analysis default is 'no push in the first batch' but that is a proposal: docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md section 11 items 3 and 9. (d) PROPOSAL: 14-day grace.",
+          "proposedFix": {
+            "vi": "Bạn có thêm {N} ngày, đến hết {ngày} (ví dụ), để chọn giữ thêm, tải về hoặc xóa. Lời nhắc này chỉ hiện trong app (Lịch sử và Hộp thư). ({N} chỉ ghi khi Owner đã chốt thời gian ân hạn; «tải về» chỉ khi xuất có thật.)",
+            "en": "You have {N} more days, until the end of {date} (example), to choose to keep it longer, download it or delete it. This reminder appears only in the app (History and Inbox). ({N} only once the Owner has decided the grace period; «download» only once export is real.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S12-47",
+      "frame": "S12 · C1",
+      "story": "Khi xóa thật được bật",
+      "contentSha256": "9ec7c0efaefdd82e95a855a859a4c335bda4e21041387320932aff3dd33f1239",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Chat 1-1» uses English where «Trò chuyện 1-1» fits; «Hạn tính từ…» is jargon (deadline of what?); «Cùng ba lựa chọn. Chỉ khác chữ mô tả.» is a designer note, not user copy.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Trò chuyện 1-1 · Người dẫn Tarot»; «Ngày xóa tính từ tin nhắn cuối của bạn»; «Hội đồng · nhiều Người dẫn»; «Ngày xóa tính từ câu hỏi cuối của bạn cho Hội đồng»; remove the last line.",
+            "en": "«1-1 conversation · Tarot Guide»; «The deletion date is counted from your last message»; «Council · several Guides»; «The deletion date is counted from your last question to the Council»; remove the last line."
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Clarifies how the deadline is counted for each type, neutral tone. The last line «Cùng ba lựa chọn. Chỉ khác chữ mô tả.» is a designer note and must not be shown to users.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "Future frame; the counting rule matches the approved rule (from the last message in that conversation) and no number is stated. «Cùng ba lựa chọn» holds only when download exists.",
+          "evidence": "rights: nilaza-original. (a) rule: docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md row 8; Council saves messages in chat_messages: supabase/functions/ai-council/index.ts:582.",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S13-48",
+      "frame": "S13 · chung",
+      "story": "Dùng ở mọi bản",
+      "contentSha256": "d825baf40dba099b8ed60f3bd887aecf92edb805be09fa73658bcca7d190060f",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Single screen title, vi/en match.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Title only; no timer or seconds counter.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "Title only; no factual claim.",
+          "evidence": "none. rights: nilaza-original.",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Sta-S14-49",
+      "frame": "S14 · chung",
+      "story": "Dùng ở mọi bản",
+      "contentSha256": "6fd6d7c88b6b37d5ca71890bcd303011e770df9aae2d9ce6e6ccbb04aaab5fdf",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Natural, calm, matching meaning; «Thử lại» / «Để sau» are short.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Calm and reassuring, retry and later are of equal weight.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "«Dữ liệu của bạn không mất» is true for a failed load (a client read error deletes nothing).",
+          "evidence": "none needed; no destructive path on read. rights: nilaza-original.",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Sta-S15-50",
+      "frame": "S15 · chung",
+      "story": "Dùng ở mọi bản",
+      "contentSha256": "2da9edaa9ddf534af2c666fcdf6bb309df84546bc109c3b565ad8a6a942861a7",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi/en match. Optional polish: «màn này» -> «màn hình này» and «Khi có mạng trở lại, bạn hãy mở lại màn hình này.»",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Neutral and honest.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "Plain statement that the server list needs a connection; true.",
+          "evidence": "none needed. rights: nilaza-original.",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Sta-S16-51",
+      "frame": "S16 · chung",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "ef7681d16570b6c5a2c0ed2c068232a54580e3cc4508431d06dcac99ea22af94",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi/en match and terms are consistent with V2. Optional polish: «Mục này cần có tài khoản» reads more naturally than «dành cho tài khoản». The mention of «Sổ ghi nhớ» as existing for accounts is a first-release claim for the field reviewer.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "States only verified facts for guests (Journal on this phone, messages go through the server) and links to the privacy page; no upsell. It does not claim the server does or does not keep guest messages, which is correct.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "«Nhật ký lưu trên điện thoại này. Tin nhắn gửi Người dẫn đi qua máy chủ để có câu trả lời.» is false for guests: the guest preview has no Journal and no Guide chat. Also «Cuộc trò chuyện đã lưu trữ… chưa có ở chế độ khách» implies archive exists for accounts, which it does not yet.",
+          "evidence": "rights: nilaza-original. (b) FALSE: apps/mobile/src/features/guest/GuestPreview.tsx:9-16 and :158; apps/mobile/App.tsx:6126-6145; docs/HANDOFF_CURRENT_STATE.vi.md section 2 row 5 (AI features need sign-in). No archived-conversation or Memory notebook feature in apps/mobile.",
+          "proposedFix": {
+            "vi": "Mục này dành cho tài khoản. Lịch sử trò chuyện và Nhật ký cần tài khoản, nên chưa có ở chế độ khách. [Nút] Ai đọc được chuyện bạn kể. (Bỏ câu về nơi lưu Nhật ký và tin nhắn; nhắc «lưu trữ» và «Sổ ghi nhớ» chỉ khi hai thứ đó có thật.)",
+            "en": "This section is for accounts. Conversation history and the Journal need an account, so they are not available in guest mode. [Button] Who can read what you share. (Drop the sentence about where the Journal and messages are stored; mention «archived» and «Memory notebook» only once they exist.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S17-52",
+      "frame": "S17 · chung",
+      "story": "Dùng ở mọi bản",
+      "contentSha256": "21c4c9ddbeeea8c88067f60618555af0c129eb64de077be45046e6588572817e",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "The whole item («C1 và C4 giống nhau… M8… P1 đến P6») is an internal design note with frame codes and would expose internal jargon if shipped.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Exclude from the user-facing copy set (keep as a designer note only).",
+            "en": "Exclude from the user-facing copy set (keep as a designer note only)."
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Internal designer note (codes C1/C4/M8/P1-P6) that must not be user-facing; its content is ethically good because the delete and privacy screens are identical on every plan and not paywalled.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "Designer annotation, not user text (it names internal frames M8, P1-P6); it must not be shipped. Its content reflects Owner decision 2: the Memory notebook is for Premium only; in the closed test every signed-in account is shown as Premium.",
+          "evidence": "rights: nilaza-original. packages/agent-config/account-tier-policy.json:4 (mode all_premium); docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md rows 2 and 4; row 9 says the Free/Premium split is not yet decided.",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S18-53",
+      "frame": "S18 · C2",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "10a1397eaae482b4aee3710e151f9302536062c058332f001165c4671eb1155d",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Title only. Term check across the batch: «Sổ ghi nhớ của tôi» / «My Memory notebook» is used here but «của bạn» in S26; pick one (preferably «của bạn»).",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Title only.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "Title only; the Memory notebook does not exist yet, so the frame ships only when it does.",
+          "evidence": "none. rights: nilaza-original. (a) no Memory notebook code or table in the repo.",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Sta-S19-54",
+      "frame": "S19 · C2",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "534b0979dcfaeefb5cf304a9f5b434cc651dd6490520943c5ea71b5efe36312b",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi/en match; «Vui lòng chờ» is slightly bureaucratic, a warmer option is «Bạn đợi một chút nhé.» but not required.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Calm, tells the user they may leave and deletion continues.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "Future frame. «Bạn có thể rời màn hình này, việc xóa vẫn tiếp tục» is a behaviour promise: verify at build that the delete runs on the server and is not cancelled when the app is closed.",
+          "evidence": "rights: nilaza-original. none (feature not built).",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "Sta-S20-55",
+      "frame": "S20 · C2",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "cc77105063eb7d87ac5ffcde2b716d84abbb10bb32ec61db9f6e5e0ed2d1e7c2",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "The English asks the user to type «XÓA» («Type the word XÓA to confirm», «Type XÓA»), a Vietnamese word an English reader cannot be expected to know; the confirm word must follow the display language. Vi side is fine.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": "«Type the word DELETE to confirm»; field hint «Type DELETE»; the check in code must accept the word of the language shown (XÓA in vi, DELETE in en)."
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "The dialog «Xóa tất cả các dòng?» names no consequence, so an irreversible action is confirmed without saying it cannot be undone; the frame also does not confirm that «Thôi, giữ lại» and «Xóa tất cả» have equal weight (the delete button is dimmed only until typed). In English, «Type the word XÓA» asks English users to type a Vietnamese word.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Thêm dòng: «Các dòng này sẽ bị xóa và không lấy lại được.» Hai nút «Thôi, giữ lại» và «Xóa tất cả» cùng kích thước và cùng độ nổi (chỉ khác nhãn); không tô đỏ đậm nút xóa.",
+            "en": "Add: «These lines will be deleted and cannot be recovered.» Make «No, keep them» and «Delete all» the same size and prominence; localize the confirm word (e.g. «Type DELETE») or accept both XÓA and DELETE."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "Confirmation step; no factual claim. (The English asks for the Vietnamese word XÓA; a design point for the UX reviewer.)",
+          "evidence": "none. rights: nilaza-original.",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S21-56",
+      "frame": "S21 · C2",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "e9fadcbc041ee8871de0c0dac2a836b3388b9755efe7de2ae2bd575d6d47045d",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "The two lines say the same thing with two different terms («Các dòng đã có» then «Mục đã có»; en «lines» then «items») and the second is a clipped sentence («sẽ giữ tới khi»).",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Người dẫn không dùng và không ghi thêm.» / «Các dòng đã có được giữ cho đến khi bạn xóa, hoặc khi hết 90 ngày bạn không dùng app.»",
+            "en": "«Guides do not use it and do not add to it.» / «The lines already there are kept until you delete them, or until 90 days pass without you using the app.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Honest that existing lines are kept while the switch is off and says when they leave. The 90-day figure is a proposal and needs the same tag as elsewhere once the screen is built.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«hết 90 ngày không dùng app» states the proposed 90-day Memory-notebook expiry as decided (the number is still a proposal), and the notebook does not exist yet.",
+          "evidence": "rights: nilaza-original. (d) PROPOSAL: docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md rows 2 and 8 (separate clock '90 ngày không tương tác', numbers not final). (b) no Memory notebook in the repo.",
+          "proposedFix": {
+            "vi": "Mục đã có sẽ giữ tới khi bạn xóa hoặc sau {N} ngày không dùng app. ({N} lấy từ giá trị Owner đã chốt.)",
+            "en": "Existing items are kept until you delete them or after {N} days without using the app. ({N} comes from the value the Owner confirmed.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S22-57",
+      "frame": "S22 · C2",
+      "story": "Khi Sổ ghi nhớ mở và xóa được",
+      "contentSha256": "27cdf2dd005bc36bcb95dffcf423de482f6b9ca09730e55c9dfd3c73eac9f572",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Vì 90 ngày bạn không dùng app.» is an incomplete sentence and reads as blaming the user; «bị xóa» / «bị ảnh hưởng» are heavier than needed.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Sổ ghi nhớ đã được xóa» / «Sổ ghi nhớ được xóa sau 90 ngày không dùng app. Các cuộc trò chuyện của bạn không thay đổi.»",
+            "en": "«The Memory notebook has been deleted» / «The Memory notebook is deleted after 90 days without using the app. Your conversations are not changed.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Vì 90 ngày bạn không dùng app» reads slightly blaming, and the frame shows a deletion after the fact with no sign that the user was warned beforehand; the 90 days is also an undecided proposal shown as fact.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Sổ ghi nhớ đã được xóa vì app không được mở trong 90 ngày. Cuộc trò chuyện của bạn không bị ảnh hưởng. (Chỉ đưa lên khi đã có thông báo trước trong hộp thư và con số được Owner chốt.)",
+            "en": "The Memory notebook was deleted because the app was not opened for 90 days. Your conversations are not affected. (Ship only once an in-app advance notice exists and the number is decided by the Owner.)"
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Vì 90 ngày bạn không dùng app» states the proposed 90-day expiry as decided, and an expiry that deletes the notebook after silence is a rule the Owner has not finalised; the notebook does not exist yet.",
+          "evidence": "rights: nilaza-original. (d) PROPOSAL: docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md row 8. (b) no Memory notebook in the repo.",
+          "proposedFix": {
+            "vi": "Sổ ghi nhớ đã bị xóa vì {N} ngày bạn không dùng app. Cuộc trò chuyện không bị ảnh hưởng. ({N} lấy từ giá trị đã chốt; chỉ phát hành khi việc tự xóa có thật.)",
+            "en": "The Memory notebook was deleted because the app was not used for {N} days. Your conversations are not affected. ({N} comes from the confirmed value; ship only when the automatic deletion really exists.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S23-58",
+      "frame": "S23 · C2",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "db7ec586fb2e35816a854a5da30bb1731dfac5e94808ad7dd7184ce3b0605a8a",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Sắp có, đang làm» (en «Coming soon, in progress») is developer-speak and redundant next to «Sắp có trong Premium»; «Sắp có» also implies a date the Owner has not given.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Badge «Đang được chuẩn bị»; heading «Sổ ghi nhớ trong Premium».",
+            "en": "Badge «In preparation»; heading «Memory notebook in Premium»."
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Neutral description, honest «Sắp có, đang làm», no buy button, no dimming. Only note: «Sắp có trong Premium» fixes a tier decision while Premium is not on sale, so confirm with the Owner.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Sắp có, đang làm» claims work in progress, but no Memory notebook code, table or function exists. «Sắp có trong Premium» also promotes Premium while nothing is sold; the app's convention for not-on-sale locks is «Sắp ra mắt».",
+          "evidence": "rights: nilaza-original. (b) NOT YET TRUE: no memory notebook anywhere under apps/mobile, apps/admin, supabase, packages. App convention while not on sale: apps/mobile/App.tsx:7561 (comingSoon: locked && !premiumOnSale); packages/agent-config/account-tier-policy.json:6 premiumOnSale false; apps/mobile/src/features/owner/accountTierPolicy.ts:20 (no Premium promotion while nothing is sold). (d) Free/Premium split not final: owner-decisions row 9. In the closed test (all_premium) no account sees this Free view.",
+          "proposedFix": {
+            "vi": "Sổ ghi nhớ · Sắp ra mắt. Sổ ghi nhớ giúp Người dẫn nhớ bạn qua các lần trò chuyện. (Bỏ «đang làm»; đổi «Sắp có trong Premium» thành «Sắp ra mắt» đến khi Premium mở bán.)",
+            "en": "Memory notebook · Coming soon. The Memory notebook helps a Guide remember you across conversations. (Drop «in progress»; use «Coming soon» instead of «Coming soon in Premium» until Premium is on sale.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S24-59",
+      "frame": "S24 · C3",
+      "story": "Khi có tính năng Premium thật",
+      "contentSha256": "5dcf759d6f6562aba8fdb6c6041dbd0ca9d232237c66976046c704577c3662a5",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi/en match and the register is calm; one reminder only is stated clearly. Dates should come from a locale formatter at render time (en «9:30 pm on 15 Dec»).",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Shows the end time as a date, one reminder, no timer. If the trial needs a card or auto-renews this frame must say so, but nothing here suggests it does.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Dùng thử Premium 24 giờ» and «Nilaza sẽ nhắc bạn một lần trước khi kết thúc» present as decided a public trial (the public plan mode is undecided) and a reminder mechanism that does not exist.",
+          "evidence": "rights: nilaza-original. (d) PROPOSAL: trial mode exists only as a code option (packages/agent-config/account-tier-policy.json:5 trialHours 24; apps/mobile/src/features/owner/accountTierPolicy.ts:12,44-49); current mode is all_premium (json:4) and the public mode is undecided (docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md row 4); no trial-reminder code found.",
+          "proposedFix": {
+            "vi": "Gói của bạn · Dùng thử Premium {N} giờ · Kết thúc 21:30 ngày 15/12 (ví dụ). Chỉ thêm câu «Nilaza sẽ nhắc bạn một lần trong app trước khi kết thúc» khi nhắc đó có thật và Owner đã chốt.",
+            "en": "Your plan · Premium trial of {N} hours · Ends 21:30 on 15/12 (example). Add «Nilaza will remind you once in the app before it ends» only once that reminder really exists and the Owner has decided it."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S25-60",
+      "frame": "S25 · C3",
+      "story": "Khi có tính năng Premium thật",
+      "contentSha256": "5985e18dee8a1abe29bffdac283b15e97bafaae8e21de7772b108ed8cc11b919",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi/en match; the vi sentence omits the subject while en says «We», which is acceptable.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Informational and promises no further reminders, which respects the user.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "Depends on the same undecided trial and one-time reminder («Đã nhắc… Không nhắc thêm»); there is no reminder mechanism today.",
+          "evidence": "rights: nilaza-original. Same as Sta-S24-59: packages/agent-config/account-tier-policy.json:4-5; docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md row 4; no trial-reminder code.",
+          "proposedFix": {
+            "vi": "Ship cùng điều kiện với khung trước: chỉ khi nhắc một lần có thật. Giữ «ví dụ» cho các giờ; thay «Không nhắc thêm» bằng «Đây là lần nhắc duy nhất» chỉ khi luật nhắc đã chốt.",
+            "en": "Ship under the same condition as the previous frame: only once the single reminder really exists. Keep «example» on the times; use «This was the only reminder» instead of «There will be no more reminders» only once the reminder rule is decided."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S26-61",
+      "frame": "S26 · C3",
+      "story": "Khi có tính năng Premium thật",
+      "contentSha256": "75489601ed04e4928109fb44ec2313b669c8d661a5e83dba07abd7b341e0c8e6",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Gói Free» appears three times in a row, «Về những gì bạn đã có:» is stiff, «lần đọc Premium» is a calque of «readings» (use «bài đọc»), and the long semicolon sentence is hard to read on a phone.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Body: «Bản dùng thử Premium đã kết thúc lúc 21:30 ngày 15/12. Mọi thứ trong gói Free vẫn dùng như trước.» / «Những gì bạn đã có vẫn còn: các dòng trong Sổ ghi nhớ được giữ, và Người dẫn chỉ dùng chúng khi bạn có Premium. Các bài đọc Premium đã tạo vẫn nằm trong Nhật ký của bạn.» Drop one of the two «Gói Free» labels.",
+            "en": "Body: «Your Premium trial ended at 9:30 pm on 15 Dec. Everything in the Free plan still works as before.» / «What you already have stays: the lines in your Memory notebook are kept, and Guides use them only when you have Premium. The Premium readings you created stay in your Journal.» Drop one of the two «Free plan» labels."
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«các dòng trong Sổ ghi nhớ của bạn được giữ» gives no limit or way out and conflicts with the 90-days-unused deletion rule in S21/S22; a user should know their stored notes remain and that they can remove them.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "Về những gì bạn đã có: các dòng trong Sổ ghi nhớ vẫn còn và bạn xóa được bất cứ lúc nào; Người dẫn chỉ dùng chúng khi có Premium. Các lần đọc Premium đã tạo vẫn nằm trong Nhật ký của bạn.",
+            "en": "About what you already have: the lines in your Memory notebook are still there and you can delete them at any time; Guides use them only when you have Premium. The Premium readings already created stay in your Journal."
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "Promises about the Memory notebook («được giữ; Người dẫn chỉ dùng chúng khi có Premium») and about Premium readings staying in the Journal rest on the analysis default (item 7) that the Owner has not answered; the notebook does not exist; «Gói Free» is also not today's displayed tier (all_premium).",
+          "evidence": "rights: nilaza-original. (d) PROPOSAL, unanswered: docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md section 11 item 7. (b) no Memory notebook in the repo; packages/agent-config/account-tier-policy.json:4 (all_premium means no Free account today); apps/mobile/src/features/owner/accountTierPolicy.ts:42.",
+          "proposedFix": {
+            "vi": "Bạn đang ở gói Free. Bản dùng thử Premium đã kết thúc lúc 21:30 ngày 15/12 (ví dụ). Mọi thứ trong gói Free vẫn dùng như trước. Bỏ đoạn «Về những gì bạn đã có: Sổ ghi nhớ…» cho tới khi Owner trả lời mục 7 và Sổ có thật; giữ câu «Các lần đọc Premium đã tạo vẫn nằm trong Nhật ký của bạn» chỉ khi kiểm chứng đúng như vậy.",
+            "en": "You are on the Free plan. Your Premium trial ended at 21:30 on 15/12 (example). Everything in the Free plan still works as before. Remove the paragraph «About what you already have: the Memory notebook…» until the Owner answers item 7 and the notebook exists; keep «The Premium readings already created stay in your Journal» only if verified."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S27-62",
+      "frame": "S27 · C3",
+      "story": "Khi có tính năng Premium thật",
+      "contentSha256": "c71d5ba600c244940c05f5c1bca50740914f7daa082eb1c03ed7569bda1e47fb",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi/en match; optional polish «Hết sự kiện bạn trở về gói Free.» for a softer tone.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "States plainly that it is free during the event and that you return to Free; one reminder, no countdown timer.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "«Trong thời gian sự kiện bạn dùng được Premium» is false against the shipped design: an access event opens only the named Premium Guides (scope per Guide), not Premium as a whole, and «Hết sự kiện bạn về gói Free» is wrong for a Premium account (each account returns to its own plan). «Nilaza sẽ nhắc bạn một lần, khoảng 24 giờ trước» has no mechanism.",
+          "evidence": "rights: nilaza-original. (b) FALSE: supabase/migrations/20261206090000_access_events.sql:1-9 ('scope per guide only'; 'each account is back on its own plan'; 'an event only ever adds access'); server crisis exception keeps access briefly after an event closes: supabase/functions/ai-persona-chat/index.ts:184-187. Reminder: no code found.",
+          "proposedFix": {
+            "vi": "Sự kiện: mở một số Người dẫn Premium cho mọi người. Trong thời gian sự kiện, bạn dùng được các Người dẫn sau, không mất phí: {danh sách}. Hết sự kiện, tài khoản của bạn về lại gói của chính mình. Bỏ câu nhắc 24 giờ cho tới khi có thật.",
+            "en": "Event: some Premium Guides open to everyone. During the event you can use these Guides at no cost: {list}. When the event ends, your account returns to its own plan. Drop the 24-hour reminder line until it really exists."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S28-63",
+      "frame": "S28 · C3",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "9b7960e5c5a5ecbe3108a4df0c83695acce44b76e26749f37af72133411a0570",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Chưa có thanh toán nào» / «There are no payments yet» is ambiguous (no payment system, or nothing charged to you?), and «Premium chưa mở bán» is repeated in the title and the first sentence.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Premium chưa mở bán và chưa có giá. Bạn chưa phải trả khoản nào. Khi Premium mở bán, Nilaza sẽ báo ở đây và trong hộp thư.»",
+            "en": "«Premium is not on sale yet and has no price. You have not been charged anything. When Premium goes on sale, Nilaza will tell you here and in your Inbox.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Honest: no price, no payments, no buy button. The promise that Nilaza will tell the user when it opens is acceptable.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "The header «Gói Free của bạn» is not true for the first release: the policy mode is all_premium (every signed-in account is shown as Premium) and the public mode is undecided. «Khi Premium mở bán, Nilaza sẽ báo ở đây và trong hộp thư» is also a promise not yet decided.",
+          "evidence": "rights: nilaza-original. (b) FALSE: packages/agent-config/account-tier-policy.json:4 mode all_premium; apps/mobile/src/features/owner/accountTierPolicy.ts:42; docs/design/admin/admin-v3-owner-decisions-2026-12-14.vi.md row 4 (keep all_premium until payment is done). (a) TRUE: premiumOnSale false (json:6), no SKU/RevenueCat running (docs/HANDOFF_CURRENT_STATE.vi.md section 2 row 2), so «chưa có giá, chưa có thanh toán» is accurate today.",
+          "proposedFix": {
+            "vi": "Gói của bạn · Premium chưa mở bán, chưa có giá, chưa có thanh toán nào. Trong giai đoạn thử nghiệm, tài khoản đăng nhập dùng được các tính năng hiện có. Nếu có thay đổi về gói, Nilaza sẽ báo trong app. (Chỉ dùng «gói Free» khi chế độ công khai là free.)",
+            "en": "Your plan · Premium is not on sale yet, has no price, and no payments exist yet. During the testing period signed-in accounts can use the features that exist today. If the plan changes, Nilaza will tell you in the app. (Use «Free plan» only once the public mode is free.)"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S29-64",
+      "frame": "S29 · C3",
+      "story": "Dùng ở mọi bản",
+      "contentSha256": "57e01433e4d9ebda8aac4be43b9682c6c2d294457022f261a9263658a1a3dbc9",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "en «You can still use the Free plan parts as normal» is awkward; vi «Bạn vẫn dùng bình thường các phần của gói Free» may overclaim while offline (S15 says some parts need a connection).",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Có thể bạn đang ngoại tuyến. Khi có mạng, bạn vẫn dùng gói Free như bình thường. Hãy thử lại khi có mạng.»",
+            "en": "«You may be offline. Once you are connected, you can use the Free plan as usual. Please try again when you have a connection.»"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Does not guess the plan, calm tone, retry offered.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Bạn vẫn dùng bình thường các phần của gói Free» is not true offline: Guides, Tarot AI and other AI features need the server, and today the displayed plan is not «Free» (all_premium).",
+          "evidence": "rights: nilaza-original. (b) FALSE: AI features require sign-in and the server (docs/HANDOFF_CURRENT_STATE.vi.md section 2 row 5); packages/agent-config/account-tier-policy.json:4 (all_premium); apps/mobile/src/features/owner/accountTierPolicy.ts:42.",
+          "proposedFix": {
+            "vi": "Có thể bạn đang ngoại tuyến. Các phần không cần mạng vẫn dùng được. Hãy thử lại khi có mạng.",
+            "en": "You may be offline. The parts that do not need a connection still work. Please try again when you are back online."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S30-65",
+      "frame": "S30 · C4",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "cb978b8619c10d2b14d694f36a90022bc8c8ecdc6e675bcc7c13951bf2a9438b",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi/en match for this state frame; the label «Khung thiết kế, chưa phải câu đưa lên app» is a draft marker that must not reach users (and «chữ trên trang này» should read «nội dung trang này» if kept).",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "The visible draft label and «Chờ xác nhận» tag are honest, and «Có, để trả lời bạn» is a true statement. The page must not ship while the label remains and unconfirmed provider facts are open.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "PASS",
+          "note": "«Có, để trả lời bạn» is true: the message goes through the server to a model. The draft label stays design-only and the page must not ship while its other sections are unconfirmed.",
+          "evidence": "rights: nilaza-original. (a) TRUE: supabase/functions/ai-persona-chat/index.ts:240-247 (messages built) and :269-305 (sent to the model route).",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S31-66",
+      "frame": "S31 · C4",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "c6d2412686c3c83201e3b171c29553295d3c7c4efe340cde078ffe5e3fa04877",
+      "verdict": "BLOCK",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi/en match and the terms (Nhật ký/Journal, Người dẫn/Guide) are consistent with V2.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Only verified facts for guest mode with the unconfirmed tag; no overstatement.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "BLOCK",
+          "note": "«Nhật ký lưu trên điện thoại này. Tin nhắn gửi Người dẫn đi qua máy chủ để có câu trả lời.» is false for guests: they have no Journal and cannot message a Guide.",
+          "evidence": "rights: nilaza-original. (b) FALSE: apps/mobile/src/features/guest/GuestPreview.tsx:9-16 and :158; apps/mobile/App.tsx:6126-6145.",
+          "proposedFix": {
+            "vi": "Chuyện bạn kể nằm ở đâu? Ở chế độ khách bạn chưa viết Nhật ký hay trò chuyện với Người dẫn; hai việc đó cần tài khoản. Lá bài bạn rút được ghi theo thiết bị này để giữ cho bạn khi đăng nhập.",
+            "en": "Where does what you share live? In guest mode you do not write a Journal or chat with a Guide; both need an account. A card you draw is recorded for this device so it can be kept for you when you sign in."
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "Sta-S32-67",
+      "frame": "S32 · C4",
+      "story": "Bản ra mắt đầu",
+      "contentSha256": "d37a793495f5be656778c792abd77521eb8e6a723fa317f1686532f4ba2f9756",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Trang này là chữ cố định trong app» (en «fixed text») is developer wording and a calque; the designer note says the assumption is not yet confirmed with engineering.",
+          "evidence": "none",
+          "proposedFix": {
+            "vi": "«Trang này nằm sẵn trong app nên bạn vẫn đọc được khi không có mạng.» (use only once engineering confirms it.)",
+            "en": "«This page is built into the app, so you can still read it without a connection.» (use only once engineering confirms it.)"
+          }
+        },
+        {
+          "role": "safety-ethics",
+          "result": "UNSURE",
+          "note": "«Trang này là chữ cố định trong app nên vẫn đọc được khi không có mạng» rests on an assumption the designer says engineering has not confirmed; if the page is fixed text, the promise in V1 that «trang này sẽ cập nhật theo» only holds with an app update, which could show a stale privacy statement.",
+          "evidence": "designNotes: assumption, needs engineering confirmation",
+          "proposedFix": {
+            "vi": null,
+            "en": null
+          }
+        },
+        {
+          "role": "sources-claims",
+          "result": "REVISE",
+          "note": "«Trang này là chữ cố định trong app nên vẫn đọc được khi không có mạng» is an engineering assumption the designer note says is not confirmed, and it conflicts with the privacy page promising to be updated when the provider changes (fixed text needs an app update).",
+          "evidence": "rights: nilaza-original. (c) UNVERIFIED: designNotes of this frame ('Giả định… Cần xác nhận với kỹ thuật'); no privacy-page code exists yet.",
+          "proposedFix": {
+            "vi": "Giữ câu này chỉ khi kỹ thuật xác nhận trang nằm trong app; nếu không, dùng «Cần có mạng để mở trang này. Hãy thử lại khi có mạng.»",
+            "en": "Keep this sentence only if engineering confirms the page is bundled in the app; otherwise use «You need a connection to open this page. Please try again when you are back online.»"
+          }
+        }
+      ],
+      "ownerSpotCheck": true
+    }
+  ],
+  "summary": {
+    "pass": 10,
+    "revise": 40,
+    "block": 18,
+    "unsure": 0
+  },
+  "notVerified": [
+    "Không có chuyên gia con người; reviewer là AI chỉ đọc chữ và mã, không thấy điểm ảnh.",
+    "Chưa chạy lượt rà thứ hai sau khi sửa (round 1 duy nhất).",
+    "Không dùng engine thứ hai (mca second_opinion) dù chữ riêng tư có rủi ro cao; nên chạy khi sửa xong.",
+    "Sự thật về nhà cung cấp AI, giữ tin, truy cập của đội, sao lưu chưa được Owner hay luật sư xác nhận nên reviewer không thể xác minh.",
+    "Các mốc 30/60/85/90 ngày và ân hạn 14 ngày vẫn là đề xuất.",
+    "Lời Owner về nhà cung cấp AI (Anthropic, OpenAI, Google, DeepSeek) và việc không dùng dữ liệu để huấn luyện chưa được đối chiếu với hợp đồng hay chính sách của từng nhà cung cấp."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": "2026-12-15",
+    "note": "Owner đã trả lời mười câu hỏi mở trong chat 15/12/2026 (chi tiết ở tệp .vi.md, mục «Owner trả lời mười câu»). Chữ chưa được duyệt: phải sửa theo các câu trả lời và rà vòng 2. Câu 1 và câu 12 về đồng hồ lưu trữ chưa được trả lời."
+  }
+}

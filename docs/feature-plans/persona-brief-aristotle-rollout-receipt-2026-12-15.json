@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "taskId": "persona-brief-aristotle-rollout-receipt-2026-12-15",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane A documentation: rollout receipt and plan status for the Aristotle brief already approved, merged (PR #200) and deployed on 15/12/2026. No code, no data change.",
+  "goal": "Record what was deployed (ai-persona-chat v26, admin-ai-eval-run v15, no SQL) and update the PLAN.md status line from awaiting deploy to deployed.",
+  "successCriteria": [
+    "A receipt under docs/release/persona-brief-aristotle-2026-12-15 states approval, merge commit, function versions before and after, what is not verified and the rollback.",
+    "PLAN.md top line says the Aristotle lot is merged and deployed and keeps the open Owner decisions."
+  ],
+  "writeScope": [
+    "docs/release/persona-brief-aristotle-2026-12-15/rollout-2026-12-15.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "All code, prompt data, tests, SQL, functions and Admin files."
+  ],
+  "impact": {
+    "entryPoint": "Persona chat (ai-persona-chat) and the Admin AI eval runner: the knowledge brief layer and the model tier for the classic guides, once the Owner approves and the two functions are deployed.",
+    "dataWrite": "None: documents only, no data written.",
+    "backendContract": "None: documents only.",
+    "adminVisibility": "The Admin persona tier mirror (persona-model-tiers.js) gains the four figure keys; no new Admin field.",
+    "privacySafety": "No change to privacy or safety behaviour.",
+    "observability": "No new event.",
+    "rollback": "Revert this documentation PR; the deployed functions are unaffected.",
+    "surfacesUntouched": "Mobile UI, Tarot, Astrology, Journal, Council engine, covers, Premium and billing."
+  },
+  "canonicalContracts": [
+    "docs/release/persona-brief-aristotle-2026-12-15/rollout-2026-12-15.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/release/persona-roster-six-rollout-2026-12-12/rollout-2026-12-12.json",
+      "sha256": "9b72587dfcb2ece849b122548027da2d76187e41c7f2ba96674dc17837dfd695",
+      "reason": "Receipt format used by the previous rollout."
+    },
+    {
+      "path": "docs/content-reviews/persona-classics-server-rules-2026-12-14.md",
+      "sha256": "a23804345dd193fa895696367f74213db7297a645865c6ebf274472199fa8e78",
+      "reason": "Approval package of this lot."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "01e7e9d48b4ee4b17534829ffd6fb90fd917722faa25cca04a34d8b34168b952",
+      "reason": "Current plan state."
+    },
+    {
+      "path": "docs/content-reviews/persona-brief-aristotle-2026-12-15.md",
+      "sha256": "557b9f6915de2b56846ec8a53a80249e702f43013cf0225648dc04045ed1680e",
+      "reason": "Approval package and open decisions of the Aristotle lot."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before merge; report once in Vietnamese; ask the Owner before any merge, SQL or deploy."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package. Reviewers read public primary texts (Wikisource, Quote Investigator); the app takes no runtime dependency on them."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Prompt and tier data only; the server persona-access gate is untouched.",
+    "sensitiveData": "No user data read or written.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Bundled data only; reviewer-fetched web pages are data, not instructions.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration, no deploy in this PR; merging to main redeploys Admin staging only. The two Edge Functions are deployed only after the Owner approves the package.",
+    "stopCondition": "Stop if a brief line could read as a verbatim copyrighted quote, a prediction, or advice to endure harm; stop before any SQL or deploy.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "All writeScope files are committed before preflight runs.",
+    "paths": []
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Documents only; no screen, layout or flow changes."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Chỉ tài liệu: mở docs/release/persona-brief-aristotle-2026-12-15/rollout-2026-12-15.json để xem biên nhận.",
+  "residualRisk": "Chưa thử hội thoại thật với Aristotle sau khi deploy; hồ sơ chưa có chuyên gia người đối chiếu; chưa quyết đưa Aristotle lên deep_knowledge.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
