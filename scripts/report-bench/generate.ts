@@ -8,7 +8,7 @@ import { BudgetGuard, projectStepMicro } from "./budget.ts";
 
 export type ProviderId = "openrouter" | "anthropic";
 export type ModelRef = { provider: ProviderId; model: string };
-export type Role = "single" | "blueprint" | "writer" | "editor";
+export type Role = "single" | "blueprint" | "writer" | "writer_retry" | "editor";
 
 export function parseModelRef(text: string): ModelRef {
   const at = text.indexOf(":");
