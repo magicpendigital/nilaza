@@ -450,6 +450,24 @@
       "featurePlans": [
         "docs/feature-plans/customer-privacy-plan-screens-2026-12-14.json"
       ]
+    },
+    {
+      "id": "chat-room-v5-2026-12-15",
+      "title": "Phòng chat dùng chung v5 (Hội đồng, Người dẫn, Oracle, menu ⋮, ⓘ, chia sẻ); Oracle là trợ lý của cả Nilaza, bỏ «Ở lại đây»",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-chat-v5-2026-12-15",
+      "screens": [
+        "Ghi chú: quyết định của Owner 15/12, câu hỏi còn mở, chưa kiểm chứng (board chat5-Notes)",
+        "Hội đồng: hiện tại (ảnh Android thật) và bản thiết kế lại, bàn phím tắt, đang gõ, hết lượt hôm nay (board chat5-Council)",
+        "Chat người dẫn: hiện tại và bản thiết kế lại (board chat5-Persona)",
+        "Oracle: mở đầu, trả lời có thẻ cửa, đang gõ, hỏi về Nilaza, sau khi mở người dẫn, sau khi Lưu; bảng «Bấm thẻ thì app làm gì»; quy tắc thẻ (board chat5-Oracle)",
+        "Lớp phủ dùng chung: menu ⋮, thông tin ⓘ, chia sẻ thẻ, cho cả ba phòng (board chat5-Overlays)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-15",
+      "approvalNote": "Owner 15/12/2026 «Duyệt thiết kế» (phòng chat bản 2) và chốt: Oracle là trợ lý AI tổng hợp kiến thức của cả Nilaza, giúp khám phá ứng dụng và nối người dùng tới tính năng và người dẫn AI phù hợp; bỏ nút «Ở lại đây» (nhắn tiếp là ở lại), mọi gợi ý phải dẫn tới hành động có ý nghĩa. Chỉ duyệt thiết kế, KHÔNG duyệt mã, SQL hay deploy. Phân tích UX: docs/design/ux-analysis/chat-room-v5-2026-12-15.md. Bảng khách hàng: docs/customer-reviews/chat-room-v5-2026-12-15.md (phần Oracle bản 3 chưa chạy lại bảng giả định). Bản chạy thử bấm được: https://claude.ai/artifact/8yUvmia5dmBi412Ub6dQkS. Chữ trong khung là chữ mẫu, chưa qua nilaza-content-review. Chưa thử trên máy thật (bàn phím, chữ 150%, TalkBack).",
+      "featurePlans": [
+        "docs/feature-plans/chat-room-v5-design-2026-12-15.json"
+      ]
     }
   ]
 }
