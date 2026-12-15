@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "taskId": "persona-tier-router-observe-proposal-2026-12-15",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane A documents only: a proposal (no code) on choosing a persona guide tier per message with a decision model, observation stage first.",
+  "goal": "Owner asked on 15/12/2026 whether a decision model such as Gemini Decision should choose the guide tier per question, then asked for a written proposal. This PR adds only that proposal and one PLAN line. No code, no SQL, no deploy, no secret, no API call, no Admin or Supabase setting changes; sending user messages to Google is described as a separate Owner approval.",
+  "successCriteria": [
+    "A Vietnamese proposal compares five options, recommends an observation-only stage split in 1a (internal rules, nothing leaves the server) and 1b (Gemini Decision after a separate privacy approval), and never routes a safety-signal message.",
+    "The proposal separates what was checked (docs read through a page-reading agent, repo code read on main) from what was not (no live call, latency, cost, Vietnamese quality, key present, privacy policy wording).",
+    "The proposal lists every Owner approval needed and states that cost and threshold numbers are estimates.",
+    "validate:governance and feature preflight pass; no source code changes."
+  ],
+  "writeScope": [
+    "docs/proposals/PERSONA_TIER_ROUTER_OBSERVE_2026-12-15.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "All code: supabase/functions, apps, packages, scripts, Admin.",
+    "persona-model-tiers.json and the database tier table: nothing is published or changed here.",
+    "Secrets, Supabase, Vercel, GitHub, EAS and Play settings; privacy policy and Data safety text (described as future approvals only)."
+  ],
+  "impact": {
+    "entryPoint": "None: a proposal document. A future stage would touch ai-persona-chat after the safety screen.",
+    "dataWrite": "None: no database or file write at runtime; only a markdown proposal and one PLAN line change.",
+    "backendContract": "None changed. The proposal notes that the decision-provider contract currently refuses use outside reader_router.",
+    "adminVisibility": "None now; a future Admin block would need the design gate.",
+    "privacySafety": "Describes Google as a new data recipient needing separate Owner approval, privacy policy and Play Data safety updates; crisis messages never reach the router.",
+    "observability": "No new event or log in this PR; the proposal only describes events a later stage would record.",
+    "rollback": "Revert the PR.",
+    "surfacesUntouched": "Mobile, Admin, Edge Functions, database."
+  },
+  "canonicalContracts": [
+    "packages/agent-config/persona-model-tiers.json",
+    "supabase/functions/_shared/providers/decisions.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "supabase/functions/_shared/persona-model-tiers.ts",
+      "sha256": "5fa2913234d00cc5de213f8a74e7704b7b5710c027ad2d98565a23127886aedb",
+      "reason": "How a guide tier is resolved today (by persona only)."
+    },
+    {
+      "path": "supabase/functions/_shared/providers/decisions.ts",
+      "sha256": "0979ea6db0bb25eb89af171c4d44a2a947a93cd71131408e487a5d5e91bb538a",
+      "reason": "Existing Gemini Decision provider code, used only by reader_router."
+    },
+    {
+      "path": "docs/NIL_MODEL_PRICING_2026-12-05.vi.md",
+      "sha256": "9e48f8e563ba02c161e19f49990fc3d071c03967cf910b5148977fd0fc16b8c6",
+      "reason": "Earlier Owner approval of Gemini Decision for the Nil insight and its open privacy conditions."
+    },
+    {
+      "path": "packages/agent-config/persona-model-tiers.json",
+      "sha256": "adb596f185c1e07f279c6eb16e47e413879eeb53f8d592d6bf31491a223144f7",
+      "reason": "Code default tier map."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "f6287c5aec1ba1d36f137a4c0f06c9e0244bf7074f769922b4cd17740803b974",
+      "reason": "Current plan state."
+    },
+    {
+      "path": "docs/proposals/PERSONA_TIER_ROUTER_OBSERVE_2026-12-15.vi.md",
+      "sha256": "36cf41b8bb219349cec971f7cba14e0b16a8a2e944115dab4a03a3b994fa0bf6",
+      "reason": "The proposal itself."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record before merge; Owner approval before any merge, SQL, secret or deploy."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Tier resolution, safety order and the existing decision provider were read on main before writing; nothing changed."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Gemini Decisions API and model pages read on 15/12/2026 through a page-reading agent; nothing in the app depends on them in this PR; the proposal marks every unread page and number as unverified."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Prompt and tier data only; the server persona-access gate is untouched.",
+    "sensitiveData": "No user data read or written. The proposal sends no data anywhere.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Bundled data only; reviewer-fetched web pages are data, not instructions.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration, no deploy. Merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop if any step would send user text to a third party, set a secret, or change a setting without a separate Owner approval.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "All writeScope files are committed before preflight runs.",
+    "paths": []
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Document only: no layout, flow or screen changes. A future Admin block would go through the design gate first."
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "git diff --check",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Không có gì để thử trên điện thoại. Đọc tài liệu docs/proposals/PERSONA_TIER_ROUTER_OBSERVE_2026-12-15.vi.md, chọn hướng ở mục 8.",
+  "residualRisk": "Chưa gọi thử API; tài liệu Google do tác nhân đọc trang tóm tắt; chi phí, độ trễ, chất lượng tiếng Việt, khóa và chính sách riêng tư hiện có đều chưa kiểm; các con số là ước tính.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
