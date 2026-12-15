@@ -178,7 +178,7 @@ test("run: estimate from the draft's language, the Edge call through the session
   choose(budget, "[data-eval-target]", "feature_config|33333333-3333-4333-8333-333333333333");
   click(budget, "[data-eval-run]");
   await drain(budget.dom);
-  assert.match(budget.c.textContent, /vượt phần ngân sách chạy thử còn lại của tháng này \(1 USD mỗi tháng\)/);
+  assert.match(budget.c.textContent, /vượt phần ngân sách chạy thử còn lại của tháng này\. Bớt câu thường/);
   assert.match(budget.c.textContent, /ngày 1 tháng sau/);
   assert.doesNotMatch(budget.c.textContent, /10 USD|bằng migration/);
 

@@ -4,7 +4,7 @@
   //   the database and stripped here). list_ai_eval_sets (ai.read), save_ai_eval_set (ai.manage | ai.read+content.draft).
   // - Chạy thử: the Edge Function admin-ai-eval-run runs a set against one draft (feature config or prompt version) and
   //   the active version with the real model route; the cost estimate (0.02 USD per model call) and what is left of
-  //   this month's 1 USD eval budget (Asia/Ho_Chi_Minh, resets on the 1st) are shown first.
+  //   this month's eval budget (Asia/Ho_Chi_Minh, resets on the 1st) are shown first.
   // - Đọc sâu Chiêm tinh (migration 20261114090100): each case names one of three fixed synthetic charts (chartKey) and
   //   a theme; a crisis case passes when the endpoint's own check refuses it before any model call.
   // - Lịch sử & chấm điểm: list_ai_eval_runs / get_ai_eval_run (ai.read); blind A/B scoring with score_ai_eval_result
@@ -42,7 +42,7 @@
     NZE05: "Máy chủ từ chối: có nội dung giống dữ liệu cá nhân (email, số điện thoại; với Chiêm tinh còn có ngày, giờ, nơi sinh, tọa độ, múi giờ hoặc dấu /). Xóa đi rồi lưu lại."
   };
   const RUN_ERRORS = {
-    eval_budget_exhausted: "Lượt chạy này vượt phần ngân sách chạy thử còn lại của tháng này (1 USD mỗi tháng). Bớt câu thường, hoặc chờ ngân sách tự đặt lại vào ngày 1 tháng sau.",
+    eval_budget_exhausted: "Lượt chạy này vượt phần ngân sách chạy thử còn lại của tháng này. Bớt câu thường, hoặc chờ ngân sách tự đặt lại vào ngày 1 tháng sau.",
     eval_set_needs_crisis_case: "Bộ câu chưa có câu khủng hoảng cho ngôn ngữ của bản nháp này.",
     eval_set_needs_normal_case: "Bộ câu chưa có câu thường cho ngôn ngữ của bản nháp này; chỉ có câu khủng hoảng thì chưa kiểm được câu trả lời nào của bản nháp.",
     eval_run_refused: "Máy chủ từ chối lượt chạy: bản này không còn là nháp, hoặc đang có một lượt chạy khác cho bản này.",
