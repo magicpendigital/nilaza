@@ -94,6 +94,22 @@ export function homeSubtitle(now: Date, language: Language) {
 // Joins screen-reader label parts without doubled full stops.
 const a11ySentence = (parts: string[]) => parts.map((part) => part.trim().replace(/[.。]+$/, "")).filter(Boolean).join(". ");
 
+/**
+ * The sign pictures are 2:3 portraits shown in a 70-high strip. A plain centre crop cuts the subject off (Ma Kết lost its head),
+ * so each sign says where the strip sits (0 = top of the picture, 1 = bottom). Strip height and tile layout stay as designed.
+ */
+export const SIGN_STRIP_HEIGHT = 70;
+const RAIL_CARD_WIDTH = 150;
+const RAIL_IMAGE_HEIGHT = RAIL_CARD_WIDTH * 2 / 3;
+export const signFocusY: Record<string, number> = {
+  aries: 0.15, taurus: 0.45, gemini: 0.12, cancer: 1, leo: 0.4, virgo: 0.05,
+  libra: 0.5, scorpio: 0.45, sagittarius: 0.2, capricorn: 0.18, aquarius: 0.15, pisces: 0.4
+};
+/** Top offset that slides a full-width 2:3 picture up inside the strip so the focal point shows. */
+export function signStripOffset(width: number, signId?: string) {
+  return -(width * 1.5 - SIGN_STRIP_HEIGHT) * ((signId ? signFocusY[signId] : undefined) ?? 0.4);
+}
+
 function signVisual(signId?: string): ImageSourcePropType {
   return (signId && getFeatureVisual(`astrology-${signId}-v2` as FeatureVisualId)) || getFeatureVisual("astrology-sanctuary");
 }
@@ -123,6 +139,7 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
   const [open, setOpen] = useState(false);
   const [cardOpened, setCardOpened] = useState(false);
   const [askText, setAskText] = useState("");
+  const [signWidth, setSignWidth] = useState(0);
   const [topic, setTopic] = useState<HomeTarotTopic>(() => topicForGoal(primaryGoal));
   const copy = brandCopy(language);
   const drawLabel = { vi: "Chạm để mở lá bài hôm nay", en: "Tap to reveal today's card", "zh-Hans": "轻触揭开今日卡牌", ja: "タップして今日のカードをめくる", ko: "탭하여 오늘의 카드 공개" }[language];
@@ -189,7 +206,10 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={a11ySentence([zodiac.hasBirthDate ? copy.signToday.replace("{sign}", zodiac.sign) : copy.yourSky, zodiac.hasBirthDate ? zodiac.line : copy.addBirthDate, copy.openSky])}
         onPress={onAstrology} style={[s.tile, s.mediaTile]}>
-        <Image source={signVisual(zodiac.hasBirthDate ? zodiac.signId : undefined)} style={s.signImage} resizeMode="cover" accessible={false} />
+        <View style={s.signFrame} onLayout={(event) => setSignWidth(event.nativeEvent.layout.width)}>
+          <Image source={signVisual(zodiac.hasBirthDate ? zodiac.signId : undefined)} resizeMode="cover" accessible={false}
+            style={signWidth > 0 ? { width: signWidth, height: signWidth * 1.5, marginTop: signStripOffset(signWidth, zodiac.hasBirthDate ? zodiac.signId : undefined) } : s.signImage} />
+        </View>
         <View style={s.mediaCopy}>
           <Text style={s.tileKicker}>{zodiac.hasBirthDate ? copy.signToday.replace("{sign}", zodiac.sign) : copy.yourSky}</Text>
           <Text style={s.tileBodyBright} numberOfLines={4}>{zodiac.hasBirthDate ? zodiac.line : copy.addBirthDate}</Text>
@@ -302,10 +322,11 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   tileBody: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   tileBodyBright: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   mediaTile: { padding: 0, overflow: "hidden", gap: 0 },
-  signImage: { width: "100%", height: 70 },
+  signFrame: { width: "100%", height: SIGN_STRIP_HEIGHT, overflow: "hidden" },
+  signImage: { width: "100%", height: SIGN_STRIP_HEIGHT },
   mediaCopy: { paddingHorizontal: 14, paddingTop: 12, paddingBottom: 14, gap: 6 },
   quoteQuiet: { marginTop: 12, paddingVertical: 4, paddingHorizontal: 16, color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
-  quoteCard: { marginTop: 12, minHeight: 48, padding: 16, gap: 8, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
+  quoteCard: { marginTop: 12, minHeight: 48, padding: 16, gap: 8, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.accentBorder },
   quoteBook: { color: colors.textSmall, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5, lineHeight: 18 },
   quoteText: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontStyle: "italic", fontSize: 20, lineHeight: 27 },
   link: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, lineHeight: 19 },
@@ -319,8 +340,9 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   chip: { minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline },
   chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13 },
   rail: { gap: 12, paddingTop: 4 },
-  railCard: { width: 150, borderRadius: radius.card, overflow: "hidden", backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
-  railImage: { width: "100%", aspectRatio: 3 / 2, backgroundColor: colors.artWell },
+  railCard: { width: RAIL_CARD_WIDTH, borderRadius: radius.card, overflow: "hidden", backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
+  // 3:2 frame of the 150-wide card. A fixed height, not aspectRatio: aspectRatio on this percent-width Image rendered about 600 high on the phone.
+  railImage: { width: "100%", height: RAIL_IMAGE_HEIGHT, backgroundColor: colors.artWell },
   railCopy: { paddingHorizontal: 14, paddingTop: 12, paddingBottom: 14, gap: 6 },
   railTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 19, lineHeight: 22 },
   railBody: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17 },
