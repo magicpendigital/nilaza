@@ -55,7 +55,7 @@
     },
     {
       "path": "docs/design/ARTIFACT_REGISTRY.json",
-      "sha256": "e0b2ea5124c2b51abb37fb4d52475306c88921654542adeb6b0449c09266fb9b",
+      "sha256": "b420d6d2445e0554156aff2c81d0d7eb20639aa62454204d9f3b86c6b423cde7",
       "reason": "Entry customer-privacy-plan-2026-12-14 đã owner-approved; không sửa ở lô này."
     }
   ],
