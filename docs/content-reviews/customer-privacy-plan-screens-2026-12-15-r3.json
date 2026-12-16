@@ -1,0 +1,1744 @@
+{
+ "schemaVersion": 1,
+ "batchId": "customer-privacy-plan-screens-2026-12-15-r3",
+ "feature": "Chữ bốn màn phía khách sau tám câu trả lời của Owner (16/12), vòng 5 và 6",
+ "dataFiles": [
+  "docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-15.copy.json"
+ ],
+ "reviewedAt": "2026-12-17",
+ "editor": "editor-in-chief agent (Claude Code, phiên này)",
+ "drafter": "AI: một sub-agent soạn áp tám câu trả lời, người điều phối sửa theo lời khuyên của reviewer; người rà là sub-agent độc lập (ngôn ngữ, an toàn, đối chiếu mã), khác với người soạn",
+ "panel": [
+  "language-translation",
+  "safety-ethics",
+  "sources-claims"
+ ],
+ "supersedes": "Với 27 khung dưới đây, kết quả này thay cho kết quả trong customer-privacy-plan-screens-2026-12-15-r2.json (mã băm cũ không còn khớp). Các khung khác giữ nguyên chữ và kết quả của vòng 2 đến 4.",
+ "hashMethod": "sha256 của JSON (khóa sắp xếp, UTF-8) danh sách [k, label, chữ] của strings và variants, theo vi hoặc en.",
+ "items": [
+  {
+   "id": "Arc-A2-01",
+   "frame": "A2 · Tối · Hộp thư",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "realDelete",
+    "pushNotices"
+   ],
+   "contentSha256": "d5514bc2eda448bcacc30de48d372ec4d521333a250964c54de6b8a8f2b410d5",
+   "contentSha256En": "5d4c2840ee0d075a2ea745e96a8037c5a5fb6e12daea81d915014e99695e37bc",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "«Thông báo» / “Notifications” is natural and clearly separate from «thông báo đẩy» / “push notification”; c1.inbox.pushLine and c1.push.body match vi/en and carry no conversation content. Round-1 clash (Guide vs how-to) stays fixed.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Calm, true in the archive+realDelete+pushNotices state; the push text c1.push.body is generic (no chat text, names or topics) and c1.inbox.pushLine states that plainly. No pressure, no absolute claim.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.inbox.pushLine states exactly what the repo does (in-app inbox always on, push only if the user turns it on, generic text) and «Thông báo» is the real inbox title, distinct from «thông báo đẩy». The welcome/how-to sample rows are not in the repo (needs code) and carry no factual claim.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Arc-A3-02",
+   "frame": "A3 · Tối · Chi tiết",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete",
+    "export"
+   ],
+   "contentSha256": "72f853bab842f8fe8b06730837fcff18de20bbf2aa28926620a3ea3df3e6bd15",
+   "contentSha256En": "a6d8f6a381ba767faba61a406a60d46be11150d3dea05bb98fb77aca42f863aa",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.keep.desc and c1.date.basis state the 90-days-from-tap rule consistently with the label «Giữ thêm 90 ngày»; vi and en agree and the round-1 calques («counted again», «share») are gone.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.keep.desc and c1.date.basis state the 90-days-from-tap rule consistently; c1.delete.desc says only what the user can do (\"bạn không lấy lại được\"), no provider/backup promise; Download and Delete now carry equal weight.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.keep.desc and c1.date.basis state the Owner's 90-days-from-tap rule consistently with c1.keep.button and c1.detail.body; c1.delete.desc says only what the user can do («không lấy lại được»), no backup or erasure claim.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Arc-A4-03",
+   "frame": "A4 · Tối · Xóa ngay",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "archive",
+    "realDelete",
+    "export"
+   ],
+   "contentSha256": "d337337f8276a6d7c08c83f9aeff6ab4ad7aed8226ef7ad1beb8b66b1f059d26",
+   "contentSha256En": "63ad0b0a3255da113677df281904a06b178e3db31f8fc146be024444da6cd885",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "REVISE",
+     "note": "Variant c1.delete.dialogNotebook: vi «Bạn xóa riêng các dòng đó trong Sổ ghi nhớ» states a fact/instruction while en says “You can delete those lines separately”; the permission («có thể») is dropped in vi.",
+     "proposedFix": {
+      "vi": "Các dòng trong Sổ ghi nhớ được tạo từ cuộc trò chuyện này vẫn được giữ. Bạn có thể xóa riêng các dòng đó trong Sổ ghi nhớ.",
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Dialog is scoped to the user's own account, equal-weight buttons; the memoryNotebook variant clearly tells that notebook lines stay and are deleted separately, which is honest and does not hide a privacy consequence. Needs code: dialog variant only when memoryNotebook is open.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "Dialog text promises only what the user can do; the memoryNotebook variant («các dòng ... vẫn được giữ. Bạn xóa riêng») matches Owner decision 16/12 #6. Code must show the notebook sentence only when memoryNotebook is open (and ideally only when lines from this conversation exist).",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "Variant c1.delete.dialogNotebook now reads «Bạn có thể xóa riêng các dòng đó trong Sổ ghi nhớ» and matches en “You can delete those lines separately”; the permission is restored. Rest of the frame is calm and vi/en agree. (Needs code: memoryNotebook for the variant.)",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "The dialog says only what the user can do («Sau khi xóa, bạn không lấy lại được cuộc trò chuyện này.»), buttons are equal weight, and the new variant c1.delete.dialogNotebook now matches vi/en («Bạn có thể xóa riêng các dòng đó» / “You can delete those lines separately”) and Owner decision 16/12 #6. Needs code: show the notebook sentence only when memoryNotebook is open.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "PASS",
+     "note": "Round-5 vi/en gap cured: c1.delete.dialogNotebook now carries «Bạn có thể xóa riêng» = “You can delete those lines separately”, and it matches Owner decision 16/12 #6 (lines stay when a conversation is deleted). Dialog body promises only what the user can do.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6."
+  },
+  {
+   "id": "Arc-A7-06",
+   "frame": "A7 · Tối · Cách tính",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete"
+   ],
+   "contentSha256": "4ea2bda8f24c767202edf1ba7bf0755cc1d8c265d141cf5a9625ddbd5b734468",
+   "contentSha256En": "891f3074498af61628d1b4c7e50fc9ce1f6342690fd770bf355ca6e49e2cfde4",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.why.resetNote, c1.why.explain and c1.date.basis say the same thing (restart from a new message; tap + 90 days; not from opening the app) in natural vi and en; «Nhắc nhẹ / Nhắc thêm một lần» are used correctly. The code question on tap-then-message order is a note for engineering, not a copy defect.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Timeline is gentle (no countdown), reset rule (new message restarts, tap = +90 days) is consistent with Owner decisions 4 and 5. Needs code: the rows ngày 30/60/85/90 must be derived from the effective anchor (later of last message and keep tap), otherwise a kept chat would show a stale ngày-90 date; engineering question already listed.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "The 30/60/85/90 marks, the startNote and both rules (new message restarts, tap counts 90 days from the tap) agree; because a new message is always later than an earlier tap, «mốc mới nhất» in c1.date.basis never conflicts with c1.why.resetNote. The engineering open question is therefore moot but harmless.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Arc-A9-08",
+   "frame": "A9 · Tối · Ân hạn",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete",
+    "export",
+    "pushNotices"
+   ],
+   "contentSha256": "b2cb38653be3496b791a0141cb3de2b9e4c55548c0ca94782aed643e1dc28a04",
+   "contentSha256En": "f6852a80b2a8d0f7ba89f904899e9e0c1a06af3add75d23a9ba730bc6a6de8c9",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.notice.bodyFull states default rule, 14 days of grace and the tap + 90 days rule in order, so the first sentence is qualified by the third; vi/en match and «Thông báo» wording is consistent. Placeholders {startDate}, {graceEnd} match in both languages.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "REVISE",
+     "note": "c1.notice.bodyFull opens with \"các cuộc trò chuyện đã quá 90 ngày kể từ tin cuối của bạn sẽ được xóa\", which is false for a chat the user already kept (due date = tap + 90) and can alarm that user until the later sentence; the 90-from-tap anchor is not in the first sentence. Also (Owner, not a defect) a person who never opens the app and has no push gets no notice.",
+     "proposedFix": {
+      "vi": "Từ ngày {startDate}, các cuộc trò chuyện đã đến hạn xóa sẽ được xóa. Đến hạn là sau 90 ngày kể từ tin cuối của bạn, hoặc kể từ ngày bạn bấm «Giữ thêm 90 ngày» nếu mốc đó mới hơn. Cuộc nào đã quá hạn trước ngày đó có thêm 14 ngày, đến hết ngày {graceEnd}, để chọn giữ thêm, tải về hoặc xóa.",
+      "en": "From {startDate}, conversations that are due for deletion will be deleted. A conversation is due 90 days after your last message, or 90 days after the day you tapped “Keep for 90 more days” if that is more recent. Any conversation already past due before then gets 14 more days, until the end of {graceEnd}, to keep it longer, download it or delete it."
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "REVISE",
+     "note": "c1.notice.bodyFull says «các cuộc trò chuyện đã quá 90 ngày kể từ tin cuối của bạn sẽ được xóa», which is false for a conversation kept by «Giữ thêm 90 ngày» (its date is counted from the tap); the last sentence repairs it only afterwards and may alarm a user who already kept the chat. Rest (7-day notice, 14-day grace, generic push, «Thông báo») is consistent.",
+     "proposedFix": {
+      "vi": "Từ ngày {startDate}, các cuộc trò chuyện đã đến hạn xóa sẽ được xóa; hạn là 90 ngày sau tin cuối của bạn, hoặc sau ngày bạn bấm «Giữ thêm 90 ngày» nếu ngày đó mới hơn. Cuộc nào đã quá hạn trước ngày đó có thêm 14 ngày, đến hết ngày {graceEnd}, để chọn giữ thêm, tải về hoặc xóa.",
+      "en": "From {startDate}, conversations that are due for deletion will be deleted; the due date is 90 days after your last message, or after the day you tapped “Keep for 90 more days” if that is more recent. Any conversation already past due before then gets 14 more days, until the end of {graceEnd}, to keep it longer, download it or delete it."
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "c1.notice.bodyFull now states the rule, the 90-day tap rule and the 14-day grace in a clear order, and vi/en and placeholders ({startDate}, {graceEnd}) match. Terms Thông báo / thông báo đẩy are consistent. (Needs code: pushNotices, realDelete, export.)",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "c1.notice.bodyFull now says a conversation is due 90 days after the last message «hoặc kể từ ngày bạn bấm «Giữ thêm 90 ngày» nếu mốc đó mới hơn», so it is no longer false for a kept chat; vi/en and placeholders match. Owner note (not a defect, already in openQuestions): a person who never opens the app and has no push sees no notice before real deletion.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "PASS",
+     "note": "c1.notice.bodyFull now opens with «Đến hạn là sau 90 ngày kể từ tin cuối của bạn, hoặc kể từ ngày bạn bấm «Giữ thêm 90 ngày» nếu mốc đó mới hơn», so the 'kept chat' anchor is in the first sentence; 7-day notice, 14-day grace, generic push and «Thông báo» match Owner decisions 15/12 and 16/12.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6."
+  },
+  {
+   "id": "Arc-A9-09",
+   "frame": "A9 · Tối · Chưa có tải về",
+   "story": "Khi xóa thật được bật, chưa có Tải về",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete",
+    "pushNotices"
+   ],
+   "contentSha256": "816943455670e52de806037f644b89b72af2bb9d58160eac9012015dbbcea287",
+   "contentSha256En": "6e6abff83d98d6c28ce5c86c432e65fd31579c2d02af628805b7c41de26c1311",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.notice.bodyNoExport is consistent with the full variant and adds a clear «Hiện bạn chưa tải về hoặc xóa ngay được» / “For now you cannot download or delete a conversation yourself”; vi and en agree.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "REVISE",
+     "note": "Same defect in c1.notice.bodyNoExport: \"đã quá 90 ngày kể từ tin cuối của bạn sẽ được xóa\" ignores a keep tap, so it is false for kept chats. Also note for Owner: real deletion with neither Tải về nor Xóa ngay means users cannot take a copy first except by e-mailing support.",
+     "proposedFix": {
+      "vi": "Từ ngày {startDate}, các cuộc trò chuyện đã đến hạn xóa sẽ được xóa. Đến hạn là sau 90 ngày kể từ tin cuối của bạn, hoặc kể từ ngày bạn bấm «Giữ thêm 90 ngày» nếu mốc đó mới hơn. Cuộc nào đã quá hạn trước ngày đó có thêm 14 ngày, đến hết ngày {graceEnd}, để giữ thêm. Hiện bạn chưa tải về hoặc xóa ngay được.",
+      "en": "From {startDate}, conversations that are due for deletion will be deleted. A conversation is due 90 days after your last message, or 90 days after the day you tapped “Keep for 90 more days” if that is more recent. Any conversation already past due before then gets 14 more days, until the end of {graceEnd}, to keep it longer. For now you cannot download or delete a conversation yourself."
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "REVISE",
+     "note": "Same defect as Arc-A9-08 in c1.notice.bodyNoExport: «đã quá 90 ngày kể từ tin cuối của bạn sẽ được xóa» is wrong for a chat kept by tap. «Hiện bạn chưa tải về hoặc xóa ngay được» is honest.",
+     "proposedFix": {
+      "vi": "Từ ngày {startDate}, các cuộc trò chuyện đã đến hạn xóa sẽ được xóa; hạn là 90 ngày sau tin cuối của bạn, hoặc sau ngày bạn bấm «Giữ thêm 90 ngày» nếu ngày đó mới hơn. Cuộc nào đã quá hạn trước ngày đó có thêm 14 ngày, đến hết ngày {graceEnd}, để giữ thêm. Hiện bạn chưa tải về hoặc xóa ngay được.",
+      "en": "From {startDate}, conversations that are due for deletion will be deleted; the due date is 90 days after your last message, or after the day you tapped “Keep for 90 more days” if that is more recent. Any conversation already past due before then gets 14 more days, until the end of {graceEnd}, to keep it longer. For now you cannot download or delete a conversation yourself."
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "c1.notice.bodyNoExport matches the full variant and the added «Hiện bạn chưa tải về hoặc xóa ngay được» equals “For now you cannot download or delete a conversation yourself”. Placeholders and terms consistent.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "c1.notice.bodyNoExport has the same corrected due-date rule and honestly adds «Hiện bạn chưa tải về hoặc xóa ngay được». Owner note: real deletion with neither Tải về nor Xóa ngay leaves no way to take a copy first (only {supportEmail} is offered in A10), worth confirming before enabling realDelete without export.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "PASS",
+     "note": "c1.notice.bodyNoExport has the same corrected due-date sentence; «Hiện bạn chưa tải về hoặc xóa ngay được» is honest for the state realDelete on, export off.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6."
+  },
+  {
+   "id": "Arc-A10-10",
+   "frame": "A10 · Tối · Bản ra mắt đầu",
+   "story": "Bản ra mắt đầu",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "pushNotices"
+   ],
+   "contentSha256": "10d72c536400fcbd4380c40db52dab85106703ab468c8ea3cb45423709f7eacc",
+   "contentSha256En": "68ed3c6b8040746468e7a8842f4271c513c89972632e962004257955591af3a2",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "REVISE",
+     "note": "c1.keep.desc says «ngày đến hạn xóa mới là 90 ngày sau ngày bạn bấm» but this frame says Nilaza does not delete anything yet and shows no due date, so the sentence points at a date the user never sees.",
+     "proposedFix": {
+      "vi": "cuộc trò chuyện ở lại; khi việc xóa bắt đầu, hạn xóa được tính 90 ngày từ ngày bạn bấm.",
+      "en": "the conversation stays; once deletion starts, its due date is counted 90 days from the day you tap."
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Honest first-release frame: nothing auto-deleted, 7-day notice promised (Owner decision), early deletion via {supportEmail}. c1.keep.desc mentions a \"ngày đến hạn xóa mới\" while the frame shows no due date; true as a rule (keepMore is built) and not frightening, Owner already asked to confirm.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.archived.firstBody and c1.firstRelease.supportLine are true in the first-release state: no automatic deletion exists and the 7-day notice is an Owner commitment; c1.keep.desc states the 90-from-tap rule (it names a due date that is not shown yet, acceptable because deletion has not started).",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "c1.keep.desc now says «hạn xóa được tính 90 ngày từ ngày bạn bấm» only as a future condition («khi việc xóa bắt đầu»), which reads true in a frame that shows no due date; vi/en match.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "c1.keep.desc now reads «cuộc trò chuyện ở lại; khi việc xóa bắt đầu, hạn xóa được tính 90 ngày từ ngày bạn bấm», true in the first-release state and consistent with c1.archived.firstBody («Hiện Nilaza chưa tự động xóa cuộc trò chuyện nào») and the 7-day notice promise. Needs code: archive and keepMore.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "PASS",
+     "note": "c1.keep.desc now reads «khi việc xóa bắt đầu, hạn xóa được tính 90 ngày từ ngày bạn bấm», which no longer points at a date the frame never shows; no deletion promise beyond «thông báo trước ít nhất 7 ngày» (Owner decision 4). {supportEmail} is a placeholder.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6."
+  },
+  {
+   "id": "Sta-S2-37",
+   "frame": "S2 · C1",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete",
+    "pushNotices"
+   ],
+   "contentSha256": "d9f6e4568867fd28d9e1bc19b6ff3fc42497a7397e7f35f7469fc061c8c1a26c",
+   "contentSha256En": "cc756d60a586f0b3035449670d651bef702379a8f87a2745c19992a3b2a6161a",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "Reminder wording is calm and parallel in vi and en; c1.push.body is a natural, content-free push line matching the in-app «Thông báo» naming.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Gentle reminder, one clear way to keep, no countdown; the generic push (title \"Nilaza\", body naming no chat, guide or topic) is safe. The in-app body names the guide, which is acceptable inside the app.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "Reminder text is accurate under its flags and uses the generic push body; no countdown, no absolute promise.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Sta-S3-38",
+   "frame": "S3 · C1",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete",
+    "pushNotices"
+   ],
+   "contentSha256": "f2aaa3ec8d50c2e864e742b8594b23b99684825a8cbd68825e9ca50bc5c902fd",
+   "contentSha256En": "4985a3e428281df26f551c9eb4a94b5cff19bcd87b278c94c4ddc31c2de70c0a",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "«Nhắc thêm một lần» / “One more reminder” is calm, no countdown; vi/en match and c1.push.body is consistent with S2.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "\"Nhắc thêm một lần\" is calm, no final-warning language; same safe generic push text.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "Same as Sta-S2-37; the second reminder uses «Nhắc thêm một lần» and the generic push body.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Sta-S5-40",
+   "frame": "S5 · C1",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "keepMore"
+   ],
+   "contentSha256": "717e4af81237f91a0299e6cbfd7f95af99454532f25b0cdfafc64ff15c3ef1a6",
+   "contentSha256En": "291471f86106aec58cc97a6b26c6f2ebe92085607a3df1700ec392afbb7f1e7f",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "REVISE",
+     "note": "c1.kept.title «Ngày đến hạn xóa mới là {newDueDate}» shows a deletion due date, yet dependsOn lists only keepMore (no realDelete) and the first-release frame A10 says no due date is shown and nothing is deleted. Wording itself is natural and vi/en match.",
+     "proposedFix": {
+      "vi": "Add realDelete to dependsOn; while realDelete is off use «Đã giữ thêm 90 ngày, tính từ hôm nay.» without the date sentence.",
+      "en": "Add realDelete to dependsOn; while realDelete is off use “Kept for 90 more days, counted from today.” without the date sentence."
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.kept.title now says \"Đã giữ thêm 90 ngày, tính từ hôm nay\" with the real new due date; c1.kept.body no longer implies permanent keeping. Consistent with the 90-from-tap rule.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "REVISE",
+     "note": "c1.kept.title shows an explicit {newDueDate} «đến hạn xóa» but dependsOn lists only keepMore (story says real delete is on); in the first release (keepMore on, realDelete off, A10 shows no due date and says nothing is deleted) the date would point to a deletion that does not exist. Add the flags or give the first-release text.",
+     "proposedFix": {
+      "vi": "dependsOn: ['archive','keepMore','realDelete'] cho câu có ngày. Khi chưa có xóa thật: «Đã giữ thêm 90 ngày, tính từ hôm nay. Cuộc trò chuyện ở lại.»",
+      "en": "dependsOn: ['archive','keepMore','realDelete'] for the dated sentence. While real delete is off: “Kept for 90 more days, counted from today. The conversation stays.”"
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "c1.kept.title and c1.kept.body that name a due date now carry dependsOn realDelete, and the !realDelete variants («Đã giữ thêm 90 ngày, tính từ hôm nay.» / «Cuộc trò chuyện ở lại.») are natural and match en.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "The dated sentence (c1.kept.title / c1.kept.body with {newDueDate}) is now gated by string-level dependsOn realDelete, and the variants for !realDelete give «Đã giữ thêm 90 ngày, tính từ hôm nay.» / «Cuộc trò chuyện ở lại.» with no due date, so nothing points at a deletion that does not exist. vi/en and the placeholder match.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "PASS",
+     "note": "String-level dependsOn (realDelete) now gates the dated sentence and the variants for !realDelete drop the date, so each state is true; «tính từ hôm nay» = 90 days from the tap (Owner 16/12 #4).",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6."
+  },
+  {
+   "id": "Sta-S6-41",
+   "frame": "S6 · C1",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "realDelete"
+   ],
+   "contentSha256": "817cb30fe3d32d64723691693c1afcb692ad479ba6375d88fc214716dd0b7506",
+   "contentSha256En": "514e799e15d56ab95691861969b6068296704f4c51d85f1cd6f2079a7f93e929",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "Main and notebook variants say «Sau khi xóa, bạn không lấy lại được» (what the user can do) and the variant keeps the notebook lines with «nếu muốn» / “if you wish”; vi/en match.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Deletion confirmation scoped to \"tài khoản của bạn trên Nilaza\", no provider/backup claim; the variant bodyNotebook honestly says notebook lines stay and how to delete them.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.deleted.body says only what was removed from the account and what the user cannot do; the memoryNotebook variant matches Owner decision 16/12 #6. No claim on backups or provider copies.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Sta-S7-42",
+   "frame": "S7 · C1",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "export"
+   ],
+   "contentSha256": "108580e22f6829a8cd611ca9d3b52f7accf2619ad05ea71d041a810325a1c459",
+   "contentSha256En": "dea47d2359d6cc4977b2f0483dfe11e552c010e3a6ad73fd403223a56749332c",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.download.preparingBody matches in vi and en and uses the new «mục Thông báo» naming. Optional: «Có thể mất ít phút» reads more naturally as «Có thể mất vài phút».",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Calm progress text. Needs code: the export file appears in the in-app Thông báo list (not a push), and the push, if any, must stay generic.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "«tệp sẽ hiện trong mục Thông báo của ứng dụng» uses the real inbox name; delivering an export file into the inbox does not exist yet.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Sta-S11-46",
+   "frame": "S11 · C1",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "realDelete",
+    "export",
+    "keepMore",
+    "pushNotices"
+   ],
+   "contentSha256": "3a71a7e97e5c0be8bd2da315297176ccf1debc227782781d79a497d9c0a70b18",
+   "contentSha256En": "78ea5b6434526b0e080b3c5a29a567c4d76775fbd082f13a80ae78155a3b7c10",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.grace.body and the push lines are calm, symmetrical in vi/en and use «Thông báo» / “Notifications” consistently.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.grace.body uses \"đã quá hạn\" (covers kept chats correctly), three equal choices, generic push; the new Thông báo wording is natural and not confused with a phone push.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "Grace rule and the three options are consistent with the Owner marks; push line is accurate and generic.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Sta-S12-47",
+   "frame": "S12 · C1",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete"
+   ],
+   "contentSha256": "4b40d526e09080463d4054388489a7a231a5ce0167bd4c73c9d9972951e30125",
+   "contentSha256En": "129ca42b4bc15a1ab9a8249a309398e112a15ca2b2b19751722c7275b04e9609",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "c1.compare.oneRule («tùy mốc nào mới hơn») and the Council rule are natural and consistent with the tap-or-last-message rule; en “whichever is more recent” matches.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "REVISE",
+     "note": "c1.compare.councilRule says the Council due date is counted only \"từ câu hỏi cuối của bạn\", but Council has the same three choices including «Giữ thêm 90 ngày» (round-1 designer note), so after c1.compare.oneRule was updated the two rules contradict each other for a kept Council.",
+     "proposedFix": {
+      "vi": "Ngày đến hạn tính từ câu hỏi cuối của bạn cho Hội đồng hoặc từ ngày bạn giữ thêm, tùy mốc nào mới hơn",
+      "en": "The due date is counted from your last question to the Council or from the day you chose to keep it longer, whichever is more recent"
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "oneRule («mốc nào mới hơn») matches the tap rule and councilRule matches Owner decision 16/12 #5 (Council counts from the last question). Note for Owner: the Council rule says nothing about «Giữ thêm»; true as written.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "c1.compare.councilRule («từ câu hỏi cuối của bạn cho Hội đồng hoặc từ ngày bạn giữ thêm, tùy mốc nào mới hơn») now mirrors oneRule and en “whichever is more recent”; fine.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "c1.compare.councilRule now says «từ câu hỏi cuối của bạn cho Hội đồng hoặc từ ngày bạn giữ thêm, tùy mốc nào mới hơn», consistent with c1.compare.oneRule and Owner decision 16/12 #5; vi/en match.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "REVISE",
+     "note": "c1.compare.councilRule now matches oneRule (last question OR the day of «giữ thêm», whichever is later), but both rules speak of «ngày bạn giữ thêm» while the frame's dependsOn is only archive, realDelete; the sentence is false in a state where keepMore is off, and keepMore for the Council is only a designer assumption (Owner 16/12 #5 fixes only 'from the last question').",
+     "proposedFix": {
+      "vi": "Không đổi chữ. Thêm 'keepMore' vào dependsOn của khung (archive, keepMore, realDelete); Owner xác nhận «Giữ thêm 90 ngày» có cho Hội đồng, nếu không thì bỏ vế «hoặc từ ngày bạn giữ thêm» ở c1.compare.councilRule.",
+      "en": "No text change. Add 'keepMore' to the frame dependsOn (archive, keepMore, realDelete); the Owner confirms «Keep for 90 more days» exists for the Council, otherwise drop «or from the day you chose to keep it longer» in c1.compare.councilRule."
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6. Round-6 residual (keepMore in dependsOn) applied verbatim after round 6 without a new review."
+  },
+  {
+   "id": "Mem-M2-12",
+   "frame": "M2 · Tối · Có mục",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Sổ ghi nhớ của tôi",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "contentSha256": "e52df86009b188a871ad8caaac39fa9fcd08200ec5174406ea4fc48c678f1886",
+   "contentSha256En": "e50f82a594c8fb8f432131e5ab0113a12076102a3b7d9cebb70626df89d50fb9",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "mem.firstOn clearly says the notebook is on and how to turn it off, with switch label «Dùng Sổ ghi nhớ» matching mem.toggle.label; off-state wording is the Owner's required sentence and nothing contradicts it.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Notebook ON by default is disclosed (mem.firstOn) with a clear off switch and the required off-consequence wording; view/edit/delete each line and own 90-day expiry are stated and not contradicted. Advisory for Owner: mem.firstOn lives only on this screen, so a user who never opens the notebook is never told the AI is writing lines about them (consider a one-time notice at the first chat). Needs code: memoryNotebook, memoryEdit, memoryExpiry.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "mem.firstOn, mem.toggle.offConsequence and mem.expiry agree with Owner decision 16/12 #6 (ON by default, off keeps existing lines, own 90-day expiry separate from chats); the strings never say that deleting a chat deletes lines. mem.intro storage sentence is Owner design, true once built.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Mem-M6-17",
+   "frame": "M6 · Tối · Trống",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Chưa có dòng nào",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "contentSha256": "4f4b2d018d494f83d08349dd3c9ce280946b7fc9f7b7f1f5b2fb362c77b381db",
+   "contentSha256En": "177c49b91443fd3ddefccd1d89a1d7e90e299c9a28fe07e1a24a219b590c4ebb",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "Empty state is consistent with mem.firstOn and mem.empty.body; «dòng» used throughout, vi/en match.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Empty state is consistent with ON-by-default (\"khi Sổ đang bật\") and with mem.firstOn; nothing promises or frightens. Same advisory on first-use disclosure as M2.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "Empty state is consistent with the ON-by-default switch and the intro; nothing false once the notebook exists.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Mem-M13-23",
+   "frame": "M13 · Tối · Hết 90 ngày",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Sổ đã được xóa",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "contentSha256": "f3ed3c769f8491438d5369280eaf09290d8623444a61c58348cd6df61374d435",
+   "contentSha256En": "70bc6a107de4e1e51b71bfa992ad902858e2721eb530b2f1fb908d8481f3c3f0",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "The new expiry notice strings (mem.expiryNotice.title/body, mem.expired.noticeLine) are calm, avoid blame and match in vi/en; «mục Thông báo của ứng dụng» is consistent. Ensure the en {noticeDays} plural form (“1 day’s notice”) is handled in code, as the placeholder note says.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Calm, blame-free expiry notice and deleted state; the advance notice ({noticeDays}, in Thông báo, generic push) is correctly marked memoryExpiryNotice (needs code). Advisory: \"Cuộc trò chuyện của bạn không bị ảnh hưởng\" is true of this action only; when realDelete is on an inactive user's chats may also be due, so \"Việc này không xóa cuộc trò chuyện nào của bạn.\" would be more exact.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "REVISE",
+     "note": "mem.expired.noticeLine («Nilaza đã báo trước {noticeDays} ngày trong mục Thông báo») and mem.expiryNotice.* need memoryExpiryNotice, but dependsOn lists only memoryNotebook, memoryEdit, memoryExpiry, so in that state the sentence would be false. Also show the line only when a notice was really sent for this expiry.",
+     "proposedFix": {
+      "vi": "dependsOn: thêm 'memoryExpiryNotice' (và 'pushNotices' cho mem.expiryNotice.push); chỉ hiện mem.expired.noticeLine khi thông báo trước đã thật sự được gửi.",
+      "en": "dependsOn: add 'memoryExpiryNotice' (and 'pushNotices' for mem.expiryNotice.push); show mem.expired.noticeLine only when the advance notice was actually sent."
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "mem.expired.noticeLine («Nilaza đã báo trước {noticeDays} ngày trong mục Thông báo của ứng dụng») is natural, matches en, and is correctly gated to when a notice was actually sent. Code must handle en singular “1 day’s notice”. (Needs code: memoryExpiryNotice.)",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "The advance-notice strings are correctly gated (string-level dependsOn memoryExpiryNotice, push line also pushNotices) and mem.expired.noticeLine carries the rule «show only when the notice was actually sent»; tone is calm and blame-free. Needs code: memoryExpiryNotice, and en plural handling of {noticeDays}. Advisory only: «Cuộc trò chuyện của bạn không bị ảnh hưởng» is true of this expiry but, once realDelete is live, a user inactive for 90 days may also have chats due; «Việc này không xóa cuộc trò chuyện nào của bạn.» would be exact.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "PASS",
+     "note": "mem.expired.noticeLine and mem.expiryNotice.* now carry string-level dependsOn memoryExpiryNotice (and pushNotices for the push) with the note to show the line only when the notice was really sent, which cures the round-5 gap; 90-day expiry, kept-conversations and notification-in-Thông báo match Owner 15/12 #4 and 16/12 #6.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6."
+  },
+  {
+   "id": "Sta-S22-57",
+   "frame": "S22 · C2",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Hết 90 ngày không dùng ứng dụng",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "contentSha256": "260469e47fb219aa6a90bdc72d35115de586a15ed293647687c1024bc70bfe5f",
+   "contentSha256En": "e0e5c371b25d463b168a278013002a1582243230b6806159faa3350ce9711e5e",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "mem.expired.noticeLine reads naturally and matches in vi/en; no new problem.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "\"Nilaza đã báo trước {noticeDays} ngày trong mục Thông báo\" is true only once memoryExpiryNotice exists and is correctly gated; no blame, no pressure.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "REVISE",
+     "note": "Same gap: mem.expired.noticeLine needs memoryExpiryNotice, absent from dependsOn, so «Nilaza đã báo trước» would be unsupported when only memoryExpiry exists.",
+     "proposedFix": {
+      "vi": "dependsOn: thêm 'memoryExpiryNotice'; chỉ hiện dòng báo trước khi thông báo đó đã được gửi.",
+      "en": "dependsOn: add 'memoryExpiryNotice'; show the notice line only when that notice was sent."
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "mem.expired.noticeLine reads naturally and vi/en match; the gating note keeps it true. (Needs code: memoryExpiryNotice.)",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "mem.expired.noticeLine («Nilaza đã báo trước {noticeDays} ngày trong mục Thông báo của ứng dụng.») is gated by memoryExpiryNotice and the note requires it to show only when the notice was really sent, so it is not an unsupported claim. Needs code: memoryExpiryNotice.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "PASS",
+     "note": "Same mem.expired.noticeLine fix applied (string-level memoryExpiryNotice, show only when the notice was sent); the other strings are unchanged and consistent with M13.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6."
+  },
+  {
+   "id": "Pla-P2-27",
+   "frame": "P2 · Tối · Dùng thử 24 giờ",
+   "story": "Dùng thử Premium khi tài khoản mới",
+   "dependsOn": [
+    "premiumTrial",
+    "premiumNotOnSale"
+   ],
+   "contentSha256": "4c978c09776aee5de02d029c987bcb7d38a9a49519ddbf91007f43697e5433b2",
+   "contentSha256En": "5d98ad717d5547f2937b22f83cf34c87d4ed3b38f74a7f0028109a21c4e05ea6",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "REVISE",
+     "note": "trial.keepData ends «vẫn được giữ và sẽ trở lại khi bạn dùng Premium» / “come back when you use Premium”: this promises access only with Premium (implying the Journal is hidden for Free users, which it is not), beyond the Owner's decision that the data is kept; also «các dòng trong … Nhật ký» wrongly gives the Journal «lines».",
+     "proposedFix": {
+      "vi": "Sau khi bản dùng thử kết thúc, Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ. (Variant without the notebook: «Sau khi bản dùng thử kết thúc, Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.»)",
+      "en": "After the trial ends, your Memory notebook and your Journal, including saved Premium readings, are kept. (Variant without the notebook: “After the trial ends, your Journal, including saved Premium readings, is kept.”)"
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "REVISE",
+     "note": "trial.keepData ends with \"vẫn được giữ và sẽ trở lại khi bạn dùng Premium\", which implies the Journal (a Free feature, not tier-gated in the repo) and notebook lines are hidden on Free: an access condition the Owner never decided and false for the Journal; the Owner only decided that the data is KEPT. The same applies to the not-open-yet variant.",
+     "proposedFix": {
+      "vi": "Sau khi bản dùng thử kết thúc, các dòng trong Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ. (Biến thể chưa có Sổ: «Sau khi bản dùng thử kết thúc, Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.»)",
+      "en": "After the trial ends, the lines in your Memory notebook and your Journal, including saved Premium readings, are kept. (Variant without the notebook: “After the trial ends, your Journal, including saved Premium readings, is kept.”)"
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "REVISE",
+     "note": "trial.keepData ends «sẽ trở lại khi bạn dùng Premium» / «come back when you use Premium»: it implies the Journal (a Free feature, verified: journalRepository, Free tier) and the notebook are hidden on Free and returns only with Premium, which Owner decision 7 (16/12) does not say (it says only KEPT), and it hints Premium will be available while it is not on sale. Fix trial.keepData (and its variant).",
+     "proposedFix": {
+      "vi": "Sau khi bản dùng thử kết thúc, các dòng trong Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ. (Biến thể khi Sổ chưa mở: «Sau khi bản dùng thử kết thúc, Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.»)",
+      "en": "After the trial ends, the lines in your Memory notebook and your Journal, including saved Premium readings, are kept. (Variant while the notebook is not open: “After the trial ends, your Journal, including saved Premium readings, is kept.”)"
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "trial.keepData now says the notebook and Journal, including saved Premium readings, «vẫn được giữ» / “are kept”, with a correct no-notebook variant; the old Premium-only access promise is gone and vi/en match.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "trial.keepData now says Sổ ghi nhớ and Nhật ký, including saved Premium readings, «vẫn được giữ», with no access condition, which is exactly Owner decision 16/12 #7; the variant without the notebook (when memoryNotebook is not open) and the vi/en pair match. Owner note: if the notebook is ON for everyone it conflicts with listing «Bộ nhớ qua các phiên» as a Premium item «Sắp ra mắt»; that reconcile question is open in P4.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "PASS",
+     "note": "trial.keepData now says only «vẫn được giữ» (Owner 16/12 #7) with «Sổ ghi nhớ và Nhật ký», and the no-notebook variant drops the notebook; the Journal is a Free feature in the repo, so no access is implied. «Nilaza không tự thu tiền» is true while nothing is sold; the three Premium items are labelled «Sắp ra mắt».",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6."
+  },
+  {
+   "id": "Pla-P3-28",
+   "frame": "P3 · Tối · Nhắc một lần",
+   "story": "Nhắc dùng thử trong mục Thông báo",
+   "dependsOn": [
+    "premiumTrial",
+    "trialReminder",
+    "premiumNotOnSale"
+   ],
+   "contentSha256": "d11559f40e49b0542303ef0f7e78983d38bfa062efbfe97425adb5f4c47c381f",
+   "contentSha256En": "0afe321e8850261c185e99a775c6ed71f87a144def3e253e0050cbbe4837e1a3",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "REVISE",
+     "note": "trial.keepData has the same fault: «sẽ trở lại khi bạn dùng Premium» / “come back when you use Premium” promises access only with Premium and gives the Journal «lines». The rest of the frame is calm and matches in vi/en.",
+     "proposedFix": {
+      "vi": "Sau khi bản dùng thử kết thúc, Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ. (Variant without the notebook: bỏ «Sổ ghi nhớ và».)",
+      "en": "After the trial ends, your Memory notebook and your Journal, including saved Premium readings, are kept. (Variant without the notebook: “your Journal, including saved Premium readings, is kept.”)"
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "REVISE",
+     "note": "Same trial.keepData problem (\"sẽ trở lại khi bạn dùng Premium\" implies no access on Free and is false for the Journal); the rest (single reminder, no cancel needed, generic push) is calm and honest.",
+     "proposedFix": {
+      "vi": "Sau khi bản dùng thử kết thúc, các dòng trong Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ. (Biến thể chưa có Sổ: bỏ cụm «các dòng trong Sổ ghi nhớ và».)",
+      "en": "After the trial ends, the lines in your Memory notebook and your Journal, including saved Premium readings, are kept. (Variant without the notebook: drop “the lines in your Memory notebook and”.)"
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "REVISE",
+     "note": "trial.keepData ends «sẽ trở lại khi bạn dùng Premium» / «come back when you use Premium»: it implies the Journal (a Free feature, verified: journalRepository, Free tier) and the notebook are hidden on Free and returns only with Premium, which Owner decision 7 (16/12) does not say (it says only KEPT), and it hints Premium will be available while it is not on sale. Same fix as Pla-P2-27; the reminder itself is gated by trialReminder.",
+     "proposedFix": {
+      "vi": "Sau khi bản dùng thử kết thúc, các dòng trong Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ. (Biến thể khi Sổ chưa mở: «Sau khi bản dùng thử kết thúc, Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.»)",
+      "en": "After the trial ends, the lines in your Memory notebook and your Journal, including saved Premium readings, are kept. (Variant while the notebook is not open: “After the trial ends, your Journal, including saved Premium readings, is kept.”)"
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "trial.keepData fixed as in P2 (and its no-notebook variant); the new push.generic is content-free and identical to the other generic push strings in vi and en.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "trial.keepData is fixed (kept, no «trở lại khi dùng Premium») with a correct variant for a closed notebook; push.generic carries no chat text, names or topics and is gated by pushNotices. Single reminder, «không cần hủy gì cả» and equal buttons remain calm and honest.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "PASS",
+     "note": "Same trial.keepData fix; the generic push variant carries no chat text, name or topic; the single reminder is gated by trialReminder.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6."
+  },
+  {
+   "id": "Pla-P4-29",
+   "frame": "P4 · Tối · Sau dùng thử",
+   "story": "Sau khi dùng thử kết thúc",
+   "dependsOn": [
+    "premiumTrial",
+    "premiumNotOnSale"
+   ],
+   "contentSha256": "422c30fd573a461774cbf78111e29580f14efe36a653e0dd6d3f34ebdea73827",
+   "contentSha256En": "d21cc719fbc1b638119aacc7b72f1de35ffd82351fb494ccd2843c0bc7b7be0d",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "REVISE",
+     "note": "trial.keepData: «sẽ trở lại khi bạn dùng Premium» / “come back when you use Premium” implies Free users lose access to their Journal and notebook; the Owner only decided they are kept. Also «các dòng trong … Nhật ký» is a wrong noun for the Journal.",
+     "proposedFix": {
+      "vi": "Sau khi bản dùng thử kết thúc, Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ. (Variant without the notebook: bỏ «Sổ ghi nhớ và».)",
+      "en": "After the trial ends, your Memory notebook and your Journal, including saved Premium readings, are kept. (Variant without the notebook: “your Journal, including saved Premium readings, is kept.”)"
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "REVISE",
+     "note": "Same trial.keepData problem as P2: \"sẽ trở lại khi bạn dùng Premium\" is an undecided access claim and misleading for the Journal.",
+     "proposedFix": {
+      "vi": "Sau khi bản dùng thử kết thúc, các dòng trong Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ. (Biến thể chưa có Sổ: bỏ cụm «các dòng trong Sổ ghi nhớ và».)",
+      "en": "After the trial ends, the lines in your Memory notebook and your Journal, including saved Premium readings, are kept. (Variant without the notebook: drop “the lines in your Memory notebook and”.)"
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "REVISE",
+     "note": "trial.keepData ends «sẽ trở lại khi bạn dùng Premium» / «come back when you use Premium»: it implies the Journal (a Free feature, verified: journalRepository, Free tier) and the notebook are hidden on Free and returns only with Premium, which Owner decision 7 (16/12) does not say (it says only KEPT), and it hints Premium will be available while it is not on sale. Same fix as Pla-P2-27.",
+     "proposedFix": {
+      "vi": "Sau khi bản dùng thử kết thúc, các dòng trong Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ. (Biến thể khi Sổ chưa mở: «Sau khi bản dùng thử kết thúc, Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.»)",
+      "en": "After the trial ends, the lines in your Memory notebook and your Journal, including saved Premium readings, are kept. (Variant while the notebook is not open: “After the trial ends, your Journal, including saved Premium readings, is kept.”)"
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "trial.keepData fixed (main string and no-notebook variant), natural and matching in vi/en; rest of the frame unchanged and consistent.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "trial.keepData now only states what is kept and has the no-notebook variant; Premium is still described as «chưa mở bán» with no price. Owner note: «Bộ nhớ qua các phiên» as a Premium item vs a notebook that is on for everyone still needs reconciling before ship (already in openQuestions).",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "PASS",
+     "note": "trial.keepData corrected and its variant consistent; «Bạn đang dùng gói Free» is true after the trial under premiumNotOnSale; the three Premium items stay «Sắp ra mắt».",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6."
+  },
+  {
+   "id": "Pla-P6-31",
+   "frame": "P6 · Tối · Sự kiện",
+   "story": "Sự kiện mở một số Người dẫn Premium",
+   "dependsOn": [
+    "premiumEvent",
+    "premiumOnSale"
+   ],
+   "contentSha256": "2dd761cbb6664b008b0b5eb68a4a2c1b85a754053581c56b98ce8d63538e90d5",
+   "contentSha256En": "86bdfd3fe7d9db9319abe269a82d9d851e33da8804d5f27efe5d34ab5b8a6da9",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "Event copy is calm, vi and en match, and the optional reminder line uses «mục Thông báo của ứng dụng» consistently; no pressure or countdown.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Event copy is honest (free during the event, back to the current plan, one optional reminder gated by eventReminder), no countdown or purchase push. Needs premiumEvent in the test environment per Owner decision 3.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "event.after and event.ownplan are accurate; the reminder sentence is a gated variant (eventReminder) and uses «Thông báo».",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Pla-P6-32",
+   "frame": "P6 · Tối · Nhắc sự kiện",
+   "story": "Nhắc trước khi sự kiện kết thúc",
+   "dependsOn": [
+    "premiumEvent",
+    "eventReminder",
+    "premiumOnSale"
+   ],
+   "contentSha256": "cba189e1e552dfb34a5929537d6998e243a42ff4f83ffdee7c1cb65e5c7f8af8",
+   "contentSha256En": "330a5b87e75bb4f79369bf3b575672641e42fa0fc0942fa0db11760ac7f8c3f1",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "«Thông báo» title and body match in vi/en; the push.generic variant is content-free. See batchNotes about its difference from c1.push.body.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Single gentle reminder in Thông báo; push.generic variant carries no content; no pressure. Needs code: eventReminder sender.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "Reminder text is accurate under eventReminder; generic push variant is gated by pushNotices and carries no content.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "push.generic is the same content-free sentence used in the other frames, vi/en match; event copy is calm. Frame still depends on the test-build flags the Owner named (premiumEvent/premiumOnSale in test).",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "Single gentle reminder in Thông báo; the new push.generic variant («Bạn có một thông báo mới trong mục Thông báo của ứng dụng. Mở ứng dụng để xem.») carries no content and is gated by pushNotices. Needs code: premiumEvent, eventReminder; reminder timing is an open Owner question.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "PASS",
+     "note": "push.generic is the same generic text as elsewhere, no private content; event reminder timing is undecided but gated by eventReminder in dependsOn.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Sta-S24-59",
+   "frame": "S24 · C3",
+   "story": "Dùng thử: trước khi nhắc",
+   "dependsOn": [
+    "premiumTrial",
+    "trialReminder"
+   ],
+   "contentSha256": "a1e564223e92a70362eb924171136ccab343dcec0dd4725d4b0e458be5e9b20a",
+   "contentSha256En": "d4bbb39900c9c16389694c56dd88edb988ed8740a794b0ac5f4a1f304b5fe60a",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "trial.reminder.line is natural and states one reminder in the in-app Thông báo list; vi/en match.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "trial.reminder.line promises a single reminder in Thông báo and is correctly gated by trialReminder; no charge or pressure.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "trial.reminder.line is conditional on trialReminder (sender and single reminder must exist) and uses the real inbox name; rest is unchanged and true.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Sta-S26-61",
+   "frame": "S26 · C3",
+   "story": "Dùng thử đã kết thúc",
+   "dependsOn": [
+    "premiumTrial",
+    "premiumNotOnSale"
+   ],
+   "contentSha256": "112670e35dd543d6f55729f1af5e176e764427a75d2d6f02937b97f4ae68d5ba",
+   "contentSha256En": "2f873430b41d9873b9a568dafba5ce7bcf222d87835ab63de595bea75145fec1",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "REVISE",
+     "note": "trial.keepData: «vẫn được giữ và sẽ trở lại khi bạn dùng Premium» / “come back when you use Premium” promises access only with Premium for data the Owner said is simply kept (and the Journal stays usable on Free); «các dòng trong … Nhật ký» is the wrong noun.",
+     "proposedFix": {
+      "vi": "Sau khi bản dùng thử kết thúc, Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ. (Variant without the notebook: bỏ «Sổ ghi nhớ và».)",
+      "en": "After the trial ends, your Memory notebook and your Journal, including saved Premium readings, are kept. (Variant without the notebook: “your Journal, including saved Premium readings, is kept.”)"
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "REVISE",
+     "note": "Same trial.keepData defect: \"sẽ trở lại khi bạn dùng Premium\" implies the Journal and notebook disappear on Free, which nobody decided and which is false for the Journal.",
+     "proposedFix": {
+      "vi": "Sau khi bản dùng thử kết thúc, các dòng trong Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ. (Biến thể chưa có Sổ: bỏ cụm «các dòng trong Sổ ghi nhớ và».)",
+      "en": "After the trial ends, the lines in your Memory notebook and your Journal, including saved Premium readings, are kept. (Variant without the notebook: drop “the lines in your Memory notebook and”.)"
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "REVISE",
+     "note": "trial.keepData ends «sẽ trở lại khi bạn dùng Premium» / «come back when you use Premium»: it implies the Journal (a Free feature, verified: journalRepository, Free tier) and the notebook are hidden on Free and returns only with Premium, which Owner decision 7 (16/12) does not say (it says only KEPT), and it hints Premium will be available while it is not on sale. Same fix as Pla-P2-27.",
+     "proposedFix": {
+      "vi": "Sau khi bản dùng thử kết thúc, các dòng trong Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ. (Biến thể khi Sổ chưa mở: «Sau khi bản dùng thử kết thúc, Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.»)",
+      "en": "After the trial ends, the lines in your Memory notebook and your Journal, including saved Premium readings, are kept. (Variant while the notebook is not open: “After the trial ends, your Journal, including saved Premium readings, is kept.”)"
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "trial.keepData fixed (main string and no-notebook variant): «vẫn được giữ» / “are kept”, natural and matching; no new problem.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "trial.keepData is corrected as in P2 (kept, no access condition) with a notebook-closed variant; the frame states plainly that the user is on Free and that Free works as before.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "PASS",
+     "note": "Same trial.keepData fix as P4; no other claim.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6."
+  },
+  {
+   "id": "Sta-S27-62",
+   "frame": "S27 · C3",
+   "story": "Sự kiện đang mở",
+   "dependsOn": [
+    "premiumEvent",
+    "premiumOnSale"
+   ],
+   "contentSha256": "a28024eab2ca3666096d8873c34bf05b43119f23c2b5c085a12c8f437da55455",
+   "contentSha256En": "198298042c6c1390e156d00f26f80d503a102f9f4454fdbb63443ebca48b9258",
+   "verdict": "PASS",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "PASS",
+     "note": "Event copy and the reminder line are consistent with P6-31; vi/en match.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "PASS",
+     "note": "Plain event notice, no cost, returns to the current plan; reminder line gated by eventReminder.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "PASS",
+     "note": "Names only the opened Guides and says the account returns to its own plan, which matches the access rule; reminder is a gated variant.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    }
+   ],
+   "resolution": "No defect found."
+  },
+  {
+   "id": "Pri-V1-34",
+   "frame": "V1 · Tối · Có tài khoản",
+   "story": "Bản ra mắt đầu",
+   "dependsOn": [
+    "privacyPage",
+    "archive",
+    "pushNotices",
+    "guideFit"
+   ],
+   "contentSha256": "ae34678f893dbea1ef30970e2921b1ef4b187daad81d3aa0f293ba22d6ad25d3",
+   "contentSha256En": "6d6f8563ae896565d580cd8ea72d9d095952f34fb32712fc0c33e62cfff77172",
+   "verdict": "UNSURE",
+   "round": 6,
+   "findings": [
+    {
+     "role": "language-translation",
+     "round": 5,
+     "result": "REVISE",
+     "note": "Variant c4.delete.notebook.body: vi «Bạn xóa riêng các dòng đó trong Sổ ghi nhớ» drops the «có thể» that en “You can delete those lines separately” carries. The training item is removed cleanly, UI labels quoted match the repo, and the new Thông báo / push wording is natural.",
+     "proposedFix": {
+      "vi": "Khi bạn xóa một cuộc trò chuyện, các dòng trong Sổ ghi nhớ được tạo từ cuộc trò chuyện đó vẫn được giữ. Bạn có thể xóa riêng các dòng đó trong Sổ ghi nhớ.",
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 5,
+     "result": "REVISE",
+     "note": "Training item correctly gone and staff-access/backup/provider-retention boxes honestly say \"chưa xác nhận\"; but when memoryNotebook ships, variants replace c4.notebook.body and add c4.link.notebook yet c4.where.notebook.body still reads \"Sẽ nằm trên máy chủ\" with the \"Sắp ra mắt\" chip, so the page contradicts itself. Also c4.delete.server.body (\"chưa có nút xóa dữ liệu trên máy chủ\") is only true while accountDeleteLive=false in apps/mobile/App.tsx (account-delete function exists); it needs dependsOn !accountDeleteLive.",
+     "proposedFix": {
+      "vi": "Thêm biến thể khi memoryNotebook mở cho c4.where.notebook.body: «Nằm trên máy chủ, cùng chỗ với các cuộc trò chuyện.» với chip «Máy chủ» thay chip «Sắp ra mắt». Thêm dependsOn «!accountDeleteLive» cho c4.delete.server.body (khi nút xóa tài khoản bật, đổi thành hướng dẫn xóa trong ứng dụng).",
+      "en": "Add a memoryNotebook variant for c4.where.notebook.body: “It is kept on the server, in the same place as your conversations.” with the “Server” chip instead of “Coming soon”. Add dependsOn “!accountDeleteLive” to c4.delete.server.body (when the account-delete button is live, replace it with the in-app deletion instructions)."
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 5,
+     "result": "REVISE",
+     "note": "Round-5 edits are consistent (no training section left, «Thông báo» vs «thông báo đẩy», archive notices, 90-from-tap, notebook ON by default, lines kept when a chat is deleted, notebook notice). But the notebook variant c4.notebook.body answers «Có» only for the lines, while writing the lines requires an AI call over the finished conversation (the page's own list of what is sent to the AI omits it) and the notebook is ON by default; say so, and keep the singular/plural of «Người dẫn» in the off sentence as in mem.toggle.offConsequence.",
+     "proposedFix": {
+      "vi": "c4.notebook.body (biến thể khi Sổ mở): «Có. Sau các cuộc trò chuyện, AI đọc cuộc trò chuyện để viết vài dòng tóm tắt; các dòng đó được đưa cho AI để Người dẫn nhớ bạn. Sổ được bật sẵn, và bạn tắt được trong «Sổ ghi nhớ của tôi». Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.»",
+      "en": "c4.notebook.body (variant when the notebook is open): “Yes. After your conversations, the AI reads the conversation to write a few summary lines; those lines are given to the AI so the Guide can remember you. The notebook is on from the start, and you can turn it off in “My Memory notebook”. When it is off: Guides do not use it and do not add to it. Existing lines are kept.”"
+     }
+    },
+    {
+     "role": "language-translation",
+     "round": 6,
+     "result": "PASS",
+     "note": "All seven edited keys are natural and match in vi/en: notices.body, delete.server.body ({supportEmail} placeholder kept), keep.realDelete.body, the notebook variant with the Owner's off-state sentence, notebookNotice, delete.notebook.body and where.notebook.body. Optional polish only: «ngày 60 / ngày 85» could read «ngày thứ 60 / thứ 85», and «AI đọc cuộc trò chuyện» repeats the noun («AI đọc lại cuộc trò chuyện»).",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "safety-ethics",
+     "round": 6,
+     "result": "PASS",
+     "note": "The previously flagged defects are cured: c4.notebook.body now says the AI reads the conversation to write the lines, that the notebook is on by default, how to turn it off and the Owner's off-state wording; c4.where.notebook.body has a memoryNotebook variant so the page no longer contradicts itself; c4.delete.server.body is gated !accountDeleteLive (verified apps/mobile/App.tsx:228 accountDeleteLive = false); c4.retain.body matches the code (OPENROUTER_PRIVACY zdr:true, data_collection deny). Staff access, backups and provider retention are honestly «Chờ xác nhận» with nothing promised or denied, so the page is acceptable as written, but the blocking staff-access question must be revisited before real release.",
+     "proposedFix": {
+      "vi": null,
+      "en": null
+     }
+    },
+    {
+     "role": "sources-claims",
+     "round": 6,
+     "result": "REVISE",
+     "note": "All round-5 content fixes are in (no training item, !accountDeleteLive on c4.delete.server.body matches `accountDeleteLive = false` in apps/mobile/App.tsx, notebook storage variant, Thông báo vs thông báo đẩy), but the en of variant c4.notebook.body still reads «the Guide does not use it and does not add to it» while the shared sentence mem.toggle.offConsequence reads «Guides do not use it and do not add to it» (same vi), so one string cannot be shared and «the Guide» is wrong for several Guides.",
+     "proposedFix": {
+      "vi": null,
+      "en": "Yes. After your conversations, the AI reads the conversation to write a few summary lines; those lines are given to the AI so the Guide can remember you. The notebook is on from the start, and you can turn it off in “My Memory notebook”. When it is off: Guides do not use it and do not add to it. Lines already there are kept. (Optional: in c4.delete.server.body write «chưa có nút xóa cuộc trò chuyện và bài đọc trên máy chủ» / “does not have a button to delete conversations and readings on the server yet”, because clearing the Journal on the device already sends a server delete request.)"
+     }
+    }
+   ],
+   "resolution": "Round-5 REVISE items were fixed with the reviewers' own proposed wording and re-reviewed in round 6. Round-6 residual (en wording of c4.notebook.body made identical to mem.toggle.offConsequence) applied verbatim after round 6 without a new review. Stays UNSURE: {providerList}, staff access, backups, {noticeDays} wait for the Owner."
+  }
+ ],
+ "summary": {
+  "liveFrames": 65,
+  "pass": 64,
+  "revise": 0,
+  "block": 0,
+  "unsure": 1,
+  "unsureFrames": [
+   "Pri-V1-34"
+  ],
+  "droppedFrames": [
+   "Sta-S17-52",
+   "Pla-P1b-25",
+   "Mem-M14-24"
+  ],
+  "reviewedInRound5": 27,
+  "reviewedAgainInRound6": 14,
+  "round5": {
+   "language": "19 đạt / 8 sửa",
+   "safety": "19 đạt / 8 sửa",
+   "claims": "17 đạt / 10 sửa"
+  },
+  "round6": {
+   "language": "14 đạt",
+   "safety": "14 đạt",
+   "claims": "12 đạt / 2 sửa nhỏ (đã áp nguyên văn, chưa rà lại)"
+  }
+ },
+ "notVerified": [
+  "Người rà đều là AI; không có chuyên gia con người (luật, ngôn ngữ).",
+  "Hai chỉnh sau vòng 6 (Pri-V1-34 en, Sta-S12-47 dependsOn) chưa qua rà lần nữa.",
+  "Phần lớn tính năng mà chữ nói tới chưa có mã; «đạt» nghĩa là chữ đúng khi các cờ dependsOn đúng.",
+  "Nhà cung cấp AI, người trong đội mở nội dung, bản sao lưu, thời hạn giữ tin ở nhà cung cấp: vẫn «chưa xác nhận».",
+  "{providerList} và {noticeDays} chưa có giá trị; «Giữ thêm 90 ngày» cho Hội đồng mới là giả định thiết kế."
+ ],
+ "ownerDecision": {
+  "status": "pending",
+  "date": "2026-12-17",
+  "note": "Chữ chưa được đánh dấu owner-approved. Lô mã (kể cả sửa quy tắc K4) cần hồ sơ tính năng riêng và Owner duyệt riêng."
+ }
+}
