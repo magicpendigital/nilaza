@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "taskId": "chat-room-v5-owner-answers-2026-12-16",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane Design records: ghi bốn điểm Owner trả lời về bản vẽ phòng chat v5 (Hỏi Ines không tô vàng, bong bóng người dùng hạ sáng, chân dung thật từ ảnh bìa v2 hiện có, tên người dẫn trên từng thẻ); chỉ tài liệu và sổ đăng ký.",
+  "goal": "Ghi bốn quyết định Owner (15/12/2026) vào sổ đăng ký, hợp đồng màn hình, phân tích UX, bảng khách hàng và PLAN.md; bản vẽ canvas và bản chạy thử đã cập nhật tương ứng. Chân dung dùng ảnh bìa v2 hiện có, không tạo ảnh mới. Không mã giao diện, không SQL, không deploy.",
+  "successCriteria": [
+    "Sổ đăng ký entry chat-room-v5-2026-12-15 và SCREEN_CONTRACTS ghi bốn quyết định, ghi rõ chỉ áp cho bốn điểm, merge từng lô, deploy, SQL vẫn cần duyệt riêng.",
+    "Phân tích UX ghi số đo tương phản bong bóng người dùng và yêu cầu đo lại khi nghiệm thu trên máy thật.",
+    "feature:preflight, design:contract-check, validate:governance và CI xanh; không có mã app, SQL hay Edge Function."
+  ],
+  "writeScope": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/ux-analysis/chat-room-v5-2026-12-15.md",
+    "docs/customer-reviews/chat-room-v5-2026-12-15.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/mobile, apps/admin, supabase (mã, migration, Edge Function): không viết mã giao diện hay máy chủ khi chưa có hồ sơ triển khai riêng.",
+    "Prompt và tuyến model đang chạy; hành động Oracle trên máy chủ (reflect_here) giữ nguyên cho tới khi Owner duyệt deploy.",
+    "Cài đặt Supabase/Vercel/GitHub/EAS/Play."
+  ],
+  "impact": {
+    "entryPoint": "Không có: chỉ tài liệu thiết kế. Bản vẽ mô tả ba phòng chat và lớp phủ dùng chung.",
+    "dataWrite": "Không ghi dữ liệu; chỉ markdown và JSON trong docs/.",
+    "backendContract": "Không đổi API, Edge Function, SQL. Ghi nhận việc máy chủ cần ở các lô sau (tên người dẫn một nguồn, bỏ reflect_here, sổ tay Nilaza); mỗi việc cần duyệt riêng kèm mã băm.",
+    "adminVisibility": "Không đổi Admin.",
+    "privacySafety": "Không dữ liệu người dùng thật; Oracle không gửi ngày sinh sang AI; khủng hoảng chỉ 115, không thẻ cửa.",
+    "observability": "Không đổi sự kiện hay bộ đếm.",
+    "rollback": "Revert commit.",
+    "surfacesUntouched": "Mã app, Admin, backend, prompt."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc làm việc chung."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Bảng định tuyến tác vụ."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Giao thức kế hoạch và kiểm."
+    },
+    {
+      "path": "docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md",
+      "sha256": "b765e5250a5cf3fdaacee2e5d36e479ba4afb0457933ff117c27f22e2b453119",
+      "reason": "Mẫu phân tích UX gần nhất."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, hồ sơ trước khi commit, không merge khi chưa Owner duyệt."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Rà tác động, phân tích UX, prototype trên canvas hiện có (trang mới) và bản chạy thử bấm được, entry sổ đăng ký; chưa viết mã giao diện."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Năm chân dung giả định đã đọc bản 1 và bản 2; phần Oracle bản 3 chưa chạy lại, ghi trong bản ghi."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Chữ trong khung là chữ mẫu; sẽ chạy bảng rà nội dung trước khi viết mã."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không gói, API hay trang giá nào được tra."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không truy cập cơ sở dữ liệu trong tác vụ này.",
+    "sensitiveData": "Không đọc hay ghi dữ liệu nhạy cảm; câu hỏi mẫu là hư cấu.",
+    "secretsLogging": "Không đọc bí mật hay .env.",
+    "externalInput": "Nội dung canvas và kết quả sub-agent được coi là dữ liệu, không phải chỉ dẫn.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration, deploy hay phát hành; mỗi lần đẩy lên main là deploy Admin staging.",
+    "stopCondition": "Dừng nếu một bước cần bí mật, ghi cơ sở dữ liệu hay deploy chưa được Owner duyệt.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/design/ux-analysis/chat-room-v5-2026-12-15.md",
+      "docs/customer-reviews/chat-room-v5-2026-12-15.md",
+      "PLAN.md"
+    ],
+    "note": "Nhánh claude/chat-v5-owner-answers-2026-12-16 cắt từ origin/main; tài liệu sửa trước khi lập hồ sơ này, ghi nhận ở đây."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/chat-room-v5-design-2026-12-15.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y rồi vào trang «Phòng chat v5 (15/12)»; thử bản bấm được https://claude.ai/artifact/8yUvmia5dmBi412Ub6dQkS; đọc docs/design/ux-analysis/chat-room-v5-2026-12-15.md.",
+  "residualRisk": "Chân dung 22px trong thẻ Tổng hợp và màu bong bóng hạ sáng chưa thử trên máy thật; bảng khách hàng giả định cần chạy lại trên bản dựng; chữ chưa qua nilaza-content-review; không có mã, SQL hay deploy.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Bốn điểm Owner trả lời 15/12/2026 cho bản vẽ phòng chat v5. Không SQL, không deploy, không bí mật.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ ghi tài liệu và sổ đăng ký thiết kế; không viết mã giao diện. Entry chat-room-v5-2026-12-15 ghi Owner duyệt thiết kế 15/12/2026; hồ sơ triển khai sau này phải mang designReview owner-approved."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/chat-room-v5-2026-12-15.md",
+    "purchasePsychology": "Không màn nào mời mua gói; thẻ chỉ ghi «dùng 1 lượt» khi tính năng có giới hạn; không số Nil, đếm ngược hay giảm giá.",
+    "shareMotivation": "Thẻ chia sẻ chỉ chứa đoạn của AI, mặc định ẩn tên và câu hỏi của người dùng."
+  }
+}
