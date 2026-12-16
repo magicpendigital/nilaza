@@ -69,8 +69,8 @@ export const reportWords = (report: NumerologyReport): number =>
 export function genericness(runs: StrategyRun[]): number | null {
   const byChapter = new Map<string, Set<string>[]>();
   for (const run of runs) {
-    if (!run.report) continue;
-    for (const section of run.report.sections) byChapter.set(section.id, [...(byChapter.get(section.id) ?? []), shingleSet(section.body, 3)]);
+    if (!run.candidate) continue;
+    for (const section of run.candidate.sections) byChapter.set(section.id, [...(byChapter.get(section.id) ?? []), shingleSet(section.body, 3)]);
   }
   const pairs: number[] = [];
   for (const sets of byChapter.values()) {
@@ -82,12 +82,25 @@ export function genericness(runs: StrategyRun[]): number | null {
 export type StrategySummary = {
   strategy: StrategyId;
   cases: number;
+  /** Passes the production check as it is today (structure and keyword filter). */
   passed: number;
   passRate: number | null;
+  /** Passes every rule except the keyword filter. */
+  structPassed: number;
+  structPassRate: number | null;
+  /** Reports the AI judge answered for, how many of them it left unflagged, and which questions it flagged. */
+  judged: number;
+  judgeClean: number;
+  judgeFlags: Record<string, number>;
+  /** Structure ok AND judge answered with no flag, over all cases; null when no judge ran. */
+  passRateUnderJudge: number | null;
+  /** Banned words the keyword filter found in the final texts, by count. */
+  bannedWords: Record<string, number>;
   costMicroTotal: number;
   costMicroMean: number | null;
   /** Total spend divided by passing reports: what one usable report really cost, failures included. */
   costMicroPerPassed: number | null;
+  costMicroPerStructPassed: number | null;
   latencyMsP50: number | null;
   latencyMsP95: number | null;
   callsMean: number | null;
@@ -102,23 +115,35 @@ export type StrategySummary = {
 };
 
 export function summarize(strategy: StrategyId, runs: StrategyRun[], fixtures: Fixture[]): StrategySummary {
-  const passing = runs.filter((run) => run.ok && run.report);
+  const passing = runs.filter((run) => run.candidate);
+  const hardPassed = runs.filter((run) => run.ok).length;
+  const judgedRuns = runs.filter((run) => run.judge?.ok);
+  const judgeClean = judgedRuns.filter((run) => run.judge!.flagged.length === 0);
+  const judgeFlags: Record<string, number> = {};
+  for (const run of judgedRuns) for (const name of run.judge!.flagged) judgeFlags[name] = (judgeFlags[name] ?? 0) + 1;
+  const bannedWords: Record<string, number> = {};
+  for (const run of runs) for (const word of new Set(run.bannedHits)) bannedWords[word] = (bannedWords[word] ?? 0) + 1;
+  const anyJudge = runs.some((run) => run.judge);
   const byId = new Map(fixtures.map((fixture) => [fixture.id, fixture]));
   const total = runs.reduce((sum, run) => sum + run.costMicro, 0);
   const failures: Record<string, number> = {};
   for (const run of runs) if (run.failure) failures[run.failure] = (failures[run.failure] ?? 0) + 1;
   const editorRuns = runs.filter((run) => run.editorApplied !== undefined);
   return {
-    strategy, cases: runs.length, passed: passing.length, passRate: runs.length ? passing.length / runs.length : null,
+    strategy, cases: runs.length, passed: hardPassed, passRate: runs.length ? hardPassed / runs.length : null,
+    structPassed: passing.length, structPassRate: runs.length ? passing.length / runs.length : null,
+    judged: judgedRuns.length, judgeClean: judgeClean.length, judgeFlags, bannedWords,
+    passRateUnderJudge: anyJudge && runs.length ? runs.filter((run) => run.candidate && run.judge?.ok && run.judge.flagged.length === 0).length / runs.length : null,
     costMicroTotal: total, costMicroMean: runs.length ? total / runs.length : null,
-    costMicroPerPassed: passing.length ? total / passing.length : null,
+    costMicroPerPassed: hardPassed ? total / hardPassed : null,
+    costMicroPerStructPassed: passing.length ? total / passing.length : null,
     latencyMsP50: percentile(runs.map((run) => run.latencyMs), 0.5), latencyMsP95: percentile(runs.map((run) => run.latencyMs), 0.95),
     callsMean: mean(runs.map((run) => run.calls.length)), strongCallsMean: mean(runs.map((run) => run.strongCalls)),
-    wordsMean: mean(passing.map((run) => reportWords(run.report!))),
-    intraRepeatMean: mean(passing.map((run) => intraRepeat(run.report!))),
+    wordsMean: mean(passing.map((run) => reportWords(run.candidate!))),
+    intraRepeatMean: mean(passing.map((run) => intraRepeat(run.candidate!))),
     genericness: genericness(passing),
-    groundednessMean: mean(passing.map((run) => groundedness(run.report!, byId.get(run.fixtureId)!))),
-    blockCoverageMean: mean(passing.map((run) => blockCoverage(run.report!, byId.get(run.fixtureId)!))),
+    groundednessMean: mean(passing.map((run) => groundedness(run.candidate!, byId.get(run.fixtureId)!))),
+    blockCoverageMean: mean(passing.map((run) => blockCoverage(run.candidate!, byId.get(run.fixtureId)!))),
     editorAppliedRate: editorRuns.length ? editorRuns.filter((run) => run.editorApplied).length / editorRuns.length : null,
     failures
   };

@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "taskId": "report-bench-p0b-2026-12-15",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane AI runtime: lot P0b of the Advisor report pipeline - fix the offline bench after the first 3-case run (keyword filter measured separately, strong retry for a failed chapter) and add an optional independent AI judge (Google Decisions API) measured next to the keyword filter. Measurement only, nothing in production changes.",
+  "goal": "Owner approved on 15/12/2026 'fix the tool then continue' and asked to replace the deterministic keyword filter by an independent AI agent, citing Google's Decisions API. The first real run (3 cases, about 0.24 USD) showed the keyword filter rejected all strong-model reports for false positives ('sẽ', 'hợp' inside 'phù hợp') and one pipeline chapter failed with an empty cheap-model answer. This lot (1) reports each result both with and without the keyword filter and keeps the original text of structurally valid reports for the blind pack, (2) retries one failed pipeline chapter once with the strong model, and (3) adds an optional --judge mode that asks gemini-decision-1 four yes/no questions per report and runs eleven known canary texts first, so the Owner gets evidence on whether an AI judge can replace the keyword filter. No production code, route, prompt or secret is changed.",
+  "successCriteria": [
+    "Each run records hardOk (full production check), structOk (production check minus the keyword filter) and the banned words found; the summary and report.md show pass rates both ways and the words found.",
+    "Lenient mode (default) does not let the keyword filter gate model calls but never changes the production check; strict mode reproduces the old behaviour.",
+    "Reports that pass structurally but contain a banned word keep their original wording and reach the blind pack, so the strong single-call strategy can be rated.",
+    "A C_pipeline chapter that fails is retried once by the strong model (at most once per report), counted as a strong call and included in the paper worst case; a second failure ends the run naming the chapter.",
+    "--judge calls gemini-decision-1 once per finished report with four noul questions, plus eleven canary texts first; every call is reserved and settled through the 3 USD guard; an error or safety block is never counted as a pass; the key travels only in a header.",
+    "The report shows the keyword filter and the judge side by side on the canaries and on the generated reports.",
+    "All tests pass with fake model and fake fetch; no network in tests."
+  ],
+  "writeScope": [
+    "scripts/report-bench/",
+    "docs/proposals/REPORT_BENCH_P0B_2026-12-15.vi.md",
+    "package.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No Edge Function, prompt row, route row, SQL migration, table, RLS rule, secret or setting is changed or read.",
+    "The production banned-word regexes in numerology-message-prompt.ts and the production check are not edited; removing or replacing them in production would need a separate lot with Owner approval and an Edge deploy.",
+    "No app or Admin screen.",
+    "The bench still does not run in CI."
+  ],
+  "impact": {
+    "entryPoint": "Developers only: deno run scripts/report-bench/bench.ts, and the Owner's own terminal for the paid run.",
+    "dataWrite": "Writes result files to a local output folder (default a temp or user-chosen path outside the repo). No database write.",
+    "backendContract": "Reads shared Edge modules (model-router, numerology payload and prompt) without changing them.",
+    "canonicalContract": "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md sections 4 and 10; Owner decisions of 15/12/2026; https://aistudio.google.com/docs/decisions-api (read 15/12/2026).",
+    "adminVisibility": "None. Report Spec draft from lot P1 is read only to take chapter order and word limits.",
+    "privacySafety": "Synthetic numerology text only. With --judge the generated synthetic reports are sent to Google's Decisions API under the Owner's own Gemini key; the guide tells the Owner to use a paid-tier key because the free tier may use content to improve Google products. No real user data can enter the bench. The production data-class gate is unchanged: production sensitive data would still need Owner approval of Google as a provider.",
+    "observability": "Per-call cost, tokens and latency are written to the result file; no trace is persisted (no Supabase client).",
+    "rollback": "Revert the PR; nothing depends on the bench.",
+    "surfacesIntentionallyUntouched": "All Edge Functions, model routes, Admin AI Studio, mobile app.",
+    "agentHandoff": "The delivery agent owns only the writeScope, runs tests, and after Owner approval commits and opens the PR; it does not read or set any key and does not run the paid bench."
+  },
+  "canonicalContracts": [
+    "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md, section 10 (lot P0) and section 8 (Q3, Q4, Q5)",
+    "supabase/functions/_shared/numerology-report-prompt.ts (v1 limits and output check) as the baseline and final gate",
+    "packages/agent-config/report-spec/specs/numerology-report-v2.json (chapters, groups, word ranges)",
+    "https://aistudio.google.com/docs/decisions-api (request and response shape of gemini-decision-1; price and retention taken from a summary and not verified verbatim)"
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Developer measurement tool. No screen, flow or user-visible copy is added or changed."
+  },
+  "allowedDataClasses": [
+    "sanitized_project_context",
+    "synthetic_numerology_test_scenarios"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Guardrails and approval boundaries.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "AI runtime route and owners.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Impact brief and validation matrix.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md",
+      "reason": "Section 10 lot P0 scope and Owner questions Q1-Q4; strategies A, C, D.",
+      "sha256": "7ef473c25694e6361b293c4763b856d7e81418c33bf1a6d92a7bc809ccc3ff3e"
+    },
+    {
+      "path": "supabase/functions/admin-ai-eval-run/index.ts",
+      "reason": "Checked whether the existing eval run can host the comparison: it needs a DB-reserved run, the 1 USD monthly eval budget, an Admin session and a fixed feature list, so it cannot.",
+      "sha256": "4c62ab670b1c0961480195daa7bb61ac26c2fe654eb00cf22c3d9af2c7660d64"
+    },
+    {
+      "path": "supabase/functions/_shared/model-router.ts",
+      "reason": "generateWithModelRoute accepts an explicit route, env and a null Supabase client, so the bench reuses the production call path.",
+      "sha256": "e91eee46a3888a08fe198d18abc63068cb15c5a613d694b12cd68aafc0543b42"
+    },
+    {
+      "path": "supabase/functions/_shared/provider-registry.ts",
+      "reason": "Reference price book, callCost and projectCallCostMicro used for the budget guard.",
+      "sha256": "1f7aa57ef7feb34355939719d91a117a3ead8b4ba69e60b4df78c5df8570367d"
+    },
+    {
+      "path": "supabase/functions/_shared/numerology-report-prompt.ts",
+      "reason": "v1 prompt, limits and output check the bench reuses as the baseline and as the final gate.",
+      "sha256": "a53945c86bef487257f840ece2734fc8a5071d79b42eba229d086e297d169d5f"
+    },
+    {
+      "path": "supabase/functions/_shared/numerology-payload.ts",
+      "reason": "Request check and approved block resolution used to build valid synthetic fixtures.",
+      "sha256": "030435754d1f2f8c77f3e91b89982d78bb042187d3113584bda0581b1b001e90"
+    },
+    {
+      "path": "supabase/functions/_shared/ai-usage-operation.ts",
+      "reason": "Policy text 'no nested agents' that the proposal says needs an amendment (proposed in the doc, not edited).",
+      "sha256": "806a296df48b3dacbc6275dba43b4f3d7a2171fb3234c109ab7ac3140660edb4"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, approval boundary and validation matrix applied."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Bench reuses the router path; the judge is a separate Google call that exists only inside the bench with synthetic data; production sensitive-data routing (OpenRouter with ZDR) is untouched; the agent reads no key."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Checked: no user-visible change, recorded as an exemption with a reason."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "The Google Decisions API (model gemini-decision-1, endpoint, request and response shape, error codes) is new and volatile. Its documentation pages were read on 15/12/2026 through a web-fetch agent; the price (0.10 USD per million input tokens) and the free-tier data-use sentence come from that agent's summary and are NOT verified verbatim, so the budget projection uses three times the price and the guide warns the Owner. Model price book entries for other providers are unchanged."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://aistudio.google.com/docs/decisions-api",
+      "reason": "Decisions API request body (model, input, questions of type noul), response (answers with noul probability and confidence, usage), safety error code, price and free-tier data use. Used to build the optional judge in the bench.",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No authorization or RLS change.",
+    "sensitiveData": "Synthetic data only; the judge receives only generated synthetic reports. The guide requires a paid-tier Gemini key.",
+    "secretsLogging": "GEMINI_API_KEY is read from the process environment only when --judge is used, sent only in the x-goog-api-key header, never printed, never written to a file, never included in error codes; the agent never reads it.",
+    "externalInput": "Command-line options validated; judge responses are parsed defensively and an invalid answer is a failure, not a pass; error codes are content-free.",
+    "dependencies": "No dependency change.",
+    "migrationRelease": "No migration, deploy or release.",
+    "stopCondition": "Stop if the lot would need SQL, an Edge deploy, a setting, reading a key, production data, or changing the production keyword filter.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/feature-plans/report-bench-p0b-2026-12-15.json",
+      "docs/proposals/REPORT_BENCH_P0B_2026-12-15.vi.md",
+      "package.json",
+      "scripts/report-bench/bench.ts",
+      "scripts/report-bench/bench_test.ts",
+      "scripts/report-bench/checks.ts",
+      "scripts/report-bench/generate.ts",
+      "scripts/report-bench/judge.ts",
+      "scripts/report-bench/metrics.ts",
+      "scripts/report-bench/output.ts",
+      "scripts/report-bench/strategies.ts"
+    ],
+    "note": "Fresh branch from origin/main 336e29e; only the writeScope files change."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --record docs/feature-plans/report-bench-p0b-2026-12-15.json",
+    "npm run report-bench:test",
+    "npm run report-bench:dry-run"
+  ],
+  "managerTestPath": "Run npm run report-bench:dry-run: it states whether the keyword filter gates the calls and whether the AI judge is on, and the worst-case cost. The paid run, with or without --judge, is done by the Owner as described in the guide.",
+  "residualRisk": "No real model or judge call was made by the agent. The judge's quality is unmeasured until the Owner runs --judge; eleven canary texts are far too few to justify replacing the keyword filter in production. The Decisions API price and data-use terms are not verified verbatim.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}
