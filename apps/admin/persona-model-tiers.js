@@ -263,9 +263,15 @@
   }
 
   // ---- Page state.
-  let invalidated = false, active = null, epoch = 0;
+  let invalidated = false, active = null, epoch = 0, personasCache = null;
   let form = { owner: "", config: null, note: "", dirty: false, stash: {} };
-  const can = capability => window.NilazaAdminSession?.capabilities?.includes(capability) === true;
+  // workspace-guard blanks window.NilazaAdminSession during every foreground re-check (window focus, each action). A
+  // click that lands in that gap used to be dropped silently, so the Owner saw "Lưu nháp" do nothing. The page keeps the
+  // last verified account and capabilities for showing and handling the UI; saving and publishing still await a fresh
+  // check (requireDraft / NilazaAdminRpc), so authority is never taken from this copy.
+  let lastAccess = null;
+  const liveSession = () => { const session = window.NilazaAdminSession; if (session?.userId) lastAccess = { userId: session.userId, capabilities: session.capabilities }; return session || null; };
+  const can = capability => { const session = liveSession() || lastAccess; return session?.capabilities?.includes(capability) === true; };
   const canDraft = () => can("ai.manage") || (can("ai.read") && can("content.draft"));
   async function requireDraft() {
     const require = window.NilazaRequireCapability;
@@ -275,7 +281,7 @@
   }
   function scope() {
     if ((window.ENV?.SUPABASE_URL || "") !== initialTransport.url || (window.ENV?.SUPABASE_ANON_KEY || "") !== initialTransport.key) invalidated = true;
-    return { account: window.NilazaAdminSession?.userId || "", target: initialTransport.target };
+    return { account: (liveSession() || lastAccess)?.userId || "", target: initialTransport.target };
   }
   function current(snapshot, version) {
     const now = scope();
@@ -306,6 +312,12 @@
     }
     return form.config;
   }
+  const NOT_VERIFIED = "Chưa xác minh được phiên đăng nhập hoặc quyền, nên chưa gửi gì lên máy chủ. Đợi vài giây rồi bấm lại.";
+  const SESSION_CHANGED = "Phiên đăng nhập đã đổi trong lúc xử lý, nên chưa ghi gì. Tải lại trang rồi thử lại.";
+  const clockTime = () => new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+  // The result of Lưu nháp / Phát hành is shown right under the buttons and scrolled into view (the buttons sit at the
+  // bottom of a long page), with a state the Owner can tell apart: busy, saved, or refused.
+  function say(kind, text) { if (!active) return; active.messageKind = kind; active.message = text; active.focusMessage = true; }
   function errorMessage(error, action) {
     if (error?.code === "42501") return action === "publish" ? "Tài khoản này không có quyền ai.manage (chỉ Owner phát hành)." : "Tài khoản này chưa có quyền lưu nháp (cần ai.manage, hoặc ai.read + content.draft).";
     if (error?.code === "22023") return action === "publish" ? "Máy chủ không nhận: bản nháp đã thay đổi, không còn hợp lệ hoặc ghi chú chưa đủ 10–500 ký tự. Tải lại rồi xem lại." : "Máy chủ không nhận cấu hình này (giá trị ngoài giới hạn). Kiểm tra các ô báo đỏ.";
@@ -493,9 +505,9 @@
     const actions = editable ? `<div class="config-field"><label for="pmt-note">Ghi chú nháp (không bắt buộc)</label><input class="input" id="pmt-note" maxlength="500" data-pmt-note value="${escape(form.note)}"></div>
         <p class="helper" data-pmt-dirty ${form.dirty ? "" : "hidden"}>Còn thay đổi chưa lưu. Bấm Lưu nháp${manage ? " trước khi phát hành" : ""}.</p>
         <div class="param-row">
-          <button type="button" class="button" data-pmt-save ${active.busy || problems.length ? "disabled" : ""}>Lưu nháp</button>
+          <button type="button" class="button" data-pmt-save ${active.busy || problems.length ? "disabled" : ""}>${active.pending === "save" ? "Đang lưu…" : "Lưu nháp"}</button>
           ${form.dirty ? '<button type="button" class="button ghost" data-pmt-discard>Bỏ thay đổi</button>' : ""}
-          ${manage ? `<button type="button" class="button primary" data-pmt-review ${active.busy || !draftRow || form.dirty ? "disabled" : ""}>Xem lại & phát hành</button>` : ""}
+          ${manage ? `<button type="button" class="button primary" data-pmt-review ${active.busy || !draftRow || form.dirty ? "disabled" : ""}>${active.pending === "publish" ? "Đang phát hành…" : "Xem lại & phát hành"}</button>` : ""}
         </div>
         ${manage ? (draftRow ? "" : '<p class="helper">Chưa có bản nháp trên máy chủ. Lưu nháp trước, rồi mới phát hành.</p>')
           : `<p class="helper" data-pmt-owner-only>Chỉ Owner (quyền ai.manage) phát hành, vì đổi hạng là đổi model và chi phí. ${draftRow ? "Bản nháp đã lưu, chờ Owner xem lại." : "Bấm Lưu nháp để gửi bản nháp cho Owner xem lại."}</p>`}`
@@ -508,9 +520,14 @@
       ${renderPersonaTable(editable)}
       ${platform}
       <section class="code-card" aria-label="Lưu và phát hành">${active.status === "ok" ? renderErrors(problems) : ""}${actions}
-        <p class="helper" role="status" aria-live="polite" data-pmt-message>${escape(active.message || "")}</p></section>
+        <p class="${active.messageKind === "error" ? "warning-card" : "helper"} pmt-message" role="${active.messageKind === "error" ? "alert" : "status"}" aria-live="polite" data-pmt-message data-pmt-message-kind="${escape(active.messageKind || "")}">${active.messageKind === "ok" ? "✓ " : ""}${escape(active.message || "")}</p></section>
       ${renderHistory()}</div>${renderDialog()}`;
     if (active.dialog && !active.dialog.keepFocus) { container.querySelector("#pmt-publish-note")?.focus(); active.dialog.keepFocus = true; }
+    if (active.focusMessage && !active.dialog) {
+      active.focusMessage = false;
+      const target = container.querySelector("[data-pmt-message]");
+      if (target && active.message) target.scrollIntoView?.({ block: "center", behavior: "auto" });
+    }
   }
   // Light refresh while typing: errors, wait and budget lines and buttons only, so the field keeps focus.
   function refreshLive(tierKey) {
@@ -538,6 +555,7 @@
   // ---- Server.
   async function loadPersonas() {
     if (active.personas) return;
+    if (personasCache) { active.personas = personasCache; active.personaStatus = "ok"; return; }
     try {
       const response = await fetch("./generated/content-seed.json", { cache: "no-store" });
       if (!response.ok) throw Error("seed_unavailable");
@@ -546,6 +564,7 @@
       active.personas = (Array.isArray(seed?.personas) ? seed.personas : []).filter(item => isObject(item) && typeof item.id === "string" && PERSONA_KEY.test(item.id))
         .map(item => ({ id: item.id, name: typeof item.name === "object" ? item.name?.vi || item.name?.en || item.id : String(item.name || item.id), typeLabel: typeLabels[item.type] || String(item.type || "") }));
       active.personaStatus = "ok";
+      personasCache = active.personas;
     } catch {
       active.personas = []; active.personaStatus = "error";
     }
@@ -575,46 +594,50 @@
   async function saveDraft() {
     if (!active || active.busy || active.status !== "ok" || !canDraft()) return;
     const config = clone(editConfig()), problems = validate(config);
-    if (problems.length) { active.message = "Còn lỗi trong cấu hình; sửa các mục báo đỏ rồi lưu lại."; render(); return; }
+    if (problems.length) { say("error", "Còn lỗi trong cấu hình; sửa các mục báo đỏ rồi lưu lại."); render(); return; }
     const note = String(form.note ?? "").trim();
-    if (note.length > 500) { active.message = "Ghi chú nháp tối đa 500 ký tự."; render(); return; }
+    if (note.length > 500) { say("error", "Ghi chú nháp tối đa 500 ký tự."); render(); return; }
     const snapshot = scope(), version = ++epoch;
-    active.busy = true; active.message = "Đang lưu nháp…"; render();
+    active.busy = true; active.pending = "save"; say("busy", "Đang lưu nháp…"); render();
     try {
-      if (!await requireDraft() || !current(snapshot, version)) return;
+      if (!await requireDraft()) { say("error", NOT_VERIFIED); return; }
+      if (!current(snapshot, version)) { say("error", SESSION_CHANGED); return; }
       const result = await window.NilazaAdminRpc("save_ai_persona_model_tiers_draft", { config_input: config, note_input: note || null }, DRAFT_RULE);
       if (!current(snapshot, version)) return;
       if (!isObject(result) || result.status !== "draft" || !Number.isInteger(result.version) || !isObject(result.config)) throw Error("invalid_acknowledgement");
       active.rows = [result, ...active.rows.filter(row => row.status !== "draft")].sort((a, b) => b.version - a.version);
       // Keep edits typed while the request ran; otherwise the form now mirrors the saved draft.
       if (JSON.stringify(form.config) === JSON.stringify(config)) { form.dirty = false; form.config = null; reportUnsaved(); }
-      active.message = `Đã lưu nháp phiên bản ${result.version}. Người dùng chưa thấy thay đổi này.`;
+      say("ok", `Đã lưu nháp phiên bản ${result.version}. Người dùng chưa thấy thay đổi này.`);
+      active.statusText = `Đã lưu nháp phiên bản ${result.version} lúc ${clockTime()}`;
     } catch (error) {
-      if (!current(snapshot, version)) return;
-      if (error?.missingFunction) { active.status = "missing"; active.statusText = "Chưa áp migration"; }
-      else active.message = errorMessage(error, "save");
-    } finally { if (current(snapshot, version)) { active.busy = false; render(); } }
+      if (version !== epoch || !active) return;
+      if (error?.missingFunction) { active.status = "missing"; active.statusText = "Chưa áp migration"; say("error", MIGRATION_NOTE); }
+      else say("error", error?.message === "Admin session unavailable" && !error?.code ? NOT_VERIFIED : errorMessage(error, "save"));
+    } finally { if (active && version === epoch) { active.busy = false; active.pending = null; render(); } }
   }
   async function publish() {
     if (!active || active.busy || !active.dialog) return;
     const note = active.dialog.note.trim(), { draftRow } = rows();
     if (!draftRow || !publishAllowed(active.dialog)) { render(); return; }
     const snapshot = scope(), version = ++epoch;
-    active.busy = true; active.message = "Đang phát hành…"; render();
+    active.busy = true; active.pending = "publish"; say("busy", "Đang phát hành…"); render();
     try {
-      if (!await window.NilazaRequireCapability?.("ai.manage") || !current(snapshot, version)) return;
+      if (!await window.NilazaRequireCapability?.("ai.manage")) { say("error", NOT_VERIFIED); return; }
+      if (!current(snapshot, version)) { say("error", SESSION_CHANGED); return; }
       const result = await window.NilazaAdminRpc("publish_ai_persona_model_tiers", { version_input: draftRow.version, note_input: note }, "ai.manage");
       if (!current(snapshot, version)) return;
       if (!isObject(result) || result.status !== "active" || result.version !== draftRow.version) throw Error("invalid_acknowledgement");
       active.rows = active.rows.map(row => row.version === result.version ? { ...row, ...result } : row.status === "active" ? { ...row, status: "archived" } : row);
       active.dialog = null;
       if (!form.dirty) form.config = null;
-      active.message = `Đã phát hành phiên bản ${result.version}. Áp dụng trong khoảng 1 phút.`;
+      say("ok", `Đã phát hành phiên bản ${result.version}. Áp dụng trong khoảng 1 phút.`);
+      active.statusText = `Đã phát hành phiên bản ${result.version} lúc ${clockTime()}`;
     } catch (error) {
-      if (!current(snapshot, version)) return;
+      if (version !== epoch || !active) return;
       if (error?.missingFunction) { active.status = "missing"; active.dialog = null; }
-      else active.message = errorMessage(error, "publish");
-    } finally { if (current(snapshot, version)) { active.busy = false; render(); } }
+      else say("error", error?.message === "Admin session unavailable" && !error?.code ? NOT_VERIFIED : errorMessage(error, "publish"));
+    } finally { if (active && version === epoch) { active.busy = false; active.pending = null; render(); } }
   }
   function openDialog() {
     if (!active || active.busy || form.dirty || !rows().draftRow || !can("ai.manage")) return;
@@ -711,7 +734,7 @@
     if (target.closest("[data-pmt-save]")) { void saveDraft(); return; }
     if (!editable()) return;
     const config = editConfig();
-    if (target.closest("[data-pmt-discard]")) { form.dirty = false; form.config = null; form.stash = {}; reportUnsaved(); active.message = "Đã bỏ thay đổi chưa lưu."; render(); return; }
+    if (target.closest("[data-pmt-discard]")) { form.dirty = false; form.config = null; form.stash = {}; reportUnsaved(); active.messageKind = "info"; active.message = "Đã bỏ thay đổi chưa lưu."; render(); return; }
     const add = target.closest("[data-pmt-tier-add]")?.dataset.pmtTierAdd;
     if (add && SPEC.tierKeys.includes(add) && !isObject(config.tiers[add])) {
       config.tiers[add] = add === "deep_knowledge" ? clone(SPEC.tiers.deep_knowledge)
@@ -723,6 +746,7 @@
       delete config.tiers[remove];
       let moved = 0;
       for (const [id, tier] of Object.entries(config.personaTiers || {})) if (tier === remove) { delete config.personaTiers[id]; moved += 1; }
+      active.messageKind = "info";
       active.message = moved ? `Đã bỏ hạng ${TIER_NAMES[remove]}; ${moved} người dẫn chuyển về Mặc định (${tierName(SPEC.defaultTier, config)}).` : `Đã bỏ hạng ${TIER_NAMES[remove]}.`;
       markDirty(null, true); return;
     }
@@ -742,7 +766,7 @@
     const copy = target.closest("[data-pmt-copy]")?.dataset.pmtCopy;
     if (copy) {
       const row = active.rows.find(item => String(item.version) === copy);
-      if (row) { form.config = formConfig(row.config); form.note = `Quay lại phiên bản ${row.version}`; active.message = `Đã chép phiên bản ${row.version} vào nháp. Bấm Lưu nháp để giữ.`; markDirty(null, true); }
+      if (row) { form.config = formConfig(row.config); form.note = `Quay lại phiên bản ${row.version}`; active.messageKind = "info"; active.message = `Đã chép phiên bản ${row.version} vào nháp. Bấm Lưu nháp để giữ.`; markDirty(null, true); }
     }
   }
 

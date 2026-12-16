@@ -264,9 +264,13 @@ async function restoreSession(user) {
   }
 
   if (session?.userId && session.userId !== access.userId) clearWorkspaceFrames();
-  session = { ...access, signedInAt: new Date().toISOString() };
+  // Returning to the window re-checks access; when the same person has the same role and capabilities there is
+  // nothing to redraw (redrawing the navigation and route bar on every focus made the page look like it reloaded).
+  const sameAccess = Boolean(session?.userId) && session.userId === access.userId && session.role === access.role
+    && JSON.stringify([...(session.capabilities || [])].sort()) === JSON.stringify([...(access.capabilities || [])].sort());
+  session = { ...access, signedInAt: sameAccess ? session.signedInAt : new Date().toISOString() };
   if (!location.hash || location.hash === "#login") setRoute("overview", "home");
-  else showAdmin();
+  else if (!sameAccess || !$("#workspace-nav")?.children.length) showAdmin();
 }
 
 async function init() {

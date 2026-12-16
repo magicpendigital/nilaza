@@ -248,3 +248,20 @@ test("failed foreground verification locks the workspace and a fresh retry resto
   assert.equal(w.NilazaAdminSession.userId, "A");
   assert.equal(calls.length, 0);
 });
+
+test("hiding the tab withdraws action authority but does not wipe the page; coming back re-verifies without a redraw", async () => {
+  const { w, state, events, document } = await workspaceHarness();
+  let cleared = 0;
+  w.NilazaClearSensitiveAdminState = () => { cleared++; };
+  document.hidden = true; events.visibilitychange();
+  assert.equal(w.NilazaAdminSession, null, "no action can run while the tab is hidden");
+  assert.equal(cleared, 0, "typed values and page state survive a tab switch");
+  document.hidden = false; events.visibilitychange();
+  assert.equal(await w.NilazaRequireCapability("ai.manage"), true);
+  assert.equal(cleared, 0, "same account and capabilities: nothing is cleared on return");
+  document.hidden = true; events.visibilitychange();
+  state.allowed = false;
+  document.hidden = false; events.visibilitychange();
+  assert.equal(await w.NilazaRequireCapability("ai.manage"), false);
+  assert.equal(cleared >= 1, true, "access lost while away still clears the page");
+});

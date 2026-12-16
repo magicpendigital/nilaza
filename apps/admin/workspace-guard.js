@@ -279,10 +279,12 @@
   window.addEventListener("focus", () => { void refresh(); });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
+      // Action authority is withdrawn while the tab is hidden, but the page is NOT wiped: the Owner switching tabs
+      // must not lose what was typed or re-render the page. Coming back, refresh() re-verifies and clears the page
+      // itself when the account or its capabilities changed or the check fails.
       generation++;
       pending = null;
       window.NilazaAdminSession = null;
-      window.NilazaClearSensitiveAdminState?.();
       showStatus("checking");
     }
     else void refresh();

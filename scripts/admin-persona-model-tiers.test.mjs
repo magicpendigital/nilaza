@@ -339,3 +339,63 @@ test("model tiers: registered in AI Studio (script order, route, nav, RPC allowl
   assert.match(routes, /"id":"model-tiers"/);
   for (const name of ["get_ai_persona_model_tiers", "save_ai_persona_model_tiers_draft", "publish_ai_persona_model_tiers"]) assert.match(MIGRATION, new RegExp(`function public\\.${name}\\(`));
 });
+
+test("model tiers: a click that lands while the session is being re-checked is not dropped, and the result shows under the buttons", async () => {
+  const h = harness({ rows: [activeRow()] });
+  await drain(h.dom);
+  choose(h, '[data-pmt-persona="figure-aristotle"]', "deep_knowledge");
+  // workspace-guard blanks the session during a focus re-check; the verified access comes back before the action finishes.
+  const session = h.w.NilazaAdminSession;
+  h.w.NilazaAdminSession = null;
+  h.w.NilazaRequireCapability = async () => { h.w.NilazaAdminSession = session; return true; };
+  click(h, "[data-pmt-save]");
+  assert.equal($(h, "[data-pmt-save]").textContent, "Đang lưu…", "the clicked button itself shows progress");
+  assert.equal($(h, "[data-pmt-message]").dataset.pmtMessageKind, "busy");
+  await drain(h.dom);
+  assert.equal(h.calls("save_ai_persona_model_tiers_draft").length, 1, "the save reached the server");
+  const message = $(h, "[data-pmt-message]");
+  assert.equal(message.dataset.pmtMessageKind, "ok");
+  assert.match(message.textContent, /^✓ Đã lưu nháp phiên bản 2/);
+  assert.match(h.c.querySelector(".pill[role=status]").textContent, /Đã lưu nháp phiên bản 2 lúc /);
+  assert.equal($(h, "[data-pmt-save]").textContent, "Lưu nháp");
+});
+
+test("model tiers: when access cannot be verified the save says so and the button is released (no endless 'Đang lưu nháp')", async () => {
+  const h = harness({ rows: [activeRow()] });
+  await drain(h.dom);
+  choose(h, '[data-pmt-persona="figure-aristotle"]', "deep_knowledge");
+  h.w.NilazaRequireCapability = async () => false;
+  click(h, "[data-pmt-save]");
+  await drain(h.dom);
+  assert.equal(h.calls("save_ai_persona_model_tiers_draft").length, 0);
+  const message = $(h, "[data-pmt-message]");
+  assert.equal(message.dataset.pmtMessageKind, "error");
+  assert.match(message.textContent, /Chưa xác minh được phiên đăng nhập/);
+  assert.equal($(h, "[data-pmt-save]").disabled, false, "the Owner can try again");
+  assert.match(h.w.NilazaUnsaved.label(), /^1 thay đổi chưa lưu/, "the edit is kept");
+});
+
+test("model tiers: a server refusal during save is shown as an error and keeps the edit", async () => {
+  const h = harness({ rows: [activeRow()], rpc: async (name) => { if (name === "save_ai_persona_model_tiers_draft") throw Object.assign(Error("Admin session unavailable"), { code: "22023" }); } });
+  await drain(h.dom);
+  choose(h, '[data-pmt-persona="figure-aristotle"]', "deep_knowledge");
+  click(h, "[data-pmt-save]");
+  await drain(h.dom);
+  const message = $(h, "[data-pmt-message]");
+  assert.equal(message.dataset.pmtMessageKind, "error");
+  assert.match(message.textContent, /Máy chủ không nhận cấu hình này/);
+  assert.equal($(h, "[data-pmt-save]").disabled, false);
+});
+
+test("model tiers: the persona list is read once and reused when the page is opened again", async () => {
+  const h = harness({ rows: [activeRow()] });
+  await drain(h.dom);
+  let fetches = 0;
+  const original = h.w.fetch;
+  h.w.fetch = async (...args) => { fetches += 1; return original(...args); };
+  h.api.clear();
+  h.api.mount(h.c);
+  await drain(h.dom);
+  assert.equal(fetches, 0, "no second download of the 300 KB content seed");
+  assert.ok(h.c.querySelector('[data-pmt-persona="figure-aristotle"]'));
+});
