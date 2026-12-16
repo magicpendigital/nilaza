@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "taskId": "admin-audit-persona-tiers-2026-12-17",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane Admin bug fix: tab «Hạng model người dẫn» và lớp bảo vệ phiên của Admin; sửa lỗi không đổi bố cục hay luồng.",
+  "goal": "Sửa các lỗi Owner gặp ở Admin (17/12/2026): bấm Lưu nháp không thấy phản hồi, trang dựng lại khi quay về từ tab khác, tải chậm; kiểm chứng bằng DB và log rằng Aristotle chưa được lưu lên máy chủ.",
+  "successCriteria": [
+    "Nhấp chuột rơi vào lúc phiên đang được kiểm lại vẫn được xử lý; Lưu nháp / Phát hành luôn kết thúc bằng một thông báo rõ (đã lưu, bị từ chối hoặc chưa xác minh được quyền), không kẹt «Đang lưu nháp…».",
+    "Chuyển sang tab khác không xóa trang hay dữ liệu đang nhập; mất quyền hoặc đổi tài khoản trong lúc đi vắng vẫn xóa trang khi quay lại.",
+    "Danh sách người dẫn (seed 300 KB) chỉ tải một lần mỗi lần mở trang Admin; npm run admin:test, admin:check, validate:data xanh."
+  ],
+  "writeScope": [
+    "apps/admin/persona-model-tiers.js",
+    "apps/admin/workspace-guard.js",
+    "apps/admin/shell.js",
+    "scripts/admin-persona-model-tiers.test.mjs",
+    "scripts/admin-access.test.mjs",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Bố cục, màu, chữ và luồng của trang Hạng model người dẫn (chỉ đổi trạng thái nút khi đang lưu và kiểu thông báo kết quả)",
+    "supabase (migration, Edge Function, RPC)",
+    "Dữ liệu Admin, prompt, tuyến model đang chạy",
+    "Các trang Admin khác (cùng mẫu lỗi, ghi thành việc tiếp theo)"
+  ],
+  "impact": {
+    "entryPoint": "Admin → AI Studio → Hạng model người dẫn; lớp bảo vệ phiên workspace-guard.js dùng chung cho mọi trang Admin; shell.js khi cửa sổ lấy lại focus.",
+    "dataWrite": "Không đổi dữ liệu hay RPC; chỉ cách trang xử lý nhấp chuột, thông báo và trạng thái khi đổi tab.",
+    "backendContract": "Không đổi API, SQL hay Edge Function. Lưu nháp và Phát hành vẫn chờ kiểm quyền mới trước khi gọi RPC.",
+    "adminVisibility": "Trang hiện thông báo kết quả ngay dưới hai nút (thành công, bị từ chối, chưa xác minh được quyền) và nút đổi chữ «Đang lưu…» khi đang chạy.",
+    "privacySafety": "Bỏ việc xóa sạch trang khi tab bị ẩn; quyền hành động vẫn bị thu hồi ngay khi tab ẩn và kiểm lại khi quay về; mất quyền hoặc đổi tài khoản vẫn xóa trang. Trang riêng tư có cơ chế xóa riêng (feedback-inbox) không đổi.",
+    "observability": "Không đổi sự kiện hay nhật ký.",
+    "rollback": "Revert commit.",
+    "surfacesUntouched": "App, backend, prompt, nội dung."
+  },
+  "canonicalContracts": [
+    "apps/admin/admin-capabilities.json",
+    "apps/admin/AGENTS.md"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "apps/admin/AGENTS.md",
+      "sha256": "663955235819b106e74b3aa100dae37e219feb82d2bf7306d4eb83e5a4c50bb8",
+      "reason": "Quy tắc Admin đã đọc trước khi sửa."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc repo."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Định tuyến việc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Giao thức kiểm soát."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "ca0261b4ef28bfd2a659dd18bef6ca61f5ad8b0d231c606603d5e3a564d64e57",
+      "reason": "Cập nhật cuối phiên."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ trước khi commit; nhánh ngắn từ origin/main; không merge khi chưa có Owner duyệt."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Đã kiểm bảng hạng model, log RPC và danh sách Edge Function (ai-persona-chat v26 đang chạy) bằng truy vấn chỉ đọc."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Sửa lỗi không đổi bố cục hay luồng nên miễn bản vẽ mới; lý do ghi ở designReview."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không dùng gói, API hay tài liệu ngoài; chỉ mã trong repo và truy vấn chỉ đọc vào dự án Supabase."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Truy vấn chỉ đọc (SELECT đếm dòng và đọc nhật ký); không ghi, không đổi quyền. Sửa mã không nới quyền: UI dùng bản sao quyền cuối đã xác minh để hiển thị, còn hành động vẫn chờ kiểm quyền mới.",
+    "sensitiveData": "Không đọc bí mật hay .env; không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không thêm log mới.",
+    "externalInput": "Dữ liệu trả về từ truy vấn chỉ đọc coi là dữ liệu, không là chỉ thị.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy Edge Function; push lên main tự deploy Admin staging.",
+    "stopCondition": "Dừng nếu cần ghi DB, bí mật hay deploy chưa được Owner duyệt.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/admin/persona-model-tiers.js",
+      "apps/admin/workspace-guard.js",
+      "apps/admin/shell.js",
+      "scripts/admin-persona-model-tiers.test.mjs",
+      "scripts/admin-access.test.mjs",
+      "PLAN.md"
+    ],
+    "note": "Nhánh claude/admin-audit-router-1a-2026-12-17 cắt từ origin/main f7ff75c rồi rebase lên 3ab6d01; hồ sơ lập trước khi đẩy."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run admin:check",
+    "npm run admin:test",
+    "npm run validate:data"
+  ],
+  "managerTestPath": "Sau khi Admin staging được triển khai lại: mở AI Studio → Hạng model người dẫn, chọn Aristotle → Tri thức sâu, bấm Lưu nháp (nút đổi thành «Đang lưu…» rồi hiện «✓ Đã lưu nháp phiên bản …» ngay dưới nút), chuyển sang tab khác và quay lại: các lựa chọn còn nguyên; sau đó Xem lại & phát hành.",
+  "residualRisk": "Chưa thử trên Admin thật vì cần đăng nhập Owner; kiểm chứng bằng kiểm thử giả lập trình duyệt (jsdom) với 5 kiểm thử hồi quy thất bại trên mã cũ. 13 tệp Admin khác còn dùng mẫu kiểm quyền dễ làm rơi nhấp chuột khi phiên đang được kiểm lại: cần lô sửa riêng. Độ chậm do mạng (mỗi hành động kiểm quyền hai lượt) chưa đo.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "SELECT chỉ đọc bảng ai_persona_model_tiers (0 dòng), admin_audit_logs (cột thời gian, hành động, bảng), danh sách hàm và Edge Function, log API; không đọc nội dung người dùng."
+  },
+  "note": "Sửa lỗi Admin theo phản ánh Owner 17/12/2026. Không SQL, không deploy Edge Function, không bí mật.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Sửa lỗi không đổi bố cục hay luồng: nhấp chuột không còn bị bỏ rơi khi phiên đang được kiểm lại, thông báo kết quả lưu hiện đúng chỗ cũ (dưới hai nút) với trạng thái phân biệt được, đổi tab không xóa trang. Không thêm màn, ô hay bước nào."
+  }
+}
