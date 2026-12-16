@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "taskId": "customer-screens-content-review-r2-2026-12-15",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane Content review: rà vòng 2 và 3 chữ bốn màn phía khách sau mười câu trả lời của Owner (15/12); chỉ tài liệu và hồ sơ rà.",
+  "goal": "Ghi chữ đã sửa theo mười câu trả lời (tệp copy cho mã), kết quả rà vòng 2 và 3, và các điều Owner còn phải quyết. Không mã, không SQL, không deploy.",
+  "successCriteria": [
+    "Có tệp chữ sẵn cho mã docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-15.copy.json.",
+    "Có hồ sơ rà vòng 2 và 3 theo định dạng review-record, ownerDecision pending, và bản tóm tắt tiếng Việt.",
+    "PLAN.md cập nhật; feature:preflight và CI xanh; không có mã app, SQL hay Edge Function."
+  ],
+  "writeScope": [
+    "docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-15.copy.json",
+    "docs/content-reviews/customer-privacy-plan-screens-2026-12-15-r2.json",
+    "docs/content-reviews/customer-privacy-plan-screens-2026-12-15-r2.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/mobile, apps/admin, supabase (mã, migration, Edge Function): không viết mã giao diện hay máy chủ khi Owner chưa duyệt bản vẽ.",
+    "Prompt và tuyến model đang chạy: không đổi cách Người dẫn dùng bộ nhớ hay cấu hình AI.",
+    "Cài đặt Supabase/Vercel/GitHub/EAS/Play: không đổi bất kỳ cài đặt nền tảng nào.",
+    "docs/legal: không sửa bản nháp pháp lý; chỉ đọc làm nguồn cho các câu chưa xác nhận."
+  ],
+  "impact": {
+    "entryPoint": "Không có: chỉ tài liệu thiết kế. Bản vẽ mô tả lối vào Tôi > Riêng tư và dữ liệu, thẻ ở Lịch sử, hộp thư, màn Gói.",
+    "dataWrite": "Không ghi dữ liệu; chỉ tệp markdown và JSON trong docs/.",
+    "backendContract": "Không đổi API, Edge Function, SQL hay hợp đồng client. Bảng nút-và-máy-chủ trong Ghi chú liệt kê phần máy chủ cần có ở các lô sau; mỗi lô cần duyệt riêng kèm mã băm.",
+    "adminVisibility": "Không đổi Admin; màn Admin đã duyệt ở vòng 3 (admin-v3-2026-12-13).",
+    "privacySafety": "Không dữ liệu người dùng; địa chỉ email của Owner cố ý không ghi vào repo; khủng hoảng chỉ 115.",
+    "observability": "Không đổi sự kiện, bộ đếm hay nhật ký nào.",
+    "rollback": "Revert commit.",
+    "surfacesUntouched": "Mã app, Admin, backend, prompt, bản nháp pháp lý."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc làm việc chung."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Bảng định tuyến tác vụ."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Giao thức kế hoạch và kiểm."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "e0b2ea5124c2b51abb37fb4d52475306c88921654542adeb6b0449c09266fb9b",
+      "reason": "Entry customer-privacy-plan-2026-12-14 đã owner-approved; không sửa ở lô này."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, record trước khi commit, quy tắc giao việc (không merge khi chưa Owner duyệt)."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Rà tác động, tra registry, phân tích UX, prototype trên canvas hiện có (trang mới), bảng khách hàng, entry sổ đăng ký; chưa viết mã giao diện."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Ba chân dung giả định (emotional, premium, wisdom; bỏ gen_z và social_sharer có lý do), đọc chữ không đọc điểm ảnh, tranh luận với nhà thiết kế, lượt kiểm lại; kết quả là giả thuyết."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Danh sách chữ cần rà ghi trong Ghi chú; chữ chưa vào app nên chưa chạy bảng rà nội dung, sẽ chạy trước khi viết mã."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không gói, API hay trang giá nào được tra; số liệu gói lấy từ tài liệu của repo."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không truy cập cơ sở dữ liệu trong tác vụ này.",
+    "sensitiveData": "Không đọc hay ghi dữ liệu nhạy cảm; chân dung giả định chỉ thấy chữ thiết kế và câu hư cấu.",
+    "secretsLogging": "Không đọc bí mật hay .env.",
+    "externalInput": "Kết quả từ sub-agent và nội dung canvas được coi là dữ liệu, không phải chỉ dẫn.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration, deploy hay phát hành; mỗi lần đẩy lên main là deploy Admin staging.",
+    "stopCondition": "Dừng nếu một bước cần bí mật, ghi cơ sở dữ liệu hay deploy chưa được Owner duyệt.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-15.copy.json",
+      "docs/content-reviews/customer-privacy-plan-screens-2026-12-15-r2.json",
+      "docs/content-reviews/customer-privacy-plan-screens-2026-12-15-r2.vi.md",
+      "PLAN.md"
+    ],
+    "note": "Nhánh claude/customer-screens-content-review-r2-2026-12-15 cắt từ origin/main; tệp chữ và hồ sơ rà viết trước khi lập record này, ghi nhận ở đây."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/customer-screens-owner-answers-2026-12-15.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance",
+    "git diff --check"
+  ],
+  "managerTestPath": "Đọc docs/content-reviews/customer-privacy-plan-screens-2026-12-15.vi.md (bảng 8 điểm sai lệch và 10 điều Owner cần quyết).",
+  "residualRisk": "Chỉ vòng 1, chưa có lượt rà lại sau khi sửa; reviewer là AI không thấy điểm ảnh; không dùng engine thứ hai; nhiều sự thật còn chưa được Owner hay luật sư xác nhận; không có mã, SQL hay deploy.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Kết quả rà nội dung vòng 1: chưa đạt, chưa viết mã giao diện. Không SQL, không deploy, không bí mật.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ ghi kết quả rà nội dung; không viết mã giao diện và không đổi bản vẽ."
+  },
+  "customerReview": {
+    "personas": [
+      "emotional_reflection_customer_qa_agent",
+      "premium_buyer_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/customer-privacy-plan-screens-2026-12-14.md",
+    "purchasePsychology": "Không màn nào về xóa hay riêng tư mời mua gói; Premium chỉ nói đúng trạng thái «Sắp có, đang làm» ở bản đầu; không đếm ngược, không giảm giá giả; giá, chu kỳ, đường hủy chưa vẽ vì chưa bán và là điều kiện bắt buộc trước khi bán.",
+    "shareMotivation": "Không có màn chia sẻ ngoài; riêng tư là giá trị chính nên không có nút chia sẻ nội dung trò chuyện hay Sổ ghi nhớ."
+  }
+}

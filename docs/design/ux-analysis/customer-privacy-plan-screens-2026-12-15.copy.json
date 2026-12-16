@@ -1,0 +1,5548 @@
+{
+ "schemaVersion": 1,
+ "batchId": "customer-privacy-plan-screens-2026-12-15",
+ "status": "draft-not-owner-approved",
+ "source": "Round-2 revised copy after the Owner answers of 15/12/2026; replaces the copy in docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md for code purposes.",
+ "usage": "A frame ships only when every flag in dependsOn is true (a leading ! means the feature must be absent). Placeholders in {braces} are filled by code. Variants are alternatives gated by their label; training A/B and providerList are open Owner decisions (see openQuestions). Support email is never written in the repo: {supportEmail} is read from config.",
+ "frames": [
+  {
+   "rid": "Arc-A1-00",
+   "frame": "A1 · Tối · Lịch sử",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete",
+    "pushNotices"
+   ],
+   "placeholders": {
+    "{chatDate}": "Ngày tin nhắn cuối của người dùng trong cuộc trò chuyện, dạng ngắn theo locale của ứng dụng (vi: dd/MM; en: theo locale, không cứng dd/mm)",
+    "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale",
+    "{guideName}": "Tên Người dẫn của cuộc trò chuyện, lấy từ dữ liệu (không gõ cứng)",
+    "{n}": "Số nguyên do ứng dụng đếm; en dùng đúng số ít/số nhiều"
+   },
+   "strings": [
+    {
+     "k": "c1.guide.name",
+     "role": "chip",
+     "vi": "{guideName}",
+     "en": "{guideName}"
+    },
+    {
+     "k": "c1.history.title",
+     "role": "title",
+     "vi": "Lịch sử",
+     "en": "History"
+    },
+    {
+     "k": "c1.guide.with",
+     "role": "label",
+     "vi": "Với {guideName}",
+     "en": "With {guideName}"
+    },
+    {
+     "k": "c1.reminder.label1",
+     "role": "label",
+     "vi": "Nhắc nhẹ",
+     "en": "Gentle reminder"
+    },
+    {
+     "k": "c1.reminder.title",
+     "role": "title",
+     "vi": "Một cuộc trò chuyện sắp đến hạn xóa",
+     "en": "A conversation is nearing its deletion date"
+    },
+    {
+     "k": "c1.reminder.body",
+     "role": "body",
+     "vi": "Cuộc trò chuyện ngày {chatDate} với {guideName} sẽ đến hạn xóa vào ngày {deleteDate}. Cho tới ngày đó, cuộc trò chuyện vẫn còn nguyên. Nếu muốn giữ, bấm «Xem và chọn» bên dưới.",
+     "en": "Your conversation of {chatDate} with {guideName} is due for deletion on {deleteDate}. Until then, it stays exactly as it is. If you want to keep it, tap “View and choose” below."
+    },
+    {
+     "k": "c1.reminder.cta",
+     "role": "button",
+     "vi": "Xem và chọn",
+     "en": "View and choose"
+    },
+    {
+     "k": "c1.list.header",
+     "role": "label",
+     "vi": "Cuộc trò chuyện",
+     "en": "Conversations"
+    },
+    {
+     "k": "c1.row.title",
+     "role": "label",
+     "vi": "Cuộc trò chuyện ngày {chatDate}",
+     "en": "Conversation of {chatDate}"
+    },
+    {
+     "k": "c1.row.metaActive",
+     "role": "label",
+     "vi": "Tin cuối {chatDate} · {n} tin",
+     "en": "Last message {chatDate} · {n} messages"
+    },
+    {
+     "k": "c1.status.active",
+     "role": "chip",
+     "vi": "Đang mở",
+     "en": "Active"
+    },
+    {
+     "k": "c1.row.title",
+     "role": "label",
+     "vi": "Cuộc trò chuyện ngày {chatDate}",
+     "en": "Conversation of {chatDate}"
+    },
+    {
+     "k": "c1.row.metaArchived",
+     "role": "label",
+     "vi": "Tin cuối {chatDate} · đến hạn xóa ngày {deleteDate}",
+     "en": "Last message {chatDate} · due for deletion on {deleteDate}"
+    },
+    {
+     "k": "c1.status.archived",
+     "role": "chip",
+     "vi": "Đã lưu trữ",
+     "en": "Archived"
+    },
+    {
+     "k": "c1.archiveLink",
+     "role": "button",
+     "vi": "Xem các cuộc đã lưu trữ",
+     "en": "View archived conversations"
+    },
+    {
+     "k": "c1.archiveCount",
+     "role": "label",
+     "vi": "{n} cuộc",
+     "en": "{n} conversations"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Arc-A2-01",
+   "frame": "A2 · Tối · Hộp thư",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "realDelete",
+    "pushNotices"
+   ],
+   "placeholders": {
+    "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale",
+    "{inboxDate}": "Ngày nhận thư, dạng ngắn theo locale"
+   },
+   "strings": [
+    {
+     "k": "c1.inbox.title",
+     "role": "title",
+     "vi": "Hộp thư",
+     "en": "Inbox"
+    },
+    {
+     "k": "c1.inbox.new",
+     "role": "chip",
+     "vi": "Mới",
+     "en": "New"
+    },
+    {
+     "k": "c1.reminder.title",
+     "role": "title",
+     "vi": "Một cuộc trò chuyện sắp đến hạn xóa",
+     "en": "A conversation is nearing its deletion date"
+    },
+    {
+     "k": "c1.inbox.reminderMeta",
+     "role": "body",
+     "vi": "Đến hạn xóa vào ngày {deleteDate}. Cuộc trò chuyện vẫn còn nguyên cho tới ngày đó.",
+     "en": "Due for deletion on {deleteDate}. The conversation stays as it is until then."
+    },
+    {
+     "k": "c1.inbox.read",
+     "role": "chip",
+     "vi": "Đã đọc",
+     "en": "Read"
+    },
+    {
+     "k": "c1.inbox.welcomeTitle",
+     "role": "title",
+     "vi": "Chào mừng bạn đến với Nilaza",
+     "en": "Welcome to Nilaza"
+    },
+    {
+     "k": "c1.inbox.welcomeMeta",
+     "role": "label",
+     "vi": "Lời chào · {inboxDate}",
+     "en": "Greeting · {inboxDate}"
+    },
+    {
+     "k": "c1.inbox.howtoTitle",
+     "role": "title",
+     "vi": "Hướng dẫn: lá bài hôm nay",
+     "en": "How-to: today’s card"
+    },
+    {
+     "k": "c1.inbox.howtoMeta",
+     "role": "label",
+     "vi": "Hướng dẫn · {inboxDate}",
+     "en": "How-to · {inboxDate}"
+    },
+    {
+     "k": "c1.inbox.pushLine",
+     "role": "body",
+     "vi": "Thông báo này luôn nằm trong Hộp thư. Nếu bạn bật thông báo đẩy, Nilaza cũng gửi một thông báo chung ra ngoài ứng dụng, không có nội dung cuộc trò chuyện.",
+     "en": "This notice always appears in your Inbox. If you turn on push notifications, Nilaza also sends a general notification outside the app, with nothing from your conversations in it."
+    },
+    {
+     "k": "c1.inbox.pushSettings",
+     "role": "button",
+     "vi": "Đi tới Cài đặt thông báo",
+     "en": "Go to notification settings"
+    },
+    {
+     "k": "c1.push.title",
+     "role": "title",
+     "vi": "Nilaza",
+     "en": "Nilaza"
+    },
+    {
+     "k": "c1.push.body",
+     "role": "body",
+     "vi": "Hộp thư của bạn có thông báo mới. Mở ứng dụng để xem.",
+     "en": "There is a new notice in your Inbox. Open the app to see it."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Mẫu thông báo đẩy chung (c1.push.title/body) dùng cho thư nhắc, thư báo trước và thư ân hạn; Owner xác nhận chữ, và xác nhận thông báo đẩy không chứa tên hay chủ đề."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Arc-A3-02",
+   "frame": "A3 · Tối · Chi tiết",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete",
+    "export"
+   ],
+   "placeholders": {
+    "{chatDate}": "Ngày tin nhắn cuối của người dùng trong cuộc trò chuyện, dạng ngắn theo locale của ứng dụng (vi: dd/MM; en: theo locale, không cứng dd/mm)",
+    "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale",
+    "{guideName}": "Tên Người dẫn của cuộc trò chuyện, lấy từ dữ liệu (không gõ cứng)"
+   },
+   "strings": [
+    {
+     "k": "c1.detail.appbar",
+     "role": "title",
+     "vi": "Cuộc trò chuyện sắp đến hạn xóa",
+     "en": "Conversation nearing its deletion date"
+    },
+    {
+     "k": "c1.guide.with",
+     "role": "label",
+     "vi": "Với {guideName}",
+     "en": "With {guideName}"
+    },
+    {
+     "k": "c1.detail.hero",
+     "role": "title",
+     "vi": "Một cuộc trò chuyện sắp đến hạn xóa",
+     "en": "A conversation is nearing its deletion date"
+    },
+    {
+     "k": "c1.detail.body",
+     "role": "body",
+     "vi": "Cuộc trò chuyện này đã lâu chưa có tin mới, nên được cất vào mục «Đã lưu trữ». Cuộc trò chuyện vẫn còn nguyên cho tới ngày đến hạn. Nếu muốn giữ, chọn «Giữ thêm 90 ngày» bên dưới.",
+     "en": "This conversation has had no new messages for a while, so it was moved to “Archived”. It stays exactly as it is until its due date. If you want to keep it, choose “Keep for 90 more days” below."
+    },
+    {
+     "k": "c1.detail.withLabel",
+     "role": "label",
+     "vi": "Với",
+     "en": "With"
+    },
+    {
+     "k": "c1.guide.name",
+     "role": "chip",
+     "vi": "{guideName}",
+     "en": "{guideName}"
+    },
+    {
+     "k": "c1.lastMessage.label",
+     "role": "label",
+     "vi": "Tin cuối của bạn",
+     "en": "Your last message"
+    },
+    {
+     "k": "c1.lastMessage.value",
+     "role": "label",
+     "vi": "{chatDate}",
+     "en": "{chatDate}"
+    },
+    {
+     "k": "c1.due.label",
+     "role": "label",
+     "vi": "Đến hạn xóa vào",
+     "en": "Due for deletion on"
+    },
+    {
+     "k": "c1.due.value",
+     "role": "label",
+     "vi": "{deleteDate}",
+     "en": "{deleteDate}"
+    },
+    {
+     "k": "c1.date.basis",
+     "role": "body",
+     "vi": "Ngày đến hạn tính từ tin nhắn cuối bạn gửi trong cuộc trò chuyện này.",
+     "en": "The date is counted from the last message you sent in this conversation."
+    },
+    {
+     "k": "c1.why.link",
+     "role": "button",
+     "vi": "Vì sao là ngày này?",
+     "en": "Why this date?"
+    },
+    {
+     "k": "c1.keep.button",
+     "role": "button",
+     "vi": "Giữ thêm 90 ngày",
+     "en": "Keep for 90 more days"
+    },
+    {
+     "k": "c1.download.button",
+     "role": "button",
+     "vi": "Tải về",
+     "en": "Download"
+    },
+    {
+     "k": "c1.delete.button",
+     "role": "button",
+     "vi": "Xóa ngay",
+     "en": "Delete now"
+    },
+    {
+     "k": "c1.keep.label",
+     "role": "label",
+     "vi": "Giữ thêm 90 ngày:",
+     "en": "Keep for 90 more days:"
+    },
+    {
+     "k": "c1.keep.desc",
+     "role": "body",
+     "vi": "cuộc trò chuyện ở lại thêm 90 ngày trước khi đến hạn xóa.",
+     "en": "the conversation stays for 90 more days before it is due for deletion."
+    },
+    {
+     "k": "c1.download.label",
+     "role": "label",
+     "vi": "Tải về:",
+     "en": "Download:"
+    },
+    {
+     "k": "c1.download.desc",
+     "role": "body",
+     "vi": "bạn nhận một tệp có cuộc trò chuyện này để lưu vào máy.",
+     "en": "you get a file with this conversation to save on your device."
+    },
+    {
+     "k": "c1.delete.label",
+     "role": "label",
+     "vi": "Xóa ngay:",
+     "en": "Delete now:"
+    },
+    {
+     "k": "c1.delete.desc",
+     "role": "body",
+     "vi": "cuộc trò chuyện được xóa khỏi tài khoản của bạn trên Nilaza. Sau khi xóa, bạn không lấy lại được.",
+     "en": "the conversation is deleted from your Nilaza account. Once deleted, you cannot get it back."
+    },
+    {
+     "k": "c1.privacyLink",
+     "role": "button",
+     "vi": "Ai đọc được chuyện bạn kể",
+     "en": "Who can read what you tell Nilaza"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "«Giữ thêm 90 ngày»: cộng thêm 90 ngày vào ngày đến hạn hiện tại, hay tính 90 ngày từ hôm bấm? Câu chữ hiện đứng được với cả hai; chữ trên màn hình chỉ chọn một cách sau khi Owner quyết."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Arc-A4-03",
+   "frame": "A4 · Tối · Xóa ngay",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "archive",
+    "realDelete",
+    "export"
+   ],
+   "placeholders": {
+    "{chatDate}": "Ngày tin nhắn cuối của người dùng trong cuộc trò chuyện, dạng ngắn theo locale của ứng dụng (vi: dd/MM; en: theo locale, không cứng dd/mm)",
+    "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale",
+    "{guideName}": "Tên Người dẫn của cuộc trò chuyện, lấy từ dữ liệu (không gõ cứng)"
+   },
+   "strings": [
+    {
+     "k": "c1.detail.appbar",
+     "role": "title",
+     "vi": "Cuộc trò chuyện sắp đến hạn xóa",
+     "en": "Conversation nearing its deletion date"
+    },
+    {
+     "k": "c1.guide.with",
+     "role": "label",
+     "vi": "Với {guideName}",
+     "en": "With {guideName}"
+    },
+    {
+     "k": "c1.detail.hero",
+     "role": "title",
+     "vi": "Một cuộc trò chuyện sắp đến hạn xóa",
+     "en": "A conversation is nearing its deletion date"
+    },
+    {
+     "k": "c1.detail.withLabel",
+     "role": "label",
+     "vi": "Với",
+     "en": "With"
+    },
+    {
+     "k": "c1.guide.name",
+     "role": "chip",
+     "vi": "{guideName}",
+     "en": "{guideName}"
+    },
+    {
+     "k": "c1.lastMessage.label",
+     "role": "label",
+     "vi": "Tin cuối của bạn",
+     "en": "Your last message"
+    },
+    {
+     "k": "c1.lastMessage.value",
+     "role": "label",
+     "vi": "{chatDate}",
+     "en": "{chatDate}"
+    },
+    {
+     "k": "c1.due.label",
+     "role": "label",
+     "vi": "Đến hạn xóa vào",
+     "en": "Due for deletion on"
+    },
+    {
+     "k": "c1.due.value",
+     "role": "label",
+     "vi": "{deleteDate}",
+     "en": "{deleteDate}"
+    },
+    {
+     "k": "c1.date.basis",
+     "role": "body",
+     "vi": "Ngày đến hạn tính từ tin nhắn cuối bạn gửi trong cuộc trò chuyện này.",
+     "en": "The date is counted from the last message you sent in this conversation."
+    },
+    {
+     "k": "c1.why.link",
+     "role": "button",
+     "vi": "Vì sao là ngày này?",
+     "en": "Why this date?"
+    },
+    {
+     "k": "c1.delete.dialogTitle",
+     "role": "title",
+     "vi": "Xóa cuộc trò chuyện này?",
+     "en": "Delete this conversation?"
+    },
+    {
+     "k": "c1.delete.dialogBody",
+     "role": "body",
+     "vi": "Sau khi xóa, bạn không lấy lại được cuộc trò chuyện này.",
+     "en": "Once deleted, you cannot get this conversation back."
+    },
+    {
+     "k": "c1.delete.cancel",
+     "role": "button",
+     "vi": "Thôi, giữ lại",
+     "en": "No, keep it"
+    },
+    {
+     "k": "c1.delete.button",
+     "role": "button",
+     "vi": "Xóa ngay",
+     "en": "Delete now"
+    },
+    {
+     "k": "c1.delete.downloadHint",
+     "role": "body",
+     "vi": "Muốn giữ một bản? Hãy chọn Tải về trước khi xóa.",
+     "en": "Want to keep a copy? Choose Download before deleting."
+    }
+   ],
+   "variants": [
+    {
+     "k": "c1.delete.dialogNotebook",
+     "label": "memoryNotebook",
+     "vi": "Các dòng liên quan trong Sổ ghi nhớ (nếu có) cũng được xóa cùng.",
+     "en": "Related lines in the Memory notebook (if any) are deleted along with it.",
+     "note": "Nối sau c1.delete.dialogBody chỉ khi memoryNotebook đã mở và Owner xác nhận xóa theo."
+    }
+   ],
+   "openQuestions": [
+    "Khi xóa một cuộc trò chuyện, các dòng trong Sổ ghi nhớ gắn với cuộc đó có bị xóa theo không? Owner chưa quyết; câu về Sổ nằm ở phần variants, chỉ dùng khi Sổ ghi nhớ mở và Owner xác nhận."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Arc-A5-04",
+   "frame": "A5 · Tối · Đã lưu trữ",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete"
+   ],
+   "placeholders": {
+    "{chatDate}": "Ngày tin nhắn cuối của người dùng trong cuộc trò chuyện, dạng ngắn theo locale của ứng dụng (vi: dd/MM; en: theo locale, không cứng dd/mm)",
+    "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale",
+    "{guideName}": "Tên Người dẫn của cuộc trò chuyện, lấy từ dữ liệu (không gõ cứng)",
+    "{startDate}": "Ngày bắt đầu xóa thật, đủ ngày-tháng-năm theo locale"
+   },
+   "strings": [
+    {
+     "k": "c1.status.archived",
+     "role": "chip",
+     "vi": "Đã lưu trữ",
+     "en": "Archived"
+    },
+    {
+     "k": "c1.archived.intro",
+     "role": "body",
+     "vi": "Đây là các cuộc trò chuyện đã lâu chưa có tin mới. Bạn vẫn đọc lại được. Nếu bạn nhắn tiếp, cuộc trò chuyện mở lại và thời hạn tính lại từ đầu.",
+     "en": "These are conversations that have had no new messages for a while. You can still read them. If you write again, the conversation reopens and its time limit starts over."
+    },
+    {
+     "k": "c1.archived.rowGuide",
+     "role": "label",
+     "vi": "{guideName} · cuộc ngày {chatDate}",
+     "en": "{guideName} · conversation of {chatDate}"
+    },
+    {
+     "k": "c1.archived.rowDue",
+     "role": "label",
+     "vi": "Đến hạn xóa vào ngày {deleteDate}",
+     "en": "Due for deletion on {deleteDate}"
+    },
+    {
+     "k": "c1.status.archived",
+     "role": "chip",
+     "vi": "Đã lưu trữ",
+     "en": "Archived"
+    },
+    {
+     "k": "c1.archived.rowCouncil",
+     "role": "label",
+     "vi": "Hội đồng · cuộc ngày {chatDate}",
+     "en": "Council · session of {chatDate}"
+    },
+    {
+     "k": "c1.start.footer",
+     "role": "body",
+     "vi": "Việc xóa chỉ bắt đầu từ ngày {startDate}.",
+     "en": "Deletion only starts from {startDate}."
+    },
+    {
+     "k": "c1.archived.howLink",
+     "role": "button",
+     "vi": "Cách tính ngày đến hạn",
+     "en": "How the due date is worked out"
+    }
+   ],
+   "variants": [
+    {
+     "k": "c1.archived.footerFirstRelease",
+     "label": "firstRelease",
+     "vi": "Nilaza chưa tự động xóa cuộc trò chuyện nào. Nilaza sẽ thông báo trước ít nhất 7 ngày khi bắt đầu xóa.",
+     "en": "Nilaza does not automatically delete any conversation yet. Nilaza will tell you at least 7 days before it starts deleting.",
+     "note": "Dùng thay c1.start.footer ở bản ra mắt đầu, khi chưa có ngày bắt đầu xóa và hàng không hiện ngày đến hạn."
+    }
+   ],
+   "openQuestions": [
+    "Quy tắc «nhắn tin mới trong cuộc đã lưu trữ thì mở lại và tính lại thời hạn; chỉ đọc lại thì không kéo dài» chưa được Owner xác nhận rõ ràng. Owner xác nhận hoặc chỉnh?",
+    "Hội đồng: thời hạn tính từ câu hỏi cuối bạn gửi cho Hội đồng. Owner xác nhận quy tắc này cho Hội đồng (quyết định hiện chỉ nói chung «tin nhắn cuối của người dùng»)."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Arc-A6-05",
+   "frame": "A6 · Tối · Mở chỉ xem",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete"
+   ],
+   "placeholders": {
+    "{guideName}": "Tên Người dẫn của cuộc trò chuyện, lấy từ dữ liệu (không gõ cứng)",
+    "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale"
+   },
+   "strings": [
+    {
+     "k": "c1.archived.appbar",
+     "role": "title",
+     "vi": "{guideName}",
+     "en": "{guideName}"
+    },
+    {
+     "k": "c1.archived.chipViewOnly",
+     "role": "chip",
+     "vi": "Đã lưu trữ · chỉ xem",
+     "en": "Archived · view only"
+    },
+    {
+     "k": "c1.archived.dueBanner",
+     "role": "body",
+     "vi": "Cuộc trò chuyện này sẽ đến hạn xóa vào ngày {deleteDate}.",
+     "en": "This conversation is due for deletion on {deleteDate}."
+    },
+    {
+     "k": "c1.archived.options",
+     "role": "button",
+     "vi": "Xem các lựa chọn",
+     "en": "See the options"
+    },
+    {
+     "k": "c1.archived.clock",
+     "role": "body",
+     "vi": "Đọc lại không kéo dài thời hạn. Khi bạn nhắn tiếp, thời hạn tính lại từ tin đó.",
+     "en": "Reading it again does not extend the time limit. When you send a message, the time limit starts again from that message."
+    },
+    {
+     "k": "c1.archived.viewOnly",
+     "role": "body",
+     "vi": "Đang ở chế độ chỉ xem. Muốn nói tiếp, bạn gửi một tin nhắn để mở lại cuộc trò chuyện.",
+     "en": "View only. To continue, send a message to reopen the conversation."
+    },
+    {
+     "k": "c1.archived.reopenButton",
+     "role": "button",
+     "vi": "Nhắn tiếp để mở lại",
+     "en": "Write to reopen"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Quy tắc «nhắn tin mới trong cuộc đã lưu trữ thì mở lại và tính lại thời hạn; chỉ đọc lại thì không kéo dài» chưa được Owner xác nhận rõ ràng. Owner xác nhận hoặc chỉnh?"
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Arc-A7-06",
+   "frame": "A7 · Tối · Cách tính",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete"
+   ],
+   "placeholders": {
+    "{chatDate}": "Ngày tin nhắn cuối của người dùng trong cuộc trò chuyện, dạng ngắn theo locale của ứng dụng (vi: dd/MM; en: theo locale, không cứng dd/mm)",
+    "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale",
+    "{guideName}": "Tên Người dẫn của cuộc trò chuyện, lấy từ dữ liệu (không gõ cứng)",
+    "{startDate}": "Ngày bắt đầu xóa thật, đủ ngày-tháng-năm theo locale",
+    "{archiveDate}": "Ngày tin cuối + 30 ngày, đủ ngày-tháng-năm theo locale",
+    "{remind1Date}": "Ngày tin cuối + 60 ngày, theo locale",
+    "{remind2Date}": "Ngày tin cuối + 85 ngày, theo locale"
+   },
+   "strings": [
+    {
+     "k": "c1.detail.appbar",
+     "role": "title",
+     "vi": "Cuộc trò chuyện sắp đến hạn xóa",
+     "en": "Conversation nearing its deletion date"
+    },
+    {
+     "k": "c1.guide.with",
+     "role": "label",
+     "vi": "Với {guideName}",
+     "en": "With {guideName}"
+    },
+    {
+     "k": "c1.detail.hero",
+     "role": "title",
+     "vi": "Một cuộc trò chuyện sắp đến hạn xóa",
+     "en": "A conversation is nearing its deletion date"
+    },
+    {
+     "k": "c1.detail.withLabel",
+     "role": "label",
+     "vi": "Với",
+     "en": "With"
+    },
+    {
+     "k": "c1.guide.name",
+     "role": "chip",
+     "vi": "{guideName}",
+     "en": "{guideName}"
+    },
+    {
+     "k": "c1.lastMessage.label",
+     "role": "label",
+     "vi": "Tin cuối của bạn",
+     "en": "Your last message"
+    },
+    {
+     "k": "c1.lastMessage.value",
+     "role": "label",
+     "vi": "{chatDate}",
+     "en": "{chatDate}"
+    },
+    {
+     "k": "c1.due.label",
+     "role": "label",
+     "vi": "Đến hạn xóa vào",
+     "en": "Due for deletion on"
+    },
+    {
+     "k": "c1.due.value",
+     "role": "label",
+     "vi": "{deleteDate}",
+     "en": "{deleteDate}"
+    },
+    {
+     "k": "c1.date.basis",
+     "role": "body",
+     "vi": "Ngày đến hạn tính từ tin nhắn cuối bạn gửi trong cuộc trò chuyện này.",
+     "en": "The date is counted from the last message you sent in this conversation."
+    },
+    {
+     "k": "c1.why.link",
+     "role": "button",
+     "vi": "Vì sao là ngày này?",
+     "en": "Why this date?"
+    },
+    {
+     "k": "c1.why.title",
+     "role": "title",
+     "vi": "Vì sao là ngày này?",
+     "en": "Why this date?"
+    },
+    {
+     "k": "c1.why.explain",
+     "role": "body",
+     "vi": "Mỗi cuộc trò chuyện có mốc thời gian riêng. Mốc tính từ lần cuối bạn nhắn trong cuộc trò chuyện đó, không tính theo lần bạn mở ứng dụng.",
+     "en": "Each conversation has its own timeline. It is counted from the last message you sent in that conversation, not from when you open the app."
+    },
+    {
+     "k": "c1.why.section",
+     "role": "label",
+     "vi": "Với cuộc trò chuyện này",
+     "en": "For this conversation"
+    },
+    {
+     "k": "c1.why.t0",
+     "role": "label",
+     "vi": "{chatDate} · Tin cuối của bạn",
+     "en": "{chatDate} · Your last message"
+    },
+    {
+     "k": "c1.why.t0b",
+     "role": "body",
+     "vi": "Mốc bắt đầu từ đây",
+     "en": "The timeline starts here"
+    },
+    {
+     "k": "c1.why.t30",
+     "role": "label",
+     "vi": "{archiveDate} · ngày 30",
+     "en": "{archiveDate} · day 30"
+    },
+    {
+     "k": "c1.why.t30b",
+     "role": "body",
+     "vi": "Cất vào «Đã lưu trữ». Bạn vẫn đọc lại được.",
+     "en": "Moved to “Archived”. You can still read it."
+    },
+    {
+     "k": "c1.why.t60",
+     "role": "label",
+     "vi": "{remind1Date} · ngày 60",
+     "en": "{remind1Date} · day 60"
+    },
+    {
+     "k": "c1.why.t60b",
+     "role": "body",
+     "vi": "Nhắc nhẹ",
+     "en": "Gentle reminder"
+    },
+    {
+     "k": "c1.why.t85",
+     "role": "label",
+     "vi": "{remind2Date} · ngày 85",
+     "en": "{remind2Date} · day 85"
+    },
+    {
+     "k": "c1.why.t85b",
+     "role": "body",
+     "vi": "Nhắc thêm một lần",
+     "en": "One more reminder"
+    },
+    {
+     "k": "c1.why.t90",
+     "role": "label",
+     "vi": "{deleteDate} · ngày 90",
+     "en": "{deleteDate} · day 90"
+    },
+    {
+     "k": "c1.why.t90b",
+     "role": "body",
+     "vi": "Đến hạn xóa, nếu bạn chưa giữ thêm",
+     "en": "Due for deletion, if you have not kept it longer"
+    },
+    {
+     "k": "c1.why.startNote",
+     "role": "body",
+     "vi": "Việc xóa chỉ bắt đầu từ ngày {startDate}. Trước ngày đó, Nilaza chưa tự xóa cuộc trò chuyện nào.",
+     "en": "Deletion only starts from {startDate}. Before then, Nilaza does not delete any conversation by itself."
+    },
+    {
+     "k": "c1.why.resetNote",
+     "role": "body",
+     "vi": "Nếu bạn nhắn thêm một tin vào bất kỳ ngày nào, mốc thời gian tính lại từ tin đó. Nếu bạn bấm «Giữ thêm 90 ngày», cuộc trò chuyện ở lại thêm 90 ngày trước khi đến hạn xóa.",
+     "en": "If you send another message on any day, the timeline starts again from that message. If you tap “Keep for 90 more days”, the conversation stays for 90 more days before it is due for deletion."
+    },
+    {
+     "k": "c1.why.ok",
+     "role": "button",
+     "vi": "Đã hiểu",
+     "en": "Got it"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Quy tắc «nhắn tin mới trong cuộc đã lưu trữ thì mở lại và tính lại thời hạn; chỉ đọc lại thì không kéo dài» chưa được Owner xác nhận rõ ràng. Owner xác nhận hoặc chỉnh?",
+    "«Giữ thêm 90 ngày»: cộng thêm 90 ngày vào ngày đến hạn hiện tại, hay tính 90 ngày từ hôm bấm? Câu chữ hiện đứng được với cả hai; chữ trên màn hình chỉ chọn một cách sau khi Owner quyết."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Arc-A8-07",
+   "frame": "A8 · Tối · Hội đồng",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete",
+    "pushNotices"
+   ],
+   "placeholders": {
+    "{chatDate}": "Ngày tin nhắn cuối của người dùng trong cuộc trò chuyện, dạng ngắn theo locale của ứng dụng (vi: dd/MM; en: theo locale, không cứng dd/mm)",
+    "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale",
+    "{n}": "Số nguyên do ứng dụng đếm; en dùng đúng số ít/số nhiều",
+    "{guides}": "Số Người dẫn trong cuộc Hội đồng",
+    "{questions}": "Số câu hỏi người dùng đã gửi cho Hội đồng trong cuộc đó"
+   },
+   "strings": [
+    {
+     "k": "c1.council.title",
+     "role": "title",
+     "vi": "Hội đồng",
+     "en": "Council"
+    },
+    {
+     "k": "c1.history.title",
+     "role": "title",
+     "vi": "Lịch sử",
+     "en": "History"
+    },
+    {
+     "k": "c1.council.sub",
+     "role": "label",
+     "vi": "Hội đồng · nhiều Người dẫn cùng trả lời một câu hỏi",
+     "en": "Council · several Guides answer the same question"
+    },
+    {
+     "k": "c1.reminder.label1",
+     "role": "label",
+     "vi": "Nhắc nhẹ",
+     "en": "Gentle reminder"
+    },
+    {
+     "k": "c1.council.reminderTitle",
+     "role": "title",
+     "vi": "Một cuộc Hội đồng sắp đến hạn xóa",
+     "en": "A Council session is nearing its deletion date"
+    },
+    {
+     "k": "c1.council.reminderBody",
+     "role": "body",
+     "vi": "Cuộc Hội đồng ngày {chatDate} sẽ đến hạn xóa vào ngày {deleteDate}. Cho tới ngày đó, cuộc Hội đồng vẫn còn nguyên. Nếu muốn giữ, bấm «Xem và chọn» bên dưới.",
+     "en": "The Council session of {chatDate} is due for deletion on {deleteDate}. Until then, it stays exactly as it is. If you want to keep it, tap “View and choose” below."
+    },
+    {
+     "k": "c1.reminder.cta",
+     "role": "button",
+     "vi": "Xem và chọn",
+     "en": "View and choose"
+    },
+    {
+     "k": "c1.council.listHeader",
+     "role": "label",
+     "vi": "Các cuộc Hội đồng",
+     "en": "Council sessions"
+    },
+    {
+     "k": "c1.council.rowTitle",
+     "role": "label",
+     "vi": "Cuộc Hội đồng ngày {chatDate}",
+     "en": "Council session of {chatDate}"
+    },
+    {
+     "k": "c1.council.rowMetaActive",
+     "role": "label",
+     "vi": "Câu hỏi cuối {chatDate} · {guides} Người dẫn · {questions} câu hỏi",
+     "en": "Last question {chatDate} · {guides} Guides · {questions} questions"
+    },
+    {
+     "k": "c1.status.active",
+     "role": "chip",
+     "vi": "Đang mở",
+     "en": "Active"
+    },
+    {
+     "k": "c1.council.rowMetaArchived",
+     "role": "label",
+     "vi": "Câu hỏi cuối {chatDate} · {guides} Người dẫn · đến hạn xóa ngày {deleteDate}",
+     "en": "Last question {chatDate} · {guides} Guides · due for deletion on {deleteDate}"
+    },
+    {
+     "k": "c1.status.archived",
+     "role": "chip",
+     "vi": "Đã lưu trữ",
+     "en": "Archived"
+    },
+    {
+     "k": "c1.archiveLink",
+     "role": "button",
+     "vi": "Xem các cuộc đã lưu trữ",
+     "en": "View archived conversations"
+    },
+    {
+     "k": "c1.archiveCount",
+     "role": "label",
+     "vi": "{n} cuộc",
+     "en": "{n} conversations"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Hội đồng: thời hạn tính từ câu hỏi cuối bạn gửi cho Hội đồng. Owner xác nhận quy tắc này cho Hội đồng (quyết định hiện chỉ nói chung «tin nhắn cuối của người dùng»)."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Arc-A9-08",
+   "frame": "A9 · Tối · Ân hạn",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete",
+    "export",
+    "pushNotices"
+   ],
+   "placeholders": {
+    "{startDate}": "Ngày bắt đầu xóa thật, đủ ngày-tháng-năm theo locale",
+    "{graceEnd}": "Ngày cuối của 14 ngày ân hạn, đủ ngày-tháng-năm theo locale",
+    "{noticeDate}": "Ngày thông báo trước được gửi, đủ ngày-tháng-năm theo locale"
+   },
+   "strings": [
+    {
+     "k": "c1.inbox.title",
+     "role": "title",
+     "vi": "Hộp thư",
+     "en": "Inbox"
+    },
+    {
+     "k": "c1.inbox.new",
+     "role": "chip",
+     "vi": "Mới",
+     "en": "New"
+    },
+    {
+     "k": "c1.notice.label",
+     "role": "label",
+     "vi": "Báo trước",
+     "en": "Advance notice"
+    },
+    {
+     "k": "c1.notice.title",
+     "role": "title",
+     "vi": "Từ ngày {startDate}, Nilaza bắt đầu xóa các cuộc trò chuyện đã đến hạn",
+     "en": "From {startDate}, Nilaza starts deleting conversations that are due"
+    },
+    {
+     "k": "c1.notice.sentLabel",
+     "role": "label",
+     "vi": "Thông báo gửi",
+     "en": "Notice sent"
+    },
+    {
+     "k": "c1.notice.sentValue",
+     "role": "label",
+     "vi": "{noticeDate}",
+     "en": "{noticeDate}"
+    },
+    {
+     "k": "c1.notice.startLabel",
+     "role": "label",
+     "vi": "Bắt đầu xóa",
+     "en": "Deletion starts"
+    },
+    {
+     "k": "c1.notice.startValue",
+     "role": "label",
+     "vi": "{startDate}",
+     "en": "{startDate}"
+    },
+    {
+     "k": "c1.notice.bodyFull",
+     "role": "body",
+     "vi": "Từ ngày {startDate}, các cuộc trò chuyện đã quá 90 ngày kể từ tin cuối của bạn sẽ được xóa. Cuộc nào đã quá hạn trước ngày đó có thêm 14 ngày, đến hết ngày {graceEnd}, để chọn giữ thêm, tải về hoặc xóa.",
+     "en": "From {startDate}, conversations more than 90 days past your last message will be deleted. Any conversation already past that point before then gets 14 more days, until the end of {graceEnd}, to keep it longer, download it or delete it."
+    },
+    {
+     "k": "c1.notice.lead",
+     "role": "body",
+     "vi": "Bạn nhận thông báo này ít nhất 7 ngày trước ngày bắt đầu xóa.",
+     "en": "You get this notice at least 7 days before deletion starts."
+    },
+    {
+     "k": "c1.inbox.pushLine",
+     "role": "body",
+     "vi": "Thông báo này luôn nằm trong Hộp thư. Nếu bạn bật thông báo đẩy, Nilaza cũng gửi một thông báo chung ra ngoài ứng dụng, không có nội dung cuộc trò chuyện.",
+     "en": "This notice always appears in your Inbox. If you turn on push notifications, Nilaza also sends a general notification outside the app, with nothing from your conversations in it."
+    },
+    {
+     "k": "c1.archiveLink",
+     "role": "button",
+     "vi": "Xem các cuộc đã lưu trữ",
+     "en": "View archived conversations"
+    },
+    {
+     "k": "c1.privacyLink",
+     "role": "button",
+     "vi": "Ai đọc được chuyện bạn kể",
+     "en": "Who can read what you tell Nilaza"
+    },
+    {
+     "k": "c1.push.title",
+     "role": "title",
+     "vi": "Nilaza",
+     "en": "Nilaza"
+    },
+    {
+     "k": "c1.push.body",
+     "role": "body",
+     "vi": "Hộp thư của bạn có thông báo mới. Mở ứng dụng để xem.",
+     "en": "There is a new notice in your Inbox. Open the app to see it."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Người không mở ứng dụng và không bật thông báo đẩy sẽ không thấy thông báo trước khi xóa. Owner có muốn thêm kênh khác (ví dụ e-mail) trước khi bật xóa thật không?"
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Arc-A9-09",
+   "frame": "A9 · Tối · Chưa có tải về",
+   "story": "Khi xóa thật được bật, chưa có Tải về",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete",
+    "pushNotices"
+   ],
+   "placeholders": {
+    "{startDate}": "Ngày bắt đầu xóa thật, đủ ngày-tháng-năm theo locale",
+    "{graceEnd}": "Ngày cuối của 14 ngày ân hạn, đủ ngày-tháng-năm theo locale",
+    "{noticeDate}": "Ngày thông báo trước được gửi, đủ ngày-tháng-năm theo locale"
+   },
+   "strings": [
+    {
+     "k": "c1.inbox.title",
+     "role": "title",
+     "vi": "Hộp thư",
+     "en": "Inbox"
+    },
+    {
+     "k": "c1.inbox.new",
+     "role": "chip",
+     "vi": "Mới",
+     "en": "New"
+    },
+    {
+     "k": "c1.notice.label",
+     "role": "label",
+     "vi": "Báo trước",
+     "en": "Advance notice"
+    },
+    {
+     "k": "c1.notice.title",
+     "role": "title",
+     "vi": "Từ ngày {startDate}, Nilaza bắt đầu xóa các cuộc trò chuyện đã đến hạn",
+     "en": "From {startDate}, Nilaza starts deleting conversations that are due"
+    },
+    {
+     "k": "c1.notice.sentLabel",
+     "role": "label",
+     "vi": "Thông báo gửi",
+     "en": "Notice sent"
+    },
+    {
+     "k": "c1.notice.sentValue",
+     "role": "label",
+     "vi": "{noticeDate}",
+     "en": "{noticeDate}"
+    },
+    {
+     "k": "c1.notice.startLabel",
+     "role": "label",
+     "vi": "Bắt đầu xóa",
+     "en": "Deletion starts"
+    },
+    {
+     "k": "c1.notice.startValue",
+     "role": "label",
+     "vi": "{startDate}",
+     "en": "{startDate}"
+    },
+    {
+     "k": "c1.notice.bodyNoExport",
+     "role": "body",
+     "vi": "Từ ngày {startDate}, các cuộc trò chuyện đã quá 90 ngày kể từ tin cuối của bạn sẽ được xóa. Cuộc nào đã quá hạn trước ngày đó có thêm 14 ngày, đến hết ngày {graceEnd}, để giữ thêm. Hiện bạn chưa tải về hoặc xóa ngay được.",
+     "en": "From {startDate}, conversations more than 90 days past your last message will be deleted. Any conversation already past that point before then gets 14 more days, until the end of {graceEnd}, to keep it longer. For now you cannot download or delete a conversation yourself."
+    },
+    {
+     "k": "c1.notice.lead",
+     "role": "body",
+     "vi": "Bạn nhận thông báo này ít nhất 7 ngày trước ngày bắt đầu xóa.",
+     "en": "You get this notice at least 7 days before deletion starts."
+    },
+    {
+     "k": "c1.inbox.pushLine",
+     "role": "body",
+     "vi": "Thông báo này luôn nằm trong Hộp thư. Nếu bạn bật thông báo đẩy, Nilaza cũng gửi một thông báo chung ra ngoài ứng dụng, không có nội dung cuộc trò chuyện.",
+     "en": "This notice always appears in your Inbox. If you turn on push notifications, Nilaza also sends a general notification outside the app, with nothing from your conversations in it."
+    },
+    {
+     "k": "c1.archiveLink",
+     "role": "button",
+     "vi": "Xem các cuộc đã lưu trữ",
+     "en": "View archived conversations"
+    },
+    {
+     "k": "c1.privacyLink",
+     "role": "button",
+     "vi": "Ai đọc được chuyện bạn kể",
+     "en": "Who can read what you tell Nilaza"
+    },
+    {
+     "k": "c1.push.title",
+     "role": "title",
+     "vi": "Nilaza",
+     "en": "Nilaza"
+    },
+    {
+     "k": "c1.push.body",
+     "role": "body",
+     "vi": "Hộp thư của bạn có thông báo mới. Mở ứng dụng để xem.",
+     "en": "There is a new notice in your Inbox. Open the app to see it."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Arc-A10-10",
+   "frame": "A10 · Tối · Bản ra mắt đầu",
+   "story": "Bản ra mắt đầu",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "pushNotices"
+   ],
+   "placeholders": {
+    "{chatDate}": "Ngày tin nhắn cuối của người dùng trong cuộc trò chuyện, dạng ngắn theo locale của ứng dụng (vi: dd/MM; en: theo locale, không cứng dd/mm)",
+    "{guideName}": "Tên Người dẫn của cuộc trò chuyện, lấy từ dữ liệu (không gõ cứng)",
+    "{supportEmail}": "Địa chỉ e-mail hỗ trợ công khai do cấu hình cấp; không gõ cứng"
+   },
+   "strings": [
+    {
+     "k": "c1.archived.firstAppbar",
+     "role": "title",
+     "vi": "Cuộc trò chuyện đã lưu trữ",
+     "en": "Archived conversation"
+    },
+    {
+     "k": "c1.guide.with",
+     "role": "label",
+     "vi": "Với {guideName}",
+     "en": "With {guideName}"
+    },
+    {
+     "k": "c1.archived.firstTitle",
+     "role": "title",
+     "vi": "Cuộc trò chuyện đã lưu trữ",
+     "en": "Archived conversation"
+    },
+    {
+     "k": "c1.archived.firstBody",
+     "role": "body",
+     "vi": "Cuộc trò chuyện này đã lâu chưa có tin mới, nên được cất vào mục «Đã lưu trữ». Hiện Nilaza chưa tự động xóa cuộc trò chuyện nào. Khi bắt đầu xóa, Nilaza sẽ thông báo trước ít nhất 7 ngày.",
+     "en": "This conversation has had no new messages for a while, so it was moved to “Archived”. Nilaza does not automatically delete any conversation right now. When it starts deleting, it will tell you at least 7 days beforehand."
+    },
+    {
+     "k": "c1.detail.withLabel",
+     "role": "label",
+     "vi": "Với",
+     "en": "With"
+    },
+    {
+     "k": "c1.guide.name",
+     "role": "chip",
+     "vi": "{guideName}",
+     "en": "{guideName}"
+    },
+    {
+     "k": "c1.lastMessage.label",
+     "role": "label",
+     "vi": "Tin cuối của bạn",
+     "en": "Your last message"
+    },
+    {
+     "k": "c1.lastMessage.value",
+     "role": "label",
+     "vi": "{chatDate}",
+     "en": "{chatDate}"
+    },
+    {
+     "k": "c1.keep.button",
+     "role": "button",
+     "vi": "Giữ thêm 90 ngày",
+     "en": "Keep for 90 more days"
+    },
+    {
+     "k": "c1.keep.label",
+     "role": "label",
+     "vi": "Giữ thêm 90 ngày:",
+     "en": "Keep for 90 more days:"
+    },
+    {
+     "k": "c1.keep.desc",
+     "role": "body",
+     "vi": "cuộc trò chuyện ở lại thêm 90 ngày trước khi đến hạn xóa.",
+     "en": "the conversation stays for 90 more days before it is due for deletion."
+    },
+    {
+     "k": "c1.firstRelease.pendingLabel",
+     "role": "label",
+     "vi": "Tải về và Xóa ngay",
+     "en": "Download and Delete now"
+    },
+    {
+     "k": "c1.firstRelease.pendingChip",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "c1.firstRelease.supportLine",
+     "role": "body",
+     "vi": "Nếu bạn muốn xóa sớm dữ liệu của mình trên máy chủ, hãy viết cho {supportEmail}.",
+     "en": "If you want your data on the server deleted sooner, write to {supportEmail}."
+    },
+    {
+     "k": "c1.privacyLink",
+     "role": "button",
+     "vi": "Ai đọc được chuyện bạn kể",
+     "en": "Who can read what you tell Nilaza"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Bản ra mắt đầu không hiện ngày đến hạn xóa (chưa có việc tự xóa). Owner xác nhận cách này.",
+    "«Giữ thêm 90 ngày»: cộng thêm 90 ngày vào ngày đến hạn hiện tại, hay tính 90 ngày từ hôm bấm? Câu chữ hiện đứng được với cả hai; chữ trên màn hình chỉ chọn một cách sau khi Owner quyết."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S1-36",
+   "frame": "S1 · C1",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "realDelete"
+   ],
+   "placeholders": {
+    "{chatDate}": "Ngày tin nhắn cuối của người dùng trong cuộc trò chuyện, dạng ngắn theo locale của ứng dụng (vi: dd/MM; en: theo locale, không cứng dd/mm)",
+    "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale"
+   },
+   "strings": [
+    {
+     "k": "c1.history.title",
+     "role": "title",
+     "vi": "Lịch sử",
+     "en": "History"
+    },
+    {
+     "k": "c1.row.title",
+     "role": "label",
+     "vi": "Cuộc trò chuyện ngày {chatDate}",
+     "en": "Conversation of {chatDate}"
+    },
+    {
+     "k": "c1.row.metaArchived",
+     "role": "label",
+     "vi": "Tin cuối {chatDate} · đến hạn xóa ngày {deleteDate}",
+     "en": "Last message {chatDate} · due for deletion on {deleteDate}"
+    },
+    {
+     "k": "c1.status.archived",
+     "role": "chip",
+     "vi": "Đã lưu trữ",
+     "en": "Archived"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S2-37",
+   "frame": "S2 · C1",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete",
+    "pushNotices"
+   ],
+   "placeholders": {
+    "{chatDate}": "Ngày tin nhắn cuối của người dùng trong cuộc trò chuyện, dạng ngắn theo locale của ứng dụng (vi: dd/MM; en: theo locale, không cứng dd/mm)",
+    "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale",
+    "{guideName}": "Tên Người dẫn của cuộc trò chuyện, lấy từ dữ liệu (không gõ cứng)"
+   },
+   "strings": [
+    {
+     "k": "c1.history.title",
+     "role": "title",
+     "vi": "Lịch sử",
+     "en": "History"
+    },
+    {
+     "k": "c1.reminder.label1",
+     "role": "label",
+     "vi": "Nhắc nhẹ",
+     "en": "Gentle reminder"
+    },
+    {
+     "k": "c1.reminder.title",
+     "role": "title",
+     "vi": "Một cuộc trò chuyện sắp đến hạn xóa",
+     "en": "A conversation is nearing its deletion date"
+    },
+    {
+     "k": "c1.reminder.body",
+     "role": "body",
+     "vi": "Cuộc trò chuyện ngày {chatDate} với {guideName} sẽ đến hạn xóa vào ngày {deleteDate}. Cho tới ngày đó, cuộc trò chuyện vẫn còn nguyên. Nếu muốn giữ, bấm «Xem và chọn» bên dưới.",
+     "en": "Your conversation of {chatDate} with {guideName} is due for deletion on {deleteDate}. Until then, it stays exactly as it is. If you want to keep it, tap “View and choose” below."
+    },
+    {
+     "k": "c1.reminder.cta",
+     "role": "button",
+     "vi": "Xem và chọn",
+     "en": "View and choose"
+    },
+    {
+     "k": "c1.push.title",
+     "role": "title",
+     "vi": "Nilaza",
+     "en": "Nilaza"
+    },
+    {
+     "k": "c1.push.body",
+     "role": "body",
+     "vi": "Hộp thư của bạn có thông báo mới. Mở ứng dụng để xem.",
+     "en": "There is a new notice in your Inbox. Open the app to see it."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S3-38",
+   "frame": "S3 · C1",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete",
+    "pushNotices"
+   ],
+   "placeholders": {
+    "{chatDate}": "Ngày tin nhắn cuối của người dùng trong cuộc trò chuyện, dạng ngắn theo locale của ứng dụng (vi: dd/MM; en: theo locale, không cứng dd/mm)",
+    "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale",
+    "{guideName}": "Tên Người dẫn của cuộc trò chuyện, lấy từ dữ liệu (không gõ cứng)"
+   },
+   "strings": [
+    {
+     "k": "c1.history.title",
+     "role": "title",
+     "vi": "Lịch sử",
+     "en": "History"
+    },
+    {
+     "k": "c1.reminder.label2",
+     "role": "label",
+     "vi": "Nhắc thêm một lần",
+     "en": "One more reminder"
+    },
+    {
+     "k": "c1.reminder.title",
+     "role": "title",
+     "vi": "Một cuộc trò chuyện sắp đến hạn xóa",
+     "en": "A conversation is nearing its deletion date"
+    },
+    {
+     "k": "c1.reminder.body",
+     "role": "body",
+     "vi": "Cuộc trò chuyện ngày {chatDate} với {guideName} sẽ đến hạn xóa vào ngày {deleteDate}. Cho tới ngày đó, cuộc trò chuyện vẫn còn nguyên. Nếu muốn giữ, bấm «Xem và chọn» bên dưới.",
+     "en": "Your conversation of {chatDate} with {guideName} is due for deletion on {deleteDate}. Until then, it stays exactly as it is. If you want to keep it, tap “View and choose” below."
+    },
+    {
+     "k": "c1.reminder.cta",
+     "role": "button",
+     "vi": "Xem và chọn",
+     "en": "View and choose"
+    },
+    {
+     "k": "c1.push.title",
+     "role": "title",
+     "vi": "Nilaza",
+     "en": "Nilaza"
+    },
+    {
+     "k": "c1.push.body",
+     "role": "body",
+     "vi": "Hộp thư của bạn có thông báo mới. Mở ứng dụng để xem.",
+     "en": "There is a new notice in your Inbox. Open the app to see it."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S4-39",
+   "frame": "S4 · C1",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "realDelete"
+   ],
+   "placeholders": {
+    "{guideName}": "Tên Người dẫn của cuộc trò chuyện, lấy từ dữ liệu (không gõ cứng)",
+    "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale"
+   },
+   "strings": [
+    {
+     "k": "c1.archived.appbar",
+     "role": "title",
+     "vi": "{guideName}",
+     "en": "{guideName}"
+    },
+    {
+     "k": "c1.archived.chipViewOnly",
+     "role": "chip",
+     "vi": "Đã lưu trữ · chỉ xem",
+     "en": "Archived · view only"
+    },
+    {
+     "k": "c1.archived.dueBanner",
+     "role": "body",
+     "vi": "Cuộc trò chuyện này sẽ đến hạn xóa vào ngày {deleteDate}.",
+     "en": "This conversation is due for deletion on {deleteDate}."
+    },
+    {
+     "k": "c1.archived.viewOnly",
+     "role": "body",
+     "vi": "Đang ở chế độ chỉ xem. Muốn nói tiếp, bạn gửi một tin nhắn để mở lại cuộc trò chuyện.",
+     "en": "View only. To continue, send a message to reopen the conversation."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S5-40",
+   "frame": "S5 · C1",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "keepMore"
+   ],
+   "placeholders": {
+    "{dueDate}": "Ngày đến hạn xóa mới sau khi giữ thêm, đủ ngày-tháng-năm theo locale"
+   },
+   "strings": [
+    {
+     "k": "c1.screen.privacyArea",
+     "role": "title",
+     "vi": "Chuyện bạn kể",
+     "en": "What you tell Nilaza"
+    },
+    {
+     "k": "c1.kept.chip",
+     "role": "chip",
+     "vi": "Đã giữ",
+     "en": "Kept"
+    },
+    {
+     "k": "c1.kept.title",
+     "role": "title",
+     "vi": "Đã giữ thêm 90 ngày. Ngày đến hạn xóa mới là {dueDate}.",
+     "en": "Kept for 90 more days. The new due date is {dueDate}."
+    },
+    {
+     "k": "c1.kept.body",
+     "role": "body",
+     "vi": "Cuộc trò chuyện ở lại. Bạn không cần làm gì thêm cho tới ngày đó.",
+     "en": "The conversation stays. You do not need to do anything else until then."
+    },
+    {
+     "k": "c1.kept.back",
+     "role": "button",
+     "vi": "Về cuộc trò chuyện",
+     "en": "Back to the conversation"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "«Giữ thêm 90 ngày»: cộng thêm 90 ngày vào ngày đến hạn hiện tại, hay tính 90 ngày từ hôm bấm? Câu chữ hiện đứng được với cả hai; chữ trên màn hình chỉ chọn một cách sau khi Owner quyết."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S6-41",
+   "frame": "S6 · C1",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "realDelete"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "c1.screen.privacyArea",
+     "role": "title",
+     "vi": "Chuyện bạn kể",
+     "en": "What you tell Nilaza"
+    },
+    {
+     "k": "c1.deleted.chip",
+     "role": "chip",
+     "vi": "Đã xóa",
+     "en": "Deleted"
+    },
+    {
+     "k": "c1.deleted.title",
+     "role": "title",
+     "vi": "Đã xóa cuộc trò chuyện",
+     "en": "Conversation deleted"
+    },
+    {
+     "k": "c1.deleted.body",
+     "role": "body",
+     "vi": "Cuộc trò chuyện đã được xóa khỏi tài khoản của bạn trên Nilaza. Sau khi xóa, bạn không lấy lại được.",
+     "en": "The conversation has been deleted from your Nilaza account. Once deleted, you cannot get it back."
+    },
+    {
+     "k": "c1.deleted.back",
+     "role": "button",
+     "vi": "Về Lịch sử",
+     "en": "Back to History"
+    }
+   ],
+   "variants": [
+    {
+     "k": "c1.deleted.bodyNotebook",
+     "label": "memoryNotebook",
+     "vi": "Cuộc trò chuyện và các dòng liên quan trong Sổ ghi nhớ đã được xóa khỏi tài khoản của bạn trên Nilaza. Sau khi xóa, bạn không lấy lại được.",
+     "en": "The conversation and its related lines in your Memory notebook have been deleted from your Nilaza account. Once deleted, you cannot get them back.",
+     "note": "Thay c1.deleted.body chỉ khi memoryNotebook đã mở và Owner xác nhận xóa theo."
+    }
+   ],
+   "openQuestions": [
+    "Khi xóa một cuộc trò chuyện, các dòng trong Sổ ghi nhớ gắn với cuộc đó có bị xóa theo không? Owner chưa quyết; câu về Sổ nằm ở phần variants, chỉ dùng khi Sổ ghi nhớ mở và Owner xác nhận."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S7-42",
+   "frame": "S7 · C1",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "export"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "c1.screen.privacyArea",
+     "role": "title",
+     "vi": "Chuyện bạn kể",
+     "en": "What you tell Nilaza"
+    },
+    {
+     "k": "c1.download.button",
+     "role": "button",
+     "vi": "Tải về",
+     "en": "Download"
+    },
+    {
+     "k": "c1.download.title",
+     "role": "title",
+     "vi": "Tải cuộc trò chuyện",
+     "en": "Download conversation"
+    },
+    {
+     "k": "c1.download.preparing",
+     "role": "status",
+     "vi": "Đang chuẩn bị tệp…",
+     "en": "Preparing the file…"
+    },
+    {
+     "k": "c1.download.preparingBody",
+     "role": "body",
+     "vi": "Có thể mất ít phút. Bạn rời màn hình này cũng được, tệp sẽ hiện trong Hộp thư.",
+     "en": "This may take a few minutes. You can leave this screen, and the file will appear in your Inbox."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S8-43",
+   "frame": "S8 · C1",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "export"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "c1.screen.privacyArea",
+     "role": "title",
+     "vi": "Chuyện bạn kể",
+     "en": "What you tell Nilaza"
+    },
+    {
+     "k": "c1.download.button",
+     "role": "button",
+     "vi": "Tải về",
+     "en": "Download"
+    },
+    {
+     "k": "c1.download.title",
+     "role": "title",
+     "vi": "Tải cuộc trò chuyện",
+     "en": "Download conversation"
+    },
+    {
+     "k": "c1.download.save",
+     "role": "button",
+     "vi": "Lưu tệp",
+     "en": "Save file"
+    },
+    {
+     "k": "c1.download.ready",
+     "role": "status",
+     "vi": "Tệp sẵn sàng. Tệp chỉ có cuộc trò chuyện của bạn với Người dẫn này.",
+     "en": "The file is ready. The file contains only your conversation with this Guide."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S9-44",
+   "frame": "S9 · C1",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "export"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "c1.screen.privacyArea",
+     "role": "title",
+     "vi": "Chuyện bạn kể",
+     "en": "What you tell Nilaza"
+    },
+    {
+     "k": "c1.download.button",
+     "role": "button",
+     "vi": "Tải về",
+     "en": "Download"
+    },
+    {
+     "k": "c1.download.title",
+     "role": "title",
+     "vi": "Tải cuộc trò chuyện",
+     "en": "Download conversation"
+    },
+    {
+     "k": "c1.download.retry",
+     "role": "button",
+     "vi": "Thử lại",
+     "en": "Try again"
+    },
+    {
+     "k": "c1.download.later",
+     "role": "button",
+     "vi": "Để sau",
+     "en": "Later"
+    },
+    {
+     "k": "c1.download.error",
+     "role": "status",
+     "vi": "Chưa chuẩn bị được tệp. Cuộc trò chuyện của bạn vẫn còn nguyên.",
+     "en": "The file could not be prepared. Your conversation is still fully intact."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S10-45",
+   "frame": "S10 · C1",
+   "story": "Bản ra mắt đầu",
+   "dependsOn": [
+    "archive",
+    "keepMore"
+   ],
+   "placeholders": {
+    "{supportEmail}": "Địa chỉ e-mail hỗ trợ công khai do cấu hình cấp; không gõ cứng"
+   },
+   "strings": [
+    {
+     "k": "c1.screen.privacyArea",
+     "role": "title",
+     "vi": "Chuyện bạn kể",
+     "en": "What you tell Nilaza"
+    },
+    {
+     "k": "c1.keep.button",
+     "role": "button",
+     "vi": "Giữ thêm 90 ngày",
+     "en": "Keep for 90 more days"
+    },
+    {
+     "k": "c1.firstRelease.pendingLabel",
+     "role": "label",
+     "vi": "Tải về và Xóa ngay",
+     "en": "Download and Delete now"
+    },
+    {
+     "k": "c1.firstRelease.pendingChip",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "c1.firstRelease.supportLine",
+     "role": "body",
+     "vi": "Nếu bạn muốn xóa sớm dữ liệu của mình trên máy chủ, hãy viết cho {supportEmail}.",
+     "en": "If you want your data on the server deleted sooner, write to {supportEmail}."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S11-46",
+   "frame": "S11 · C1",
+   "story": "Khi Tải về và Xóa ngay có thật",
+   "dependsOn": [
+    "realDelete",
+    "export",
+    "keepMore",
+    "pushNotices"
+   ],
+   "placeholders": {
+    "{startDate}": "Ngày bắt đầu xóa thật, đủ ngày-tháng-năm theo locale",
+    "{graceEnd}": "Ngày cuối của 14 ngày ân hạn, đủ ngày-tháng-năm theo locale"
+   },
+   "strings": [
+    {
+     "k": "c1.inbox.title",
+     "role": "title",
+     "vi": "Hộp thư",
+     "en": "Inbox"
+    },
+    {
+     "k": "c1.notice.label",
+     "role": "label",
+     "vi": "Báo trước",
+     "en": "Advance notice"
+    },
+    {
+     "k": "c1.grace.title",
+     "role": "title",
+     "vi": "Có thêm 14 ngày",
+     "en": "You have 14 more days"
+    },
+    {
+     "k": "c1.grace.body",
+     "role": "body",
+     "vi": "Cuộc trò chuyện nào đã quá hạn trước ngày {startDate} có thêm 14 ngày, đến hết ngày {graceEnd}, để chọn giữ thêm, tải về hoặc xóa.",
+     "en": "Any conversation already past its due date before {startDate} has 14 more days, until the end of {graceEnd}, to keep it longer, download it or delete it."
+    },
+    {
+     "k": "c1.inbox.pushLine",
+     "role": "body",
+     "vi": "Thông báo này luôn nằm trong Hộp thư. Nếu bạn bật thông báo đẩy, Nilaza cũng gửi một thông báo chung ra ngoài ứng dụng, không có nội dung cuộc trò chuyện.",
+     "en": "This notice always appears in your Inbox. If you turn on push notifications, Nilaza also sends a general notification outside the app, with nothing from your conversations in it."
+    },
+    {
+     "k": "c1.push.title",
+     "role": "title",
+     "vi": "Nilaza",
+     "en": "Nilaza"
+    },
+    {
+     "k": "c1.push.body",
+     "role": "body",
+     "vi": "Hộp thư của bạn có thông báo mới. Mở ứng dụng để xem.",
+     "en": "There is a new notice in your Inbox. Open the app to see it."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S12-47",
+   "frame": "S12 · C1",
+   "story": "Khi xóa thật được bật",
+   "dependsOn": [
+    "archive",
+    "realDelete"
+   ],
+   "placeholders": {
+    "{guideName}": "Tên Người dẫn của cuộc trò chuyện, lấy từ dữ liệu (không gõ cứng)"
+   },
+   "strings": [
+    {
+     "k": "c1.status.archived",
+     "role": "chip",
+     "vi": "Đã lưu trữ",
+     "en": "Archived"
+    },
+    {
+     "k": "c1.compare.one",
+     "role": "label",
+     "vi": "Cuộc trò chuyện 1-1 · {guideName}",
+     "en": "1-1 conversation · {guideName}"
+    },
+    {
+     "k": "c1.compare.oneRule",
+     "role": "body",
+     "vi": "Ngày đến hạn tính từ tin nhắn cuối của bạn",
+     "en": "The due date is counted from your last message"
+    },
+    {
+     "k": "c1.compare.council",
+     "role": "label",
+     "vi": "Hội đồng · nhiều Người dẫn",
+     "en": "Council · several Guides"
+    },
+    {
+     "k": "c1.compare.councilRule",
+     "role": "body",
+     "vi": "Ngày đến hạn tính từ câu hỏi cuối của bạn cho Hội đồng",
+     "en": "The due date is counted from your last question to the Council"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Hội đồng: thời hạn tính từ câu hỏi cuối bạn gửi cho Hội đồng. Owner xác nhận quy tắc này cho Hội đồng (quyết định hiện chỉ nói chung «tin nhắn cuối của người dùng»)."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S13-48",
+   "frame": "S13 · chung",
+   "story": "Dùng ở mọi bản",
+   "dependsOn": [],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "c1.history.title",
+     "role": "title",
+     "vi": "Lịch sử",
+     "en": "History"
+    },
+    {
+     "k": "c1.state.loading",
+     "role": "a11y",
+     "vi": "Đang tải",
+     "en": "Loading"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S14-49",
+   "frame": "S14 · chung",
+   "story": "Dùng ở mọi bản",
+   "dependsOn": [],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "c1.history.title",
+     "role": "title",
+     "vi": "Lịch sử",
+     "en": "History"
+    },
+    {
+     "k": "c1.state.errorTitle",
+     "role": "title",
+     "vi": "Chưa tải được",
+     "en": "Could not load"
+    },
+    {
+     "k": "c1.state.errorBody",
+     "role": "body",
+     "vi": "Dữ liệu của bạn không mất. Hãy thử lại.",
+     "en": "Your data is not lost. Please try again."
+    },
+    {
+     "k": "c1.state.retry",
+     "role": "button",
+     "vi": "Thử lại",
+     "en": "Try again"
+    },
+    {
+     "k": "c1.state.later",
+     "role": "button",
+     "vi": "Để sau",
+     "en": "Later"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S15-50",
+   "frame": "S15 · chung",
+   "story": "Dùng ở mọi bản",
+   "dependsOn": [],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "c1.history.title",
+     "role": "title",
+     "vi": "Lịch sử",
+     "en": "History"
+    },
+    {
+     "k": "c1.state.offlineTitle",
+     "role": "title",
+     "vi": "Đang ngoại tuyến",
+     "en": "You are offline"
+    },
+    {
+     "k": "c1.state.offlineBody",
+     "role": "body",
+     "vi": "Cần có mạng để xem phần này. Khi có mạng lại, bạn mở lại màn này.",
+     "en": "You need a connection to see this part. When you are back online, open this screen again."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S17-52",
+   "frame": "S17 · chung",
+   "story": "Dùng ở mọi bản",
+   "dropped": true,
+   "dropReason": "Ghi chú nhà thiết kế nêu mã khung nội bộ (C1, C4, M8, P1-P6); không có chuỗi nào hiện cho người dùng."
+  },
+  {
+   "rid": "Mem-M1-11",
+   "frame": "M1 · Tối · Trung tâm",
+   "story": "Bản ra mắt đầu · Tôi › Riêng tư và dữ liệu",
+   "dependsOn": [
+    "archive",
+    "keepMore",
+    "!realDelete"
+   ],
+   "placeholders": {
+    "{n}": "Whole number of archived conversations; show hub.archive.sub.none when it is 0. English plural handled by the app's plural rule.",
+    "{supportEmail}": "Public support address supplied by the app config; never hard-coded in copy."
+   },
+   "strings": [
+    {
+     "k": "hub.title",
+     "role": "title",
+     "vi": "Riêng tư và dữ liệu",
+     "en": "Privacy and data"
+    },
+    {
+     "k": "hub.subtitle",
+     "role": "body",
+     "vi": "Những gì Nilaza lưu về bạn và ai đọc được.",
+     "en": "What Nilaza stores about you and who can read it."
+    },
+    {
+     "k": "hub.mem.title",
+     "role": "label",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "hub.mem.sub",
+     "role": "body",
+     "vi": "Vài dòng do AI tóm tắt về bạn",
+     "en": "A few lines the AI summarizes about you"
+    },
+    {
+     "k": "chip.comingSoon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "priv.whoReads.title",
+     "role": "label",
+     "vi": "Ai đọc được chuyện bạn kể",
+     "en": "Who can read what you tell Nilaza"
+    },
+    {
+     "k": "hub.who.sub",
+     "role": "body",
+     "vi": "Nilaza, AI trả lời và nơi lưu",
+     "en": "Nilaza, the AI that replies, and where it is stored"
+    },
+    {
+     "k": "chip.awaiting",
+     "role": "chip",
+     "vi": "Chờ xác nhận",
+     "en": "Awaiting confirmation"
+    },
+    {
+     "k": "hub.archive.title",
+     "role": "label",
+     "vi": "Các cuộc trò chuyện đã lưu trữ",
+     "en": "Archived conversations"
+    },
+    {
+     "k": "hub.archive.sub",
+     "role": "body",
+     "vi": "{n} cuộc trò chuyện · xem và giữ thêm",
+     "en": "{n} conversations · view and keep for longer"
+    },
+    {
+     "k": "hub.archive.sub.none",
+     "role": "body",
+     "vi": "Chưa có cuộc trò chuyện nào được lưu trữ",
+     "en": "No conversations are archived yet"
+    },
+    {
+     "k": "hub.device.title",
+     "role": "label",
+     "vi": "Xuất hoặc xóa dữ liệu trên máy",
+     "en": "Export or delete data on this device"
+    },
+    {
+     "k": "hub.device.sub",
+     "role": "body",
+     "vi": "Dữ liệu trên điện thoại này",
+     "en": "Data on this phone"
+    },
+    {
+     "k": "priv.support.earlyDelete",
+     "role": "body",
+     "vi": "Muốn xóa sớm dữ liệu của bạn trên máy chủ? Hãy liên hệ hỗ trợ qua {supportEmail}.",
+     "en": "Want your data on the server deleted sooner? Contact support at {supportEmail}."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Chip «Chờ xác nhận» on the C4 row must match C4's final state: when the Owner confirms who can read what, the chip should be removed. Which day?"
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M2-12",
+   "frame": "M2 · Tối · Có mục",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Sổ ghi nhớ của tôi",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "placeholders": {
+    "{lineText}": "The text of one notebook line, written by the AI or edited by the user. Example data in the design is not copy.",
+    "{sourceChatDate}": "Date of the source conversation, formatted by the app locale (never hard-coded dd/mm).",
+    "{n}": "Whole number (count of lines in the notebook)."
+   },
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.intro",
+     "role": "body",
+     "vi": "Sổ ghi nhớ là vài dòng do AI tóm tắt sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Các dòng được lưu trên máy chủ của Nilaza, cùng nơi với các cuộc trò chuyện, và được đưa cho AI khi Sổ đang bật. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào.",
+     "en": "The Memory notebook is a few lines the AI summarizes after your conversations, so that next time the Guide remembers who you are. The lines are stored on Nilaza’s server, in the same place as your conversations, and are given to the AI while the notebook is on. Each line shows which conversation it came from. You can view, edit or delete each line at any time."
+    },
+    {
+     "k": "mem.diffJournal",
+     "role": "body",
+     "vi": "Sổ khác với Nhật ký: Nhật ký giữ chữ bạn tự viết và các bài đọc bạn lưu, còn Sổ là những dòng do AI tóm tắt về bạn.",
+     "en": "The notebook is different from the Journal: the Journal keeps what you write and the readings you save, while the notebook is lines the AI summarizes about you."
+    },
+    {
+     "k": "mem.toggle.label",
+     "role": "label",
+     "vi": "Dùng Sổ ghi nhớ",
+     "en": "Use the Memory notebook"
+    },
+    {
+     "k": "mem.toggle.offConsequence",
+     "role": "body",
+     "vi": "Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.",
+     "en": "When off: Guides do not use it and do not add to it. Lines already there are kept."
+    },
+    {
+     "k": "mem.toggle.on",
+     "role": "status",
+     "vi": "Bật",
+     "en": "On"
+    },
+    {
+     "k": "mem.expiry",
+     "role": "body",
+     "vi": "Nếu bạn không dùng ứng dụng trong 90 ngày, các dòng trong Sổ sẽ được xóa. Thời hạn này tính riêng, không liên quan đến thời hạn của các cuộc trò chuyện.",
+     "en": "If you do not use the app for 90 days, the lines in the notebook are deleted. This time limit is separate from the time limits of your conversations."
+    },
+    {
+     "k": "mem.list.header",
+     "role": "label",
+     "vi": "Các dòng ({n})",
+     "en": "Lines ({n})"
+    },
+    {
+     "k": "mem.line.text",
+     "role": "body",
+     "vi": "{lineText}",
+     "en": "{lineText}"
+    },
+    {
+     "k": "mem.line.source",
+     "role": "label",
+     "vi": "Từ cuộc trò chuyện ngày {sourceChatDate}",
+     "en": "From your conversation on {sourceChatDate}"
+    },
+    {
+     "k": "mem.line.edit",
+     "role": "button",
+     "vi": "Sửa",
+     "en": "Edit"
+    },
+    {
+     "k": "mem.line.delete",
+     "role": "button",
+     "vi": "Xóa",
+     "en": "Delete"
+    },
+    {
+     "k": "mem.line.edit.a11y",
+     "role": "a11y",
+     "vi": "Sửa dòng: {lineText}",
+     "en": "Edit line: {lineText}"
+    },
+    {
+     "k": "mem.line.delete.a11y",
+     "role": "a11y",
+     "vi": "Xóa dòng: {lineText}",
+     "en": "Delete line: {lineText}"
+    },
+    {
+     "k": "mem.deleteAll",
+     "role": "button",
+     "vi": "Xóa tất cả",
+     "en": "Delete all"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Khi một cuộc trò chuyện được xóa thật (sau này), các dòng Sổ lấy từ cuộc đó có xóa theo không? Bản này không hứa điều đó; Owner chốt trước khi thêm câu về việc xóa theo cuộc trò chuyện."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M3-13",
+   "frame": "M3 · Tối · Sửa",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Sửa một dòng",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit"
+   ],
+   "placeholders": {
+    "{lineText}": "The text of one notebook line, written by the AI or edited by the user. Example data in the design is not copy.",
+    "{sourceChatDate}": "Date of the source conversation, formatted by the app locale (never hard-coded dd/mm).",
+    "{n}": "Whole number (count of lines in the notebook)."
+   },
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.line.text",
+     "role": "body",
+     "vi": "{lineText}",
+     "en": "{lineText}"
+    },
+    {
+     "k": "mem.line.source",
+     "role": "label",
+     "vi": "Từ cuộc trò chuyện ngày {sourceChatDate}",
+     "en": "From your conversation on {sourceChatDate}"
+    },
+    {
+     "k": "mem.line.edit",
+     "role": "button",
+     "vi": "Sửa",
+     "en": "Edit"
+    },
+    {
+     "k": "mem.line.delete",
+     "role": "button",
+     "vi": "Xóa",
+     "en": "Delete"
+    },
+    {
+     "k": "mem.edit.title",
+     "role": "title",
+     "vi": "Sửa dòng",
+     "en": "Edit line"
+    },
+    {
+     "k": "mem.edit.field",
+     "role": "label",
+     "vi": "Nội dung dòng",
+     "en": "Line text"
+    },
+    {
+     "k": "mem.edit.value",
+     "role": "body",
+     "vi": "{lineText}",
+     "en": "{lineText}"
+    },
+    {
+     "k": "mem.edit.helper",
+     "role": "body",
+     "vi": "Khi Sổ đang bật, Người dẫn sẽ dùng dòng bạn đã sửa trong các lần trò chuyện sau.",
+     "en": "While the notebook is on, the Guide will use the line you edited in later conversations."
+    },
+    {
+     "k": "mem.edit.save",
+     "role": "button",
+     "vi": "Lưu",
+     "en": "Save"
+    },
+    {
+     "k": "mem.edit.cancel",
+     "role": "button",
+     "vi": "Thôi",
+     "en": "Cancel"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M4-14",
+   "frame": "M4 · Tối · Xóa một dòng",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Xóa một dòng",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit"
+   ],
+   "placeholders": {
+    "{lineText}": "The text of one notebook line, written by the AI or edited by the user. Example data in the design is not copy.",
+    "{sourceChatDate}": "Date of the source conversation, formatted by the app locale (never hard-coded dd/mm).",
+    "{n}": "Whole number (count of lines in the notebook)."
+   },
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.line.text",
+     "role": "body",
+     "vi": "{lineText}",
+     "en": "{lineText}"
+    },
+    {
+     "k": "mem.line.source",
+     "role": "label",
+     "vi": "Từ cuộc trò chuyện ngày {sourceChatDate}",
+     "en": "From your conversation on {sourceChatDate}"
+    },
+    {
+     "k": "mem.line.edit",
+     "role": "button",
+     "vi": "Sửa",
+     "en": "Edit"
+    },
+    {
+     "k": "mem.line.delete",
+     "role": "button",
+     "vi": "Xóa",
+     "en": "Delete"
+    },
+    {
+     "k": "mem.delOne.title",
+     "role": "title",
+     "vi": "Xóa dòng này?",
+     "en": "Delete this line?"
+    },
+    {
+     "k": "mem.delOne.body",
+     "role": "body",
+     "vi": "Dòng này sẽ được xóa khỏi Sổ. Sau khi xóa, bạn không lấy lại được. Cuộc trò chuyện của bạn không bị ảnh hưởng.",
+     "en": "This line will be deleted from the notebook. Once deleted, you cannot get it back. Your conversation is not affected."
+    },
+    {
+     "k": "mem.delOne.preview",
+     "role": "body",
+     "vi": "{lineText}",
+     "en": "{lineText}"
+    },
+    {
+     "k": "mem.delOne.cancel",
+     "role": "button",
+     "vi": "Thôi, giữ lại",
+     "en": "Never mind, keep it"
+    },
+    {
+     "k": "mem.delOne.confirm",
+     "role": "button",
+     "vi": "Xóa dòng này",
+     "en": "Delete this line"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M5-15",
+   "frame": "M5 · Tối · Xóa tất cả",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Xóa tất cả: gõ XÓA",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit"
+   ],
+   "placeholders": {
+    "{lineText}": "The text of one notebook line, written by the AI or edited by the user. Example data in the design is not copy.",
+    "{sourceChatDate}": "Date of the source conversation, formatted by the app locale (never hard-coded dd/mm).",
+    "{n}": "Whole number (count of lines in the notebook)."
+   },
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.intro",
+     "role": "body",
+     "vi": "Sổ ghi nhớ là vài dòng do AI tóm tắt sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Các dòng được lưu trên máy chủ của Nilaza, cùng nơi với các cuộc trò chuyện, và được đưa cho AI khi Sổ đang bật. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào.",
+     "en": "The Memory notebook is a few lines the AI summarizes after your conversations, so that next time the Guide remembers who you are. The lines are stored on Nilaza’s server, in the same place as your conversations, and are given to the AI while the notebook is on. Each line shows which conversation it came from. You can view, edit or delete each line at any time."
+    },
+    {
+     "k": "mem.line.text",
+     "role": "body",
+     "vi": "{lineText}",
+     "en": "{lineText}"
+    },
+    {
+     "k": "mem.line.source",
+     "role": "label",
+     "vi": "Từ cuộc trò chuyện ngày {sourceChatDate}",
+     "en": "From your conversation on {sourceChatDate}"
+    },
+    {
+     "k": "mem.line.edit",
+     "role": "button",
+     "vi": "Sửa",
+     "en": "Edit"
+    },
+    {
+     "k": "mem.line.delete",
+     "role": "button",
+     "vi": "Xóa",
+     "en": "Delete"
+    },
+    {
+     "k": "mem.delAll.title",
+     "role": "title",
+     "vi": "Xóa tất cả các dòng?",
+     "en": "Delete all lines?"
+    },
+    {
+     "k": "mem.delAll.body",
+     "role": "body",
+     "vi": "Toàn bộ {n} dòng trong Sổ sẽ được xóa. Sau khi xóa, bạn không lấy lại được. Người dẫn sẽ không dùng các dòng này nữa.",
+     "en": "All {n} lines in the notebook will be deleted. Once deleted, you cannot get them back. Guides will no longer use these lines."
+    },
+    {
+     "k": "mem.delAll.confirmLabel",
+     "role": "label",
+     "vi": "Gõ chữ XÓA để xác nhận",
+     "en": "Type the word DELETE to confirm"
+    },
+    {
+     "k": "mem.delAll.fieldHint",
+     "role": "label",
+     "vi": "Gõ XÓA",
+     "en": "Type DELETE"
+    },
+    {
+     "k": "mem.delAll.accepts",
+     "role": "body",
+     "vi": "Gõ «xoa», «Xóa» hay «XÓA» đều được.",
+     "en": "“delete”, “Delete” or “DELETE” all work."
+    },
+    {
+     "k": "mem.delAll.cancel",
+     "role": "button",
+     "vi": "Thôi, giữ lại",
+     "en": "Never mind, keep them"
+    },
+    {
+     "k": "mem.deleteAll",
+     "role": "button",
+     "vi": "Xóa tất cả",
+     "en": "Delete all"
+    },
+    {
+     "k": "mem.delAll.confirm.a11yDisabled",
+     "role": "a11y",
+     "vi": "Xóa tất cả, dùng được sau khi bạn gõ XÓA",
+     "en": "Delete all, available after you type DELETE"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M9-16",
+   "frame": "M9 · Tối · Sau khi xóa",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Thông báo sau khi xóa",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "placeholders": {
+    "{lineText}": "The text of one notebook line, written by the AI or edited by the user. Example data in the design is not copy.",
+    "{sourceChatDate}": "Date of the source conversation, formatted by the app locale (never hard-coded dd/mm).",
+    "{n}": "Whole number (count of lines in the notebook)."
+   },
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.intro",
+     "role": "body",
+     "vi": "Sổ ghi nhớ là vài dòng do AI tóm tắt sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Các dòng được lưu trên máy chủ của Nilaza, cùng nơi với các cuộc trò chuyện, và được đưa cho AI khi Sổ đang bật. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào.",
+     "en": "The Memory notebook is a few lines the AI summarizes after your conversations, so that next time the Guide remembers who you are. The lines are stored on Nilaza’s server, in the same place as your conversations, and are given to the AI while the notebook is on. Each line shows which conversation it came from. You can view, edit or delete each line at any time."
+    },
+    {
+     "k": "mem.diffJournal",
+     "role": "body",
+     "vi": "Sổ khác với Nhật ký: Nhật ký giữ chữ bạn tự viết và các bài đọc bạn lưu, còn Sổ là những dòng do AI tóm tắt về bạn.",
+     "en": "The notebook is different from the Journal: the Journal keeps what you write and the readings you save, while the notebook is lines the AI summarizes about you."
+    },
+    {
+     "k": "mem.toggle.label",
+     "role": "label",
+     "vi": "Dùng Sổ ghi nhớ",
+     "en": "Use the Memory notebook"
+    },
+    {
+     "k": "mem.toggle.offConsequence",
+     "role": "body",
+     "vi": "Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.",
+     "en": "When off: Guides do not use it and do not add to it. Lines already there are kept."
+    },
+    {
+     "k": "mem.toggle.on",
+     "role": "status",
+     "vi": "Bật",
+     "en": "On"
+    },
+    {
+     "k": "mem.expiry",
+     "role": "body",
+     "vi": "Nếu bạn không dùng ứng dụng trong 90 ngày, các dòng trong Sổ sẽ được xóa. Thời hạn này tính riêng, không liên quan đến thời hạn của các cuộc trò chuyện.",
+     "en": "If you do not use the app for 90 days, the lines in the notebook are deleted. This time limit is separate from the time limits of your conversations."
+    },
+    {
+     "k": "mem.list.header",
+     "role": "label",
+     "vi": "Các dòng ({n})",
+     "en": "Lines ({n})"
+    },
+    {
+     "k": "mem.line.text",
+     "role": "body",
+     "vi": "{lineText}",
+     "en": "{lineText}"
+    },
+    {
+     "k": "mem.line.source",
+     "role": "label",
+     "vi": "Từ cuộc trò chuyện ngày {sourceChatDate}",
+     "en": "From your conversation on {sourceChatDate}"
+    },
+    {
+     "k": "mem.line.edit",
+     "role": "button",
+     "vi": "Sửa",
+     "en": "Edit"
+    },
+    {
+     "k": "mem.line.delete",
+     "role": "button",
+     "vi": "Xóa",
+     "en": "Delete"
+    },
+    {
+     "k": "mem.toast.deleted",
+     "role": "toast",
+     "vi": "Đã xóa một dòng. Không hoàn tác được.",
+     "en": "One line deleted. This cannot be undone."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M6-17",
+   "frame": "M6 · Tối · Trống",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Chưa có dòng nào",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.intro",
+     "role": "body",
+     "vi": "Sổ ghi nhớ là vài dòng do AI tóm tắt sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Các dòng được lưu trên máy chủ của Nilaza, cùng nơi với các cuộc trò chuyện, và được đưa cho AI khi Sổ đang bật. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào.",
+     "en": "The Memory notebook is a few lines the AI summarizes after your conversations, so that next time the Guide remembers who you are. The lines are stored on Nilaza’s server, in the same place as your conversations, and are given to the AI while the notebook is on. Each line shows which conversation it came from. You can view, edit or delete each line at any time."
+    },
+    {
+     "k": "mem.diffJournal",
+     "role": "body",
+     "vi": "Sổ khác với Nhật ký: Nhật ký giữ chữ bạn tự viết và các bài đọc bạn lưu, còn Sổ là những dòng do AI tóm tắt về bạn.",
+     "en": "The notebook is different from the Journal: the Journal keeps what you write and the readings you save, while the notebook is lines the AI summarizes about you."
+    },
+    {
+     "k": "mem.toggle.label",
+     "role": "label",
+     "vi": "Dùng Sổ ghi nhớ",
+     "en": "Use the Memory notebook"
+    },
+    {
+     "k": "mem.toggle.offConsequence",
+     "role": "body",
+     "vi": "Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.",
+     "en": "When off: Guides do not use it and do not add to it. Lines already there are kept."
+    },
+    {
+     "k": "mem.toggle.on",
+     "role": "status",
+     "vi": "Bật",
+     "en": "On"
+    },
+    {
+     "k": "mem.expiry",
+     "role": "body",
+     "vi": "Nếu bạn không dùng ứng dụng trong 90 ngày, các dòng trong Sổ sẽ được xóa. Thời hạn này tính riêng, không liên quan đến thời hạn của các cuộc trò chuyện.",
+     "en": "If you do not use the app for 90 days, the lines in the notebook are deleted. This time limit is separate from the time limits of your conversations."
+    },
+    {
+     "k": "mem.empty.title",
+     "role": "title",
+     "vi": "Chưa có dòng nào",
+     "en": "No lines yet"
+    },
+    {
+     "k": "mem.empty.body",
+     "role": "body",
+     "vi": "Sau vài cuộc trò chuyện, khi Sổ đang bật, AI sẽ thêm vài dòng tóm tắt vào đây. Bạn xem, sửa hoặc xóa từng dòng được.",
+     "en": "After a few conversations, while the notebook is on, the AI will add a few summary lines here. You can view, edit or delete each line."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Công tắc Sổ ghi nhớ mặc định BẬT hay TẮT lần đầu? Nên là TẮT cho tới khi người dùng tự bật (một cuộc trò chuyện riêng tư không nên tự được tóm tắt)."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M7-18",
+   "frame": "M7 · Tối · Đã tắt",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Công tắc tắt",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "placeholders": {
+    "{lineText}": "The text of one notebook line, written by the AI or edited by the user. Example data in the design is not copy.",
+    "{sourceChatDate}": "Date of the source conversation, formatted by the app locale (never hard-coded dd/mm).",
+    "{n}": "Whole number (count of lines in the notebook)."
+   },
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.intro",
+     "role": "body",
+     "vi": "Sổ ghi nhớ là vài dòng do AI tóm tắt sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Các dòng được lưu trên máy chủ của Nilaza, cùng nơi với các cuộc trò chuyện, và được đưa cho AI khi Sổ đang bật. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào.",
+     "en": "The Memory notebook is a few lines the AI summarizes after your conversations, so that next time the Guide remembers who you are. The lines are stored on Nilaza’s server, in the same place as your conversations, and are given to the AI while the notebook is on. Each line shows which conversation it came from. You can view, edit or delete each line at any time."
+    },
+    {
+     "k": "mem.diffJournal",
+     "role": "body",
+     "vi": "Sổ khác với Nhật ký: Nhật ký giữ chữ bạn tự viết và các bài đọc bạn lưu, còn Sổ là những dòng do AI tóm tắt về bạn.",
+     "en": "The notebook is different from the Journal: the Journal keeps what you write and the readings you save, while the notebook is lines the AI summarizes about you."
+    },
+    {
+     "k": "mem.toggle.label",
+     "role": "label",
+     "vi": "Dùng Sổ ghi nhớ",
+     "en": "Use the Memory notebook"
+    },
+    {
+     "k": "mem.toggle.offConsequence",
+     "role": "body",
+     "vi": "Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.",
+     "en": "When off: Guides do not use it and do not add to it. Lines already there are kept."
+    },
+    {
+     "k": "mem.toggle.off",
+     "role": "status",
+     "vi": "Tắt",
+     "en": "Off"
+    },
+    {
+     "k": "mem.expiry",
+     "role": "body",
+     "vi": "Nếu bạn không dùng ứng dụng trong 90 ngày, các dòng trong Sổ sẽ được xóa. Thời hạn này tính riêng, không liên quan đến thời hạn của các cuộc trò chuyện.",
+     "en": "If you do not use the app for 90 days, the lines in the notebook are deleted. This time limit is separate from the time limits of your conversations."
+    },
+    {
+     "k": "mem.list.header",
+     "role": "label",
+     "vi": "Các dòng ({n})",
+     "en": "Lines ({n})"
+    },
+    {
+     "k": "mem.line.text",
+     "role": "body",
+     "vi": "{lineText}",
+     "en": "{lineText}"
+    },
+    {
+     "k": "mem.line.source",
+     "role": "label",
+     "vi": "Từ cuộc trò chuyện ngày {sourceChatDate}",
+     "en": "From your conversation on {sourceChatDate}"
+    },
+    {
+     "k": "mem.line.edit",
+     "role": "button",
+     "vi": "Sửa",
+     "en": "Edit"
+    },
+    {
+     "k": "mem.line.delete",
+     "role": "button",
+     "vi": "Xóa",
+     "en": "Delete"
+    },
+    {
+     "k": "mem.deleteAll",
+     "role": "button",
+     "vi": "Xóa tất cả",
+     "en": "Delete all"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Hạn 90 ngày của Sổ có áp dụng cả khi công tắc đang TẮT không, và «dùng ứng dụng» nghĩa là chỉ cần mở ứng dụng hay phải nhắn một tin? Câu mem.expiry hiện nói chung «dùng ứng dụng»."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M8-19",
+   "frame": "M8 · Tối · Free",
+   "story": "Bản ra mắt đầu · Gói Free xem mô tả",
+   "dependsOn": [
+    "officialTiers",
+    "premiumFeatures"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "mem.free.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ",
+     "en": "Memory notebook"
+    },
+    {
+     "k": "chip.comingSoon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "mem.free.tier",
+     "role": "body",
+     "vi": "Sổ ghi nhớ sẽ nằm trong Premium. Premium chưa mở bán; mọi thứ trong gói Free vẫn dùng bình thường.",
+     "en": "The Memory notebook will be part of Premium. Premium is not on sale yet; everything in the Free plan works as normal."
+    },
+    {
+     "k": "mem.free.pitch",
+     "role": "body",
+     "vi": "Sổ ghi nhớ giúp Người dẫn nhớ bạn qua các lần trò chuyện, để bạn không phải kể lại từ đầu.",
+     "en": "The Memory notebook helps the Guide remember you across conversations, so you do not have to start over."
+    },
+    {
+     "k": "mem.free.how",
+     "role": "body",
+     "vi": "Khi Sổ ra mắt, vài dòng do AI tóm tắt sau các cuộc trò chuyện sẽ được lưu trên máy chủ của Nilaza, cùng nơi với các cuộc trò chuyện. Bạn sẽ xem, sửa hoặc xóa từng dòng và bật hay tắt Sổ bất cứ lúc nào.",
+     "en": "When the notebook launches, a few lines the AI summarizes after your conversations will be stored on Nilaza’s server, in the same place as your conversations. You will be able to view, edit or delete each line, and turn the notebook on or off, at any time."
+    },
+    {
+     "k": "mem.free.illus.label",
+     "role": "label",
+     "vi": "Minh họa một dòng trong Sổ, không phải dòng của bạn",
+     "en": "An illustration of a line in the notebook, not one of yours"
+    },
+    {
+     "k": "mem.free.illus.line",
+     "role": "body",
+     "vi": "Bạn thích được nhắc nhẹ nhàng, không thúc ép.",
+     "en": "You like to be reminded gently, without pressure."
+    },
+    {
+     "k": "mem.free.notOpen",
+     "role": "body",
+     "vi": "Tính năng này chưa mở. Mô tả có thể thay đổi.",
+     "en": "This feature is not open yet. The description may change."
+    },
+    {
+     "k": "mem.free.viewPlan",
+     "role": "button",
+     "vi": "Xem gói của bạn",
+     "en": "View your plan"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Frame M8 is correct only in the official Free-by-default release. During the closed test (all_premium) every signed-in user is Premium, so this frame must not appear."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M10-20",
+   "frame": "M10 · Tối · Lỗi",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Không tải được",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.intro",
+     "role": "body",
+     "vi": "Sổ ghi nhớ là vài dòng do AI tóm tắt sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Các dòng được lưu trên máy chủ của Nilaza, cùng nơi với các cuộc trò chuyện, và được đưa cho AI khi Sổ đang bật. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào.",
+     "en": "The Memory notebook is a few lines the AI summarizes after your conversations, so that next time the Guide remembers who you are. The lines are stored on Nilaza’s server, in the same place as your conversations, and are given to the AI while the notebook is on. Each line shows which conversation it came from. You can view, edit or delete each line at any time."
+    },
+    {
+     "k": "mem.diffJournal",
+     "role": "body",
+     "vi": "Sổ khác với Nhật ký: Nhật ký giữ chữ bạn tự viết và các bài đọc bạn lưu, còn Sổ là những dòng do AI tóm tắt về bạn.",
+     "en": "The notebook is different from the Journal: the Journal keeps what you write and the readings you save, while the notebook is lines the AI summarizes about you."
+    },
+    {
+     "k": "mem.toggle.label",
+     "role": "label",
+     "vi": "Dùng Sổ ghi nhớ",
+     "en": "Use the Memory notebook"
+    },
+    {
+     "k": "mem.toggle.offConsequence",
+     "role": "body",
+     "vi": "Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.",
+     "en": "When off: Guides do not use it and do not add to it. Lines already there are kept."
+    },
+    {
+     "k": "mem.toggle.on",
+     "role": "status",
+     "vi": "Bật",
+     "en": "On"
+    },
+    {
+     "k": "mem.expiry",
+     "role": "body",
+     "vi": "Nếu bạn không dùng ứng dụng trong 90 ngày, các dòng trong Sổ sẽ được xóa. Thời hạn này tính riêng, không liên quan đến thời hạn của các cuộc trò chuyện.",
+     "en": "If you do not use the app for 90 days, the lines in the notebook are deleted. This time limit is separate from the time limits of your conversations."
+    },
+    {
+     "k": "mem.err.title",
+     "role": "title",
+     "vi": "Chưa tải được Sổ ghi nhớ lúc này.",
+     "en": "Could not load the Memory notebook right now."
+    },
+    {
+     "k": "mem.err.body",
+     "role": "body",
+     "vi": "Hãy thử lại sau một chút.",
+     "en": "Please try again in a moment."
+    },
+    {
+     "k": "mem.err.retry",
+     "role": "button",
+     "vi": "Thử lại",
+     "en": "Try again"
+    },
+    {
+     "k": "mem.err.later",
+     "role": "button",
+     "vi": "Để sau",
+     "en": "Not now"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M11-21",
+   "frame": "M11 · Tối · Ngoại tuyến",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Ngoại tuyến",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.offline.badge",
+     "role": "status",
+     "vi": "Đang ngoại tuyến",
+     "en": "Offline"
+    },
+    {
+     "k": "mem.offline.body",
+     "role": "body",
+     "vi": "Cần có mạng để xem và sửa Sổ ghi nhớ, vì Sổ được lưu trên máy chủ. Khi có mạng lại, bạn hãy mở lại màn hình này.",
+     "en": "A connection is needed to view and edit the Memory notebook, because the notebook is stored on the server. When you are back online, open this screen again."
+    },
+    {
+     "k": "mem.intro",
+     "role": "body",
+     "vi": "Sổ ghi nhớ là vài dòng do AI tóm tắt sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Các dòng được lưu trên máy chủ của Nilaza, cùng nơi với các cuộc trò chuyện, và được đưa cho AI khi Sổ đang bật. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào.",
+     "en": "The Memory notebook is a few lines the AI summarizes after your conversations, so that next time the Guide remembers who you are. The lines are stored on Nilaza’s server, in the same place as your conversations, and are given to the AI while the notebook is on. Each line shows which conversation it came from. You can view, edit or delete each line at any time."
+    },
+    {
+     "k": "mem.list.header.plain",
+     "role": "label",
+     "vi": "Các dòng",
+     "en": "Lines"
+    },
+    {
+     "k": "mem.offline.loadFail",
+     "role": "body",
+     "vi": "Chưa tải được các dòng.",
+     "en": "Could not load the lines."
+    },
+    {
+     "k": "mem.deleteAll",
+     "role": "button",
+     "vi": "Xóa tất cả",
+     "en": "Delete all"
+    },
+    {
+     "k": "mem.offline.deleteHint",
+     "role": "body",
+     "vi": "Cần có mạng để xóa.",
+     "en": "A connection is needed to delete."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M12-22",
+   "frame": "M12 · Tối · Đang xóa",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Đang xóa một dòng",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "placeholders": {
+    "{lineText}": "The text of one notebook line, written by the AI or edited by the user. Example data in the design is not copy.",
+    "{sourceChatDate}": "Date of the source conversation, formatted by the app locale (never hard-coded dd/mm).",
+    "{n}": "Whole number (count of lines in the notebook)."
+   },
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.intro",
+     "role": "body",
+     "vi": "Sổ ghi nhớ là vài dòng do AI tóm tắt sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Các dòng được lưu trên máy chủ của Nilaza, cùng nơi với các cuộc trò chuyện, và được đưa cho AI khi Sổ đang bật. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Bạn xem, sửa hoặc xóa từng dòng bất cứ lúc nào.",
+     "en": "The Memory notebook is a few lines the AI summarizes after your conversations, so that next time the Guide remembers who you are. The lines are stored on Nilaza’s server, in the same place as your conversations, and are given to the AI while the notebook is on. Each line shows which conversation it came from. You can view, edit or delete each line at any time."
+    },
+    {
+     "k": "mem.diffJournal",
+     "role": "body",
+     "vi": "Sổ khác với Nhật ký: Nhật ký giữ chữ bạn tự viết và các bài đọc bạn lưu, còn Sổ là những dòng do AI tóm tắt về bạn.",
+     "en": "The notebook is different from the Journal: the Journal keeps what you write and the readings you save, while the notebook is lines the AI summarizes about you."
+    },
+    {
+     "k": "mem.toggle.label",
+     "role": "label",
+     "vi": "Dùng Sổ ghi nhớ",
+     "en": "Use the Memory notebook"
+    },
+    {
+     "k": "mem.toggle.offConsequence",
+     "role": "body",
+     "vi": "Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.",
+     "en": "When off: Guides do not use it and do not add to it. Lines already there are kept."
+    },
+    {
+     "k": "mem.toggle.on",
+     "role": "status",
+     "vi": "Bật",
+     "en": "On"
+    },
+    {
+     "k": "mem.expiry",
+     "role": "body",
+     "vi": "Nếu bạn không dùng ứng dụng trong 90 ngày, các dòng trong Sổ sẽ được xóa. Thời hạn này tính riêng, không liên quan đến thời hạn của các cuộc trò chuyện.",
+     "en": "If you do not use the app for 90 days, the lines in the notebook are deleted. This time limit is separate from the time limits of your conversations."
+    },
+    {
+     "k": "mem.list.header",
+     "role": "label",
+     "vi": "Các dòng ({n})",
+     "en": "Lines ({n})"
+    },
+    {
+     "k": "mem.line.text",
+     "role": "body",
+     "vi": "{lineText}",
+     "en": "{lineText}"
+    },
+    {
+     "k": "mem.line.source",
+     "role": "label",
+     "vi": "Từ cuộc trò chuyện ngày {sourceChatDate}",
+     "en": "From your conversation on {sourceChatDate}"
+    },
+    {
+     "k": "mem.line.deleting",
+     "role": "status",
+     "vi": "Đang xóa…",
+     "en": "Deleting…"
+    },
+    {
+     "k": "mem.line.text",
+     "role": "body",
+     "vi": "{lineText}",
+     "en": "{lineText}"
+    },
+    {
+     "k": "mem.line.source",
+     "role": "label",
+     "vi": "Từ cuộc trò chuyện ngày {sourceChatDate}",
+     "en": "From your conversation on {sourceChatDate}"
+    },
+    {
+     "k": "mem.line.edit",
+     "role": "button",
+     "vi": "Sửa",
+     "en": "Edit"
+    },
+    {
+     "k": "mem.line.delete",
+     "role": "button",
+     "vi": "Xóa",
+     "en": "Delete"
+    },
+    {
+     "k": "mem.deleteAll",
+     "role": "button",
+     "vi": "Xóa tất cả",
+     "en": "Delete all"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M13-23",
+   "frame": "M13 · Tối · Hết 90 ngày",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Sổ đã được xóa",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.expired.chip",
+     "role": "status",
+     "vi": "Đã xóa",
+     "en": "Deleted"
+    },
+    {
+     "k": "mem.expired.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ đã được xóa",
+     "en": "The Memory notebook has been deleted"
+    },
+    {
+     "k": "mem.expired.body",
+     "role": "body",
+     "vi": "Vì ứng dụng không được dùng trong 90 ngày, các dòng trong Sổ đã được xóa. Cuộc trò chuyện của bạn không bị ảnh hưởng.",
+     "en": "Because the app was not used for 90 days, the lines in the notebook have been deleted. Your conversations are not affected."
+    },
+    {
+     "k": "mem.expired.restart",
+     "role": "body",
+     "vi": "Khi Sổ đang bật, Người dẫn sẽ bắt đầu ghi nhớ lại từ đầu sau các cuộc trò chuyện mới.",
+     "en": "While the notebook is on, the Guide will start remembering again from the beginning after new conversations."
+    },
+    {
+     "k": "mem.toggle.label",
+     "role": "label",
+     "vi": "Dùng Sổ ghi nhớ",
+     "en": "Use the Memory notebook"
+    },
+    {
+     "k": "mem.expiry",
+     "role": "body",
+     "vi": "Nếu bạn không dùng ứng dụng trong 90 ngày, các dòng trong Sổ sẽ được xóa. Thời hạn này tính riêng, không liên quan đến thời hạn của các cuộc trò chuyện.",
+     "en": "If you do not use the app for 90 days, the lines in the notebook are deleted. This time limit is separate from the time limits of your conversations."
+    },
+    {
+     "k": "mem.toggle.on",
+     "role": "status",
+     "vi": "Bật",
+     "en": "On"
+    },
+    {
+     "k": "mem.empty.title",
+     "role": "title",
+     "vi": "Chưa có dòng nào",
+     "en": "No lines yet"
+    },
+    {
+     "k": "mem.expired.empty",
+     "role": "body",
+     "vi": "Các dòng tóm tắt mới sẽ hiện ở đây.",
+     "en": "New summary lines will appear here."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Có gửi thông báo trước khi Sổ hết 90 ngày (Hộp thư và/hoặc thông báo đẩy chung, không chứa nội dung) không? Hiện bản nháp không hứa gì về thông báo trước; Owner nên chốt vì Sổ tự xóa sau khi im lặng."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Mem-M14-24",
+   "frame": "M14 · Tối · Bản ra mắt đầu",
+   "story": "Khi Sổ ghi nhớ mở nhưng máy chủ chưa xóa được · Chỉ xem",
+   "dependsOn": [
+    "memoryNotebook",
+    "!memoryEdit",
+    "!realDelete"
+   ],
+   "placeholders": {
+    "{lineText}": "The text of one notebook line, written by the AI or edited by the user. Example data in the design is not copy.",
+    "{sourceChatDate}": "Date of the source conversation, formatted by the app locale (never hard-coded dd/mm).",
+    "{n}": "Whole number (count of lines in the notebook).",
+    "{supportEmail}": "Public support address supplied by the app config; never hard-coded in copy."
+   },
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.intro.viewOnly",
+     "role": "body",
+     "vi": "Sổ ghi nhớ là vài dòng do AI tóm tắt sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Các dòng được lưu trên máy chủ của Nilaza, cùng nơi với các cuộc trò chuyện, và được đưa cho AI khi Sổ đang bật. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Ở bản này bạn xem được các dòng; chưa sửa hay xóa từng dòng được.",
+     "en": "The Memory notebook is a few lines the AI summarizes after your conversations, so that next time the Guide remembers who you are. The lines are stored on Nilaza’s server, in the same place as your conversations, and are given to the AI while the notebook is on. Each line shows which conversation it came from. In this version you can view the lines; you cannot yet edit or delete each line."
+    },
+    {
+     "k": "mem.diffJournal",
+     "role": "body",
+     "vi": "Sổ khác với Nhật ký: Nhật ký giữ chữ bạn tự viết và các bài đọc bạn lưu, còn Sổ là những dòng do AI tóm tắt về bạn.",
+     "en": "The notebook is different from the Journal: the Journal keeps what you write and the readings you save, while the notebook is lines the AI summarizes about you."
+    },
+    {
+     "k": "mem.toggle.label",
+     "role": "label",
+     "vi": "Dùng Sổ ghi nhớ",
+     "en": "Use the Memory notebook"
+    },
+    {
+     "k": "mem.toggle.offConsequence",
+     "role": "body",
+     "vi": "Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.",
+     "en": "When off: Guides do not use it and do not add to it. Lines already there are kept."
+    },
+    {
+     "k": "mem.toggle.on",
+     "role": "status",
+     "vi": "Bật",
+     "en": "On"
+    },
+    {
+     "k": "mem.list.header",
+     "role": "label",
+     "vi": "Các dòng ({n})",
+     "en": "Lines ({n})"
+    },
+    {
+     "k": "mem.line.text",
+     "role": "body",
+     "vi": "{lineText}",
+     "en": "{lineText}"
+    },
+    {
+     "k": "mem.line.source",
+     "role": "label",
+     "vi": "Từ cuộc trò chuyện ngày {sourceChatDate}",
+     "en": "From your conversation on {sourceChatDate}"
+    },
+    {
+     "k": "mem.viewOnly.soon",
+     "role": "body",
+     "vi": "Sửa và xóa từng dòng: sắp ra mắt. Nilaza sẽ ghi rõ trước khi mở.",
+     "en": "Editing and deleting each line: coming soon. Nilaza will state it clearly before it opens."
+    },
+    {
+     "k": "mem.viewOnly.retention",
+     "role": "body",
+     "vi": "Thời hạn giữ các dòng: chưa xác nhận.",
+     "en": "How long the lines are kept: not confirmed yet."
+    },
+    {
+     "k": "priv.support.earlyDelete",
+     "role": "body",
+     "vi": "Muốn xóa sớm dữ liệu của bạn trên máy chủ? Hãy liên hệ hỗ trợ qua {supportEmail}.",
+     "en": "Want your data on the server deleted sooner? Contact support at {supportEmail}."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Có cho phép mở Sổ ở dạng chỉ xem (không sửa, không xóa từng dòng) trong bản ra mắt đầu không? Quyết định Owner 6 nói Sổ ở bản đầu chỉ hiện «Sắp ra mắt»; nếu không cho phép thì bỏ khung này (drop).",
+    "Nếu cho phép: công tắc phải mặc định TẮT cho tới khi người dùng tự bật, vì các dòng AI viết về họ chưa xóa được từng dòng."
+   ],
+   "reviewVerdict": "UNSURE"
+  },
+  {
+   "rid": "Sta-S18-53",
+   "frame": "S18 · C2",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Đang tải Sổ",
+   "dependsOn": [
+    "memoryNotebook"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S19-54",
+   "frame": "S19 · C2",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Đang xóa tất cả",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.deletingAll.title",
+     "role": "title",
+     "vi": "Đang xóa các dòng trong Sổ…",
+     "en": "Deleting the lines in the notebook…"
+    },
+    {
+     "k": "mem.deletingAll.body",
+     "role": "body",
+     "vi": "Vui lòng chờ. Bạn có thể rời màn hình này, việc xóa vẫn tiếp tục.",
+     "en": "Please wait. You can leave this screen, and the deletion will continue."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S20-55",
+   "frame": "S20 · C2",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Xóa tất cả: chưa gõ",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit"
+   ],
+   "placeholders": {
+    "{n}": "Whole number (count of lines in the notebook)."
+   },
+   "strings": [
+    {
+     "k": "mem.delAll.title",
+     "role": "title",
+     "vi": "Xóa tất cả các dòng?",
+     "en": "Delete all lines?"
+    },
+    {
+     "k": "mem.delAll.body",
+     "role": "body",
+     "vi": "Toàn bộ {n} dòng trong Sổ sẽ được xóa. Sau khi xóa, bạn không lấy lại được. Người dẫn sẽ không dùng các dòng này nữa.",
+     "en": "All {n} lines in the notebook will be deleted. Once deleted, you cannot get them back. Guides will no longer use these lines."
+    },
+    {
+     "k": "mem.delAll.confirmLabel",
+     "role": "label",
+     "vi": "Gõ chữ XÓA để xác nhận",
+     "en": "Type the word DELETE to confirm"
+    },
+    {
+     "k": "mem.delAll.fieldHint",
+     "role": "label",
+     "vi": "Gõ XÓA",
+     "en": "Type DELETE"
+    },
+    {
+     "k": "mem.delAll.accepts",
+     "role": "body",
+     "vi": "Gõ «xoa», «Xóa» hay «XÓA» đều được.",
+     "en": "“delete”, “Delete” or “DELETE” all work."
+    },
+    {
+     "k": "mem.delAll.cancel",
+     "role": "button",
+     "vi": "Thôi, giữ lại",
+     "en": "Never mind, keep them"
+    },
+    {
+     "k": "mem.deleteAll",
+     "role": "button",
+     "vi": "Xóa tất cả",
+     "en": "Delete all"
+    },
+    {
+     "k": "mem.delAll.confirm.a11yDisabled",
+     "role": "a11y",
+     "vi": "Xóa tất cả, dùng được sau khi bạn gõ XÓA",
+     "en": "Delete all, available after you type DELETE"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S21-56",
+   "frame": "S21 · C2",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Công tắc tắt",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.toggle.label",
+     "role": "label",
+     "vi": "Dùng Sổ ghi nhớ",
+     "en": "Use the Memory notebook"
+    },
+    {
+     "k": "mem.toggle.offConsequence",
+     "role": "body",
+     "vi": "Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.",
+     "en": "When off: Guides do not use it and do not add to it. Lines already there are kept."
+    },
+    {
+     "k": "mem.toggle.off",
+     "role": "status",
+     "vi": "Tắt",
+     "en": "Off"
+    },
+    {
+     "k": "mem.expiry",
+     "role": "body",
+     "vi": "Nếu bạn không dùng ứng dụng trong 90 ngày, các dòng trong Sổ sẽ được xóa. Thời hạn này tính riêng, không liên quan đến thời hạn của các cuộc trò chuyện.",
+     "en": "If you do not use the app for 90 days, the lines in the notebook are deleted. This time limit is separate from the time limits of your conversations."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S22-57",
+   "frame": "S22 · C2",
+   "story": "Khi Sổ ghi nhớ mở và xóa được · Hết 90 ngày không dùng ứng dụng",
+   "dependsOn": [
+    "memoryNotebook",
+    "memoryEdit",
+    "memoryExpiry"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "mem.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook"
+    },
+    {
+     "k": "mem.expired.chip",
+     "role": "status",
+     "vi": "Đã xóa",
+     "en": "Deleted"
+    },
+    {
+     "k": "mem.expired.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ đã được xóa",
+     "en": "The Memory notebook has been deleted"
+    },
+    {
+     "k": "mem.expired.body",
+     "role": "body",
+     "vi": "Vì ứng dụng không được dùng trong 90 ngày, các dòng trong Sổ đã được xóa. Cuộc trò chuyện của bạn không bị ảnh hưởng.",
+     "en": "Because the app was not used for 90 days, the lines in the notebook have been deleted. Your conversations are not affected."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S23-58",
+   "frame": "S23 · C2",
+   "story": "Bản ra mắt đầu · Free xem mô tả",
+   "dependsOn": [
+    "officialTiers",
+    "premiumFeatures"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "mem.free.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ",
+     "en": "Memory notebook"
+    },
+    {
+     "k": "chip.comingSoon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "mem.free.pitch",
+     "role": "body",
+     "vi": "Sổ ghi nhớ giúp Người dẫn nhớ bạn qua các lần trò chuyện, để bạn không phải kể lại từ đầu.",
+     "en": "The Memory notebook helps the Guide remember you across conversations, so you do not have to start over."
+    },
+    {
+     "k": "mem.free.tier",
+     "role": "body",
+     "vi": "Sổ ghi nhớ sẽ nằm trong Premium. Premium chưa mở bán; mọi thứ trong gói Free vẫn dùng bình thường.",
+     "en": "The Memory notebook will be part of Premium. Premium is not on sale yet; everything in the Free plan works as normal."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Pla-P1b-25",
+   "frame": "P1b · Tối · Bản đầu",
+   "story": "Bản ra mắt đầu",
+   "dropped": true,
+   "dropReason": "Same state, same strings as Pla-P5-30 (Free tier in the official release); keep one frame to avoid two copies drifting apart."
+  },
+  {
+   "rid": "Pla-P1-26",
+   "frame": "P1 · Tối · Thử nghiệm kín",
+   "story": "Giai đoạn thử nghiệm kín: mở Premium hiện có",
+   "dependsOn": [
+    "closedTestAllPremium",
+    "premiumNotOnSale"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "plan.header",
+     "role": "title",
+     "vi": "Gói của bạn",
+     "en": "Your plan"
+    },
+    {
+     "k": "closed.chip",
+     "role": "chip",
+     "vi": "Giai đoạn thử nghiệm kín",
+     "en": "Closed test period"
+    },
+    {
+     "k": "closed.title",
+     "role": "title",
+     "vi": "Bạn đang được mở Premium trong giai đoạn thử nghiệm",
+     "en": "Premium is open to you during the test"
+    },
+    {
+     "k": "closed.body",
+     "role": "body",
+     "vi": "Trong giai đoạn thử nghiệm kín, mọi tài khoản đã đăng nhập đều được mở các tính năng Premium hiện có. Không thu tiền, không cần thẻ.",
+     "en": "During the closed test, every signed-in account has the existing Premium features unlocked. No money is charged and no card is needed."
+    },
+    {
+     "k": "closed.limits",
+     "role": "body",
+     "vi": "Trong giai đoạn này, hạn mức hằng ngày của bạn giống gói Free.",
+     "en": "During this period your daily limits are the same as on the Free plan."
+    },
+    {
+     "k": "closed.after",
+     "role": "body",
+     "vi": "Khi giai đoạn thử nghiệm kết thúc, tài khoản của bạn về gói Free.",
+     "en": "When the closed test ends, your account returns to the Free plan."
+    },
+    {
+     "k": "plan.free.heading",
+     "role": "label",
+     "vi": "Gói Free gồm",
+     "en": "The Free plan includes"
+    },
+    {
+     "k": "plan.free.card.name",
+     "role": "label",
+     "vi": "Lá bài hôm nay",
+     "en": "Today’s card"
+    },
+    {
+     "k": "plan.free.card.desc",
+     "role": "body",
+     "vi": "Mỗi ngày một lá.",
+     "en": "One card a day."
+    },
+    {
+     "k": "plan.free.tarot.name",
+     "role": "label",
+     "vi": "Trải Tarot",
+     "en": "Tarot spread"
+    },
+    {
+     "k": "plan.free.tarot.desc",
+     "role": "body",
+     "vi": "1 lần đọc bằng AI mỗi ngày, thêm 2 lần thử lại nếu gặp lỗi.",
+     "en": "1 AI reading a day, plus 2 retries if a reading fails."
+    },
+    {
+     "k": "plan.free.chat.name",
+     "role": "label",
+     "vi": "Trò chuyện với Người dẫn",
+     "en": "Chat with a Guide"
+    },
+    {
+     "k": "plan.free.chat.desc",
+     "role": "body",
+     "vi": "Tối đa 5 tin nhắn mỗi ngày.",
+     "en": "Up to 5 messages a day."
+    },
+    {
+     "k": "plan.limits.note",
+     "role": "body",
+     "vi": "Mỗi ngày tính theo giờ Việt Nam. Hạn mức tính theo từng tài khoản và có thể thay đổi.",
+     "en": "Each day is counted on Vietnam time. Limits are counted per account and may change."
+    },
+    {
+     "k": "plan.premium.heading",
+     "role": "label",
+     "vi": "Dự kiến trong Premium",
+     "en": "Planned for Premium"
+    },
+    {
+     "k": "plan.premium.combined.name",
+     "role": "label",
+     "vi": "Đọc kết hợp con số",
+     "en": "Reading with your numbers"
+    },
+    {
+     "k": "plan.premium.combined.desc",
+     "role": "body",
+     "vi": "Người dẫn đọc lá bài cùng ngày sinh và các con số của bạn trong một lần đọc.",
+     "en": "The Guide reads your card together with your birth date and your numbers in one reading."
+    },
+    {
+     "k": "plan.label.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "plan.premium.memory.name",
+     "role": "label",
+     "vi": "Bộ nhớ qua các phiên",
+     "en": "Memory across sessions"
+    },
+    {
+     "k": "plan.premium.memory.desc",
+     "role": "body",
+     "vi": "Người dẫn nhớ điều bạn đã kể nhờ Sổ ghi nhớ, để bạn không phải kể lại từ đầu.",
+     "en": "Guides remember what you told them through the Memory notebook, so you do not have to start over."
+    },
+    {
+     "k": "plan.label.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "plan.premium.deep.name",
+     "role": "label",
+     "vi": "Đọc sâu",
+     "en": "Deep reading"
+    },
+    {
+     "k": "plan.premium.deep.desc",
+     "role": "body",
+     "vi": "Lời giải nghĩa dài và nhiều tầng hơn cho một lá bài hay một câu hỏi.",
+     "en": "A longer, more layered explanation for a card or a question."
+    },
+    {
+     "k": "plan.label.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "plan.notsale.title",
+     "role": "title",
+     "vi": "Premium chưa mở bán",
+     "en": "Premium is not on sale yet"
+    },
+    {
+     "k": "plan.notsale.body",
+     "role": "body",
+     "vi": "Premium chưa có giá. Bạn không phải trả khoản nào.",
+     "en": "Premium has no price yet. You do not have to pay anything."
+    }
+   ],
+   "variants": [
+    {
+     "k": "plan.label.soon",
+     "label": "B",
+     "vi": "Dùng được",
+     "en": "Available",
+     "note": "Use when `premiumFeatures` is true, and only for the item that really runs; the other items keep «Sắp ra mắt»."
+    },
+    {
+     "k": "plan.premium.heading",
+     "label": "B",
+     "vi": "Premium gồm",
+     "en": "Premium includes",
+     "note": "Use when `premiumFeatures` is true: the heading no longer says 'planned'. Flip the label and heading per item only for items that really run."
+    }
+   ],
+   "openQuestions": [
+    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào Hộp thư khi Premium mở bán (hoặc bỏ câu này).",
+    "Ba mục Premium sẽ bật «Dùng được» từng mục khi xong, hay cùng lúc? (cờ premiumFeatures là một cờ chung hay ba cờ).",
+    "Owner xác nhận muốn nói rõ «hạn mức hằng ngày giống gói Free» trong thử nghiệm kín (đúng theo account-tier-policy.json: hạn mức Tarot AI và trò chuyện không phụ thuộc gói)."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Pla-P2-27",
+   "frame": "P2 · Tối · Dùng thử 24 giờ",
+   "story": "Dùng thử Premium khi tài khoản mới",
+   "dependsOn": [
+    "premiumTrial",
+    "premiumNotOnSale"
+   ],
+   "placeholders": {
+    "{hours}": "number, from account-tier-policy.json trialHours (24 today)",
+    "{startTime}": "date and time in the phone's locale and time zone (vi: 21:30 14/12; en: 9:30 pm, 14 Dec); never hard-coded",
+    "{endTime}": "date and time in the phone's locale and time zone (vi: 21:30 15/12; en: 9:30 pm, 15 Dec); never hard-coded"
+   },
+   "strings": [
+    {
+     "k": "plan.header",
+     "role": "title",
+     "vi": "Gói của bạn",
+     "en": "Your plan"
+    },
+    {
+     "k": "trial.title",
+     "role": "title",
+     "vi": "Dùng thử Premium {hours} giờ",
+     "en": "{hours}-hour Premium trial"
+    },
+    {
+     "k": "trial.start",
+     "role": "label",
+     "vi": "Bắt đầu",
+     "en": "Starts"
+    },
+    {
+     "k": "trial.starttime",
+     "role": "status",
+     "vi": "{startTime}",
+     "en": "{startTime}"
+    },
+    {
+     "k": "trial.end",
+     "role": "label",
+     "vi": "Kết thúc",
+     "en": "Ends"
+    },
+    {
+     "k": "trial.endtime",
+     "role": "status",
+     "vi": "{endTime}",
+     "en": "{endTime}"
+    },
+    {
+     "k": "trial.nocharge",
+     "role": "body",
+     "vi": "Nilaza không tự thu tiền. Hết {hours} giờ, bạn sẽ tự động trở về gói Free, không cần làm gì.",
+     "en": "Nilaza does not charge you automatically. When the {hours} hours are up, you return to the Free plan automatically, with nothing to do."
+    },
+    {
+     "k": "plan.free.heading",
+     "role": "label",
+     "vi": "Gói Free gồm",
+     "en": "The Free plan includes"
+    },
+    {
+     "k": "plan.free.card.name",
+     "role": "label",
+     "vi": "Lá bài hôm nay",
+     "en": "Today’s card"
+    },
+    {
+     "k": "plan.free.card.desc",
+     "role": "body",
+     "vi": "Mỗi ngày một lá.",
+     "en": "One card a day."
+    },
+    {
+     "k": "plan.free.tarot.name",
+     "role": "label",
+     "vi": "Trải Tarot",
+     "en": "Tarot spread"
+    },
+    {
+     "k": "plan.free.tarot.desc",
+     "role": "body",
+     "vi": "1 lần đọc bằng AI mỗi ngày, thêm 2 lần thử lại nếu gặp lỗi.",
+     "en": "1 AI reading a day, plus 2 retries if a reading fails."
+    },
+    {
+     "k": "plan.free.chat.name",
+     "role": "label",
+     "vi": "Trò chuyện với Người dẫn",
+     "en": "Chat with a Guide"
+    },
+    {
+     "k": "plan.free.chat.desc",
+     "role": "body",
+     "vi": "Tối đa 5 tin nhắn mỗi ngày.",
+     "en": "Up to 5 messages a day."
+    },
+    {
+     "k": "plan.limits.note",
+     "role": "body",
+     "vi": "Mỗi ngày tính theo giờ Việt Nam. Hạn mức tính theo từng tài khoản và có thể thay đổi.",
+     "en": "Each day is counted on Vietnam time. Limits are counted per account and may change."
+    },
+    {
+     "k": "plan.premium.heading",
+     "role": "label",
+     "vi": "Dự kiến trong Premium",
+     "en": "Planned for Premium"
+    },
+    {
+     "k": "plan.premium.combined.name",
+     "role": "label",
+     "vi": "Đọc kết hợp con số",
+     "en": "Reading with your numbers"
+    },
+    {
+     "k": "plan.premium.combined.desc",
+     "role": "body",
+     "vi": "Người dẫn đọc lá bài cùng ngày sinh và các con số của bạn trong một lần đọc.",
+     "en": "The Guide reads your card together with your birth date and your numbers in one reading."
+    },
+    {
+     "k": "plan.label.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "plan.premium.memory.name",
+     "role": "label",
+     "vi": "Bộ nhớ qua các phiên",
+     "en": "Memory across sessions"
+    },
+    {
+     "k": "plan.premium.memory.desc",
+     "role": "body",
+     "vi": "Người dẫn nhớ điều bạn đã kể nhờ Sổ ghi nhớ, để bạn không phải kể lại từ đầu.",
+     "en": "Guides remember what you told them through the Memory notebook, so you do not have to start over."
+    },
+    {
+     "k": "plan.label.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "plan.premium.deep.name",
+     "role": "label",
+     "vi": "Đọc sâu",
+     "en": "Deep reading"
+    },
+    {
+     "k": "plan.premium.deep.desc",
+     "role": "body",
+     "vi": "Lời giải nghĩa dài và nhiều tầng hơn cho một lá bài hay một câu hỏi.",
+     "en": "A longer, more layered explanation for a card or a question."
+    },
+    {
+     "k": "plan.label.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "plan.notsale.title",
+     "role": "title",
+     "vi": "Premium chưa mở bán",
+     "en": "Premium is not on sale yet"
+    },
+    {
+     "k": "plan.notsale.body",
+     "role": "body",
+     "vi": "Premium chưa có giá. Bạn không phải trả khoản nào.",
+     "en": "Premium has no price yet. You do not have to pay anything."
+    }
+   ],
+   "variants": [
+    {
+     "k": "trial.reminder.line",
+     "label": "needs trialReminder",
+     "vi": "Nilaza sẽ nhắc bạn một lần trong Hộp thư trước khi kết thúc.",
+     "en": "Nilaza will remind you once in your Inbox before it ends.",
+     "note": "Add under the no-charge line only when `trialReminder` is true (the reminder sender exists and the Owner confirmed a single reminder)."
+    },
+    {
+     "k": "plan.label.soon",
+     "label": "B",
+     "vi": "Dùng được",
+     "en": "Available",
+     "note": "Use when `premiumFeatures` is true, per item."
+    },
+    {
+     "k": "plan.premium.heading",
+     "label": "B",
+     "vi": "Premium gồm",
+     "en": "Premium includes",
+     "note": "Use when `premiumFeatures` is true: the heading no longer says 'planned'. Flip the label and heading per item only for items that really run."
+    }
+   ],
+   "openQuestions": [
+    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào Hộp thư khi Premium mở bán (hoặc bỏ câu này).",
+    "Bản dùng thử có nên bật khi chưa có mục nào trong ba mục Premium chạy thật? (Premium hiện có mở số học và Chiêm tinh AI, nhưng chúng không nằm trong danh sách ba mục.)"
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Pla-P3-28",
+   "frame": "P3 · Tối · Nhắc một lần",
+   "story": "Nhắc dùng thử trong Hộp thư",
+   "dependsOn": [
+    "premiumTrial",
+    "trialReminder",
+    "premiumNotOnSale"
+   ],
+   "placeholders": {
+    "{endTime}": "date and time in the phone's locale and time zone (vi: 21:30 15/12; en: 9:30 pm, 15 Dec); never hard-coded"
+   },
+   "strings": [
+    {
+     "k": "inbox.header",
+     "role": "title",
+     "vi": "Hộp thư",
+     "en": "Inbox"
+    },
+    {
+     "k": "plan.chip.reminder",
+     "role": "chip",
+     "vi": "Nhắc nhẹ",
+     "en": "Gentle reminder"
+    },
+    {
+     "k": "trial.msg.title",
+     "role": "title",
+     "vi": "Bản dùng thử Premium sắp kết thúc",
+     "en": "Your Premium trial is about to end"
+    },
+    {
+     "k": "trial.msg.body",
+     "role": "body",
+     "vi": "Bản dùng thử Premium của bạn sẽ kết thúc lúc {endTime}. Đây là lần nhắc duy nhất.",
+     "en": "Your Premium trial will end at {endTime}. This is the only reminder."
+    },
+    {
+     "k": "trial.msg.nocancel",
+     "role": "body",
+     "vi": "Nilaza không tự thu tiền, nên bạn không cần hủy gì cả.",
+     "en": "Nilaza does not charge you automatically, so there is nothing to cancel."
+    },
+    {
+     "k": "trial.msg.after",
+     "role": "body",
+     "vi": "Sau đó bạn dùng gói Free: lá bài hôm nay, trải Tarot và trò chuyện với Người dẫn vẫn như trước.",
+     "en": "After that you are on the Free plan: today’s card, the Tarot spread and chat with a Guide work as before."
+    },
+    {
+     "k": "plan.btn.ok",
+     "role": "button",
+     "vi": "Đã hiểu",
+     "en": "Got it"
+    },
+    {
+     "k": "plan.btn.viewplan",
+     "role": "button",
+     "vi": "Xem gói của bạn",
+     "en": "View your plan"
+    }
+   ],
+   "variants": [
+    {
+     "k": "push.generic",
+     "label": "needs pushNotices",
+     "vi": "Bạn có một thông báo mới trong Hộp thư.",
+     "en": "You have a new notice in your Inbox.",
+     "note": "Generic push text only: no chat text, no names, no topics."
+    }
+   ],
+   "openQuestions": [
+    "Sau khi dùng thử hết, Sổ ghi nhớ và Nhật ký (kể cả các lần đọc Premium đã lưu theo quyết định 7) thế nào: giữ, ẩn, hết hạn? Chưa quyết nên khung không nói."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Pla-P4-29",
+   "frame": "P4 · Tối · Sau dùng thử",
+   "story": "Sau khi dùng thử kết thúc",
+   "dependsOn": [
+    "premiumTrial",
+    "premiumNotOnSale"
+   ],
+   "placeholders": {
+    "{endTime}": "date and time in the phone's locale and time zone (vi: 21:30 15/12; en: 9:30 pm, 15 Dec); never hard-coded"
+   },
+   "strings": [
+    {
+     "k": "plan.header",
+     "role": "title",
+     "vi": "Gói của bạn",
+     "en": "Your plan"
+    },
+    {
+     "k": "plan.status.free",
+     "role": "status",
+     "vi": "Bạn đang dùng gói Free",
+     "en": "You are on the Free plan"
+    },
+    {
+     "k": "trial.ended.body",
+     "role": "body",
+     "vi": "Bản dùng thử Premium đã kết thúc lúc {endTime}. Mọi thứ trong gói Free vẫn dùng như trước.",
+     "en": "Your Premium trial ended at {endTime}. Everything in the Free plan works as before."
+    },
+    {
+     "k": "plan.free.heading",
+     "role": "label",
+     "vi": "Gói Free gồm",
+     "en": "The Free plan includes"
+    },
+    {
+     "k": "plan.free.card.name",
+     "role": "label",
+     "vi": "Lá bài hôm nay",
+     "en": "Today’s card"
+    },
+    {
+     "k": "plan.free.card.desc",
+     "role": "body",
+     "vi": "Mỗi ngày một lá.",
+     "en": "One card a day."
+    },
+    {
+     "k": "plan.free.tarot.name",
+     "role": "label",
+     "vi": "Trải Tarot",
+     "en": "Tarot spread"
+    },
+    {
+     "k": "plan.free.tarot.desc",
+     "role": "body",
+     "vi": "1 lần đọc bằng AI mỗi ngày, thêm 2 lần thử lại nếu gặp lỗi.",
+     "en": "1 AI reading a day, plus 2 retries if a reading fails."
+    },
+    {
+     "k": "plan.free.chat.name",
+     "role": "label",
+     "vi": "Trò chuyện với Người dẫn",
+     "en": "Chat with a Guide"
+    },
+    {
+     "k": "plan.free.chat.desc",
+     "role": "body",
+     "vi": "Tối đa 5 tin nhắn mỗi ngày.",
+     "en": "Up to 5 messages a day."
+    },
+    {
+     "k": "plan.limits.note",
+     "role": "body",
+     "vi": "Mỗi ngày tính theo giờ Việt Nam. Hạn mức tính theo từng tài khoản và có thể thay đổi.",
+     "en": "Each day is counted on Vietnam time. Limits are counted per account and may change."
+    },
+    {
+     "k": "plan.premium.heading",
+     "role": "label",
+     "vi": "Dự kiến trong Premium",
+     "en": "Planned for Premium"
+    },
+    {
+     "k": "plan.premium.combined.name",
+     "role": "label",
+     "vi": "Đọc kết hợp con số",
+     "en": "Reading with your numbers"
+    },
+    {
+     "k": "plan.premium.combined.desc",
+     "role": "body",
+     "vi": "Người dẫn đọc lá bài cùng ngày sinh và các con số của bạn trong một lần đọc.",
+     "en": "The Guide reads your card together with your birth date and your numbers in one reading."
+    },
+    {
+     "k": "plan.label.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "plan.premium.memory.name",
+     "role": "label",
+     "vi": "Bộ nhớ qua các phiên",
+     "en": "Memory across sessions"
+    },
+    {
+     "k": "plan.premium.memory.desc",
+     "role": "body",
+     "vi": "Người dẫn nhớ điều bạn đã kể nhờ Sổ ghi nhớ, để bạn không phải kể lại từ đầu.",
+     "en": "Guides remember what you told them through the Memory notebook, so you do not have to start over."
+    },
+    {
+     "k": "plan.label.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "plan.premium.deep.name",
+     "role": "label",
+     "vi": "Đọc sâu",
+     "en": "Deep reading"
+    },
+    {
+     "k": "plan.premium.deep.desc",
+     "role": "body",
+     "vi": "Lời giải nghĩa dài và nhiều tầng hơn cho một lá bài hay một câu hỏi.",
+     "en": "A longer, more layered explanation for a card or a question."
+    },
+    {
+     "k": "plan.label.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "plan.notsale.title",
+     "role": "title",
+     "vi": "Premium chưa mở bán",
+     "en": "Premium is not on sale yet"
+    },
+    {
+     "k": "plan.notsale.body",
+     "role": "body",
+     "vi": "Premium chưa có giá. Bạn không phải trả khoản nào.",
+     "en": "Premium has no price yet. You do not have to pay anything."
+    }
+   ],
+   "variants": [
+    {
+     "k": "plan.label.soon",
+     "label": "B",
+     "vi": "Có trong Premium",
+     "en": "Included in Premium",
+     "note": "Use only when `premiumOnSale` is true; that case is out of scope for the closed test and first release."
+    }
+   ],
+   "openQuestions": [
+    "Sau dùng thử, các dòng trong Sổ ghi nhớ và các bài đọc đã lưu trong Nhật ký thế nào? Cần Owner quyết rồi mới viết một câu về chúng.",
+    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào Hộp thư khi Premium mở bán (hoặc bỏ câu này)."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Pla-P5-30",
+   "frame": "P5 · Tối · Free, chưa bán",
+   "story": "Gói Free khi Premium chưa mở bán (bản ra mắt đầu)",
+   "dependsOn": [
+    "tierModeFree",
+    "premiumNotOnSale"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "plan.header",
+     "role": "title",
+     "vi": "Gói của bạn",
+     "en": "Your plan"
+    },
+    {
+     "k": "plan.status.free",
+     "role": "status",
+     "vi": "Bạn đang dùng gói Free",
+     "en": "You are on the Free plan"
+    },
+    {
+     "k": "plan.free.heading",
+     "role": "label",
+     "vi": "Gói Free gồm",
+     "en": "The Free plan includes"
+    },
+    {
+     "k": "plan.free.card.name",
+     "role": "label",
+     "vi": "Lá bài hôm nay",
+     "en": "Today’s card"
+    },
+    {
+     "k": "plan.free.card.desc",
+     "role": "body",
+     "vi": "Mỗi ngày một lá.",
+     "en": "One card a day."
+    },
+    {
+     "k": "plan.free.tarot.name",
+     "role": "label",
+     "vi": "Trải Tarot",
+     "en": "Tarot spread"
+    },
+    {
+     "k": "plan.free.tarot.desc",
+     "role": "body",
+     "vi": "1 lần đọc bằng AI mỗi ngày, thêm 2 lần thử lại nếu gặp lỗi.",
+     "en": "1 AI reading a day, plus 2 retries if a reading fails."
+    },
+    {
+     "k": "plan.free.chat.name",
+     "role": "label",
+     "vi": "Trò chuyện với Người dẫn",
+     "en": "Chat with a Guide"
+    },
+    {
+     "k": "plan.free.chat.desc",
+     "role": "body",
+     "vi": "Tối đa 5 tin nhắn mỗi ngày.",
+     "en": "Up to 5 messages a day."
+    },
+    {
+     "k": "plan.limits.note",
+     "role": "body",
+     "vi": "Mỗi ngày tính theo giờ Việt Nam. Hạn mức tính theo từng tài khoản và có thể thay đổi.",
+     "en": "Each day is counted on Vietnam time. Limits are counted per account and may change."
+    },
+    {
+     "k": "plan.premium.heading",
+     "role": "label",
+     "vi": "Dự kiến trong Premium",
+     "en": "Planned for Premium"
+    },
+    {
+     "k": "plan.premium.combined.name",
+     "role": "label",
+     "vi": "Đọc kết hợp con số",
+     "en": "Reading with your numbers"
+    },
+    {
+     "k": "plan.premium.combined.desc",
+     "role": "body",
+     "vi": "Người dẫn đọc lá bài cùng ngày sinh và các con số của bạn trong một lần đọc.",
+     "en": "The Guide reads your card together with your birth date and your numbers in one reading."
+    },
+    {
+     "k": "plan.label.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "plan.premium.memory.name",
+     "role": "label",
+     "vi": "Bộ nhớ qua các phiên",
+     "en": "Memory across sessions"
+    },
+    {
+     "k": "plan.premium.memory.desc",
+     "role": "body",
+     "vi": "Người dẫn nhớ điều bạn đã kể nhờ Sổ ghi nhớ, để bạn không phải kể lại từ đầu.",
+     "en": "Guides remember what you told them through the Memory notebook, so you do not have to start over."
+    },
+    {
+     "k": "plan.label.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "plan.premium.deep.name",
+     "role": "label",
+     "vi": "Đọc sâu",
+     "en": "Deep reading"
+    },
+    {
+     "k": "plan.premium.deep.desc",
+     "role": "body",
+     "vi": "Lời giải nghĩa dài và nhiều tầng hơn cho một lá bài hay một câu hỏi.",
+     "en": "A longer, more layered explanation for a card or a question."
+    },
+    {
+     "k": "plan.label.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "plan.notsale.title",
+     "role": "title",
+     "vi": "Premium chưa mở bán",
+     "en": "Premium is not on sale yet"
+    },
+    {
+     "k": "plan.notsale.body",
+     "role": "body",
+     "vi": "Premium chưa có giá. Bạn không phải trả khoản nào.",
+     "en": "Premium has no price yet. You do not have to pay anything."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Màn Free liệt kê ba mục Premium («Sắp ra mắt») dù Premium chưa mở bán, trong khi code hiện có quy tắc K4 (accountTierPolicy.ts: màn không quảng bá Premium khi premiumOnSale=false; AiDeepRead.tsx: không dùng «Sắp ra mắt» cho khóa Premium). Owner chốt 15/12 là có hiện «Sắp ra mắt»: xác nhận đây thay K4 cho riêng màn Gói.",
+    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào Hộp thư khi Premium mở bán (hoặc bỏ câu này).",
+    "Chat Free hiện mở mọi Người dẫn vì Premium chưa mở bán (persona-access.ts: not_on_sale); khung này đúng đến khi Premium mở bán, lúc đó câu «Trò chuyện với Người dẫn» cần phạm vi Người dẫn."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Pla-P6-31",
+   "frame": "P6 · Tối · Sự kiện",
+   "story": "Sự kiện mở một số Người dẫn Premium",
+   "dependsOn": [
+    "premiumEvent",
+    "premiumOnSale"
+   ],
+   "placeholders": {
+    "{endTime}": "date and time in the phone's locale and time zone (vi: 21:30 15/12; en: 9:30 pm, 15 Dec); never hard-coded",
+    "{guideList}": "names of the Guides the event opens, from get_current_access_event slugs, joined by commas (at least 1, at most 30)",
+    "{planName}": "the account's own plan name (Free or Premium) from the resolved tier"
+   },
+   "strings": [
+    {
+     "k": "plan.header",
+     "role": "title",
+     "vi": "Gói của bạn",
+     "en": "Your plan"
+    },
+    {
+     "k": "event.chip",
+     "role": "chip",
+     "vi": "Sự kiện",
+     "en": "Event"
+    },
+    {
+     "k": "event.title",
+     "role": "title",
+     "vi": "Sự kiện: một số Người dẫn Premium mở cho mọi tài khoản",
+     "en": "Event: some Premium Guides open to every account"
+    },
+    {
+     "k": "event.body",
+     "role": "body",
+     "vi": "Trong thời gian sự kiện, bạn trò chuyện được với các Người dẫn sau, không mất phí: {guideList}.",
+     "en": "During the event you can chat with these Guides at no cost: {guideList}."
+    },
+    {
+     "k": "event.end",
+     "role": "label",
+     "vi": "Kết thúc",
+     "en": "Ends"
+    },
+    {
+     "k": "event.endtime",
+     "role": "status",
+     "vi": "{endTime}",
+     "en": "{endTime}"
+    },
+    {
+     "k": "event.after",
+     "role": "body",
+     "vi": "Khi sự kiện kết thúc, tài khoản của bạn trở về gói đang dùng.",
+     "en": "When the event ends, your account goes back to the plan it was on."
+    },
+    {
+     "k": "event.ownplan",
+     "role": "body",
+     "vi": "Gói của bạn lúc này: {planName}.",
+     "en": "Your plan right now: {planName}."
+    }
+   ],
+   "variants": [
+    {
+     "k": "event.reminder.line",
+     "label": "needs eventReminder",
+     "vi": "Nilaza sẽ nhắc bạn một lần trong Hộp thư trước khi sự kiện kết thúc.",
+     "en": "Nilaza will remind you once in your Inbox before the event ends.",
+     "note": "Add only when `eventReminder` is true (sender exists, timing decided by the Owner)."
+    }
+   ],
+   "openQuestions": [
+    "Sự kiện chỉ có tác dụng khi Premium đã mở bán (persona-access.ts khóa Người dẫn khi premiumOnSale); Owner xác nhận không phát hành khung này ở bản ra mắt đầu.",
+    "Nhắc trước sự kiện bao lâu và có nhắc không: chưa quyết."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Pla-P6-32",
+   "frame": "P6 · Tối · Nhắc sự kiện",
+   "story": "Nhắc trước khi sự kiện kết thúc",
+   "dependsOn": [
+    "premiumEvent",
+    "eventReminder",
+    "premiumOnSale"
+   ],
+   "placeholders": {
+    "{eventName}": "event name from get_current_access_event (Admin text)",
+    "{endTime}": "date and time in the phone's locale and time zone (vi: 21:30 15/12; en: 9:30 pm, 15 Dec); never hard-coded"
+   },
+   "strings": [
+    {
+     "k": "inbox.header",
+     "role": "title",
+     "vi": "Hộp thư",
+     "en": "Inbox"
+    },
+    {
+     "k": "plan.chip.reminder",
+     "role": "chip",
+     "vi": "Nhắc nhẹ",
+     "en": "Gentle reminder"
+    },
+    {
+     "k": "event.msg.title",
+     "role": "title",
+     "vi": "Sự kiện sắp kết thúc",
+     "en": "The event is about to end"
+    },
+    {
+     "k": "event.msg.body",
+     "role": "body",
+     "vi": "Sự kiện mở một số Người dẫn Premium sẽ kết thúc lúc {endTime}. Đây là lần nhắc duy nhất.",
+     "en": "The event that opens some Premium Guides will end at {endTime}. This is the only reminder."
+    },
+    {
+     "k": "event.msg.after",
+     "role": "body",
+     "vi": "Sau đó tài khoản của bạn trở về gói đang dùng.",
+     "en": "After that your account goes back to the plan it was on."
+    },
+    {
+     "k": "plan.btn.ok",
+     "role": "button",
+     "vi": "Đã hiểu",
+     "en": "Got it"
+    }
+   ],
+   "variants": [
+    {
+     "k": "push.generic",
+     "label": "needs pushNotices",
+     "vi": "Bạn có một thông báo mới trong Hộp thư.",
+     "en": "You have a new notice in your Inbox.",
+     "note": "Generic push text only."
+    }
+   ],
+   "openQuestions": [
+    "Thời điểm nhắc (trước bao lâu) và việc có nhắc hay không: Owner chưa quyết."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Pla-P7-33",
+   "frame": "P7 · Tối · Khách",
+   "story": "Chế độ khách",
+   "dependsOn": [
+    "guestPreview"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "plan.header",
+     "role": "title",
+     "vi": "Gói của bạn",
+     "en": "Your plan"
+    },
+    {
+     "k": "guest.status",
+     "role": "title",
+     "vi": "Bạn đang dùng Nilaza khi chưa có tài khoản",
+     "en": "You are using Nilaza without an account"
+    },
+    {
+     "k": "guest.body",
+     "role": "body",
+     "vi": "Gói của bạn gắn với tài khoản. Bạn có thể tạo tài khoản khi nào muốn.",
+     "en": "Your plan belongs to an account. You can create an account whenever you want."
+    },
+    {
+     "k": "guest.heading",
+     "role": "label",
+     "vi": "Khi chưa có tài khoản, bạn xem được",
+     "en": "Without an account you can see"
+    },
+    {
+     "k": "guest.cards",
+     "role": "label",
+     "vi": "Thư viện 78 lá bài",
+     "en": "The library of 78 cards"
+    },
+    {
+     "k": "guest.signs",
+     "role": "label",
+     "vi": "Giới thiệu 12 cung",
+     "en": "Introductions to the 12 signs"
+    },
+    {
+     "k": "guest.draw",
+     "role": "label",
+     "vi": "Rút một lá: xem hình, tên và chiều bài",
+     "en": "Draw a card: see the picture, name and orientation"
+    },
+    {
+     "k": "guest.footer",
+     "role": "body",
+     "vi": "Tạo tài khoản để nhận bài đọc cho câu hỏi của bạn, trò chuyện với Người dẫn và lưu Nhật ký.",
+     "en": "Create an account to get a reading for your question, chat with a Guide and keep a Journal."
+    },
+    {
+     "k": "plan.btn.create",
+     "role": "button",
+     "vi": "Tạo tài khoản",
+     "en": "Create account"
+    },
+    {
+     "k": "plan.btn.signin",
+     "role": "button",
+     "vi": "Đăng nhập",
+     "en": "Sign in"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S24-59",
+   "frame": "S24 · C3",
+   "story": "Dùng thử: trước khi nhắc",
+   "dependsOn": [
+    "premiumTrial",
+    "trialReminder"
+   ],
+   "placeholders": {
+    "{hours}": "number, from account-tier-policy.json trialHours (24 today)",
+    "{endTime}": "date and time in the phone's locale and time zone (vi: 21:30 15/12; en: 9:30 pm, 15 Dec); never hard-coded"
+   },
+   "strings": [
+    {
+     "k": "plan.header",
+     "role": "title",
+     "vi": "Gói của bạn",
+     "en": "Your plan"
+    },
+    {
+     "k": "trial.title",
+     "role": "title",
+     "vi": "Dùng thử Premium {hours} giờ",
+     "en": "{hours}-hour Premium trial"
+    },
+    {
+     "k": "trial.end",
+     "role": "label",
+     "vi": "Kết thúc",
+     "en": "Ends"
+    },
+    {
+     "k": "trial.endtime",
+     "role": "status",
+     "vi": "{endTime}",
+     "en": "{endTime}"
+    },
+    {
+     "k": "trial.reminder.line",
+     "role": "body",
+     "vi": "Nilaza sẽ nhắc bạn một lần trong Hộp thư trước khi kết thúc.",
+     "en": "Nilaza will remind you once in your Inbox before it ends."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S25-60",
+   "frame": "S25 · C3",
+   "story": "Dùng thử: đã nhắc",
+   "dependsOn": [
+    "premiumTrial",
+    "trialReminder"
+   ],
+   "placeholders": {
+    "{hours}": "number, from account-tier-policy.json trialHours (24 today)",
+    "{endTime}": "date and time in the phone's locale and time zone (vi: 21:30 15/12; en: 9:30 pm, 15 Dec); never hard-coded",
+    "{remindedAt}": "date and time in the phone's locale and time zone; never hard-coded"
+   },
+   "strings": [
+    {
+     "k": "plan.header",
+     "role": "title",
+     "vi": "Gói của bạn",
+     "en": "Your plan"
+    },
+    {
+     "k": "trial.title",
+     "role": "title",
+     "vi": "Dùng thử Premium {hours} giờ",
+     "en": "{hours}-hour Premium trial"
+    },
+    {
+     "k": "trial.end",
+     "role": "label",
+     "vi": "Kết thúc",
+     "en": "Ends"
+    },
+    {
+     "k": "trial.endtime",
+     "role": "status",
+     "vi": "{endTime}",
+     "en": "{endTime}"
+    },
+    {
+     "k": "trial.reminded.line",
+     "role": "body",
+     "vi": "Nilaza đã nhắc bạn lúc {remindedAt}. Đây là lần nhắc duy nhất.",
+     "en": "Nilaza reminded you at {remindedAt}. This was the only reminder."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S26-61",
+   "frame": "S26 · C3",
+   "story": "Dùng thử đã kết thúc",
+   "dependsOn": [
+    "premiumTrial",
+    "premiumNotOnSale"
+   ],
+   "placeholders": {
+    "{endTime}": "date and time in the phone's locale and time zone (vi: 21:30 15/12; en: 9:30 pm, 15 Dec); never hard-coded"
+   },
+   "strings": [
+    {
+     "k": "plan.header",
+     "role": "title",
+     "vi": "Gói của bạn",
+     "en": "Your plan"
+    },
+    {
+     "k": "plan.status.free",
+     "role": "status",
+     "vi": "Bạn đang dùng gói Free",
+     "en": "You are on the Free plan"
+    },
+    {
+     "k": "trial.ended.body",
+     "role": "body",
+     "vi": "Bản dùng thử Premium đã kết thúc lúc {endTime}. Mọi thứ trong gói Free vẫn dùng như trước.",
+     "en": "Your Premium trial ended at {endTime}. Everything in the Free plan works as before."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Sổ ghi nhớ và Nhật ký sau khi dùng thử hết: xem câu hỏi ở Pla-P4-29."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S27-62",
+   "frame": "S27 · C3",
+   "story": "Sự kiện đang mở",
+   "dependsOn": [
+    "premiumEvent",
+    "premiumOnSale"
+   ],
+   "placeholders": {
+    "{endTime}": "date and time in the phone's locale and time zone (vi: 21:30 15/12; en: 9:30 pm, 15 Dec); never hard-coded",
+    "{guideList}": "names of the Guides the event opens, from get_current_access_event slugs, joined by commas (at least 1, at most 30)"
+   },
+   "strings": [
+    {
+     "k": "plan.header",
+     "role": "title",
+     "vi": "Gói của bạn",
+     "en": "Your plan"
+    },
+    {
+     "k": "event.chip",
+     "role": "chip",
+     "vi": "Sự kiện",
+     "en": "Event"
+    },
+    {
+     "k": "event.title",
+     "role": "title",
+     "vi": "Sự kiện: một số Người dẫn Premium mở cho mọi tài khoản",
+     "en": "Event: some Premium Guides open to every account"
+    },
+    {
+     "k": "event.body",
+     "role": "body",
+     "vi": "Trong thời gian sự kiện, bạn trò chuyện được với các Người dẫn sau, không mất phí: {guideList}.",
+     "en": "During the event you can chat with these Guides at no cost: {guideList}."
+    },
+    {
+     "k": "event.end",
+     "role": "label",
+     "vi": "Kết thúc",
+     "en": "Ends"
+    },
+    {
+     "k": "event.endtime",
+     "role": "status",
+     "vi": "{endTime}",
+     "en": "{endTime}"
+    },
+    {
+     "k": "event.after",
+     "role": "body",
+     "vi": "Khi sự kiện kết thúc, tài khoản của bạn trở về gói đang dùng.",
+     "en": "When the event ends, your account goes back to the plan it was on."
+    }
+   ],
+   "variants": [
+    {
+     "k": "event.reminder.line",
+     "label": "needs eventReminder",
+     "vi": "Nilaza sẽ nhắc bạn một lần trong Hộp thư trước khi sự kiện kết thúc.",
+     "en": "Nilaza will remind you once in your Inbox before the event ends.",
+     "note": "Add only when `eventReminder` is true."
+    }
+   ],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S28-63",
+   "frame": "S28 · C3",
+   "story": "Chưa bán",
+   "dependsOn": [
+    "premiumNotOnSale"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "plan.header",
+     "role": "title",
+     "vi": "Gói của bạn",
+     "en": "Your plan"
+    },
+    {
+     "k": "plan.notsale.title",
+     "role": "title",
+     "vi": "Premium chưa mở bán",
+     "en": "Premium is not on sale yet"
+    },
+    {
+     "k": "plan.notsale.body",
+     "role": "body",
+     "vi": "Premium chưa có giá. Bạn không phải trả khoản nào.",
+     "en": "Premium has no price yet. You do not have to pay anything."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào Hộp thư khi Premium mở bán (hoặc bỏ câu này)."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S29-64",
+   "frame": "S29 · C3",
+   "story": "Lỗi hoặc ngoại tuyến",
+   "dependsOn": [],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "plan.header",
+     "role": "title",
+     "vi": "Gói của bạn",
+     "en": "Your plan"
+    },
+    {
+     "k": "err.title",
+     "role": "title",
+     "vi": "Chưa xem được gói của bạn",
+     "en": "Your plan could not be loaded"
+    },
+    {
+     "k": "err.body",
+     "role": "body",
+     "vi": "Có thể bạn đang ngoại tuyến. Những phần không cần mạng vẫn dùng được. Hãy thử lại khi có mạng.",
+     "en": "You may be offline. The parts that do not need a connection still work. Please try again when you are back online."
+    },
+    {
+     "k": "plan.btn.retry",
+     "role": "button",
+     "vi": "Thử lại",
+     "en": "Try again"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Pri-V1-34",
+   "frame": "V1 · Tối · Có tài khoản",
+   "story": "Bản ra mắt đầu",
+   "dependsOn": [
+    "privacyPage",
+    "archive",
+    "pushNotices",
+    "guideFit"
+   ],
+   "placeholders": {
+    "{providerList}": "Danh sách nhà cung cấp AI lấy từ cấu hình đang chạy, cách nhau bằng dấu phẩy; giá trị Owner nêu 15/12/2026: Anthropic, OpenAI, Google, DeepSeek. Tên riêng, giống nhau ở vi và en.",
+    "{supportEmail}": "Địa chỉ email hỗ trợ công khai lấy từ cấu hình; không ghi cứng trong chuỗi."
+   },
+   "strings": [
+    {
+     "k": "c4.title",
+     "role": "title",
+     "vi": "Ai đọc được chuyện bạn kể",
+     "en": "Who can read what you tell Nilaza"
+    },
+    {
+     "k": "c4.kicker",
+     "role": "label",
+     "vi": "Riêng tư",
+     "en": "Privacy"
+    },
+    {
+     "k": "c4.heading",
+     "role": "title",
+     "vi": "Ai đọc được chuyện bạn kể?",
+     "en": "Who can read what you tell Nilaza?"
+    },
+    {
+     "k": "c4.v1.summary",
+     "role": "body",
+     "vi": "Trong ứng dụng, chỉ tài khoản của bạn xem được chuyện bạn kể. AI đọc tin nhắn của bạn để trả lời, và có vài điều Nilaza chưa xác nhận. Trang này nói rõ từng điều.",
+     "en": "In the app, only your account can see what you tell Nilaza. The AI reads your messages to reply to you, and there are a few things Nilaza has not confirmed yet. This page says which, one by one."
+    },
+    {
+     "k": "c4.v1.seen.title",
+     "role": "label",
+     "vi": "Ai xem được trong ứng dụng?",
+     "en": "Who can see it in the app?"
+    },
+    {
+     "k": "c4.v1.seen.body",
+     "role": "body",
+     "vi": "Chỉ bạn, khi bạn đăng nhập. Người dùng khác không thấy gì của bạn.",
+     "en": "Only you, when you are signed in. Other people using the app cannot see anything of yours."
+    },
+    {
+     "k": "c4.team.title",
+     "role": "label",
+     "vi": "Đội Nilaza có đọc không?",
+     "en": "Does the Nilaza team read it?"
+    },
+    {
+     "k": "c4.tag.pending",
+     "role": "chip",
+     "vi": "Chờ xác nhận",
+     "en": "Awaiting confirmation"
+    },
+    {
+     "k": "c4.team.body",
+     "role": "body",
+     "vi": "Nilaza chưa xác nhận điều này: có ai trong đội mở được nội dung của bạn hay không, khi nào, và mỗi lần mở được ghi lại ra sao. Nếu có điều bạn muốn giữ riêng, hãy cân nhắc trước khi gửi.",
+     "en": "Nilaza has not confirmed this yet: whether anyone on the team can open your content, when, and how each time is recorded. If there is something you want to keep private, please think before you send it."
+    },
+    {
+     "k": "c4.ai.title",
+     "role": "label",
+     "vi": "AI có đọc không?",
+     "en": "Does the AI read it?"
+    },
+    {
+     "k": "c4.ai.body",
+     "role": "body",
+     "vi": "Có, để trả lời bạn. Khi bạn nhắn cho Oracle hoặc một Người dẫn, tin nhắn đi qua máy chủ Nilaza tới một nhà cung cấp AI, thường qua OpenRouter (một dịch vụ trung gian), rồi tới mô hình viết câu trả lời. Nilaza dùng nhiều nhà cung cấp, hiện gồm {providerList}; khi một bên gặp lỗi, Nilaza có thể chuyển sang bên khác. Danh sách này có thể thay đổi.",
+     "en": "Yes, to reply to you. When you message the Oracle or a Guide, the message goes through the Nilaza server to an AI provider, usually via OpenRouter (an intermediary service), and then to the model that writes the reply. Nilaza uses several providers, currently including {providerList}; if one has a problem, Nilaza may switch to another. This list may change."
+    },
+    {
+     "k": "c4.sent.title",
+     "role": "label",
+     "vi": "Nilaza gửi gì cho AI?",
+     "en": "What does Nilaza send to the AI?"
+    },
+    {
+     "k": "c4.sent.lead",
+     "role": "body",
+     "vi": "Mỗi lần bạn nhắn cho Oracle hoặc một Người dẫn, Nilaza gửi:",
+     "en": "Each time you message the Oracle or a Guide, Nilaza sends:"
+    },
+    {
+     "k": "c4.sent.item.messages",
+     "role": "body",
+     "vi": "tin nhắn của bạn và vài lượt gần nhất của cuộc trò chuyện đó, để Người dẫn theo được mạch chuyện;",
+     "en": "your message and the last few turns of that conversation, so the Guide can follow the thread;"
+    },
+    {
+     "k": "c4.sent.item.profile",
+     "role": "body",
+     "vi": "tên gọi, mục tiêu và giọng trò chuyện bạn đã chọn trong hồ sơ;",
+     "en": "the name, goals and conversation tone you chose in your profile;"
+    },
+    {
+     "k": "c4.sent.item.time",
+     "role": "body",
+     "vi": "ngày giờ hiện tại theo giờ Việt Nam;",
+     "en": "the current date and time in Vietnam;"
+    },
+    {
+     "k": "c4.sent.item.handoff",
+     "role": "body",
+     "vi": "nếu bạn bấm hỏi tiếp từ một bài Tarot hoặc Chiêm tinh: câu hỏi lúc đó, các lá bài hoặc vị trí chính và phần tóm tắt bài đọc.",
+     "en": "if you tap to ask more from a Tarot or Astrology reading: the question you asked then, the cards or main placements, and the reading summary."
+    },
+    {
+     "k": "c4.sent.notSent",
+     "role": "body",
+     "vi": "Nilaza không gửi ngày sinh, giờ sinh và nơi sinh của bạn trong trò chuyện, và không gửi nội dung Nhật ký cho AI.",
+     "en": "Nilaza does not send your birth date, time or place in chat, and does not send your Journal text to the AI."
+    },
+    {
+     "k": "c4.sent.other",
+     "role": "body",
+     "vi": "Thông điệp hôm nay dùng thêm nhãn tâm trạng của mục Nhật ký mới nhất trong 24 giờ, chỉ nhãn, không có tiêu đề hay chữ bạn viết. Bài đọc Tarot bằng AI gửi câu hỏi của bạn và các lá bài rút được. Bài đọc Chiêm tinh và Bản đồ số bằng AI gửi các vị trí hoặc con số đã tính sẵn, không gửi ngày, giờ hay nơi sinh nguyên văn.",
+     "en": "Today’s insight also uses the mood label of your newest Journal entry from the last 24 hours: the label only, never the title or what you wrote. A Tarot reading with AI sends your question and the cards you drew. AI Astrology and Numerology readings send positions or numbers already calculated, not your birth date, time or place as written."
+    },
+    {
+     "k": "c4.suggest.body",
+     "role": "body",
+     "vi": "Nếu «Gợi ý người dẫn và hội đồng» đang bật (mặc định là bật), Nilaza dùng AI đọc vài tin nhắn gần nhất của bạn để chọn gợi ý. Bạn tắt được ở Tôi → Gợi ý người dẫn và hội đồng.",
+     "en": "If “Guide and Council suggestions” is on (it is on by default), Nilaza uses AI to read your last few messages to choose suggestions. You can turn it off in Me → Guide and Council suggestions."
+    },
+    {
+     "k": "c4.carry.body",
+     "role": "body",
+     "vi": "Khi bạn mở cuộc trò chuyện mới từ một gợi ý và để ô «Mang theo tin nhắn vừa rồi và bản tóm tắt cuộc trò chuyện trước» được chọn, Nilaza dùng AI đọc các lượt gần nhất của cuộc trước (tối đa 8 lượt) để viết một bản tóm tắt ngắn. Nếu chưa kịp, Nilaza gửi tối đa 3 tin gần nhất.",
+     "en": "When you open a new conversation from a suggestion and leave “Bring your last message and a summary of the previous conversation” ticked, Nilaza uses AI to read the latest turns of the earlier conversation (up to 8 turns) and write a short summary. If it is not ready in time, Nilaza sends at most the last 3 messages."
+    },
+    {
+     "k": "c4.retain.title",
+     "role": "label",
+     "vi": "Nhà cung cấp AI có giữ tin nhắn của bạn không?",
+     "en": "Do the AI providers keep your messages?"
+    },
+    {
+     "k": "c4.tag.pending",
+     "role": "chip",
+     "vi": "Chờ xác nhận",
+     "en": "Awaiting confirmation"
+    },
+    {
+     "k": "c4.retain.body",
+     "role": "body",
+     "vi": "Khi gửi qua OpenRouter, Nilaza yêu cầu chỉ chọn nơi chạy mô hình có chính sách không lưu và không thu thập dữ liệu. Thực tế mỗi nhà cung cấp giữ gì và trong bao lâu còn do điều khoản của họ, và Nilaza chưa xác nhận được điều này.",
+     "en": "When sending through OpenRouter, Nilaza asks to use only providers whose policy is not to store or collect data. What each provider actually keeps, and for how long, depends on its own terms, and Nilaza has not confirmed this yet."
+    },
+    {
+     "k": "c4.training.title",
+     "role": "label",
+     "vi": "Nhà cung cấp AI có dùng tin nhắn để huấn luyện không?",
+     "en": "Do the AI providers use your messages for training?"
+    },
+    {
+     "k": "c4.tag.pending",
+     "role": "chip",
+     "vi": "Chờ xác nhận",
+     "en": "Awaiting confirmation"
+    },
+    {
+     "k": "c4.notebook.title",
+     "role": "label",
+     "vi": "Sổ ghi nhớ có được gửi cho AI không?",
+     "en": "Is the Memory notebook sent to the AI?"
+    },
+    {
+     "k": "c4.tag.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "c4.notebook.body",
+     "role": "body",
+     "vi": "Sổ ghi nhớ chưa mở. Khi mở, các dòng trong Sổ sẽ được đưa cho AI để Người dẫn nhớ bạn. Nilaza sẽ ghi rõ trước khi mở.",
+     "en": "The Memory notebook is not open yet. When it opens, its lines will be given to the AI so the Guide can remember you. Nilaza will say so clearly before it opens."
+    },
+    {
+     "k": "c4.council.title",
+     "role": "label",
+     "vi": "Hội đồng có gửi cho AI không?",
+     "en": "Does the Council send it to the AI?"
+    },
+    {
+     "k": "c4.council.body",
+     "role": "body",
+     "vi": "Có. Câu hỏi của bạn và các lượt gần nhất của cuộc Hội đồng được gửi cho AI để các Người dẫn trong Hội đồng cùng trả lời, kèm tên gọi, mục tiêu và giọng trò chuyện của bạn. Cách xử lý như phần trên.",
+     "en": "Yes. Your question and the latest turns of the Council session are sent to the AI so the Guides in the Council can answer together, along with your name, goals and conversation tone. It is handled as described above."
+    },
+    {
+     "k": "c4.where.title",
+     "role": "label",
+     "vi": "Dữ liệu của bạn nằm ở đâu",
+     "en": "Where your data is kept"
+    },
+    {
+     "k": "c4.where.profile.label",
+     "role": "label",
+     "vi": "Hồ sơ của bạn",
+     "en": "Your profile"
+    },
+    {
+     "k": "c4.where.profile.body",
+     "role": "body",
+     "vi": "Tên gọi, mục tiêu và thông tin ngày, giờ, nơi sinh bạn nhập được lưu trên điện thoại và đồng bộ lên máy chủ khi bạn đăng nhập.",
+     "en": "The name, goals and birth date, time and place you enter are saved on your phone and synced to the server when you are signed in."
+    },
+    {
+     "k": "c4.chip.both",
+     "role": "chip",
+     "vi": "Máy này và máy chủ",
+     "en": "This device and the server"
+    },
+    {
+     "k": "c4.where.journal.label",
+     "role": "label",
+     "vi": "Nhật ký",
+     "en": "Journal"
+    },
+    {
+     "k": "c4.where.journal.body",
+     "role": "body",
+     "vi": "Lưu trên máy này. Khi bạn đăng nhập và có mạng, Nhật ký cũng được đồng bộ lên máy chủ.",
+     "en": "Saved on this device. When you are signed in and online, the Journal is also synced to the server."
+    },
+    {
+     "k": "c4.chip.both",
+     "role": "chip",
+     "vi": "Máy này và máy chủ",
+     "en": "This device and the server"
+    },
+    {
+     "k": "c4.where.oracle.label",
+     "role": "label",
+     "vi": "Trò chuyện với Oracle",
+     "en": "Talking with the Oracle"
+    },
+    {
+     "k": "c4.where.oracle.body",
+     "role": "body",
+     "vi": "Chỉ lưu trên máy này; tin nhắn vẫn được gửi cho AI để trả lời.",
+     "en": "Saved on this device only; your messages are still sent to the AI so it can reply."
+    },
+    {
+     "k": "c4.chip.device",
+     "role": "chip",
+     "vi": "Máy này",
+     "en": "This device"
+    },
+    {
+     "k": "c4.where.chat.label",
+     "role": "label",
+     "vi": "Trò chuyện với Người dẫn và Hội đồng",
+     "en": "Talking with a Guide and the Council"
+    },
+    {
+     "k": "c4.where.chat.body",
+     "role": "body",
+     "vi": "Lưu trên máy chủ ở dạng văn bản thường, không được mã hóa riêng cho từng người dùng. Điện thoại cũng giữ một bản.",
+     "en": "Saved on the server as plain text, not separately encrypted for each user. Your phone keeps a copy too."
+    },
+    {
+     "k": "c4.chip.both",
+     "role": "chip",
+     "vi": "Máy này và máy chủ",
+     "en": "This device and the server"
+    },
+    {
+     "k": "c4.where.ai.label",
+     "role": "label",
+     "vi": "Bài đọc Tarot và Chiêm tinh bằng AI",
+     "en": "Tarot and Astrology AI readings"
+    },
+    {
+     "k": "c4.where.ai.body",
+     "role": "body",
+     "vi": "Lưu trên máy chủ. Với Tarot, gồm câu hỏi bạn nhập, các lá bài và lời giải; với Chiêm tinh là bài đọc đã tạo.",
+     "en": "Stored on the server. For Tarot this includes the question you typed, the cards and the interpretation; for Astrology, the reading that was created."
+    },
+    {
+     "k": "c4.chip.server",
+     "role": "chip",
+     "vi": "Máy chủ",
+     "en": "Server"
+    },
+    {
+     "k": "c4.where.numerology.label",
+     "role": "label",
+     "vi": "Báo cáo Bản đồ số đã lưu",
+     "en": "Saved Numerology chart report"
+    },
+    {
+     "k": "c4.where.numerology.body",
+     "role": "body",
+     "vi": "Chỉ trên điện thoại này.",
+     "en": "On this phone only."
+    },
+    {
+     "k": "c4.chip.device",
+     "role": "chip",
+     "vi": "Máy này",
+     "en": "This device"
+    },
+    {
+     "k": "c4.where.notebook.label",
+     "role": "label",
+     "vi": "Sổ ghi nhớ",
+     "en": "Memory notebook"
+    },
+    {
+     "k": "c4.where.notebook.body",
+     "role": "body",
+     "vi": "Sẽ nằm trên máy chủ, cùng chỗ với cuộc trò chuyện.",
+     "en": "It will be kept on the server, in the same place as the conversation."
+    },
+    {
+     "k": "c4.tag.soon",
+     "role": "chip",
+     "vi": "Sắp ra mắt",
+     "en": "Coming soon"
+    },
+    {
+     "k": "c4.where.backup.label",
+     "role": "label",
+     "vi": "Bản sao lưu của hệ thống",
+     "en": "System backups"
+    },
+    {
+     "k": "c4.where.backup.body",
+     "role": "body",
+     "vi": "Nilaza chưa xác nhận hệ thống có bản sao lưu nào chứa chuyện bạn kể hay không, và giữ trong bao lâu.",
+     "en": "Nilaza has not confirmed whether the system keeps any backup that contains what you tell Nilaza, or for how long."
+    },
+    {
+     "k": "c4.tag.pending",
+     "role": "chip",
+     "vi": "Chờ xác nhận",
+     "en": "Awaiting confirmation"
+    },
+    {
+     "k": "c4.keep.title",
+     "role": "label",
+     "vi": "Giữ bao lâu?",
+     "en": "How long is it kept?"
+    },
+    {
+     "k": "c4.keep.archive.body",
+     "role": "body",
+     "vi": "Cuộc trò chuyện không có tin nhắn mới của bạn sau 30 ngày được chuyển vào «Đã lưu trữ». Bạn vẫn đọc lại được. Khi bạn nhắn tiếp, cuộc trò chuyện mở lại và thời gian tính lại từ đầu; chỉ đọc thì không kéo dài thời gian.",
+     "en": "A conversation with no new message from you after 30 days moves to “Archived”. You can still read it. When you write again, the conversation reopens and the time starts over; reading alone does not extend it."
+    },
+    {
+     "k": "c4.keep.nodelete.body",
+     "role": "body",
+     "vi": "Hiện Nilaza chưa tự động xóa cuộc trò chuyện nào.",
+     "en": "Right now Nilaza does not automatically delete any conversation."
+    },
+    {
+     "k": "c4.keep.notices.body",
+     "role": "body",
+     "vi": "Nilaza báo về việc lưu trữ trong Hộp thư của ứng dụng. Nếu bạn bật thông báo, Nilaza có thể gửi thêm một thông báo chung chung, không có nội dung, tên hay chủ đề cuộc trò chuyện.",
+     "en": "Nilaza tells you about archiving in the app’s Inbox. If you turn notifications on, Nilaza may also send a generic notification with no conversation text, name or topic."
+    },
+    {
+     "k": "c4.delete.title",
+     "role": "label",
+     "vi": "Làm sao để xóa?",
+     "en": "How do I delete?"
+    },
+    {
+     "k": "c4.delete.device.body",
+     "role": "body",
+     "vi": "Trên máy này: vào Tôi → Riêng tư & dữ liệu → «Xuất hoặc xóa dữ liệu trên máy». Xóa Nhật ký ở đó cũng gửi yêu cầu xóa lên tài khoản khi có mạng. Xóa lịch sử trò chuyện ở đó chỉ xóa bản trên máy; bản đã đồng bộ trên máy chủ vẫn còn và có thể hiện lại ở lần đồng bộ sau.",
+     "en": "On this device: go to Me → Privacy & data → “Export or delete data on this device”. Clearing the Journal there also sends a delete request to your account when you are online. Clearing chat history there removes only the copy on this device; the synced copy on the server stays and may load again on the next sync."
+    },
+    {
+     "k": "c4.delete.server.body",
+     "role": "body",
+     "vi": "Hiện ứng dụng chưa có nút xóa dữ liệu trên máy chủ. Nếu muốn xóa sớm, hãy gửi email tới {supportEmail} từ địa chỉ bạn dùng để đăng nhập, để Nilaza biết đúng tài khoản.",
+     "en": "The app does not have a button to delete data on the server yet. If you want it deleted early, please email {supportEmail} from the address you sign in with, so Nilaza knows which account it is."
+    },
+    {
+     "k": "c4.delete.after.body",
+     "role": "body",
+     "vi": "Sau khi xóa, bạn không lấy lại được.",
+     "en": "Once deleted, you cannot get it back."
+    },
+    {
+     "k": "c4.delete.backup.body",
+     "role": "body",
+     "vi": "Nilaza chưa xác nhận bản sao lưu của hệ thống hay nhà cung cấp AI còn giữ gì sau khi bạn xóa.",
+     "en": "Nilaza has not confirmed what system backups or AI providers may still hold after you delete."
+    },
+    {
+     "k": "c4.tag.pending",
+     "role": "chip",
+     "vi": "Chờ xác nhận",
+     "en": "Awaiting confirmation"
+    },
+    {
+     "k": "c4.help.title",
+     "role": "label",
+     "vi": "Khi cần giúp ngay",
+     "en": "When you need help right now"
+    },
+    {
+     "k": "c4.help.body",
+     "role": "body",
+     "vi": "Nếu bạn hoặc ai đó đang gặp nguy hiểm ngay lúc này, hãy gọi 115.",
+     "en": "If you or someone else is in danger right now, call 115."
+    },
+    {
+     "k": "c4.link.archived",
+     "role": "button",
+     "vi": "Cuộc trò chuyện đã lưu trữ",
+     "en": "Archived conversations"
+    }
+   ],
+   "variants": [
+    {
+     "k": "c4.training.body",
+     "label": "A",
+     "vi": "Không. Tin nhắn của bạn không được dùng để huấn luyện AI.",
+     "en": "No. Your messages are not used to train AI.",
+     "note": "Owner's statement of 15/12/2026. Web check on 15/12: DeepSeek's official terms give no explicit no-training guarantee for API data and say personal data is stored in China, and DeepSeek is among the providers. Ship A only if the Owner confirms it holds for every provider and route in use."
+    },
+    {
+     "k": "c4.training.body",
+     "label": "B",
+     "vi": "Nilaza không dùng tin nhắn của bạn để huấn luyện mô hình nào. Với các nhà cung cấp AI, Nilaza yêu cầu chỉ chọn nơi chạy mô hình có chính sách không thu thập dữ liệu; điều khoản của từng nhà cung cấp là của họ, và Nilaza chưa xác nhận được từng điều khoản.",
+     "en": "Nilaza does not use your messages to train any model. With AI providers, Nilaza asks to use only places that run the model under a policy of not collecting data; each provider’s terms are its own, and Nilaza has not confirmed each of them.",
+     "note": "True whatever the provider terms turn out to be: it states only what Nilaza does and what Nilaza asks for (the zdr and data_collection=deny request in supabase/functions/_shared/providers/openrouter.ts), and says plainly that provider terms are not confirmed."
+    },
+    {
+     "k": "c4.keep.realDelete.body",
+     "label": "when realDelete ships",
+     "vi": "Khi việc xóa tự động bắt đầu: cuộc trò chuyện đến hạn xóa sau 90 ngày kể từ tin nhắn cuối của bạn. Nilaza nhắc nhẹ vào ngày 60 và nhắc thêm một lần vào ngày 85, và báo trước ít nhất 7 ngày trước khi việc xóa bắt đầu. Cuộc trò chuyện đã quá hạn lúc đó được thêm 14 ngày. Bạn có thể chọn «Giữ thêm 90 ngày» bất cứ lúc nào.",
+     "en": "When automatic deletion starts: a conversation becomes due for deletion 90 days after your last message. Nilaza sends a gentle reminder on day 60 and one more on day 85, and gives at least 7 days’ notice before deletion begins. Conversations already past due at that point get 14 more days. You can choose “Keep for 90 more days” at any time.",
+     "note": "Replaces c4.keep.nodelete.body once real deletion exists. Marks agreed by the Owner 15/12/2026."
+    },
+    {
+     "k": "c4.keep.notebook.body",
+     "label": "when memoryNotebook ships",
+     "vi": "Sổ ghi nhớ hết hạn sau 90 ngày bạn không dùng ứng dụng.",
+     "en": "The Memory notebook expires after 90 days of not using the app.",
+     "note": "Add to the Giữ bao lâu? block only when the notebook is open."
+    },
+    {
+     "k": "c4.notebook.body",
+     "label": "when memoryNotebook ships",
+     "vi": "Có. Các dòng trong Sổ được đưa cho AI để Người dẫn nhớ bạn. Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.",
+     "en": "Yes. The lines in the notebook are given to the AI so the Guide can remember you. When it is off: the Guide does not use it and does not add to it. Existing lines are kept.",
+     "note": "Replaces c4.notebook.body (and the Sắp ra mắt tag) once the notebook is open; the off-state sentence is the Owner's required wording."
+    },
+    {
+     "k": "c4.link.notebook",
+     "label": "when memoryNotebook ships",
+     "vi": "Sổ ghi nhớ của tôi",
+     "en": "My Memory notebook",
+     "note": "Link shown only when the notebook exists."
+    }
+   ],
+   "openQuestions": [
+    "Staff access (blocking, Owner and lawyer): can anyone on the team, or any database-level role, open chat or Journal content, and is it logged? The in-app RLS rule is verified (only the account), but case-by-case opening and an access log are design only (docs/legal/PRIVACY_DRAFT_2026-12.vi.md section 6). The page says «chưa xác nhận» and must be revisited when the answer exists.",
+    "Provider list: the Owner names Anthropic, OpenAI, Google and DeepSeek, but the repo default route for persona chat is OpenRouter to deepseek/deepseek-v4.1-flash with a fallback to xiaomi/mimo-v2.6-flash, direct providers are seeded off, and the direct DeepSeek provider is limited to the public data class. The live route lives in the database. Please confirm the exact {providerList} (including whether Xiaomi MiMo should be named).",
+    "Training sentence: reconcile variants A and B (DeepSeek terms, web check 15/12). Until then c4.training.body has no text in strings.",
+    "Provider retention: the code asks OpenRouter for zero-data-retention and no-data-collection endpoints, but what each provider really keeps is unconfirmed; the page says so. Confirm the wording is acceptable.",
+    "Backups: does the system keep backups containing chats or Journal, and for how long? The page says «chưa xác nhận».",
+    "Owner has not explicitly confirmed the archive rule «a new message reopens the chat and restarts the clock; only reading does not extend it». The copy states it.",
+    "Journal: do the 90-day marks apply to the Journal as well? The page says nothing about Journal retention, and no auto-deletion exists.",
+    "The list of data sent to the AI covers persona chat, Council, daily message, Tarot reading, guide suggestions and carry-over. Oracle, Astrology and Numerology payloads are not listed and must be added from the code before the page ships; the sentence «không gửi nội dung Nhật ký cho AI» must be re-checked when Premium «Đọc kết hợp số liệu» or the Memory notebook open.",
+    "Push notice wording for archive and deletion (generic, no chat text, names or topics) is stated here as «may be sent if notifications are on»; confirm it matches the final notification design."
+   ],
+   "reviewVerdict": "UNSURE"
+  },
+  {
+   "rid": "Pri-V2-35",
+   "frame": "V2 · Tối · Chế độ khách",
+   "story": "Bản ra mắt đầu",
+   "dependsOn": [
+    "privacyPage",
+    "guestPreview"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "c4.title",
+     "role": "title",
+     "vi": "Ai đọc được chuyện bạn kể",
+     "en": "Who can read what you tell Nilaza"
+    },
+    {
+     "k": "c4.kicker",
+     "role": "label",
+     "vi": "Riêng tư",
+     "en": "Privacy"
+    },
+    {
+     "k": "c4.heading",
+     "role": "title",
+     "vi": "Ai đọc được chuyện bạn kể?",
+     "en": "Who can read what you tell Nilaza?"
+    },
+    {
+     "k": "c4.v2.summary",
+     "role": "body",
+     "vi": "Bạn đang xem Nilaza không cần tài khoản. Ở chế độ này, Nilaza không có Nhật ký hay cuộc trò chuyện nào của bạn, và không gửi gì của bạn cho AI.",
+     "en": "You are exploring Nilaza without an account. In this mode Nilaza has no Journal or conversation of yours, and sends nothing of yours to the AI."
+    },
+    {
+     "k": "c4.v2.can.title",
+     "role": "label",
+     "vi": "Bạn làm được gì khi chưa có tài khoản?",
+     "en": "What can you do without an account?"
+    },
+    {
+     "k": "c4.v2.can.body",
+     "role": "body",
+     "vi": "Xem thư viện 78 lá bài, đọc về 12 cung và rút một lá để xem hình, tên và chiều của lá. Ý nghĩa của bài đọc, Nhật ký và trò chuyện với Người dẫn cần có tài khoản.",
+     "en": "Browse the library of 78 cards, read about the 12 signs and draw one card to see its picture, name and orientation. The meaning of a reading, the Journal and talking with a Guide need an account."
+    },
+    {
+     "k": "c4.ai.title",
+     "role": "label",
+     "vi": "AI có đọc không?",
+     "en": "Does the AI read it?"
+    },
+    {
+     "k": "c4.v2.ai.body",
+     "role": "body",
+     "vi": "Không. Khi chưa có tài khoản, Nilaza không gửi gì của bạn cho AI. AI chỉ đọc khi bạn đăng nhập và dùng một tính năng AI, như nhắn cho một Người dẫn.",
+     "en": "No. Without an account, Nilaza sends nothing of yours to the AI. The AI reads only when you are signed in and use an AI feature, such as messaging a Guide."
+    },
+    {
+     "k": "c4.v2.draw.title",
+     "role": "label",
+     "vi": "Rút bài thì máy chủ biết gì?",
+     "en": "What does the server know when you draw a card?"
+    },
+    {
+     "k": "c4.v2.draw.body",
+     "role": "body",
+     "vi": "Khi bạn rút một lá, ứng dụng gửi cho máy chủ một mã ngẫu nhiên của lần cài đặt này (không phải tên, email hay mã tài khoản) cùng loại trải bài. Máy chủ tự tính ngày hôm nay theo giờ Việt Nam, tính ra lá bài và trả lời, không lưu lá bài hay mã này vào cơ sở dữ liệu. Khi rút được, lá bài được giữ trên điện thoại này trong ngày; nếu bạn đăng nhập trong hôm nay, cùng mã đó cho ra đúng lá bài đó.",
+     "en": "When you draw a card, the app sends the server a random code for this installation (not a name, email or account ID) and the type of spread. The server works out today’s date in Vietnam itself, calculates the card and replies; it does not save the card or this code in its database. When the draw succeeds, the card is kept on this phone for the day, and if you sign in today, the same code gives the same card."
+    },
+    {
+     "k": "c4.v2.where.title",
+     "role": "label",
+     "vi": "Chuyện bạn kể nằm ở đâu?",
+     "en": "Where is what you tell Nilaza kept?"
+    },
+    {
+     "k": "c4.v2.where.body",
+     "role": "body",
+     "vi": "Ở chế độ khách, Nilaza chưa có Nhật ký hay cuộc trò chuyện nào của bạn. Lá bài bạn rút hôm nay và mã ngẫu nhiên của lần cài đặt này nằm trên điện thoại này.",
+     "en": "In guest mode, Nilaza has no Journal or conversation of yours. The card you draw today and the random code of this installation are on this phone."
+    },
+    {
+     "k": "c4.delete.title",
+     "role": "label",
+     "vi": "Làm sao để xóa?",
+     "en": "How do I delete?"
+    },
+    {
+     "k": "c4.v2.delete.body",
+     "role": "body",
+     "vi": "Không có Nhật ký hay cuộc trò chuyện nào để xóa. Mã ngẫu nhiên và lá bài hôm nay nằm trên điện thoại này, và mất khi bạn gỡ ứng dụng hoặc xóa dữ liệu ứng dụng trong Cài đặt của Android.",
+     "en": "There is no Journal or conversation to delete. The random code and today’s card are on this phone, and they are lost when you uninstall the app or clear the app’s data in Android settings."
+    },
+    {
+     "k": "c4.help.title",
+     "role": "label",
+     "vi": "Khi cần giúp ngay",
+     "en": "When you need help right now"
+    },
+    {
+     "k": "c4.help.body",
+     "role": "body",
+     "vi": "Nếu bạn hoặc ai đó đang gặp nguy hiểm ngay lúc này, hãy gọi 115.",
+     "en": "If you or someone else is in danger right now, call 115."
+    },
+    {
+     "k": "c4.link.createAccount",
+     "role": "button",
+     "vi": "Tạo tài khoản",
+     "en": "Create account"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Server request logs: the card function stores nothing in the database (supabase/functions/tarot-guest-draw), but whether the platform's technical logs keep anything about the request is unconfirmed; the copy only says the card and the code are not saved in the database.",
+    "Does a guest session send any usage events (analytics)? Not checked; if it does, add a line before shipping."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S16-51",
+   "frame": "S16 · chung",
+   "story": "Bản ra mắt đầu",
+   "dependsOn": [
+    "guestHistoryTab"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "history.tab.title",
+     "role": "title",
+     "vi": "Lịch sử",
+     "en": "History"
+    },
+    {
+     "k": "guest.notice.title",
+     "role": "title",
+     "vi": "Mục này cần có tài khoản",
+     "en": "This section needs an account"
+    },
+    {
+     "k": "guest.notice.history.body",
+     "role": "body",
+     "vi": "Lịch sử trò chuyện và Nhật ký cần có tài khoản, nên chưa có ở chế độ khách.",
+     "en": "Conversation history and the Journal need an account, so they are not available in guest mode."
+    },
+    {
+     "k": "c4.link.privacy",
+     "role": "button",
+     "vi": "Ai đọc được chuyện bạn kể",
+     "en": "Who can read what you tell Nilaza"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "The real guest mode (GuestPreview) has three tabs only (78 lá bài, Rút bài, 12 cung) and no Lịch sử tab, so this notice exists only if the Owner approves a Lịch sử entry for guests. Decide whether the frame ships at all or the privacy link lives elsewhere in guest mode."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S30-65",
+   "frame": "S30 · C4",
+   "story": "Bản ra mắt đầu",
+   "dependsOn": [
+    "privacyPage"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "c4.ai.title",
+     "role": "label",
+     "vi": "AI có đọc không?",
+     "en": "Does the AI read it?"
+    },
+    {
+     "k": "c4.quick.body",
+     "role": "body",
+     "vi": "Có, để trả lời bạn. Cùng với tin nhắn, Nilaza gửi vài lượt gần nhất của cuộc trò chuyện, tên gọi, mục tiêu và giọng trò chuyện bạn đã chọn. Tất cả đi qua máy chủ Nilaza và OpenRouter, một dịch vụ trung gian, tới mô hình AI viết câu trả lời.",
+     "en": "Yes, to reply to you. Along with your message, Nilaza sends the last few turns of the conversation and the name, goals and conversation tone you chose. All of it goes through the Nilaza server and OpenRouter, an intermediary service, to the AI model that writes the reply."
+    },
+    {
+     "k": "c4.link.privacy",
+     "role": "button",
+     "vi": "Ai đọc được chuyện bạn kể",
+     "en": "Who can read what you tell Nilaza"
+    }
+   ],
+   "variants": [],
+   "openQuestions": [
+    "Round 1 named this frame «Nhãn bản nháp» (a draft-label state). It is now treated as the quick card per the brief; the Owner or designer should confirm where the card appears (for example from the chat room)."
+   ],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S31-66",
+   "frame": "S31 · C4",
+   "story": "Bản ra mắt đầu",
+   "dependsOn": [
+    "privacyPage",
+    "guestPreview"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "c4.title",
+     "role": "title",
+     "vi": "Ai đọc được chuyện bạn kể",
+     "en": "Who can read what you tell Nilaza"
+    },
+    {
+     "k": "c4.v2.where.title",
+     "role": "label",
+     "vi": "Chuyện bạn kể nằm ở đâu?",
+     "en": "Where is what you tell Nilaza kept?"
+    },
+    {
+     "k": "c4.v2.where.body",
+     "role": "body",
+     "vi": "Ở chế độ khách, Nilaza chưa có Nhật ký hay cuộc trò chuyện nào của bạn. Lá bài bạn rút hôm nay và mã ngẫu nhiên của lần cài đặt này nằm trên điện thoại này.",
+     "en": "In guest mode, Nilaza has no Journal or conversation of yours. The card you draw today and the random code of this installation are on this phone."
+    }
+   ],
+   "variants": [],
+   "openQuestions": [],
+   "reviewVerdict": "PASS"
+  },
+  {
+   "rid": "Sta-S32-67",
+   "frame": "S32 · C4",
+   "story": "Bản ra mắt đầu",
+   "dependsOn": [
+    "privacyPageBundled"
+   ],
+   "placeholders": {},
+   "strings": [
+    {
+     "k": "c4.title",
+     "role": "title",
+     "vi": "Ai đọc được chuyện bạn kể",
+     "en": "Who can read what you tell Nilaza"
+    },
+    {
+     "k": "c4.offline.banner",
+     "role": "status",
+     "vi": "Đang ngoại tuyến",
+     "en": "You are offline"
+    },
+    {
+     "k": "c4.offline.note",
+     "role": "body",
+     "vi": "Trang này nằm sẵn trong ứng dụng nên bạn vẫn đọc được khi không có mạng.",
+     "en": "This page is built into the app, so you can still read it without a connection."
+    }
+   ],
+   "variants": [
+    {
+     "k": "c4.offline.note",
+     "label": "B: page loaded from the web",
+     "vi": "Cần có mạng để mở trang này. Hãy thử lại khi có mạng.",
+     "en": "You need a connection to open this page. Please try again when you are back online.",
+     "note": "Use instead of the bundled sentence when the page is not inside the app."
+    }
+   ],
+   "openQuestions": [
+    "Engineering must confirm whether the privacy page is bundled in the app. If yes, ship the string as written (flag privacyPageBundled). If it is loaded from the web, use variant B. Also decide how the bundled text (including {providerList}) is kept current when providers change, since it then updates only with an app release."
+   ],
+   "reviewVerdict": "PASS"
+  }
+ ]
+}
