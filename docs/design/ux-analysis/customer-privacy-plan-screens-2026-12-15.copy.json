@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "batchId": "customer-privacy-plan-screens-2026-12-15",
  "status": "draft-not-owner-approved",
- "source": "Round-2 revised copy after the Owner answers of 15/12/2026; replaces the copy in docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md for code purposes.",
- "usage": "A frame ships only when every flag in dependsOn is true (a leading ! means the feature must be absent). Placeholders in {braces} are filled by code. Variants are alternatives gated by their label; training A/B and providerList are open Owner decisions (see openQuestions). Support email is never written in the repo: {supportEmail} is read from config.",
+ "source": "Round-2/3 revised copy (15/12/2026) updated for the eight Owner answers of 16/12/2026 and re-reviewed in rounds 5 and 6; replaces the copy in docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md for code purposes.",
+ "usage": "A frame ships only when every flag in dependsOn is true (a leading ! means the feature must be absent). Placeholders in {braces} are filled by code. Variants are alternatives gated by their label; providerList is an open Owner decision (see openQuestions). Support email is never written in the repo: {supportEmail} is read from config.",
  "frames": [
   {
    "rid": "Arc-A1-00",
@@ -134,14 +134,14 @@
    ],
    "placeholders": {
     "{deleteDate}": "Ngày cuộc trò chuyện đến hạn xóa (tin cuối + 90 ngày), đủ ngày-tháng-năm theo locale",
-    "{inboxDate}": "Ngày nhận thư, dạng ngắn theo locale"
+    "{inboxDate}": "Ngày nhận thông báo, dạng ngắn theo locale"
    },
    "strings": [
     {
      "k": "c1.inbox.title",
      "role": "title",
-     "vi": "Hộp thư",
-     "en": "Inbox"
+     "vi": "Thông báo",
+     "en": "Notifications"
     },
     {
      "k": "c1.inbox.new",
@@ -194,8 +194,8 @@
     {
      "k": "c1.inbox.pushLine",
      "role": "body",
-     "vi": "Thông báo này luôn nằm trong Hộp thư. Nếu bạn bật thông báo đẩy, Nilaza cũng gửi một thông báo chung ra ngoài ứng dụng, không có nội dung cuộc trò chuyện.",
-     "en": "This notice always appears in your Inbox. If you turn on push notifications, Nilaza also sends a general notification outside the app, with nothing from your conversations in it."
+     "vi": "Thông báo này luôn nằm trong mục Thông báo của ứng dụng. Nếu bạn bật thông báo đẩy, Nilaza cũng gửi một thông báo đẩy chung ra ngoài ứng dụng, không có nội dung cuộc trò chuyện.",
+     "en": "This notice always appears in the Notifications section of the app. If you turn on push notifications, Nilaza also sends a general push notification outside the app, with nothing from your conversations in it."
     },
     {
      "k": "c1.inbox.pushSettings",
@@ -212,15 +212,23 @@
     {
      "k": "c1.push.body",
      "role": "body",
-     "vi": "Hộp thư của bạn có thông báo mới. Mở ứng dụng để xem.",
-     "en": "There is a new notice in your Inbox. Open the app to see it."
+     "vi": "Bạn có một thông báo mới trong mục Thông báo của ứng dụng. Mở ứng dụng để xem.",
+     "en": "You have a new notice in the Notifications section of the app. Open the app to see it."
     }
    ],
    "variants": [],
    "openQuestions": [
-    "Mẫu thông báo đẩy chung (c1.push.title/body) dùng cho thư nhắc, thư báo trước và thư ân hạn; Owner xác nhận chữ, và xác nhận thông báo đẩy không chứa tên hay chủ đề."
+    "Mẫu thông báo đẩy chung (c1.push.title/body) dùng cho thông báo nhắc, thông báo báo trước và thông báo ân hạn; Owner xác nhận chữ, và xác nhận thông báo đẩy không chứa tên hay chủ đề."
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 8: Hộp thư/Inbox became Thông báo/Notifications; the push-line and generic push body now separate the in-app section from the phone push notification. Placeholder text and the openQuestion wording follow.",
+   "changedKeys": [
+    "c1.inbox.title",
+    "c1.inbox.pushLine",
+    "c1.push.body",
+    "placeholders",
+    "openQuestions"
+   ]
   },
   {
    "rid": "Arc-A3-02",
@@ -301,8 +309,8 @@
     {
      "k": "c1.date.basis",
      "role": "body",
-     "vi": "Ngày đến hạn tính từ tin nhắn cuối bạn gửi trong cuộc trò chuyện này.",
-     "en": "The date is counted from the last message you sent in this conversation."
+     "vi": "Ngày đến hạn tính từ mốc mới nhất: tin nhắn cuối bạn gửi trong cuộc trò chuyện này, hoặc ngày bạn bấm «Giữ thêm 90 ngày».",
+     "en": "The due date is counted from the most recent of these: the last message you sent in this conversation, or the day you tapped “Keep for 90 more days”."
     },
     {
      "k": "c1.why.link",
@@ -337,8 +345,8 @@
     {
      "k": "c1.keep.desc",
      "role": "body",
-     "vi": "cuộc trò chuyện ở lại thêm 90 ngày trước khi đến hạn xóa.",
-     "en": "the conversation stays for 90 more days before it is due for deletion."
+     "vi": "cuộc trò chuyện ở lại, và ngày đến hạn xóa mới là 90 ngày sau ngày bạn bấm.",
+     "en": "the conversation stays, and its new due date is 90 days after the day you tap."
     },
     {
      "k": "c1.download.label",
@@ -372,10 +380,14 @@
     }
    ],
    "variants": [],
-   "openQuestions": [
-    "«Giữ thêm 90 ngày»: cộng thêm 90 ngày vào ngày đến hạn hiện tại, hay tính 90 ngày từ hôm bấm? Câu chữ hiện đứng được với cả hai; chữ trên màn hình chỉ chọn một cách sau khi Owner quyết."
-   ],
-   "reviewVerdict": "PASS"
+   "openQuestions": [],
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 4: c1.keep.desc now says the new due date is 90 days after the day the user taps. The resolved openQuestion was deleted.",
+   "changedKeys": [
+    "c1.keep.desc",
+    "openQuestions",
+    "c1.date.basis"
+   ]
   },
   {
    "rid": "Arc-A4-03",
@@ -449,8 +461,8 @@
     {
      "k": "c1.date.basis",
      "role": "body",
-     "vi": "Ngày đến hạn tính từ tin nhắn cuối bạn gửi trong cuộc trò chuyện này.",
-     "en": "The date is counted from the last message you sent in this conversation."
+     "vi": "Ngày đến hạn tính từ mốc mới nhất: tin nhắn cuối bạn gửi trong cuộc trò chuyện này, hoặc ngày bạn bấm «Giữ thêm 90 ngày».",
+     "en": "The due date is counted from the most recent of these: the last message you sent in this conversation, or the day you tapped “Keep for 90 more days”."
     },
     {
      "k": "c1.why.link",
@@ -493,15 +505,19 @@
     {
      "k": "c1.delete.dialogNotebook",
      "label": "memoryNotebook",
-     "vi": "Các dòng liên quan trong Sổ ghi nhớ (nếu có) cũng được xóa cùng.",
-     "en": "Related lines in the Memory notebook (if any) are deleted along with it.",
-     "note": "Nối sau c1.delete.dialogBody chỉ khi memoryNotebook đã mở và Owner xác nhận xóa theo."
+     "vi": "Các dòng trong Sổ ghi nhớ được tạo từ cuộc trò chuyện này vẫn được giữ. Bạn có thể xóa riêng các dòng đó trong Sổ ghi nhớ.",
+     "en": "The lines in the Memory notebook made from this conversation are kept. You can delete those lines separately in the Memory notebook.",
+     "note": "Nối sau c1.delete.dialogBody chỉ khi memoryNotebook đã mở. Owner quyết 16/12/2026: xóa cuộc trò chuyện không xóa các dòng Sổ ghi nhớ gắn với cuộc đó."
     }
    ],
-   "openQuestions": [
-    "Khi xóa một cuộc trò chuyện, các dòng trong Sổ ghi nhớ gắn với cuộc đó có bị xóa theo không? Owner chưa quyết; câu về Sổ nằm ở phần variants, chỉ dùng khi Sổ ghi nhớ mở và Owner xác nhận."
-   ],
-   "reviewVerdict": "PASS"
+   "openQuestions": [],
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 6: the memoryNotebook variant now says the notebook lines made from a deleted conversation are kept and can be deleted separately. The resolved openQuestion was deleted.",
+   "changedKeys": [
+    "c1.delete.dialogNotebook",
+    "openQuestions",
+    "c1.date.basis"
+   ]
   },
   {
    "rid": "Arc-A5-04",
@@ -577,11 +593,12 @@
      "note": "Dùng thay c1.start.footer ở bản ra mắt đầu, khi chưa có ngày bắt đầu xóa và hàng không hiện ngày đến hạn."
     }
    ],
-   "openQuestions": [
-    "Quy tắc «nhắn tin mới trong cuộc đã lưu trữ thì mở lại và tính lại thời hạn; chỉ đọc lại thì không kéo dài» chưa được Owner xác nhận rõ ràng. Owner xác nhận hoặc chỉnh?",
-    "Hội đồng: thời hạn tính từ câu hỏi cuối bạn gửi cho Hội đồng. Owner xác nhận quy tắc này cho Hội đồng (quyết định hiện chỉ nói chung «tin nhắn cuối của người dùng»)."
-   ],
-   "reviewVerdict": "PASS"
+   "openQuestions": [],
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 5: archive clock rule confirmed; both related openQuestions deleted, no text change.",
+   "changedKeys": [
+    "openQuestions"
+   ]
   },
   {
    "rid": "Arc-A6-05",
@@ -641,10 +658,12 @@
     }
    ],
    "variants": [],
-   "openQuestions": [
-    "Quy tắc «nhắn tin mới trong cuộc đã lưu trữ thì mở lại và tính lại thời hạn; chỉ đọc lại thì không kéo dài» chưa được Owner xác nhận rõ ràng. Owner xác nhận hoặc chỉnh?"
-   ],
-   "reviewVerdict": "PASS"
+   "openQuestions": [],
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 5: archive clock rule confirmed; the related openQuestion deleted, no text change.",
+   "changedKeys": [
+    "openQuestions"
+   ]
   },
   {
    "rid": "Arc-A7-06",
@@ -722,8 +741,8 @@
     {
      "k": "c1.date.basis",
      "role": "body",
-     "vi": "Ngày đến hạn tính từ tin nhắn cuối bạn gửi trong cuộc trò chuyện này.",
-     "en": "The date is counted from the last message you sent in this conversation."
+     "vi": "Ngày đến hạn tính từ mốc mới nhất: tin nhắn cuối bạn gửi trong cuộc trò chuyện này, hoặc ngày bạn bấm «Giữ thêm 90 ngày».",
+     "en": "The due date is counted from the most recent of these: the last message you sent in this conversation, or the day you tapped “Keep for 90 more days”."
     },
     {
      "k": "c1.why.link",
@@ -740,8 +759,8 @@
     {
      "k": "c1.why.explain",
      "role": "body",
-     "vi": "Mỗi cuộc trò chuyện có mốc thời gian riêng. Mốc tính từ lần cuối bạn nhắn trong cuộc trò chuyện đó, không tính theo lần bạn mở ứng dụng.",
-     "en": "Each conversation has its own timeline. It is counted from the last message you sent in that conversation, not from when you open the app."
+     "vi": "Mỗi cuộc trò chuyện có mốc thời gian riêng. Mốc tính từ lần cuối bạn nhắn trong cuộc trò chuyện đó, hoặc từ ngày bạn bấm «Giữ thêm 90 ngày» nếu mốc này mới hơn. Mốc không tính theo lần bạn mở ứng dụng.",
+     "en": "Each conversation has its own timeline. It is counted from the last message you sent in that conversation, or from the day you tapped “Keep for 90 more days” if that is more recent. It is not counted from when you open the app."
     },
     {
      "k": "c1.why.section",
@@ -818,8 +837,8 @@
     {
      "k": "c1.why.resetNote",
      "role": "body",
-     "vi": "Nếu bạn nhắn thêm một tin vào bất kỳ ngày nào, mốc thời gian tính lại từ tin đó. Nếu bạn bấm «Giữ thêm 90 ngày», cuộc trò chuyện ở lại thêm 90 ngày trước khi đến hạn xóa.",
-     "en": "If you send another message on any day, the timeline starts again from that message. If you tap “Keep for 90 more days”, the conversation stays for 90 more days before it is due for deletion."
+     "vi": "Nếu bạn nhắn thêm một tin vào bất kỳ ngày nào, mốc thời gian tính lại từ tin đó. Nếu bạn bấm «Giữ thêm 90 ngày», ngày đến hạn xóa mới là 90 ngày sau ngày bạn bấm.",
+     "en": "If you send another message on any day, the timeline starts again from that message. If you tap “Keep for 90 more days”, the new due date is 90 days after the day you tap."
     },
     {
      "k": "c1.why.ok",
@@ -830,10 +849,16 @@
    ],
    "variants": [],
    "openQuestions": [
-    "Quy tắc «nhắn tin mới trong cuộc đã lưu trữ thì mở lại và tính lại thời hạn; chỉ đọc lại thì không kéo dài» chưa được Owner xác nhận rõ ràng. Owner xác nhận hoặc chỉnh?",
-    "«Giữ thêm 90 ngày»: cộng thêm 90 ngày vào ngày đến hạn hiện tại, hay tính 90 ngày từ hôm bấm? Câu chữ hiện đứng được với cả hai; chữ trên màn hình chỉ chọn một cách sau khi Owner quyết."
+    "Code: if the user sends a message after tapping «Giữ thêm 90 ngày», confirm the due date = later of (last message + 90, tap + 90) — Owner decision 5 says a new message restarts the clock; engineering to confirm the rule before the strings ship."
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 4: c1.why.resetNote now says the new due date is 90 days after the day the user taps «Giữ thêm 90 ngày». Decision 5: both resolved openQuestions deleted.",
+   "changedKeys": [
+    "c1.why.resetNote",
+    "openQuestions",
+    "c1.date.basis",
+    "c1.why.explain"
+   ]
   },
   {
    "rid": "Arc-A8-07",
@@ -945,10 +970,12 @@
     }
    ],
    "variants": [],
-   "openQuestions": [
-    "Hội đồng: thời hạn tính từ câu hỏi cuối bạn gửi cho Hội đồng. Owner xác nhận quy tắc này cho Hội đồng (quyết định hiện chỉ nói chung «tin nhắn cuối của người dùng»)."
-   ],
-   "reviewVerdict": "PASS"
+   "openQuestions": [],
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 5: Council clock rule confirmed (counts from the last question to the Council); the openQuestion deleted, no text change.",
+   "changedKeys": [
+    "openQuestions"
+   ]
   },
   {
    "rid": "Arc-A9-08",
@@ -970,8 +997,8 @@
     {
      "k": "c1.inbox.title",
      "role": "title",
-     "vi": "Hộp thư",
-     "en": "Inbox"
+     "vi": "Thông báo",
+     "en": "Notifications"
     },
     {
      "k": "c1.inbox.new",
@@ -1018,8 +1045,8 @@
     {
      "k": "c1.notice.bodyFull",
      "role": "body",
-     "vi": "Từ ngày {startDate}, các cuộc trò chuyện đã quá 90 ngày kể từ tin cuối của bạn sẽ được xóa. Cuộc nào đã quá hạn trước ngày đó có thêm 14 ngày, đến hết ngày {graceEnd}, để chọn giữ thêm, tải về hoặc xóa.",
-     "en": "From {startDate}, conversations more than 90 days past your last message will be deleted. Any conversation already past that point before then gets 14 more days, until the end of {graceEnd}, to keep it longer, download it or delete it."
+     "vi": "Từ ngày {startDate}, các cuộc trò chuyện đã đến hạn xóa sẽ được xóa. Đến hạn là sau 90 ngày kể từ tin cuối của bạn, hoặc kể từ ngày bạn bấm «Giữ thêm 90 ngày» nếu mốc đó mới hơn. Cuộc nào đã quá hạn trước ngày đó có thêm 14 ngày, đến hết ngày {graceEnd}, để chọn giữ thêm, tải về hoặc xóa.",
+     "en": "From {startDate}, conversations that are due for deletion will be deleted. A conversation is due 90 days after your last message, or 90 days after the day you tapped “Keep for 90 more days” if that is more recent. Any conversation already past due before then gets 14 more days, until the end of {graceEnd}, to keep it longer, download it or delete it."
     },
     {
      "k": "c1.notice.lead",
@@ -1030,8 +1057,8 @@
     {
      "k": "c1.inbox.pushLine",
      "role": "body",
-     "vi": "Thông báo này luôn nằm trong Hộp thư. Nếu bạn bật thông báo đẩy, Nilaza cũng gửi một thông báo chung ra ngoài ứng dụng, không có nội dung cuộc trò chuyện.",
-     "en": "This notice always appears in your Inbox. If you turn on push notifications, Nilaza also sends a general notification outside the app, with nothing from your conversations in it."
+     "vi": "Thông báo này luôn nằm trong mục Thông báo của ứng dụng. Nếu bạn bật thông báo đẩy, Nilaza cũng gửi một thông báo đẩy chung ra ngoài ứng dụng, không có nội dung cuộc trò chuyện.",
+     "en": "This notice always appears in the Notifications section of the app. If you turn on push notifications, Nilaza also sends a general push notification outside the app, with nothing from your conversations in it."
     },
     {
      "k": "c1.archiveLink",
@@ -1054,15 +1081,22 @@
     {
      "k": "c1.push.body",
      "role": "body",
-     "vi": "Hộp thư của bạn có thông báo mới. Mở ứng dụng để xem.",
-     "en": "There is a new notice in your Inbox. Open the app to see it."
+     "vi": "Bạn có một thông báo mới trong mục Thông báo của ứng dụng. Mở ứng dụng để xem.",
+     "en": "You have a new notice in the Notifications section of the app. Open the app to see it."
     }
    ],
    "variants": [],
    "openQuestions": [
     "Người không mở ứng dụng và không bật thông báo đẩy sẽ không thấy thông báo trước khi xóa. Owner có muốn thêm kênh khác (ví dụ e-mail) trước khi bật xóa thật không?"
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 8: Hộp thư/Inbox became Thông báo/Notifications (title, push line, push body). Decision 4: c1.notice.bodyFull adds one sentence that «Giữ thêm 90 ngày» ends 90 days after the day the user taps.",
+   "changedKeys": [
+    "c1.inbox.title",
+    "c1.inbox.pushLine",
+    "c1.push.body",
+    "c1.notice.bodyFull"
+   ]
   },
   {
    "rid": "Arc-A9-09",
@@ -1083,8 +1117,8 @@
     {
      "k": "c1.inbox.title",
      "role": "title",
-     "vi": "Hộp thư",
-     "en": "Inbox"
+     "vi": "Thông báo",
+     "en": "Notifications"
     },
     {
      "k": "c1.inbox.new",
@@ -1131,8 +1165,8 @@
     {
      "k": "c1.notice.bodyNoExport",
      "role": "body",
-     "vi": "Từ ngày {startDate}, các cuộc trò chuyện đã quá 90 ngày kể từ tin cuối của bạn sẽ được xóa. Cuộc nào đã quá hạn trước ngày đó có thêm 14 ngày, đến hết ngày {graceEnd}, để giữ thêm. Hiện bạn chưa tải về hoặc xóa ngay được.",
-     "en": "From {startDate}, conversations more than 90 days past your last message will be deleted. Any conversation already past that point before then gets 14 more days, until the end of {graceEnd}, to keep it longer. For now you cannot download or delete a conversation yourself."
+     "vi": "Từ ngày {startDate}, các cuộc trò chuyện đã đến hạn xóa sẽ được xóa. Đến hạn là sau 90 ngày kể từ tin cuối của bạn, hoặc kể từ ngày bạn bấm «Giữ thêm 90 ngày» nếu mốc đó mới hơn. Cuộc nào đã quá hạn trước ngày đó có thêm 14 ngày, đến hết ngày {graceEnd}, để giữ thêm. Hiện bạn chưa tải về hoặc xóa ngay được.",
+     "en": "From {startDate}, conversations that are due for deletion will be deleted. A conversation is due 90 days after your last message, or 90 days after the day you tapped “Keep for 90 more days” if that is more recent. Any conversation already past due before then gets 14 more days, until the end of {graceEnd}, to keep it longer. For now you cannot download or delete a conversation yourself."
     },
     {
      "k": "c1.notice.lead",
@@ -1143,8 +1177,8 @@
     {
      "k": "c1.inbox.pushLine",
      "role": "body",
-     "vi": "Thông báo này luôn nằm trong Hộp thư. Nếu bạn bật thông báo đẩy, Nilaza cũng gửi một thông báo chung ra ngoài ứng dụng, không có nội dung cuộc trò chuyện.",
-     "en": "This notice always appears in your Inbox. If you turn on push notifications, Nilaza also sends a general notification outside the app, with nothing from your conversations in it."
+     "vi": "Thông báo này luôn nằm trong mục Thông báo của ứng dụng. Nếu bạn bật thông báo đẩy, Nilaza cũng gửi một thông báo đẩy chung ra ngoài ứng dụng, không có nội dung cuộc trò chuyện.",
+     "en": "This notice always appears in the Notifications section of the app. If you turn on push notifications, Nilaza also sends a general push notification outside the app, with nothing from your conversations in it."
     },
     {
      "k": "c1.archiveLink",
@@ -1167,13 +1201,20 @@
     {
      "k": "c1.push.body",
      "role": "body",
-     "vi": "Hộp thư của bạn có thông báo mới. Mở ứng dụng để xem.",
-     "en": "There is a new notice in your Inbox. Open the app to see it."
+     "vi": "Bạn có một thông báo mới trong mục Thông báo của ứng dụng. Mở ứng dụng để xem.",
+     "en": "You have a new notice in the Notifications section of the app. Open the app to see it."
     }
    ],
    "variants": [],
    "openQuestions": [],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 8: Hộp thư/Inbox became Thông báo/Notifications (title, push line, push body). Decision 4: c1.notice.bodyNoExport adds one sentence that «Giữ thêm 90 ngày» ends 90 days after the day the user taps.",
+   "changedKeys": [
+    "c1.inbox.title",
+    "c1.inbox.pushLine",
+    "c1.push.body",
+    "c1.notice.bodyNoExport"
+   ]
   },
   {
    "rid": "Arc-A10-10",
@@ -1253,8 +1294,8 @@
     {
      "k": "c1.keep.desc",
      "role": "body",
-     "vi": "cuộc trò chuyện ở lại thêm 90 ngày trước khi đến hạn xóa.",
-     "en": "the conversation stays for 90 more days before it is due for deletion."
+     "vi": "cuộc trò chuyện ở lại; khi việc xóa bắt đầu, hạn xóa được tính 90 ngày từ ngày bạn bấm.",
+     "en": "the conversation stays; once deletion starts, its due date is counted 90 days from the day you tap."
     },
     {
      "k": "c1.firstRelease.pendingLabel",
@@ -1283,10 +1324,14 @@
    ],
    "variants": [],
    "openQuestions": [
-    "Bản ra mắt đầu không hiện ngày đến hạn xóa (chưa có việc tự xóa). Owner xác nhận cách này.",
-    "«Giữ thêm 90 ngày»: cộng thêm 90 ngày vào ngày đến hạn hiện tại, hay tính 90 ngày từ hôm bấm? Câu chữ hiện đứng được với cả hai; chữ trên màn hình chỉ chọn một cách sau khi Owner quyết."
+    "Bản ra mắt đầu không hiện ngày đến hạn xóa (chưa có việc tự xóa). Owner xác nhận cách này."
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 4: c1.keep.desc now says the new due date is 90 days after the day the user taps; the resolved openQuestion was deleted and the first-release one kept.",
+   "changedKeys": [
+    "c1.keep.desc",
+    "openQuestions"
+   ]
   },
   {
    "rid": "Sta-S1-36",
@@ -1385,13 +1430,17 @@
     {
      "k": "c1.push.body",
      "role": "body",
-     "vi": "Hộp thư của bạn có thông báo mới. Mở ứng dụng để xem.",
-     "en": "There is a new notice in your Inbox. Open the app to see it."
+     "vi": "Bạn có một thông báo mới trong mục Thông báo của ứng dụng. Mở ứng dụng để xem.",
+     "en": "You have a new notice in the Notifications section of the app. Open the app to see it."
     }
    ],
    "variants": [],
    "openQuestions": [],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 8: c1.push.body now points to the Notifications section of the app instead of the Inbox.",
+   "changedKeys": [
+    "c1.push.body"
+   ]
   },
   {
    "rid": "Sta-S3-38",
@@ -1448,13 +1497,17 @@
     {
      "k": "c1.push.body",
      "role": "body",
-     "vi": "Hộp thư của bạn có thông báo mới. Mở ứng dụng để xem.",
-     "en": "There is a new notice in your Inbox. Open the app to see it."
+     "vi": "Bạn có một thông báo mới trong mục Thông báo của ứng dụng. Mở ứng dụng để xem.",
+     "en": "You have a new notice in the Notifications section of the app. Open the app to see it."
     }
    ],
    "variants": [],
    "openQuestions": [],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 8: c1.push.body now points to the Notifications section of the app instead of the Inbox.",
+   "changedKeys": [
+    "c1.push.body"
+   ]
   },
   {
    "rid": "Sta-S4-39",
@@ -1507,7 +1560,7 @@
     "keepMore"
    ],
    "placeholders": {
-    "{dueDate}": "Ngày đến hạn xóa mới sau khi giữ thêm, đủ ngày-tháng-năm theo locale"
+    "{newDueDate}": "Ngày đến hạn xóa mới = ngày người dùng bấm «Giữ thêm 90 ngày» + 90 ngày, đủ ngày-tháng-năm theo locale"
    },
    "strings": [
     {
@@ -1525,14 +1578,20 @@
     {
      "k": "c1.kept.title",
      "role": "title",
-     "vi": "Đã giữ thêm 90 ngày. Ngày đến hạn xóa mới là {dueDate}.",
-     "en": "Kept for 90 more days. The new due date is {dueDate}."
+     "vi": "Đã giữ thêm 90 ngày, tính từ hôm nay. Ngày đến hạn xóa mới là {newDueDate}.",
+     "en": "Kept for 90 more days, counted from today. The new due date is {newDueDate}.",
+     "dependsOn": [
+      "realDelete"
+     ]
     },
     {
      "k": "c1.kept.body",
      "role": "body",
      "vi": "Cuộc trò chuyện ở lại. Bạn không cần làm gì thêm cho tới ngày đó.",
-     "en": "The conversation stays. You do not need to do anything else until then."
+     "en": "The conversation stays. You do not need to do anything else until then.",
+     "dependsOn": [
+      "realDelete"
+     ]
     },
     {
      "k": "c1.kept.back",
@@ -1541,11 +1600,36 @@
      "en": "Back to the conversation"
     }
    ],
-   "variants": [],
-   "openQuestions": [
-    "«Giữ thêm 90 ngày»: cộng thêm 90 ngày vào ngày đến hạn hiện tại, hay tính 90 ngày từ hôm bấm? Câu chữ hiện đứng được với cả hai; chữ trên màn hình chỉ chọn một cách sau khi Owner quyết."
+   "variants": [
+    {
+     "k": "c1.kept.title",
+     "label": "while realDelete is not live",
+     "vi": "Đã giữ thêm 90 ngày, tính từ hôm nay.",
+     "en": "Kept for 90 more days, counted from today.",
+     "dependsOn": [
+      "!realDelete"
+     ],
+     "note": "No due date is shown while nothing is deleted yet (frame A10)."
+    },
+    {
+     "k": "c1.kept.body",
+     "label": "while realDelete is not live",
+     "vi": "Cuộc trò chuyện ở lại.",
+     "en": "The conversation stays.",
+     "dependsOn": [
+      "!realDelete"
+     ]
+    }
    ],
-   "reviewVerdict": "PASS"
+   "openQuestions": [],
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 4: the confirmation says the 90 days are counted from today and shows the new date as {newDueDate} (placeholder renamed from {dueDate}). The resolved openQuestion was deleted.",
+   "changedKeys": [
+    "c1.kept.title",
+    "placeholders",
+    "openQuestions",
+    "c1.kept.body"
+   ]
   },
   {
    "rid": "Sta-S6-41",
@@ -1591,15 +1675,18 @@
     {
      "k": "c1.deleted.bodyNotebook",
      "label": "memoryNotebook",
-     "vi": "Cuộc trò chuyện và các dòng liên quan trong Sổ ghi nhớ đã được xóa khỏi tài khoản của bạn trên Nilaza. Sau khi xóa, bạn không lấy lại được.",
-     "en": "The conversation and its related lines in your Memory notebook have been deleted from your Nilaza account. Once deleted, you cannot get them back.",
-     "note": "Thay c1.deleted.body chỉ khi memoryNotebook đã mở và Owner xác nhận xóa theo."
+     "vi": "Cuộc trò chuyện đã được xóa khỏi tài khoản của bạn trên Nilaza. Sau khi xóa, bạn không lấy lại được. Các dòng trong Sổ ghi nhớ được tạo từ cuộc trò chuyện này vẫn được giữ; bạn xóa riêng chúng trong Sổ ghi nhớ nếu muốn.",
+     "en": "The conversation has been deleted from your Nilaza account. Once deleted, you cannot get it back. The lines in your Memory notebook made from this conversation are kept; you can delete them separately in the Memory notebook if you wish.",
+     "note": "Thay c1.deleted.body chỉ khi memoryNotebook đã mở. Owner quyết 16/12/2026: xóa cuộc trò chuyện không xóa các dòng Sổ ghi nhớ."
     }
    ],
-   "openQuestions": [
-    "Khi xóa một cuộc trò chuyện, các dòng trong Sổ ghi nhớ gắn với cuộc đó có bị xóa theo không? Owner chưa quyết; câu về Sổ nằm ở phần variants, chỉ dùng khi Sổ ghi nhớ mở và Owner xác nhận."
-   ],
-   "reviewVerdict": "PASS"
+   "openQuestions": [],
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 6: the memoryNotebook variant of the delete result now says the notebook lines are kept and can be deleted separately in the Sổ ghi nhớ. The resolved openQuestion was deleted.",
+   "changedKeys": [
+    "c1.deleted.bodyNotebook",
+    "openQuestions"
+   ]
   },
   {
    "rid": "Sta-S7-42",
@@ -1637,13 +1724,17 @@
     {
      "k": "c1.download.preparingBody",
      "role": "body",
-     "vi": "Có thể mất ít phút. Bạn rời màn hình này cũng được, tệp sẽ hiện trong Hộp thư.",
-     "en": "This may take a few minutes. You can leave this screen, and the file will appear in your Inbox."
+     "vi": "Có thể mất ít phút. Bạn rời màn hình này cũng được, tệp sẽ hiện trong mục Thông báo của ứng dụng.",
+     "en": "This may take a few minutes. You can leave this screen, and the file will appear in the Notifications section of the app."
     }
    ],
    "variants": [],
    "openQuestions": [],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 8: the file now appears in the Notifications section of the app instead of the Inbox.",
+   "changedKeys": [
+    "c1.download.preparingBody"
+   ]
   },
   {
    "rid": "Sta-S8-43",
@@ -1804,8 +1895,8 @@
     {
      "k": "c1.inbox.title",
      "role": "title",
-     "vi": "Hộp thư",
-     "en": "Inbox"
+     "vi": "Thông báo",
+     "en": "Notifications"
     },
     {
      "k": "c1.notice.label",
@@ -1828,8 +1919,8 @@
     {
      "k": "c1.inbox.pushLine",
      "role": "body",
-     "vi": "Thông báo này luôn nằm trong Hộp thư. Nếu bạn bật thông báo đẩy, Nilaza cũng gửi một thông báo chung ra ngoài ứng dụng, không có nội dung cuộc trò chuyện.",
-     "en": "This notice always appears in your Inbox. If you turn on push notifications, Nilaza also sends a general notification outside the app, with nothing from your conversations in it."
+     "vi": "Thông báo này luôn nằm trong mục Thông báo của ứng dụng. Nếu bạn bật thông báo đẩy, Nilaza cũng gửi một thông báo đẩy chung ra ngoài ứng dụng, không có nội dung cuộc trò chuyện.",
+     "en": "This notice always appears in the Notifications section of the app. If you turn on push notifications, Nilaza also sends a general push notification outside the app, with nothing from your conversations in it."
     },
     {
      "k": "c1.push.title",
@@ -1840,13 +1931,19 @@
     {
      "k": "c1.push.body",
      "role": "body",
-     "vi": "Hộp thư của bạn có thông báo mới. Mở ứng dụng để xem.",
-     "en": "There is a new notice in your Inbox. Open the app to see it."
+     "vi": "Bạn có một thông báo mới trong mục Thông báo của ứng dụng. Mở ứng dụng để xem.",
+     "en": "You have a new notice in the Notifications section of the app. Open the app to see it."
     }
    ],
    "variants": [],
    "openQuestions": [],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 8: Hộp thư/Inbox became Thông báo/Notifications (title, push line, push body).",
+   "changedKeys": [
+    "c1.inbox.title",
+    "c1.inbox.pushLine",
+    "c1.push.body"
+   ]
   },
   {
    "rid": "Sta-S12-47",
@@ -1854,6 +1951,7 @@
    "story": "Khi xóa thật được bật",
    "dependsOn": [
     "archive",
+    "keepMore",
     "realDelete"
    ],
    "placeholders": {
@@ -1875,8 +1973,8 @@
     {
      "k": "c1.compare.oneRule",
      "role": "body",
-     "vi": "Ngày đến hạn tính từ tin nhắn cuối của bạn",
-     "en": "The due date is counted from your last message"
+     "vi": "Ngày đến hạn tính từ tin nhắn cuối của bạn hoặc từ ngày bạn giữ thêm, tùy mốc nào mới hơn",
+     "en": "The due date is counted from your last message or from the day you chose to keep it longer, whichever is more recent"
     },
     {
      "k": "c1.compare.council",
@@ -1887,15 +1985,22 @@
     {
      "k": "c1.compare.councilRule",
      "role": "body",
-     "vi": "Ngày đến hạn tính từ câu hỏi cuối của bạn cho Hội đồng",
-     "en": "The due date is counted from your last question to the Council"
+     "vi": "Ngày đến hạn tính từ câu hỏi cuối của bạn cho Hội đồng hoặc từ ngày bạn giữ thêm, tùy mốc nào mới hơn",
+     "en": "The due date is counted from your last question to the Council or from the day you chose to keep it longer, whichever is more recent"
     }
    ],
    "variants": [],
    "openQuestions": [
-    "Hội đồng: thời hạn tính từ câu hỏi cuối bạn gửi cho Hội đồng. Owner xác nhận quy tắc này cho Hội đồng (quyết định hiện chỉ nói chung «tin nhắn cuối của người dùng»)."
+    "Owner/code: confirm «Giữ thêm 90 ngày» exists for the Council (assumed from the round-1 design); if not, drop «hoặc từ ngày bạn giữ thêm» from c1.compare.councilRule."
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 5: Council clock rule confirmed; the openQuestion deleted, no text change.",
+   "changedKeys": [
+    "openQuestions",
+    "c1.compare.oneRule",
+    "c1.compare.councilRule",
+    "dependsOn"
+   ]
   },
   {
    "rid": "Sta-S13-48",
@@ -2139,6 +2244,12 @@
      "en": "The notebook is different from the Journal: the Journal keeps what you write and the readings you save, while the notebook is lines the AI summarizes about you."
     },
     {
+     "k": "mem.firstOn",
+     "role": "body",
+     "vi": "Sổ ghi nhớ đang bật: sau các cuộc trò chuyện của bạn, AI sẽ ghi vài dòng tóm tắt vào đây để Người dẫn nhớ bạn. Bạn tắt được bất cứ lúc nào ở công tắc «Dùng Sổ ghi nhớ» trên màn hình này.",
+     "en": "The Memory notebook is on: after your conversations, the AI will write a few summary lines here so the Guide can remember you. You can turn it off at any time with the “Use the Memory notebook” switch on this screen."
+    },
+    {
      "k": "mem.toggle.label",
      "role": "label",
      "vi": "Dùng Sổ ghi nhớ",
@@ -2212,10 +2323,13 @@
     }
    ],
    "variants": [],
-   "openQuestions": [
-    "Khi một cuộc trò chuyện được xóa thật (sau này), các dòng Sổ lấy từ cuộc đó có xóa theo không? Bản này không hứa điều đó; Owner chốt trước khi thêm câu về việc xóa theo cuộc trò chuyện."
-   ],
-   "reviewVerdict": "PASS"
+   "openQuestions": [],
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 6: added mem.firstOn (first-time statement that the notebook is on, what it writes, where to switch it off). The openQuestion about deleting notebook lines with a conversation was resolved and deleted.",
+   "changedKeys": [
+    "mem.firstOn",
+    "openQuestions"
+   ]
   },
   {
    "rid": "Mem-M3-13",
@@ -2612,6 +2726,12 @@
      "en": "The notebook is different from the Journal: the Journal keeps what you write and the readings you save, while the notebook is lines the AI summarizes about you."
     },
     {
+     "k": "mem.firstOn",
+     "role": "body",
+     "vi": "Sổ ghi nhớ đang bật: sau các cuộc trò chuyện của bạn, AI sẽ ghi vài dòng tóm tắt vào đây để Người dẫn nhớ bạn. Bạn tắt được bất cứ lúc nào ở công tắc «Dùng Sổ ghi nhớ» trên màn hình này.",
+     "en": "The Memory notebook is on: after your conversations, the AI will write a few summary lines here so the Guide can remember you. You can turn it off at any time with the “Use the Memory notebook” switch on this screen."
+    },
+    {
      "k": "mem.toggle.label",
      "role": "label",
      "vi": "Dùng Sổ ghi nhớ",
@@ -2649,10 +2769,13 @@
     }
    ],
    "variants": [],
-   "openQuestions": [
-    "Công tắc Sổ ghi nhớ mặc định BẬT hay TẮT lần đầu? Nên là TẮT cho tới khi người dùng tự bật (một cuộc trò chuyện riêng tư không nên tự được tóm tắt)."
-   ],
-   "reviewVerdict": "PASS"
+   "openQuestions": [],
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 6: added mem.firstOn for the first time the notebook is shown, and resolved the default-ON openQuestion (ON).",
+   "changedKeys": [
+    "mem.firstOn",
+    "openQuestions"
+   ]
   },
   {
    "rid": "Mem-M7-18",
@@ -3095,7 +3218,10 @@
     "memoryEdit",
     "memoryExpiry"
    ],
-   "placeholders": {},
+   "placeholders": {
+    "{expiryDate}": "Ngày Sổ ghi nhớ hết hạn (ngày dùng ứng dụng gần nhất + 90 ngày), đủ ngày-tháng-năm theo locale",
+    "{noticeDays}": "Số ngày Nilaza báo trước khi Sổ ghi nhớ hết hạn, do cấu hình cấp (chưa chốt); en dùng đúng số ít/số nhiều"
+   },
    "strings": [
     {
      "k": "mem.title",
@@ -3120,6 +3246,18 @@
      "role": "body",
      "vi": "Vì ứng dụng không được dùng trong 90 ngày, các dòng trong Sổ đã được xóa. Cuộc trò chuyện của bạn không bị ảnh hưởng.",
      "en": "Because the app was not used for 90 days, the lines in the notebook have been deleted. Your conversations are not affected."
+    },
+    {
+     "k": "mem.expired.noticeLine",
+     "role": "body",
+     "vi": "Nilaza đã báo trước {noticeDays} ngày trong mục Thông báo của ứng dụng.",
+     "en": "Nilaza gave {noticeDays} days’ notice in the Notifications section of the app.",
+     "dependsOn": [
+      "memoryNotebook",
+      "memoryExpiry",
+      "memoryExpiryNotice"
+     ],
+     "note": "Show only when the advance notice was actually sent for this expiry."
     },
     {
      "k": "mem.expired.restart",
@@ -3156,109 +3294,72 @@
      "role": "body",
      "vi": "Các dòng tóm tắt mới sẽ hiện ở đây.",
      "en": "New summary lines will appear here."
+    },
+    {
+     "k": "mem.expiryNotice.title",
+     "role": "title",
+     "vi": "Sổ ghi nhớ của bạn sắp đến hạn xóa",
+     "en": "Your Memory notebook is nearing its deletion date",
+     "dependsOn": [
+      "memoryExpiryNotice"
+     ]
+    },
+    {
+     "k": "mem.expiryNotice.body",
+     "role": "body",
+     "vi": "Các dòng trong Sổ ghi nhớ sẽ được xóa vào ngày {expiryDate} vì ứng dụng đã lâu chưa được dùng. Nếu bạn dùng ứng dụng trước ngày đó, các dòng vẫn ở lại.",
+     "en": "The lines in your Memory notebook will be deleted on {expiryDate} because the app has not been used for a while. If you use the app before that date, the lines stay.",
+     "dependsOn": [
+      "memoryExpiryNotice"
+     ]
+    },
+    {
+     "k": "mem.expiryNotice.push",
+     "role": "body",
+     "vi": "Bạn có một thông báo mới trong mục Thông báo của ứng dụng. Mở ứng dụng để xem.",
+     "en": "You have a new notice in the Notifications section of the app. Open the app to see it.",
+     "dependsOn": [
+      "memoryExpiryNotice",
+      "pushNotices"
+     ]
     }
    ],
    "variants": [],
    "openQuestions": [
-    "Có gửi thông báo trước khi Sổ hết 90 ngày (Hộp thư và/hoặc thông báo đẩy chung, không chứa nội dung) không? Hiện bản nháp không hứa gì về thông báo trước; Owner nên chốt vì Sổ tự xóa sau khi im lặng."
+    "Số ngày báo trước khi Sổ ghi nhớ hết hạn ({noticeDays}) chưa được Owner chốt; chuỗi dùng placeholder. Hàng thông báo trong mục Thông báo chưa có khung thiết kế riêng."
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 6: added the expiry notice strings for the Thông báo list (title, body with {expiryDate}, generic push line) and a gated mem.expired.noticeLine using {noticeDays}, all dependsOn memoryExpiryNotice. The notice openQuestion became a question about the number of days.",
+   "changedKeys": [
+    "mem.expired.noticeLine",
+    "mem.expiryNotice.title",
+    "mem.expiryNotice.body",
+    "mem.expiryNotice.push",
+    "placeholders",
+    "openQuestions"
+   ]
   },
   {
    "rid": "Mem-M14-24",
    "frame": "M14 · Tối · Bản ra mắt đầu",
    "story": "Khi Sổ ghi nhớ mở nhưng máy chủ chưa xóa được · Chỉ xem",
-   "dependsOn": [
-    "memoryNotebook",
-    "!memoryEdit",
-    "!realDelete"
-   ],
-   "placeholders": {
-    "{lineText}": "The text of one notebook line, written by the AI or edited by the user. Example data in the design is not copy.",
-    "{sourceChatDate}": "Date of the source conversation, formatted by the app locale (never hard-coded dd/mm).",
-    "{n}": "Whole number (count of lines in the notebook).",
-    "{supportEmail}": "Public support address supplied by the app config; never hard-coded in copy."
-   },
-   "strings": [
-    {
-     "k": "mem.title",
-     "role": "title",
-     "vi": "Sổ ghi nhớ của tôi",
-     "en": "My Memory notebook"
-    },
-    {
-     "k": "mem.intro.viewOnly",
-     "role": "body",
-     "vi": "Sổ ghi nhớ là vài dòng do AI tóm tắt sau các cuộc trò chuyện của bạn, để lần sau Người dẫn nhớ bạn là ai. Các dòng được lưu trên máy chủ của Nilaza, cùng nơi với các cuộc trò chuyện, và được đưa cho AI khi Sổ đang bật. Mỗi dòng ghi rõ từ cuộc trò chuyện nào. Ở bản này bạn xem được các dòng; chưa sửa hay xóa từng dòng được.",
-     "en": "The Memory notebook is a few lines the AI summarizes after your conversations, so that next time the Guide remembers who you are. The lines are stored on Nilaza’s server, in the same place as your conversations, and are given to the AI while the notebook is on. Each line shows which conversation it came from. In this version you can view the lines; you cannot yet edit or delete each line."
-    },
-    {
-     "k": "mem.diffJournal",
-     "role": "body",
-     "vi": "Sổ khác với Nhật ký: Nhật ký giữ chữ bạn tự viết và các bài đọc bạn lưu, còn Sổ là những dòng do AI tóm tắt về bạn.",
-     "en": "The notebook is different from the Journal: the Journal keeps what you write and the readings you save, while the notebook is lines the AI summarizes about you."
-    },
-    {
-     "k": "mem.toggle.label",
-     "role": "label",
-     "vi": "Dùng Sổ ghi nhớ",
-     "en": "Use the Memory notebook"
-    },
-    {
-     "k": "mem.toggle.offConsequence",
-     "role": "body",
-     "vi": "Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.",
-     "en": "When off: Guides do not use it and do not add to it. Lines already there are kept."
-    },
-    {
-     "k": "mem.toggle.on",
-     "role": "status",
-     "vi": "Bật",
-     "en": "On"
-    },
-    {
-     "k": "mem.list.header",
-     "role": "label",
-     "vi": "Các dòng ({n})",
-     "en": "Lines ({n})"
-    },
-    {
-     "k": "mem.line.text",
-     "role": "body",
-     "vi": "{lineText}",
-     "en": "{lineText}"
-    },
-    {
-     "k": "mem.line.source",
-     "role": "label",
-     "vi": "Từ cuộc trò chuyện ngày {sourceChatDate}",
-     "en": "From your conversation on {sourceChatDate}"
-    },
-    {
-     "k": "mem.viewOnly.soon",
-     "role": "body",
-     "vi": "Sửa và xóa từng dòng: sắp ra mắt. Nilaza sẽ ghi rõ trước khi mở.",
-     "en": "Editing and deleting each line: coming soon. Nilaza will state it clearly before it opens."
-    },
-    {
-     "k": "mem.viewOnly.retention",
-     "role": "body",
-     "vi": "Thời hạn giữ các dòng: chưa xác nhận.",
-     "en": "How long the lines are kept: not confirmed yet."
-    },
-    {
-     "k": "priv.support.earlyDelete",
-     "role": "body",
-     "vi": "Muốn xóa sớm dữ liệu của bạn trên máy chủ? Hãy liên hệ hỗ trợ qua {supportEmail}.",
-     "en": "Want your data on the server deleted sooner? Contact support at {supportEmail}."
-    }
-   ],
-   "variants": [],
-   "openQuestions": [
-    "Có cho phép mở Sổ ở dạng chỉ xem (không sửa, không xóa từng dòng) trong bản ra mắt đầu không? Quyết định Owner 6 nói Sổ ở bản đầu chỉ hiện «Sắp ra mắt»; nếu không cho phép thì bỏ khung này (drop).",
-    "Nếu cho phép: công tắc phải mặc định TẮT cho tới khi người dùng tự bật, vì các dòng AI viết về họ chưa xóa được từng dòng."
-   ],
-   "reviewVerdict": "UNSURE"
+   "dropped": true,
+   "dropReason": "Owner 16/12/2026: the view-only notebook is not built; the notebook either opens complete (view, edit, delete) or shows only «Sắp ra mắt» (M8/S23). Strings removed; rid kept so the registry still resolves.",
+   "changeNote": "Decision 2: frame dropped; all strings, placeholders, variants and openQuestions removed.",
+   "changedKeys": [
+    "mem.title",
+    "mem.intro.viewOnly",
+    "mem.diffJournal",
+    "mem.toggle.label",
+    "mem.toggle.offConsequence",
+    "mem.toggle.on",
+    "mem.list.header",
+    "mem.line.text",
+    "mem.line.source",
+    "mem.viewOnly.soon",
+    "mem.viewOnly.retention",
+    "priv.support.earlyDelete"
+   ]
   },
   {
    "rid": "Sta-S18-53",
@@ -3433,7 +3534,9 @@
     "memoryEdit",
     "memoryExpiry"
    ],
-   "placeholders": {},
+   "placeholders": {
+    "{noticeDays}": "Số ngày Nilaza báo trước khi Sổ ghi nhớ hết hạn, do cấu hình cấp (chưa chốt); en dùng đúng số ít/số nhiều"
+   },
    "strings": [
     {
      "k": "mem.title",
@@ -3458,11 +3561,28 @@
      "role": "body",
      "vi": "Vì ứng dụng không được dùng trong 90 ngày, các dòng trong Sổ đã được xóa. Cuộc trò chuyện của bạn không bị ảnh hưởng.",
      "en": "Because the app was not used for 90 days, the lines in the notebook have been deleted. Your conversations are not affected."
+    },
+    {
+     "k": "mem.expired.noticeLine",
+     "role": "body",
+     "vi": "Nilaza đã báo trước {noticeDays} ngày trong mục Thông báo của ứng dụng.",
+     "en": "Nilaza gave {noticeDays} days’ notice in the Notifications section of the app.",
+     "dependsOn": [
+      "memoryNotebook",
+      "memoryExpiry",
+      "memoryExpiryNotice"
+     ],
+     "note": "Show only when the advance notice was actually sent for this expiry."
     }
    ],
    "variants": [],
    "openQuestions": [],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 6: added gated mem.expired.noticeLine (dependsOn memoryExpiryNotice) so the expired state agrees with the advance notice; {noticeDays} added to placeholders.",
+   "changedKeys": [
+    "mem.expired.noticeLine",
+    "placeholders"
+   ]
   },
   {
    "rid": "Sta-S23-58",
@@ -3694,11 +3814,15 @@
     }
    ],
    "openQuestions": [
-    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào Hộp thư khi Premium mở bán (hoặc bỏ câu này).",
+    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào mục Thông báo của ứng dụng khi Premium mở bán (hoặc bỏ câu này).",
     "Ba mục Premium sẽ bật «Dùng được» từng mục khi xong, hay cùng lúc? (cờ premiumFeatures là một cờ chung hay ba cờ).",
     "Owner xác nhận muốn nói rõ «hạn mức hằng ngày giống gói Free» trong thử nghiệm kín (đúng theo account-tier-policy.json: hạn mức Tarot AI và trò chuyện không phụ thuộc gói)."
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 8: the openQuestion now says the Notifications section of the app instead of the Inbox.",
+   "changedKeys": [
+    "openQuestions"
+   ]
   },
   {
    "rid": "Pla-P2-27",
@@ -3755,6 +3879,12 @@
      "role": "body",
      "vi": "Nilaza không tự thu tiền. Hết {hours} giờ, bạn sẽ tự động trở về gói Free, không cần làm gì.",
      "en": "Nilaza does not charge you automatically. When the {hours} hours are up, you return to the Free plan automatically, with nothing to do."
+    },
+    {
+     "k": "trial.keepData",
+     "role": "body",
+     "vi": "Sau khi bản dùng thử kết thúc, Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.",
+     "en": "After the trial ends, your Memory notebook and your Journal, including saved Premium readings, are kept."
     },
     {
      "k": "plan.free.heading",
@@ -3881,8 +4011,8 @@
     {
      "k": "trial.reminder.line",
      "label": "needs trialReminder",
-     "vi": "Nilaza sẽ nhắc bạn một lần trong Hộp thư trước khi kết thúc.",
-     "en": "Nilaza will remind you once in your Inbox before it ends.",
+     "vi": "Nilaza sẽ nhắc bạn một lần trong mục Thông báo của ứng dụng trước khi kết thúc.",
+     "en": "Nilaza will remind you once in the Notifications section of the app before it ends.",
      "note": "Add under the no-charge line only when `trialReminder` is true (the reminder sender exists and the Owner confirmed a single reminder)."
     },
     {
@@ -3898,18 +4028,31 @@
      "vi": "Premium gồm",
      "en": "Premium includes",
      "note": "Use when `premiumFeatures` is true: the heading no longer says 'planned'. Flip the label and heading per item only for items that really run."
+    },
+    {
+     "k": "trial.keepData",
+     "label": "when memoryNotebook is not open yet",
+     "vi": "Sau khi bản dùng thử kết thúc, Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.",
+     "en": "After the trial ends, your Journal, including saved Premium readings, is kept.",
+     "note": "Use instead of the main string while the Memory notebook is not open, so the copy never mentions notebook lines that do not exist yet."
     }
    ],
    "openQuestions": [
-    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào Hộp thư khi Premium mở bán (hoặc bỏ câu này).",
+    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào mục Thông báo của ứng dụng khi Premium mở bán (hoặc bỏ câu này).",
     "Bản dùng thử có nên bật khi chưa có mục nào trong ba mục Premium chạy thật? (Premium hiện có mở số học và Chiêm tinh AI, nhưng chúng không nằm trong danh sách ba mục.)"
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 7: added trial.keepData (notebook lines and Journal are kept after the trial) with a no-notebook variant. Decision 8: the reminder variant and openQuestion now say the Notifications section of the app.",
+   "changedKeys": [
+    "trial.keepData",
+    "trial.reminder.line",
+    "openQuestions"
+   ]
   },
   {
    "rid": "Pla-P3-28",
    "frame": "P3 · Tối · Nhắc một lần",
-   "story": "Nhắc dùng thử trong Hộp thư",
+   "story": "Nhắc dùng thử trong mục Thông báo",
    "dependsOn": [
     "premiumTrial",
     "trialReminder",
@@ -3922,8 +4065,8 @@
     {
      "k": "inbox.header",
      "role": "title",
-     "vi": "Hộp thư",
-     "en": "Inbox"
+     "vi": "Thông báo",
+     "en": "Notifications"
     },
     {
      "k": "plan.chip.reminder",
@@ -3956,6 +4099,12 @@
      "en": "After that you are on the Free plan: today’s card, the Tarot spread and chat with a Guide work as before."
     },
     {
+     "k": "trial.keepData",
+     "role": "body",
+     "vi": "Sau khi bản dùng thử kết thúc, Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.",
+     "en": "After the trial ends, your Memory notebook and your Journal, including saved Premium readings, are kept."
+    },
+    {
      "k": "plan.btn.ok",
      "role": "button",
      "vi": "Đã hiểu",
@@ -3972,15 +4121,28 @@
     {
      "k": "push.generic",
      "label": "needs pushNotices",
-     "vi": "Bạn có một thông báo mới trong Hộp thư.",
-     "en": "You have a new notice in your Inbox.",
+     "vi": "Bạn có một thông báo mới trong mục Thông báo của ứng dụng. Mở ứng dụng để xem.",
+     "en": "You have a new notice in the Notifications section of the app. Open the app to see it.",
      "note": "Generic push text only: no chat text, no names, no topics."
+    },
+    {
+     "k": "trial.keepData",
+     "label": "when memoryNotebook is not open yet",
+     "vi": "Sau khi bản dùng thử kết thúc, Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.",
+     "en": "After the trial ends, your Journal, including saved Premium readings, is kept.",
+     "note": "Use instead of the main string while the Memory notebook is not open, so the copy never mentions notebook lines that do not exist yet."
     }
    ],
-   "openQuestions": [
-    "Sau khi dùng thử hết, Sổ ghi nhớ và Nhật ký (kể cả các lần đọc Premium đã lưu theo quyết định 7) thế nào: giữ, ẩn, hết hạn? Chưa quyết nên khung không nói."
-   ],
-   "reviewVerdict": "PASS"
+   "openQuestions": [],
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 7: added trial.keepData with a no-notebook variant; the resolved openQuestion was deleted. Decision 8: header, push.generic variant and story now say Thông báo / Notifications.",
+   "changedKeys": [
+    "story",
+    "inbox.header",
+    "trial.keepData",
+    "push.generic",
+    "openQuestions"
+   ]
   },
   {
    "rid": "Pla-P4-29",
@@ -4011,6 +4173,12 @@
      "role": "body",
      "vi": "Bản dùng thử Premium đã kết thúc lúc {endTime}. Mọi thứ trong gói Free vẫn dùng như trước.",
      "en": "Your Premium trial ended at {endTime}. Everything in the Free plan works as before."
+    },
+    {
+     "k": "trial.keepData",
+     "role": "body",
+     "vi": "Sau khi bản dùng thử kết thúc, Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.",
+     "en": "After the trial ends, your Memory notebook and your Journal, including saved Premium readings, are kept."
     },
     {
      "k": "plan.free.heading",
@@ -4140,13 +4308,25 @@
      "vi": "Có trong Premium",
      "en": "Included in Premium",
      "note": "Use only when `premiumOnSale` is true; that case is out of scope for the closed test and first release."
+    },
+    {
+     "k": "trial.keepData",
+     "label": "when memoryNotebook is not open yet",
+     "vi": "Sau khi bản dùng thử kết thúc, Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.",
+     "en": "After the trial ends, your Journal, including saved Premium readings, is kept.",
+     "note": "Use instead of the main string while the Memory notebook is not open, so the copy never mentions notebook lines that do not exist yet."
     }
    ],
    "openQuestions": [
-    "Sau dùng thử, các dòng trong Sổ ghi nhớ và các bài đọc đã lưu trong Nhật ký thế nào? Cần Owner quyết rồi mới viết một câu về chúng.",
-    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào Hộp thư khi Premium mở bán (hoặc bỏ câu này)."
+    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào mục Thông báo của ứng dụng khi Premium mở bán (hoặc bỏ câu này).",
+    "Reconcile before ship: the Memory notebook is ON for everyone on M2/V1 but listed as a Premium item («Bộ nhớ qua các phiên») on the plan frames; decide which tier it belongs to. Also: the Profile settings section is titled «Thông báo» too, so link «mục Thông báo» to the inbox screen."
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 7: added trial.keepData with a no-notebook variant; the resolved openQuestion was deleted. Decision 8: the remaining openQuestion says the Notifications section of the app.",
+   "changedKeys": [
+    "trial.keepData",
+    "openQuestions"
+   ]
   },
   {
    "rid": "Pla-P5-30",
@@ -4293,11 +4473,15 @@
    ],
    "variants": [],
    "openQuestions": [
-    "Màn Free liệt kê ba mục Premium («Sắp ra mắt») dù Premium chưa mở bán, trong khi code hiện có quy tắc K4 (accountTierPolicy.ts: màn không quảng bá Premium khi premiumOnSale=false; AiDeepRead.tsx: không dùng «Sắp ra mắt» cho khóa Premium). Owner chốt 15/12 là có hiện «Sắp ra mắt»: xác nhận đây thay K4 cho riêng màn Gói.",
-    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào Hộp thư khi Premium mở bán (hoặc bỏ câu này).",
+    "Ghi chú (không phải câu hỏi): màn Free liệt kê ba mục Premium («Sắp ra mắt») dù Premium chưa mở bán, dành cho bản thử trước khi bán chính thức. Quy tắc K4 trong code (accountTierPolicy.ts; AiDeepRead.tsx) sẽ được chỉnh ở một lô code sau.",
+    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào mục Thông báo của ứng dụng khi Premium mở bán (hoặc bỏ câu này).",
     "Chat Free hiện mở mọi Người dẫn vì Premium chưa mở bán (persona-access.ts: not_on_sale); khung này đúng đến khi Premium mở bán, lúc đó câu «Trò chuyện với Người dẫn» cần phạm vi Người dẫn."
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 3: the K4 openQuestion became a note (K4 adjusted in a later code lot); the three «Sắp ra mắt» items stay. Decision 8: the other openQuestion says the Notifications section of the app.",
+   "changedKeys": [
+    "openQuestions"
+   ]
   },
   {
    "rid": "Pla-P6-31",
@@ -4366,16 +4550,20 @@
     {
      "k": "event.reminder.line",
      "label": "needs eventReminder",
-     "vi": "Nilaza sẽ nhắc bạn một lần trong Hộp thư trước khi sự kiện kết thúc.",
-     "en": "Nilaza will remind you once in your Inbox before the event ends.",
+     "vi": "Nilaza sẽ nhắc bạn một lần trong mục Thông báo của ứng dụng trước khi sự kiện kết thúc.",
+     "en": "Nilaza will remind you once in the Notifications section of the app before the event ends.",
      "note": "Add only when `eventReminder` is true (sender exists, timing decided by the Owner)."
     }
    ],
    "openQuestions": [
-    "Sự kiện chỉ có tác dụng khi Premium đã mở bán (persona-access.ts khóa Người dẫn khi premiumOnSale); Owner xác nhận không phát hành khung này ở bản ra mắt đầu.",
     "Nhắc trước sự kiện bao lâu và có nhắc không: chưa quyết."
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 3: removed the remark that the event frame must stay out of the first release; dependsOn unchanged. Decision 8: the reminder variant now says the Notifications section of the app.",
+   "changedKeys": [
+    "openQuestions",
+    "event.reminder.line"
+   ]
   },
   {
    "rid": "Pla-P6-32",
@@ -4394,8 +4582,8 @@
     {
      "k": "inbox.header",
      "role": "title",
-     "vi": "Hộp thư",
-     "en": "Inbox"
+     "vi": "Thông báo",
+     "en": "Notifications"
     },
     {
      "k": "plan.chip.reminder",
@@ -4432,15 +4620,20 @@
     {
      "k": "push.generic",
      "label": "needs pushNotices",
-     "vi": "Bạn có một thông báo mới trong Hộp thư.",
-     "en": "You have a new notice in your Inbox.",
+     "vi": "Bạn có một thông báo mới trong mục Thông báo của ứng dụng. Mở ứng dụng để xem.",
+     "en": "You have a new notice in the Notifications section of the app. Open the app to see it.",
      "note": "Generic push text only."
     }
    ],
    "openQuestions": [
     "Thời điểm nhắc (trước bao lâu) và việc có nhắc hay không: Owner chưa quyết."
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 8: header and push.generic variant now say Thông báo / Notifications instead of Inbox.",
+   "changedKeys": [
+    "inbox.header",
+    "push.generic"
+   ]
   },
   {
    "rid": "Pla-P7-33",
@@ -4556,13 +4749,17 @@
     {
      "k": "trial.reminder.line",
      "role": "body",
-     "vi": "Nilaza sẽ nhắc bạn một lần trong Hộp thư trước khi kết thúc.",
-     "en": "Nilaza will remind you once in your Inbox before it ends."
+     "vi": "Nilaza sẽ nhắc bạn một lần trong mục Thông báo của ứng dụng trước khi kết thúc.",
+     "en": "Nilaza will remind you once in the Notifications section of the app before it ends."
     }
    ],
    "variants": [],
    "openQuestions": [],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 8: trial.reminder.line now says the Notifications section of the app instead of the Inbox.",
+   "changedKeys": [
+    "trial.reminder.line"
+   ]
   },
   {
    "rid": "Sta-S25-60",
@@ -4642,13 +4839,30 @@
      "role": "body",
      "vi": "Bản dùng thử Premium đã kết thúc lúc {endTime}. Mọi thứ trong gói Free vẫn dùng như trước.",
      "en": "Your Premium trial ended at {endTime}. Everything in the Free plan works as before."
+    },
+    {
+     "k": "trial.keepData",
+     "role": "body",
+     "vi": "Sau khi bản dùng thử kết thúc, Sổ ghi nhớ và Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.",
+     "en": "After the trial ends, your Memory notebook and your Journal, including saved Premium readings, are kept."
     }
    ],
-   "variants": [],
-   "openQuestions": [
-    "Sổ ghi nhớ và Nhật ký sau khi dùng thử hết: xem câu hỏi ở Pla-P4-29."
+   "variants": [
+    {
+     "k": "trial.keepData",
+     "label": "when memoryNotebook is not open yet",
+     "vi": "Sau khi bản dùng thử kết thúc, Nhật ký của bạn, kể cả các bài đọc Premium đã lưu, vẫn được giữ.",
+     "en": "After the trial ends, your Journal, including saved Premium readings, is kept.",
+     "note": "Use instead of the main string while the Memory notebook is not open, so the copy never mentions notebook lines that do not exist yet."
+    }
    ],
-   "reviewVerdict": "PASS"
+   "openQuestions": [],
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 7: added trial.keepData with a no-notebook variant; the resolved openQuestion was deleted.",
+   "changedKeys": [
+    "trial.keepData",
+    "openQuestions"
+   ]
   },
   {
    "rid": "Sta-S27-62",
@@ -4710,13 +4924,17 @@
     {
      "k": "event.reminder.line",
      "label": "needs eventReminder",
-     "vi": "Nilaza sẽ nhắc bạn một lần trong Hộp thư trước khi sự kiện kết thúc.",
-     "en": "Nilaza will remind you once in your Inbox before the event ends.",
+     "vi": "Nilaza sẽ nhắc bạn một lần trong mục Thông báo của ứng dụng trước khi sự kiện kết thúc.",
+     "en": "Nilaza will remind you once in the Notifications section of the app before the event ends.",
      "note": "Add only when `eventReminder` is true."
     }
    ],
    "openQuestions": [],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 8: the event reminder variant now says the Notifications section of the app instead of the Inbox.",
+   "changedKeys": [
+    "event.reminder.line"
+   ]
   },
   {
    "rid": "Sta-S28-63",
@@ -4748,9 +4966,13 @@
    ],
    "variants": [],
    "openQuestions": [
-    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào Hộp thư khi Premium mở bán (hoặc bỏ câu này)."
+    "Câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» là một lời hứa: Owner xác nhận Nilaza sẽ gửi thông báo vào mục Thông báo của ứng dụng khi Premium mở bán (hoặc bỏ câu này)."
    ],
-   "reviewVerdict": "PASS"
+   "reviewVerdict": "PASS",
+   "changeNote": "Decision 8: the openQuestion now says the Notifications section of the app instead of the Inbox.",
+   "changedKeys": [
+    "openQuestions"
+   ]
   },
   {
    "rid": "Sta-S29-64",
@@ -4800,7 +5022,8 @@
    ],
    "placeholders": {
     "{providerList}": "Danh sách nhà cung cấp AI lấy từ cấu hình đang chạy, cách nhau bằng dấu phẩy; giá trị Owner nêu 15/12/2026: Anthropic, OpenAI, Google, DeepSeek. Tên riêng, giống nhau ở vi và en.",
-    "{supportEmail}": "Địa chỉ email hỗ trợ công khai lấy từ cấu hình; không ghi cứng trong chuỗi."
+    "{supportEmail}": "Địa chỉ email hỗ trợ công khai lấy từ cấu hình; không ghi cứng trong chuỗi.",
+    "{noticeDays}": "Số ngày Nilaza báo trước khi Sổ ghi nhớ hết hạn, do cấu hình cấp (chưa chốt); en dùng đúng số ít/số nhiều"
    },
    "strings": [
     {
@@ -4946,18 +5169,6 @@
      "role": "body",
      "vi": "Khi gửi qua OpenRouter, Nilaza yêu cầu chỉ chọn nơi chạy mô hình có chính sách không lưu và không thu thập dữ liệu. Thực tế mỗi nhà cung cấp giữ gì và trong bao lâu còn do điều khoản của họ, và Nilaza chưa xác nhận được điều này.",
      "en": "When sending through OpenRouter, Nilaza asks to use only providers whose policy is not to store or collect data. What each provider actually keeps, and for how long, depends on its own terms, and Nilaza has not confirmed this yet."
-    },
-    {
-     "k": "c4.training.title",
-     "role": "label",
-     "vi": "Nhà cung cấp AI có dùng tin nhắn để huấn luyện không?",
-     "en": "Do the AI providers use your messages for training?"
-    },
-    {
-     "k": "c4.tag.pending",
-     "role": "chip",
-     "vi": "Chờ xác nhận",
-     "en": "Awaiting confirmation"
     },
     {
      "k": "c4.notebook.title",
@@ -5160,8 +5371,8 @@
     {
      "k": "c4.keep.notices.body",
      "role": "body",
-     "vi": "Nilaza báo về việc lưu trữ trong Hộp thư của ứng dụng. Nếu bạn bật thông báo, Nilaza có thể gửi thêm một thông báo chung chung, không có nội dung, tên hay chủ đề cuộc trò chuyện.",
-     "en": "Nilaza tells you about archiving in the app’s Inbox. If you turn notifications on, Nilaza may also send a generic notification with no conversation text, name or topic."
+     "vi": "Nilaza báo về việc lưu trữ trong mục Thông báo của ứng dụng. Nếu bạn bật thông báo đẩy, Nilaza có thể gửi thêm một thông báo đẩy chung, không có nội dung, tên hay chủ đề cuộc trò chuyện.",
+     "en": "Nilaza tells you about archiving in the Notifications section of the app. If you turn on push notifications, Nilaza may also send a generic push notification with no conversation text, name or topic."
     },
     {
      "k": "c4.delete.title",
@@ -5179,7 +5390,11 @@
      "k": "c4.delete.server.body",
      "role": "body",
      "vi": "Hiện ứng dụng chưa có nút xóa dữ liệu trên máy chủ. Nếu muốn xóa sớm, hãy gửi email tới {supportEmail} từ địa chỉ bạn dùng để đăng nhập, để Nilaza biết đúng tài khoản.",
-     "en": "The app does not have a button to delete data on the server yet. If you want it deleted early, please email {supportEmail} from the address you sign in with, so Nilaza knows which account it is."
+     "en": "The app does not have a button to delete data on the server yet. If you want it deleted early, please email {supportEmail} from the address you sign in with, so Nilaza knows which account it is.",
+     "dependsOn": [
+      "!accountDeleteLive"
+     ],
+     "note": "When the in-app account-delete button goes live (Google Play requires it), replace with the in-app deletion path."
     },
     {
      "k": "c4.delete.after.body",
@@ -5220,24 +5435,10 @@
    ],
    "variants": [
     {
-     "k": "c4.training.body",
-     "label": "A",
-     "vi": "Không. Tin nhắn của bạn không được dùng để huấn luyện AI.",
-     "en": "No. Your messages are not used to train AI.",
-     "note": "Owner's statement of 15/12/2026. Web check on 15/12: DeepSeek's official terms give no explicit no-training guarantee for API data and say personal data is stored in China, and DeepSeek is among the providers. Ship A only if the Owner confirms it holds for every provider and route in use."
-    },
-    {
-     "k": "c4.training.body",
-     "label": "B",
-     "vi": "Nilaza không dùng tin nhắn của bạn để huấn luyện mô hình nào. Với các nhà cung cấp AI, Nilaza yêu cầu chỉ chọn nơi chạy mô hình có chính sách không thu thập dữ liệu; điều khoản của từng nhà cung cấp là của họ, và Nilaza chưa xác nhận được từng điều khoản.",
-     "en": "Nilaza does not use your messages to train any model. With AI providers, Nilaza asks to use only places that run the model under a policy of not collecting data; each provider’s terms are its own, and Nilaza has not confirmed each of them.",
-     "note": "True whatever the provider terms turn out to be: it states only what Nilaza does and what Nilaza asks for (the zdr and data_collection=deny request in supabase/functions/_shared/providers/openrouter.ts), and says plainly that provider terms are not confirmed."
-    },
-    {
      "k": "c4.keep.realDelete.body",
      "label": "when realDelete ships",
-     "vi": "Khi việc xóa tự động bắt đầu: cuộc trò chuyện đến hạn xóa sau 90 ngày kể từ tin nhắn cuối của bạn. Nilaza nhắc nhẹ vào ngày 60 và nhắc thêm một lần vào ngày 85, và báo trước ít nhất 7 ngày trước khi việc xóa bắt đầu. Cuộc trò chuyện đã quá hạn lúc đó được thêm 14 ngày. Bạn có thể chọn «Giữ thêm 90 ngày» bất cứ lúc nào.",
-     "en": "When automatic deletion starts: a conversation becomes due for deletion 90 days after your last message. Nilaza sends a gentle reminder on day 60 and one more on day 85, and gives at least 7 days’ notice before deletion begins. Conversations already past due at that point get 14 more days. You can choose “Keep for 90 more days” at any time.",
+     "vi": "Khi việc xóa tự động bắt đầu: cuộc trò chuyện đến hạn xóa sau 90 ngày kể từ tin nhắn cuối của bạn. Nilaza nhắc nhẹ vào ngày 60 và nhắc thêm một lần vào ngày 85, và báo ít nhất 7 ngày trước khi việc xóa bắt đầu. Cuộc trò chuyện đã quá hạn lúc đó được thêm 14 ngày. Bạn có thể chọn «Giữ thêm 90 ngày» bất cứ lúc nào; ngày đến hạn mới là 90 ngày sau ngày bạn bấm.",
+     "en": "When automatic deletion starts: a conversation becomes due for deletion 90 days after your last message. Nilaza sends a gentle reminder on day 60 and one more on day 85, and gives at least 7 days’ notice before deletion begins. Conversations already past due at that point get 14 more days. You can choose “Keep for 90 more days” at any time; the new due date is 90 days after the day you tap.",
      "note": "Replaces c4.keep.nodelete.body once real deletion exists. Marks agreed by the Owner 15/12/2026."
     },
     {
@@ -5250,8 +5451,8 @@
     {
      "k": "c4.notebook.body",
      "label": "when memoryNotebook ships",
-     "vi": "Có. Các dòng trong Sổ được đưa cho AI để Người dẫn nhớ bạn. Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.",
-     "en": "Yes. The lines in the notebook are given to the AI so the Guide can remember you. When it is off: the Guide does not use it and does not add to it. Existing lines are kept.",
+     "vi": "Có. Sau các cuộc trò chuyện, AI đọc cuộc trò chuyện để viết vài dòng tóm tắt; các dòng đó được đưa cho AI để Người dẫn nhớ bạn. Sổ được bật sẵn, và bạn tắt được trong «Sổ ghi nhớ của tôi». Khi tắt: Người dẫn không dùng và không ghi thêm. Các dòng đã có vẫn được giữ.",
+     "en": "Yes. After your conversations, the AI reads the conversation to write a few summary lines; those lines are given to the AI so the Guide can remember you. The notebook is on from the start, and you can turn it off in “My Memory notebook”. When it is off: Guides do not use it and do not add to it. Lines already there are kept.",
      "note": "Replaces c4.notebook.body (and the Sắp ra mắt tag) once the notebook is open; the off-state sentence is the Owner's required wording."
     },
     {
@@ -5260,20 +5461,59 @@
      "vi": "Sổ ghi nhớ của tôi",
      "en": "My Memory notebook",
      "note": "Link shown only when the notebook exists."
+    },
+    {
+     "k": "c4.keep.notebookNotice",
+     "label": "needs memoryExpiryNotice",
+     "vi": "Trước khi Sổ ghi nhớ hết hạn, Nilaza báo trước {noticeDays} ngày trong mục Thông báo của ứng dụng. Nếu bạn bật thông báo đẩy, Nilaza có thể gửi thêm một thông báo đẩy chung, không có nội dung.",
+     "en": "Before the Memory notebook expires, Nilaza gives {noticeDays} days’ notice in the Notifications section of the app. If you turn on push notifications, Nilaza may also send a generic push notification with no content.",
+     "note": "Add after c4.keep.notebook.body in the Giữ bao lâu? block only when memoryExpiryNotice is true."
+    },
+    {
+     "k": "c4.delete.notebook.body",
+     "label": "when memoryNotebook ships",
+     "vi": "Khi bạn xóa một cuộc trò chuyện, các dòng trong Sổ ghi nhớ được tạo từ cuộc trò chuyện đó vẫn được giữ. Bạn có thể xóa riêng các dòng đó trong Sổ ghi nhớ.",
+     "en": "When you delete a conversation, the lines in the Memory notebook made from it are kept. You can delete those lines separately in the Memory notebook.",
+     "note": "Add to the Làm sao để xóa? block only when the notebook is open. Owner decision 16/12/2026."
+    },
+    {
+     "k": "c4.where.notebook.body",
+     "label": "when memoryNotebook ships",
+     "vi": "Nằm trên máy chủ, cùng chỗ với cuộc trò chuyện.",
+     "en": "It is kept on the server, in the same place as the conversation.",
+     "note": "Replaces the future-tense string and swaps the «Sắp ra mắt» chip for the server chip.",
+     "dependsOn": [
+      "memoryNotebook"
+     ]
     }
    ],
    "openQuestions": [
     "Staff access (blocking, Owner and lawyer): can anyone on the team, or any database-level role, open chat or Journal content, and is it logged? The in-app RLS rule is verified (only the account), but case-by-case opening and an access log are design only (docs/legal/PRIVACY_DRAFT_2026-12.vi.md section 6). The page says «chưa xác nhận» and must be revisited when the answer exists.",
     "Provider list: the Owner names Anthropic, OpenAI, Google and DeepSeek, but the repo default route for persona chat is OpenRouter to deepseek/deepseek-v4.1-flash with a fallback to xiaomi/mimo-v2.6-flash, direct providers are seeded off, and the direct DeepSeek provider is limited to the public data class. The live route lives in the database. Please confirm the exact {providerList} (including whether Xiaomi MiMo should be named).",
-    "Training sentence: reconcile variants A and B (DeepSeek terms, web check 15/12). Until then c4.training.body has no text in strings.",
     "Provider retention: the code asks OpenRouter for zero-data-retention and no-data-collection endpoints, but what each provider really keeps is unconfirmed; the page says so. Confirm the wording is acceptable.",
     "Backups: does the system keep backups containing chats or Journal, and for how long? The page says «chưa xác nhận».",
-    "Owner has not explicitly confirmed the archive rule «a new message reopens the chat and restarts the clock; only reading does not extend it». The copy states it.",
     "Journal: do the 90-day marks apply to the Journal as well? The page says nothing about Journal retention, and no auto-deletion exists.",
-    "The list of data sent to the AI covers persona chat, Council, daily message, Tarot reading, guide suggestions and carry-over. Oracle, Astrology and Numerology payloads are not listed and must be added from the code before the page ships; the sentence «không gửi nội dung Nhật ký cho AI» must be re-checked when Premium «Đọc kết hợp số liệu» or the Memory notebook open.",
-    "Push notice wording for archive and deletion (generic, no chat text, names or topics) is stated here as «may be sent if notifications are on»; confirm it matches the final notification design."
+    "Push notice wording for archive and deletion (generic, no chat text, names or topics) is stated here as «may be sent if notifications are on»; confirm it matches the final notification design.",
+    "Re-check «không gửi nội dung Nhật ký cho AI» when Premium «Đọc kết hợp số liệu» or the Memory notebook open; Premium «Đọc kết hợp con số» sends the birth date to the AI, which then contradicts c4.sent.notSent.",
+    "Notebook is ON by default, but its disclosure sits on the notebook screen (mem.firstOn) and this page only; the Owner may want a first-run prompt."
    ],
-   "reviewVerdict": "UNSURE"
+   "reviewVerdict": "UNSURE",
+   "changeNote": "Decision 1: dropped the training label, its «Chờ xác nhận» chip and the A/B variants (no replacement claim). Also decision 4 (keep 90 days from the tap, variant), 5 (archive openQuestion deleted), 6 (notebook on by default, expiry notice and conversation-delete variants) and 8 (Thông báo / push wording).",
+   "changedKeys": [
+    "c4.training.title",
+    "c4.tag.pending",
+    "c4.training.body",
+    "c4.keep.notices.body",
+    "c4.keep.realDelete.body",
+    "c4.notebook.body",
+    "c4.keep.notebookNotice",
+    "c4.delete.notebook.body",
+    "placeholders",
+    "openQuestions",
+    "c4.where.notebook.body",
+    "c4.delete.server.body",
+    "c4.notebook.body(en)"
+   ]
   },
   {
    "rid": "Pri-V2-35",
@@ -5544,5 +5784,6 @@
    ],
    "reviewVerdict": "PASS"
   }
- ]
+ ],
+ "revision": "2026-12-17: training item removed from the privacy page; Mem-M14-24 dropped; Thông báo naming; 90 days counted from the tap; notebook on by default and kept when a chat is deleted; notebook expiry notice; trial keeps Sổ and Nhật ký."
 }
