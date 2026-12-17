@@ -175,7 +175,7 @@ test("model tiers: editing marks unsaved, refuses invalid values before the RPC,
   choose(h, '[data-pmt-persona="book-i-ching"]', "");
   choose(h, '[data-pmt-persona="figure-aristotle"]', "deep_knowledge");
   setValue(h, "[data-pmt-note]", "Chờ lâu hơn");
-  assert.equal($(h, "[data-pmt-review]").disabled, true, "publish waits for the draft to be saved");
+  assert.equal($(h, "[data-pmt-review]").getAttribute("aria-disabled"), "true", "publish waits for the draft to be saved");
   click(h, "[data-pmt-save]");
   await drain(h.dom);
   const [name, params, rule] = h.calls("save_ai_persona_model_tiers_draft")[0];
@@ -190,7 +190,7 @@ test("model tiers: editing marks unsaved, refuses invalid values before the RPC,
   assert.deepEqual(clone(h.api.validate(params.config_input)), []);
   assert.match($(h, "[data-pmt-message]").textContent, /Đã lưu nháp phiên bản 2/);
   assert.equal(h.w.NilazaUnsaved.label(), "Không có thay đổi chưa lưu");
-  assert.equal($(h, "[data-pmt-review]").disabled, false);
+  assert.equal($(h, "[data-pmt-review]").getAttribute("aria-disabled"), null);
 });
 
 test("model tiers: own models toggle, step add/remove, premium tier add/remove and the paid wall clock", async () => {
@@ -398,4 +398,26 @@ test("model tiers: the persona list is read once and reused when the page is ope
   await drain(h.dom);
   assert.equal(fetches, 0, "no second download of the 300 KB content seed");
   assert.ok(h.c.querySelector('[data-pmt-persona="figure-aristotle"]'));
+});
+
+test("model tiers: pressing Xem lại & phát hành after editing the draft note explains why nothing opens, and looks blocked", async () => {
+  const h = harness({ rows: [activeRow()] });
+  await drain(h.dom);
+  choose(h, '[data-pmt-persona="figure-aristotle"]', "deep_knowledge");
+  click(h, "[data-pmt-save]");
+  await drain(h.dom);
+  assert.equal($(h, "[data-pmt-review]").getAttribute("aria-disabled"), null, "saved: publish is open");
+  setValue(h, "[data-pmt-note]", "Ok đã thấy thay đổi");
+  const review = $(h, "[data-pmt-review]");
+  assert.equal(review.getAttribute("aria-disabled"), "true");
+  assert.ok(review.classList.contains("is-blocked"), "styled as blocked");
+  review.click();
+  assert.equal(h.c.querySelector("#pmt-dialog"), null, "no dialog while edits are unsaved");
+  const message = $(h, "[data-pmt-message]");
+  assert.equal(message.dataset.pmtMessageKind, "error");
+  assert.match(message.textContent, /Bấm Lưu nháp trước/);
+  click(h, "[data-pmt-save]");
+  await drain(h.dom);
+  click(h, "[data-pmt-review]");
+  assert.ok(h.c.querySelector("#pmt-dialog"), "after saving the note the review dialog opens");
 });
