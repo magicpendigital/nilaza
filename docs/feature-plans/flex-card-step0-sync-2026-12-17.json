@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "ownerAgent": "orchestrator_claude_session",
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Documents only; no code, no table, no function.",
+    "sensitiveData": "No user data read or written. The privacy analysis read code paths only (no .env, no keys). Wording about birth-date handling is a proposal pending content review and Owner decision.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Fictional sample text and bundled pictures on the canvas only.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration, no deploy; merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop if any step would write UI code before the Owner approves the design, or put a privacy claim in the app before it is verified on a build.",
+    "unresolvedHighRisks": []
+  },
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "taskId": "flex-card-step0-sync-2026-12-17",
+  "lane": "Lane D design and content gate for the flexible card lot (step 0 of the Owner-approved plan A of 14/12/2026): boards, content review, customer panel, registry. No code.",
+  "goal": "Sync repository documents with the step-0 boards after the Owner second answer of 17/12/2026: button «Xem →», no «Nhắc nhẹ», option B, privacy wording marked as a target state. Documents only.",
+  "successCriteria": [
+    "Copy doc, registry note and PLAN.md match the canvas version 1797517103-68a9.",
+    "Registry entry is owner-approved only for the drawn design, with the privacy-wording limit written in approvalNote.",
+    "design:contract-check and feature preflight pass."
+  ],
+  "untouchedSurfaces": [
+    "All app code, Edge Functions, SQL, Admin, theme tokens, pictures and data: this step changes documents only."
+  ],
+  "writeScope": [
+    "docs/proposals/FLEX_CARD_STEP0_COPY_2026-12-17.vi.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "PLAN.md"
+  ],
+  "impact": {
+    "entryPoint": "None: no screen or flow changes in this step.",
+    "dataWrite": "None: documents only, no local or server data written.",
+    "backendContract": "None. The analysis found the Home zodiac pulse sends birth data to ai-daily-zodiac-pulse and the delete action clears only the phone copy; these are reported to the Owner, not changed.",
+    "adminVisibility": "None: nothing in Admin changes in this step.",
+    "privacySafety": "Proposed privacy wording avoids claims that the code does not support (no 'xóa được', no 'bất cứ lúc nào', 'ngày sinh gốc' vs 'cung'); the privacy draft does not yet mention the zodiac pulse flow (reported).",
+    "observability": "No new event.",
+    "rollback": "Revert the documents; nothing depends on them.",
+    "surfacesUntouched": "Everything outside the six documents."
+  },
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight were written after the proposal doc, the content review JSON and the boards were drafted (stated honestly in the handoff); no code edit at all in this step."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Boards on the existing canvas as a new page, registry entry draft, contract rows, customer panel run, Owner approval still pending."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Five independent reviewers in round 1, round 2 on the revised text; ownerDecision stays pending."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Four personas on the prototype; premium buyer skipped (no money flow); persona replies after the designer answers were not run."
+    }
+  ],
+  "validationCommands": [
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở trang «Thẻ linh hoạt bước 0 (17/12)» trên canvas; nút thẻ cung chỉ «Xem →»; bảng Invite có banner nói chữ riêng tư là bản mục tiêu.",
+  "residualRisk": "Every finding comes from synthetic personas and AI reviewers, no human specialist and no real user. Nothing was tested on a phone, with a real system font scale or real scrolling. Privacy sentences are read from code, not tested on a deployed build. The pictures were not seen by the personas.",
+  "note": "Documents only; follow-up of docs PR for step 0.",
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Scoped paths and validation."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and preflight protocol."
+    },
+    {
+      "path": "docs/customer-reviews/home-thumbnail-a1-2026-12-03.md",
+      "sha256": "6f18365ffd0f927de32b20ed35f67796432cf89f777c0f6d2ddf48c307b652a4",
+      "reason": "Binding findings F1-F10 for the flexible card lot."
+    },
+    {
+      "path": "docs/proposals/FLEX_CARD_COMPONENT_PROPOSAL_2026-12-14.vi.md",
+      "sha256": "80ebddffa529f3e71d84c1106aed55f9f8a2dcee15f9054bbe0ec717c4311c9c",
+      "reason": "Approved plan A and roadmap step 0."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "2111ff99e2f0fe2d94b34bfb7908c3fe830ab19caf365006133277c662e30149",
+      "reason": "Registry entry of the thumbnail lot and the new draft entry."
+    }
+  ],
+  "workingTreeReview": {
+    "note": "These three files were edited before the record was written (process gap, reported).",
+    "paths": [
+      "docs/proposals/FLEX_CARD_STEP0_COPY_2026-12-17.vi.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "PLAN.md"
+    ]
+  },
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-flex-s0-2026-12-17",
+    "screens": [
+      "flex0-Zodiac",
+      "flex0-Invite",
+      "flex0-Rail",
+      "flex0-Notes"
+    ],
+    "contractScreens": [
+      "flex0-Zodiac",
+      "flex0-Invite",
+      "flex0-Rail",
+      "flex0-Notes"
+    ],
+    "ownerApprovalReference": "Owner 17/12/2026 in chat: «Duyệt và gộp» (after seeing canvas 1797517103-68a9 and the nine second-round decisions). Limit: the privacy wording on flex0-Invite is a target text, not final approved copy."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/flex-card-step0-2026-12-17.md",
+    "purchasePsychology": "No money flow. The invite shows value (a sample question) before asking for the birth date, has a visible 48 dp 'Để sau', no countdown, no dark pattern; the privacy line sits where the date is typed.",
+    "shareMotivation": "Sharing the zodiac card was requested by the social sharer persona and is out of this lot; it must never carry the birth date."
+  }
+}

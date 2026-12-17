@@ -12,7 +12,7 @@ Owner trả lời 17/12: ngưỡng 1.2 / 0.85 / 90 ký tự và peek 28 dp đư�
 | 2 | Đồng ý thứ tự hàng thẻ đề xuất; có thể cân nhắc thứ tự động theo thói quen người dùng | Thứ tự cố định ở bước 2–3. Thứ tự động là ý tưởng lô sau, cần quyết định riêng về dữ liệu hành vi (riêng tư, Admin) |
 | 3 | Đồng ý câu riêng tư theo hướng P3 | Hướng P3 được duyệt. **Chữ cụ thể phải viết lại** vì mục 7 dưới đây đổi sự thật về AI và xóa dữ liệu; chưa duyệt chữ |
 | 4 | Đồng ý quy tắc nhớ «Để sau» | Cần thiết kế cụ thể (nhớ bao lâu, hiện lại khi nào) trong lô thẻ mời |
-| 5 | Nút chỉ cần chữ «Xem» vì tiêu đề đã có tên cung và «hôm nay» | Đổi nút thẻ cung thành «Xem →». Bản vẽ trên canvas còn «Xem góc nhìn hôm nay →», phải cập nhật |
+| 5 | Nút chỉ cần chữ «Xem» vì tiêu đề đã có tên cung và «hôm nay» | Đổi nút thẻ cung thành «Xem →». Đã cập nhật trên canvas 17/12 (bản `1797517103-68a9`) |
 | 6 | Làm luôn lô này; đồng ý không kèm ngày sinh | Không có nút chia sẻ trên thẻ cung ở lô thẻ linh hoạt; chia sẻ cung (nếu có) là lô riêng và không mang ngày sinh |
 | 7 | Câu cung dài: kết hợp ghim thẻ Ngang và rút ngắn hoặc chỉnh cỡ chữ, có tính hệ thống thiết kế | Đề xuất cho lô code: ghim Ngang cho ô Chiêm tinh, kẹp 4 dòng, rút ngắn mẫu câu ở lô riêng (cần sửa hàm máy chủ, cần Owner duyệt deploy). Cỡ chữ không đổi riêng cho thẻ này, chỉ dùng bậc chữ có sẵn |
 | 8 | Đồng ý bỏ «Nhắc nhẹ» khỏi thẻ | Bản vẽ cần bỏ |
@@ -36,13 +36,13 @@ Bảng khách hàng (bốn chân dung giả định) bắt lỗi: chữ thẻ cu
 | Câu thẻ cung, Ma Kết | «Thường gắn với sự kiên trì. Hôm nay, bạn muốn giữ đều đặn việc gì?» |
 | Câu thẻ cung, Thiên Bình | «Thường gắn với sự cân bằng. Hôm nay, điều gì giúp bạn thấy cân bằng?» |
 | Câu thẻ cung, Bọ Cạp | «Thường gắn với chiều sâu. Hôm nay, bạn muốn nhìn kỹ điều gì?» |
-| Nút thẻ cung | «Xem góc nhìn hôm nay →» (Owner chọn với «Xem bầu trời của bạn →») |
+| Nút thẻ cung | «Xem →» (Owner chọn 17/12) |
 | Thẻ mời: nhãn nhỏ, tiêu đề | «Cung hoàng đạo» / «Một câu hỏi nhẹ nhàng theo cung của bạn» |
 | Thẻ mời: thân | «Nhập ngày sinh để Nilaza tính cung Mặt Trời của bạn. Ví dụ: «Hôm nay, bạn muốn giữ đều đặn việc gì?»» (chữ từ 130%: chỉ còn phần ví dụ) |
 | Thẻ mời: nút | «Thêm ngày sinh» (nút chính) / «Để sau» (chữ nhẹ, vùng chạm 48 dp) |
 | Màn nhập: tiêu đề, nhãn, nút | «Thêm ngày sinh của bạn» / «Ngày sinh» / «Lưu ngày sinh» / «Để sau» |
-| Màn nhập: dòng ngắn trên ô nhập | «Dùng để tính cung của bạn. Xem cách lưu và sửa ở «Tìm hiểu thêm».» |
-| Màn nhập: «Tìm hiểu thêm» | «Ngày sinh được lưu trên máy bạn và, nếu bạn đăng nhập, cả trong tài khoản. Để tính cung, Nilaza gửi ngày sinh tới máy chủ của mình; AI không nhận ngày sinh cụ thể của bạn, chỉ cung của bạn có thể dùng để gợi ý. Bạn sửa được 2 lần trong 7 ngày đầu; sau đó cần liên hệ hỗ trợ. Xóa ngày sinh trên máy không xóa bản trong tài khoản.» |
+| Màn nhập: dòng ngắn trên ô nhập | «Dùng để tính cung và bản đồ chiêm tinh của bạn. Xem cách lưu và sửa ở «Tìm hiểu thêm».» (bản MỤC TIÊU, chưa rà lại) |
+| Màn nhập: «Tìm hiểu thêm» | «Ngày sinh được lưu trên máy bạn và, nếu bạn đăng nhập, trong tài khoản. Nilaza gửi ngày sinh tới máy chủ và mô hình AI để tính cung và viết phần chiêm tinh, thần số học cho bạn, theo điều khoản sử dụng dữ liệu bạn đã đồng ý. Bạn sửa được 2 lần trong 7 ngày đầu; sau đó cần liên hệ hỗ trợ. Xóa ngày sinh sẽ xóa cả bản trong tài khoản.» — **bản MỤC TIÊU theo chỉ đạo Owner 17/12; chưa đúng với app hôm nay** (AI chưa nhận ngày sinh, xóa chỉ xóa trên máy); chưa rà nội dung lại; không đưa vào app trước khi lô dữ liệu ngày sinh, điều khoản và màn đồng ý xong |
 | Màn nhập: dòng ngày giáp ranh | «Ngày sinh sát ngày chuyển cung có thể ra cung khác; bản đồ sao đầy đủ (có giờ và nơi sinh) sẽ chính xác hơn.» |
 | Màn nhập: ví dụ, lời hứa sau lưu | «Bạn sẽ nhận một câu hỏi nhẹ như: «Hôm nay, bạn muốn giữ đều đặn việc gì?»» / «Lưu xong, Trang chủ sẽ hiện cung của bạn và câu hỏi đầu tiên.» |
 
