@@ -67,12 +67,12 @@
   },
   {
    "path": "docs/design/ARTIFACT_REGISTRY.json",
-   "sha256": "daf47e972f87c529a35d75aabb6939f39959ec856de176f91007b0f2b5daa699",
+   "sha256": "066ea74e10f456151c1829654fdddda71bbba1480db021dd999b6c73113f889a",
    "reason": "Entry customer-privacy-plan-2026-12-14 đã owner-approved; lô này thêm hồ sơ vào featurePlans."
   },
   {
    "path": "docs/design/SCREEN_CONTRACTS.json",
-   "sha256": "1565d88eca1c0cc3c2c31cb65982c39566d48d6413dcb5fdb56ca949289706e5",
+   "sha256": "7933179ea79ecc81aaecaa0fbc5d819b36dd5e0ad121cc2fbdfb884c5b7262db",
    "reason": "Hàng cust-priv-Privacy; lô này cập nhật trạng thái."
   },
   {
@@ -120,9 +120,21 @@
  },
  "workingTreeReview": {
   "paths": [
-   "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json"
+   "PLAN.md",
+   "apps/mobile/App.tsx",
+   "apps/mobile/src/features/privacy/WhoReadsScreen.tsx",
+   "apps/mobile/src/features/privacy/__tests__/WhoReadsScreen.test.tsx",
+   "apps/mobile/src/features/privacy/__tests__/whoReadsCopy.test.ts",
+   "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+   "apps/mobile/src/features/profile/ProfileHome.tsx",
+   "apps/mobile/src/features/profile/__tests__/ProfileHome.test.tsx",
+   "docs/content-reviews/customer-privacy-c4-trimmed-2026-12-18.json",
+   "docs/design/ARTIFACT_REGISTRY.json",
+   "docs/design/SCREEN_CONTRACTS.json",
+   "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json",
+   "packages/agent-config/ai-provider-disclosure.json"
   ],
-  "note": "Tệp chữ bản rút gọn được dựng và sửa (đối chiếu mã) trước khi lập hồ sơ này, để đưa cho agent rà chữ và đối chiếu mã; mã app do agent Opus 5.5 viết SAU khi preflight đạt."
+  "note": "Tài liệu và mã được sửa trước khi lập hồ sơ này theo thứ tự: tệp chữ rút gọn dựng và sửa để rà; sau khi preflight đạt, agent Opus 5.5 viết mã app, người điều phối sửa chữ vòng hai, hồ sơ rà, sổ đăng ký, hợp đồng màn và PLAN.md."
  },
  "validationCommands": [
   "npm run feature:preflight -- --record docs/feature-plans/customer-privacy-c4-lot-2026-12-18.json",
