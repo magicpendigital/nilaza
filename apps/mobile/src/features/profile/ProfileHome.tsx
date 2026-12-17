@@ -33,7 +33,7 @@ export type ProfileHomeProps = {
   onNotifications: () => void;
   onPrivacy: () => void;
   onUsage: () => void;
-  /** "Gói của bạn" row (Lô 1): plan status such as Premium or free; shown only while the paywall is on. */
+  /** "Gói của bạn" row: always shown (C3, Owner design 14/12/2026); this is its detail line, e.g. the plan status. */
   plan?: string;
   onAccount: () => void;
   onHelp: () => void;
@@ -165,7 +165,7 @@ export function ProfileHome(props: ProfileHomeProps) {
       </Section>
 
       <Section title={vi ? "Tài khoản" : "Account"}>
-        {props.plan ? <Row icon="diamond-outline" title={vi ? "Gói của bạn" : "Your plan"} detail={props.plan} onPress={props.onUsage} /> : null}
+        <Row icon="diamond-outline" testID="profile-plan-row" title={vi ? "Gói của bạn" : "Your plan"} detail={props.plan} onPress={props.onUsage} />
         <Row icon="flash-outline" title={vi ? "Năng lượng hôm nay" : "Today's energy"}
           detail={vi ? "Lượt dùng AI còn lại trong ngày" : "AI uses left today"} onPress={props.onUsage} />
         <Row icon="help-circle-outline" title={vi ? "Trợ giúp" : "Help"} onPress={props.onHelp} />

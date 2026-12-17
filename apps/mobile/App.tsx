@@ -298,9 +298,12 @@ import {
   type AccountTier,
   type OwnerTierPreview,
 } from "./src/features/owner/tierPreview";
-import { premiumOnSale, resolveAccountTier } from "./src/features/owner/accountTierPolicy";
+import { accountTierPolicy, premiumOnSale, resolveAccountTier } from "./src/features/owner/accountTierPolicy";
 import { PaywallPanel } from "./src/features/billing/PaywallPanel";
 import { paywallEnabled } from "./src/features/billing/paywallAccess";
+import { PlanScreen } from "./src/features/billing/PlanScreen";
+import { planCopyLanguage, planRowDetail, planScreenCopy } from "./src/features/billing/planScreenCopy";
+import { resolvePlanScreenState } from "./src/features/billing/planScreenState";
 import { usePremium, type PremiumState } from "./src/features/billing/usePremium";
 import { DeleteAccountBillingNotice } from "./src/features/billing/DeleteAccountBillingNotice";
 import { drawRandomCards } from "./src/features/tarot/randomDraw";
@@ -4018,7 +4021,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     if (permissionStatus === "granted" && nextRegistration.expoPushToken) {
       showToast(language === "vi" ? "Đã bật thông báo cho lời nhắc an toàn." : "Notifications enabled for safe reminders.");
     } else {
-      showToast(language === "vi" ? "Chưa bật được thông báo trên máy. Hộp thư trong app vẫn hoạt động." : "Push unavailable or permission denied. Inbox still works.");
+      showToast(language === "vi" ? "Chưa bật được thông báo trên máy. Thông báo trong app vẫn hoạt động." : "Push unavailable or permission denied. In-app notifications still work.");
     }
   };
 
@@ -6600,6 +6603,9 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 premium={premium}
                 premiumUserId={authState.status === "signed_in" ? scope.userId : undefined}
                 onSignIn={isSupabaseAuthConfigured ? () => { setAuthView("sign-in"); signOutLocally(); } : undefined}
+                onCreateAccount={isSupabaseAuthConfigured ? () => { setAuthView("sign-up"); signOutLocally(); } : undefined}
+                planSignedIn={authState.status === "signed_in"}
+                accountCreatedAt={authState.status === "signed_in" ? authState.user.createdAt : undefined}
                 c={c}
                 signLabel={zodiacPulse.hasBirthDate ? zodiacPulse.sign : undefined}
                 memberSince={authState.status === "signed_in" && authState.user.createdAt
@@ -9581,7 +9587,10 @@ function ProfileScreen({
   initialSection,
   premium,
   premiumUserId,
-  onSignIn
+  onSignIn,
+  onCreateAccount,
+  planSignedIn,
+  accountCreatedAt
 }: {
   c: Copy;
   birthDate: string;
@@ -9650,11 +9659,17 @@ function ProfileScreen({
   premium: PremiumState;
   premiumUserId: string | undefined;
   onSignIn?: () => void;
+  /** «Gói của bạn» (C3) while Premium is not on sale: sign-up for the guest frame, tier-policy inputs. */
+  onCreateAccount?: () => void;
+  planSignedIn: boolean;
+  accountCreatedAt?: string;
 }) {
   const { colors } = useTheme();
   const styles = useThemedStyles(makeStyles);
   const currentTone = tones.find((tone) => tone.id === profile.tone);
   const annualPriceMath = getAnnualPriceHypothesisMath();
+  // While the paywall is off, «Gói của bạn» shows the plan frame from the live tier policy (C3).
+  const planState = paywallEnabled ? null : resolvePlanScreenState({ policy: accountTierPolicy, signedIn: planSignedIn, accountCreatedAt });
   const [profileSection, setProfileSection] = useState<"overview" | "appearance" | "whoAmI" | "twoSystems" | "identity" | "birth" | "preferences" | "privacy" | "notifications" | "premium" | "account" | "deleteAccount">(initialSection ?? "overview");
   const theme = useTheme();
   // Only the overview and Appearance have a light version in phase 1; the other sections keep the app dark.
@@ -9766,7 +9781,7 @@ function ProfileScreen({
     preferences: profileLabels.preferences,
     privacy: profileLabels.privacySection,
     notifications: language === "vi" ? "Thông báo" : "Notifications",
-    premium: profileLabels.subscription,
+    premium: planState ? planScreenCopy[planCopyLanguage(language)]["plan.header"] : profileLabels.subscription,
     account: profileLabels.accountSection,
     deleteAccount: language === "vi" ? "Xóa tài khoản" : "Delete account"
   };
@@ -9795,7 +9810,7 @@ function ProfileScreen({
           onNotifications={() => setProfileSection("notifications")}
           onPrivacy={() => setProfileSection("privacy")}
           onUsage={() => setProfileSection("premium")}
-          plan={paywallEnabled ? (premium.entitled ? "Premium" : language === "vi" ? "Gói miễn phí" : "Free plan") : undefined}
+          plan={paywallEnabled ? (premium.entitled ? "Premium" : language === "vi" ? "Gói miễn phí" : "Free plan") : planState ? planRowDetail(planState, planCopyLanguage(language)) : undefined}
           onAccount={() => setProfileSection("account")}
           onHelp={() => { void Linking.openURL(nilazaHelpUrlFor(language)).catch(() => undefined); }}
           onLegal={() => { void Linking.openURL(nilazaLegalUrlFor("terms", language)).catch(() => undefined); }}
@@ -10002,14 +10017,14 @@ function ProfileScreen({
         </View>
         <Text style={styles.cardDescription}>
           {language === "vi"
-            ? "Hộp thư trong ứng dụng luôn bật. Thông báo đẩy là tùy chọn và không chứa nội dung riêng tư của trải bài, trò chuyện, Nhật ký hay hồ sơ ngày sinh."
-            : "In-app inbox is always available. Push is opt-in and never includes private reading, chat, journal, or birth details."}
+            ? "Thông báo trong ứng dụng luôn bật. Thông báo đẩy là tùy chọn và không chứa nội dung riêng tư của trải bài, trò chuyện, Nhật ký hay hồ sơ ngày sinh."
+            : "In-app notifications are always available. Push is opt-in and never includes private reading, chat, journal, or birth details."}
         </Text>
         <View style={styles.notificationStatusRow}>
           <StatusLine label={language === "vi" ? "Trạng thái thông báo đẩy" : "Push status"} status={pushPermissionLabel(devicePushRegistration?.permissionStatus, language)} tone={devicePushRegistration?.permissionStatus === "granted" ? "good" : "warn"} />
           <StatusLine label={language === "vi" ? "Thiết bị nhận thông báo" : "Notification device"} status={devicePushRegistration?.expoPushToken ? (language === "vi" ? "đã đăng ký" : "registered") : (language === "vi" ? "chưa đăng ký" : "not registered")} tone={devicePushRegistration?.expoPushToken ? "good" : "neutral"} />
         </View>
-        <SecondaryButton label={language === "vi" ? "Mở hộp thư thông báo" : "Open notification inbox"} onPress={onOpenInbox} />
+        <SecondaryButton label={language === "vi" ? "Mở Thông báo" : "Open Notifications"} onPress={onOpenInbox} />
         <PrimaryButton label={language === "vi" ? "Bật nhắc nhở đẩy" : "Enable push reminders"} onPress={onEnablePush} />
         <Text style={styles.sectionKicker}>{language === "vi" ? "Loại thông báo đẩy" : "Push types"}</Text>
         {notificationTypes.filter((item) => item.channelDefault === "push").map((item) => {
@@ -10030,7 +10045,7 @@ function ProfileScreen({
             </Pressable>
           );
         })}
-        <Text style={styles.sectionKicker}>{language === "vi" ? "Hộp thư" : "Inbox"}</Text>
+        <Text style={styles.sectionKicker}>{language === "vi" ? "Thông báo" : "Notifications"}</Text>
         {inAppNotifications.filter((notification) => notification.status !== "dismissed").length === 0 ? (
             <Text style={styles.emptyText}>{language === "vi" ? "Chưa có thông báo nào." : "No notifications yet."}</Text>
         ) : (
@@ -10065,6 +10080,9 @@ function ProfileScreen({
       </View>
 
       <View style={[styles.premiumPanel, profileSection !== "premium" && styles.hidden]}>
+        {planState ? (
+          <PlanScreen state={planState} language={language} showHeader={false} onCreateAccount={onCreateAccount} onSignIn={onSignIn} />
+        ) : null}
         <View style={styles.profileSectionHeader}>
           <View style={styles.profileHeaderCopy}>
             <Text style={styles.profileSectionEyebrow}>{profileLabels.subscription}</Text>

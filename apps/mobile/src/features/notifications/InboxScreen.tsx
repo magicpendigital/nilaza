@@ -40,8 +40,8 @@ export function InboxScreen({ language, notifications, onBack, onDismiss, onRest
   );
   const unreadCount = notifications.filter((notification) => notification.status === "unread").length;
   const labels = language === "vi"
-    ? { title: "Thông báo", intro: "Nhắc nhở và cập nhật của Nilaza. Nội dung riêng tư luôn ở trong ứng dụng.", all: "Tất cả", unread: "Chưa đọc", markAll: "Đánh dấu tất cả đã đọc", markRead: "Đánh dấu đã đọc", back: "Quay lại", dismissed: "Đã bỏ thông báo.", undo: "Hoàn tác", emptyTitle: "Hộp thư đang yên", emptyBody: "Khi có một lời nhắc phù hợp, bạn sẽ thấy ở đây.", dismiss: "Bỏ thông báo", open: "Mở nội dung" }
-    : { title: "Notifications", intro: "Nilaza reminders and updates. Private details always stay inside the app.", all: "All", unread: "Unread", markAll: "Mark all read", markRead: "Mark as read", back: "Back", dismissed: "Notification dismissed.", undo: "Undo", emptyTitle: "Your inbox is quiet", emptyBody: "A relevant reminder will appear here when it is ready.", dismiss: "Dismiss notification", open: "Open content" };
+    ? { title: "Thông báo", intro: "Nhắc nhở và cập nhật của Nilaza. Nội dung riêng tư luôn ở trong ứng dụng.", all: "Tất cả", unread: "Chưa đọc", markAll: "Đánh dấu tất cả đã đọc", markRead: "Đánh dấu đã đọc", back: "Quay lại", dismissed: "Đã bỏ thông báo.", undo: "Hoàn tác", emptyTitle: "Thông báo đang yên", emptyBody: "Khi có một lời nhắc phù hợp, bạn sẽ thấy ở đây.", dismiss: "Bỏ thông báo", open: "Mở nội dung" }
+    : { title: "Notifications", intro: "Nilaza reminders and updates. Private details always stay inside the app.", all: "All", unread: "Unread", markAll: "Mark all read", markRead: "Mark as read", back: "Back", dismissed: "Notification dismissed.", undo: "Undo", emptyTitle: "Your notifications are quiet", emptyBody: "A relevant reminder will appear here when it is ready.", dismiss: "Dismiss notification", open: "Open content" };
 
   return (
     <View style={styles.root}>

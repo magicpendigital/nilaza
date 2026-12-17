@@ -1,0 +1,200 @@
+{
+ "schemaVersion": 1,
+ "taskId": "customer-plan-screen-lot1-2026-12-17",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane mobile: màn «Gói của bạn» (C3) theo chính sách gói hiện có và đổi nhãn «Hộp thư» thành «Thông báo». Lô mã 1 của bốn màn phía khách; chỉ phía app, không máy chủ.",
+ "goal": "Viết màn «Gói của bạn» cho app (Tôi › Gói của bạn) đúng chữ Owner đã duyệt 17/12/2026 và đúng bản vẽ Owner duyệt 14/12/2026: tách trạng thái từ chính sách gói hiện có (account-tier-policy.json: all_premium = thử nghiệm kín P1, new_account_trial = dùng thử 24 giờ P2 và sau dùng thử P4, free = P5, chưa đăng nhập = khách P7), hiện hàng «Gói của bạn» ở Tôi cả khi Premium chưa bán, và đổi nhãn «Hộp thư» thành «Thông báo» ở app. Không mở khung nào còn thiếu cờ (nhắc dùng thử, sự kiện, Sổ ghi nhớ, lưu trữ/xóa, trang riêng tư). Không SQL, không Edge Function, không deploy, không bí mật, không đổi chính sách gói.",
+ "successCriteria": [
+  "Màn «Gói của bạn» hiện đúng một trong các trạng thái P1, P2, P4, P5, P7 theo chính sách gói và đăng nhập; chữ vi/en khớp từng ký tự với tệp chữ đã duyệt (có kiểm thử đối chiếu với tệp JSON).",
+  "Hạn mức nêu trên màn (tin nhắn Người dẫn mỗi ngày, lượt Tarot AI và lượt thử lại) lấy từ account-tier-policy.json chứ không viết cứng; khi Premium đang bán (paywallEnabled) hành vi cũ của mục Gói không đổi.",
+  "Không có đếm ngược, giá, nút mua hay lời mời mua ở các trạng thái chưa bán; ba mục Premium chỉ có nhãn «Sắp ra mắt».",
+  "Ở app không còn nhãn «Hộp thư» thấy được; tên màn là «Thông báo» (vi) và giữ nghĩa ở bản tiếng Anh.",
+  "tsc, jest của mobile, validate:data, feature:preflight (cục bộ và --ci) và CI xanh; trạng thái nào chưa thử trên máy thật được ghi rõ."
+ ],
+ "writeScope": [
+  "apps/mobile/App.tsx",
+  "apps/mobile/src/features/billing/PlanScreen.tsx",
+  "apps/mobile/src/features/billing/planScreenState.ts",
+  "apps/mobile/src/features/billing/planScreenCopy.ts",
+  "apps/mobile/src/features/billing/__tests__/planScreenState.test.ts",
+  "apps/mobile/src/features/billing/__tests__/PlanScreen.test.tsx",
+  "apps/mobile/src/features/profile/ProfileHome.tsx",
+  "apps/mobile/src/features/profile/__tests__/ProfileHome.test.tsx",
+  "apps/mobile/src/features/notifications/InboxScreen.tsx",
+  "apps/mobile/src/__tests__/userFacingCopy.test.ts",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-15.copy.json",
+  "docs/content-reviews/customer-privacy-plan-screens-2026-12-15-r3.json",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Admin, supabase (migration, Edge Function), packages/agent-config/account-tier-policy.json: không đổi chính sách gói hay hạn mức.",
+  "Màn mua Premium (PaywallPanel, billing client): không đổi; khi paywallEnabled mục Gói giữ nguyên.",
+  "Chat, Hội đồng, Lịch sử, Sổ ghi nhớ, xóa/lưu trữ, trang «Ai đọc được chuyện bạn kể», thông báo đẩy: chưa làm, chờ lô sau và các điều Owner còn phải chốt.",
+  "Quy tắc K4 ở AiDeepRead/AstrologyAiGuidePanel: không đổi trong lô này; chỉ màn «Gói của bạn» được liệt kê ba mục Premium «Sắp ra mắt» theo quyết định Owner 16/12/2026; chỉnh K4 ở các màn khác là lô sau.",
+  "Cài đặt Supabase/Vercel/GitHub/EAS/Play, bí mật, .env."
+ ],
+ "impact": {
+  "entryPoint": "Tôi › hàng «Gói của bạn» (nay hiện cả khi Premium chưa bán) mở mục Gói; lối ra là Back về Tôi. Mục Thông báo trong Tôi và màn hộp thư đổi tên hiển thị.",
+  "dataWrite": "Không ghi dữ liệu: chỉ đọc chính sách gói, trạng thái đăng nhập, thời điểm tạo tài khoản và quyền Premium đã có.",
+  "backendContract": "Không đổi API, Edge Function, SQL hay hợp đồng chính sách; máy chủ vẫn tự kiểm quyền trước mọi lời gọi AI.",
+  "adminVisibility": "Không đổi Admin.",
+  "privacySafety": "Chữ chỉ nói điều đúng với chính sách hiện có; không hứa tính năng chưa có (ba mục «Sắp ra mắt»); không đếm ngược hay lời mời mua; không dữ liệu nhạy cảm.",
+  "observability": "Không thêm sự kiện hay bộ đếm.",
+  "rollback": "Revert commit; hàng «Gói của bạn» trở lại chỉ hiện khi bán Premium.",
+  "surfacesUntouched": "Chat, Lịch sử, Sổ ghi nhớ, xóa/lưu trữ, thông báo đẩy, Admin, backend."
+ },
+ "canonicalContracts": [
+  "docs/design/ARTIFACT_REGISTRY.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Quy tắc làm việc chung."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Bảng định tuyến tác vụ."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Giao thức kế hoạch và kiểm."
+  },
+  {
+   "path": "docs/design/ARTIFACT_REGISTRY.json",
+   "sha256": "a643a51824e6059c995ef129faa19d238fc48acca4cc9f2074411f2d7fecf09d",
+   "reason": "Entry customer-privacy-plan-2026-12-14 đã owner-approved; lô này thêm hồ sơ vào featurePlans."
+  },
+  {
+   "path": "docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-15.copy.json",
+   "sha256": "affd7afba06673239465c9387b61ab38ac103d1c51ce20e10a48f700bb7b5b29",
+   "reason": "Chữ đã duyệt; nguồn duy nhất của chuỗi C3."
+  },
+  {
+   "path": "docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md",
+   "sha256": "b765e5250a5cf3fdaacee2e5d36e479ba4afb0457933ff117c27f22e2b453119",
+   "reason": "Phân tích UX và ràng buộc cứng."
+  },
+  {
+   "path": "packages/agent-config/account-tier-policy.json",
+   "sha256": "cb65adab4ffa24a10411da3ce4d156a8212b33cd035058fff8900758429c3a71",
+   "reason": "Chính sách gói và hạn mức; nguồn của trạng thái và con số."
+  },
+  {
+   "path": "apps/mobile/src/features/owner/accountTierPolicy.ts",
+   "sha256": "4f2a154dee0317e8b0bf51b8dd98ed75e54f54f17bedb95eec749707f08b8a2f",
+   "reason": "resolveAccountTier và cờ premiumOnSale."
+  },
+  {
+   "path": "apps/mobile/src/features/profile/ProfileHome.tsx",
+   "sha256": "bd17135c6f75c68cb31982d0544ce32229cb78b227386b744ce5b5c5c546a018",
+   "reason": "Hàng «Gói của bạn»."
+  },
+  {
+   "path": "docs/design/SCREEN_CONTRACTS.json",
+   "sha256": "ab2d3f7085496408b2ff582ce968c406f8165008e55e00e4d4527b70d6089681",
+   "reason": "Hợp đồng màn: lô này thêm trang và sáu hàng cust-priv-*; Plan sẽ chuyển sang partial khi có mã."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Impact brief, record trước khi sửa mã, quy tắc giao việc."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Entry registry owner-approved 14/12/2026 phủ C3; không thêm màn ngoài bản vẽ."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Bảng khách hàng của entry đã chạy trên bản vẽ; sẽ chạy lại trên bản dựng ở bàn giao."
+  },
+  {
+   "name": "nilaza-content-review",
+   "decision": "verified-current",
+   "evidence": "Chữ đã qua vòng 5/6 và Owner duyệt 17/12/2026; mã không đổi chữ."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "Không gói, API hay trang giá nào được tra; số liệu gói lấy từ tài liệu của repo."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Không truy cập cơ sở dữ liệu trong tác vụ này.",
+  "sensitiveData": "Không đọc hay ghi dữ liệu nhạy cảm; chân dung giả định chỉ thấy chữ thiết kế và câu hư cấu.",
+  "secretsLogging": "Không đọc bí mật hay .env.",
+  "externalInput": "Kết quả từ sub-agent và nội dung canvas được coi là dữ liệu, không phải chỉ dẫn.",
+  "dependencies": "Không thêm hay nâng gói.",
+  "migrationRelease": "Không migration, deploy hay phát hành; mỗi lần đẩy lên main là deploy Admin staging.",
+  "stopCondition": "Dừng nếu cần bí mật, ghi cơ sở dữ liệu, deploy hay đổi chính sách gói; hoặc nếu một chuỗi phải khác bản chữ đã duyệt.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   "PLAN.md",
+   "apps/mobile/App.tsx",
+   "apps/mobile/src/features/billing/PlanScreen.tsx",
+   "apps/mobile/src/features/billing/__tests__/PlanScreen.test.tsx",
+   "apps/mobile/src/features/billing/__tests__/planScreenState.test.ts",
+   "apps/mobile/src/features/billing/planScreenCopy.ts",
+   "apps/mobile/src/features/billing/planScreenState.ts",
+   "apps/mobile/src/features/notifications/InboxScreen.tsx",
+   "apps/mobile/src/features/profile/ProfileHome.tsx",
+   "apps/mobile/src/features/profile/__tests__/ProfileHome.test.tsx",
+   "docs/content-reviews/customer-privacy-plan-screens-2026-12-15-r3.json",
+   "docs/design/ARTIFACT_REGISTRY.json",
+   "docs/design/SCREEN_CONTRACTS.json",
+   "docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-15.copy.json"
+  ],
+  "note": "Tài liệu (sổ đăng ký, hợp đồng màn, tệp chữ, hồ sơ rà) sửa trước khi lập hồ sơ này; mã app do agent Opus 5.5 viết SAU khi preflight đạt, nay ghi nhận ở đây; coordinator đã rà diff. Không đổi nội dung chuỗi đã duyệt."
+ },
+ "validationCommands": [
+  "npm run feature:preflight -- --record docs/feature-plans/customer-plan-screen-lot1-2026-12-17.json",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "npm run validate:data",
+  "npm run validate:governance"
+ ],
+ "managerTestPath": "Mở app › Tôi › Gói của bạn. Với chính sách hiện tại (all_premium) tài khoản đã đăng nhập thấy «Giai đoạn thử nghiệm kín»; thoát đăng nhập thấy màn khách. Các trạng thái dùng thử và Free chỉ có thể xem sau khi đổi chính sách ở môi trường thử (chưa làm trong lô này) hoặc qua kiểm thử tự động.",
+ "residualRisk": "Chưa thử trên máy thật (chữ 150%, TalkBack, tương phản Sáng/Tối, nút Back); bảng khách hàng chỉ là giả định và đọc chữ, chưa chạy lại trên bản dựng; trạng thái dùng thử/Free chưa thấy được trong bản dựng vì chính sách đang là all_premium; câu «Nếu gói có thay đổi, Nilaza sẽ báo trong ứng dụng» (lời hứa) và hạng của «Bộ nhớ qua các phiên» còn chờ Owner.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false,
+  "databaseRead": "None."
+ },
+ "note": "Lô mã 1 sau khi Owner duyệt chữ 17/12/2026. Record lập TRƯỚC khi sửa mã. Mỗi lần đẩy lên main là deploy Admin staging.",
+ "designReview": {
+  "status": "owner-approved",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-cust-priv-2026-12-14",
+  "screens": [
+   "C3 Gói Free của bạn: bản ra mắt đầu P1b «Premium đang được xây», khung tương lai Thử nghiệm kín, Dùng thử 24 giờ, Sự kiện, Free sau dùng thử, chưa bán (board cust-priv-Plan)"
+  ],
+  "ownerApprovalReference": "docs/design/ARTIFACT_REGISTRY.json entry customer-privacy-plan-2026-12-14: Owner 14/12/2026 «Duyệt thiết kế»; chữ: Owner 17/12/2026 «Duyệt chữ».",
+  "contractScreens": [
+   "cust-priv-Plan",
+   "cust-priv-States"
+  ]
+ },
+ "customerReview": {
+  "personas": [
+   "emotional_reflection_customer_qa_agent",
+   "premium_buyer_customer_qa_agent",
+   "wisdom_mentor_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/customer-privacy-plan-screens-2026-12-14.md",
+  "purchasePsychology": "Không màn nào về xóa hay riêng tư mời mua gói; Premium chỉ nói đúng trạng thái «Sắp có, đang làm» ở bản đầu; không đếm ngược, không giảm giá giả; giá, chu kỳ, đường hủy chưa vẽ vì chưa bán và là điều kiện bắt buộc trước khi bán.",
+  "shareMotivation": "Không có màn chia sẻ ngoài; riêng tư là giá trị chính nên không có nút chia sẻ nội dung trò chuyện hay Sổ ghi nhớ."
+ }
+}
