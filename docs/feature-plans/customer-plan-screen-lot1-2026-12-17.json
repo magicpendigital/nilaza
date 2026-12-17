@@ -69,7 +69,7 @@
   },
   {
    "path": "docs/design/ARTIFACT_REGISTRY.json",
-   "sha256": "a643a51824e6059c995ef129faa19d238fc48acca4cc9f2074411f2d7fecf09d",
+   "sha256": "512b0294fa3c28e3650735e975b9dac2a09d1ff8246780cea1f98bade9b05251",
    "reason": "Entry customer-privacy-plan-2026-12-14 đã owner-approved; lô này thêm hồ sơ vào featurePlans."
   },
   {
@@ -99,7 +99,7 @@
   },
   {
    "path": "docs/design/SCREEN_CONTRACTS.json",
-   "sha256": "ab2d3f7085496408b2ff582ce968c406f8165008e55e00e4d4527b70d6089681",
+   "sha256": "1565d88eca1c0cc3c2c31cb65982c39566d48d6413dcb5fdb56ca949289706e5",
    "reason": "Hợp đồng màn: lô này thêm trang và sáu hàng cust-priv-*; Plan sẽ chuyển sang partial khi có mã."
   }
  ],
