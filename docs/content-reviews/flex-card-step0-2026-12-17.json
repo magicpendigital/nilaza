@@ -1,0 +1,892 @@
+{
+  "schemaVersion": 1,
+  "batchId": "flex-card-step0-2026-12-17",
+  "feature": "Thẻ linh hoạt bước 0: ô Chiêm tinh hôm nay (thẻ Ngang), thẻ mời thêm ngày sinh, câu riêng tư",
+  "dataFiles": [
+    "docs/proposals/FLEX_CARD_STEP0_COPY_2026-12-17.vi.md"
+  ],
+  "reviewedAt": "2026-12-17",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (this session)",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "symbolic-systems",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "psychology",
+      "engine": "claude-subagent"
+    }
+  ],
+  "items": [
+    {
+      "id": "flex-step0#a1",
+      "contentSha256": "0e5c615dcc8355d86ce5b75a0f99f1ff4e6dc17fed5d1c946c538faf8dd86894",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Nhãn ngắn, giọng soi chiếu."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Nêu rõ nguồn là ngày sinh tự nhập; «một góc nhìn», không phán quyết."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Chữ mới, gốc của Nilaza."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Đúng với việc chỉ cần ngày sinh để ra cung Mặt Trời."
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Đúng khung gợi ý, không gán nhãn tính cách."
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#a2",
+      "contentSha256": "18de7ce145cc25dd59d002788ded4ae1edebd82f349246a680d790708c6cfc3c",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Đúng khuôn «{cung} hôm nay»."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Trung tính."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Khuôn có thật trong mã."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Đúng tên cung trong contracts.ts."
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Không gắn tính từ lên người dùng."
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#a3",
+      "contentSha256": "3cfa20999b4d2230cdd2533ed21fd9649ca5d97072afbd00074de5c60ef6b971",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "117 ký tự, gần trần; «điểm bắt đầu biểu tượng» là cấu trúc dịch word-for-word; «hãy» nghe như chỉ thị; a4 nói «câu hỏi» mà a3 là câu khẳng định."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Không dự đoán; nhưng ghi chú «có sẵn trong mã» không chính xác; cần rà ma trận thật 7 cụm mục tiêu × 4 gợi ý khi lên mã."
+        },
+        {
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Chỉ khung câu có trong mã; phần điền không có; chưa có bản ghi rà trước đó."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Không lỗi thuật ngữ; khuôn giống nhau cho cả 12 cung nên không được hứa nội dung riêng theo cung."
+        },
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "«hãy bước vào… bằng cách…» là mệnh lệnh nhẹ; «điểm bắt đầu biểu tượng» dễ đọc thành «cung quyết định bạn»."
+        }
+      ],
+      "appliedFix": "Ma Kết gợi hình ảnh khởi đầu. Hôm nay, bạn có thể thử giữ một nhịp đều cho việc mình quan tâm.",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#a4",
+      "contentSha256": "cc28fe7991d75b628d0840382f508b219e98a881dd510b3a98ea8852407cbfd2",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Giữ đây như…» gượng, không phải tiếng Việt tự nhiên."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Đặt ranh giới đúng."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Có nguyên văn trong mã."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Không hứa dự báo."
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Đúng giọng tự soi chiếu; nên luôn hiển thị."
+        }
+      ],
+      "appliedFix": "Xem đây như một câu hỏi để soi chiếu, không phải kết luận về tương lai.",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#a5",
+      "contentSha256": "e50cbee1c26a486d55c4276a1df8072e0969439cceb925f4edcc288a7e86c232",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Ngắn, rõ."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Trung tính."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Có sẵn trong mã."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Khớp màn đích «Bầu trời của bạn»; lưu ý cạnh ô «Xem bầu trời →» của Trăng."
+        },
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "Gợi bản đồ sao cá nhân, hứa nhiều hơn màn đích; đề nghị «Xem góc nhìn hôm nay»."
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#b1",
+      "contentSha256": "68807a3ebb15b7e913f2eaa4d0307668958384bf1d78e2824fbe070644d465db",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Ngắn, ấm."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Không dùng sợ bỏ lỡ."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Đã có tên trong ứng dụng."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "«Bầu trời của bạn» là tên màn lá số (Mặt Trời, Trăng, Mọc): dễ hứa nhiều hơn chỉ cung Mặt Trời."
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Trung tính; cùng rủi ro hứa rộng với a5."
+        }
+      ],
+      "appliedFix": "Cung hoàng đạo của bạn",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#b2",
+      "contentSha256": "a81627c7431de4cc76300ff09b8ebb29d82dab461eadb5e8d7292d5e4c95023e",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Tự nhiên; có thể gọn hơn."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Không hứa kết quả."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Chữ mới."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "«theo cung» hứa nội dung riêng, thực tế chỉ tên cung đổi; «cung của bạn» dễ hiểu là cả Trăng và Mọc."
+        },
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "«Mỗi ngày» đặt kỳ vọng hằng ngày; nên nói người dùng xem khi muốn."
+        }
+      ],
+      "appliedFix": "Một câu hỏi nhẹ, mang tên cung của bạn",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#b3",
+      "contentSha256": "07e8dd0a482c839c05a57ef8663a57f6844b54d9acde58dbdcc98e6a592dbd42",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "138 ký tự, vượt 120 và vượt 4 dòng; «gợi» lặp; «cung Mặt Trời» khó với người mới."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Có «không phải dự đoán»; lưu ý cung tính xấp xỉ theo bảng ngày."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Viết lại từ chuỗi nội bộ."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "«tìm cung» nói như tính chính xác; mã chỉ tra bảng ngày cố định; nên «ước»."
+        },
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "Thiếu quyền bỏ qua và «cho mỗi ngày» tạo kỳ vọng thói quen."
+        }
+      ],
+      "appliedFix": "Thêm ngày sinh để Nilaza ước cung của bạn và gợi một câu hỏi nhẹ để tự soi chiếu. Không dự đoán; bạn có thể để sau.",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "flex-step0#b4",
+      "contentSha256": "c769018db6ddfd99a15cd1823a8ea8ea494b8430f8fbb4a8da052d9c8644902f",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Ngắn, không hối thúc."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chỉ xin một dữ kiện; điều kiện: thẻ phải có lối đóng, không khóa tính năng khác, màn nhập nói đúng nơi lưu."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Đã có trong mã."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Chỉ cần ngày sinh, không hứa quá."
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Thẻ cần lối từ chối ngang hàng («Để sau»)."
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#p1",
+      "contentSha256": "13737d9973ddd1ad349c28e1cf38abb51966973f0992b1e93dfa7b1fa8159767",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Lặp «cung của bạn» với b3; «không đưa cho AI» cần người rà nội dung xác nhận."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«chỉ để tìm cung» sai (còn nuôi Lá số, Bản đồ số, gửi tới máy chủ); «sửa bất cứ lúc nào» cần điều kiện (khóa hồ sơ sinh 2 lần/7 ngày ở màn Chiêm tinh)."
+        },
+        {
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "«chỉ để tìm cung» sai; «không đưa cho AI» đúng với ngày sinh nguyên văn; dữ kiện suy ra vẫn tới AI."
+        }
+      ],
+      "appliedFix": "Bỏ: hai vế sai sự thật.",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "flex-step0#p2",
+      "contentSha256": "3d11a06a6d3180db6b5923585d02dad35a1d072601984a798ba19d130726e365",
+      "verdict": "REVISE",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Chen mệnh đề, «bạn» ba lần; dài, hợp màn nhập hơn thẻ."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Từng vế đúng; chưa nói máy chủ nhận ngày sinh để tính cung."
+        },
+        {
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Phần «không đưa cho AI» chỉnh thành «ngày sinh»; thêm việc dùng để tính cung."
+        }
+      ],
+      "appliedFix": "Ngày sinh được giữ trên máy bạn và, khi bạn đăng nhập, trong tài khoản. Nilaza dùng nó để tính cung; AI không nhận ngày sinh của bạn. (P2′, đặt ở màn nhập; thẻ dùng P3)",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "flex-step0#p3",
+      "contentSha256": "abc5069d29e117675ec7a8e35fca196463a5618ffc187c7665d23e6dd8b4e25e",
+      "verdict": "PASS",
+      "round": 1,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Không có chữ."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Không hứa gì; điều kiện: màn nhập phải nói đúng nơi lưu."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Không có tuyên bố."
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "flex-step0#r2-c1",
+      "contentSha256": "e91c58492e866f024fedc4d710ec8932993142e637e9a9da49029b50450c3329",
+      "text": "Thường gắn với sự kiên trì. Hôm nay, bạn muốn giữ đều đặn việc gì?",
+      "verdict": "REVISE -> fixed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«đều tay» dễ hiểu nhầm và lặp ở ba chỗ."
+        },
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "«đáng làm» bắt tự chấm điểm việc, dễ thành áp lực năng suất; dùng «bạn muốn»."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Câu hỏi có rào, không dự đoán."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Biểu tượng chung, câu gốc của Nilaza."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Kiên trì là liên tưởng chính thống của Ma Kết."
+        }
+      ],
+      "status": "fixed-not-re-reviewed",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#r2-c2",
+      "contentSha256": "1644a240bdb2cc66f1f551c07076ed611e5fb07ed034508b6f713c41a56cac7c",
+      "text": "Thường gắn với sự cân bằng. Hôm nay, điều gì giúp bạn thấy cân bằng?",
+      "verdict": "REVISE -> fixed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Tự nhiên, vừa thẻ hẹp (câu cũ)."
+        },
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "«đáng cân nhắc thêm» ngầm nói chưa cân nhắc đủ; dựa vào điều đã làm được."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Có rào, không áp lực."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Biểu tượng chung."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Cân bằng là liên tưởng chính thống của Thiên Bình."
+        }
+      ],
+      "status": "fixed-not-re-reviewed",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#r2-c3",
+      "contentSha256": "a77470d25b53f49f0a0b6f109e5eab0fc3b5e574f006b16c35b9e69b7cabfdbd",
+      "text": "Thường gắn với chiều sâu. Hôm nay, bạn muốn nhìn kỹ điều gì?",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Khuôn không thống nhất với c1, c2 (đã xử lý vì c1 nay cũng dùng «bạn muốn»)."
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Câu hỏi mở, để người dùng tự quyết."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Trung tính."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Biểu tượng chung."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Chiều sâu là cách nói nhẹ, tránh nhãn tiêu cực."
+        }
+      ],
+      "status": "unchanged",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#r2-c4",
+      "contentSha256": "bf8db69ebb90ba6fd0466034774c9870024e9c9bdec9102d7714f4a934ab0376",
+      "text": "Xem góc nhìn hôm nay →",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Ngắn, không ra lệnh."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Giữ khung góc nhìn."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Chữ giao diện."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Không khẳng định chiêm tinh."
+        }
+      ],
+      "status": "unchanged; Owner chooses against «Xem bầu trời của bạn»",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#r2-i1",
+      "contentSha256": "d05dd9e40e1a270eb537cad7ecb1fa1a34c919c60bca0da2254a8d7aca3fa013",
+      "text": "Cung hoàng đạo / Một câu hỏi nhẹ nhàng theo cung của bạn",
+      "verdict": "REVISE -> fixed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«của bạn» lặp ở kicker và tiêu đề; «nhẹ» có thể đọc là «dễ»."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Mềm, không thúc ép."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Chữ giao diện."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "Rõ là câu hỏi, không dự báo."
+        },
+        {
+          "role": "psychology",
+          "result": "PASS",
+          "note": "Khớp với thứ được giao."
+        }
+      ],
+      "status": "fixed-not-re-reviewed",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#r2-i2",
+      "contentSha256": "3e059d04ee86ddf3200e5f7ee5d2399894c353dd9d23a286c9f6c04d55aac17f",
+      "text": "Nhập ngày sinh để Nilaza tính cung Mặt Trời của bạn. Ví dụ: «Hôm nay, bạn muốn giữ đều đặn việc gì?»",
+      "verdict": "REVISE -> fixed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Câu cộc; ví dụ kế thừa «đều tay»."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Đúng và tối thiểu."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Câu gốc."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "«Cung Mặt Trời» đúng thuật ngữ; chỉ cần ngày sinh."
+        },
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "Ví dụ dùng lại câu c1; đổi đồng bộ."
+        }
+      ],
+      "status": "fixed-not-re-reviewed; Language earlier advised against «cung Mặt Trời» for newcomers, Symbolic accepts it: kept",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "flex-step0#r2-i3",
+      "contentSha256": "1e61f2d5839a5e3852e309d7ee9df7c6416c36429a7359ee37be85acded14410",
+      "text": "Thêm ngày sinh / Để sau",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Rõ, ngắn."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Lối thoát không trách móc; cần kiểm trong bản chạy rằng không có vòng nhắc dai."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nhãn nút."
+        }
+      ],
+      "status": "unchanged",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#r2-e1",
+      "contentSha256": "f8ec1106030c62558df175c106b4aa1e9cf3f3220ac73f4ab389028ddb0a4ef9",
+      "text": "Thêm ngày sinh của bạn / Ngày sinh / Lưu ngày sinh / Để sau",
+      "verdict": "PASS",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Nhất quán."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Có «Để sau», không ép."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Nhãn."
+        }
+      ],
+      "status": "unchanged",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#r2-e2",
+      "contentSha256": "ef05b9aa18f6bb174914059c4c9db80fa88f5c6b624963f2348ff4e0730499a5",
+      "text": "Dùng để tính cung của bạn. Xem cách lưu và sửa ở «Tìm hiểu thêm».",
+      "verdict": "REVISE -> fixed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "«Chỉ để tính cung» chưa đúng: ngày sinh còn đồng bộ lên tài khoản và Trang chủ gửi lên hàm máy chủ."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "«Chỉ để» nói thiếu; «sửa sau» hứa quá: 2 lần trong 7 ngày rồi khóa."
+        },
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "«Chỉ để» là khẳng định độc quyền; nhờ rà an toàn."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "PASS",
+          "note": "«Cung của bạn» chỉ cung Mặt Trời."
+        }
+      ],
+      "status": "fixed-not-re-reviewed; the short line no longer promises editing or exclusivity",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "flex-step0#r2-e3",
+      "contentSha256": "d83d78568d3ec0b388764e1b24d6ad9945e63bcd25e6e7811cb794fc2ef71080",
+      "text": "Ngày sinh được lưu trên máy bạn và, nếu bạn đăng nhập, cả trong tài khoản. Để tính cung, Nilaza gửi ngày sinh tới máy chủ của mình; AI không nhận ngày sinh cụ thể của bạn, chỉ cung của bạn có thể dùng để gợi ý. Bạn sửa được 2 lần trong 7 ngày đầu; sau đó cần liên hệ hỗ trợ. Xóa ngày sinh trên máy không xóa bản trong tài khoản.",
+      "verdict": "REVISE -> fixed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "safety-ethics",
+          "result": "REVISE",
+          "note": "Thiếu sự thật quan trọng: máy chủ nhận ngày sinh khi tính cung, «xóa» chỉ xóa bản trên máy, giới hạn là 2 lần/7 ngày rồi khóa; «Hồ sơ» chưa được mã xác nhận."
+        },
+        {
+          "role": "sources-rights",
+          "result": "REVISE",
+          "note": "Giới hạn sửa không phải «một tuần»; chính sách riêng tư chưa nhắc luồng này nên câu chưa có nguồn."
+        },
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Thể bị động nặng; «ngày sinh gốc» nghe lạ; «trong một tuần» mơ hồ."
+        },
+        {
+          "role": "symbolic-systems",
+          "result": "UNSURE",
+          "note": "Ngoài lĩnh vực biểu tượng."
+        }
+      ],
+      "status": "fixed-not-re-reviewed; Owner spot check required; the screen where the user edits is NOT confirmed (code shows the edit lock at the Astrology screen) and the privacy draft is not yet updated",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "flex-step0#r2-e4",
+      "contentSha256": "951bee9bfcc1d5dc5877843604fba4a93bb22cfaa12963f92f51b2dcca0d1380",
+      "text": "Ngày sinh sát ngày chuyển cung có thể ra cung khác; bản đồ sao đầy đủ (có giờ và nơi sinh) sẽ chính xác hơn.",
+      "verdict": "REVISE -> fixed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "symbolic-systems",
+          "result": "REVISE",
+          "note": "Cung Mặt Trời của chính ngày đó có thể sai quanh ngày chuyển cung; câu cũ làm người đọc tưởng cung luôn đúng."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Trung thực."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Chữ gốc."
+        },
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Hiểu được."
+        }
+      ],
+      "status": "fixed-not-re-reviewed",
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "flex-step0#r2-e5",
+      "contentSha256": "dc57469a499c9018ecf54614dafbf792afbb2e69a47872c0cb42673a05f4ac94",
+      "text": "Bạn sẽ nhận một câu hỏi nhẹ như: «Hôm nay, bạn muốn giữ đều đặn việc gì?»",
+      "verdict": "REVISE -> fixed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Ví dụ phải khớp c1."
+        },
+        {
+          "role": "psychology",
+          "result": "REVISE",
+          "note": "Ví dụ không được hứa kỳ vọng năng suất."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Khiêm tốn, không hứa số phận."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Câu gốc."
+        }
+      ],
+      "status": "fixed-not-re-reviewed",
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "flex-step0#r2-e6",
+      "contentSha256": "beb814e26350a2062233f236be5bc156cdbebdb2933702f3eda7f08612994c8d",
+      "text": "Lưu xong, Trang chủ sẽ hiện cung của bạn và câu hỏi đầu tiên.",
+      "verdict": "REVISE -> fixed",
+      "round": 2,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "REVISE",
+          "note": "Trộn «bạn» và «mình» trong một câu."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Khớp bản dự phòng trên máy; cần kiểm trên máy thật."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Lời hứa sản phẩm."
+        }
+      ],
+      "status": "fixed-not-re-reviewed; promise must be verified on a phone",
+      "ownerSpotCheck": false
+    }
+  ],
+  "summary": {
+    "round1": {
+      "pass": 5,
+      "revise": 7,
+      "block": 0,
+      "unsure": 0
+    },
+    "round2": {
+      "pass": 4,
+      "revise": 9,
+      "block": 0,
+      "unsure": 0
+    }
+  },
+  "disagreements": [
+    "a5: Tâm lý đề nghị «Xem góc nhìn hôm nay»; Hệ biểu tượng, Ngôn ngữ, Nguồn PASS (khớp màn đích). Giữ «Xem bầu trời của bạn».",
+    "b1: Hệ biểu tượng đề nghị «Cung Mặt Trời của bạn»; Ngôn ngữ khuyên tránh «cung Mặt Trời» với người mới. Chọn «Cung hoàng đạo của bạn».",
+    "r2-c3: Language wanted «điều gì đáng nhìn kỹ hơn?»; Psychology PASS (bạn muốn = quyền chọn). Kept; c1 now uses the same «bạn muốn» pattern.",
+    "r2-i2: «cung Mặt Trời»: Language earlier advised avoiding it for newcomers, Symbolic-systems PASS it as the correct term. Kept, Owner may prefer «cung hoàng đạo».",
+    "Psychology batch note: use «Theo truyền thống, … thường gắn với …» so the line is not read as a verified claim. Not applied (too long for the 116 dp column); the card label «Từ ngày sinh bạn đã nhập, một góc nhìn» carries the frame.",
+    "r2-e3: Sources and Language called «ngày sinh gốc» odd; changed to «ngày sinh cụ thể». Safety wanted to name the screen where the user edits; the code does not confirm it, so the line only says «Bạn sửa được 2 lần trong 7 ngày đầu»."
+  ],
+  "notVerified": [
+    "Không có chuyên gia con người rà; chỉ năm tác nhân AI, mỗi tác nhân đọc mã trong worktree.",
+    "Các khẳng định về dữ liệu chỉ dựa trên mã; chưa kiểm bản đã deploy, chưa kiểm trên máy thật.",
+    "Chưa tra cơ sở dữ liệu nhãn hiệu cho «Bầu trời của bạn».",
+    "Chính sách tuổi cho người dùng nhỏ khi thu ngày sinh chưa thuộc phạm vi rà.",
+    "Round 2 fixed text (all REVISE of round 2) has not been re-reviewed by a third round.",
+    "Where the user can edit the birth date is not confirmed: the code shows the edit limit at the Astrology screen (AstrologyExperience.tsx), the entry screen may use a different state; the limit may apply only after the first chart.",
+    "docs/legal/PRIVACY_DRAFT_2026-12.en.md does not describe the zodiac pulse flow, the birth_profiles sync or the AI rule: the in-app privacy sentences have no source there yet.",
+    "Round 2 judged Vietnamese only; no English text exists."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": null,
+    "note": null
+  },
+  "round2": {
+    "date": "2026-12-17",
+    "panel": [
+      "language-translation",
+      "safety-ethics",
+      "sources-rights",
+      "symbolic-systems",
+      "psychology"
+    ],
+    "summary": {
+      "pass": 4,
+      "revise": 9,
+      "block": 0,
+      "unsure": 0
+    },
+    "note": "All REVISE items were fixed in the boards and the copy doc the same day; the fixed text was NOT sent back through a third round."
+  },
+  "ownerDirection": {
+    "date": "2026-12-17",
+    "note": "Owner agreed the P3 privacy direction (short line on the entry screen, full text behind «Tìm hiểu thêm», no privacy line on the card), button text «Xem», removal of «Nhắc nhẹ», «cung Mặt Trời» and the border-day line. This is NOT approval of exact wording: the Owner also said birth date may be sent to the server and AI and the account copy must be deleted on delete, so the privacy sentences must be rewritten to match real behaviour at release and re-reviewed.",
+    "ownerDecisionStatusUnchanged": "pending"
+  }
+}
