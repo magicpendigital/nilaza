@@ -29,7 +29,7 @@
     "entryPoint": "Không có lối vào mới; chạy bên trong lượt chat người dẫn khi được bật.",
     "dataWrite": "Khi bật (mặc định tắt): một dòng usage_events mỗi lượt được chọn mẫu, event persona_router_observed, chỉ mã và số. Bảng đã có, không cần SQL mới (đã kiểm: không có ràng buộc tên sự kiện).",
     "backendContract": "Thêm một bước trong ai-persona-chat, không đổi phản hồi hay hợp đồng client. Deploy là bước riêng cần Owner duyệt.",
-    "adminVisibility": "Chưa có: tab Admin «Bộ chọn hạng» và chỗ lưu cấu hình là phần sau (cần migration, duyệt riêng). Chỉ cập nhật mã băm nguồn ai-persona-chat/index.ts trong danh mục luồng (apps/admin/workflow-catalog.js), không đổi giao diện.",
+    "adminVisibility": "Chưa có: tab Admin «Bộ chọn hạng» và chỗ lưu cấu hình là phần sau (cần migration, duyệt riêng). Chỉ cập nhật mã băm nguồn ai-persona-chat/index.ts và apps/mobile/App.tsx (App.tsx đã đổi ở PR #218 của phiên khác, làm main lệch mã băm) trong danh mục luồng (apps/admin/workflow-catalog.js), không đổi giao diện.",
     "privacySafety": "Không lưu, không gửi nội dung tin. Chạy sau lớp lọc khủng hoảng và lặp lại kiểm đó bên trong; tin nặng hay mơ hồ không bao giờ bị tính là hạ hạng.",
     "observability": "Sự kiện persona_router_observed với nhãn luật, hạng áp dụng, khác hạng, bản luật rules-1a-v1.",
     "rollback": "Để PERSONA_ROUTER_OBSERVE_PERCENT trống hoặc 0; hoặc revert và deploy lại."
