@@ -453,7 +453,7 @@
       "approvalNote": "Owner 14/12/2026 «Duyệt thiết kế» (bản vẽ bốn màn phía khách và mặc định của mười hai câu hỏi trong Ghi chú; câu 11 và các sự thật ở C4 vẫn là việc của Owner). Chỉ duyệt thiết kế, KHÔNG duyệt SQL, deploy hay bật xóa thật. Canvas phiên bản 1797192096-e725 (vòng 5, sau hai lượt bảng khách hàng giả định: emotional, premium, wisdom). Phân tích UX: docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md. Bảng khách hàng: docs/customer-reviews/customer-privacy-plan-screens-2026-12-14.md. Không vẽ lại Giá/Nil (entry nil-pricing-2026-12-05). Chữ chưa qua nilaza-content-review (phải chạy trước khi viết mã). Câu về nhà cung cấp AI, việc lưu chữ, nhân viên truy cập là «chưa xác nhận» tới khi Owner (và luật sư) xác nhận. Số 30/90 ngày, mốc nhắc 60/85, 14 ngày ân hạn, 7 ngày báo trước là đề xuất.",
       "featurePlans": [
         "docs/feature-plans/customer-privacy-plan-screens-2026-12-14.json",
-        "docs/feature-plans/customer-plan-screen-lot1-2026-12-17.json"
+        "docs/feature-plans/customer-plan-screen-lot1-2026-12-17.json", "docs/feature-plans/customer-privacy-c4-lot-2026-12-18.json"
       ]
     },
     {

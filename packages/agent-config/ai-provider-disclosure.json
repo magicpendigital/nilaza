@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    { "id": "deepseek", "name": "DeepSeek" },
+    { "id": "xiaomi", "name": "Xiaomi" },
+    { "id": "anthropic", "name": "Anthropic" },
+    { "id": "google", "name": "Google (Gemini)" }
+  ],
+  "note": "Names shown on the privacy page. Edit when the running provider set changes; keep in step with the Admin model router."
+}

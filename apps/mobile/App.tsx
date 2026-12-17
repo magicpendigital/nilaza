@@ -302,6 +302,8 @@ import { accountTierPolicy, premiumOnSale, resolveAccountTier } from "./src/feat
 import { PaywallPanel } from "./src/features/billing/PaywallPanel";
 import { paywallEnabled } from "./src/features/billing/paywallAccess";
 import { PlanScreen } from "./src/features/billing/PlanScreen";
+import { WhoReadsScreen } from "./src/features/privacy/WhoReadsScreen";
+import { normalizeSupportEmail, whoReadsCopy, whoReadsLanguage } from "./src/features/privacy/whoReadsCopy";
 import { planCopyLanguage, planRowDetail, planScreenCopy } from "./src/features/billing/planScreenCopy";
 import { resolvePlanScreenState } from "./src/features/billing/planScreenState";
 import { usePremium, type PremiumState } from "./src/features/billing/usePremium";
@@ -9670,7 +9672,7 @@ function ProfileScreen({
   const annualPriceMath = getAnnualPriceHypothesisMath();
   // While the paywall is off, «Gói của bạn» shows the plan frame from the live tier policy (C3).
   const planState = paywallEnabled ? null : resolvePlanScreenState({ policy: accountTierPolicy, signedIn: planSignedIn, accountCreatedAt });
-  const [profileSection, setProfileSection] = useState<"overview" | "appearance" | "whoAmI" | "twoSystems" | "identity" | "birth" | "preferences" | "privacy" | "notifications" | "premium" | "account" | "deleteAccount">(initialSection ?? "overview");
+  const [profileSection, setProfileSection] = useState<"overview" | "appearance" | "whoAmI" | "twoSystems" | "identity" | "birth" | "preferences" | "privacy" | "whoReads" | "notifications" | "premium" | "account" | "deleteAccount">(initialSection ?? "overview");
   const theme = useTheme();
   // Only the overview and Appearance have a light version in phase 1; the other sections keep the app dark.
   const savedCharts = useSavedCharts(storage, profileSection === "whoAmI" || profileSection === "twoSystems", savedChartsRevision);
@@ -9780,6 +9782,7 @@ function ProfileScreen({
     birth: profileLabels.birthSection,
     preferences: profileLabels.preferences,
     privacy: profileLabels.privacySection,
+    whoReads: whoReadsCopy[whoReadsLanguage(language)]["c4.title"],
     notifications: language === "vi" ? "Thông báo" : "Notifications",
     premium: planState ? planScreenCopy[planCopyLanguage(language)]["plan.header"] : profileLabels.subscription,
     account: profileLabels.accountSection,
@@ -9809,6 +9812,7 @@ function ProfileScreen({
           onBirth={() => setProfileSection("birth")}
           onNotifications={() => setProfileSection("notifications")}
           onPrivacy={() => setProfileSection("privacy")}
+          onWhoReads={() => setProfileSection("whoReads")}
           onUsage={() => setProfileSection("premium")}
           plan={paywallEnabled ? (premium.entitled ? "Premium" : language === "vi" ? "Gói miễn phí" : "Free plan") : planState ? planRowDetail(planState, planCopyLanguage(language)) : undefined}
           onAccount={() => setProfileSection("account")}
@@ -9871,6 +9875,10 @@ function ProfileScreen({
           onSignIn={onSignIn}
           onWriteJournal={onWriteJournalPrompt}
         />
+      ) : null}
+
+      {profileSection === "whoReads" ? (
+        <WhoReadsScreen language={language} showHeader={false} supportEmail={normalizeSupportEmail(process.env.EXPO_PUBLIC_SUPPORT_EMAIL)} />
       ) : null}
 
       {profileSection === "deleteAccount" ? <DeleteAccountPanel language={language} onDelete={onDeleteAccount} notice={<DeleteAccountBillingNotice language={language} premiumActive={premium.entitled} />} /> : null}
