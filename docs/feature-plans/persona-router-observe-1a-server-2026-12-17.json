@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "taskId": "persona-router-observe-1a-server-2026-12-17",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane A AI runtime: lô 1a phần máy chủ, bộ gán nhãn theo luật cho một phần nhỏ lượt chat người dẫn, ghi mã và số vào usage_events. Không giao diện, không SQL, không deploy trong PR này.",
+  "goal": "Triển khai phần máy chủ của lô 1a (Owner đồng ý 17/12/2026): luật nội bộ gán nhãn hình thức câu hỏi cho một phần nhỏ tin nhắn, mặc định tắt, không đổi hạng hay câu trả lời, không gửi gì ra ngoài, không ghi nội dung tin.",
+  "successCriteria": [
+    "Mặc định tắt: thiếu hay sai cấu hình thì không ghi gì.",
+    "Tin chạm lớp lọc khủng hoảng không bao giờ được gán nhãn; tin ngắn mang cảm xúc không bao giờ bị gọi là nhẹ.",
+    "usage_events chỉ nhận mã và số, không có nội dung tin nhắn (kiểm thử khóa tập khóa).",
+    "Lỗi hay chậm quá 800 ms thì bỏ qua, không làm hỏng lượt chat.",
+    "Kiểm thử Deno của hàm trò chuyện và hạng model vẫn qua."
+  ],
+  "writeScope": [
+    "supabase/functions/_shared/persona-router-observe.ts",
+    "supabase/functions/_shared/persona-router-observe_test.ts",
+    "supabase/functions/ai-persona-chat/index.ts",
+    "apps/admin/workflow-catalog.js",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Admin: chưa có tab nào trong PR này",
+    "Mã app khách: không đổi gì",
+    "Prompt và hạng model: bộ gán nhãn không đổi chúng",
+    "SQL và migration: không có",
+    "Câu trả lời cho người dùng: không đổi"
+  ],
+  "impact": {
+    "entryPoint": "Không có lối vào mới; chạy bên trong lượt chat người dẫn khi được bật.",
+    "dataWrite": "Khi bật (mặc định tắt): một dòng usage_events mỗi lượt được chọn mẫu, event persona_router_observed, chỉ mã và số. Bảng đã có, không cần SQL mới (đã kiểm: không có ràng buộc tên sự kiện).",
+    "backendContract": "Thêm một bước trong ai-persona-chat, không đổi phản hồi hay hợp đồng client. Deploy là bước riêng cần Owner duyệt.",
+    "adminVisibility": "Chưa có: tab Admin «Bộ chọn hạng» và chỗ lưu cấu hình là phần sau (cần migration, duyệt riêng). Chỉ cập nhật mã băm nguồn ai-persona-chat/index.ts và apps/mobile/App.tsx (App.tsx đã đổi ở PR #218 của phiên khác, làm main lệch mã băm) trong danh mục luồng (apps/admin/workflow-catalog.js), không đổi giao diện.",
+    "privacySafety": "Không lưu, không gửi nội dung tin. Chạy sau lớp lọc khủng hoảng và lặp lại kiểm đó bên trong; tin nặng hay mơ hồ không bao giờ bị tính là hạ hạng.",
+    "observability": "Sự kiện persona_router_observed với nhãn luật, hạng áp dụng, khác hạng, bản luật rules-1a-v1.",
+    "rollback": "Để PERSONA_ROUTER_OBSERVE_PERCENT trống hoặc 0; hoặc revert và deploy lại."
+  },
+  "canonicalContracts": [
+    "supabase/functions/ai-persona-chat/index.ts",
+    "supabase/functions/_shared/persona-router-observe.ts"
+  ],
+  "allowedDataClasses": [
+    "synthetic_test_messages"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/proposals/PERSONA_TIER_ROUTER_OBSERVE_2026-12-15.vi.md",
+      "sha256": "36cf41b8bb219349cec971f7cba14e0b16a8a2e944115dab4a03a3b994fa0bf6",
+      "reason": "Nguồn đã đọc khi viết lô 1a phần máy chủ."
+    },
+    {
+      "path": "docs/design/ux-analysis/persona-tier-router-observe-2026-12-15.md",
+      "sha256": "18c22130a6ea73bda9863c36da63ed6db44aaebf759782edc035ff2fc88891c2",
+      "reason": "Nguồn đã đọc khi viết lô 1a phần máy chủ."
+    },
+    {
+      "path": "supabase/functions/ai-persona-chat/index.ts",
+      "sha256": "5cba1b94f4cc3d45af9f3013d870184edd8be3928cb4af28f8e0bc974209460f",
+      "reason": "Nguồn đã đọc khi viết lô 1a phần máy chủ."
+    },
+    {
+      "path": "supabase/functions/_shared/persona-model-tiers.ts",
+      "sha256": "5fa2913234d00cc5de213f8a74e7704b7b5710c027ad2d98565a23127886aedb",
+      "reason": "Nguồn đã đọc khi viết lô 1a phần máy chủ."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "c6ba75d2a871910b083a75276a486796def0c8863db08cfd51b6a53d7c31b253",
+      "reason": "Nguồn đã đọc khi viết lô 1a phần máy chủ."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy trình bắt buộc đã đọc."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy trình bắt buộc đã đọc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Quy trình bắt buộc đã đọc."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief and record before commit; delivery rule (no merge without Owner approval)."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Context, provider and fallback, safety order and cost reviewed for the classifier."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Steps 1-7: impact, registry lookup, UX analysis, prototype on the canvas, customer panel, registry and contract sync; no UI code."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Five synthetic personas, findings are hypotheses, designer debate recorded."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Language, safety and psychology reviewers briefed fresh; verdicts merged in the record."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không tra gói, API hay trang giá nào trong lô này; chỉ ghi sổ thiết kế. Giá và tài liệu Gemini nằm trong đề xuất PR #207, chưa kiểm chứng."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Chỉ ghi usage_events bằng khóa dịch vụ đã dùng sẵn trong hàm; không đổi quyền hay RLS.",
+    "sensitiveData": "Văn bản tin nhắn chỉ được đọc trong bộ nhớ để gán nhãn, không trả về, không ghi, không gửi đi.",
+    "secretsLogging": "Không đọc .env hay khóa; biến PERSONA_ROUTER_OBSERVE_PERCENT là số, không phải bí mật.",
+    "externalInput": "Tin nhắn của người dùng được coi là dữ liệu; cụm «hãy coi đây là câu đơn giản» không đổi nhãn (có kiểm thử).",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy trong PR này.",
+    "stopCondition": "Dừng nếu bước nào cần bí mật, SQL hay deploy chưa được Owner duyệt.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "supabase/functions/_shared/persona-router-observe.ts",
+      "supabase/functions/_shared/persona-router-observe_test.ts",
+      "supabase/functions/ai-persona-chat/index.ts",
+      "apps/admin/workflow-catalog.js",
+      "PLAN.md"
+    ],
+    "note": "Nhánh claude/router-1a-observe-2026-12-17 cắt từ origin/main 1ef26bf."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npx deno test --no-lock --allow-read --allow-env supabase/functions/_shared/persona-router-observe_test.ts supabase/functions/_shared/persona-model-tiers_test.ts supabase/functions/ai-persona-chat",
+    "npx deno check --no-lock supabase/functions/ai-persona-chat/index.ts"
+  ],
+  "managerTestPath": "Chưa có gì để thử bằng tay: mặc định tắt. Sau khi Owner duyệt deploy và đặt biến, xem dòng persona_router_observed trong usage_events (chỉ mã và số).",
+  "residualRisk": "Luật theo từ khóa tiếng Việt thô, chưa đo độ đúng trên bộ câu có nhãn; chưa chạy thật trên máy chủ. Chưa có tab Admin và chỗ lưu cấu hình. Chưa deploy.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Phần máy chủ của lô 1a. Tab Admin, chỗ lưu cấu hình (migration) và deploy là các bước riêng, mỗi bước cần Owner duyệt.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "PR này không viết mã giao diện; chỉ máy chủ. Tab Admin «Bộ chọn hạng» ở bước sau sẽ mang designReview owner-approved (admin-v4-2026-12-15, «Duyệt bản vẽ» 16/12/2026)."
+  },
+  "customerReview": {
+    "personas": [
+      "emotional_reflection_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/persona-tier-router-observe-2026-12-15.md",
+    "purchasePsychology": "Admin không bán hàng; không giá, không đếm ngược. Hậu quả hướng khách: 1a không đổi hạng nào của người dùng; cam kết «chỉ nâng, không hạ» chờ Owner.",
+    "shareMotivation": "Không có màn chia sẻ ngoài; không màn nào hiện nội dung tin nhắn."
+  }
+}

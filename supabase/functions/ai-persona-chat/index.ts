@@ -16,6 +16,7 @@ import { eventsRecentlyEndedCover, readAccessEvents } from "../_shared/access-ev
 import { hadRecentSafetyReply, personaAccess, personaAccessOpen, personaCrisisWindow, personaKeys, personaTiers, premiumPersonaKeys } from "../_shared/persona-access.ts";
 import { configuredDailyLimit, readActiveFeatureConfig } from "../_shared/feature-config.ts";
 import { readPersonaTierConfig, resolvePersonaTier, tierDeadlineMs, tierMetadata, tierRoute } from "../_shared/persona-model-tiers.ts";
+import { observePersonaRouter, parseRouterObserveConfig } from "../_shared/persona-router-observe.ts";
 import { createSseStream, singleEventResponse, sseResponse, wantsEventStream } from "./stream.ts";
 import { guideFitOptions, type GuideFitResult } from "../_shared/guide-fit.ts";
 import { guideFitForReply, runGuideFit, runHandoffSummary } from "./guide-fit-run.ts";
@@ -233,6 +234,24 @@ serve(async (req) => {
     const tier = resolvePersonaTier(tierConfig, input.persona);
     const tierDeadline = tierDeadlineMs(tier, tierConfig.platform, stream);
     const tierModelRoute = tierRoute(tier, tierDeadline);
+
+    // Lô 1a (Owner approved 16-17/12/2026): rule-based labelling of a small sample of turns, for the Owner's numbers only.
+    // Off unless PERSONA_ROUTER_OBSERVE_PERCENT is 1..100 (unset = off; the Admin-stored setting is a later lot). It runs
+    // after the crisis screen above, never changes the tier, the prompt or the reply, never throws, and writes codes only
+    // (no message text) to usage_events. A slow write is abandoned after 800 ms.
+    await Promise.race([
+      observePersonaRouter({
+        config: parseRouterObserveConfig({ enabled: true, samplePercent: Number(Deno.env.get("PERSONA_ROUTER_OBSERVE_PERCENT") ?? "0") }),
+        userId,
+        clientRequestId: input.clientRequestId ?? null,
+        message: text,
+        appliedTier: tier.key,
+        personaSlug: input.persona?.slug ?? null,
+        crisisScreen: (message) => safetyRedirectFor(message, language),
+        record: async (eventName, metadata) => { await supabase.from("usage_events").insert({ user_id: userId, event_name: eventName, feature: "persona_chat", metadata }); }
+      }),
+      new Promise((resolve) => setTimeout(resolve, 800))
+    ]).catch(() => undefined);
 
     // Owner request 14/11: Admin may switch data blocks off or shorten them (ai_context_configs); defaults = today.
     // Crisis screening above already ran on the full message and never depends on this config.
