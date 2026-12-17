@@ -499,11 +499,12 @@
         "Hàng thẻ Trang chủ với peek 28 dp và hai thẻ Gọn xếp đôi (board flex0-Rail)",
         "Ghi chú: quyết định, câu hỏi chờ Owner, chưa kiểm chứng (board flex0-Notes)"
       ],
-      "status": "draft",
-      "approvedOn": null,
-      "approvalNote": "Chưa duyệt. Owner 17/12/2026 duyệt ngưỡng 1.2 / 0.85 / 90 ký tự, peek 28 dp, cho ô cung dùng thẻ linh hoạt theo hướng ảnh và cho mở bước 0; sau đó Owner trả lời lần 2 (9 quyết định: phương án B cho chữ lớn, thứ tự hàng đề xuất, hướng riêng tư P3, nhớ «Để sau», nút chỉ «Xem», không chia sẻ trên thẻ, ghim Ngang và rút ngắn câu, bỏ «Nhắc nhẹ», giữ «cung Mặt Trời»). Bản vẽ trên canvas chưa cập nhật theo (nút «Xem», bỏ «Nhắc nhẹ», chữ riêng tư viết lại) nên **chưa chuyển owner-approved**; duyệt lại sau khi cập nhật.",
+      "status": "owner-approved",
+      "approvedOn": "2026-12-17",
+      "approvalNote": "Owner duyệt bản vẽ ngày 17/12/2026 bằng lời trong chat («Duyệt và gộp», sau khi xem bản canvas 1797517103-68a9 với 9 quyết định lần 2: phương án B cho chữ lớn, thứ tự hàng đề xuất, hướng riêng tư P3, nhớ «Để sau», nút chỉ «Xem →», không chia sẻ trên thẻ, ghim Ngang và rút ngắn câu, bỏ «Nhắc nhẹ», giữ «cung Mặt Trời»). Trước đó Owner duyệt ngưỡng 1.2 / 0.85 / 90 ký tự và peek 28 dp. GIỚI HẠN: chữ riêng tư trên bảng flex0-Invite là bản MỤC TIÊU, chưa đúng với app hôm nay và chưa rà nội dung lại; duyệt này là duyệt hướng P3 chứ không phải duyệt chữ cuối, nên màn nhập ngày sinh chưa được code chữ riêng tư trước khi lô dữ liệu ngày sinh (xóa đồng bộ, hợp đồng AI, điều khoản, màn đồng ý) xong và chữ được rà lại. Chưa đo trên máy thật.",
       "featurePlans": [
-        "docs/feature-plans/flex-card-step0-2026-12-17.json"
+        "docs/feature-plans/flex-card-step0-2026-12-17.json",
+        "docs/feature-plans/flex-card-step0-sync-2026-12-17.json"
       ]
     }
   ]
