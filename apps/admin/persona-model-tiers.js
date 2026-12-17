@@ -507,7 +507,7 @@
         <div class="param-row">
           <button type="button" class="button" data-pmt-save ${active.busy || problems.length ? "disabled" : ""}>${active.pending === "save" ? "Đang lưu…" : "Lưu nháp"}</button>
           ${form.dirty ? '<button type="button" class="button ghost" data-pmt-discard>Bỏ thay đổi</button>' : ""}
-          ${manage ? `<button type="button" class="button primary" data-pmt-review ${active.busy || !draftRow || form.dirty ? "disabled" : ""}>${active.pending === "publish" ? "Đang phát hành…" : "Xem lại & phát hành"}</button>` : ""}
+          ${manage ? `<button type="button" class="button primary${!draftRow || form.dirty ? " is-blocked" : ""}" data-pmt-review ${active.busy ? "disabled" : ""} ${!draftRow || form.dirty ? 'aria-disabled="true"' : ""}>${active.pending === "publish" ? "Đang phát hành…" : "Xem lại & phát hành"}</button>` : ""}
         </div>
         ${manage ? (draftRow ? "" : '<p class="helper">Chưa có bản nháp trên máy chủ. Lưu nháp trước, rồi mới phát hành.</p>')
           : `<p class="helper" data-pmt-owner-only>Chỉ Owner (quyền ai.manage) phát hành, vì đổi hạng là đổi model và chi phí. ${draftRow ? "Bản nháp đã lưu, chờ Owner xem lại." : "Bấm Lưu nháp để gửi bản nháp cho Owner xem lại."}</p>`}`
@@ -545,7 +545,7 @@
     const save = active.container.querySelector("[data-pmt-save]");
     if (save) save.disabled = active.busy || problems.length > 0;
     const review = active.container.querySelector("[data-pmt-review]");
-    if (review) review.disabled = true;
+    if (review) { review.setAttribute("aria-disabled", "true"); review.classList.add("is-blocked"); }
   }
   function markDirty(tierKey, full) {
     form.dirty = true; reportUnsaved();
@@ -640,7 +640,10 @@
     } finally { if (active && version === epoch) { active.busy = false; active.pending = null; render(); } }
   }
   function openDialog() {
-    if (!active || active.busy || form.dirty || !rows().draftRow || !can("ai.manage")) return;
+    if (!active || active.busy || !can("ai.manage")) return;
+    // A blocked button used to do nothing, with no word why (the Owner pressed it after editing the draft note).
+    if (form.dirty) { say("error", "Bạn đã sửa sau lần lưu nháp gần nhất (kể cả ô ghi chú nháp), nên chưa phát hành được bản đang hiện. Bấm Lưu nháp trước, rồi bấm Xem lại & phát hành."); render(); return; }
+    if (!rows().draftRow) { say("error", "Chưa có bản nháp trên máy chủ. Bấm Lưu nháp trước, rồi mới phát hành."); render(); return; }
     active.dialog = { note: "" };
     render();
   }
