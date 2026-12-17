@@ -1737,8 +1737,10 @@
   "{providerList} và {noticeDays} chưa có giá trị; «Giữ thêm 90 ngày» cho Hội đồng mới là giả định thiết kế."
  ],
  "ownerDecision": {
-  "status": "pending",
+  "status": "owner-approved-with-open-items",
   "date": "2026-12-17",
-  "note": "Chữ chưa được đánh dấu owner-approved. Lô mã (kể cả sửa quy tắc K4) cần hồ sơ tính năng riêng và Owner duyệt riêng."
+  "reference": "Owner 17/12/2026: «Duyệt chữ» (trả lời câu «Bạn có duyệt chữ bốn màn để tôi lập hồ sơ tính năng và bắt đầu lô mã đầu tiên không?»)",
+  "note": "Duyệt chữ bốn màn như trong tệp này để dùng trong các lô mã. KHÔNG tự mở khung nào còn phụ thuộc cờ chưa có (dependsOn) hay mục Owner còn phải chốt ({noticeDays}, {providerList}, «Giữ thêm 90 ngày» cho Hội đồng, hạng của «Bộ nhớ qua các phiên», khung Pri-V1-34): các khung đó chỉ được mã hóa khi Owner chốt điều còn mở. Duyệt này không phải duyệt SQL, deploy, bí mật hay phát hành.",
+  "followUp": "Owner 17/12/2026: đồng ý phương án đề xuất cho {noticeDays}, {providerList}, «Giữ thêm 90 ngày» cho Hội đồng và hạng «Bộ nhớ qua các phiên» (giá trị cụ thể ghi ở hồ sơ lô mã tương ứng); câu «sẽ báo trong ứng dụng» giữ theo đề xuất, kèm yêu cầu kết nối công cụ gửi email và thông báo đẩy (việc riêng, chờ duyệt riêng)."
  }
 }

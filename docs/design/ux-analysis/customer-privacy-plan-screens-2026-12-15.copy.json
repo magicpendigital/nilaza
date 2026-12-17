@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "batchId": "customer-privacy-plan-screens-2026-12-15",
- "status": "draft-not-owner-approved",
+ "status": "owner-approved",
  "source": "Round-2/3 revised copy (15/12/2026) updated for the eight Owner answers of 16/12/2026 and re-reviewed in rounds 5 and 6; replaces the copy in docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-14.md for code purposes.",
  "usage": "A frame ships only when every flag in dependsOn is true (a leading ! means the feature must be absent). Placeholders in {braces} are filled by code. Variants are alternatives gated by their label; providerList is an open Owner decision (see openQuestions). Support email is never written in the repo: {supportEmail} is read from config.",
  "frames": [
@@ -5785,5 +5785,10 @@
    "reviewVerdict": "PASS"
   }
  ],
- "revision": "2026-12-17: training item removed from the privacy page; Mem-M14-24 dropped; Thông báo naming; 90 days counted from the tap; notebook on by default and kept when a chat is deleted; notebook expiry notice; trial keeps Sổ and Nhật ký."
+ "revision": "2026-12-17: training item removed from the privacy page; Mem-M14-24 dropped; Thông báo naming; 90 days counted from the tap; notebook on by default and kept when a chat is deleted; notebook expiry notice; trial keeps Sổ and Nhật ký.",
+ "ownerApproval": {
+  "date": "2026-12-17",
+  "reference": "Owner 17/12/2026: «Duyệt chữ» (trả lời câu «Bạn có duyệt chữ bốn màn để tôi lập hồ sơ tính năng và bắt đầu lô mã đầu tiên không?»)",
+  "note": "Duyệt chữ bốn màn như trong tệp này để dùng trong các lô mã. KHÔNG tự mở khung nào còn phụ thuộc cờ chưa có (dependsOn) hay mục Owner còn phải chốt ({noticeDays}, {providerList}, «Giữ thêm 90 ngày» cho Hội đồng, hạng của «Bộ nhớ qua các phiên», khung Pri-V1-34): các khung đó chỉ được mã hóa khi Owner chốt điều còn mở. Duyệt này không phải duyệt SQL, deploy, bí mật hay phát hành."
+ }
 }
