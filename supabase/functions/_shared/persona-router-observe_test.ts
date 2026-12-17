@@ -97,3 +97,45 @@ Deno.test("router observe: the entry point records once when sampled, skips on c
   equal(await observePersonaRouter({ ...base, record: async () => { throw new Error("db down"); } }), "error", "write error does not throw");
   equal(written.length, 1, "nothing else written");
 });
+
+Deno.test("router observe: config reader is off without env, on errors and for two active rows; reads one active row; caches", async () => {
+  const { readRouterObserveConfig, resetRouterObserveCache, ROUTER_OBSERVE_CACHE_MS } = await import("./persona-router-observe.ts");
+  const env = (values: Record<string, string>) => ({ get: (key: string) => values[key] });
+  const good = env({ SUPABASE_URL: "https://x.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "k" });
+  const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+  let calls = 0, clock = 1_000_000;
+  const now = () => clock;
+
+  resetRouterObserveCache();
+  equal(await readRouterObserveConfig({ env: env({}), now }), OFF_ROUTER_CONFIG, "no env");
+
+  resetRouterObserveCache();
+  equal(await readRouterObserveConfig({ env: good, now, fetch: () => Promise.reject(new Error("down")) }), OFF_ROUTER_CONFIG, "network error");
+
+  resetRouterObserveCache();
+  equal(await readRouterObserveConfig({ env: good, now, fetch: () => Promise.resolve(json({}, 500)) }), OFF_ROUTER_CONFIG, "http error");
+
+  resetRouterObserveCache();
+  const two = [{ version: 1, config: { enabled: true, samplePercent: 50 } }, { version: 2, config: { enabled: true, samplePercent: 50 } }];
+  equal(await readRouterObserveConfig({ env: good, now, fetch: () => Promise.resolve(json(two)) }), OFF_ROUTER_CONFIG, "two active rows");
+
+  resetRouterObserveCache();
+  equal(await readRouterObserveConfig({ env: good, now, fetch: () => Promise.resolve(json([])) }), OFF_ROUTER_CONFIG, "no active row");
+
+  resetRouterObserveCache();
+  const fetchOne = (input: RequestInfo | URL) => {
+    calls += 1;
+    assert(String(input).endsWith("rest/v1/ai_persona_router_observe?select=version,config&status=eq.active"), "url");
+    return Promise.resolve(json([{ version: 3, config: { enabled: true, samplePercent: 10, policyNoted: true } }]));
+  };
+  equal(await readRouterObserveConfig({ env: good, now, fetch: fetchOne }), { enabled: true, samplePercent: 10 }, "active row");
+  await readRouterObserveConfig({ env: good, now, fetch: fetchOne });
+  equal(calls, 1, "cached");
+  clock += ROUTER_OBSERVE_CACHE_MS + 1;
+  await readRouterObserveConfig({ env: good, now, fetch: fetchOne });
+  equal(calls, 2, "re-read after cache");
+
+  resetRouterObserveCache();
+  equal(await readRouterObserveConfig({ env: good, now, fetch: () => Promise.resolve(json([{ version: 1, config: { enabled: false, samplePercent: 90 } }])) }), OFF_ROUTER_CONFIG, "switch off");
+  resetRouterObserveCache();
+});
