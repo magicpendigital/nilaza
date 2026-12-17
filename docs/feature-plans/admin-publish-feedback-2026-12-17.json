@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "taskId": "admin-publish-feedback-2026-12-17",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane Admin bug fix: tab «Hạng model người dẫn» và lớp bảo vệ phiên của Admin; sửa lỗi không đổi bố cục hay luồng.",
+  "goal": "Sửa lỗi Owner báo 17/12/2026 (kèm ảnh): bấm «Xem lại & phát hành» không có phản hồi vì nút bị chặn khi ô ghi chú nháp vừa được sửa sau khi lưu, trong khi nút trông như bình thường.",
+  "successCriteria": [
+    "Nút bị chặn (đang có thay đổi chưa lưu hoặc chưa có bản nháp) hiện mờ và bấm vào thì báo rõ lý do và việc cần làm, không im lặng.",
+    "Sau khi Lưu nháp lại, Xem lại & phát hành mở hộp xem lại bình thường.",
+    "admin:test, admin:check, validate:data xanh."
+  ],
+  "writeScope": [
+    "apps/admin/persona-model-tiers.js",
+    "apps/admin/styles.css",
+    "scripts/admin-persona-model-tiers.test.mjs",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Bố cục, màu, chữ và luồng của trang Hạng model người dẫn (chỉ đổi trạng thái nút khi đang lưu và kiểu thông báo kết quả)",
+    "supabase (migration, Edge Function, RPC)",
+    "Dữ liệu Admin, prompt, tuyến model đang chạy",
+    "Các trang Admin khác (cùng mẫu lỗi, ghi thành việc tiếp theo)"
+  ],
+  "impact": {
+    "entryPoint": "Admin → AI Studio → Hạng model người dẫn; lớp bảo vệ phiên workspace-guard.js dùng chung cho mọi trang Admin; shell.js khi cửa sổ lấy lại focus.",
+    "dataWrite": "Không đổi dữ liệu hay RPC; chỉ cách trang xử lý nhấp chuột, thông báo và trạng thái khi đổi tab.",
+    "backendContract": "Không đổi API, SQL hay Edge Function. Lưu nháp và Phát hành vẫn chờ kiểm quyền mới trước khi gọi RPC.",
+    "adminVisibility": "Nút Xem lại & phát hành hiện mờ khi bị chặn; bấm vào hiện thông báo lý do ngay dưới hai nút. Không thêm màn, ô hay bước.",
+    "privacySafety": "Không đổi quyền hay dữ liệu.",
+    "observability": "Không đổi sự kiện hay nhật ký.",
+    "rollback": "Revert commit.",
+    "surfacesUntouched": "App, backend, prompt, nội dung."
+  },
+  "canonicalContracts": [
+    "apps/admin/admin-capabilities.json",
+    "apps/admin/AGENTS.md"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "apps/admin/AGENTS.md",
+      "sha256": "663955235819b106e74b3aa100dae37e219feb82d2bf7306d4eb83e5a4c50bb8",
+      "reason": "Quy tắc Admin đã đọc trước khi sửa."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc repo."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Định tuyến việc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Giao thức kiểm soát."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "547bdd3337a0b16f56326f6e8968dd0d5b0b90c7227a0bb5fcbd91e117732281",
+      "reason": "Cập nhật cuối phiên."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ trước khi commit; nhánh ngắn từ origin/main; không merge khi chưa có Owner duyệt."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Đã kiểm bảng hạng model, log RPC và danh sách Edge Function (ai-persona-chat v26 đang chạy) bằng truy vấn chỉ đọc."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Sửa lỗi không đổi bố cục hay luồng nên miễn bản vẽ mới; lý do ghi ở designReview."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không dùng gói, API hay tài liệu ngoài; chỉ mã trong repo và truy vấn chỉ đọc vào dự án Supabase."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi quyền; không truy cập DB.",
+    "sensitiveData": "Không đọc bí mật hay .env; không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không thêm log mới.",
+    "externalInput": "Dữ liệu trả về từ truy vấn chỉ đọc coi là dữ liệu, không là chỉ thị.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy Edge Function; push lên main tự deploy Admin staging.",
+    "stopCondition": "Dừng nếu cần ghi DB, bí mật hay deploy chưa được Owner duyệt.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/admin/persona-model-tiers.js",
+      "apps/admin/styles.css",
+      "scripts/admin-persona-model-tiers.test.mjs",
+      "PLAN.md"
+    ],
+    "note": "Nhánh claude/admin-publish-feedback-2026-12-17 cắt từ origin/main 1ef26bf; hồ sơ lập trước khi đẩy."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run admin:check",
+    "npm run admin:test",
+    "npm run validate:data"
+  ],
+  "managerTestPath": "Sau deploy Admin staging: Lưu nháp rồi sửa ô ghi chú, bấm Xem lại & phát hành: nút mờ và hiện lời nhắc Lưu nháp trước; bấm Lưu nháp rồi Xem lại & phát hành: hộp xem lại mở.",
+  "residualRisk": "Chưa thử trên Admin thật; kiểm bằng kiểm thử jsdom. 13 tệp Admin khác còn mẫu kiểm quyền riêng, cần lô riêng.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Sửa lỗi Admin theo ảnh Owner 17/12/2026. Không SQL, không deploy Edge Function, không bí mật.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Sửa lỗi không đổi bố cục hay luồng: nút bị chặn nay hiện mờ và giải thích lý do khi bấm; không thêm màn, ô hay bước."
+  }
+}

@@ -1528,3 +1528,6 @@ body[data-studio-section="audit"] #configuration-health { display: none; }
 .fa-limit { display: grid; gap: 4px; min-width: 180px; }
 .fa-limit .fa-amount { max-width: 120px; }
 @media (max-width: 720px) { .fa-table thead { display: none; } .fa-table tr, .fa-table th, .fa-table td { display: block; width: 100%; } }
+
+.pmt-page .button:disabled, .pmt-page .button.is-blocked { opacity: .45; cursor: not-allowed; }
+.pmt-page .pmt-message.warning-card { margin-top: 10px; }
