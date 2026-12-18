@@ -373,6 +373,8 @@ export function useAiCouncilRoom({
   const [safetyNotice, setSafetyNotice] = useState<{ text: string; crisis: boolean } | null>(null);
   // CO-03: why the last turn did not arrive, shown inside the room (not only as a toast).
   const [roomNotice, setRoomNotice] = useState<string | null>(null);
+  // Set when the server says today's council is used (not when it is paused or signed out); reset by a reload.
+  const [limitReached, setLimitReached] = useState(false);
   const previousThreadLengthRef = useRef(thread.length);
 
   useEffect(() => {
@@ -756,6 +758,7 @@ export function useAiCouncilRoom({
       }
       restoreQuestion();
       if (error instanceof BackendLimitError) {
+        if (error.code !== "feature_paused" && error.status !== 401) setLimitReached(true);
         const message = error.code === "feature_paused"
           ? (language === "vi" ? "Hội đồng đang tạm nghỉ một chút. Lượt của bạn vẫn còn, hãy thử lại sau." : "The council is resting for a while. Your turn is kept; please try again later.")
           : error.status === 401
@@ -901,6 +904,7 @@ export function useAiCouncilRoom({
       sessionSummaries,
       safetyNotice,
       roomNotice,
+      limitReached,
       setupExpanded,
       synthesis,
       template,

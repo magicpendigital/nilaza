@@ -2190,7 +2190,7 @@ function oracleActionsForIntent(intent: OracleIntent, handoffContext: OracleHand
     persona_handoff: ["ask_guide", "open_council", "draw_tarot"],
     council_handoff: ["open_council", "draw_tarot", "ask_guide"],
     astrology_handoff: ["cast_astrology", "ask_guide", "save_journal"],
-    journal_handoff: ["save_journal", "reflect_here"],
+    journal_handoff: ["save_journal"],
     safety_redirect: []
   };
   return (actionKinds[intent] ?? actionKinds.reflect).map((kind) => oracleActionByKind(kind, handoffContext));
@@ -3137,6 +3137,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const [oracleTurns, setOracleTurns] = useState<OracleTurn[]>([]);
   const [oracleGenerating, setOracleGenerating] = useState(false);
   const [oracleError, setOracleError] = useState("");
+  // The local day on which Oracle reported "daily_limit_reached"; the room swaps its composer for the limit box that day only.
+  const [oracleLimitDay, setOracleLimitDay] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
   const [isOwner, setIsOwner] = useState(false);
   const [ownerTierPreview, setOwnerTierPreview] = useState<OwnerTierPreview>("account");
@@ -4560,6 +4562,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       setOracleInput(text);
       const reason = error instanceof BackendUnavailableError ? error.reason
         : error instanceof BackendLimitError ? error.code : "error";
+      if (reason === "daily_limit_reached") setOracleLimitDay(todayKey());
       setOracleError(reason === "daily_limit_reached"
         ? (language === "vi" ? "Bạn đã dùng hết lượt trò chuyện hôm nay (Oracle dùng chung lượt với người dẫn đường). Lượt mới mở vào đầu ngày mai." : "You have used today's conversations (Oracle shares them with guide chat). New ones open at the start of tomorrow.")
         : reason === "feature_paused"
@@ -4578,25 +4581,25 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
 
   const latestOracleReply = [...oracleTurns].reverse().find((turn) => turn.role === "oracle");
 
-  const saveLatestOracleInsight = () => {
-    if (!latestOracleReply) {
-      showToast(language === "vi" ? "Chưa có gợi ý nào từ Oracle để lưu" : "No Oracle insight to save yet");
-      return;
-    }
-    saveJournal({
+  // Saves one Oracle reply (the one whose «Lưu» was pressed, or the latest from the ⋮ menu). The room shows the toast.
+  const saveOracleTurn = async (turnId: string) => {
+    const turn = oracleTurns.find((item) => item.id === turnId && item.role === "oracle");
+    if (!turn || turn.safety) return false;
+    const saved = await saveJournal({
       sourceType: "chat",
-      sourceId: latestOracleReply.id,
+      sourceId: turn.id,
       title: "Nilaza Oracle",
-      summary: latestOracleReply.text,
+      summary: turn.text,
       sourceSnapshot: {
         type: "oracle_turn",
-        intent: latestOracleReply.intent,
-        confidence: latestOracleReply.confidence,
-        promptVersionId: latestOracleReply.promptVersionId,
+        intent: turn.intent,
+        confidence: turn.confidence,
+        promptVersionId: turn.promptVersionId,
         memoryConsent: oracleMemoryConsent
       }
-    });
-    recordEvent("oracle_insight_saved", { intent: latestOracleReply.intent ?? "unknown" });
+    }, { quiet: true });
+    if (saved) recordEvent("oracle_insight_saved", { intent: turn.intent ?? "unknown" });
+    return saved;
   };
 
   const reportLatestOracleReply = () => {
@@ -4608,14 +4611,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     });
   };
 
-  const handleOracleAction = (action: OracleActionCard) => {
-    const context = action.handoffContext ?? latestOracleReply?.handoffContext ?? buildOracleHandoffContext(oracleInput, "reflect");
+  const handleOracleAction = (action: OracleActionCard, turn?: OracleTurn) => {
+    // «Ở lại đây» (reflect_here) is gone from the product: staying is just typing. A server that still sends it is ignored (Phòng chat v5, Lô 1).
+    if (action.kind === "reflect_here") return;
+    const context = action.handoffContext ?? turn?.handoffContext ?? latestOracleReply?.handoffContext ?? buildOracleHandoffContext(oracleInput, "reflect");
     recordEvent("oracle_action_selected", { kind: action.kind, target: action.target });
-    if (action.kind === "reflect_here") {
-      void sendOracleMessage(context.safeSummary);
-      recordEvent("oracle_handoff_completed", { target: "oracle" });
-      return;
-    }
     if (action.kind === "draw_tarot") {
       const nextTopic = topics.some((topic) => topic.id === context.suggestedTarotTopic) ? context.suggestedTarotTopic as TarotTopic : "self";
       const nextSpread = spreads.some((spread) => spread.id === context.suggestedTarotSpread) ? context.suggestedTarotSpread as TarotSpread : "past-present-future";
@@ -5007,11 +5007,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setBirthTimeUnknown((current) => !current);
   };
 
-  const saveJournal = async (entry: Omit<JournalEntry, "id" | "createdAt">) => {
+  const saveJournal = async (entry: Omit<JournalEntry, "id" | "createdAt">, options?: { quiet?: boolean }) => {
     if (!scope.active) return false;
     const dedupeKey = entry.sourceId ? `${entry.sourceType}:${entry.sourceId}` : null;
     if (dedupeKey && journalEntriesRef.current.some((item) => item.sourceType === entry.sourceType && item.sourceId === entry.sourceId)) {
-      showToast(language === "vi" ? "Mục này đã được lưu" : "This insight is already saved");
+      if (!options?.quiet) showToast(language === "vi" ? "Mục này đã được lưu" : "This insight is already saved");
       return true;
     }
     return journalSaveCoordinator.run(dedupeKey, async () => {
@@ -5022,7 +5022,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       setJournalLocalWriteFailed(false);
       recordEvent("journal_entry_saved", { sourceType: entry.sourceType, persistence: "local_acknowledged" });
       completeDailyRitual(`journal_${entry.sourceType}`);
-      showToast(scope.accessToken
+      // The Oracle room shows its own in-place toast «Đã lưu vào Nhật ký · Xem» (quiet), others keep the global one.
+      if (!options?.quiet) showToast(scope.accessToken
         ? language === "vi" ? "Đã lưu trên máy; đang chờ đồng bộ" : "Saved on this device; sync pending"
         : c.saved);
       void journalRepository.flush();
@@ -6162,13 +6163,31 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     chatMode === "oracle" ? (
       <OracleRoom
         aiEnabled={Boolean(nilazaBackendBaseUrl && backendOptions.authToken)}
+        doorContext={{
+          hasBirthDate: Boolean(birthDate.trim()),
+          guideForCard: (card, turnContext) => {
+            const handoff = card.handoffContext ?? turnContext;
+            const persona = personas.find((item) => item.slug === replacementSlug(handoff?.suggestedPersonaSlug ?? "")) ?? personas.find((item) => item.slug === "the-mystic") ?? selectedPersona;
+            return { slug: persona.slug, name: personaShortName(persona, language) };
+          },
+          councilTemplateName: (templateId) => {
+            const template = councilRoomProps.activeTemplates.find((item) => item.id === templateId);
+            return template ? localizedText(template.name, language) : undefined;
+          },
+          portraitFor: (slug) => {
+            const persona = personas.find((item) => item.slug === slug);
+            return persona ? getPersonaVisual(persona, "thumbnail") : undefined;
+          }
+        }}
         error={oracleError}
         generating={oracleGenerating}
         input={oracleInput}
         language={language}
-        memoryAllowed={oracleMemoryConsent.journalMemory}
+        limitReached={oracleLimitDay === todayKey()}
         onAction={handleOracleAction}
+        onBack={() => setChatMode("list")}
         onChangeInput={setOracleInput}
+        onOpenJournal={() => navigate("journal")}
         onNew={() => requestConfirmation({
           // Oracle mới asks first, like a new guide chat (analysis OR-03).
           title: language === "vi" ? "Bắt đầu lượt Oracle mới?" : "Start a new Oracle chat?",
@@ -6183,9 +6202,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
           })
         })}
         onReport={reportLatestOracleReply}
-        onSaveLast={saveLatestOracleInsight}
+        onSaveTurn={saveOracleTurn}
         onSend={sendOracleMessage}
-        onToggleMemory={() => setOracleMemoryConsent((current) => ({ ...current, journalMemory: !current.journalMemory }))}
         turns={oracleTurns}
       />
     ) : (
@@ -6255,7 +6273,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
           syncFailures.chat
         ? "chat"
         : null;
-  const showNavigation = screen !== "tarot" && !(screen === "chat" && (chatMode === "room" || chatMode === "council"));
+  const showNavigation = screen !== "tarot" && !(screen === "chat" && (chatMode === "room" || chatMode === "council" || chatMode === "oracle"));
   const showOracleLauncher = showNavigation && !hasDedicatedGenerationSurface && screen !== "home" && screen !== "explore" && !(screen === "journal" && journalComposing);
   const navigation = (
     <AdaptiveNavigation
@@ -7606,6 +7624,7 @@ function ChatScreen({
       <AiCouncilRoom
         {...councilRoomProps}
         onBack={() => setMode("list")}
+        onChatWithGuide={() => setMode("list")}
         onOpenGuideChat={(turn) => {
           if (!turn.persona) return;
           onClearHandoff();

@@ -471,7 +471,8 @@
       "approvedOn": "2026-12-15",
       "approvalNote": "Owner 15/12/2026 «Duyệt thiết kế» (phòng chat bản 2) và chốt: Oracle là trợ lý AI tổng hợp kiến thức của cả Nilaza, giúp khám phá ứng dụng và nối người dùng tới tính năng và người dẫn AI phù hợp; bỏ nút «Ở lại đây» (nhắn tiếp là ở lại), mọi gợi ý phải dẫn tới hành động có ý nghĩa. Bốn điểm Owner trả lời tiếp 15/12/2026 (chỉ áp cho bốn điểm này): (1) «Hỏi Ines» không tô vàng, để khỏi giống thúc ép; (2) màu bong bóng người dùng hạ sáng; (3) thẻ nhỏ dùng chân dung thật của người dẫn, lấy từ ảnh bìa v2 hiện có của từng người, không tạo ảnh mới; (4) tên ba người dẫn nằm trên từng thẻ, không ở tiêu đề. Khi nghiệm thu phải đo lại độ tương phản và độ đọc được của màu bong bóng. Chỉ duyệt thiết kế, KHÔNG duyệt mã, SQL hay deploy; mỗi lô merge, deploy, SQL vẫn cần Owner duyệt riêng. Phân tích UX: docs/design/ux-analysis/chat-room-v5-2026-12-15.md. Bảng khách hàng: docs/customer-reviews/chat-room-v5-2026-12-15.md (phần Oracle bản 3 chưa chạy lại bảng giả định). Bản chạy thử bấm được: https://claude.ai/artifact/8yUvmia5dmBi412Ub6dQkS. Chữ trong khung là chữ mẫu, chưa qua nilaza-content-review. Chưa thử trên máy thật (bàn phím, chữ 150%, TalkBack).",
       "featurePlans": [
-        "docs/feature-plans/chat-room-v5-design-2026-12-15.json"
+        "docs/feature-plans/chat-room-v5-design-2026-12-15.json",
+        "docs/feature-plans/chat-v5-lo1-shared-frame-2026-12-18.json"
       ]
     },
     {
