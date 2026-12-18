@@ -24,7 +24,8 @@
   "docs/design/SCREEN_CONTRACTS.json",
   "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json",
   "docs/content-reviews/customer-privacy-c4-trimmed-2026-12-18.json",
-  "PLAN.md"
+  "PLAN.md",
+  "apps/admin/workflow-catalog.js"
  ],
  "untouchedSurfaces": [
   "Admin, supabase (migration, Edge Function), account-tier-policy.json: không đổi.",
@@ -67,12 +68,12 @@
   },
   {
    "path": "docs/design/ARTIFACT_REGISTRY.json",
-   "sha256": "066ea74e10f456151c1829654fdddda71bbba1480db021dd999b6c73113f889a",
+   "sha256": "18fcfd3bd7ff6e25b7f56e7474b2d1c2c41d27b4969318c5264657ed095aa0d7",
    "reason": "Entry customer-privacy-plan-2026-12-14 đã owner-approved; lô này thêm hồ sơ vào featurePlans."
   },
   {
    "path": "docs/design/SCREEN_CONTRACTS.json",
-   "sha256": "7933179ea79ecc81aaecaa0fbc5d819b36dd5e0ad121cc2fbdfb884c5b7262db",
+   "sha256": "678419677b7ca600fa128382bb011e947f8d441bdd71be70f1981f0f0cbcf259",
    "reason": "Hàng cust-priv-Privacy; lô này cập nhật trạng thái."
   },
   {
@@ -132,7 +133,8 @@
    "docs/design/ARTIFACT_REGISTRY.json",
    "docs/design/SCREEN_CONTRACTS.json",
    "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json",
-   "packages/agent-config/ai-provider-disclosure.json"
+   "packages/agent-config/ai-provider-disclosure.json",
+   "apps/admin/workflow-catalog.js"
   ],
   "note": "Tài liệu và mã được sửa trước khi lập hồ sơ này theo thứ tự: tệp chữ rút gọn dựng và sửa để rà; sau khi preflight đạt, agent Opus 5.5 viết mã app, người điều phối sửa chữ vòng hai, hồ sơ rà, sổ đăng ký, hợp đồng màn và PLAN.md."
  },

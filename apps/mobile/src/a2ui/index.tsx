@@ -11,6 +11,8 @@ import { Brand } from "./Brand";
 import { useMotionPreference } from "./useMotionPreference";
 export * from "./Brand";
 export * from "./chat";
+export * from "./FlexCard";
+export * from "./FlexRail";
 export * from "./generationActivity";
 export * from "./layout";
 export * from "./ReadingDetails";

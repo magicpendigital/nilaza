@@ -321,11 +321,11 @@ test("model tiers: server text is escaped and leaving the route clears the page"
 
 test("model tiers: registered in AI Studio (script order, route, nav, RPC allowlist, capabilities)", () => {
   const html = read("apps/admin/ai-studio.html");
-  assert.match(html, /<script src="\.\/context-config\.js"><\/script>\s*<script src="\.\/persona-model-tiers\.js"><\/script>\s*<script src="\.\/app\.js"><\/script>/);
+  assert.match(html, /<script src="\.\/context-config\.js"><\/script>\s*<script src="\.\/persona-model-tiers\.js"><\/script>(?:\s*<script src="\.\/persona-router-observe\.js"><\/script>)?\s*<script src="\.\/app\.js"><\/script>/);
   const app = read("apps/admin/app.js");
   assert.match(app, /"model-tiers": "personaModelTiers"/);
   assert.match(app, /window\.NilazaPersonaModelTiers\.mount\(detailPanel\)/);
-  assert.match(app, /state\.detail === "personaModelTiers"\) return "none"/);
+  assert.match(app, /state\.detail === "personaModelTiers"(?: \|\| state\.detail === "personaRouterObserve")?\) return "none"/);
   assert.match(app, /window\.NilazaPersonaModelTiers\?\.clear\(\)/);
   const shell = read("apps/admin/shell.js");
   assert.match(shell, /"model-tiers": "Hạng model người dẫn"/);

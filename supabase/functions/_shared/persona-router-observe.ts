@@ -182,3 +182,62 @@ export async function observePersonaRouter(input: {
     return "error";
   }
 }
+
+// ---- Config storage (migration 20261218090000_persona_router_observe.sql).
+// The Admin tab "Bộ chọn hạng" publishes one active row of ai_persona_router_observe. The chat function reads it with the
+// service key, caches it for a minute, and treats every problem (no env, no table, no row, two rows, error, timeout) as OFF,
+// so a missing migration or an outage can never switch observation on or slow a reply for long.
+export const ROUTER_OBSERVE_CACHE_MS = 60_000;
+export const ROUTER_OBSERVE_ERROR_CACHE_MS = 15_000;
+export const ROUTER_OBSERVE_READ_TIMEOUT_MS = 1_000;
+
+type ReaderDeps = { fetch?: typeof fetch; now?: () => number; env?: { get(key: string): string | undefined } };
+let cached: { at: number; ttl: number; config: RouterObserveConfig } | null = null;
+
+export function resetRouterObserveCache() { cached = null; }
+
+function restTarget(get: (key: string) => string | undefined): { url: URL; key: string } | null {
+  const base = get("SUPABASE_URL"), key = get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!base || !key) return null;
+  try {
+    const url = new URL(base);
+    if (url.username || url.password || url.search || url.hash || url.pathname !== "/"
+      || url.protocol !== "https:" && !(url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname))) return null;
+    return { url, key };
+  } catch {
+    return null;
+  }
+}
+
+/** Never throws. Returns the active published config, or OFF. */
+export async function readRouterObserveConfig(deps: ReaderDeps = {}): Promise<RouterObserveConfig> {
+  const now = (deps.now ?? Date.now)();
+  if (cached && now - cached.at < cached.ttl) return cached.config;
+  let config = OFF_ROUTER_CONFIG, ok = false;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ROUTER_OBSERVE_READ_TIMEOUT_MS);
+  try {
+    const get = (key: string) => deps.env?.get ? deps.env.get(key) : typeof Deno === "undefined" ? undefined : Deno.env.get(key);
+    const target = restTarget(get);
+    if (target) {
+      const url = new URL("rest/v1/ai_persona_router_observe?select=version,config&status=eq.active", target.url);
+      const response = await (deps.fetch ?? fetch)(url, {
+        method: "GET", redirect: "error", signal: controller.signal,
+        headers: { apikey: target.key, Authorization: `Bearer ${target.key}`, Accept: "application/json" }
+      });
+      if (response.ok) {
+        const body = await response.json();
+        if (Array.isArray(body) && body.length === 1 && body[0] && typeof body[0] === "object") {
+          config = parseRouterObserveConfig((body[0] as { config?: unknown }).config);
+          ok = true;
+        }
+      }
+    }
+  } catch {
+    config = OFF_ROUTER_CONFIG;
+  } finally {
+    clearTimeout(timer);
+  }
+  cached = { at: now, ttl: ok ? ROUTER_OBSERVE_CACHE_MS : ROUTER_OBSERVE_ERROR_CACHE_MS, config };
+  return config;
+}

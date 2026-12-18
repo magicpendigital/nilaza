@@ -192,6 +192,11 @@
     get_ai_persona_model_tiers: "ai.read",
     save_ai_persona_model_tiers_draft: "ai.manage|ai.read+content.draft",
     publish_ai_persona_model_tiers: "ai.manage",
+    // Tier router, observation stage (migration 20261218090000): setting Draft -> Publish and aggregate results.
+    get_ai_persona_router_observe: "ai.read",
+    save_ai_persona_router_observe_draft: "ai.manage|ai.read+content.draft",
+    publish_ai_persona_router_observe: "ai.manage",
+    get_ai_persona_router_observe_results: "ai.read",
     // Free / Premium per on-device feature (Owner decision 27/11, migration 20261127090000); the RPCs check the same
     // rules. Editors save drafts; only ai.manage publishes or rolls back. The audience RPC returns counts only.
     get_feature_access_configs: "ai.read",
