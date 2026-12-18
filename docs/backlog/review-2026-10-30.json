@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "source": "Rà soát App, Admin và AI ngày 30/10/2026 (trước đây chỉ nằm trong thư mục tạm của một phiên chat); trạng thái cập nhật tới PR #30 (03/11/2026).",
+ "source": "Rà soát App, Admin và AI ngày 30/10/2026 (trước đây chỉ nằm trong thư mục tạm của một phiên chat); trạng thái đối chiếu với mã trên origin/main ngày 18/12/2026 (các mục đã kiểm có ghi ngày trong note; mục không có note ghi ngày chưa kiểm lại từ 03/11).",
  "statusValues": {
   "open": "chưa làm",
   "partial": "làm một phần",
@@ -944,9 +944,9 @@
    "proposal": "Tab \"Lịch sử\": Xem, So sánh, Khôi phục bản này.",
    "evidence": "admin_content_sync.sql:177, 210",
    "size": "M",
-   "status": "open",
+   "status": "done",
    "pr": null,
-   "note": null
+   "note": "18/12/2026: đã làm ở A3 (đã áp migration 20261113100000 ngày 14/11): nút Lịch sử trên từng mục Content, danh sách phiên bản, Khôi phục tạo nháp mới từ bản cũ (apps/admin/content.js, RPC list_content_item_history và restore_content_item_version)."
   },
   {
    "id": "AD-08",
@@ -996,9 +996,9 @@
    "proposal": "Ghi \"Chỉ xem trước\" cạnh ô prompt; làm đường publish chung (xem AI-03).",
    "evidence": "app.js:2805–2840, 2868–2878",
    "size": "L",
-   "status": "open",
+   "status": "partial",
    "pr": null,
-   "note": null
+   "note": "18/12/2026: đã có đường publish prompt chung có phiên bản (prompt-versions.js, migration 20261113095000) và chạy thử + chấm điểm thật (ai-evals.js, admin-ai-eval-run). Nút Chạy thử cũ vẫn chỉ xem trước và Optimize (app.js runOptimizer) báo chưa nối với lượt chạy thử thật."
   },
   {
    "id": "AD-12",
@@ -1087,9 +1087,9 @@
    "proposal": "Nhật ký chung đọc từ server, câu tiếng Việt, lọc theo người/thời gian.",
    "evidence": "content.js:82–93 · app.js:2779",
    "size": "M",
-   "status": "open",
-   "pr": null,
-   "note": null
+   "status": "done",
+   "pr": "PR #196",
+   "note": "18/12/2026: Admin vòng 3 lô 1 «Lịch sử thao tác» (apps/admin/timeline.js, migration 20261113100100 get_admin_timeline): nhật ký gộp đọc từ máy chủ, nhãn tiếng Việt, lọc theo vùng/người/loại/ngày, chi tiết từng dòng; chỉ đọc."
   },
   {
    "id": "AD-21",
@@ -1126,9 +1126,9 @@
    "proposal": "\"Mở nội dung liên quan\", \"Tạo việc sửa\", ghi chú, số đếm trên menu.",
    "evidence": "feedback-inbox.js:5–6, 27, 46–60",
    "size": "M",
-   "status": "open",
+   "status": "partial",
    "pr": null,
-   "note": null
+   "note": "18/12/2026: A6 đã thêm người phụ trách, mức độ, ghi chú nội bộ, Đã xong, Thêm vào bộ câu mẫu, năm tính năng (feedback-inbox.js, migration 20261113110100). Chưa thấy Mở nội dung liên quan, Tạo việc sửa hay số đếm trên menu."
   },
   {
    "id": "AD-24 · AD-25",
@@ -1243,9 +1243,9 @@
    "proposal": "Bộ câu hỏi chuẩn theo tính năng, chạy qua đúng phần chạy với bản candidate; chỉ publish khi đạt ngưỡng.",
    "evidence": "model_route_publish_contract_v2.sql:83–96 · ai_studio_operations.sql:140–157",
    "size": "L",
-   "status": "open",
+   "status": "partial",
    "pr": null,
-   "note": null
+   "note": "18/12/2026: cổng chạy thử trước khi phát hành đã có cho prompt và cấu hình tính năng AI (release-gate.js, migration 20261113110000: lớp an toàn không bỏ qua được, lớp chất lượng chỉ bỏ qua bằng lý do + ghi chú; máy chủ từ chối bằng NZE01/NZE02). Chưa có cho đổi chuỗi model (model_route_publish_v2 không qua cổng) nên phần kiểm hồi quy khi đổi model còn thiếu."
   },
   {
    "id": "AI-08",
