@@ -1,0 +1,158 @@
+{
+ "schemaVersion": 1,
+ "taskId": "privacy-policy-draft-2026-12-18",
+ "ownerAgent": "claude_subagent_lot_1_2",
+ "lane": "Nội dung pháp lý công khai và hồ sơ phát hành: viết lại chính sách riêng tư (vi, en) và bản cập nhật khai An toàn dữ liệu, chỉ là bản nháp cho Owner và luật sư.",
+ "goal": "Viết lại chính sách riêng tư công khai cho khớp luồng dữ liệu thật trong mã (tài khoản, AI, ngày giờ nơi sinh, nhà cung cấp, chuyển dữ liệu ra nước ngoài, thông báo, xóa tài khoản), ghi riêng điều chưa xác nhận, và lập bảng thay đổi cho Play Console. Không công bố: trang web chỉ đổi khi Owner tự deploy Cloudflare.",
+ "successCriteria": [
+  "Chính sách vi và en có mục tài khoản, AI chung, nhà cung cấp AI theo tệp công khai, chuyển dữ liệu ra nước ngoài, thông báo đẩy, email đăng nhập, lưu trữ trên máy, xóa tài khoản và mục điều chưa xác nhận.",
+  "Mọi chỗ mã hoặc tài liệu không xác nhận được đều dùng câu trung tính và có dòng tương ứng trong tệp PRIVACY_OPEN_FACTS.",
+  "Bản cập nhật Data safety có bảng đối chiếu khai 27/11 với luồng thật, danh sách thay đổi cần nhập, và lập luận ba điểm mở ghi rõ không phải tư vấn pháp lý.",
+  "validate:public-content, web:check, validate:governance và feature:preflight đạt."
+ ],
+ "writeScope": [
+  "apps/web/src/content/legal/vi/privacy.md",
+  "apps/web/src/content/legal/en/privacy.md",
+  "docs/release/DATA_SAFETY_UPDATE_2026-12-18.vi.md",
+  "docs/legal/LAWYER_QUESTION_PACKET.vi.md",
+  "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md",
+  "docs/content-reviews/privacy-policy-draft-2026-12-18.json",
+  "packages/content/generated/public-help-corpus/corpus.jsonl",
+  "packages/content/generated/public-help-corpus/manifest.json",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Mã app, Admin, Edge Function, migration SQL và mọi giao diện",
+  "Trang xóa tài khoản và điều khoản (trang riêng, lô khác)",
+  "Mọi cài đặt Supabase, Vercel, EAS, Play Console, Cloudflare; không triển khai trang web"
+ ],
+ "impact": {
+  "entryPoint": "Trang công khai /vi/privacy và /en/privacy; tài liệu phát hành cho Owner. Không có lối vào mới trong app.",
+  "dataWrite": "Không ghi dữ liệu người dùng; chỉ sửa tệp markdown và tài liệu trong repo, cùng kho trợ giúp công khai được sinh lại từ markdown.",
+  "backendContract": "Không đổi hợp đồng backend, Edge Function hay SQL; chỉ đọc mã để đối chiếu.",
+  "adminVisibility": "Không đổi màn hay trường nào của Admin.",
+  "privacySafety": "Chính sách mô tả đúng điều mã làm và ghi rõ điều chưa xác nhận; không hứa thời hạn lưu, quyền xem của nhân viên hay chính sách nhà cung cấp mà chưa có bằng chứng. Chưa có luật sư rà.",
+  "observability": "Không thêm sự kiện hay bộ đếm nào.",
+  "rollback": "Revert commit là đủ; trang web công khai chỉ đổi khi Owner tự deploy, nên chưa có gì cần hoàn tác trên máy chủ."
+ },
+ "canonicalContracts": [
+  "packages/agent-config/ai-provider-disclosure.json là nguồn danh sách nhà cung cấp AI",
+  "supabase/functions/_shared/astrology-ai-insight-contract.ts là hợp đồng quyền riêng tư của Đọc sâu Chiêm tinh",
+  "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json là chữ trang Ai đọc được chuyện bạn kể"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "reason": "Quy tắc chung của repo cho lô viết chính sách riêng tư.",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "reason": "Định tuyến làn việc cho lô nội dung pháp lý công khai.",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "reason": "Quy tắc hồ sơ và kiểm tra cho lô này.",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+  },
+  {
+   "path": "docs/legal/PRIVACY_DRAFT_2026-12.vi.md",
+   "reason": "Bản nháp thay đổi đã có (email quảng cáo, hộp thư, sự kiện) cần giữ nhất quán, không lặp lại.",
+   "sha256": "88a6ffc98b9638aa07aab6c300866da225d637ea0955c1faff1b845e46b6003d"
+  },
+  {
+   "path": "docs/release/PLAY_CONSOLE_SETUP_2026-11-27.vi.md",
+   "reason": "Bản khai An toàn dữ liệu đã gửi 27/11 và ba điểm còn mở.",
+   "sha256": "32e1583153724cabc021a23bf33dc4821c73a98b7851876f1e9de2038b5acfd9"
+  },
+  {
+   "path": "docs/release/PLAY_DATA_SAFETY_BILLING_2026-11-16.vi.md",
+   "reason": "Bản khai Premium và lập luận chia sẻ/không chia sẻ trước đó.",
+   "sha256": "5c7282c586fd5457a3051dc10f63d29d88a8fea70759796abc0e7033bcc0cb28"
+  },
+  {
+   "path": "docs/release/GOOGLE_SIGN_IN_PRIVACY_REVIEW_2026-11-29.vi.md",
+   "reason": "Mục Tài khoản và đăng nhập đề xuất chưa áp dụng.",
+   "sha256": "07c99e6e9e03a6160b0a582e1e89aa40fa9bffbae8569acdc499085a0a38711a"
+  },
+  {
+   "path": "packages/agent-config/ai-provider-disclosure.json",
+   "reason": "Danh sách nhà cung cấp AI đúng theo app.",
+   "sha256": "6190073f2819656ae19b40354ad6724136a47fc74e8fd9e6c5dc86b558dde23e"
+  },
+  {
+   "path": "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json",
+   "reason": "Chữ trang Ai đọc được chuyện bạn kể cần giữ nhất quán.",
+   "sha256": "3772ea5bdfdfc775cd5b0869c6231270cc44b436c2ffe4a3da051ffc2f7831b3"
+  },
+  {
+   "path": "supabase/functions/_shared/astrology-ai-insight-contract.ts",
+   "reason": "Hợp đồng quyền riêng tư của Đọc sâu Chiêm tinh: dữ liệu được phép và bị cấm.",
+   "sha256": "1f92e788cb4027d2c1b2d76b29a690a68160e10f8a0634b20a380b91435d9eda"
+  },
+  {
+   "path": "supabase/functions/ai-daily-zodiac-pulse/index.ts",
+   "reason": "Hàm nhận ngày giờ nơi sinh nhưng không gọi mô hình AI.",
+   "sha256": "ca5ed58f95fba71f083c82259a3e5d6f36c68048c8d0fda97251f4a8aded4bfa"
+  },
+  {
+   "path": "apps/web/src/content/legal/vi/account-deletion.md",
+   "reason": "Trang xóa tài khoản cần liên kết nhất quán; không sửa trong lô này.",
+   "sha256": "69939eafa363163655d7b3b7ef0276066e9924d5812fbc95da4a17180a781644"
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Hồ sơ lập và preflight chạy trước khi sửa; báo cáo tách đã/chưa kiểm chứng; PLAN.md cập nhật một đoạn ngắn."
+  },
+  {
+   "name": "nilaza-brand-experience",
+   "decision": "verified-current",
+   "evidence": "Chỉ đổi chữ trang pháp lý, không đổi bố cục; giọng rõ ràng, bình tĩnh, ngôi xưng nhất quán với các trang pháp lý hiện có."
+  },
+  {
+   "name": "nilaza-content-review",
+   "decision": "verified-current",
+   "evidence": "Áp dụng quy trình; sub-agent độc lập không gọi được trong lô này nên hồ sơ rà ghi rõ đây là tự rà của người soạn và cần vòng rà độc lập trước khi Owner duyệt."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "Không thêm gói; mô tả nhà cung cấp chỉ dựa trên mã và tài liệu trong repo, không khẳng định chính sách bên ngoài."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Chỉ tài liệu, không đổi quyền hay RLS.",
+  "sensitiveData": "Không đọc dữ liệu người dùng; chỉ đọc mã nguồn trong repo.",
+  "secretsLogging": "Không đọc .env hay giá trị khóa; tên biến môi trường chỉ nhắc theo tên.",
+  "externalInput": "Không nhận đầu vào ngoài; mọi khẳng định lấy từ mã và tài liệu trong repo.",
+  "dependencies": "Không thêm hay nâng cấp gói.",
+  "migrationRelease": "Không migration, không deploy; gộp vào main không công bố web, deploy Cloudflare là việc riêng của Owner.",
+  "stopCondition": "Dừng nếu cần sửa tệp ngoài writeScope hoặc cần gọi dịch vụ thật để xác nhận một khẳng định.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "note": "Cây làm việc sạch khi lập hồ sơ; chỉ sửa các tệp trong writeScope.",
+  "paths": []
+ },
+ "validationCommands": [
+  "npm run web:check",
+  "npm run validate:public-content",
+  "npm run validate:governance",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "git diff --check"
+ ],
+ "managerTestPath": "Sau khi Owner đồng ý và tự deploy web: mở /vi/privacy và /en/privacy, thấy các mục mới (tài khoản, AI, nhà cung cấp, chuyển dữ liệu, xóa tài khoản, điều chưa xác nhận). Trước đó chỉ đọc hai tệp markdown và tệp Data safety.",
+ "residualRisk": "Chưa luật sư nào rà; chưa có chuyên gia con người; các điều ghi CẦN XÁC NHẬN (thời hạn lưu, quyền xem của nhân viên, nhà cung cấp giữ gì, bản sao lưu, cấu hình thật trên máy chủ) chưa kiểm chứng; chính sách là bản nháp và không được công bố khi chưa có Owner duyệt.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false
+ },
+ "note": "Lô 1.2 của kế hoạch hoàn thiện 18/12/2026; không công bố, không đổi Play Console."
+}

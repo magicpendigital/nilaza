@@ -1,0 +1,935 @@
+{
+ "schemaVersion": 1,
+ "batchId": "privacy-policy-draft-2026-12-18",
+ "feature": "Chính sách riêng tư công khai (vi, en), bản nháp viết lại, chưa công bố",
+ "dataFiles": [
+  "apps/web/src/content/legal/vi/privacy.md",
+  "apps/web/src/content/legal/en/privacy.md"
+ ],
+ "reviewedAt": "2026-12-18",
+ "editor": "editor-in-chief agent (Claude Code, lô 1.2)",
+ "drafter": "AI (cùng phiên này): cũng là người soạn. Các mục Danh sách chờ, Lời nhắn riêng, Báo cáo tổng hợp, Gợi ý Người dẫn, Mua gói Premium là chữ đã có trên trang (chỉ sửa đường dẫn công tắc trong Gợi ý Người dẫn thành Tôi → Cá nhân hóa) nên không nằm trong danh sách mục dưới đây.",
+ "panel": [
+  {
+   "role": "code-fact-check",
+   "engine": "người soạn tự đối chiếu mã (chưa độc lập)"
+  },
+  {
+   "role": "language-translation",
+   "engine": "người soạn tự đọc (chưa độc lập)"
+  },
+  {
+   "role": "safety-ethics",
+   "engine": "người soạn tự đọc (chưa độc lập)"
+  },
+  {
+   "role": "sources-rights",
+   "engine": "người soạn tự đọc (chưa độc lập)"
+  }
+ ],
+ "items": [
+  {
+   "id": "privacy.vi.summary",
+   "contentSha256": "10cbabe956b80dbbb8822445460388806f4414dd47d9b783ceb537a88e9605f8",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-03, OF-16); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.summary",
+   "contentSha256": "e9d1b2f5a38372f7f5e92e3298e5317db74a8731889994172793eebe69579067",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-03, OF-16); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.vi.account",
+   "contentSha256": "4b8a9c7dd8cb27d624ed5d24cfa6905abf1deb16c7e1587aa7ae33bc15ff5850",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-08); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.account",
+   "contentSha256": "8403b4f22a138c20ec212b47ad3487b79ad44b9c33fdecd13a3f72fb9fb92176",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-08); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.vi.storage",
+   "contentSha256": "90c448e990627d8160b8d3eec50630f0cc650c01393aeeb9f0db27303f3e72f7",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-07, OF-09, OF-18); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.storage",
+   "contentSha256": "e18d7f2f9361aeabde1fdd477259be4ab16304f89d8a527a630e20beff72b804",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-07, OF-09, OF-18); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.vi.sensitive",
+   "contentSha256": "4e72222da907a6ef5e8c03c80c0f47daa5bf4212a3b6f2ccbadd6cf96c8f0f3e",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: -); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.sensitive",
+   "contentSha256": "f475447a6bc24951b7f6c7631c293204349a6b8424533a2e499d8487017afbdc",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: -); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.vi.birth",
+   "contentSha256": "14f3fa43a14041d3645d649673070dde6fa53ecc9d92d94a34c5c5685eae2bf6",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-13, OF-16); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.birth",
+   "contentSha256": "c0b4e494301d1d6303ab58eba85274fdac660025133a2ca7fe36e609fb43f707",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-13, OF-16); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.vi.ai",
+   "contentSha256": "fd97c4cd6411b392a76f44c54e7aba399b809436220120d7ed0da53bccc8d2ad",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-02, OF-03, OF-15, OF-17); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.ai",
+   "contentSha256": "9ed03134a71a086438b60c545a5eaa8f1a99bf1c47b14c4dbd810ef2e82832aa",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-02, OF-03, OF-15, OF-17); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.vi.transfer",
+   "contentSha256": "6a5757ab6db508c48dd05da9080f5e674b2012d981f9f6d42076de214edfa4ed",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-04, OF-07); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.transfer",
+   "contentSha256": "5f573b22f0716dcd5505eb81007449c7536fdf0a3505d3214baf5a7493c33072",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-04, OF-07); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.vi.notifications",
+   "contentSha256": "b7baaa158dc8d2d30a4bbb250861627fa1a8a39e5d07d8142435dc2207788e94",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-14); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.notifications",
+   "contentSha256": "217d6d80760d73361a6841a98e0ef9388ec9dc910eb2b030a10ed95f365ac34e",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-14); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.vi.retention",
+   "contentSha256": "cc3f1430a0c55cd426b10b57f4f7b02096fcb07fe508a753066b46636763eee5",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-09, OF-10, OF-12); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.retention",
+   "contentSha256": "95f78978a8526018743b112ed30b1cd808fc360a9386af03016d29eff63fdd33",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-09, OF-10, OF-12); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.vi.unconfirmed",
+   "contentSha256": "1412b733ab22c77422c5dddbf7f89ffce78d214b5c36fd3da81f4d2a210d793d",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-01, OF-05, OF-06); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.unconfirmed",
+   "contentSha256": "7910eb000a54faa9855c3dee58f2c1e0051287e052d451c2c7136d9f0421ff06",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-01, OF-05, OF-06); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.vi.deletion",
+   "contentSha256": "45f13aa5b0faa3ed42a6c9fe471b8402d2937f9a9def167f17c6e2375dcf44d9",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-11); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.deletion",
+   "contentSha256": "069554bf9ee00d7235c89b0bb939c9edd925a272cc7c2f94b9497759928f5cf8",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: OF-11); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.vi.contact",
+   "contentSha256": "8d8e3869b989854f5289426e1cbf883d4115963fcfb06fdfb6375a76bd7300fc",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: -); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.contact",
+   "contentSha256": "d6516ecd8a3c9a81b8164658df13d4f6cf8d824f5363743ad5a74f82340732fc",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: -); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.vi.changes",
+   "contentSha256": "755cfafbef626e8c409a0ef8121b9fba2f4aca28f08136f90937fe2de46a1131",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: cam kết cập nhật cùng lúc: chờ Owner và luật sư xác nhận được giữ); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "privacy.en.changes",
+   "contentSha256": "2fc0c921998d15a6f40a7e76e55e2e8e7c1cabb71d7ca528b70783b9937d7ac7",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "code-fact-check",
+     "result": "UNSURE",
+     "note": "Người soạn đã đối chiếu từng câu với mã và tài liệu (xem PRIVACY_OPEN_FACTS: cam kết cập nhật cùng lúc: chờ Owner và luật sư xác nhận được giữ); chưa có reviewer độc lập chạy lại.",
+     "evidence": "docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md"
+    },
+    {
+     "role": "language-translation",
+     "result": "UNSURE",
+     "note": "Tự đọc lại vi/en cùng nghĩa, dùng tiếng Việt có dấu; chưa có reviewer ngôn ngữ độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Không dự đoán, không lời khuyên chuyên môn, không hứa điều chưa kiểm chứng; chưa có reviewer an toàn độc lập.",
+     "evidence": "none"
+    },
+    {
+     "role": "sources-rights",
+     "result": "UNSURE",
+     "note": "Không trích điều luật; nhà cung cấp lấy từ ai-provider-disclosure.json; chưa có reviewer nguồn độc lập.",
+     "evidence": "packages/agent-config/ai-provider-disclosure.json"
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  }
+ ],
+ "summary": {
+  "pass": 0,
+  "revise": 26,
+  "block": 0,
+  "unsure": 0
+ },
+ "notVerified": [
+  "Lô này không gọi được sub-agent độc lập: người soạn cũng là người rà, nên không mục nào được ghi PASS. Cần một vòng rà do các agent khác (ngôn ngữ, an toàn, nguồn và đối chiếu mã) chạy lại trước khi Owner duyệt.",
+  "Không có luật sư hay chuyên gia con người rà; trang không viện dẫn điều luật nào.",
+  "Mọi điều ghi OF-xx trong docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md chưa kiểm chứng trên hệ thống thật (Supabase, Resend, Expo, nhà cung cấp AI, cấu hình đang chạy).",
+  "Danh sách nhà cung cấp theo ai-provider-disclosure.json; cấu hình route đang chạy trong cơ sở dữ liệu chưa được đọc.",
+  "Câu về xóa hồ sơ RevenueCat chỉ đúng khi lô 1.1 (secret REVENUECAT_API_KEY, deploy account-delete) đã xong.",
+  "Gộp vào main không công bố trang web: Owner tự deploy Cloudflare."
+ ],
+ "ownerDecision": {
+  "status": "pending",
+  "date": null,
+  "note": null
+ }
+}
