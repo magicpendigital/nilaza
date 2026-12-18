@@ -557,7 +557,7 @@
   },
   {
     "path": "supabase/functions/ai-persona-chat/index.ts",
-    "sha256": "5cba1b94f4cc3d45af9f3013d870184edd8be3928cb4af28f8e0bc974209460f"
+    "sha256": "dcaf7b1fa81ef91004c37f4126ed583d1d7deb6ed32c8d8a199a198f58853129"
   },
   {
     "path": "supabase/functions/ai-tarot-reading/draw.ts",

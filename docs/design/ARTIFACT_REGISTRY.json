@@ -487,7 +487,8 @@
       "approvedOn": "2026-12-16",
       "approvalNote": "Owner 16/12/2026 «Duyệt bản vẽ» (sau khi chọn «Làm 1a trước» ngày 15/12). Chỉ duyệt thiết kế của giai đoạn 1a (đo quan sát bằng luật nội bộ, không đổi câu trả lời, không gửi gì ra ngoài); KHÔNG duyệt mã, SQL, deploy, đặt khóa hay việc gửi tin sang Google (1b cần thiết kế và duyệt riêng, gồm màn báo trước người dùng). Phân tích UX: docs/design/ux-analysis/persona-tier-router-observe-2026-12-15.md. Bảng khách hàng (hai chân dung giả định, hai vòng): docs/customer-reviews/persona-tier-router-observe-2026-12-15.md. Câu hỏi mở cho Owner: cam kết công khai «chỉ nâng, không hạ». Mọi con số là số mẫu; chưa thử chữ 150–200%, TalkBack hay thiết bị thật.",
       "featurePlans": [
-        "docs/feature-plans/persona-tier-router-observe-design-2026-12-16.json"
+        "docs/feature-plans/persona-tier-router-observe-design-2026-12-16.json",
+        "docs/feature-plans/persona-router-observe-1a-admin-2026-12-18.json"
       ]
     },
     {

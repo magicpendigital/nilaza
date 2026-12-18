@@ -16,7 +16,7 @@ import { eventsRecentlyEndedCover, readAccessEvents } from "../_shared/access-ev
 import { hadRecentSafetyReply, personaAccess, personaAccessOpen, personaCrisisWindow, personaKeys, personaTiers, premiumPersonaKeys } from "../_shared/persona-access.ts";
 import { configuredDailyLimit, readActiveFeatureConfig } from "../_shared/feature-config.ts";
 import { readPersonaTierConfig, resolvePersonaTier, tierDeadlineMs, tierMetadata, tierRoute } from "../_shared/persona-model-tiers.ts";
-import { observePersonaRouter, parseRouterObserveConfig } from "../_shared/persona-router-observe.ts";
+import { observePersonaRouter, readRouterObserveConfig } from "../_shared/persona-router-observe.ts";
 import { createSseStream, singleEventResponse, sseResponse, wantsEventStream } from "./stream.ts";
 import { guideFitOptions, type GuideFitResult } from "../_shared/guide-fit.ts";
 import { guideFitForReply, runGuideFit, runHandoffSummary } from "./guide-fit-run.ts";
@@ -236,20 +236,20 @@ serve(async (req) => {
     const tierModelRoute = tierRoute(tier, tierDeadline);
 
     // Lô 1a (Owner approved 16-17/12/2026): rule-based labelling of a small sample of turns, for the Owner's numbers only.
-    // Off unless PERSONA_ROUTER_OBSERVE_PERCENT is 1..100 (unset = off; the Admin-stored setting is a later lot). It runs
-    // after the crisis screen above, never changes the tier, the prompt or the reply, never throws, and writes codes only
-    // (no message text) to usage_events. A slow write is abandoned after 800 ms.
+    // Off unless the Admin tab "Bộ chọn hạng" published enabled + a sample of 1..100% (no row, no table or a read error = off;
+    // the read is cached for a minute and sits inside the 800 ms limit below). It runs after the crisis screen above,
+    // never changes the tier, the prompt or the reply, never throws, and writes codes only (no message text, no account id) to usage_events. A slow read or write is abandoned after 800 ms.
     await Promise.race([
-      observePersonaRouter({
-        config: parseRouterObserveConfig({ enabled: true, samplePercent: Number(Deno.env.get("PERSONA_ROUTER_OBSERVE_PERCENT") ?? "0") }),
+      readRouterObserveConfig().then((config) => observePersonaRouter({
+        config,
         userId,
         clientRequestId: input.clientRequestId ?? null,
         message: text,
         appliedTier: tier.key,
         personaSlug: input.persona?.slug ?? null,
         crisisScreen: (message) => safetyRedirectFor(message, language),
-        record: async (eventName, metadata) => { await supabase.from("usage_events").insert({ user_id: userId, event_name: eventName, feature: "persona_chat", metadata }); }
-      }),
+        record: async (eventName, metadata) => { await supabase.from("usage_events").insert({ user_id: null, event_name: eventName, feature: "persona_chat", metadata }); }
+      })),
       new Promise((resolve) => setTimeout(resolve, 800))
     ]).catch(() => undefined);
 

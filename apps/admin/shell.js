@@ -11,7 +11,7 @@ const aiWorkflowSections = new Set(["payload", "dataMindmap", "optimization"]);
 const viRouteLabels = {
   overview: { home: "Tổng quan" },
   content: { overview: "Tình trạng nội dung", personas: "Người dẫn", decks: "Bộ bài", cards: "78 lá bài", assets: "Hình ảnh", frontend: "Văn bản trong app", documentation: "Hướng dẫn Owner" },
-  "ai-studio": { features: "Bật/tắt & hạn mức", context: "Dữ liệu gửi cho AI", workflow: "Luồng xử lý", prompt: "Prompt theo tính năng", "persona-studio": "Prompt người dẫn", "council-builder": "Hội đồng", "model-router": "Model chính & dự phòng", providers: "Nhà cung cấp & chuỗi model", campaigns: "Model và chiến dịch", "model-tiers": "Hạng model người dẫn", access: "Miễn phí / Premium", "trace-explorer": "Nhật ký AI", feedback: "Phản hồi người dùng", test: "Chạy thử & chấm điểm", versions: "Tất cả prompt & phiên bản", audit: "Thao tác AI" },
+  "ai-studio": { features: "Bật/tắt & hạn mức", context: "Dữ liệu gửi cho AI", workflow: "Luồng xử lý", prompt: "Prompt theo tính năng", "persona-studio": "Prompt người dẫn", "council-builder": "Hội đồng", "model-router": "Model chính & dự phòng", providers: "Nhà cung cấp & chuỗi model", campaigns: "Model và chiến dịch", "model-tiers": "Hạng model người dẫn", "router-observe": "Bộ chọn hạng", access: "Miễn phí / Premium", "trace-explorer": "Nhật ký AI", feedback: "Phản hồi người dùng", test: "Chạy thử & chấm điểm", versions: "Tất cả prompt & phiên bản", audit: "Thao tác AI" },
   timeline: { home: "Dòng thời gian chung" },
   team: { members: "Thành viên & quyền" },
   growth: { overview: "Tổng quan", "product-truth": "Sẵn sàng sản phẩm", "content-drafts": "Bản nháp nội dung", measurement: "Đo lường", roadmap: "Việc tiếp theo", waitlist: "Danh sách chờ", "campaign-map": "Bản đồ chiến dịch", "delivery-health": "Tình trạng gửi" }
@@ -37,6 +37,8 @@ const navGroups = [
     { id: "campaigns", label: "Model và chiến dịch", routes: [["ai-studio", "campaigns"]] },
     // 25/11: one model tier per chat persona (persona-model-tiers.js).
     { id: "model-tiers", label: "Hạng model người dẫn", routes: [["ai-studio", "model-tiers"]] },
+    // 18/12: tier router, observation stage (persona-router-observe.js).
+    { id: "router-observe", label: "Bộ chọn hạng · mới", routes: [["ai-studio", "router-observe"]] },
     { id: "prompts", label: "Prompt & phiên bản", routes: [["ai-studio", "versions"], ["ai-studio", "prompt"], ["ai-studio", "persona-studio"], ["ai-studio", "council-builder"]] },
     // A6: the eval page (ai-evals.js on the AI Studio Test route) replaces the pending page.
     { id: "evals", label: "Chạy thử & chấm điểm", routes: [["ai-studio", "test"]] }
