@@ -1,0 +1,45 @@
+{
+ "schemaVersion": 1,
+ "title": "Lô 1a phần Admin: PR #220 merged, SQL 20261218090000 applied, ai-persona-chat v27 deployed",
+ "date": "2026-12-18",
+ "target": {
+  "projectRef": "etfajmrwyywokgafzxsb",
+  "label": "production (same target as earlier Owner-approved rollouts)"
+ },
+ "ownerApproval": "Owner 2026-12-18 in chat, one message with three numbered approvals: «1. Duyệt chạy SQL. 2. Đồng ý deploy ai-persona-chat. 3. Đồng ý merge PR #220.» after the report that named the file, its SHA-256, the four RPCs and the single table.",
+ "sql": {
+  "applied": true,
+  "file": "supabase/migrations/20261218090000_persona_router_observe.sql",
+  "sha256": "d6c269bbda8abf94f3a76364e6e7e5cf277ec163a84f46b5125caae93c4899c1",
+  "method": "supabase@2.108.0 db query --linked -f <file wrapped in begin/commit> against etfajmrwyywokgafzxsb, from a scratch workdir linked to the Nilaza project (removed afterwards). SHA-256 re-checked immediately before running. The first attempt through the read-only Supabase Nilaza connector was refused by the server and changed nothing.",
+  "readback": "Read-only after the run: table public.ai_persona_router_observe exists with 0 rows (observation stays OFF), RLS on with 0 policies, service_role has select only (no insert), anon and authenticated have no table access; four RPCs exist (get_ai_persona_router_observe, get_ai_persona_router_observe_results, publish_ai_persona_router_observe, save_ai_persona_router_observe_draft) executable by authenticated and not by anon; 4 indexes. It does not write to the migration history table, like the 13/11 run.",
+  "ledgerNote": "supabase migration ledger check still reports blocked_pending_reconciliation (unchanged); the file is re-runnable only after dropping the objects, so do not run it twice."
+ },
+ "merge": {
+  "pr": 220,
+  "mergeCommit": "b94ede7d3fe8b88ed601541131ba30251dd349a0",
+  "checks": "all 5 green on head 2ee7264 before merge; merge state CLEAN"
+ },
+ "functions": {
+  "method": "npx supabase@2.108.0 functions deploy ai-persona-chat --project-ref etfajmrwyywokgafzxsb --use-api from a clean detached worktree of PR head 2ee7264 (the commit that was reviewed and green; removed afterwards). No secret set or read; the CLI used the Owner's existing login on this machine.",
+  "deployed": [
+   {
+    "name": "ai-persona-chat",
+    "versionBefore": 26,
+    "versionAfter": 27,
+    "status": "ACTIVE",
+    "verifyJwt": true
+   }
+  ],
+  "readback": "functions list after deploy: ai-persona-chat v27 ACTIVE, verify_jwt true; every other function kept its version."
+ },
+ "notVerified": [
+  "The Admin tab «Bộ chọn hạng» was not opened on the real Admin; only jsdom tests and the PR's CI ran. The Admin staging redeploys from main after this merge.",
+  "No real chat was sent after the deploy; the observer is OFF (no published version), so replies are unchanged by design but this was not exercised live.",
+  "The SQL was exercised on an in-memory Postgres with stand-in tables before the run, and read back after; it was not run through the Admin RPCs with a real Owner session.",
+  "The rule labeller's accuracy on labelled questions is unmeasured; turning it on only produces counts.",
+  "Gemini Decision (1b) is not started; it stays locked."
+ ],
+ "turnOn": "Owner on Admin: AI Studio → Bộ chọn hạng → switch on Đo quan sát, pick the sampling percentage, Lưu nháp, Xem lại & phát hành with a note of at least 10 characters. Effect in about one minute (server cache 60 s). Numbers appear only after at least 10 measured turns.",
+ "rollback": "Admin: publish a version with Đo quan sát off (no deploy needed). Code: revert PR #220 and redeploy ai-persona-chat from the reverted commit. Data: the table can stay; it is unused when empty or off."
+}
