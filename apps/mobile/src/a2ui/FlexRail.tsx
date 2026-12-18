@@ -70,7 +70,8 @@ export function FlexRail({ items, gutter = 20, fadeColor, accessibilityLabel, te
   const [atEnd, setAtEnd] = useState(false);
   const content = gutter * 2 + columns.reduce((sum, column) => sum + column.width, 0) + Math.max(0, columns.length - 1) * RAIL_GAP;
   const snapOffsets = useMemo(() => (viewport > 0 ? railSnapOffsets(columns, gutter, viewport) : undefined), [columns, gutter, viewport]);
-  const moreToRight = viewport > 0 && content > viewport + 1 && !atEnd;
+  // Whole cards lie beyond the viewport. The trailing side padding alone is not "more cards": a 360 dp phone with 370 dp of content would otherwise tint a card it can almost fully see.
+  const moreToRight = viewport > 0 && content - gutter > viewport + 1 && !atEnd;
 
   const onLayout = useCallback((event: LayoutChangeEvent) => setViewport(event.nativeEvent.layout.width), []);
   const onScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {

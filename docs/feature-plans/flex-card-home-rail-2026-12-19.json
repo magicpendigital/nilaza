@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "ownerAgent": "orchestrator_claude_session",
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Display only; no table, no function.",
+    "sensitiveData": "No user data read or written; the row shows strings the screen already builds.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Bundled pictures and the existing topic strings only.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration, no deploy; merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop if the row would need a card kind or state no approved board draws, a new data field, or an App.tsx change.",
+    "unresolvedHighRisks": []
+  },
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "taskId": "flex-card-home-rail-2026-12-19",
+  "lane": "Lane B mobile app, Home screen (step 3a of the Owner-approved flexible card lot): the \"Dành cho bạn\" row only.",
+  "goal": "Replace the hand-built three-card row \"Dành cho bạn · {chủ đề}\" on Home (two 150-wide picture cards fixed 100 high and a note card, fix of 13/12) with FlexRail: one vertical card (tarot) plus a compact pair (ask Nilaza, write in journal), exactly as drawn on board flex0-Rail, with the words the app already shows. The zodiac tile, the sky tile and everything else on Home stay where they are (step 3b, after the Owner approves a drawing of the whole Home).",
+  "successCriteria": [
+    "The row uses FlexRail and FlexCard (kinds vertical and compact) from a2ui; the old railCard, railImage, railNote styles and the fixed 100-high picture fix are removed; no card number is written in HomeExperience (all from cardSpec).",
+    "Same words and same targets as today: tarot card (deck cover or tarot picture, topic title, detail, «Trải bài →») opens onGoalSuggestion(topic); compact «Hỏi Nilaza →» sends the topic prefill with onAsk; compact «Viết vào nhật ký →» sends the topic journal prompt with onWritePrompt; «Đổi chủ đề» still cycles love, career, self. Spoken labels of the three cards keep today's sentences.",
+    "The compact cards drop the detail line shown today on the Oracle card, as board flex0-Rail draws (title and button only); its picture becomes the 20 dp icon of the board.",
+    "FlexRail shows the 36 dp edge fade only when whole cards (not just the 20 dp trailing padding) lie beyond the viewport, so a 360 dp phone with this two-column row (370 dp of content) shows no fade over a nearly fully visible card. This state is not drawn on the board and is reported to the Owner as a deviation.",
+    "Tests, tsc, whole mobile suite, validate:data, design contract checks, validate:governance, preflight CI form pass. The web preview of Home shows the new row at font 100% and in the large-text layout.",
+    "NOT done here: zodiac card (horizontal) and invite card in the row, moving the zodiac tile out of the tile row, «Để sau» memory, shorter zodiac sentence, dynamic order (step 3b and later lots)."
+  ],
+  "untouchedSurfaces": [
+    "Zodiac tile, sky tile, hero card, ask row, chips, continuation, book quote, latest and next-step areas of Home; App.tsx; theme; every other screen; Edge Functions, SQL, Admin, copy files, pictures. Only the Home rail block, its tests, the FlexRail fade condition, the Home contract rows and PLAN.md."
+  ],
+  "writeScope": [
+    "apps/mobile/src/features/home/HomeExperience.tsx",
+    "apps/mobile/src/features/home/__tests__/HomeExperience.test.tsx",
+    "apps/mobile/src/a2ui/FlexRail.tsx",
+    "apps/mobile/src/a2ui/__tests__/FlexRail.test.tsx",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "PLAN.md"
+  ],
+  "impact": {
+    "entryPoint": "Home tab, section \"Dành cho bạn\". Same three targets as before: tarot topic reading, Oracle chat with a prefilled sentence, journal with a prompt. No new entry, no deep link, no notification change. Back behaviour unchanged.",
+    "dataWrite": "None: no storage, table or setting is read or written; the cards take the strings the screen already builds.",
+    "backendContract": "None: no Edge Function, SQL or API call changes.",
+    "adminVisibility": "None: no Admin field is involved.",
+    "privacySafety": "No birth date, no user text and no new data in the row; the zodiac card and the invite card are NOT added here, so no privacy wording is needed in this lot.",
+    "observability": "No new event.",
+    "rollback": "Revert the PR; the previous hand-built row comes back.",
+    "accessibility": "Each card stays one button of at least 48 dp with a spoken label equal to today's sentence; large text uses the layout drawn on flex0-Rail at 150% (compact pair grows with the row); the fade is hidden from screen readers. Real TalkBack and real 150% text are NOT verified until a phone test.",
+    "surfacesUntouched": "Every other part of Home and every other screen."
+  },
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight written before the first edit of this step; worktree clean at that moment."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Board flex0-Rail owner-approved 17/12/2026 (registry entry flex-s0-2026-12-17) draws this row with the same words; the whole-Home drawing with the zodiac card inside the row is missing, so the Owner chose on 19/12/2026 to split: 3a now (this record), 3b after a new drawing."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Panel ran on the boards (docs/customer-reviews/flex-card-step0-2026-12-17.md); rerun on the build is a handoff step and stays not verified until a phone test."
+    }
+  ],
+  "validationCommands": [
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở Trang chủ (bản web hoặc điện thoại): kéo xuống mục «Dành cho bạn · …». Phải thấy một thẻ tarot đứng và hai thẻ nhỏ xếp chồng («Hỏi Nilaza», «Viết vào nhật ký»). Bấm «Đổi chủ đề» để đổi chủ đề; bấm từng thẻ để mở Trải bài, Hỏi Nilaza, Nhật ký. Thử chữ 150%.",
+  "residualRisk": "Layout is checked by tests and the web preview only; nothing is measured on a phone. The row has no third column yet (the zodiac card arrives in 3b), so no card peeks at the right edge and, with the fade condition fixed here, no fade shows on phones of 360 dp and wider. Row height is about 232 dp in the web preview at font 100; the previous row height was not measured, so the change in Home length is not stated.",
+  "note": "Step 3a of the flexible card roadmap. Record written before edits.",
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Scoped paths and validation."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Plan and preflight protocol."
+    },
+    {
+      "path": "apps/mobile/src/a2ui/README.md",
+      "sha256": "7a6cc12414ff582c36f2f552fed8b38371707d317e9b62ab9cd61a07db779044",
+      "reason": "Layer contract of a2ui."
+    },
+    {
+      "path": "apps/mobile/src/a2ui/cardSpec.ts",
+      "sha256": "1b5e0e3366404b8d3061f65185693aece125805a18426b7e8aadd19871576a0c",
+      "reason": "Single source of card numbers."
+    },
+    {
+      "path": "apps/mobile/src/a2ui/FlexCard.tsx",
+      "sha256": "4db170fcae0e2e508854546390025544332cbd6e167f75442bd625ab297e2344",
+      "reason": "Card kinds used by the row."
+    },
+    {
+      "path": "apps/mobile/src/a2ui/FlexRail.tsx",
+      "sha256": "af3051346f0656e6fa6e98a6f49f565517903dfd5fb900b46c3ed4114897d2b3",
+      "reason": "Row and fade logic to adjust."
+    },
+    {
+      "path": "apps/mobile/src/features/home/HomeExperience.tsx",
+      "sha256": "856ea837528f9129a777d48d5a4cdbdf780feacc2b2b14dfc7825ecd49b13efa",
+      "reason": "Current rail to replace."
+    },
+    {
+      "path": "apps/mobile/src/features/home/FlexCardPreview.tsx",
+      "sha256": "637431807873b727955964919b96bcfb654d373609af46d5aee4762c7df8957c",
+      "reason": "How the row is composed in the preview."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "18fcfd3bd7ff6e25b7f56e7474b2d1c2c41d27b4969318c5264657ed095aa0d7",
+      "reason": "Owner-approval record of the boards."
+    },
+    {
+      "path": "docs/proposals/FLEX_CARD_STEP0_COPY_2026-12-17.vi.md",
+      "sha256": "0ad7cf1ef6b601fd5364ac21547382dec0129ef89ceba05f597072f46887dbc6",
+      "reason": "Copy and decisions of step 0."
+    }
+  ],
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-flex-s0-2026-12-17",
+    "screens": [
+      "flex0-Rail"
+    ],
+    "contractScreens": [
+      "flex0-Rail"
+    ],
+    "ownerApprovalReference": "Owner 17/12/2026 in chat: «Duyệt và gộp» on canvas 1797517103-68a9; registry entry flex-s0-2026-12-17 is owner-approved. Owner 18/12/2026: «Mở bước 3.» Owner 19/12/2026 chose «Chia 3a và 3b» in the scope question (3a = this row only, without the zodiac or invite card)."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/flex-card-step0-2026-12-17.md",
+    "purchasePsychology": "No money flow. The invite card shows a sample question before asking for a birth date and has a visible 48 dp later button; no countdown, no dark pattern.",
+    "shareMotivation": "No share button on the card (Owner 17/12); the card never carries the birth date."
+  },
+  "workingTreeReview": {
+    "note": "Bản ghi được ghi và preflight --record đã qua TRƯỚC khi sửa mã (cây làm việc sạch lúc đó); các tệp dưới đây được sửa sau, đúng theo writeScope.",
+    "paths": [
+      "PLAN.md",
+      "apps/mobile/src/a2ui/FlexRail.tsx",
+      "apps/mobile/src/a2ui/__tests__/FlexRail.test.tsx",
+      "apps/mobile/src/features/home/HomeExperience.tsx",
+      "apps/mobile/src/features/home/__tests__/HomeExperience.test.tsx",
+      "docs/design/SCREEN_CONTRACTS.json"
+    ]
+  }
+}
