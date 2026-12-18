@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "taskId": "closed-test-kickoff-2026-12-18",
+  "ownerAgent": "release_agent",
+  "lane": "Release: closed test kickoff documents for Google Play (docs only, Owner does every Play Console and EAS action)",
+  "goal": "Write the Owner checklist, tester brief and 14-day log template to start the Play closed test clock early, plus a risk analysis of starting with an existing AAB; no app, backend or Play Console change.",
+  "successCriteria": [
+    "OWNER_CHECKLIST lists Owner steps in order with verified and not-verified marks, the AAB versionCode mismatch, EAS env variable names only, and the early-start strategy with conditions and risks.",
+    "TESTER_BRIEF and DAY_LOG_TEMPLATE exist in Vietnamese, with crisis line 115 and a Production-eligibility checklist.",
+    "PLAN.md has one short line at the start of the last-updated paragraph."
+  ],
+  "writeScope": [
+    "docs/release/closed-test-kickoff-2026-12-18/OWNER_CHECKLIST.vi.md",
+    "docs/release/closed-test-kickoff-2026-12-18/TESTER_BRIEF.vi.md",
+    "docs/release/closed-test-kickoff-2026-12-18/DAY_LOG_TEMPLATE.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No app, backend, Admin, SQL or Edge Function change; no EAS, Play, Supabase or Vercel command run.",
+    "No secret or .env read; EAS variables are named only, never valued.",
+    "Play rules not re-verified online (support.google.com unreachable from sandbox); marked unverified in the documents."
+  ],
+  "impact": {
+    "entryPoint": "None in the app. Owner-facing release documents only.",
+    "dataWrite": "None in Nilaza systems.",
+    "backendContract": "Unchanged. Documents only name EAS public variables read from eas.json and runtimeConfig.ts.",
+    "adminVisibility": "No Admin page or field changes.",
+    "privacySafety": "Tester brief warns not to enter sensitive data and names crisis line 115 only; strategy section lists the privacy and safety conditions before inviting testers.",
+    "observability": "DAY_LOG_TEMPLATE gives the Owner a daily opt-in count and bug log; no new events.",
+    "rollback": "Delete the three documents and the one PLAN.md line."
+  },
+  "canonicalContracts": [
+    "docs/release/PLAY_CONSOLE_SETUP_2026-11-27.vi.md",
+    "apps/mobile/eas.json",
+    "apps/mobile/app.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Release workflow and approval boundary.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Release lane routing.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Record and preflight rules.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/release/PLAY_CONSOLE_SETUP_2026-11-27.vi.md",
+      "reason": "Closed track state, versionCode 8, 11 testers, 14 changes sent 27/11.",
+      "sha256": "32e1583153724cabc021a23bf33dc4821c73a98b7851876f1e9de2038b5acfd9"
+    },
+    {
+      "path": "apps/mobile/eas.json",
+      "reason": "play-internal profile uses the preview environment.",
+      "sha256": "2b4825d650bcafbb9605c04513777cc5f63af0fad583628f6fe7233fe121647b"
+    },
+    {
+      "path": "apps/mobile/app.json",
+      "reason": "Committed versionCode 4 vs Play 8-12.",
+      "sha256": "d6422b778588f84e4029c5d917f737e05773a991994823ae813f184a775eec5c"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record before edit, preflight, PLAN.md line, verified and not verified marked in every document."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Documents assert no Google Play rule as fact: the 12 testers x 14 days rule comes from the Owner (Q6) and is marked unverified for the Owner to check in Play Console (support.google.com is unreachable from the sandbox)."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No auth or RLS change.",
+    "sensitiveData": "No personal data; tester emails are not written into the repo.",
+    "secretsLogging": "No secret read; variable names only.",
+    "externalInput": "No new input path; documents only.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration or release. Putting any build on a Play track stays a separate Owner action.",
+    "stopCondition": "Stop before any Play Console, EAS, Supabase or Vercel command.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Record written before the documents, on a branch cut from origin/main cb61f0d.",
+    "paths": [
+      "docs/release/closed-test-kickoff-2026-12-18/OWNER_CHECKLIST.vi.md",
+      "docs/release/closed-test-kickoff-2026-12-18/TESTER_BRIEF.vi.md",
+      "docs/release/closed-test-kickoff-2026-12-18/DAY_LOG_TEMPLATE.vi.md",
+      "PLAN.md"
+    ]
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở docs/release/closed-test-kickoff-2026-12-18/OWNER_CHECKLIST.vi.md, làm theo mục 1 từ trên xuống.",
+  "residualRisk": "Play rules and Console menu names unverified; closed test clock not yet started; the build to use and the privacy and safety conditions are Owner decisions.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}
