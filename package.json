@@ -46,6 +46,8 @@
     "report-bench:test": "npx --yes deno@2 test --no-lock --allow-read --allow-write --allow-env=OPENROUTER_API_KEY,ANTHROPIC_API_KEY,GEMINI_API_KEY scripts/report-bench",
     "report-bench:dry-run": "npx --yes deno@2 run --no-lock --allow-read scripts/report-bench/bench.ts",
     "report-bench:run": "npx --yes deno@2 run --no-lock --allow-read --allow-write --allow-env=OPENROUTER_API_KEY,ANTHROPIC_API_KEY,GEMINI_API_KEY --allow-net=openrouter.ai,api.anthropic.com,generativelanguage.googleapis.com scripts/report-bench/bench.ts --run",
+    "report-bench:judge-eval:dry-run": "npx --yes deno@2 run --no-lock --allow-read scripts/report-bench/judge-eval.ts",
+    "report-bench:judge-eval:run": "npx --yes deno@2 run --no-lock --allow-read --allow-write --allow-env=GEMINI_API_KEY --allow-net=generativelanguage.googleapis.com scripts/report-bench/judge-eval.ts --run",
     "validate:governance": "node scripts/validate-agent-governance.mjs && node scripts/check-plan-size.mjs",
     "feature:preflight": "node scripts/feature-preflight.mjs",
     "feature:preflight:test": "node --test scripts/feature-preflight.test.mjs",
