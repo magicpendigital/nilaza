@@ -497,11 +497,11 @@
   },
   {
     "path": "supabase/functions/_shared/model-provider.ts",
-    "sha256": "cd59ca7b4bac7926f3cecf5ea1495aaaf8ce6a94e4176841037dafb32fe0fe72"
+    "sha256": "07dc5bea66e0baa12aebe5d49cb4a55e27c427939784c4e9a88fcf15c37371c5"
   },
   {
     "path": "supabase/functions/_shared/model-router.ts",
-    "sha256": "e91eee46a3888a08fe198d18abc63068cb15c5a613d694b12cd68aafc0543b42"
+    "sha256": "77e8d4f0ecee4cc046530035b53c542727baf5114cc438246179baa3731199d6"
   },
   {
     "path": "supabase/functions/_shared/notification-provider.ts",

@@ -229,6 +229,11 @@ export type ModelGenerationResult = {
   streamed?: boolean;
   /** Streaming: the model failed after text had been sent, so no fallback ran; the caller ends the stream with an error. */
   streamInterrupted?: boolean;
+  /**
+   * Lô 2.2: set only when the caller passed a daily cost ceiling gate and it refused the next model call; `text` is then
+   * the canned fallback. The caller answers costCeilingPausedBody() when nothing was sent yet (ai-cost-ceiling.ts).
+   */
+  costCeiling?: "ceiling_reached" | "ceiling_unavailable";
   traceId?: string;
   traceSpanId?: string;
   tracePersisted?: boolean;

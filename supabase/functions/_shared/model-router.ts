@@ -50,6 +50,7 @@ import {
   reportProviderOutcome,
   secretPresent
 } from "./provider-registry.ts";
+import { type CostCeilingBlockReason, type CostCeilingGate, type CostCeilingHold, settlementCostMicro } from "./ai-cost-ceiling.ts";
 
 type EnvLike = {
   get?: (key: string) => string | undefined;
@@ -418,6 +419,13 @@ export async function generateWithModelRoute(input: {
    * when that is unset too, 20 000 (0.02 USD, Owner 04/11) applies. Routes without steps ignore it (today's behaviour).
    */
   costCapMicro?: number | null;
+  /**
+   * Lô 2.2 (docs/proposals/AI_DAILY_COST_CEILING_DESIGN_2026-12-18.vi.md): system-wide daily AI cost ceiling. When set,
+   * each provider call first reserves its worst-case estimate and settles its real cost afterwards; a refused reservation
+   * ends the turn with the canned text and result.costCeiling, without trying a later step. Unset (every caller today)
+   * keeps the behaviour exactly as before. The prompt safety screen above runs first, so a safety reply never waits on it.
+   */
+  costCeiling?: CostCeilingGate | null;
   /** Tests and tools: provider switches/circuits to use instead of reading ai_providers. */
   providerRegistry?: ProviderRegistry | null;
   /**
@@ -512,6 +520,7 @@ export async function generateWithModelRoute(input: {
       outcome: resultOutcome(result),
       ...(chainSummary ? { chain: chainSummary } : {}),
       ...(input.onDelta ? { streamed: streamEmitted, stream_interrupted: result.streamInterrupted === true } : {}),
+      ...(result.costCeiling ? { cost_ceiling: result.costCeiling } : {}),
       // P1-C: turn total. No model call (e.g. prompt safety block) = 0 calls, 0 micro-USD, cost_source null.
       cost_micro_total: costTally.totalMicro,
       cost_source: costTally.source,
@@ -595,6 +604,38 @@ export async function generateWithModelRoute(input: {
   }
 
   const attempts: ModelGenerationResult["attempts"] = [];
+
+  // Lô 2.2: daily cost ceiling, only when the caller passed a gate. A throwing gate counts as "unavailable" (fail closed).
+  const ceilingInputChars = input.system.length + input.messages.reduce((sum, message) => sum + message.content.length, 0);
+  const reserveCeiling = async (provider: ModelProviderName, model: string, maxOutputTokens: number) => {
+    if (!input.costCeiling) return null;
+    try {
+      return await input.costCeiling.reserve({ provider, model, inputChars: ceilingInputChars, maxOutputTokens });
+    } catch {
+      return { ok: false as const, reason: "ceiling_unavailable" as const };
+    }
+  };
+  /** Settles a held call exactly once; never throws (a lost settle leaves the hold to expire at its estimate). */
+  const settleCeiling = async (holder: { hold: CostCeilingHold | null }, costMicro: number | null) => {
+    const hold = holder.hold;
+    holder.hold = null;
+    if (hold) await hold.settle(costMicro).catch(() => false);
+  };
+  const ceilingStop = async (reason: CostCeilingBlockReason) => await finish({
+    text: input.fallbackText,
+    provider: "local_fallback",
+    model: "cost_ceiling",
+    routeVersionId: route.id,
+    routeVersion: route.version,
+    fallbackUsed: true,
+    attempts,
+    latencyMs: 0,
+    usage: {},
+    moderationStatus: "fallback",
+    outcome: "canned",
+    costCeiling: reason
+  }, "fallback");
+
   if (route.steps?.length) {
     return await runStepChain();
   }
@@ -610,6 +651,7 @@ export async function generateWithModelRoute(input: {
 
   for (const candidate of candidates) {
     let providerSpan: AiTraceSpan | undefined;
+    const ceiling = { hold: null as CostCeilingHold | null };
     const stream = streamGate(candidate.provider, deadlineMs === undefined ? Number.POSITIVE_INFINITY : attemptsStartedAt + deadlineMs);
     try {
       const timeoutMs = deadlineMs === undefined
@@ -618,6 +660,9 @@ export async function generateWithModelRoute(input: {
       if (timeoutMs !== undefined && timeoutMs < MIN_ATTEMPT_MS) {
         throw new ModelProviderError({ provider: candidate.provider, code: "provider_timeout", message: "Feature deadline reached before this attempt.", retryable: true });
       }
+      const reservation = await reserveCeiling(candidate.provider, candidate.model, route.maxOutputTokens);
+      if (reservation && reservation.ok === false) return await ceilingStop(reservation.reason);
+      ceiling.hold = reservation && reservation.ok === true ? reservation.hold : null;
       providerSpan = trace.startSpan({
         name: `llm.${candidate.provider}.${candidate.fallbackUsed ? "fallback" : "primary"}`,
         type: "generation",
@@ -660,6 +705,7 @@ export async function generateWithModelRoute(input: {
       }, generationEnv);
       attempts.push({ provider: candidate.provider, model: candidate.model, resolvedModel: response.model, ok: true, ...(response.billingReceipt ? { billingReceipt: response.billingReceipt } : {}) });
       const legacyCost = recordCallCost(candidate.provider, candidate.model, response.billingReceipt, response.usage);
+      await settleCeiling(ceiling, settlementCostMicro(legacyCost.cost));
       providerSpan.update({
         output: {
           text: response.text,
@@ -748,6 +794,7 @@ export async function generateWithModelRoute(input: {
       });
       // A call that never started (deadline reached before this attempt) has no span and no cost.
       const failedCost = providerSpan ? recordCallCost(candidate.provider, candidate.model, billingReceipt) : undefined;
+      await settleCeiling(ceiling, providerSpan ? settlementCostMicro(failedCost?.cost, classifyProviderError(providerError).errorClass) : 0);
       providerSpan?.update({
         attributes: {
           ...(billingReceipt ? {
@@ -896,6 +943,14 @@ export async function generateWithModelRoute(input: {
       const timeoutMs = Math.min(step.timeoutMs, remaining);
       const fallbackStep = stepIndex > 0;
       const reasoning = step.reasoning ?? undefined;
+      // Lô 2.2: the daily ceiling is global, so a refusal ends the chain here instead of trying the next step.
+      const reservation = await reserveCeiling(step.provider, step.model, step.maxTokens);
+      if (reservation && reservation.ok === false) {
+        skipped.push({ stepIndex, provider: step.provider, reason: "daily_cost_ceiling" });
+        summary();
+        return await ceilingStop(reservation.reason);
+      }
+      const ceiling = { hold: reservation && reservation.ok === true ? reservation.hold : null };
       let providerSpan: AiTraceSpan | undefined;
       // A started stream may run to the end of the chain's total deadline, not just this step's first-text timeout.
       const stream = streamGate(step.provider, startedAt + totalDeadlineMs);
@@ -923,6 +978,8 @@ export async function generateWithModelRoute(input: {
           ...(input.qaTraceHooks ? { qaTraceHooks: input.qaTraceHooks } : {})
         }, generationEnv);
         const okCost = recordCallCost(step.provider, step.model, response.billingReceipt, response.usage);
+        // The daily ceiling is more careful than the per-turn cap: an unknown cost is charged at the full estimate.
+        await settleCeiling(ceiling, settlementCostMicro(okCost.cost));
         // Unknown cost counts as 0 for the cap, as before.
         const costMicro = okCost.cost.costMicro ?? 0;
         spentMicro += costMicro;
@@ -972,6 +1029,7 @@ export async function generateWithModelRoute(input: {
         const costMicro = failedCost?.cost.costMicro ?? 0;
         spentMicro += costMicro;
         const { errorClass, moveOn } = classifyProviderError(providerError);
+        await settleCeiling(ceiling, providerSpan ? settlementCostMicro(failedCost?.cost, errorClass) : 0);
         attempts.push({
           provider: step.provider, model: step.model, ok: false, code: providerError.code, status: providerError.status,
           ...(providerError.providerDetail ? { detail: providerError.providerDetail } : {}),

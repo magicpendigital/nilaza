@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ai-daily-cost-ceiling-2026-12-18",
+  "ownerAgent": "backend_security_lead_claude_subagent",
+  "lane": "Lane backend/AI runtime + safety: lô 2.2 «Trần chi phí AI toàn hệ thống» (Owner Q5), giai đoạn THIẾT KẾ: tài liệu thiết kế, tệp SQL viết sẵn (chưa chạy), mã Edge dùng chung và móc tùy chọn trong bộ định tuyến model (chưa hàm nào bật), bàn giao UX cho Admin. Không code giao diện.",
+  "goal": "Chặn tổng chi phí gọi model AI của mọi tính năng trong một ngày (giờ Việt Nam) ở một mức trần Owner chỉnh được trên Admin (mặc định 5 USD/ngày, Nháp → Phát hành, có lịch sử), giữ chỗ chi phí ước tính trước mỗi lần gọi model một cách nguyên tử và chốt chi phí thật sau đó; khi chạm trần thì tạm dừng AI một cách thân thiện, câu khủng hoảng và số 115 không bao giờ bị chặn, thiếu cấu hình thì về 5 USD chứ không mở toang.",
+  "successCriteria": [
+    "Tài liệu thiết kế tiếng Việt docs/proposals/AI_DAILY_COST_CEILING_DESIGN_2026-12-18.vi.md có phần đầu đọc được cho người không kỹ thuật, mô hình dữ liệu, điểm cưỡng chế từng hàm AI, giữ chỗ + quyết toán nguyên tử, hành vi khi chạm trần, ngưỡng 50/80/100%, múi giờ UTC+7, quyền và lịch sử, đổi trần giữa ngày, thiếu cấu hình = 5 USD, rủi ro và phương án đã loại.",
+    "Tệp SQL 20261218100000_ai_daily_cost_ceiling.sql viết sẵn, chạy lại được, kèm mã băm sha256 (LF) trong báo cáo; KHÔNG áp lên máy chủ nào.",
+    "Test PGlite (qua biến NILAZA_PGLITE_MODULE) phủ: mặc định 5 USD khi chưa phát hành, giữ chỗ tới trần thì chặn, quyết toán thấp/không rõ/vượt ước tính, giữ chỗ quá hạn tính bằng ước tính, chạy lại cùng mã giữ chỗ, quyền (anon/authenticated không gọi được hàm máy, chỉ ai.manage lưu nháp và phát hành, ai.read xem), lịch sử cũ → mới + lý do, đổi trần giữa ngày, ranh giới ngày UTC+7.",
+    "Mã Edge dùng chung _shared/ai-cost-ceiling.ts không bao giờ ném lỗi, lỗi đường truyền = chặn (không mở toang); bộ định tuyến chỉ giữ chỗ khi người gọi truyền costCeiling, không truyền thì hành vi y như cũ; test Deno cho cả hai.",
+    "Bàn giao UX docs/proposals/AI_DAILY_COST_CEILING_ADMIN_UX_BRIEF_2026-12-18.vi.md: màn và tệp Admin bị tác động, trạng thái màn hình, bản nháp chữ tiếng Việt, câu hỏi cho prototype; tra ARTIFACT_REGISTRY; không có mã giao diện.",
+    "Không sửa supabase/functions/ai-council/ (lô 2.1); không đổi package.json; không đổi hash trong skills/manifest.json; PLAN.md chỉ thêm đoạn ≤100 ký tự.",
+    "validate:governance, validate:backend, admin:test, test PGlite và Deno liên quan, feature-preflight đều chạy; cái gì không chạy được thì nói thẳng."
+  ],
+  "writeScope": [
+    "docs/proposals/AI_DAILY_COST_CEILING_DESIGN_2026-12-18.vi.md",
+    "docs/proposals/AI_DAILY_COST_CEILING_ADMIN_UX_BRIEF_2026-12-18.vi.md",
+    "supabase/migrations/20261218100000_ai_daily_cost_ceiling.sql",
+    "scripts/ai-cost-ceiling-sql.test.mjs",
+    "supabase/functions/_shared/ai-cost-ceiling.ts",
+    "supabase/functions/_shared/ai-cost-ceiling_test.ts",
+    "supabase/functions/_shared/model-router.ts",
+    "supabase/functions/_shared/model-provider.ts",
+    "supabase/functions/_shared/model-router-ceiling_test.ts",
+    "apps/admin/workflow-catalog.js",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "supabase/functions/ai-council/: lô 2.1 đang sửa song song; thiết kế chỉ ghi cách nối, không sửa tệp nào ở đó",
+    "Các hàm AI (ai-persona-chat, ai-oracle-turn, ai-tarot-reading, ai-daily-insight, ai-astrology-insight, ai-numerology-*, admin-ai-eval-run): chưa nối trong lô này để một lần deploy của lô khác không vô tình bật cổng chặn trước khi SQL được áp",
+    "Giao diện Admin (apps/admin) và app khách (apps/mobile): không đổi màn hình nào; Admin chờ prototype được Owner duyệt. Riêng apps/admin/workflow-catalog.js chỉ làm mới hai mã băm nguồn vì model-router.ts và model-provider.ts đổi.",
+    "Bảng và hàm nilaza_ai_usage_* (20261002000000) và ngân sách chạy thử eval hằng tháng: giữ nguyên, không xóa, không đổi",
+    "package.json và CI: không thêm script để không đụng lô 0.2; test SQL chạy trực tiếp bằng node --test"
+  ],
+  "impact": {
+    "entryPoint": "Chưa có lối vào mới cho người dùng. Sau khi Owner duyệt prototype: Admin › Tổng quan (khối Chi phí AI) và một mục cài đặt «Trần chi phí AI/ngày» (vị trí do prototype chốt). App khách giữ nguyên chữ «đang tạm nghỉ» sẵn có của feature_paused.",
+    "dataWrite": "Chỉ khi Owner chạy SQL: bảng public.ai_cost_ceiling_versions (cấu hình Nháp → Phát hành), nilaza_private.ai_cost_days (sổ theo ngày) và nilaza_private.ai_cost_reservations (một dòng mỗi lần gọi model, không user_id, không nội dung); admin_audit_logs ghi lưu nháp và phát hành (cũ → mới, lý do).",
+    "backendContract": "Ba RPC máy (service_role): nilaza_ai_cost_ceiling_check / _reserve / _settle; ba RPC Admin: get_ai_cost_ceiling_status (ai.read), save_ai_cost_ceiling_draft và publish_ai_cost_ceiling (ai.manage). generateWithModelRoute có tham số tùy chọn costCeiling; kết quả có thêm trường tùy chọn costCeiling. Không đổi hợp đồng với app.",
+    "adminVisibility": "Thiết kế + bàn giao UX: Owner xem đã dùng/đang giữ chỗ/trần/mức cảnh báo 50-80-100%, số lượt bị chặn, 14 ngày gần nhất, theo tính năng, lịch sử phiên bản; sửa trần chỉ ai.manage (Owner). Chưa code màn hình.",
+    "privacySafety": "Sổ chi phí không có user_id, câu hỏi, câu trả lời hay dữ liệu sinh; chỉ tên tính năng và số micro-USD. Câu khủng hoảng/số 115 và mọi trả lời an toàn chạy trước cổng trần và không gọi model nên không bao giờ bị chặn. Lỗi đọc sổ = tạm dừng AI (fail-closed), không mở toang.",
+    "observability": "Trạng thái ngày (đã dùng, đang giữ, vượt ước tính, số lần chặn, thời điểm chạm 50/80/100%) qua get_ai_cost_ceiling_status; vết AI ghi cost_ceiling khi một lượt bị chặn. Chưa có email/đẩy cho Owner (chưa có máy gửi).",
+    "rollback": "Chưa áp gì nên chưa có gì để lùi. Sau khi áp: phát hành lại mức trần cao hơn (có tác dụng ở lần giữ chỗ kế tiếp, vài giây) hoặc deploy lại bản hàm không truyền costCeiling; SQL lùi bằng drop các hàm/bảng mới (liệt kê ở đầu tệp SQL), không đụng dữ liệu cũ."
+  },
+  "canonicalContracts": [
+    "supabase/migrations/20261218100000_ai_daily_cost_ceiling.sql",
+    "supabase/functions/_shared/ai-cost-ceiling.ts",
+    "docs/proposals/AI_DAILY_COST_CEILING_DESIGN_2026-12-18.vi.md"
+  ],
+  "allowedDataClasses": [
+    "synthetic_test_messages"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy trình bắt buộc, quy tắc giao việc và Owner duyệt riêng SQL/deploy."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy trình bắt buộc đã đọc (định tuyến việc backend/AI)."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Quy trình bắt buộc đã đọc (cổng tác động, preflight)."
+    },
+    {
+      "path": "apps/admin/AGENTS.md",
+      "sha256": "663955235819b106e74b3aa100dae37e219feb82d2bf7306d4eb83e5a4c50bb8",
+      "reason": "Quy tắc Admin: RPC qua NilazaAdminRpc, hai không gian làm việc, không ghi trực tiếp; dùng cho bàn giao UX."
+    },
+    {
+      "path": "supabase/functions/_shared/ai-usage-operation.ts",
+      "sha256": "806a296df48b3dacbc6275dba43b4f3d7a2171fb3234c109ab7ac3140660edb4",
+      "reason": "Khối giữ chỗ/chốt sẵn có (runMeteredOperation): khảo sát xem đã nối hay chỉ có test."
+    },
+    {
+      "path": "supabase/functions/_shared/ai-usage-store.ts",
+      "sha256": "78723906287f5ccceace3260a85132139f4acc163c6c963fb5c608414a341cf4",
+      "reason": "Hợp đồng RPC nilaza_ai_usage_* phía Edge: khảo sát độ phù hợp cho trần toàn hệ thống."
+    },
+    {
+      "path": "supabase/functions/_shared/ai-request-guard.ts",
+      "sha256": "cf1204cae48dac9cfc718dd93f5b4d2a93efffefef03b12fae0f73f680dae056",
+      "reason": "Thứ tự đăng nhập và đọc thân yêu cầu trước khi gọi model."
+    },
+    {
+      "path": "supabase/migrations/20261002000000_ai_usage_reservation.sql",
+      "sha256": "4d4fc2e57d322fa1d4c60e5e305d18653e73f6b5e8d46fba1a3084a115993424",
+      "reason": "Bảng chiến dịch QA, giữ chỗ theo thao tác; ràng buộc trần ngày tối đa 5 USD và cửa sổ 14 ngày (lý do không dùng lại)."
+    },
+    {
+      "path": "supabase/migrations/20261215090000_ai_eval_budget_5usd.sql",
+      "sha256": "b683cd50841d8e4cd68365d28f2b7e0df6ef890a45d3b92c60e4933b3e856de9",
+      "reason": "Mẫu hàm trần một dòng (create or replace) và ngân sách eval hằng tháng giữ riêng."
+    },
+    {
+      "path": "supabase/migrations/20261115120000_ai_cost_by_feature_view.sql",
+      "sha256": "1525e18937ca9e65e07794ef606e5c165eeea5f46ad39b3ec01e1f6df449f4cd",
+      "reason": "Hàm get_ai_cost_summary và cách chi phí được ghi vào vết (cost_micro trên span generation)."
+    },
+    {
+      "path": "supabase/migrations/20261218090000_persona_router_observe.sql",
+      "sha256": "d6c269bbda8abf94f3a76364e6e7e5cf277ec163a84f46b5125caae93c4899c1",
+      "reason": "Mẫu bảng cấu hình Nháp → Phát hành có nhật ký mà migration mới sao theo."
+    },
+    {
+      "path": "supabase/migrations/20261201090000_daily_attempt_claim.sql",
+      "sha256": "de02459e603b7b267e20fd361523d2a04b667565947c4d747d9f4ca1c003625c",
+      "reason": "Mẫu RPC nguyên tử service_role gọi qua REST, thất bại thì đóng."
+    },
+    {
+      "path": "supabase/functions/_shared/provider-registry.ts",
+      "sha256": "1f7aa57ef7feb34355939719d91a117a3ead8b4ba69e60b4df78c5df8570367d",
+      "reason": "Bảng giá tham khảo, projectCallCostMicro và callCost dùng cho ước tính giữ chỗ và chi phí thật."
+    },
+    {
+      "path": "supabase/functions/_shared/feature-switch.ts",
+      "sha256": "874e502f0a8226e4d41ea7c4f4a0b24b42d9c67c8a74ffaaedd7914ab3344a87",
+      "reason": "featurePausedBody mà app đã hiểu (chữ «đang tạm nghỉ, lượt của bạn vẫn còn»)."
+    },
+    {
+      "path": "supabase/functions/_shared/daily-attempts.ts",
+      "sha256": "e6528b0f86db2401b8ae2c3515453285b0c861c0b0987e38acc9c896171c5971",
+      "reason": "Mẫu gọi RPC qua REST bằng khóa dịch vụ, có thời hạn, lỗi = từ chối."
+    },
+    {
+      "path": "supabase/functions/_shared/feature-config.ts",
+      "sha256": "eb71e736b91910caed56ebd69c968bd6387ce554430f9efd2b1a0b07e6af8fbc",
+      "reason": "Trần mỗi lượt cost_cap_micro theo tính năng (khác trần ngày toàn hệ thống)."
+    },
+    {
+      "path": "apps/admin/overview.js",
+      "sha256": "93f4db202bcf2cbf40405b99925840a94ac990eecbc2b8d17cc7030cf80e59de",
+      "reason": "Khối Chi phí AI hiện có trên Tổng quan (chỉ đọc) mà bàn giao UX đề xuất mở rộng."
+    },
+    {
+      "path": "packages/agent-config/ai-usage-policy.json",
+      "sha256": "a6e80a226c60abf001345ce21b97874eb484f0f769897aea8ab3bdca61d950de",
+      "reason": "Chính sách g1: ngân sách QA 5 USD/ngày, ngày theo Asia/Ho_Chi_Minh, chi phí chưa rõ thì giữ chỗ thận trọng."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "18fcfd3bd7ff6e25b7f56e7474b2d1c2c41d27b4969318c5264657ed095aa0d7",
+      "reason": "Tra bản vẽ đã có: admin-v3 Tổng quan (chi phí chỉ đọc) và Thu chi (nil-pricing); chưa có bản vẽ ô chỉnh trần ngày."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief và hồ sơ trước khi sửa; ranh giới duyệt của Owner (SQL, deploy, merge riêng); chỉ commit cục bộ."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Đã lần theo bộ định tuyến, bước dự phòng, trần mỗi lượt, cách ghi chi phí vào vết và thứ tự an toàn trước khi gọi model."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Bước 1-3 (tác động, tra registry, phân tích UX) ghi trong bàn giao UX; không prototype, không mã giao diện trong lô này."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói, không tra giá hay API bên ngoài; ước tính dùng bảng giá tham khảo sẵn có trong provider-registry.ts. PGlite và Deno chỉ dùng để chạy test cục bộ, không thêm vào package.json."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Bảng cấu hình bật RLS không chính sách, thu hết quyền trừ service_role đọc; sổ ngày và sổ giữ chỗ ở schema nilaza_private, chỉ service_role đọc/ghi. Ba RPC máy chỉ cấp execute cho service_role; ba RPC Admin security definer kiểm has_capability (ai.read xem, ai.manage lưu nháp và phát hành).",
+    "sensitiveData": "Không lưu user_id, nội dung hỏi/đáp hay dữ liệu sinh; chỉ tên tính năng, số micro-USD và thời điểm.",
+    "secretsLogging": "Không đọc .env hay giá trị khóa; mã Edge dùng SUPABASE_URL và SUPABASE_SERVICE_ROLE_KEY sẵn có như daily-attempts.ts; test dùng khóa giả.",
+    "externalInput": "Mức trần chỉ nhận số nguyên micro-USD tròn xu trong [min, max] kiểm ở SQL; lý do phát hành 10-500 ký tự; tên tính năng theo regex; ước tính 1..2 000 000 micro-USD; chi phí quyết toán 0..100 000 000.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Tệp SQL viết sẵn, chưa chạy; mã băm trong báo cáo. Thứ tự khi Owner duyệt: áp SQL → kiểm thử RPC → mới deploy hàm có nối costCeiling. Mỗi bước Owner duyệt riêng.",
+    "stopCondition": "Dừng nếu cần chạy SQL, deploy, đọc bí mật, đổi cài đặt hay sửa ai-council/ hoặc giao diện Admin.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/proposals/AI_DAILY_COST_CEILING_DESIGN_2026-12-18.vi.md",
+      "docs/proposals/AI_DAILY_COST_CEILING_ADMIN_UX_BRIEF_2026-12-18.vi.md",
+      "supabase/migrations/20261218100000_ai_daily_cost_ceiling.sql",
+      "scripts/ai-cost-ceiling-sql.test.mjs",
+      "supabase/functions/_shared/ai-cost-ceiling.ts",
+      "supabase/functions/_shared/ai-cost-ceiling_test.ts",
+      "supabase/functions/_shared/model-router.ts",
+      "supabase/functions/_shared/model-provider.ts",
+      "supabase/functions/_shared/model-router-ceiling_test.ts",
+      "apps/admin/workflow-catalog.js",
+      "PLAN.md"
+    ],
+    "note": "Nhánh claude/ai-daily-cost-ceiling-2026-12-18 cắt từ origin/main cb61f0d; hồ sơ viết và preflight qua trước khi sửa tệp nào. apps/admin/workflow-catalog.js thêm sau khi admin:test báo mã băm model-router.ts/model-provider.ts lệch: chỉ làm mới hai mã băm (không đổi giao diện), như các lô trước."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run validate:governance",
+    "npm run validate:backend",
+    "npm run admin:test",
+    "NILAZA_PGLITE_MODULE=<đường dẫn>/@electric-sql/pglite/dist/index.js node --test scripts/ai-cost-ceiling-sql.test.mjs",
+    "npx --yes deno@2 test --no-lock --allow-env supabase/functions/_shared/ai-cost-ceiling_test.ts supabase/functions/_shared/model-router-ceiling_test.ts supabase/functions/_shared/model-router-cost_test.ts supabase/functions/_shared/model-router-steps_test.ts"
+  ],
+  "managerTestPath": "Chưa có gì để bấm thử: lô này chỉ là thiết kế và mã viết sẵn. Owner đọc phần đầu tài liệu thiết kế, trả lời các câu hỏi mở (trần tối đa, ngưỡng cảnh báo, ai được sửa), duyệt prototype Admin; sau đó mới duyệt riêng chạy SQL và deploy hàm.",
+  "residualRisk": "SQL chưa chạy trên Postgres thật; PGlite chạy một kết nối nên chưa thử tranh chấp đồng thời thật (tính nguyên tử dựa trên khóa hàng FOR UPDATE, cần thử trên staging). Test Deno chạy với bản thay thế cục bộ của thư viện std vì mạng chặn deno.land. Ước tính dựa trên bảng giá tham khảo: model chưa có giá dùng 0,02 USD/lần; giá sai làm chi phí thật vượt ước tính (được ghi là vượt, có thể làm tổng ngày nhích quá trần một ít). Chưa nối vào hàm AI nào nên chưa có hiệu lực. Mỗi lần gọi model thêm hai lượt RPC (vài chục ms).",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Lô 2.2 giai đoạn thiết kế. SQL 20261218100000_ai_daily_cost_ceiling.sql sha256 (LF) 9b70f3ce246c81e0f8fc41b91499805babd4702c3a957c82577487be44b5bab8, chưa chạy. Chạy SQL, deploy các hàm AI đã nối, prototype Admin và merge vào main là các bước riêng, mỗi bước cần Owner duyệt."
+}
