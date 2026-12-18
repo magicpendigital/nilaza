@@ -1,165 +1,166 @@
 {
- "schemaVersion": 1,
- "taskId": "account-delete-live-2026-12-18",
- "ownerAgent": "orchestrator_claude_session",
- "lane": "Lane safety/privacy + mobile + backend: lô 1.1 của kế hoạch hoàn thiện 18/12/2026 (Owner duyệt «Duyệt, theo đề xuất»): bật xóa tài khoản trong app để gỡ chặn Google Play.",
- "goal": "Bật mục «Xóa tài khoản» đã có sẵn trong app (cờ accountDeleteLive) cho người đã đăng nhập, sửa hàm account-delete để không xóa dở dang khi thiếu khóa RevenueCat mà người dùng đã có hồ sơ mua gói, sửa trang web xóa tài khoản cho đúng đường dẫn và cách xác nhận thật trong app, và viết danh sách việc Owner phải làm trước khi gộp. Không SQL, deploy, bí mật hay cài đặt; chỉ commit cục bộ trên nhánh.",
- "successCriteria": [
-  "Cờ accountDeleteLive nằm ở một module riêng trong features/profile và bằng true; hàng «Xóa tài khoản» chỉ hiện khi đã đăng nhập; panel và thông báo gói giữ nguyên chữ và bố cục.",
-  "account-delete: khi không có REVENUECAT_API_KEY mà tài khoản có dòng subscriptions của RevenueCat thì dừng trước bước purge với mã billing_not_configured (không xóa gì), lỗi tra cứu cũng dừng; có test Deno cho cả hai và cho đường bình thường.",
-  "Test jest cho requestAccountDeletion (thành công, mã lỗi máy chủ, lỗi mạng, chưa đăng nhập, đúng thân yêu cầu) và cho cờ.",
-  "Trang web vi/en mô tả đúng đường «Tôi › nhóm Tài khoản › Xóa tài khoản» và cách xác nhận gõ chữ rồi bấm «Xóa vĩnh viễn»; không thêm địa chỉ email mới.",
-  "mobile:check, jest mobile, web:check, validate:backend, validate:governance, feature:preflight đạt; ghi rõ test Deno có chạy được không."
- ],
- "writeScope": [
-  "apps/mobile/App.tsx",
-  "apps/mobile/src/features/profile/accountDeletion.ts",
-  "apps/mobile/src/features/profile/__tests__/accountDeletion.test.ts",
-  "apps/mobile/src/__tests__/requestAccountDeletion.test.ts",
-  "supabase/functions/account-delete/handler.ts",
-  "supabase/functions/account-delete/handler_test.ts",
-  "supabase/functions/account-delete/index.ts",
-  "apps/web/src/content/legal/vi/account-deletion.md",
-  "apps/web/src/content/legal/en/account-deletion.md",
-  "docs/release/account-delete-live-2026-12-18/OWNER_PREREQUISITES.vi.md",
-  "PLAN.md"
- ],
- "untouchedSurfaces": [
-  "DeleteAccountPanel.tsx và DeleteAccountBillingNotice.tsx: không đổi chữ hay bố cục (đổi chữ cần nilaza-content-review và bản vẽ).",
-  "Trang «Ai đọc được chuyện bạn kể» (features/privacy): ngoài phạm vi ghi; câu c4.delete.server.body sẽ sai khi cờ bật, ghi là điều kiện trước khi gộp.",
-  "SQL/migration, deploy Edge Function, bí mật REVENUECAT_API_KEY, cài đặt Play Console/EAS/Supabase/Vercel: việc của Owner.",
-  "Admin, billing client, backendClient.ts: không đổi."
- ],
- "impact": {
-  "entryPoint": "Tab Tôi › nhóm Tài khoản › hàng «Xóa tài khoản» (dòng cuối, chỉ khi đã đăng nhập) › panel gõ XÓA/DELETE › «Xóa vĩnh viễn»; nút trái trên thanh đầu về Tôi; phím Back Android về Hôm nay như các mục khác của Tôi.",
-  "dataWrite": "Máy chủ: hàm account-delete gọi begin → purge → RevenueCat → xóa người dùng auth → finish (không đổi thứ tự); thêm bước đọc subscriptions trước purge. Máy: xóa vùng lưu của tài khoản rồi đăng xuất (mã sẵn có).",
-  "backendContract": "Đường /account/delete → hàm account-delete, schema nilaza.account-delete.v1 không đổi; thêm mã lỗi nội bộ billing_not_configured / billing_lookup_failed ghi vào nilaza_private.account_deletion_requests, trả cho app deletion_incomplete như các lỗi khác.",
-  "adminVisibility": "Không có màn Admin; Owner xem last_error_code trong bảng nilaza_private.account_deletion_requests bằng SQL chỉ-đọc nếu cần (cần duyệt).",
-  "privacySafety": "Gỡ chặn yêu cầu xóa tài khoản của Google Play; không xóa dở dang hồ sơ mua tại RevenueCat khi thiếu khóa; tài khoản nhân viên vẫn bị chặn; không lộ mã nội bộ cho app.",
-  "observability": "Không thêm sự kiện; lỗi được ghi mã thô ở bảng yêu cầu xóa (đã có).",
-  "rollback": "Đặt accountDeleteLive=false trong accountDeletion.ts và phát hành lại; hàm cũ đang ACTIVE vẫn chạy cho tới khi Owner deploy bản mới.",
-  "surfacesUntouched": "Chat, Tarot, Chiêm tinh, Hội đồng, Admin, billing client, trang riêng tư C4."
- },
- "canonicalContracts": [
-  "supabase/migrations/20261025000000_account_deletion_v1.sql"
- ],
- "allowedDataClasses": [
-  "sanitized_project_context"
- ],
- "sourceReview": [
-  {
-   "path": "AGENTS.md",
-   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
-   "reason": "Quy tắc làm việc chung của repo."
-  },
-  {
-   "path": "docs/AGENT_TASK_ROUTER.md",
-   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
-   "reason": "Bảng định tuyến tác vụ."
-  },
-  {
-   "path": "docs/PLAN_QC_PROTOCOL.md",
-   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
-   "reason": "Giao thức kế hoạch và kiểm tra."
-  },
-  {
-   "path": "supabase/migrations/20261025000000_account_deletion_v1.sql",
-   "sha256": "beeee40256b977066f03431a8e8c241bf55183f40fafa09d4e1ef5e9f34870c3",
-   "reason": "Các hàm begin/purge/finish mà account-delete gọi; mã lỗi phải khớp ràng buộc ^[a-z0-9_]{1,64}$."
-  },
-  {
-   "path": "supabase/migrations/20261116090000_revenuecat_entitlements.sql",
-   "sha256": "6b6c768f0dd255c3bee54f108164ec888a175c60d1d6998734423ddabad212df",
-   "reason": "Chỉ webhook RevenueCat ghi public.subscriptions; service_role có quyền select."
-  },
-  {
-   "path": "supabase/functions/account-delete/billing.ts",
-   "sha256": "475968ece123a6cbe405b89851e9a5cc3cc088cd63112729cf05ef2b5d180468",
-   "reason": "Thiếu khóa thì trả null và bước RevenueCat bị bỏ qua: nguồn của lỗi xóa dở dang."
-  },
-  {
-   "path": "apps/mobile/src/backendClient.ts",
-   "sha256": "b33affa658bc35261dccf0384df5a649e811d8f0575ad61af1543de2ffe83f81",
-   "reason": "requestAccountDeletion: đường gọi, thân yêu cầu và mã lỗi trả về app."
-  },
-  {
-   "path": "apps/mobile/src/features/privacy/whoReadsCopy.ts",
-   "sha256": "adf4e1e4d44cac786cd933d63b4fbea1792dda6ddf8bfdf2151d95257fa80a28",
-   "reason": "Câu c4.delete.server.body phụ thuộc !accountDeleteLive; sẽ sai khi cờ bật."
-  },
-  {
-   "path": "docs/design/SCREEN_CONTRACTS.json",
-   "sha256": "678419677b7ca600fa128382bb011e947f8d441bdd71be70f1981f0f0cbcf259",
-   "reason": "Không có hàng nào cho màn xóa tài khoản; hàng Profile ở trạng thái partial."
-  }
- ],
- "skillReview": [
-  {
-   "name": "nilaza-plan-qc",
-   "decision": "verified-current",
-   "evidence": "Impact brief, hồ sơ lập trước khi sửa mã, quy tắc giao việc và ranh giới duyệt của Owner."
-  },
-  {
-   "name": "nilaza-brand-experience",
-   "decision": "verified-current",
-   "evidence": "Trang web chỉ sửa câu hướng dẫn đường đi trong app, không đổi giao diện hay thương hiệu."
-  },
-  {
-   "name": "nilaza-ux-design-gate",
-   "decision": "verified-current",
-   "evidence": "Không vẽ hay code màn mới; chỉ bật cờ hiện panel có sẵn từ lô billing 3; màn chưa có bản vẽ trong registry, đã ghi cho Owner."
-  }
- ],
- "dependencyReview": {
-  "usesVolatileExternalKnowledge": false,
-  "evidence": "Không thêm gói; không đổi lời gọi RevenueCat; yêu cầu Google Play lấy từ tài liệu trong repo (PLAY_DATA_SAFETY_BILLING_2026-11-16), không tra nguồn ngoài."
- },
- "externalSourceReview": [],
- "securityReview": {
-  "authzRls": "Hàm dùng service role đọc subscriptions theo user id lấy từ token đã xác thực, không từ thân yêu cầu; không đổi RLS.",
-  "sensitiveData": "Không đọc dữ liệu người dùng thật; test dùng dữ liệu giả.",
-  "secretsLogging": "Không đọc .env hay giá trị khóa; hàm không log khóa hay user id; mã lỗi trả app không chứa chi tiết nội bộ.",
-  "externalInput": "Thân yêu cầu chỉ chấp nhận đúng một trường confirm; giữ nguyên.",
-  "dependencies": "Không thêm hay nâng gói.",
-  "migrationRelease": "Không migration, không deploy; hàm sửa cần Owner deploy lại; không push hay gộp main.",
-  "stopCondition": "Dừng nếu cần SQL, deploy, bí mật, đổi chữ giao diện chưa qua rà nội dung, hoặc sửa tệp ngoài phạm vi.",
-  "unresolvedHighRisks": []
- },
- "workingTreeReview": {
-  "paths": [
-   "PLAN.md",
-   "apps/mobile/App.tsx",
-   "apps/mobile/src/__tests__/requestAccountDeletion.test.ts",
-   "apps/mobile/src/features/profile/__tests__/accountDeletion.test.ts",
-   "apps/mobile/src/features/profile/accountDeletion.ts",
-   "apps/web/src/content/legal/en/account-deletion.md",
-   "apps/web/src/content/legal/vi/account-deletion.md",
-   "docs/release/account-delete-live-2026-12-18/OWNER_PREREQUISITES.vi.md",
-   "supabase/functions/account-delete/handler.ts",
-   "supabase/functions/account-delete/handler_test.ts",
-   "supabase/functions/account-delete/index.ts"
+  "schemaVersion": 1,
+  "taskId": "account-delete-live-2026-12-18",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane safety/privacy + mobile + backend: lô 1.1 của kế hoạch hoàn thiện 18/12/2026 (Owner duyệt «Duyệt, theo đề xuất»): bật xóa tài khoản trong app để gỡ chặn Google Play.",
+  "goal": "Bật mục «Xóa tài khoản» đã có sẵn trong app (cờ accountDeleteLive) cho người đã đăng nhập, sửa hàm account-delete để không xóa dở dang khi thiếu khóa RevenueCat mà người dùng đã có hồ sơ mua gói, sửa trang web xóa tài khoản cho đúng đường dẫn và cách xác nhận thật trong app, và viết danh sách việc Owner phải làm trước khi gộp. Không SQL, deploy, bí mật hay cài đặt; chỉ commit cục bộ trên nhánh.",
+  "successCriteria": [
+    "Cờ accountDeleteLive nằm ở một module riêng trong features/profile và bằng true; hàng «Xóa tài khoản» chỉ hiện khi đã đăng nhập; panel và thông báo gói giữ nguyên chữ và bố cục.",
+    "account-delete: khi không có REVENUECAT_API_KEY mà tài khoản có dòng subscriptions của RevenueCat thì dừng trước bước purge với mã billing_not_configured (không xóa gì), lỗi tra cứu cũng dừng; có test Deno cho cả hai và cho đường bình thường.",
+    "Test jest cho requestAccountDeletion (thành công, mã lỗi máy chủ, lỗi mạng, chưa đăng nhập, đúng thân yêu cầu) và cho cờ.",
+    "Trang web vi/en mô tả đúng đường «Tôi › nhóm Tài khoản › Xóa tài khoản» và cách xác nhận gõ chữ rồi bấm «Xóa vĩnh viễn»; không thêm địa chỉ email mới.",
+    "mobile:check, jest mobile, web:check, validate:backend, validate:governance, feature:preflight đạt; ghi rõ test Deno có chạy được không."
   ],
-  "note": "Các tệp này được sửa SAU khi preflight lần đầu đạt (hồ sơ lập trước khi sửa mã); khối này chỉ khai lại để chạy preflight lần hai trước khi commit."
- },
- "validationCommands": [
-  "npm run feature:preflight -- --record docs/feature-plans/account-delete-live-2026-12-18.json",
-  "npm run mobile:check",
-  "npm --workspace apps/mobile test -- --silent",
-  "npm run web:check",
-  "npm run validate:backend",
-  "npm run validate:governance",
-  "npx --yes deno@2 test supabase/functions/account-delete/"
- ],
- "managerTestPath": "Bản dựng thử, tài khoản thử đã đăng nhập: Tôi › kéo xuống nhóm Tài khoản › Xóa tài khoản › đọc chữ và thông báo gói › gõ XÓA › Xóa vĩnh viễn → app dọn dữ liệu trên máy và đăng xuất; đăng nhập lại bằng tài khoản đó phải không còn dữ liệu cũ. Khách chưa đăng nhập không thấy hàng này.",
- "residualRisk": "Chưa thử trên máy thật; test Deno có thể không chạy được trong sandbox; hàm sửa chưa deploy; REVENUECAT_API_KEY chưa có bằng chứng đã đặt; câu C4 «chưa có nút xóa tài khoản» sẽ sai khi cờ bật (cần lô riêng có rà nội dung trước khi gộp); khách có hồ sơ RevenueCat do SDK tạo mà chưa mua thì không phát hiện được phía máy chủ nếu thiếu khóa; màn xóa tài khoản chưa có bản vẽ đăng ký trong registry.",
- "externalActions": {
-  "databaseWrite": false,
-  "productionRelease": false,
-  "databaseRead": "None."
- },
- "note": "Hồ sơ lập TRƯỚC khi sửa mã. Mỗi lần đẩy lên main là deploy Admin staging; lô này không push.",
- "designReview": {
-  "exempt": true,
-  "exemptReason": "Chỉ đổi giá trị cờ và điều kiện hiện hàng (ẩn với khách) cho panel xóa tài khoản đã có sẵn từ lô billing 3; không đổi bố cục, chữ hay luồng của panel. Owner duyệt bật cờ trong kế hoạch hoàn thiện 18/12/2026 (lô 1.1)."
- }
+  "writeScope": [
+    "apps/mobile/App.tsx",
+    "apps/mobile/src/features/profile/accountDeletion.ts",
+    "apps/mobile/src/features/profile/__tests__/accountDeletion.test.ts",
+    "apps/mobile/src/__tests__/requestAccountDeletion.test.ts",
+    "supabase/functions/account-delete/handler.ts",
+    "supabase/functions/account-delete/handler_test.ts",
+    "supabase/functions/account-delete/index.ts",
+    "apps/web/src/content/legal/vi/account-deletion.md",
+    "apps/web/src/content/legal/en/account-deletion.md",
+    "docs/release/account-delete-live-2026-12-18/OWNER_PREREQUISITES.vi.md",
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js"
+  ],
+  "untouchedSurfaces": [
+    "DeleteAccountPanel.tsx và DeleteAccountBillingNotice.tsx: không đổi chữ hay bố cục (đổi chữ cần nilaza-content-review và bản vẽ).",
+    "Trang «Ai đọc được chuyện bạn kể» (features/privacy): ngoài phạm vi ghi; câu c4.delete.server.body sẽ sai khi cờ bật, ghi là điều kiện trước khi gộp.",
+    "SQL/migration, deploy Edge Function, bí mật REVENUECAT_API_KEY, cài đặt Play Console/EAS/Supabase/Vercel: việc của Owner.",
+    "Admin, billing client, backendClient.ts: không đổi."
+  ],
+  "impact": {
+    "entryPoint": "Tab Tôi › nhóm Tài khoản › hàng «Xóa tài khoản» (dòng cuối, chỉ khi đã đăng nhập) › panel gõ XÓA/DELETE › «Xóa vĩnh viễn»; nút trái trên thanh đầu về Tôi; phím Back Android về Hôm nay như các mục khác của Tôi.",
+    "dataWrite": "Máy chủ: hàm account-delete gọi begin → purge → RevenueCat → xóa người dùng auth → finish (không đổi thứ tự); thêm bước đọc subscriptions trước purge. Máy: xóa vùng lưu của tài khoản rồi đăng xuất (mã sẵn có).",
+    "backendContract": "Đường /account/delete → hàm account-delete, schema nilaza.account-delete.v1 không đổi; thêm mã lỗi nội bộ billing_not_configured / billing_lookup_failed ghi vào nilaza_private.account_deletion_requests, trả cho app deletion_incomplete như các lỗi khác.",
+    "adminVisibility": "Không có màn Admin; Owner xem last_error_code trong bảng nilaza_private.account_deletion_requests bằng SQL chỉ-đọc nếu cần (cần duyệt).",
+    "privacySafety": "Gỡ chặn yêu cầu xóa tài khoản của Google Play; không xóa dở dang hồ sơ mua tại RevenueCat khi thiếu khóa; tài khoản nhân viên vẫn bị chặn; không lộ mã nội bộ cho app.",
+    "observability": "Không thêm sự kiện; lỗi được ghi mã thô ở bảng yêu cầu xóa (đã có).",
+    "rollback": "Đặt accountDeleteLive=false trong accountDeletion.ts và phát hành lại; hàm cũ đang ACTIVE vẫn chạy cho tới khi Owner deploy bản mới.",
+    "surfacesUntouched": "Chat, Tarot, Chiêm tinh, Hội đồng, Admin, billing client, trang riêng tư C4."
+  },
+  "canonicalContracts": [
+    "supabase/migrations/20261025000000_account_deletion_v1.sql"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc làm việc chung của repo."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Bảng định tuyến tác vụ."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Giao thức kế hoạch và kiểm tra."
+    },
+    {
+      "path": "supabase/migrations/20261025000000_account_deletion_v1.sql",
+      "sha256": "beeee40256b977066f03431a8e8c241bf55183f40fafa09d4e1ef5e9f34870c3",
+      "reason": "Các hàm begin/purge/finish mà account-delete gọi; mã lỗi phải khớp ràng buộc ^[a-z0-9_]{1,64}$."
+    },
+    {
+      "path": "supabase/migrations/20261116090000_revenuecat_entitlements.sql",
+      "sha256": "6b6c768f0dd255c3bee54f108164ec888a175c60d1d6998734423ddabad212df",
+      "reason": "Chỉ webhook RevenueCat ghi public.subscriptions; service_role có quyền select."
+    },
+    {
+      "path": "supabase/functions/account-delete/billing.ts",
+      "sha256": "475968ece123a6cbe405b89851e9a5cc3cc088cd63112729cf05ef2b5d180468",
+      "reason": "Thiếu khóa thì trả null và bước RevenueCat bị bỏ qua: nguồn của lỗi xóa dở dang."
+    },
+    {
+      "path": "apps/mobile/src/backendClient.ts",
+      "sha256": "b33affa658bc35261dccf0384df5a649e811d8f0575ad61af1543de2ffe83f81",
+      "reason": "requestAccountDeletion: đường gọi, thân yêu cầu và mã lỗi trả về app."
+    },
+    {
+      "path": "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+      "sha256": "adf4e1e4d44cac786cd933d63b4fbea1792dda6ddf8bfdf2151d95257fa80a28",
+      "reason": "Câu c4.delete.server.body phụ thuộc !accountDeleteLive; sẽ sai khi cờ bật."
+    },
+    {
+      "path": "docs/design/SCREEN_CONTRACTS.json",
+      "sha256": "678419677b7ca600fa128382bb011e947f8d441bdd71be70f1981f0f0cbcf259",
+      "reason": "Không có hàng nào cho màn xóa tài khoản; hàng Profile ở trạng thái partial."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, hồ sơ lập trước khi sửa mã, quy tắc giao việc và ranh giới duyệt của Owner."
+    },
+    {
+      "name": "nilaza-brand-experience",
+      "decision": "verified-current",
+      "evidence": "Trang web chỉ sửa câu hướng dẫn đường đi trong app, không đổi giao diện hay thương hiệu."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Không vẽ hay code màn mới; chỉ bật cờ hiện panel có sẵn từ lô billing 3; màn chưa có bản vẽ trong registry, đã ghi cho Owner."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói; không đổi lời gọi RevenueCat; yêu cầu Google Play lấy từ tài liệu trong repo (PLAY_DATA_SAFETY_BILLING_2026-11-16), không tra nguồn ngoài."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Hàm dùng service role đọc subscriptions theo user id lấy từ token đã xác thực, không từ thân yêu cầu; không đổi RLS.",
+    "sensitiveData": "Không đọc dữ liệu người dùng thật; test dùng dữ liệu giả.",
+    "secretsLogging": "Không đọc .env hay giá trị khóa; hàm không log khóa hay user id; mã lỗi trả app không chứa chi tiết nội bộ.",
+    "externalInput": "Thân yêu cầu chỉ chấp nhận đúng một trường confirm; giữ nguyên.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration, không deploy; hàm sửa cần Owner deploy lại; không push hay gộp main.",
+    "stopCondition": "Dừng nếu cần SQL, deploy, bí mật, đổi chữ giao diện chưa qua rà nội dung, hoặc sửa tệp ngoài phạm vi.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "apps/mobile/App.tsx",
+      "apps/mobile/src/__tests__/requestAccountDeletion.test.ts",
+      "apps/mobile/src/features/profile/__tests__/accountDeletion.test.ts",
+      "apps/mobile/src/features/profile/accountDeletion.ts",
+      "apps/web/src/content/legal/en/account-deletion.md",
+      "apps/web/src/content/legal/vi/account-deletion.md",
+      "docs/release/account-delete-live-2026-12-18/OWNER_PREREQUISITES.vi.md",
+      "supabase/functions/account-delete/handler.ts",
+      "supabase/functions/account-delete/handler_test.ts",
+      "supabase/functions/account-delete/index.ts"
+    ],
+    "note": "Các tệp này được sửa SAU khi preflight lần đầu đạt (hồ sơ lập trước khi sửa mã); khối này chỉ khai lại để chạy preflight lần hai trước khi commit."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/account-delete-live-2026-12-18.json",
+    "npm run mobile:check",
+    "npm --workspace apps/mobile test -- --silent",
+    "npm run web:check",
+    "npm run validate:backend",
+    "npm run validate:governance",
+    "npx --yes deno@2 test supabase/functions/account-delete/"
+  ],
+  "managerTestPath": "Bản dựng thử, tài khoản thử đã đăng nhập: Tôi › kéo xuống nhóm Tài khoản › Xóa tài khoản › đọc chữ và thông báo gói › gõ XÓA › Xóa vĩnh viễn → app dọn dữ liệu trên máy và đăng xuất; đăng nhập lại bằng tài khoản đó phải không còn dữ liệu cũ. Khách chưa đăng nhập không thấy hàng này.",
+  "residualRisk": "Chưa thử trên máy thật; test Deno có thể không chạy được trong sandbox; hàm sửa chưa deploy; REVENUECAT_API_KEY chưa có bằng chứng đã đặt; câu C4 «chưa có nút xóa tài khoản» sẽ sai khi cờ bật (cần lô riêng có rà nội dung trước khi gộp); khách có hồ sơ RevenueCat do SDK tạo mà chưa mua thì không phát hiện được phía máy chủ nếu thiếu khóa; màn xóa tài khoản chưa có bản vẽ đăng ký trong registry.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Hồ sơ lập TRƯỚC khi sửa mã. Mỗi lần đẩy lên main là deploy Admin staging; lô này không push.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ đổi giá trị cờ và điều kiện hiện hàng (ẩn với khách) cho panel xóa tài khoản đã có sẵn từ lô billing 3; không đổi bố cục, chữ hay luồng của panel. Owner duyệt bật cờ trong kế hoạch hoàn thiện 18/12/2026 (lô 1.1)."
+  }
 }
