@@ -126,15 +126,21 @@ type SafetyClient = {
 };
 
 /**
- * Did this person get the safety redirect of the persona chat since `sinceMs`? The redirect writes a safety_events row
- * (feature chat, reason blocked_topic, summary "persona_chat safety redirect: ..."). A failed read counts as "no", so a
- * problem never widens access.
+ * Did this person get the safety redirect of the persona chat in the last `windowMs`? The redirect writes a
+ * safety_events row (feature chat, reason blocked_topic, summary "persona_chat safety redirect: ..."). A failed read
+ * counts as "no", so a problem never widens access.
+ *
+ * Lô 2.3 (18/12/2026): `client` must be the service-role client. Since migration
+ * 20261218120000_lock_safety_usage_events_writes.sql only the server can write safety_events, so a row found here was
+ * written by an Edge Function, never by the person. No client (service key missing) means "no". Rows stamped later
+ * than now are ignored, so an old row with a made-up future time cannot hold the window open.
  */
-export async function hadRecentSafetyReply(client: SafetyClient, userId: string, nowMs: number, windowMs: number = CRISIS_WINDOW_MS): Promise<boolean> {
+export async function hadRecentSafetyReply(client: SafetyClient | null, userId: string, nowMs: number, windowMs: number = CRISIS_WINDOW_MS): Promise<boolean> {
+  if (!client) return false;
   try {
     const { data, error } = await client.from("safety_events").select("id").eq("user_id", userId).eq("feature", "chat")
       .eq("reason", "blocked_topic").like("summary", "persona_chat safety redirect:%")
-      .gte("created_at", new Date(nowMs - windowMs).toISOString()).limit(1);
+      .gte("created_at", new Date(nowMs - windowMs).toISOString()).lte("created_at", new Date(nowMs).toISOString()).limit(1);
     return !error && Array.isArray(data) && data.length > 0;
   } catch {
     return false;

@@ -360,6 +360,7 @@ serve(async (req) => {
     const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
     const authHeader = req.headers.get("Authorization");
     let supabase: ReturnType<typeof createClient> | null = null;
+    let serverEvents: ReturnType<typeof createClient> | null = null;
     let userId: string | undefined;
     let runtimeConfig = {
       template: inputTemplate(input),
@@ -374,6 +375,10 @@ serve(async (req) => {
       supabase = createClient(supabaseUrl, supabaseAnonKey, {
         global: { headers: { Authorization: authHeader } }
       });
+      // Lô 2.3 (18/12/2026): usage_events and safety_events are written only with the service role (migration
+      // 20261218120000), always for the user id verified from the JWT.
+      const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+      serverEvents = serviceRoleKey ? createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } }) : null;
       const accessToken = authHeader.replace(/^Bearer\s+/i, "");
       const { data: userData, error: userError } = await supabase.auth.getUser(accessToken);
       if (!userError && userData.user) {
@@ -395,7 +400,7 @@ serve(async (req) => {
     // A safety message is answered before the allowance, so it never uses the day's council.
     const redirect = safetyRedirectFor(userMessage, language);
     if (redirect) {
-      await supabase.from("safety_events").insert({
+      await serverEvents?.from("safety_events").insert({
         user_id: userId,
         feature: "chat",
         reason: "blocked_topic",
@@ -501,7 +506,7 @@ serve(async (req) => {
 
     if (supabase && userId) {
         if (generation.moderationStatus === "blocked") {
-          await supabase.from("safety_events").insert({
+          await serverEvents?.from("safety_events").insert({
             user_id: userId,
             feature: "chat",
             reason: "blocked_topic",
@@ -580,7 +585,7 @@ serve(async (req) => {
             })
           ];
           const { error: messageError } = await supabase.from("chat_messages").insert(messageRows);
-          await supabase.from("usage_events").insert({
+          await serverEvents?.from("usage_events").insert({
             user_id: userId,
             event_name: "ai_council_turn_generated",
             feature: "ai_council",

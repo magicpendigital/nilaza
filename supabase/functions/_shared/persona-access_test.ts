@@ -85,3 +85,30 @@ Deno.test("safety reply lookup: asks for this account's redirect rows in the win
   assertEquals(await hadRecentSafetyReply(fakeSafetyClient({ data: [{ id: "1" }], error: { message: "x" } }).client, "user-1", afterEnd), false);
   assertEquals(await hadRecentSafetyReply(fakeSafetyClient("throw").client, "user-1", afterEnd), false);
 });
+
+// Lô 2.3 (18/12/2026): only rows the server wrote count. The service-role client is the only one passed in; without it
+// the answer is "no", and a row stamped later than now (made up before migration 20261218120000) never counts.
+function rowsSafetyClient(rows: Array<{ id: string; user_id: string; feature: string; reason: string; summary: string; created_at: string }>) {
+  const query = (filters: Array<(row: (typeof rows)[number]) => boolean>): any => ({
+    select: () => query(filters),
+    eq: (column: string, value: string) => query([...filters, (row) => (row as Record<string, string>)[column] === value]),
+    like: (column: string, pattern: string) => query([...filters, (row) => (row as Record<string, string>)[column].startsWith(pattern.replace(/%$/, ""))]),
+    gte: (column: string, value: string) => query([...filters, (row) => Date.parse((row as Record<string, string>)[column]) >= Date.parse(value)]),
+    lte: (column: string, value: string) => query([...filters, (row) => Date.parse((row as Record<string, string>)[column]) <= Date.parse(value)]),
+    limit: (n: number) => Promise.resolve({ data: rows.filter((row) => filters.every((keep) => keep(row))).slice(0, n), error: null })
+  });
+  return { from: (table: string) => (table === "safety_events" ? query([]) : query([() => false])) } as never;
+}
+
+Deno.test("safety reply lookup: no service client means no window; a future-dated row is not trusted", async () => {
+  const row = { id: "1", user_id: "user-1", feature: "chat", reason: "blocked_topic", summary: "persona_chat safety redirect: crisis" };
+  assertEquals(await hadRecentSafetyReply(null, "user-1", afterEnd), false, "service key missing: fail closed");
+  assertEquals(await hadRecentSafetyReply(rowsSafetyClient([{ ...row, created_at: new Date(afterEnd - 3_600_000).toISOString() }]), "user-1", afterEnd), true, "a server row from an hour ago counts");
+  assertEquals(await hadRecentSafetyReply(rowsSafetyClient([{ ...row, created_at: new Date(afterEnd + 3_600_000).toISOString() }]), "user-1", afterEnd), false, "a row stamped in the future never counts");
+  assertEquals(await hadRecentSafetyReply(rowsSafetyClient([{ ...row, created_at: "2099-01-01T00:00:00.000Z" }]), "user-1", afterEnd), false, "a far-future row never counts");
+  assertEquals(await hadRecentSafetyReply(rowsSafetyClient([{ ...row, user_id: "user-2", created_at: new Date(afterEnd - 60_000).toISOString() }]), "user-1", afterEnd), false, "another account's row never counts");
+  assertEquals(await hadRecentSafetyReply(rowsSafetyClient([{ ...row, summary: "ai_council safety redirect: crisis", created_at: new Date(afterEnd - 60_000).toISOString() }]), "user-1", afterEnd), false, "only the persona chat redirect counts");
+  const hit = fakeSafetyClient({ data: [{ id: "1" }] });
+  await hadRecentSafetyReply(hit.client, "user-1", afterEnd);
+  assertEquals(hit.calls.find((c) => c[0] === "lte")?.[2], new Date(afterEnd).toISOString(), "upper bound is now");
+});

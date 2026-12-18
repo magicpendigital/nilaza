@@ -97,6 +97,12 @@ serve(async (req) => {
       global: { headers: { Authorization: authHeader } },
       auth: { persistSession: false, autoRefreshToken: false }
     }) : null;
+    // Lô 2.3 (18/12/2026): usage_events and safety_events are written only with the service role (migration
+    // 20261218120000), always for the user id verified from the JWT. The crisis window below trusts only these rows.
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const serverEvents = supabaseUrl && serviceRoleKey ? createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    }) : null;
     let userCreatedAt: string | null = null;
     const { input: requestInput, userId } = await guardAiJsonRequest(req, {
       configured: Boolean(supabase),
@@ -134,7 +140,7 @@ serve(async (req) => {
           // The earlier chat was already screened turn by turn; the summary is checked again on its own output.
           safetyText: ""
         }),
-        record: async (metadata) => { await supabase.from("usage_events").insert({ user_id: userId, event_name: "handoff_summary_generated", feature: "persona_chat", metadata }); }
+        record: async (metadata) => { await serverEvents?.from("usage_events").insert({ user_id: userId, event_name: "handoff_summary_generated", feature: "persona_chat", metadata }); }
       });
       return jsonResponse({ summary: result.summary, reason: result.reason });
     }
@@ -144,7 +150,7 @@ serve(async (req) => {
     // Crisis screening runs first, on the full message, before any model call and for every tier.
     const redirect = safetyRedirectFor(text, language);
     if (redirect) {
-      await supabase.from("safety_events").insert({
+      await serverEvents?.from("safety_events").insert({
         user_id: userId,
         feature: "chat",
         reason: "blocked_topic",
@@ -184,7 +190,7 @@ serve(async (req) => {
         let decision = personaAccess({ tiers, accountTier, events, nowMs });
         // Owner 07/12 crisis exception: only looked up when the person would be refused after an event just closed.
         if (decision.status === "denied" && eventsRecentlyEndedCover(events, premiumPersonaKeys(tiers), nowMs)) {
-          decision = personaCrisisWindow({ tiers, events, nowMs, hadRecentSafetyReply: await hadRecentSafetyReply(supabase as never, userId, nowMs) });
+          decision = personaCrisisWindow({ tiers, events, nowMs, hadRecentSafetyReply: await hadRecentSafetyReply(serverEvents as never, userId, nowMs) });
         }
         if (decision.status === "denied") return jsonResponse({ error: "premium_required", reason: "premium_persona" }, 403);
         accessVia = decision.via;
@@ -223,7 +229,7 @@ serve(async (req) => {
               if (error) throw new Error("safety_read_failed");
               return Array.isArray(data) && data.length > 0;
             },
-            record: async (metadata) => { await supabase.from("usage_events").insert({ user_id: userId, event_name: "guide_fit_evaluated", feature: "persona_chat", metadata }); }
+            record: async (metadata) => { await serverEvents?.from("usage_events").insert({ user_id: userId, event_name: "guide_fit_evaluated", feature: "persona_chat", metadata }); }
           });
         })().catch((): GuideFitResult => ({ status: "none", reason: "error" }))
       : null;
@@ -248,7 +254,7 @@ serve(async (req) => {
         appliedTier: tier.key,
         personaSlug: input.persona?.slug ?? null,
         crisisScreen: (message) => safetyRedirectFor(message, language),
-        record: async (eventName, metadata) => { await supabase.from("usage_events").insert({ user_id: null, event_name: eventName, feature: "persona_chat", metadata }); }
+        record: async (eventName, metadata) => { await serverEvents?.from("usage_events").insert({ user_id: null, event_name: eventName, feature: "persona_chat", metadata }); }
       })),
       new Promise((resolve) => setTimeout(resolve, 800))
     ]).catch(() => undefined);
@@ -349,7 +355,7 @@ serve(async (req) => {
       };
 
       if (moderationStatus === "blocked") {
-        await supabase.from("safety_events").insert({
+        await serverEvents?.from("safety_events").insert({
           user_id: userId,
           feature: "chat",
           reason: "blocked_topic",
@@ -360,7 +366,7 @@ serve(async (req) => {
       // Streaming: the model failed after part of the reply was shown. Nothing is saved to the chat history (the
       // person saw a broken reply and may retry), but the call and its cost are still recorded once.
       if (generation.streamInterrupted) {
-        await supabase.from("usage_events").insert({
+        await serverEvents?.from("usage_events").insert({
           user_id: userId,
           event_name: "persona_message_generated",
           feature: "persona_chat",
@@ -450,7 +456,7 @@ serve(async (req) => {
           moderation_status: "not_reviewed"
         }
       ]);
-      await supabase.from("usage_events").insert({
+      await serverEvents?.from("usage_events").insert({
         user_id: userId,
         event_name: "persona_message_generated",
         feature: "persona_chat",
