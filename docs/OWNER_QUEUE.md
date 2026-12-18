@@ -1,0 +1,55 @@
+# Hàng chờ Owner
+
+> Tách từ mục «Đang chờ Owner» của `PLAN.md` (lô 0.1, 18/12/2026). Mỗi mục là **một quyết định hoặc một việc duyệt**; mục nào cần duyệt riêng theo `CLAUDE.md` (SQL/migration, deploy Edge Function, bí mật, cài đặt Supabase/Vercel/GitHub/EAS/Play, tài khoản, phát hành) thì ghi rõ. Agent không tự làm các việc đó. Mỗi push lên `main` tự deploy Admin staging.
+> Cách dùng: Owner trả lời ngay dưới mục (một dòng); agent đóng mục, ghi kết quả vào `PLAN.md` và hồ sơ `docs/feature-plans/`. Bản đầy đủ lý do: [kế hoạch hoàn thiện](proposals/COMPLETION_PLAN_2026-12-18.vi.md) mục B.
+> Đã kiểm chứng: nội dung dưới đây lấy từ PLAN cũ ([kho lưu](status/archive/2026-12-18-plan-history.md)) và kế hoạch hoàn thiện; **chưa kiểm** trạng thái thật trên Supabase, Vercel, Play Console, EAS (agent không gọi các dịch vụ này).
+
+## A. Quyết định nghiệp vụ (kế hoạch hoàn thiện 18/12)
+
+| # | Câu hỏi cho Owner | Đề xuất của điều phối viên | Cần duyệt riêng sau đó |
+|---|---|---|---|
+| Q1 | Premium: (a) closed test chạy `all_premium` như hiện nay, chốt bán ở cổng Production; hay (b) làm trọn Nil + RevenueCat trước closed test | (a); làm Nil/billing song song 14 ngày closed test. Trái chữ quyết định 15/11 «bán Premium từ bản đầu», cần Owner xác nhận | Có: SQL, deploy, sản phẩm Play/RevenueCat khi làm |
+| Q2 | Đăng nhập Apple và iOS | Hoãn iOS đến sau Play Production; chỉ làm khi Owner đăng ký Apple Developer | Có: tài khoản Apple, chứng chỉ, nộp duyệt |
+| Q3 | Đợt 2 Soi chiếu (Big Five, Enneagram, Rune, Bói Kiều): chưa có mã, chỉ có cờ | Hoãn sau Play Production; mỗi tính năng cần thiết kế và duyệt nội dung | Không (khi làm: bản vẽ + `nilaza-content-review`) |
+| Q4 | Xóa hai hàm stub `generate-today-pulse`, `group-chat-orchestrator` trên Singapore (không nơi nào gọi) | Đồng ý xóa | Có: deploy/xóa Edge Function |
+| Q5 | Trần chi phí AI toàn hệ thống: mức mỗi ngày và hành vi khi chạm trần | Owner chọn số; đề xuất «tạm dừng AI, báo thân thiện, giữ nội dung tĩnh» | Có: SQL + deploy (lô 2.2) |
+| Q6 | Đồng hồ closed test (≥12 người × 14 ngày) đã chạy chưa? Biên nhận 27/11 ghi 11 người thử | Owner xem Play Console và báo lại; quyết định thứ tự mọi việc sau | Có: cài đặt Play |
+
+### Phòng chat v5 · Lô 1 — 5 điểm mở từ bảng khách giả định (19/12/2026)
+
+Lô 1 đã gộp `main` (PR #234) theo bản vẽ đã duyệt; các điểm dưới đây đòi khác bản vẽ nên chờ Owner. Chi tiết: [bảng khách](customer-reviews/chat-v5-lo1-2026-12-18.md). Lô 2 (máy chủ Oracle) chưa làm.
+
+| # | Câu hỏi cho Owner | Đề xuất của điều phối viên | Cần duyệt riêng sau đó |
+|---|---|---|---|
+| CH1 | Ẩn nút Chia sẻ ở lượt chỉ đường của Oracle trong lúc chưa có thẻ ảnh? | Ẩn, giữ Lưu | Không (mã app) |
+| CH2 | Thêm nhãn «AI» và lý do chọn người dẫn lên thẻ «Hỏi …»? | Thêm một dòng | Không (mã app, cần duyệt chữ) |
+| CH3 | Mỗi thẻ cửa một dòng giá cùng khuôn + câu «Hội đồng có lượt riêng»? | Có | Không (mã app, cần duyệt chữ) |
+| CH4 | «Thử hỏi» điền sẵn vào ô nhập thay vì gửi ngay? | Điền sẵn cho câu chạm cảm xúc | Không (mã app) |
+| CH5 | Từ tờ ⓘ chỉ tới trang riêng tư «Ai đọc được chuyện bạn kể»? | Có | Không (mã app) |
+
+## B. Việc chỉ Owner làm được (agent không làm thay)
+
+| # | Việc | Vì sao | Loại duyệt |
+|---|---|---|---|
+| O1 | Đặt secret `REVENUECAT_API_KEY` rồi duyệt deploy lại `account-delete` | Mở nút xóa tài khoản (đổi `accountDeleteLive`, `apps/mobile/App.tsx:228`); Play bắt buộc | Bí mật + deploy |
+| O2 | Đặt `EXPO_PUBLIC_*` đủ biến trên EAS cho profile `play-internal` (hiện dùng env `preview`) và `EXPO_PUBLIC_SUPPORT_EMAIL`; dựng AAB mới | Tránh ra AAB không có backend; câu «gửi email tới…» cần địa chỉ (không ghi trong repo) | Cài đặt EAS |
+| O3 | Đặt hai secret GitHub cho `db-backup` (`BACKUP_ENCRYPTION_KEY`, `SUPABASE_DB_URL`) và chạy thử sao lưu + khôi phục | Chưa có bản sao lưu nào | Bí mật + cài đặt GitHub |
+| O4 | Công bố chính sách riêng tư mới, khai lại Data safety trên Play, gửi gói câu hỏi cho luật sư ([gói](legal/LAWYER_QUESTION_PACKET.vi.md)) | Chính sách công khai thiếu nhiều mục so với app (lô 1.2) | Cài đặt Play + công bố |
+| O5 | Tuyển đủ ≥12 người thử (nên 15–20); giữ tài khoản thử còn dùng được; nâng Supabase Pro nếu cần | Điều kiện closed test | Tài khoản/Play |
+| O6 | Cho tài khoản thử Play và email liên hệ (còn chờ từ 07/12) | Hoàn tất thiết lập Play Console | Cài đặt Play |
+| O7 | Chọn nhà cung cấp crash reporting (Sentry/Crashlytics) | App chưa có; cần cập nhật Data safety | Cài đặt + bí mật |
+
+## C. Chờ duyệt gộp `main`
+
+| # | Mục | Ghi chú |
+|---|---|---|
+| G1 | Lô 0.1 dọn PLAN (nhánh `claude/plan-cleanup-2026-12-18`, hồ sơ `plan-cleanup-2026-12-18`) | Duyệt một lần cho commit → merge → push; push tự deploy Admin staging |
+
+## D. Việc Owner đã yêu cầu nhưng chưa làm (chờ thiết kế/duyệt)
+
+| # | Mục | Ghi chú |
+|---|---|---|
+| D1 | Kết nối công cụ gửi email và thông báo đẩy (Owner 17/12) để câu «nếu gói thay đổi Nilaza sẽ báo» có thật | Cần thiết kế, nhà cung cấp, bí mật, đồng ý người dùng, luật sư; câu hứa chưa được bật |
+| D2 | Duyệt nội dung 72 khối «Hai hệ cùng nhìn bạn» để bỏ nhãn «Bản thử» | Rà nội dung trước, Owner duyệt sau |
+| D3 | Bật Đo quan sát của Bộ chọn hạng trên Admin khi muốn (Lưu nháp → Xem lại & phát hành) | Việc của Owner trên Admin; chưa có phiên bản phát hành |
+| D4 | Binh pháp Tôn Tử có vào 8 thẻ nổi bật thay «Sống an nhiên» không | Cần bản build Android mới để người dùng thấy |
