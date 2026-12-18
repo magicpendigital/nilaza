@@ -3,14 +3,20 @@ title: "Xóa tài khoản và dữ liệu"
 description: "Cách xóa tài khoản Nilaza, dữ liệu nào bị xóa và dữ liệu nào được giữ lại."
 locale: vi
 slug: account-deletion
-updatedAt: 2026-12-02
+updatedAt: 2026-12-18
 ---
 
 ## Xóa trong ứng dụng
 
-Mở **Tôi › Tài khoản › Xóa tài khoản**, đọc phần giải thích rồi xác nhận hai lần. Bạn cần đang đăng nhập. Việc xóa không thể hoàn tác.
+Bạn cần đang đăng nhập.
 
-Nếu bạn chưa thấy mục này, bản ứng dụng bạn đang dùng chưa bật tính năng xóa từ ứng dụng; hãy dùng cách bên dưới.
+1. Mở thẻ **Tôi**, kéo xuống nhóm **Tài khoản** và chọn **Xóa tài khoản** (dòng cuối cùng).
+2. Đọc phần giải thích về dữ liệu bị xóa và về gói đăng ký.
+3. Gõ chữ **XÓA** vào ô xác nhận rồi bấm **Xóa vĩnh viễn**.
+
+Muốn dừng lại, bấm nút quay lại ở đầu màn hình trước khi bấm **Xóa vĩnh viễn**. Việc xóa không thể hoàn tác. Khi xóa xong, ứng dụng dọn dữ liệu của tài khoản trên điện thoại và đăng xuất.
+
+Nếu ứng dụng báo chưa xóa được, tài khoản của bạn vẫn còn; hãy thử lại sau hoặc dùng cách bên dưới. Nếu bạn chưa thấy mục **Xóa tài khoản**, bản ứng dụng bạn đang dùng chưa bật tính năng này; hãy cập nhật ứng dụng hoặc dùng cách bên dưới.
 
 ## Nếu bạn có gói Premium
 

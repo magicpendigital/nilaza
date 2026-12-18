@@ -223,9 +223,7 @@ import { TwoSystems } from "./src/features/profile/TwoSystems";
 import { useSavedCharts } from "./src/features/profile/useSavedCharts";
 import { BirthDateFields } from "./src/features/astrology/BirthFields";
 import { DeleteAccountPanel } from "./src/features/profile/DeleteAccountPanel";
-
-// Flip after the Owner approves deploying account-delete and its SQL (Google Play account deletion).
-const accountDeleteLive = false;
+import { canOfferAccountDeletion } from "./src/features/profile/accountDeletion";
 import { applyDailyReminder, dailyReminderKey, defaultDailyReminder, normalizeDailyReminder, type DailyReminder } from "./src/features/profile/dailyReminder";
 import appConfig from "./app.json";
 import { normalizeOracleText, oracleIntent, oracleSafetyReply, oracleSafetySignal } from "../../packages/ai-contracts/oracle-safety.mjs";
@@ -9821,7 +9819,7 @@ function ProfileScreen({
           onSignOut={onSignOut}
           guideFit={guideFit}
           onAdmin={isAdmin ? onAdmin : undefined}
-          onDeleteAccount={accountDeleteLive ? () => setProfileSection("deleteAccount") : undefined}
+          onDeleteAccount={canOfferAccountDeletion(premiumUserId) ? () => setProfileSection("deleteAccount") : undefined}
           version={appConfig.expo.version}
         />
       ) : profileSection === "appearance" ? (
