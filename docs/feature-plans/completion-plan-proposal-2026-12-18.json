@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "taskId": "completion-plan-proposal-2026-12-18",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Docs only: đề xuất kế hoạch hoàn thiện Nilaza để Owner duyệt (hiện trạng, lỗi tồn đọng, quyết định cần Owner, lộ trình).",
+  "goal": "Ghi lại một bản đề xuất kế hoạch hoàn thiện, đối chiếu PLAN.md với mã nguồn ngày 18/12/2026. Không mã, không giao diện, không SQL, không deploy.",
+  "successCriteria": [
+    "Tệp đề xuất nêu hiện trạng, lỗi tồn đọng, sáu quyết định cần Owner và lộ trình theo chặng.",
+    "Mỗi khẳng định ghi rõ đã kiểm chứng hay chưa kiểm chứng.",
+    "preflight và governance đạt; PR giữ ở trạng thái nháp tới khi Owner duyệt."
+  ],
+  "writeScope": [
+    "docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "Toàn bộ mã app, Admin, web, Edge Function, migration SQL",
+    "PLAN.md (việc dọn PLAN.md là lô 0.1 của đề xuất, chờ Owner duyệt)",
+    "Mọi cài đặt Supabase, Vercel, EAS, Play, GitHub"
+  ],
+  "impact": {
+    "entryPoint": "Không có lối vào nào trong app: chỉ là tài liệu trong repo.",
+    "dataWrite": "Không ghi dữ liệu nào: chỉ thêm một tệp tài liệu.",
+    "backendContract": "Không đổi hợp đồng backend, không Edge Function, không SQL.",
+    "adminVisibility": "Không đổi trường hay màn nào của Admin.",
+    "privacySafety": "Không dữ liệu người dùng; không đọc .env hay giá trị khóa.",
+    "observability": "Không thêm sự kiện hay số đo nào.",
+    "rollback": "Revert PR là đủ; không có thay đổi cần hoàn tác ở máy chủ.",
+    "surfacesUntouched": "App, Admin, web, backend, SQL, cài đặt dịch vụ."
+  },
+  "canonicalContracts": [
+    "PLAN.md — bảng tiến độ sống (nguồn đối chiếu)",
+    "docs/HANDOFF_CURRENT_STATE.vi.md — quyết định và việc cấm tự làm"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "PLAN.md",
+      "reason": "Đối chiếu trạng thái ghi nhận với mã nguồn; PR này không sửa PLAN.md.",
+      "sha256": "709171923e31539cc527b5930776b7cd94f89335bd0fccfb5ef1cba523728ed2"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Bảng chọn model/effort dùng cho lộ trình; giao việc về main cần Owner duyệt một lần."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Chỉ tài liệu, không đổi quyền hay RLS.",
+    "sensitiveData": "Không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không đọc .env hay khóa.",
+    "externalInput": "Không nhận đầu vào ngoài; nội dung do agent đọc mã trong repo.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy; gộp vào main chỉ deploy lại Admin staging.",
+    "stopCondition": "Dừng nếu cần đọc giá trị bí mật hoặc gọi dịch vụ thật.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Cây làm việc sạch; chỉ có hai tệp trong writeScope.",
+    "paths": []
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md; không có thay đổi trong app.",
+  "residualRisk": "Chỉ là tài liệu; trạng thái máy chủ thật, máy thật và test Deno chưa kiểm chứng.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
