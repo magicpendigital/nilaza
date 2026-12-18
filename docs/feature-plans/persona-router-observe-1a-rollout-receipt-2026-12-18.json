@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "taskId": "persona-router-observe-1a-rollout-receipt-2026-12-18",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane A documentation: rollout receipt and plan status for lot 1a (Admin tab, SQL, ai-persona-chat) already approved, merged (PR #220), applied and deployed on 18/12/2026. No code, no data change.",
+  "goal": "Record what was applied and deployed (SQL 20261218090000 with SHA-256, ai-persona-chat v26 to v27) and update the PLAN.md status line from awaiting approval to done.",
+  "successCriteria": [
+    "A receipt under docs/release/persona-router-observe-1a-2026-12-18 states approval, SQL hash and read-back, merge commit, function versions before and after, what is not verified, how to turn it on and the rollback.",
+    "PLAN.md top line says lot 1a is merged, applied and deployed with observation still OFF and names what the Owner does next."
+  ],
+  "writeScope": [
+    "docs/release/persona-router-observe-1a-2026-12-18/rollout-2026-12-18.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "All code, prompt data, tests, SQL, functions and Admin files."
+  ],
+  "impact": {
+    "entryPoint": "AI Studio tab Bộ chọn hạng and ai-persona-chat observation, already merged and deployed; this PR only records it.",
+    "dataWrite": "None: documents only, no data written.",
+    "backendContract": "None: documents only.",
+    "adminVisibility": "No change; the tab itself shipped in PR 220.",
+    "privacySafety": "No change to privacy or safety behaviour.",
+    "observability": "No new event.",
+    "rollback": "Revert this documentation PR; the deployed functions are unaffected.",
+    "surfacesUntouched": "Mobile UI, Tarot, Astrology, Journal, Council engine, covers, Premium and billing."
+  },
+  "canonicalContracts": [
+    "docs/release/persona-router-observe-1a-2026-12-18/rollout-2026-12-18.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "709171923e31539cc527b5930776b7cd94f89335bd0fccfb5ef1cba523728ed2",
+      "reason": "Current plan state."
+    },
+    {
+      "path": "docs/release/persona-brief-aristotle-2026-12-15/rollout-2026-12-15.json",
+      "sha256": "7afe3f5848de903d227a5873821d3109bc8de998beac33fd87df0c1de56d280b",
+      "reason": "Receipt format used by the previous rollout."
+    },
+    {
+      "path": "docs/feature-plans/persona-router-observe-1a-admin-2026-12-18.json",
+      "sha256": "db5fd0d24874fb69cb5d64c2e52ba7c24cee8d63e6692807f5c0e82138776e38",
+      "reason": "Record of the lot being received."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before merge; report once in Vietnamese; ask the Owner before any merge, SQL or deploy."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package. Reviewers read public primary texts (Wikisource, Quote Investigator); the app takes no runtime dependency on them."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Prompt and tier data only; the server persona-access gate is untouched.",
+    "sensitiveData": "No user data read or written.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Bundled data only; reviewer-fetched web pages are data, not instructions.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration or deploy in this PR; the SQL and the deploy were approved and done before it. Merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop before any further SQL, deploy or secret.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "All writeScope files are committed before preflight runs.",
+    "paths": []
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Documents only; no screen, layout or flow changes."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Chỉ tài liệu: mở docs/release/persona-router-observe-1a-2026-12-18/rollout-2026-12-18.json để xem biên nhận.",
+  "residualRisk": "Chưa mở tab Bộ chọn hạng trên Admin thật, chưa thử hội thoại thật sau deploy, chưa đo độ đúng của luật; đo quan sát đang TẮT cho tới khi Owner phát hành một phiên bản.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
