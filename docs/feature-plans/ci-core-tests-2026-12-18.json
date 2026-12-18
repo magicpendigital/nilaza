@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ci-core-tests-2026-12-18",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "CI và kiểm thử: đưa test Deno, test SQL PGlite và test Node lõi vào CI; sửa hai test SQL hỏng; thêm script mobile:test; điều tra validate:brand, validate:launch, growth.",
+  "goal": "Làm cho CI thật sự chạy test lõi (billing, xóa tài khoản, RevenueCat, mọi hàm AI, SQL) để không thể vỡ mà CI vẫn xanh. Không đổi hành vi app, backend hay dữ liệu.",
+  "successCriteria": [
+    "Workflow mới core-tests.yml chạy Deno test của supabase/functions, supabase/tests, scripts/report-bench và npm run ai-operations:test cùng test Node chưa có trong CI.",
+    "scripts/ai-feedback-sql.test.mjs và scripts/model-route-publish-sql.test.mjs nạp PGlite từ devDependency được ghim và thật sự chạy, không bị bỏ qua.",
+    "Có script mobile:test; bước CI mobile hiện có giữ nguyên hành vi; ghi chú mobile:check chỉ chạy tsc.",
+    "validate:brand qua sau khi sửa hash lạc hậu của geometry.json có lý do ghi rõ; validate:launch và growth chỉ được báo cáo, không bị sửa bừa."
+  ],
+  "writeScope": [
+    ".github/workflows/core-tests.yml",
+    "package.json",
+    "package-lock.json",
+    "scripts/ai-feedback-sql.test.mjs",
+    "scripts/model-route-publish-sql.test.mjs",
+    "packages/content/data/brand-identity.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Toàn bộ mã app, Admin, web, Edge Function và migration SQL",
+    "Bằng chứng và hạn trong packages/growth-nilaza (chỉ liệt kê quá hạn, không gia hạn)",
+    "scripts/validate-launch.mjs và thư mục design/ cục bộ",
+    ".gitattributes, workflow mobile-quality.yml, admin-quality.yml, feature-governance.yml",
+    "Mọi cài đặt Supabase, Vercel, GitHub, EAS, Play"
+  ],
+  "impact": {
+    "entryPoint": "Không có lối vào nào trong app; chỉ thêm workflow CI và script npm cho người phát triển.",
+    "dataWrite": "Không ghi dữ liệu thật: test SQL chạy trên PGlite trong bộ nhớ, không chạm Supabase.",
+    "backendContract": "Không đổi hợp đồng backend, không deploy Edge Function, không chạy SQL lên máy chủ.",
+    "adminVisibility": "Không đổi trường hay màn nào của Admin.",
+    "privacySafety": "Không dữ liệu người dùng; test dùng dữ liệu giả; không đọc .env hay giá trị khóa.",
+    "observability": "CI báo đỏ khi test lõi vỡ; không thêm sự kiện hay số đo trong app.",
+    "rollback": "Revert PR là đủ: xóa workflow, trả hai test SQL và package.json về trạng thái cũ.",
+    "surfacesUntouched": "App, Admin, web, backend, SQL, cài đặt dịch vụ."
+  },
+  "canonicalContracts": [
+    "PLAN.md — bảng tiến độ sống",
+    "docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md — chặng 0 lô 0.2 do Owner duyệt"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Đọc luật làm việc và vùng cấm trước khi sửa CI và test.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Đọc bảng định tuyến việc để chọn đúng vùng ghi và kiểm tra.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Đọc giao thức QC để xác định lệnh nghiệm thu cho lô CI.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": ".github/workflows/mobile-quality.yml",
+      "reason": "Xác nhận jest mobile đã chạy ở CI này và giữ nguyên bước đó.",
+      "sha256": "aae153adbbe571a18b857945979a665bbf947ed87475f065589c4a252d172cd9"
+    },
+    {
+      "path": ".github/workflows/admin-quality.yml",
+      "reason": "Xác nhận workflow Admin không chạy Deno hay test SQL PGlite.",
+      "sha256": "7c144caf35607288022f3fcdecca10ce0fc41336f5e9f778f92a039de2d32e0d"
+    },
+    {
+      "path": "scripts/ai-feedback-sql.test.mjs",
+      "reason": "Test SQL import cứng thư mục output/ không có trong git, cần đổi cách nạp PGlite.",
+      "sha256": "5ab6bde02b96dcf4dc714e40042352382f1bb049066ed561fc3464ac6397466d"
+    },
+    {
+      "path": "scripts/model-route-publish-sql.test.mjs",
+      "reason": "Test SQL import cứng thư mục output/ không có trong git, cần đổi cách nạp PGlite.",
+      "sha256": "7ca11fcb56323b81fad945eda9e875cb4b37a2df565f5ec665ad317fcdc24345"
+    },
+    {
+      "path": "scripts/app-release-policy-sql.test.mjs",
+      "reason": "Mẫu dùng biến NILAZA_PGLITE_MODULE để bắt chước cách nạp PGlite.",
+      "sha256": "2266b6af5bec768943c2a2136fe459f645d84fed904942b6b700e08a9c0cb5e4"
+    },
+    {
+      "path": "scripts/validate-brand.mjs",
+      "reason": "Đọc cách kiểm brand để điều tra hash geometry.json lệch.",
+      "sha256": "cf28787b3d489d74612c84576517d22e8dbccadea800676071dacce344b1114d"
+    },
+    {
+      "path": "scripts/generate-brand-assets.mjs",
+      "reason": "Đọc cách so sánh sha256 của các tệp nguồn brand với manifest.",
+      "sha256": "5cedabe1c7f511de6bbd2ff05e7813bb0364cdf6cddef6bafe196268d390726e"
+    },
+    {
+      "path": "scripts/validate-launch.mjs",
+      "reason": "Đọc để xác nhận design/launch là thư mục cục bộ, không nằm trong git.",
+      "sha256": "85342d477268def1c28ae1059988ae8c059bd37d6c9840ed6158cebb2f51c7e9"
+    },
+    {
+      "path": "scripts/validate-growth-pilot.mjs",
+      "reason": "Đọc cách tính hạn bằng chứng growth để liệt kê mục quá hạn, không gia hạn.",
+      "sha256": "83ab138ec5257f0a9774146cfb138e1c20bc717e16ded3295c032ef210f03726"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ preflight và kiểm tra nghiệm thu theo giao thức; giao việc về main cần Owner duyệt một lần."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Chỉ thêm @electric-sql/pglite 0.5.8 là đúng phiên bản và integrity mà hai test đã kiểm; npm view xác nhận integrity trùng. Deno giữ nguyên bản ghim qua package-lock."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi quyền hay RLS; test SQL chỉ phát lại migration có sẵn trên PGlite cục bộ.",
+    "sensitiveData": "Không đọc dữ liệu người dùng; fixture là dữ liệu tổng hợp.",
+    "secretsLogging": "Workflow không dùng bí mật nào, quyền contents read, persist-credentials false; không đọc .env.",
+    "externalInput": "Deno test tải std từ deno.land lúc chạy trên runner GitHub; không nhận đầu vào người dùng.",
+    "dependencies": "Thêm một devDependency @electric-sql/pglite ghim 0.5.8 với integrity trong package-lock; không thêm GitHub Action ngoài actions/checkout và setup-node đã dùng.",
+    "migrationRelease": "Không migration, không deploy; gộp vào main chỉ deploy lại Admin staging.",
+    "stopCondition": "Dừng nếu cần giá trị bí mật, gọi dịch vụ thật hoặc đổi cài đặt GitHub.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Các thay đổi cục bộ nằm trọn trong writeScope: workflow mới, hai test SQL, devDependency pglite, hash manifest brand và đoạn PLAN.md.",
+    "paths": [
+      ".github/workflows/core-tests.yml",
+      "package-lock.json",
+      "package.json",
+      "packages/content/data/brand-identity.json",
+      "scripts/ai-feedback-sql.test.mjs",
+      "scripts/model-route-publish-sql.test.mjs",
+      "PLAN.md"
+    ]
+  },
+  "validationCommands": [
+    "node --test scripts/ai-feedback-sql.test.mjs scripts/model-route-publish-sql.test.mjs",
+    "npm run ai-operations:test",
+    "npm run core-extra:test",
+    "npm run admin:test",
+    "npm run mobile:test",
+    "npm run report-bench:test",
+    "npm run validate:brand",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở tab Actions sau khi PR được đẩy và xem workflow Core tests chạy hai job; không có thay đổi nào trong app.",
+  "residualRisk": "Test Deno phụ thuộc deno.land và esm.sh nên chưa chạy được đầy đủ ở sandbox; lần chạy đầu trên GitHub có thể lộ test Deno đang hỏng sẵn và cần sửa trong PR.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
