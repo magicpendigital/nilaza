@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "taskId": "notification-device-id-2026-12-18",
+  "ownerAgent": "claude_sonnet_5_5_lot_1_4",
+  "lane": "Mobile notifications: mã định danh thiết bị đẩy theo từng lần cài đặt, kèm test còn thiếu cho notifications.ts và safety.",
+  "goal": "Thay chuỗi cố định nilaza-<nền tảng> bằng mã sinh một lần cho mỗi lần cài đặt và lưu bền, để một điện thoại thu hồi đăng ký đẩy không làm mất đăng ký của điện thoại khác cùng tài khoản; thêm test Jest cho notifications.ts và thẻ hỗ trợ khủng hoảng.",
+  "successCriteria": [
+    "Hai lần cài đặt giả lập cho hai mã khác nhau, cùng một lần cài đặt cho cùng một mã qua các lần gọi.",
+    "Lưu trữ lỗi không làm hỏng đăng ký: vẫn có mã ổn định trong phiên.",
+    "Không xin quyền sớm hơn, không gửi thêm dữ liệu cá nhân, không đổi chữ giao diện, không đổi máy chủ.",
+    "npm run mobile:check, jest của apps/mobile, validate:governance và feature:preflight đạt; số test không giảm."
+  ],
+  "writeScope": [
+    "apps/mobile/src/notifications.ts",
+    "apps/mobile/src/__tests__/notifications.test.ts",
+    "apps/mobile/src/features/safety/__tests__/CrisisSupportCard.test.tsx"
+  ],
+  "untouchedSurfaces": [
+    "Edge Function notification-register-device và mọi hàm notification-*",
+    "Migration SQL và bảng device_push_tokens",
+    "apps/mobile/App.tsx và mọi màn hình, chữ giao diện, bố cục",
+    "Admin, web, cài đặt Supabase, Vercel, EAS, Play"
+  ],
+  "impact": {
+    "entryPoint": "Không đổi lối vào: người dùng vẫn bật thông báo ở chỗ cũ; mã thiết bị chỉ được tạo khi dựng hồ sơ đăng ký đẩy, sau lúc xin quyền như hiện nay.",
+    "dataWrite": "Một khóa AsyncStorage cục bộ mới chứa mã ngẫu nhiên; gửi lên máy chủ cùng trường deviceId đã có, chỉ đổi giá trị. Không thêm trường nào.",
+    "backendContract": "Hợp đồng không đổi: deviceId là text tự do, bảng khóa duy nhất theo expo_push_token; hàng cũ mang mã cũ được ghi đè mã mới ở lần đăng ký có token kế tiếp.",
+    "adminVisibility": "Admin nếu hiển thị device_id sẽ thấy mã dạng nilaza-android-<uuid> thay cho chuỗi cố định; không thêm màn hay trường.",
+    "privacySafety": "Mã ngẫu nhiên theo lần cài đặt, không gắn tên, email hay thông tin phần cứng; tách khỏi mã khách Tarot để không nối hai mục đích.",
+    "observability": "Không thêm sự kiện; mã riêng từng máy giúp đọc bảng đăng ký đẩy rõ hơn khi điều tra.",
+    "rollback": "Revert commit là đủ: app quay lại mã cố định; khóa AsyncStorage mới vô hại nếu để lại."
+  },
+  "canonicalContracts": [
+    "supabase/functions/notification-register-device/index.ts: upsert theo expo_push_token, thu hồi theo user_id và device_id",
+    "supabase/migrations/202606120001_mvp_schema.sql: unique(expo_push_token) trên device_push_tokens",
+    "apps/mobile/src/types.ts: DevicePushRegistration.deviceId"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Đọc quy tắc agent và cổng impact cho thay đổi thông báo.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Dòng thông báo nêu các tệp và lệnh kiểm cần dùng.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Quy trình lập hồ sơ trước khi sửa mã và nghiệm thu.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "supabase/functions/notification-register-device/index.ts",
+      "reason": "Xác định device_id chỉ dùng cho nhánh thu hồi, còn upsert theo expo_push_token.",
+      "sha256": "be077a5244c28883343f5450eebde58dba8b248d9850c2b16b46b87e53e05c7e"
+    },
+    {
+      "path": "supabase/migrations/20260710000000_notifications_contract.sql",
+      "reason": "Cột device_id là text không ràng buộc độ dài hay ký tự.",
+      "sha256": "51d4cf28e07a1dea9df96169034acd368fba4bd9a2c81cb505c670e99c9c1cb7"
+    },
+    {
+      "path": "apps/mobile/src/features/tarot/guestDraw.ts",
+      "reason": "Mẫu sinh UUID cài đặt và lưu bền bằng loadJson/saveJson để dùng lại cùng cơ chế.",
+      "sha256": "a6e2ad6efb98cac041a501914f9e4ea0535ffa2bf96d4a652fda8c3e8cff9b27"
+    },
+    {
+      "path": "apps/mobile/src/storage.ts",
+      "reason": "loadJson/saveJson nuốt lỗi AsyncStorage, quyết định đường lùi khi lưu thất bại.",
+      "sha256": "4883834b3210293ce75a17e01b2541aa8630b80a7235690064d127cde6cc57f2"
+    },
+    {
+      "path": "apps/mobile/src/features/safety/CrisisSupportCard.tsx",
+      "reason": "Đọc hành vi số 115 và chữ thẻ hỗ trợ để viết test không đổi mã.",
+      "sha256": "7ab5d7cc7a2869dc46c83ec689deb1cf904311d5bb0fd2a9f340590881a4883b"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ lập và preflight chạy trước khi sửa mã; nghiệm thu bằng tsc và Jest."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói; dùng AsyncStorage và Expo Notifications đã có, hành vi đã mock trong test."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi quyền hay RLS; máy chủ vẫn thu hồi theo user_id của người gọi cộng device_id.",
+    "sensitiveData": "Mã ngẫu nhiên không chứa dữ liệu cá nhân; không gửi thêm trường nào.",
+    "secretsLogging": "Không đọc .env hay khóa; không ghi log mã thiết bị.",
+    "externalInput": "Mã đọc lại từ AsyncStorage được kiểm định dạng; giá trị lạ bị bỏ và sinh mới.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy; hàng cũ tự cập nhật mã ở lần đăng ký có token kế tiếp.",
+    "stopCondition": "Dừng nếu cần đổi Edge Function hoặc SQL: ghi đề xuất cho Owner thay vì tự làm.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Cây làm việc sạch lúc lập hồ sơ; ba tệp trong writeScope sẽ được thêm hoặc sửa sau preflight.",
+    "paths": []
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Không đổi giao diện: chỉ thay logic mã thiết bị trong notifications.ts và thêm tệp test; test render thẻ hỗ trợ khủng hoảng giữ nguyên bố cục, chữ và luồng."
+  },
+  "validationCommands": [
+    "npm run mobile:check",
+    "npm --workspace apps/mobile test",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Chạy Jest của apps/mobile; trên hai điện thoại thật, bật thông báo rồi xem bảng device_push_tokens có hai device_id khác nhau (chưa thử).",
+  "residualRisk": "Chưa thử máy thật hay máy chủ thật. Hàng cũ mang mã cố định chỉ được đổi mã khi máy đó đăng ký lại với token; nếu người dùng tắt quyền trước đó, hàng cũ còn nguyên cho tới khi Expo báo token không hợp lệ.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
