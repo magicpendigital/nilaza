@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "ownerAgent": "orchestrator_claude_session",
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No new package."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Display only; no table, no function.",
+    "sensitiveData": "No user data read or written; sample strings only.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Bundled pictures and fixed sample strings only.",
+    "dependencies": "No package added; the edge fade is plain views, not a gradient package.",
+    "migrationRelease": "No migration, no deploy; merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop if a component would need feature data, storage, a new package, or a kind no approved board draws.",
+    "unresolvedHighRisks": []
+  },
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "taskId": "flex-card-ui-2026-12-18",
+  "lane": "Lane B mobile app shared UI layer (a2ui): step 2 of the Owner-approved flexible card lot (plan A approved 14/12/2026; boards flex0-* approved 17/12/2026). Components plus a dev-only preview; no screen of the real app uses them yet.",
+  "goal": "Build FlexCard (kinds vertical, horizontal, compact, invite as drawn on boards flex0-Zodiac, flex0-Invite, flex0-Rail) and FlexRail (shared row height, snap, 36 dp edge fade while more cards remain) in apps/mobile/src/a2ui, with numbers only from cardSpec.ts, and a dev-only preview at /__preview/flex-card to check them at font 100 and 150 percent in the dark and light theme. Nothing in the real app imports them.",
+  "successCriteria": [
+    "cardSpec.ts gains only numbers drawn on the approved boards (horizontal frame 138x207 and the large-font frame 96x144 from font scale 1.3, compact pair width 174, compact icon 32, edge fade 36); no other file holds a card size.",
+    "FlexCard renders vertical, horizontal, compact and invite from generic props (no feature types); the card is one 48 dp-minimum button with a spoken label; invite has two buttons (primary and a quiet later button); no birth-date logic and no storage inside the component.",
+    "At font scale 1.3 and above the horizontal card uses the 96x144 frame and the invite card drops its explanatory sentence, as the boards show; pictures are shown whole (contain) in fixed number frames, never aspectRatio on a percent width.",
+    "FlexRail gives all cards one shared height (at least 208 at font 100), pairs consecutive compact cards in one column of 174, snaps to card starts and shows the 36 dp fade only while more cards remain to the right.",
+    "Component tests, tsc, the whole mobile test run, validate:data, validate:governance, design contract checks and preflight pass. The dev preview opens on the web build at /__preview/flex-card. Nothing visible changes in the real app.",
+    "Data and expanded kinds are NOT built: no approved board draws them for code (lo0-Flex-Variants is direction only)."
+  ],
+  "untouchedSurfaces": [
+    "Every real screen (Home, Chat, Explore, Tarot, Council), App.tsx, theme tokens, copy of the app, data, Edge Functions, SQL, Admin, pictures. Only new a2ui files, a dev preview file under features/home, one dev route in index.js, README, contract rows, PLAN.md."
+  ],
+  "writeScope": [
+    "apps/mobile/src/a2ui/cardSpec.ts",
+    "apps/mobile/src/a2ui/FlexCard.tsx",
+    "apps/mobile/src/a2ui/FlexRail.tsx",
+    "apps/mobile/src/a2ui/index.tsx",
+    "apps/mobile/src/a2ui/README.md",
+    "apps/mobile/src/a2ui/__tests__/FlexCard.test.tsx",
+    "apps/mobile/src/a2ui/__tests__/FlexRail.test.tsx",
+    "apps/mobile/src/features/home/FlexCardPreview.tsx",
+    "apps/mobile/index.js",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "PLAN.md"
+  ],
+  "impact": {
+    "entryPoint": "None for users: the only entry is the dev route /__preview/flex-card, guarded by __DEV__ in index.js like the other previews; no tab, link or notification reaches it.",
+    "dataWrite": "None: no storage, table or setting is read or written; the preview uses fixed sample strings and bundled pictures.",
+    "backendContract": "None: no Edge Function, SQL or API call changes.",
+    "adminVisibility": "None: no Admin field is involved; Admin image size fields stay a later step of the proposal.",
+    "privacySafety": "No user data; the invite card carries only the words it is given and never reads or sends a birth date. The privacy wording on board flex0-Invite is a target text and is NOT put in any component.",
+    "observability": "No new event.",
+    "rollback": "Revert the PR; nothing outside the dev route imports the components.",
+    "surfacesUntouched": "All real screens and every file outside the write scope."
+  },
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight written before the first edit of this step (worktree clean at that moment)."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Boards flex0-Zodiac, flex0-Invite, flex0-Rail owner-approved 17/12/2026 in the registry (entry flex-s0-2026-12-17); data and expanded kinds left out because their board is direction only."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Panel ran on these boards (docs/customer-reviews/flex-card-step0-2026-12-17.md); rerun on the build is a handoff step and stays not verified until a phone test."
+    }
+  ],
+  "validationCommands": [
+    "npm --prefix apps/mobile test -- --silent",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm run validate:data",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Chạy bản web (npm --prefix apps/mobile run web) và mở /__preview/flex-card: xem thẻ Ngang, thẻ mời, cặp Gọn, hàng thẻ; đổi chữ 100% và 150%, tối và sáng. Trong app thật chưa có gì đổi.",
+  "residualRisk": "Layout is checked by tests and the web preview only; nothing is measured on a phone. Snap offsets and the fade edge are built from the board numbers and may need tuning on a device. The zodiac sentence in the real app is longer than the board sentence and is a later lot.",
+  "note": "Step 2 of the flexible card roadmap. Record written before edits.",
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Scoped paths and validation."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Plan and preflight protocol."
+    },
+    {
+      "path": "apps/mobile/src/a2ui/README.md",
+      "sha256": "7a6cc12414ff582c36f2f552fed8b38371707d317e9b62ab9cd61a07db779044",
+      "reason": "Layer contract of a2ui."
+    },
+    {
+      "path": "apps/mobile/src/a2ui/cardSpec.ts",
+      "sha256": "1b5e0e3366404b8d3061f65185693aece125805a18426b7e8aadd19871576a0c",
+      "reason": "Single source of card numbers."
+    },
+    {
+      "path": "apps/mobile/src/a2ui/cardLayout.ts",
+      "sha256": "1290f21779f87b58c6ccab21de83defbe97a1d7cacfecf3665a9131ff023ee26",
+      "reason": "Pure chooser from step 1."
+    },
+    {
+      "path": "apps/mobile/src/features/home/HomeExperience.tsx",
+      "sha256": "31491644fb90250d023f5daa719cc10b438b992f65841f9194344a2f5618dfda",
+      "reason": "Current rail card styles and fonts used as reference."
+    },
+    {
+      "path": "apps/mobile/src/theme.ts",
+      "sha256": "ff0ab5126725ea211aeb2885948982b8776fe1816c2a921500582f94e639f2ef",
+      "reason": "Palette, radius, typography tokens."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "daf47e972f87c529a35d75aabb6939f39959ec856de176f91007b0f2b5daa699",
+      "reason": "Owner-approval record of the boards."
+    },
+    {
+      "path": "docs/proposals/FLEX_CARD_STEP0_COPY_2026-12-17.vi.md",
+      "sha256": "0ad7cf1ef6b601fd5364ac21547382dec0129ef89ceba05f597072f46887dbc6",
+      "reason": "Copy and decisions of step 0."
+    }
+  ],
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-flex-s0-2026-12-17",
+    "screens": [
+      "flex0-Zodiac",
+      "flex0-Invite",
+      "flex0-Rail"
+    ],
+    "contractScreens": [
+      "flex0-Zodiac",
+      "flex0-Invite",
+      "flex0-Rail"
+    ],
+    "ownerApprovalReference": "Owner 17/12/2026 in chat: «Duyệt và gộp» on canvas 1797517103-68a9; registry entry flex-s0-2026-12-17 is owner-approved (approvedOn 2026-12-17). Limit: the privacy wording is a target text, not coded here. Owner 18/12/2026: «Mở bước 2»."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/flex-card-step0-2026-12-17.md",
+    "purchasePsychology": "No money flow. The invite card shows a sample question before asking for a birth date and has a visible 48 dp later button; no countdown, no dark pattern.",
+    "shareMotivation": "No share button on the card (Owner 17/12); the card never carries the birth date."
+  },
+  "workingTreeReview": {
+    "note": "Bản ghi này được ghi trước khi viết mã (preflight --record đã qua lúc đó); các tệp dưới đây là phần thành phần FlexCard/FlexRail, trang xem thử nội bộ, kiểm thử, README, hợp đồng màn và PLAN.md được viết sau, theo đúng phạm vi đã khai trong writeScope.",
+    "paths": [
+      "PLAN.md",
+      "apps/mobile/index.js",
+      "apps/mobile/src/a2ui/FlexCard.tsx",
+      "apps/mobile/src/a2ui/FlexRail.tsx",
+      "apps/mobile/src/a2ui/README.md",
+      "apps/mobile/src/a2ui/__tests__/FlexCard.test.tsx",
+      "apps/mobile/src/a2ui/__tests__/FlexRail.test.tsx",
+      "apps/mobile/src/a2ui/cardSpec.ts",
+      "apps/mobile/src/a2ui/index.tsx",
+      "apps/mobile/src/features/home/FlexCardPreview.tsx",
+      "docs/design/SCREEN_CONTRACTS.json"
+    ]
+  }
+}

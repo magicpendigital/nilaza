@@ -69,6 +69,13 @@ Only Primitive and Pattern components belong in A2UI. Feature adapters belong un
 - `FeatureWide`
 - `FeatureTile`
 
+### Flexible Cards (step 2 of the plan, dev preview only)
+
+- `FlexCard`: four kinds drawn on the approved boards flex0-Zodiac, flex0-Invite and flex0-Rail: `vertical` (144 wide), `horizontal` (280 wide, picture shown whole in a 2:3 frame), `compact` (174 wide, two stack in one rail column) and `invite` (280 wide, two 48 dp buttons). It holds no birth-date, privacy or account logic: it shows only the words a feature adapter gives it. Numbers live in `cardSpec.ts`; the choice of kind lives in `cardLayout.ts`. The `data` and `expanded` kinds are not built (their boards are direction only, not approved for code).
+- `FlexRail`: horizontal rail for `FlexCard` items: one shared height of at least 208 dp, snaps to column starts, 36 dp fade at the right edge while more cards remain. `railColumns` and `railSnapOffsets` are pure and tested.
+- `FlexLargeTextOverride`: context only for the dev preview, to force the large-text layout (large text starts at font scale 1.3, a proposal still to confirm on a phone).
+- Not yet used by any real screen: Home adoption is step 3 and needs its own record and Owner approval.
+
 ### Status And Utility UI
 
 - `MiniStat`

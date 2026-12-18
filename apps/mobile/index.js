@@ -41,6 +41,10 @@ function NilazaRoot() {
     const PersonaRosterPreview = require("./src/features/persona/PersonaRosterPreview").default;
     return <SafeAreaProvider initialMetrics={initialWindowMetrics}><PersonaRosterPreview /></SafeAreaProvider>;
   }
+  if (__DEV__ && previewPath === "/__preview/flex-card") {
+    const FlexCardPreview = require("./src/features/home/FlexCardPreview").default;
+    return <SafeAreaProvider initialMetrics={initialWindowMetrics}><FlexCardPreview /></SafeAreaProvider>;
+  }
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <App />
