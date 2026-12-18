@@ -5,6 +5,7 @@ import { layout, radius, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { GuideFitSettingRow } from "../guideFit/GuideFitSettingRow";
+import { whoReadsCopy, whoReadsLanguage } from "../privacy/whoReadsCopy";
 import { dailyReminderTimes, reminderTimeLabel, type DailyReminder } from "./dailyReminder";
 
 // Tôi tab (Profile design, Owner decisions 2026-10-31). Rows open the existing detail sections.
@@ -32,6 +33,8 @@ export type ProfileHomeProps = {
   onBirth: () => void;
   onNotifications: () => void;
   onPrivacy: () => void;
+  /** C4 «Ai đọc được chuyện bạn kể». The row is hidden when this is missing. */
+  onWhoReads?: () => void;
   onUsage: () => void;
   /** "Gói của bạn" row: always shown (C3, Owner design 14/12/2026); this is its detail line, e.g. the plan status. */
   plan?: string;
@@ -161,6 +164,9 @@ export function ProfileHome(props: ProfileHomeProps) {
       </Section>
 
       <Section title={vi ? "Riêng tư & dữ liệu" : "Privacy & data"}>
+        {props.onWhoReads ? (
+          <Row icon="eye-outline" testID="profile-who-reads-row" title={whoReadsCopy[whoReadsLanguage(language)]["c4.title"]} onPress={props.onWhoReads} />
+        ) : null}
         <Row icon="shield-checkmark-outline" title={vi ? "Xuất hoặc xóa dữ liệu trên máy" : "Export or delete data on this device"} onPress={props.onPrivacy} />
       </Section>
 

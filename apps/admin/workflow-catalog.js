@@ -445,7 +445,7 @@
   },
   {
     "path": "apps/mobile/App.tsx",
-    "sha256": "f53e8cc31e225dcf45c833697179c3092b6c9ea5cc13dc5c8f337444a4b3b82c"
+    "sha256": "bdaac125e2df7fb7ccd84274412278ac82c9bcf31893c585ec77b7a9aae2632b"
   },
   {
     "path": "docs/FEATURE_PRD.md",
