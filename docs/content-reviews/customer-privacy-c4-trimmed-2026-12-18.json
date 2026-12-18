@@ -82,13 +82,13 @@
  ],
  "notVerified": [
   "Người rà đều là AI; không có chuyên gia con người (luật, ngôn ngữ).",
-  "Danh sách nhà cung cấp theo lời Owner 18/12/2026; cấu hình đang chạy trong cơ sở dữ liệu chưa được đọc; OpenAI chưa thêm.",
+  "Danh sách nhà cung cấp theo lời Owner 18/12/2026 (DeepSeek, Xiaomi, Anthropic, Google (Gemini)) và Owner thêm OpenAI cùng ngày; cấu hình đang chạy trong cơ sở dữ liệu chưa được đọc.",
   "Các đường gửi dữ liệu chưa nêu trên trang: ai-daily-zodiac-pulse (máy chủ Nilaza, không gọi mô hình), bước quyết định gợi ý cách đọc Tarot qua endpoint OpenRouter không có cờ không lưu, vết AI/sự kiện dùng/phản hồi AI.",
   "Còn «chưa xác nhận» và ghi trên trang: đội Nilaza mở nội dung, nhà cung cấp AI giữ gì, bản sao lưu.",
   "Email hỗ trợ cho bản dựng chưa đặt; khi chưa đặt, trang chỉ nói chưa có nút xóa trên máy chủ."
  ],
  "ownerDecision": {
-  "status": "pending-owner-approval-of-revised-strings",
-  "note": "Owner đồng ý bản rút gọn 18/12/2026. Bảy câu chữ đã đổi (sáu sửa sau đối chiếu mã và một câu dự phòng mới) cần Owner duyệt trước khi gộp; ghi nhận ở PR."
+  "status": "owner-approved-revised-strings",
+  "note": "Owner đồng ý bản rút gọn 18/12/2026. Owner duyệt bảy câu chữ đã đổi (sáu sửa sau đối chiếu mã và một câu dự phòng mới) ngày 18/12/2026 và duyệt commit, gộp, đẩy lô này; Owner thêm OpenAI vào danh sách nhà cung cấp."
  }
 }
