@@ -17,6 +17,7 @@
     "scripts/ai-feedback-sql.test.mjs",
     "scripts/model-route-publish-sql.test.mjs",
     "packages/content/data/brand-identity.json",
+    "supabase/tests/oracle_auth_test.ts",
     "PLAN.md"
   ],
   "untouchedSurfaces": [
