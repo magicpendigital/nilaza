@@ -1,0 +1,94 @@
+{
+ "schemaVersion": 1,
+ "batchId": "customer-privacy-c4-trimmed-2026-12-18",
+ "feature": "Trang «Ai đọc được chuyện bạn kể» (C4) bản rút gọn cho người có tài khoản",
+ "dataFiles": [
+  "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json"
+ ],
+ "reviewedAt": "2026-12-18",
+ "editor": "editor-in-chief agent (Claude Code, phiên này)",
+ "drafter": "Chữ lấy từ khung Pri-V1-34 đã duyệt 17/12; ba câu về lưu trữ bị bỏ; một câu dự phòng và bảy câu sửa do người điều phối viết sau khi một sub-agent đối chiếu mã; người rà là các sub-agent độc lập khác người soạn",
+ "panel": [
+  "language-translation",
+  "safety-ethics",
+  "sources-rights",
+  "code-fact-check"
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "scope": "Cả trang rút gọn (65 chuỗi)",
+   "verdict": "PASS",
+   "note": "Không còn tham chiếu nào tới lưu trữ; chỉ nhắc: bỏ {noticeDays} khỏi placeholders, cập nhật mô tả {providerList}, và câu dự phòng cần có kênh liên hệ thật (đã xử lý ở vòng 3)."
+  },
+  {
+   "round": 2,
+   "scope": "Đối chiếu từng khẳng định với mã trên main",
+   "verdict": "REVISE",
+   "note": "Bảy chỗ sai hoặc thiếu: Hội đồng không gửi tên gọi; «chưa có nút xóa dữ liệu trên máy chủ» quá rộng; đường dẫn tắt gợi ý ở Tôi › Cá nhân hóa; Tarot và Chiêm tinh AI gửi thêm gì; phạm vi cờ không lưu của OpenRouter; nguồn của hỏi tiếp; danh sách nhà cung cấp.",
+   "fixedKeys": [
+    "c4.sent.item.handoff",
+    "c4.sent.other",
+    "c4.suggest.body",
+    "c4.retain.body",
+    "c4.council.body",
+    "c4.delete.server.body",
+    "c4.delete.server.noEmail"
+   ]
+  },
+  {
+   "round": 3,
+   "scope": "Bảy câu đã sửa",
+   "verdict": "REVISE-then-adopted",
+   "note": "Ba câu sửa theo lời reviewer: bỏ «thêm» ở c4.sent.other và tách hai đoạn; thêm «Chiêm tinh bằng AI» vào danh sách chưa xóa được; câu dự phòng chỉ giữ câu đầu, không gắn kênh liên hệ chưa có. Câu «Hai bài đọc này không gửi ngày, giờ hay nơi sinh bạn đã nhập trong hồ sơ» do người điều phối viết thay câu của reviewer, chưa qua vòng rà riêng."
+  }
+ ],
+ "changedStrings": [
+  {
+   "k": "c4.sent.item.handoff",
+   "previousVi": "nếu bạn bấm hỏi tiếp từ một bài Tarot hoặc Chiêm tinh: câu hỏi lúc đó, các lá bài hoặc vị trí chính và phần tóm tắt bài đọc.",
+   "previousEn": "if you tap to ask more from a Tarot or Astrology reading: the question you asked then, the cards or main placements, and the reading summary."
+  },
+  {
+   "k": "c4.sent.other",
+   "previousVi": "Thông điệp hôm nay dùng thêm nhãn tâm trạng của mục Nhật ký mới nhất trong 24 giờ, chỉ nhãn, không có tiêu đề hay chữ bạn viết. Bài đọc Tarot bằng AI gửi câu hỏi của bạn và các lá bài rút được. Bài đọc Chiêm tinh và Bản đồ số bằng AI gửi các vị trí hoặc con số đã tính sẵn, không gửi ngày, giờ hay nơi sinh nguyên văn.",
+   "previousEn": "Today’s insight also uses the mood label of your newest Journal entry from the last 24 hours: the label only, never the title or what you wrote. A Tarot reading with AI sends your question and the cards you drew. AI Astrology and Numerology readings send positions or numbers already calculated, not your birth date, time or place as written."
+  },
+  {
+   "k": "c4.suggest.body",
+   "previousVi": "Nếu «Gợi ý người dẫn và hội đồng» đang bật (mặc định là bật), Nilaza dùng AI đọc vài tin nhắn gần nhất của bạn để chọn gợi ý. Bạn tắt được ở Tôi → Gợi ý người dẫn và hội đồng.",
+   "previousEn": "If “Guide and Council suggestions” is on (it is on by default), Nilaza uses AI to read your last few messages to choose suggestions. You can turn it off in Me → Guide and Council suggestions."
+  },
+  {
+   "k": "c4.retain.body",
+   "previousVi": "Khi gửi qua OpenRouter, Nilaza yêu cầu chỉ chọn nơi chạy mô hình có chính sách không lưu và không thu thập dữ liệu. Thực tế mỗi nhà cung cấp giữ gì và trong bao lâu còn do điều khoản của họ, và Nilaza chưa xác nhận được điều này.",
+   "previousEn": "When sending through OpenRouter, Nilaza asks to use only providers whose policy is not to store or collect data. What each provider actually keeps, and for how long, depends on its own terms, and Nilaza has not confirmed this yet."
+  },
+  {
+   "k": "c4.council.body",
+   "previousVi": "Có. Câu hỏi của bạn và các lượt gần nhất của cuộc Hội đồng được gửi cho AI để các Người dẫn trong Hội đồng cùng trả lời, kèm tên gọi, mục tiêu và giọng trò chuyện của bạn. Cách xử lý như phần trên.",
+   "previousEn": "Yes. Your question and the latest turns of the Council session are sent to the AI so the Guides in the Council can answer together, along with your name, goals and conversation tone. It is handled as described above."
+  },
+  {
+   "k": "c4.delete.server.body",
+   "previousVi": "Hiện ứng dụng chưa có nút xóa dữ liệu trên máy chủ. Nếu muốn xóa sớm, hãy gửi email tới {supportEmail} từ địa chỉ bạn dùng để đăng nhập, để Nilaza biết đúng tài khoản.",
+   "previousEn": "The app does not have a button to delete data on the server yet. If you want it deleted early, please email {supportEmail} from the address you sign in with, so Nilaza knows which account it is."
+  },
+  {
+   "k": "c4.delete.server.noEmail",
+   "previousVi": "Hiện ứng dụng chưa có nút xóa dữ liệu trên máy chủ. Nếu muốn xóa sớm, hãy liên hệ hỗ trợ của Nilaza từ địa chỉ email bạn dùng để đăng nhập, để Nilaza biết đúng tài khoản.",
+   "previousEn": "The app does not have a button to delete data on the server yet. If you want it deleted early, please contact Nilaza support from the email address you sign in with, so Nilaza knows which account it is."
+  }
+ ],
+ "notVerified": [
+  "Người rà đều là AI; không có chuyên gia con người (luật, ngôn ngữ).",
+  "Danh sách nhà cung cấp theo lời Owner 18/12/2026 (DeepSeek, Xiaomi, Anthropic, Google (Gemini)) và Owner thêm OpenAI cùng ngày; cấu hình đang chạy trong cơ sở dữ liệu chưa được đọc.",
+  "Các đường gửi dữ liệu chưa nêu trên trang: ai-daily-zodiac-pulse (máy chủ Nilaza, không gọi mô hình), bước quyết định gợi ý cách đọc Tarot qua endpoint OpenRouter không có cờ không lưu, vết AI/sự kiện dùng/phản hồi AI.",
+  "Còn «chưa xác nhận» và ghi trên trang: đội Nilaza mở nội dung, nhà cung cấp AI giữ gì, bản sao lưu.",
+  "Email hỗ trợ cho bản dựng chưa đặt; khi chưa đặt, trang chỉ nói chưa có nút xóa trên máy chủ."
+ ],
+ "ownerDecision": {
+  "status": "owner-approved-revised-strings",
+  "note": "Owner đồng ý bản rút gọn 18/12/2026. Owner duyệt bảy câu chữ đã đổi (sáu sửa sau đối chiếu mã và một câu dự phòng mới) ngày 18/12/2026 và duyệt commit, gộp, đẩy lô này; Owner thêm OpenAI vào danh sách nhà cung cấp."
+ }
+}

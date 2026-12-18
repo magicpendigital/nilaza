@@ -1,8 +1,9 @@
 import React from "react";
-import { fireEvent, render, waitFor } from "@testing-library/react-native";
+import { fireEvent, render, waitFor, within } from "@testing-library/react-native";
 import { ProfileHome, type ProfileHomeProps } from "../ProfileHome";
 import { DeleteAccountPanel } from "../DeleteAccountPanel";
 import { normalizeDailyReminder, reminderTimeLabel } from "../dailyReminder";
+import { whoReadsCopy } from "../../privacy/whoReadsCopy";
 
 function renderProfile(overrides: Partial<ProfileHomeProps> = {}) {
   const props: ProfileHomeProps = {
@@ -104,4 +105,23 @@ test("the plan row always shows (also while Premium is not on sale), and today's
   const english = renderProfile({ language: "en", plan: "You are on the Free plan" });
   expect(english.screen.getByText("Your plan")).toBeTruthy();
   expect(english.screen.getByText("You are on the Free plan")).toBeTruthy();
+});
+
+test("Riêng tư & dữ liệu opens «Ai đọc được chuyện bạn kể» above the device-data row", () => {
+  const onWhoReads = jest.fn();
+  const { props, screen } = renderProfile({ onWhoReads });
+  const row = screen.getByTestId("profile-who-reads-row");
+  expect(within(row).getByText(whoReadsCopy.vi["c4.title"])).toBeTruthy();
+  fireEvent.press(row);
+  expect(onWhoReads).toHaveBeenCalledTimes(1);
+  expect(props.onPrivacy).not.toHaveBeenCalled();
+  const titles = screen.getAllByText(/Ai đọc được chuyện bạn kể|Xuất hoặc xóa dữ liệu trên máy/).map((node) => node.props.children);
+  expect(titles).toEqual(["Ai đọc được chuyện bạn kể", "Xuất hoặc xóa dữ liệu trên máy"]);
+});
+
+test("the who-reads row is in English too and hidden without a handler", () => {
+  const { screen } = renderProfile({ language: "en", onWhoReads: jest.fn() });
+  expect(screen.getByText("Who can read what you tell Nilaza")).toBeTruthy();
+  const { screen: without } = renderProfile();
+  expect(without.queryByTestId("profile-who-reads-row")).toBeNull();
 });

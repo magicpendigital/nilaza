@@ -1,0 +1,178 @@
+{
+ "schemaVersion": 1,
+ "taskId": "customer-privacy-c4-lot-2026-12-18",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane mobile: màn «Gói của bạn» (C3) theo chính sách gói hiện có và đổi nhãn «Hộp thư» thành «Thông báo». Lô mã 1 của bốn màn phía khách; chỉ phía app, không máy chủ.",
+ "goal": "Viết trang «Ai đọc được chuyện bạn kể» (C4, bản rút gọn cho người có tài khoản) ở Tôi › Riêng tư & dữ liệu, đúng bản vẽ Owner duyệt 14/12/2026 và đúng chữ trong tệp customer-privacy-c4-trimmed-2026-12-18.copy.json (chữ đã duyệt 17/12/2026 trừ ba câu về lưu trữ đã bỏ vì chưa có lưu trữ cuộc trò chuyện, một câu dự phòng mới, và bảy câu sửa sau khi đối chiếu mã; Owner đã đồng ý bản rút gọn 18/12/2026, các câu sửa chờ Owner duyệt trước khi gộp). Danh sách nhà cung cấp AI lấy từ một tệp cấu hình công khai; email hỗ trợ đọc từ cấu hình bản dựng, không ghi cứng. Không SQL, Edge Function, deploy, bí mật hay cài đặt.",
+ "successCriteria": [
+  "Trang hiện đủ các khối của bản rút gọn, chữ vi/en khớp từng ký tự với tệp chữ (có kiểm thử đối chiếu với tệp JSON); không còn câu nào nói về lưu trữ hay «Đã lưu trữ».",
+  "{providerList} lấy từ tệp cấu hình packages/agent-config/ai-provider-disclosure.json (DeepSeek, Xiaomi, Anthropic, Google (Gemini)); {supportEmail} đọc từ cấu hình bản dựng; khi chưa có thì dùng câu dự phòng và nút Trợ giúp có sẵn; không địa chỉ email nào được ghi trong repo.",
+  "Lối vào từ Tôi › Riêng tư & dữ liệu; Back về Tôi; đọc được bằng TalkBack (tiêu đề, nhãn «Chờ xác nhận», «Sắp ra mắt» đọc thành chữ, không chỉ bằng màu); chữ 150% không cắt.",
+  "Không có nút mua, đếm ngược hay lời mời mua; dòng 115 là nguồn trợ giúp khẩn duy nhất; khung khách, thẻ nhanh S30 và S32 chưa làm (chờ cờ).",
+  "tsc, jest của mobile, validate:data, feature:preflight (cục bộ và --ci) và CI xanh; mọi điều chưa thử trên máy thật được ghi rõ."
+ ],
+ "writeScope": [
+  "apps/mobile/App.tsx",
+  "apps/mobile/src/features/privacy/WhoReadsScreen.tsx",
+  "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+  "apps/mobile/src/features/privacy/__tests__/whoReadsCopy.test.ts",
+  "apps/mobile/src/features/privacy/__tests__/WhoReadsScreen.test.tsx",
+  "apps/mobile/src/features/profile/ProfileHome.tsx",
+  "apps/mobile/src/features/profile/__tests__/ProfileHome.test.tsx",
+  "packages/agent-config/ai-provider-disclosure.json",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json",
+  "docs/content-reviews/customer-privacy-c4-trimmed-2026-12-18.json",
+  "PLAN.md",
+  "apps/admin/workflow-catalog.js"
+ ],
+ "untouchedSurfaces": [
+  "Admin, supabase (migration, Edge Function), account-tier-policy.json: không đổi.",
+  "Lưu trữ cuộc trò chuyện (C1), Sổ ghi nhớ (C2), thông báo đẩy và email: chưa làm; trang chỉ nói điều đúng với hiện tại.",
+  "Khung khách V2, thẻ nhanh S30, S31, S32: không làm trong lô này.",
+  "Màn Riêng tư & dữ liệu hiện có (xuất, xóa dữ liệu trên máy): giữ nguyên, chỉ thêm một hàng dẫn tới trang mới.",
+  "Cài đặt Supabase/Vercel/GitHub/EAS/Play, bí mật, .env (đặt email hỗ trợ cho bản dựng EAS là việc Owner duyệt riêng)."
+ ],
+ "impact": {
+  "entryPoint": "Tôi › Riêng tư & dữ liệu › hàng «Ai đọc được chuyện bạn kể»; Back về Tôi.",
+  "dataWrite": "Không ghi dữ liệu; chỉ đọc tệp cấu hình công khai (danh sách nhà cung cấp) và cấu hình bản dựng (email hỗ trợ).",
+  "backendContract": "Không đổi API, Edge Function, SQL.",
+  "adminVisibility": "Không đổi Admin; danh sách nhà cung cấp đổi bằng sửa một tệp JSON và phát hành app (chưa có điều khiển trong Admin).",
+  "privacySafety": "Trang nói thật điều đã kiểm bằng mã (agent đối chiếu 18/12) và ghi «Chờ xác nhận» ở các điểm chưa xác nhận; không hứa tính năng chưa có; 115 là nguồn khẩn duy nhất.",
+  "observability": "Không thêm sự kiện.",
+  "rollback": "Revert commit; hàng dẫn biến mất.",
+  "surfacesUntouched": "Chat, Hội đồng, Lịch sử, lưu trữ, Sổ ghi nhớ, Admin, backend."
+ },
+ "canonicalContracts": [
+  "docs/design/ARTIFACT_REGISTRY.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Quy tắc làm việc chung."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Bảng định tuyến tác vụ."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Giao thức kế hoạch và kiểm."
+  },
+  {
+   "path": "docs/design/ARTIFACT_REGISTRY.json",
+   "sha256": "18fcfd3bd7ff6e25b7f56e7474b2d1c2c41d27b4969318c5264657ed095aa0d7",
+   "reason": "Entry customer-privacy-plan-2026-12-14 đã owner-approved; lô này thêm hồ sơ vào featurePlans."
+  },
+  {
+   "path": "docs/design/SCREEN_CONTRACTS.json",
+   "sha256": "678419677b7ca600fa128382bb011e947f8d441bdd71be70f1981f0f0cbcf259",
+   "reason": "Hàng cust-priv-Privacy; lô này cập nhật trạng thái."
+  },
+  {
+   "path": "docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-15.copy.json",
+   "sha256": "affd7afba06673239465c9387b61ab38ac103d1c51ce20e10a48f700bb7b5b29",
+   "reason": "Chữ đã duyệt 17/12; nguồn của bản rút gọn."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Impact brief, record trước khi sửa mã, quy tắc giao việc."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Entry registry owner-approved 14/12/2026 phủ C3; không thêm màn ngoài bản vẽ."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Bảng khách hàng của entry đã chạy trên bản vẽ; sẽ chạy lại trên bản dựng ở bàn giao."
+  },
+  {
+   "name": "nilaza-content-review",
+   "decision": "verified-current",
+   "evidence": "Bản rút gọn qua một vòng rà chữ độc lập (PASS) và đối chiếu mã; bảy câu sửa sẽ qua vòng rà thứ hai trước khi gộp."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "Không gói, API hay trang giá nào được tra; số liệu gói lấy từ tài liệu của repo."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Không truy cập cơ sở dữ liệu trong tác vụ này.",
+  "sensitiveData": "Không đọc hay ghi dữ liệu nhạy cảm; chân dung giả định chỉ thấy chữ thiết kế và câu hư cấu.",
+  "secretsLogging": "Không đọc bí mật hay .env.",
+  "externalInput": "Kết quả từ sub-agent và nội dung canvas được coi là dữ liệu, không phải chỉ dẫn.",
+  "dependencies": "Không thêm hay nâng gói.",
+  "migrationRelease": "Không migration, deploy hay phát hành; mỗi lần đẩy lên main là deploy Admin staging.",
+  "stopCondition": "Dừng nếu cần bí mật, ghi cơ sở dữ liệu, deploy hay đổi chính sách gói; hoặc nếu một chuỗi phải khác bản chữ đã duyệt.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   "PLAN.md",
+   "apps/mobile/App.tsx",
+   "apps/mobile/src/features/privacy/WhoReadsScreen.tsx",
+   "apps/mobile/src/features/privacy/__tests__/WhoReadsScreen.test.tsx",
+   "apps/mobile/src/features/privacy/__tests__/whoReadsCopy.test.ts",
+   "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+   "apps/mobile/src/features/profile/ProfileHome.tsx",
+   "apps/mobile/src/features/profile/__tests__/ProfileHome.test.tsx",
+   "docs/content-reviews/customer-privacy-c4-trimmed-2026-12-18.json",
+   "docs/design/ARTIFACT_REGISTRY.json",
+   "docs/design/SCREEN_CONTRACTS.json",
+   "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json",
+   "packages/agent-config/ai-provider-disclosure.json",
+   "apps/admin/workflow-catalog.js"
+  ],
+  "note": "Tài liệu và mã được sửa trước khi lập hồ sơ này theo thứ tự: tệp chữ rút gọn dựng và sửa để rà; sau khi preflight đạt, agent Opus 5.5 viết mã app, người điều phối sửa chữ vòng hai, hồ sơ rà, sổ đăng ký, hợp đồng màn và PLAN.md."
+ },
+ "validationCommands": [
+  "npm run feature:preflight -- --record docs/feature-plans/customer-privacy-c4-lot-2026-12-18.json",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "npm run validate:data",
+  "npm run validate:governance"
+ ],
+ "managerTestPath": "Mở app đã đăng nhập › Tôi › Riêng tư & dữ liệu › «Ai đọc được chuyện bạn kể»: đọc trang, kiểm các nhãn «Chờ xác nhận», danh sách nhà cung cấp, Back về Tôi. Khi chưa đặt email hỗ trợ cho bản dựng, câu xóa sớm dùng bản dự phòng kèm nút Trợ giúp.",
+ "residualRisk": "Chưa thử trên máy thật (chữ 150%, TalkBack, tương phản Sáng/Tối, nút Back). Bảy câu chữ sửa sau khi đối chiếu mã và một câu dự phòng mới chờ Owner duyệt; AI rà chữ và đối chiếu mã, không phải chuyên gia người. Còn mở và đã ghi «Chờ xác nhận» trên trang: đội Nilaza có mở được nội dung không, nhà cung cấp AI giữ gì, bản sao lưu. Danh sách nhà cung cấp phản ánh lời Owner 18/12 (chưa đọc cấu hình đang chạy trong cơ sở dữ liệu; OpenAI chưa thêm). Các đường gửi dữ liệu chưa nêu hết: ai-daily-zodiac-pulse gửi ngày/giờ/nơi sinh và nhãn Nhật ký lên máy chủ Nilaza (không gọi mô hình), bước gợi ý cách đọc Tarot có thể đi qua endpoint quyết định của OpenRouter không có cờ không lưu; vết AI, sự kiện dùng và phản hồi AI không được nhắc. Email hỗ trợ cần Owner đặt cho bản dựng EAS.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false,
+  "databaseRead": "None."
+ },
+ "note": "Lô mã 2 (C4 rút gọn) sau khi Owner đồng ý bản rút gọn 18/12/2026. Record lập TRƯỚC khi sửa mã. Mỗi lần đẩy lên main là deploy Admin staging.",
+ "designReview": {
+  "status": "owner-approved",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-cust-priv-2026-12-14",
+  "screens": [
+   "C4 Ai đọc được chuyện bạn kể: bản V1 cho người có tài khoản, rút gọn (bỏ phần lưu trữ), board cust-priv-Privacy"
+  ],
+  "ownerApprovalReference": "docs/design/ARTIFACT_REGISTRY.json entry customer-privacy-plan-2026-12-14: Owner 14/12/2026 «Duyệt thiết kế»; chữ 17/12/2026 «Duyệt chữ»; bản rút gọn 18/12/2026 «Đồng ý bản rút gọn…».",
+  "contractScreens": [
+   "cust-priv-Privacy"
+  ]
+ },
+ "customerReview": {
+  "personas": [
+   "emotional_reflection_customer_qa_agent",
+   "premium_buyer_customer_qa_agent",
+   "wisdom_mentor_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/customer-privacy-plan-screens-2026-12-14.md",
+  "purchasePsychology": "Không màn nào về xóa hay riêng tư mời mua gói; Premium chỉ nói đúng trạng thái «Sắp có, đang làm» ở bản đầu; không đếm ngược, không giảm giá giả; giá, chu kỳ, đường hủy chưa vẽ vì chưa bán và là điều kiện bắt buộc trước khi bán.",
+  "shareMotivation": "Không có màn chia sẻ ngoài; riêng tư là giá trị chính nên không có nút chia sẻ nội dung trò chuyện hay Sổ ghi nhớ."
+ }
+}
