@@ -1,6 +1,6 @@
 {
   "schema_version": "nilaza.public-help-corpus.v1",
-  "content_updated_at": "2026-12-09",
+  "content_updated_at": "2026-12-18",
   "audience": "public",
   "allowed_source_roots": [
     "apps/web/src/content/help",
@@ -34,7 +34,7 @@
     "vi": 12
   },
   "document_count": 24,
-  "chunk_count": 97,
+  "chunk_count": 125,
   "documents": [
     {
       "document_id": "help:en:account-notifications",
@@ -246,11 +246,11 @@
       "locale": "en",
       "slug": "privacy",
       "title": "Privacy",
-      "updated_at": "2026-12-09",
+      "updated_at": "2026-12-18",
       "public_url_path": "/en/privacy",
       "source_path": "apps/web/src/content/legal/en/privacy.md",
-      "checksum_sha256": "fd95e69bb4b595cc33e6c6a2a30a9bb0fcd86f8ee88800731aea64cec693e996",
-      "chunk_count": 11
+      "checksum_sha256": "5b23914e0a28523d6acae24ce2c16175b56b76d4e548fe981c286e681de4b748",
+      "chunk_count": 26
     },
     {
       "document_id": "legal:en:safety",
@@ -294,11 +294,11 @@
       "locale": "vi",
       "slug": "privacy",
       "title": "Quyền riêng tư",
-      "updated_at": "2026-12-09",
+      "updated_at": "2026-12-18",
       "public_url_path": "/vi/privacy",
       "source_path": "apps/web/src/content/legal/vi/privacy.md",
-      "checksum_sha256": "4fa8ae41813988fbbb788e5ef989dd1c8d1a2de99fd64d2a38331f026185ea85",
-      "chunk_count": 11
+      "checksum_sha256": "f19ec3d5baae10c0227fa3739c5fc1d3f2d4d264777000ce0f03d330d91f6a59",
+      "chunk_count": 24
     },
     {
       "document_id": "legal:vi:safety",

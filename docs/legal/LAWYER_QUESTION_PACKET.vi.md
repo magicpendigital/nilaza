@@ -52,6 +52,18 @@
 4. **Lưu bằng chứng đồng ý** cho mỗi câu trả lời: phiên bản câu chữ đã hiển thị, thời điểm, kênh, nguồn; rút lại đồng ý được ghi như một sự kiện mới (không sửa bản ghi cũ).
 5. Thư quảng cáo tới người dùng ở Việt Nam dự kiến có nhãn "[QC]", có cách từ chối, có giới hạn số thư mỗi ngày (xem mục 3 về điều nhóm đã đọc).
 
+### 1.6 Bổ sung 18/12/2026: AI, ngày giờ nơi sinh, chuyển dữ liệu ra nước ngoài
+
+Phần này do nhóm Nilaza đọc mã ngày 18/12/2026 để bổ sung cho 1.2–1.3 (mục 1.3 ghi nhà cung cấp AI chưa đủ). Chi tiết từng dòng và điều chưa xác nhận: [PRIVACY_OPEN_FACTS_2026-12-18](PRIVACY_OPEN_FACTS_2026-12-18.vi.md). Chính sách công khai đã được viết lại dạng nháp ở `apps/web/src/content/legal/{vi,en}/privacy.md`, chưa công bố.
+
+- **Nhà cung cấp AI** (theo `packages/agent-config/ai-provider-disclosure.json`): DeepSeek, Xiaomi, Anthropic, Google (Gemini), OpenAI; một số yêu cầu đi qua OpenRouter. Nilaza chưa đọc điều khoản dữ liệu của từng nhà, chưa biết nhà nào dùng dữ liệu cho mục đích riêng, và chưa biết nơi họ xử lý. Yêu cầu tới nhà cung cấp do **máy chủ Nilaza** gửi (không phải điện thoại); không có mã người dùng hay email trong yêu cầu (đọc mã năm bộ nối).
+- **Mỗi tính năng AI gửi gì:** Trò chuyện Người dẫn và Oracle: tin nhắn, vài lượt gần nhất, tên gọi, mục tiêu, giọng, giờ hiện tại. Hội đồng: câu hỏi, các lượt gần nhất, mục tiêu, giọng (không tên gọi). Tarot: câu hỏi và các lá bài. Chiêm tinh «Đọc sâu»: các vị trí sao/nhà/góc chiếu đã tính sẵn và câu hỏi tùy chọn. Thần số học: các con số đã tính sẵn. Thông điệp hôm nay: tên gọi, mục tiêu, giọng, nhãn tâm trạng (không có tiêu đề hay chữ Nhật ký).
+- **Ngày giờ nơi sinh:** không tính năng AI nào nhận ngày, giờ, nơi sinh, tọa độ hay múi giờ nguyên văn; hợp đồng Chiêm tinh AI cấm các trường này và kiểm cả câu hỏi tự do. Nhưng vị trí sao và nhà (tính từ ngày giờ nơi sinh) **có** được gửi, nên có thể gợi ra phần nào thông tin sinh. Hồ sơ sinh (ngày, giờ, nơi, múi giờ, mã đồng ý) được lưu trên máy chủ Nilaza khi đăng nhập.
+- **Hàm thông điệp cung hoàng đạo** (`ai-daily-zodiac-pulse`, không gọi AI): ứng dụng gửi ngày giờ nơi sinh, múi giờ, tên gọi, mục tiêu, giọng và tiêu đề tối đa 5 mục Nhật ký tới máy chủ Nilaza; hàm chỉ ghi ngày, cung, mức đủ hồ sơ và số mục. Hàm không đòi đăng nhập.
+- **Chuyển ra nước ngoài:** cơ sở dữ liệu và đăng nhập ở Supabase vùng Singapore (theo tài liệu bàn giao, chưa đọc cấu hình thật); các nhà cung cấp AI nêu trên, RevenueCat (quản lý đăng ký), Resend (thư đăng nhập), Expo (thông báo đẩy), Google (đăng nhập) đều là bên ngoài Việt Nam.
+- **Lưu và xóa:** chưa đặt thời hạn tự xóa cho hồ sơ, Nhật ký, trò chuyện, bài đọc, sự kiện kỹ thuật (chỉ có hạn cho nhật ký AI mặc định 30 ngày, nhật ký thông báo thanh toán 90 ngày, bộ đếm biểu mẫu 1 ngày); trò chuyện Người dẫn/Hội đồng lưu dạng văn bản thường. Xóa tài khoản trong ứng dụng đang bị ẩn trong bản dựng (sẽ bật ở lô 1.1); có đường xóa qua email.
+- **Điều chính sách nháp ghi «chưa xác nhận»:** ai trong đội mở được nội dung, nhà cung cấp AI giữ gì, bản sao lưu, nơi nhà cung cấp xử lý, bên xử lý còn giữ gì sau khi xóa.
+
 ## 2. Ba câu hỏi chính và các câu hỏi thêm
 
 ### Câu hỏi (a): email quảng cáo cho người có tài khoản
@@ -111,6 +123,17 @@ Ba câu hỏi thêm cho (c):
 - **(c2)** Sau khi người dùng chọn "Không", hỏi lại đúng một lần ở thời điểm họ vừa dùng xong một tính năng hữu ích có chấp nhận được không? Nếu không, nhóm bỏ việc hỏi lại.
 - **(c3)** Chặn không cho đi tiếp cho tới khi chọn một trong hai nút có chấp nhận được không (chọn "Không" vẫn tạo được tài khoản)?
 
+### Câu hỏi thêm 18/12/2026 (d)–(i): AI, ngày giờ nơi sinh, chuyển dữ liệu ra nước ngoài
+
+Các câu dưới đây **thêm** vào (a)–(c), không thay thế. Dữ kiện ở mục 1.6.
+
+- **(d) Chuyển dữ liệu cá nhân ra nước ngoài.** Nilaza lưu dữ liệu ở Singapore và gửi nội dung người dùng tới nhà cung cấp AI ở nước ngoài (và Resend, Expo, RevenueCat, Google). Theo luật Việt Nam hiện hành (nêu văn bản đang có hiệu lực, kể cả văn bản sửa đổi), Nilaza có phải lập hồ sơ đánh giá tác động chuyển dữ liệu, thông báo cho cơ quan nào, khi nào, và có cần sự đồng ý riêng của người dùng trước lần đầu dùng tính năng AI không? Những nghĩa vụ này khác nhau thế nào giữa Supabase (nơi lưu) và nhà cung cấp AI (nơi xử lý thoáng qua)?
+- **(e) Ngày giờ nơi sinh và dữ liệu suy ra.** Ngày giờ nơi sinh là dữ liệu cá nhân cơ bản hay nhạy cảm? Vị trí sao, nhà và góc chiếu được tính từ chúng, và bị gửi cho AI mà không kèm ngày giờ nơi sinh nguyên văn, có còn là dữ liệu cá nhân (có thể suy ngược một phần, ví dụ hành tinh chậm gợi khoảng năm sinh) không? Việc gửi các giá trị suy ra này có cần cùng mức đồng ý và bảo vệ như gửi dữ liệu gốc không?
+- **(f) Vai trò của nhà cung cấp AI.** Nhà cung cấp AI là «bên xử lý dữ liệu» thay Nilaza hay «bên thứ ba»? Nilaza cần hợp đồng hay điều khoản xử lý dữ liệu gì với họ, và cần xác minh điều gì (không dùng dữ liệu để huấn luyện, thời hạn giữ, nơi xử lý) trước khi mời người dùng thật? Nếu một nhà cung cấp chỉ có điều khoản chuẩn không thương lượng được, Nilaza vẫn dùng được không?
+- **(g) Người dùng chưa đăng nhập.** Một số hàm nhận yêu cầu khi chưa đăng nhập (thông điệp cung hoàng đạo gửi ngày giờ nơi sinh, rút bài thử). Có cần thông báo hay đồng ý trước khi gửi không, và địa chỉ mạng trong nhật ký của nhà cung cấp hạ tầng có phải dữ liệu cá nhân cần nêu trong chính sách không?
+- **(h) Nội dung trò chuyện, Nhật ký, câu hỏi Tarot gửi AI.** Nội dung này có thể nói về sức khỏe, tình cảm, tín ngưỡng. Có cần đồng ý riêng cho mục đích gửi AI (ngoài thông báo hiện có ở một số tính năng) không? Câu «Nilaza không gửi nội dung Nhật ký cho AI, chỉ gửi nhãn tâm trạng» có đủ rõ không?
+- **(i) Cách viết «chưa xác nhận» và thời hạn lưu.** Bản nháp công khai ghi thẳng «Nilaza chưa xác nhận…» cho quyền xem của nhân viên, việc nhà cung cấp AI giữ dữ liệu, bản sao lưu. Viết như vậy có thỏa yêu cầu thông tin cho người dùng không, hay phải cam kết cụ thể trước khi mời người dùng thật? Lưu dữ liệu «cho tới khi người dùng xóa tài khoản», không đặt thời hạn tự xóa, có chấp nhận được không, nếu không thì mức tối thiểu là gì?
+
 ## 3. Điều nhóm đã đọc và chưa đọc
 
 | Nội dung | Đã đọc | Chưa đọc hoặc chưa chắc |
@@ -144,3 +167,6 @@ Nhóm cũng cần biết: luật sư có muốn đọc **bản nháp chính sác
 - `docs/legal/PRIVACY_DRAFT_2026-12.vi.md` và `.en.md`: các thay đổi đề xuất so với chính sách hiện hành.
 - `docs/legal/CONSENT_EVENTS_DATA_DESIGN.vi.md`: bảng, thời hạn lưu, quyền truy cập, xóa dữ liệu.
 - `docs/contracts/analytics-events.json`: danh sách tên sự kiện và thuộc tính cho phép.
+- `apps/web/src/content/legal/vi/privacy.md` và `en/privacy.md`: bản chính sách công khai viết lại 18/12/2026 (nháp, chưa công bố; chờ luật sư).
+- `docs/legal/PRIVACY_OPEN_FACTS_2026-12-18.vi.md`: danh sách điều chưa xác nhận.
+- `docs/release/DATA_SAFETY_UPDATE_2026-12-18.vi.md`: đối chiếu khai An toàn dữ liệu với luồng dữ liệu thật.
