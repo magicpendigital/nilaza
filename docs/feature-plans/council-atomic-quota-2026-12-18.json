@@ -13,7 +13,8 @@
   "writeScope": [
     "supabase/functions/ai-council/",
     "docs/release/council-atomic-quota-2026-12-18/",
-    "PLAN.md"
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js"
   ],
   "untouchedSurfaces": [
     "App mobile (apps/mobile): không đổi mã, không đổi giao diện, không đổi cách gọi",
