@@ -21,11 +21,11 @@ Lô 1 đã gộp `main` (PR #234) theo bản vẽ đã duyệt; các điểm dư
 
 | # | Câu hỏi cho Owner | Đề xuất của điều phối viên | Cần duyệt riêng sau đó |
 |---|---|---|---|
-| CH1 | Ẩn nút Chia sẻ ở lượt chỉ đường của Oracle trong lúc chưa có thẻ ảnh? | Ẩn, giữ Lưu | Không (mã app) |
-| CH2 | Thêm nhãn «AI» và lý do chọn người dẫn lên thẻ «Hỏi …»? | Thêm một dòng | Không (mã app, cần duyệt chữ) |
-| CH3 | Mỗi thẻ cửa một dòng giá cùng khuôn + câu «Hội đồng có lượt riêng»? | Có | Không (mã app, cần duyệt chữ) |
-| CH4 | «Thử hỏi» điền sẵn vào ô nhập thay vì gửi ngay? | Điền sẵn cho câu chạm cảm xúc | Không (mã app) |
-| CH5 | Từ tờ ⓘ chỉ tới trang riêng tư «Ai đọc được chuyện bạn kể»? | Có | Không (mã app) |
+| CV1 | Ẩn nút Chia sẻ ở lượt chỉ đường của Oracle trong lúc chưa có thẻ ảnh? | Ẩn, giữ Lưu | Không (mã app) |
+| CV2 | Thêm nhãn «AI» và lý do chọn người dẫn lên thẻ «Hỏi …»? | Thêm một dòng | Không (mã app, cần duyệt chữ) |
+| CV3 | Mỗi thẻ cửa một dòng giá cùng khuôn + câu «Hội đồng có lượt riêng»? | Có | Không (mã app, cần duyệt chữ) |
+| CV4 | «Thử hỏi» điền sẵn vào ô nhập thay vì gửi ngay? | Điền sẵn cho câu chạm cảm xúc | Không (mã app) |
+| CV5 | Từ tờ ⓘ chỉ tới trang riêng tư «Ai đọc được chuyện bạn kể»? | Có | Không (mã app) |
 
 ## B. Việc chỉ Owner làm được (agent không làm thay)
 

@@ -39,7 +39,8 @@
     "docs/customer-reviews/chat-v5-lo1-2026-12-18.md",
     "docs/content-reviews/chat-v5-lo1-2026-12-18.json",
     "docs/HANDOFF_CURRENT_STATE.vi.md",
-    "PLAN.md"
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md"
   ],
   "untouchedSurfaces": [
     "supabase (migration, Edge Function), Oracle phía máy chủ (Lô 2: bỏ reflect_here ở máy chủ, tên người dẫn một nguồn, «Sổ tay Nilaza», lọc chữ Hán): không đổi.",
@@ -154,7 +155,8 @@
       "docs/design/SCREEN_CONTRACTS.json",
       "PLAN.md",
       "docs/HANDOFF_CURRENT_STATE.vi.md",
-      "docs/design/ux-analysis/chat-room-v5-2026-12-15.md"
+      "docs/design/ux-analysis/chat-room-v5-2026-12-15.md",
+      "docs/OWNER_QUEUE.md"
     ],
     "note": "Bản ghi này đã qua preflight trước khi viết mã (18/12/2026). Các tệp liệt kê là chính thay đổi của lô Lô 1, nằm trong writeScope và do phiên dựng lô này viết; đã đọc lại trước khi xin Owner duyệt. Thêm chatShare.ts, kiểm thử của nó và useAiCouncilRoom.ts vào writeScope vì cần cho Chia sẻ và trạng thái hết lượt."
   },

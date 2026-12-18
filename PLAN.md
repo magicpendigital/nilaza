@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 19/12/2026** — Phòng chat v5 Lô 1 đã gộp `main` (PR #234, Owner duyệt 19/12; chưa thử trên máy thật). Lô 0.1 (`claude/plan-cleanup-2026-12-18`, Owner duyệt gộp 18/12): PLAN rút từ 336 xuống ~120 dòng; lịch sử cũ (kể cả đoạn lô P0c 19/12) ở [`docs/status/archive/2026-12-18-plan-history.md`](docs/status/archive/2026-12-18-plan-history.md); việc chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 19/12/2026** — Chat v5 Lô 1 gộp `main` (PR #234; chưa thử máy thật). Lô 0.1 (`claude/plan-cleanup-2026-12-18`, Owner duyệt gộp 18/12): PLAN rút từ 336 xuống ~120 dòng; lịch sử cũ (kể cả đoạn lô P0c 19/12) ở [`docs/status/archive/2026-12-18-plan-history.md`](docs/status/archive/2026-12-18-plan-history.md); việc chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -55,7 +55,7 @@ Bảng rà soát 30/10: 107 mục, **53 xong / 36 một phần / 18 chưa làm**
 ### App
 
 - 🟡 Phòng chat v5 · Lô 1 ✅ gộp 19/12 (PR #234, chỉ mã app): khung chung + Chat người dẫn, Hội đồng, Oracle. **Chưa thử trên điện thoại thật.** Lô 2 (máy chủ Oracle) **chưa làm**; thẻ ảnh chia sẻ, «còn N lượt» hoãn — [hồ sơ](docs/feature-plans/chat-v5-lo1-shared-frame-2026-12-18.json), [bảng khách](docs/customer-reviews/chat-v5-lo1-2026-12-18.md).
-- ⬜ Chờ Owner quyết 5 điểm mở của bảng khách chat v5 (giữ bản vẽ đã duyệt tới lúc đó): xem mục CH trong [hàng chờ Owner](docs/OWNER_QUEUE.md).
+- ⬜ Chờ Owner quyết 5 điểm mở của bảng khách chat v5 (giữ bản vẽ đã duyệt tới lúc đó): xem CV1–CV5 trong [hàng chờ Owner](docs/OWNER_QUEUE.md).
 - ⛔ Xóa tài khoản: giao diện và hàm có, nhưng `accountDeleteLive=false` (`apps/mobile/App.tsx:228`) nên mọi bản build ẩn nút; Play bắt buộc (PR-01, lô 1.1) — [web](docs/feature-plans/web-account-deletion-page-2026-11-11.json), [RevenueCat](docs/feature-plans/revenuecat-account-deletion-legal-2026-11-16.json).
 - 🟡 Thẻ linh hoạt: bước 0 ✅ (PR #215, #219), bước 2 ✅ gộp `main` 18/12 (PR #221: FlexCard, FlexRail, trang xem thử chỉ khi phát triển; chưa dùng ở Trang chủ); bước 3 ở Trang chủ cần bản vẽ duyệt — [bước 2](docs/feature-plans/flex-card-ui-2026-12-18.json), [bước 0](docs/feature-plans/flex-card-step0-2026-12-17.json).
 - 🟡 «Ai đọc được chuyện bạn kể» bản rút gọn (18/12): có trang ở Tôi › Riêng tư & dữ liệu; còn `EXPO_PUBLIC_SUPPORT_EMAIL` (Owner đặt trên EAS), khung khách, thẻ nhanh S30–S32 — [hồ sơ](docs/feature-plans/customer-privacy-c4-lot-2026-12-18.json).
