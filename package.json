@@ -25,9 +25,12 @@
     "admin:growth:seed": "node scripts/build-admin-growth.mjs",
     "admin:test": "node --test scripts/admin-content-model.test.mjs scripts/admin-content-sync.test.mjs scripts/admin-content-render.test.mjs scripts/admin-ai-studio-render.test.mjs scripts/admin-workflow-catalog.test.mjs scripts/admin-growth-render.test.mjs scripts/admin-growth-operations.test.mjs scripts/admin-access.test.mjs scripts/admin-shell-state.test.mjs scripts/admin-recovery.test.mjs scripts/admin-feedback.test.mjs scripts/admin-feature-switches.test.mjs scripts/admin-env-band.test.mjs scripts/admin-small-fixes.test.mjs scripts/admin-a1-cleanup.test.mjs scripts/admin-a2-navigation.test.mjs scripts/admin-a3-content.test.mjs scripts/admin-a5-prompts.test.mjs scripts/admin-a6-evals.test.mjs scripts/admin-a7-providers.test.mjs scripts/admin-team-roles.test.mjs scripts/admin-context-config.test.mjs scripts/admin-ai-cost.test.mjs scripts/admin-model-campaigns.test.mjs scripts/admin-persona-model-tiers.test.mjs scripts/admin-persona-router-observe.test.mjs scripts/admin-feature-access.test.mjs scripts/admin-release-policy.test.mjs scripts/admin-v3-history.test.mjs",
     "ai-operations:test": "node --test scripts/model-route-publish-sql.test.mjs scripts/ai-answer-endpoints.test.mjs scripts/ai-feedback-sql.test.mjs scripts/supabase-model-campaigns.test.mjs scripts/tarot-note-claim-sql.test.mjs scripts/numerology-message-sql.test.mjs scripts/numerology-report-sql.test.mjs scripts/feature-access-sql.test.mjs scripts/app-release-policy-sql.test.mjs scripts/book-quote-sql.test.mjs",
+    "core-extra:test": "node --test scripts/access-events-sql.test.mjs scripts/admin-access-events.test.mjs scripts/ai-operations-release.test.mjs scripts/astrology-lock-sql.test.mjs scripts/backup-supabase-db.test.mjs scripts/database-target-gate.test.mjs scripts/oracle-runtime.test.mjs scripts/prompt-composition.test.mjs scripts/prompt-consumers.test.mjs scripts/release-evidence.test.mjs scripts/tarot-reading-lock-sql.test.mjs scripts/tinh-quang-intake.test.mjs scripts/validate-mobile-runtime-assets.test.mjs",
     "mobile:dev": "npm --workspace apps/mobile run dev --",
     "mobile:web": "npm --workspace apps/mobile run web --",
+    "//mobile:check": "NOTE: mobile:check only runs tsc --noEmit (types). It does NOT run jest; use mobile:test for the mobile unit tests.",
     "mobile:check": "npm --workspace apps/mobile run check",
+    "mobile:test": "npm --workspace apps/mobile test -- --runInBand",
     "validate:visual-assets": "node scripts/validate-visual-assets.mjs && node scripts/validate-mobile-runtime-assets.mjs",
     "assets:generate": "node scripts/generate-brand-assets.mjs",
     "validate:mobile-export": "node scripts/validate-mobile-export.mjs",
@@ -44,6 +47,7 @@
     "report-spec:contract:check": "node scripts/validate-report-spec.mjs && node scripts/generate-report-spec-contract.mjs --check",
     "report-spec:contract:test": "node --test scripts/report-spec-contract.test.mjs",
     "report-bench:test": "npx --yes deno@2 test --no-lock --allow-read --allow-write --allow-env=OPENROUTER_API_KEY,ANTHROPIC_API_KEY,GEMINI_API_KEY scripts/report-bench",
+    "backend:deno:test": "deno test --no-lock --allow-read --allow-env supabase/functions supabase/tests",
     "report-bench:dry-run": "npx --yes deno@2 run --no-lock --allow-read scripts/report-bench/bench.ts",
     "report-bench:run": "npx --yes deno@2 run --no-lock --allow-read --allow-write --allow-env=OPENROUTER_API_KEY,ANTHROPIC_API_KEY,GEMINI_API_KEY --allow-net=openrouter.ai,api.anthropic.com,generativelanguage.googleapis.com scripts/report-bench/bench.ts --run",
     "report-bench:judge-eval:dry-run": "npx --yes deno@2 run --no-lock --allow-read scripts/report-bench/judge-eval.ts",
@@ -93,6 +97,7 @@
     "astrology:ai-contract:runtime-check": "node scripts/generate-astrology-ai-contract.mjs --check"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.5.8",
     "deno": "^2.9.0",
     "supabase": "^2.108.0",
     "sharp": "^0.34.5",
