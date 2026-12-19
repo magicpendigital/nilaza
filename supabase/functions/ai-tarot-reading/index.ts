@@ -16,9 +16,9 @@ import { createSupabaseTarotStore, type ServiceClient } from "./store.ts";
 
 // P1-A (2026-11-15) one event, one answer: the server draws the cards and locks them per account, spread, topic and
 // Vietnam day; tarot_readings is written only with the service role through the claim RPCs (migration 20261115100000).
-// The caller's own client (user JWT) verifies the user and keeps the reads and telemetry that already ran under RLS:
-// prompt, switch, content bundle, deck lookup, safety_events and usage_events (tarot_reading_attempted is written by
-// tarot_interpret_claim). Every answer returns persistenceStatus, and a stored answer is replayed with no model call.
+// The caller's own client (user JWT) verifies the user and keeps the reads that already ran under RLS: prompt, switch,
+// content bundle and deck lookup. safety_events and usage_events are written with the service role (lô 2.3, migration
+// 20261218120000; tarot_reading_attempted is written by tarot_interpret_claim). Every answer returns persistenceStatus, and a stored answer is replayed with no model call.
 const handler = createTarotHandler(req => {
   const url = Deno.env.get("SUPABASE_URL"), anonKey = Deno.env.get("SUPABASE_ANON_KEY"), serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!url || !anonKey || !serviceKey) return null;
