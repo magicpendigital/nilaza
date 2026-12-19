@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "taskId": "safety-events-forgery-2026-12-18",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lô 2.3 an toàn/bảo mật: chặn người dùng tự chèn dòng safety_events và usage_events (giả «sự kiện an toàn» để mở Người dẫn Premium). Có migration viết sẵn, chưa áp; có sửa Edge Function, chưa deploy.",
+  "goal": "Chỉ máy chủ (service role) mới ghi được safety_events và usage_events; cửa sổ an toàn của Người dẫn Premium chỉ tin dòng do máy chủ ghi. Viết sẵn migration và gói cho Owner duyệt; không áp SQL, không deploy.",
+  "successCriteria": [
+    "Migration mới thu hồi INSERT/UPDATE/DELETE của public, anon, authenticated trên hai bảng, bỏ hai policy cho người dùng tự chèn, giữ SELECT dòng của chính mình.",
+    "Mọi Edge Function đang ghi hai bảng bằng client người dùng chuyển sang client service role, vẫn dùng user id đã xác thực từ JWT.",
+    "hadRecentSafetyReply đọc bằng client service role, có cận trên thời gian, client thiếu thì trả «không».",
+    "Test PGlite (nếu chạy được): authenticated bị từ chối INSERT, service_role vẫn ghi, SELECT dòng của mình vẫn đọc được.",
+    "supabase:check, migration-ledger, validate:backend, validate:governance, feature:preflight đạt."
+  ],
+  "writeScope": [
+    "supabase/migrations/20261218120000_lock_safety_usage_events_writes.sql",
+    "supabase/functions/_shared/persona-access.ts",
+    "supabase/functions/_shared/persona-access_test.ts",
+    "supabase/functions/_shared/server-events.ts",
+    "supabase/functions/_shared/server-events_test.ts",
+    "supabase/functions/ai-persona-chat/index.ts",
+    "supabase/functions/ai-council/index.ts",
+    "supabase/functions/ai-daily-insight/index.ts",
+    "supabase/functions/ai-daily-zodiac-pulse/index.ts",
+    "supabase/functions/ai-numerology-message/index.ts",
+    "supabase/functions/ai-numerology-report/index.ts",
+    "supabase/functions/ai-oracle-turn/index.ts",
+    "supabase/functions/ai-astrology-insight/handler.ts",
+    "supabase/functions/ai-tarot-reading/index.ts",
+    "supabase/functions/ai-tarot-reading/store.ts",
+    "supabase/functions/admin-ai-council-config/index.ts",
+    "apps/admin/workflow-catalog.js",
+    "scripts/safety-usage-events-lock-sql.test.mjs",
+    "docs/release/safety-events-forgery-2026-12-18/OWNER_PACKAGE.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Giao diện app, Admin và web: không đổi màn hình nào",
+    "Máy chủ Supabase thật: không chạy SQL, không deploy, không đổi cài đặt hay bí mật",
+    "Bảng khác ngoài safety_events và usage_events",
+    "Cách app đọc lịch sử của chính mình (getUsageEvents, getSafetyEvents) vẫn chạy như cũ"
+  ],
+  "impact": {
+    "entryPoint": "Không có lối vào mới; chỉ đổi đường ghi bên trong các hàm AI và hàm cấu hình Hội đồng.",
+    "dataWrite": "Các dòng safety_events/usage_events vẫn như cũ nhưng được ghi bằng service role; migration dời các dòng có created_at ở tương lai về thời điểm áp.",
+    "backendContract": "Không đổi hình dạng phản hồi. Hai hàm Bản đồ số ghi qua _shared/server-events.ts (REST với khóa dịch vụ) để giữ hợp đồng «chỉ client người gọi» của validate:backend; các hàm khác dùng client service role. Cần deploy lại 10 Edge Function TRƯỚC khi áp migration (Owner duyệt riêng).",
+    "adminVisibility": "Không đổi màn Admin; chỉ cập nhật mã băm nguồn trong danh mục luồng (apps/admin/workflow-catalog.js) vì nguồn hàm đổi.",
+    "privacySafety": "Không thêm dữ liệu; chặn người dùng tự tạo dòng an toàn giả. Dòng người dùng vẫn chỉ đọc được của chính mình.",
+    "observability": "Dòng persona_router_observed (user_id rỗng) trước đây bị RLS từ chối, nay ghi được bằng service role.",
+    "rollback": "Hoàn tác SQL bằng khối rollback ghi trong gói Owner (cấp lại INSERT, tạo lại hai policy); mã hàm cũ vẫn chạy được khi quyền được cấp lại."
+  },
+  "canonicalContracts": [
+    "supabase/migrations/202606120001_mvp_schema.sql — bảng và policy gốc",
+    "supabase/functions/_shared/persona-access.ts — cửa sổ an toàn Người dẫn Premium",
+    "supabase/migrations/20261115100000_tarot_reading_lock.sql — tiền lệ thu hồi quyền ghi của client"
+  ],
+  "allowedDataClasses": [
+    "synthetic_test_messages",
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy trình bắt buộc đã đọc."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy trình bắt buộc đã đọc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Quy trình bắt buộc đã đọc."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "cdbd5bde7e39722db891cacbb2760846d3dcf0eef7cd528f966fcbc72defd097",
+      "reason": "Đối chiếu trạng thái; chỉ thêm một đoạn ngắn cuối lô."
+    },
+    {
+      "path": "supabase/functions/_shared/persona-access.ts",
+      "sha256": "5c3bdf2757680dbbfe2d16ddd2b472fa465fea12cc16923dcbc0c2843a05b486",
+      "reason": "Nơi tin dòng safety_events để cấp cửa sổ an toàn."
+    },
+    {
+      "path": "supabase/migrations/202606120001_mvp_schema.sql",
+      "sha256": "226e20601e094426e23170814fab3346eea953bf619d78b0ded153afa37559f5",
+      "reason": "Bảng và policy INSERT gốc của hai bảng."
+    },
+    {
+      "path": "supabase/migrations/20261004183447_client_table_privilege_boundary.sql",
+      "sha256": "2e5af56a94de7f79f403d78cc99fdd3f521984d63e6ca200f3cf7b9e508f8061",
+      "reason": "Ranh giới quyền bảng hiện có của client."
+    },
+    {
+      "path": "supabase/migrations/20260902131408_owner_capability_boundary.sql",
+      "sha256": "2f8fdac36b93d68f1a32da2d7a83b33c2b41b966589e8be9e1a85d56ace42a24",
+      "reason": "Policy hiện hành sau khi bỏ is_admin."
+    },
+    {
+      "path": "supabase/functions/ai-persona-chat/index.ts",
+      "sha256": "cfb0b1c5814a0a7b5a73d1855c9be91e00ccf560f288b016e68674387291a748",
+      "reason": "Nơi ghi dòng chuyển hướng an toàn và gọi hadRecentSafetyReply."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ và preflight trước khi sửa; không merge, không push, không áp SQL hay deploy khi chưa có Owner duyệt."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Đường ghi usage/safety của các hàm AI đã rà; không đổi prompt, route, hạn mức hay câu trả lời."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói; dùng lại createClient của supabase-js đã có trong từng hàm. PGlite chỉ cài tạm ngoài repo để chạy test."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Thu hồi INSERT/UPDATE/DELETE của anon và authenticated trên safety_events và usage_events; bỏ hai policy INSERT; giữ SELECT dòng của chính mình; service role ghi với user id đã xác thực.",
+    "sensitiveData": "Không thêm trường; tóm tắt an toàn vẫn chỉ là mã, không có nội dung tin nhắn.",
+    "secretsLogging": "Không đọc .env hay giá trị khóa; hàm đọc SUPABASE_SERVICE_ROLE_KEY như các hàm khác vẫn làm.",
+    "externalInput": "user_id luôn lấy từ JWT đã xác thực, không lấy từ thân yêu cầu.",
+    "dependencies": "Không thêm gói vào repo.",
+    "migrationRelease": "Migration viết sẵn, chưa áp; thứ tự: deploy hàm trước, áp SQL sau; cả hai cần Owner duyệt.",
+    "stopCondition": "Dừng nếu cần chạy SQL thật, deploy, đọc bí mật, hoặc nếu app di động thật sự cần tự chèn hai bảng.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "supabase/migrations/20261218120000_lock_safety_usage_events_writes.sql",
+      "supabase/functions/_shared/persona-access.ts",
+      "supabase/functions/_shared/persona-access_test.ts",
+      "supabase/functions/_shared/server-events.ts",
+      "supabase/functions/_shared/server-events_test.ts",
+      "supabase/functions/ai-persona-chat/index.ts",
+      "supabase/functions/ai-council/index.ts",
+      "supabase/functions/ai-daily-insight/index.ts",
+      "supabase/functions/ai-daily-zodiac-pulse/index.ts",
+      "supabase/functions/ai-numerology-message/index.ts",
+      "supabase/functions/ai-numerology-report/index.ts",
+      "supabase/functions/ai-oracle-turn/index.ts",
+      "supabase/functions/ai-astrology-insight/handler.ts",
+      "supabase/functions/ai-tarot-reading/index.ts",
+      "supabase/functions/ai-tarot-reading/store.ts",
+      "supabase/functions/admin-ai-council-config/index.ts",
+      "apps/admin/workflow-catalog.js",
+      "scripts/safety-usage-events-lock-sql.test.mjs",
+      "docs/release/safety-events-forgery-2026-12-18/OWNER_PACKAGE.vi.md",
+      "PLAN.md"
+    ],
+    "note": "Nhánh claude/safety-events-forgery-2026-12-18 cắt từ origin/main cb61f0d; chỉ các tệp trong writeScope thay đổi (node_modules là liên kết tạm, không commit)."
+  },
+  "validationCommands": [
+    "npm run supabase:check",
+    "npm run supabase:migration-ledger:check",
+    "npm run validate:backend",
+    "npm run validate:governance",
+    "npm run admin:check",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "node --test scripts/safety-usage-events-lock-sql.test.mjs",
+    "npx deno test --no-lock --allow-read --allow-env supabase/functions/_shared/persona-access_test.ts supabase/functions/_shared/server-events_test.ts supabase/functions/ai-numerology-message supabase/functions/ai-numerology-report supabase/functions/ai-oracle-turn supabase/functions/ai-tarot-reading supabase/functions/ai-astrology-insight supabase/functions/ai-persona-chat"
+  ],
+  "managerTestPath": "Chưa thử tay được: cần Owner duyệt deploy 10 hàm rồi áp migration; sau đó chạy các truy vấn kiểm quyền trong OWNER_PACKAGE.vi.md.",
+  "residualRisk": "Chưa áp lên máy chủ thật; test Deno không chạy được trong sandbox nếu không có mạng tới deno.land/esm.sh. Nếu áp SQL trước khi deploy hàm, các hàm cũ sẽ ghi lỗi (mất số liệu, một số hàm báo usage_error).",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Lô 2.3 của kế hoạch hoàn thiện 18/12/2026. Phải xong (áp + deploy) trước khi bật premiumOnSale."
+}

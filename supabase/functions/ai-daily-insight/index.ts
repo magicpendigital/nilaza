@@ -56,6 +56,12 @@ serve(async (req) => {
       global: { headers: { Authorization: authHeader } },
       auth: { persistSession: false, autoRefreshToken: false }
     }) : null;
+    // Lô 2.3 (18/12/2026): usage_events and safety_events are written only with the service role (migration
+    // 20261218120000), always for the user id verified from the JWT.
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const serverEvents = supabaseUrl && serviceRoleKey ? createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    }) : null;
     const { input: requestInput, userId } = await guardAiJsonRequest(req, {
       configured: Boolean(supabase),
       authenticate: async (token) => {
@@ -137,7 +143,7 @@ serve(async (req) => {
 
     if (supabase && userId) {
         if (generation.moderationStatus === "blocked") {
-          await supabase.from("safety_events").insert({
+          await serverEvents?.from("safety_events").insert({
             user_id: userId,
             feature: "chat",
             reason: "blocked_topic",
@@ -145,7 +151,7 @@ serve(async (req) => {
             status: "open"
           });
         }
-        const { error: usageError } = await supabase.from("usage_events").insert({
+        const { error: usageError } = serverEvents ? await serverEvents.from("usage_events").insert({
           user_id: userId,
           event_name: "daily_insight_generated",
           feature: "daily_insight",
@@ -159,7 +165,7 @@ serve(async (req) => {
             ...systemPromptMetadata,
             model: sanitizeProviderMetadata(generation)
           }
-        });
+        }) : { error: { message: "server_events_unavailable" } };
         persistenceStatus = usageError ? "usage_error" : "stored";
     }
 

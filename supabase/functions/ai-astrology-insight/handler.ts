@@ -88,8 +88,10 @@ function diagnosticsOf(messages: string[]) {
   }));
 }
 
+// Lô 2.3 (18/12/2026): usage_events is written only with the service role (migration 20261218120000); the caller passes
+// the service-role client and the user id verified from the JWT.
 async function recordOutputRejection(
-  supabase: Any,
+  service: Any,
   userId: string,
   requestId: string,
   stage: "json_parse" | "response_validation",
@@ -103,7 +105,7 @@ async function recordOutputRejection(
   } = {}
 ) {
   try {
-    const { error } = await supabase.from("usage_events").insert({
+    const { error } = await service.from("usage_events").insert({
       user_id: userId,
       event_name: "astrology_ai_insight_output_rejected",
       feature: "astrology_report",
@@ -449,7 +451,7 @@ export function createAstrologyInsightHandler(deps: AstrologyInsightDeps) {
 
       const parsed = asModelJson(generation.text);
       if (!parsed || isIncompleteAnswerFinishReason(generation.finishReason)) {
-        await recordOutputRejection(supabase, userId, invocation.requestId, "json_parse", {
+        await recordOutputRejection(service, userId, invocation.requestId, "json_parse", {
           routeVersion: route.version, provider: generation.provider, model: generation.model,
           promptVersion: prompt.version, responseSchema: route.responseSchema
         });
@@ -467,7 +469,7 @@ export function createAstrologyInsightHandler(deps: AstrologyInsightDeps) {
       });
       const responseErrors = validateAstrologyAiResponse(response, request);
       if (responseErrors.length) {
-        await recordOutputRejection(supabase, userId, invocation.requestId, "response_validation", {
+        await recordOutputRejection(service, userId, invocation.requestId, "response_validation", {
           routeVersion: route.version, provider: generation.provider, model: generation.model,
           promptVersion: prompt.version, responseSchema: route.responseSchema, validationErrors: responseErrors
         });

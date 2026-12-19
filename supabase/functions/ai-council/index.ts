@@ -355,6 +355,11 @@ serve(async (req) => {
     const supabase = supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey, {
       global: { headers: { Authorization: authHeader } }
     }) : null;
+    // Lô 2.3 (18/12/2026): usage_events and safety_events are written only with the service role (migration
+    // 20261218120000), always for the user id verified from the JWT below.
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const serverEvents = supabaseUrl && serviceRoleKey
+      ? createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } }) : null;
     // Owner decision 2026-10-31: AI Council needs a signed-in account. Lô 2.1: verified sign-in first, then a body
     // bounded in size (96 KB) and read time (5 s); no body read, prompt lookup or model work before that.
     const { input: requestInput, userId } = await guardAiJsonRequest(req, {
@@ -394,7 +399,7 @@ serve(async (req) => {
     // A safety message is answered before the allowance, so it never uses the day's council.
     const redirect = safetyRedirectFor(userMessage, language);
     if (redirect) {
-      await supabase.from("safety_events").insert({
+      await serverEvents?.from("safety_events").insert({
         user_id: userId,
         feature: "chat",
         reason: "blocked_topic",
@@ -429,7 +434,9 @@ serve(async (req) => {
       },
       claim: (eventName, limit) => claimDailyAttempt(supabase as never, { userId, eventName, feature: "ai_council", limit, now: claimNow }),
       release: async (scope, reason) => {
-        const { error } = await supabase.from("usage_events").insert({
+        // Lô 2.3: user-scoped inserts into usage_events are revoked; the refund row goes through the service role.
+        if (!serverEvents) throw new Error("release_failed");
+        const { error } = await serverEvents.from("usage_events").insert({
           user_id: userId, event_name: COUNCIL_EVENTS.released, feature: "ai_council", metadata: { scope, reason }
         });
         if (error) throw new Error("release_failed");
@@ -522,7 +529,7 @@ serve(async (req) => {
 
     if (supabase && userId) {
         if (generation.moderationStatus === "blocked") {
-          await supabase.from("safety_events").insert({
+          await serverEvents?.from("safety_events").insert({
             user_id: userId,
             feature: "chat",
             reason: "blocked_topic",
@@ -601,7 +608,7 @@ serve(async (req) => {
             })
           ];
           const { error: messageError } = await supabase.from("chat_messages").insert(messageRows);
-          await supabase.from("usage_events").insert({
+          await serverEvents?.from("usage_events").insert({
             user_id: userId,
             event_name: "ai_council_turn_generated",
             feature: "ai_council",

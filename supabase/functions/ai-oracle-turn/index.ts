@@ -22,6 +22,12 @@ export function createOracleHandler(runtime: {
       global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
       auth: { persistSession: false, autoRefreshToken: false }
     }) : null;
+    // Lô 2.3 (18/12/2026): usage_events and safety_events are written only with the service role (migration
+    // 20261218120000), always for the user id verified from the JWT.
+    const serviceRoleKey = runtime.env("SUPABASE_SERVICE_ROLE_KEY");
+    const serverEvents = supabaseUrl && serviceRoleKey ? runtime.createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    }) : null;
     return await createOracleRuntimeHandler({
       configured: Boolean(supabase),
       authenticate: async token => {
@@ -30,8 +36,8 @@ export function createOracleHandler(runtime: {
         return aiAuthUserOrUnavailable(data?.user, error);
       },
       recordUsage: async (userId, metadata) => {
-        if (!supabase) return false;
-        const { error } = await supabase.from("usage_events").insert({
+        if (!supabase || !serverEvents) return false;
+        const { error } = await serverEvents.from("usage_events").insert({
           user_id: userId, event_name: "oracle_turn_created", feature: "oracle_router", metadata
         });
         return !error;
@@ -61,8 +67,8 @@ export function createOracleHandler(runtime: {
         }
       } : {}),
       recordSafety: async (userId, reason) => {
-        if (!supabase) return false;
-        const { error } = await supabase.from("safety_events").insert({
+        if (!supabase || !serverEvents) return false;
+        const { error } = await serverEvents.from("safety_events").insert({
           user_id: userId, feature: "oracle", reason,
           summary: `oracle safety support: ${reason}`, status: "open"
         });

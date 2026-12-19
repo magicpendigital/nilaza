@@ -82,8 +82,8 @@ function readingFrom(value: unknown, stage: string): TarotReadingRow {
   return row as unknown as TarotReadingRow;
 }
 
-/** admin: service-role client for tarot_readings and the claim RPCs; caller: the user's own client for the writes that
- * already worked under RLS before P1-A (deck lookup, safety and usage telemetry). */
+/** admin: service-role client for tarot_readings, the claim RPCs and (lô 2.3, migration 20261218120000) the safety and
+ * usage telemetry rows, which only the server may write; caller: the user's own client for the deck lookup. */
 export function createSupabaseTarotStore(admin: ServiceClient, caller: ServiceClient): TarotStore {
   return {
     async drawClaim(input) {
@@ -190,11 +190,11 @@ export function createSupabaseTarotStore(admin: ServiceClient, caller: ServiceCl
       } catch { return null; }
     },
     async recordSafetyEvent(row) {
-      try { await caller.from("safety_events").insert(row); } catch { /* Best effort, as before. */ }
+      try { await admin.from("safety_events").insert(row); } catch { /* Best effort, as before. */ }
     },
     async recordUsage(row) {
       try {
-        const { error } = await caller.from("usage_events").insert(row);
+        const { error } = await admin.from("usage_events").insert(row);
         return !error;
       } catch { return false; } // Telemetry cannot discard an already persisted answer.
     }
