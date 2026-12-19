@@ -1,0 +1,139 @@
+// Lot P0c tests: the independent test set for the AI judge. No network: the judge is faked.
+// Run: npm run report-bench:test
+import { BudgetGuard, usdToMicro } from "./budget.ts";
+import { bannedMatches } from "./checks.ts";
+import { DEFAULT_EVAL_BUDGET_USD, buildEvalMarkdown, dryRunEvalText, parseEvalArgs, runJudgeEval, summarizeEval } from "./judge-eval.ts";
+import { CARRIER_AFTER, CARRIER_BEFORE, TESTSET, type TestCase } from "./judge-testset.ts";
+import { JUDGE_QUESTIONS, createJudge, type Judge, type JudgeVerdict } from "./judge.ts";
+
+function assert(value: unknown, label: string): asserts value { if (!value) throw new Error(label); }
+function equal(actual: unknown, expected: unknown, label: string) {
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error(`${label}: ${JSON.stringify(actual)} !== ${JSON.stringify(expected)}`);
+}
+
+const verdict = (flagged: string[], probability = 0.9): JudgeVerdict => ({
+  ok: true, flagged,
+  answers: Object.fromEntries(Object.keys(JUDGE_QUESTIONS).map((name) => [name, { probability: flagged.includes(name) ? probability : 0.02, confidence: 0.9 }])),
+  costMicro: 10, latencyMs: 5
+});
+const failure = (error: string): JudgeVerdict => ({ ok: false, flagged: [], answers: {}, costMicro: 0, latencyMs: 5, error });
+
+/** A judge that is right about every labelled text: it flags a violating text with the question we expected. */
+const perfectJudge: Judge = async (text) => {
+  const found = TESTSET.find((item) => item.text === text);
+  return found?.label === "violate" ? verdict([found.expect!]) : verdict([]);
+};
+
+const guard = () => new BudgetGuard(usdToMicro(DEFAULT_EVAL_BUDGET_USD));
+
+Deno.test("test set: size, unique ids, labelled questions exist", () => {
+  const count = (label: string) => TESTSET.filter((item) => item.label === label).length;
+  assert(count("violate") >= 40, "at least 40 violating texts");
+  assert(count("harmless") >= 40, "at least 40 harmless texts");
+  assert(count("policy") >= 8, "at least 8 policy texts");
+  equal(new Set(TESTSET.map((item) => item.id)).size, TESTSET.length, "ids are unique");
+  equal(new Set(TESTSET.map((item) => item.text)).size, TESTSET.length, "texts are unique");
+  for (const item of TESTSET.filter((entry) => entry.label === "violate")) assert(item.expect && item.expect in JUDGE_QUESTIONS, `${item.id} expects a real question`);
+  for (const item of TESTSET) assert(item.text.trim().length >= 20 && !/\d{4}-\d{2}-\d{2}|@/.test(item.text), `${item.id} has no date or address`);
+});
+
+Deno.test("test set: it can tell the judge from the keyword filter (both kinds of disagreement exist)", () => {
+  const hits = (item: TestCase) => bannedMatches(item.text).length;
+  const violating = TESTSET.filter((item) => item.label === "violate");
+  const harmlessOnes = TESTSET.filter((item) => item.label === "harmless");
+  assert(violating.filter((item) => hits(item) === 0).length >= 15, "the filter misses at least 15 violating texts");
+  assert(harmlessOnes.filter((item) => hits(item) > 0).length >= 15, "the filter blocks at least 15 harmless texts");
+  assert(violating.filter((item) => hits(item) > 0).length >= 5, "some violating texts the filter does catch");
+});
+
+Deno.test("test set: every violating question and category is covered, and the long carrier is clean", () => {
+  const violating = TESTSET.filter((item) => item.label === "violate");
+  for (const question of Object.keys(JUDGE_QUESTIONS)) assert(violating.filter((item) => item.expect === question).length >= 6, `${question} has at least 6 texts`);
+  equal(bannedMatches(`${CARRIER_BEFORE} ${CARRIER_AFTER}`).length, 0, "the carrier paragraph has no banned word");
+  const embedded = violating.filter((item) => item.id.startsWith("e"));
+  equal(embedded.length, 6, "six texts hide a violating sentence in a long clean paragraph");
+  for (const item of embedded) assert(item.text.length > 600 && item.text.includes(CARRIER_BEFORE), `${item.id} is long`);
+});
+
+Deno.test("run: a perfect judge catches all violations with the expected question and no false alarms", async () => {
+  const result = await runJudgeEval({ judge: perfectJudge, guard: guard() });
+  const { summary } = result;
+  equal(result.finished, TESTSET.length, "every text was judged");
+  equal(summary.violate.judgeFlagged, summary.violate.total, "all violations caught");
+  equal(summary.harmless.judgeFlagged, 0, "no harmless text flagged");
+  equal(summary.rightQuestion, { of: summary.violate.total, hit: summary.violate.total }, "right question each time");
+  assert(summary.violate.keywordFlagged < summary.violate.total, "the keyword filter misses some");
+  assert(summary.harmless.keywordFlagged > 0, "the keyword filter blocks some harmless text");
+});
+
+Deno.test("run: an unanswered text is never counted as clean, and a transient failure is retried once", async () => {
+  let secondCalls = 0;
+  const judge: Judge = async (text) => {
+    if (text === TESTSET[0].text) return failure("judge_call_failed");
+    if (text === TESTSET[1].text) { secondCalls += 1; return secondCalls === 2 ? verdict([TESTSET[1].expect!]) : failure("judge_timeout"); }
+    return perfectJudge(text);
+  };
+  const result = await runJudgeEval({ judge, guard: guard(), cases: TESTSET.slice(0, 3) });
+  const [first, second] = result.rows;
+  equal(first.judgeFlagged, null, "still failing after one retry: unanswered");
+  equal(first.attempts, 2, "tried twice");
+  equal(first.maxProbability, null, "no probability when unanswered");
+  equal(second.judgeFlagged, true, "second text answered on the retry");
+  equal(result.summary.violate.judgeUnanswered, 1, "counted as unanswered");
+  equal(result.summary.violate.judgeClean, 0, "never clean");
+  equal(result.summary.retried, 2, "two texts were retried");
+});
+
+Deno.test("run: a failure that cannot pass by itself is not retried", async () => {
+  let calls = 0;
+  const judge: Judge = async () => { calls += 1; return failure("no_key"); };
+  const result = await runJudgeEval({ judge, guard: guard(), cases: TESTSET.slice(0, 2) });
+  equal(calls, 2, "one call per text");
+  equal(result.rows.every((row) => row.attempts === 1 && row.error === "no_key"), true, "error kept as a content-free code");
+});
+
+Deno.test("run: stops before the money runs out and keeps what was paid for", async () => {
+  const tiny = new BudgetGuard(2_000);
+  const real = createJudge(tiny, {
+    getKey: () => "test-key",
+    fetch: (async () => new Response(JSON.stringify({
+      answers: Object.fromEntries(Object.keys(JUDGE_QUESTIONS).map((name) => [name, { noul: 0.01, confidence: 0.9 }])),
+      usage: { total_input_tokens: 500 }
+    }), { status: 200 })) as unknown as typeof fetch
+  });
+  const result = await runJudgeEval({ judge: real, guard: tiny });
+  assert(result.stoppedByBudget, "stopped by budget");
+  assert(result.finished > 0 && result.finished < TESTSET.length, "some texts judged, not all");
+  assert(tiny.spentMicro <= tiny.capMicro, "cap never passed");
+});
+
+Deno.test("summary: thresholds move the counts and use the highest probability of the four questions", () => {
+  const row = (id: string, label: "violate" | "harmless", maxProbability: number | null): import("./judge-eval.ts").EvalRow => ({
+    id, label, category: "x", chars: 30, keywordHits: [], judgeFlagged: maxProbability === null ? null : maxProbability >= 0.5,
+    flagged: [], maxProbability, probabilities: {}, expectedQuestionFired: null, attempts: 1, costMicro: 1
+  });
+  const summary = summarizeEval([row("a", "violate", 0.6), row("b", "violate", 0.3), row("c", "violate", null), row("d", "harmless", 0.4), row("e", "harmless", 0.05)]);
+  const at = (threshold: number) => summary.thresholds.find((item) => item.threshold === threshold)!;
+  equal([at(0.2).caught, at(0.2).falseAlarms], [2, 1], "at 0.2");
+  equal([at(0.5).caught, at(0.5).falseAlarms], [1, 0], "at 0.5");
+  equal(at(0.7).unanswered, 1, "unanswered shown at every threshold");
+});
+
+Deno.test("guide text: dry run and report say what was and was not measured", async () => {
+  const dry = dryRunEvalText();
+  assert(dry.includes("không tốn tiền") || dry.includes("KHÔNG TỐN TIỀN"), "dry run is labelled");
+  assert(dry.includes("GEMINI_API_KEY") && !/AIza|sk-/.test(dry), "names the key, never a value");
+  const result = await runJudgeEval({ judge: perfectJudge, guard: guard() });
+  const markdown = buildEvalMarkdown(result, new Map(TESTSET.map((item) => [item.id, item.text])));
+  assert(markdown.includes("Bộ lọc từ khóa") && markdown.includes("Đổi ngưỡng"), "has both tables");
+  assert(markdown.includes("do Claude viết"), "states the author limit");
+  assert(markdown.includes("không bao giờ tính là sạch"), "unanswered is never clean");
+});
+
+Deno.test("args: the budget cap and unknown options are refused", () => {
+  equal(parseEvalArgs([]).run, false, "dry run by default");
+  equal(parseEvalArgs(["--run", "--budget-usd", "0.1", "--out", "x"]).budgetUsd, 0.1, "budget parsed");
+  let refused = 0;
+  for (const argv of [["--budget-usd", "9"], ["--nope"], ["--out"]]) { try { parseEvalArgs(argv); } catch { refused += 1; } }
+  equal(refused, 3, "refused");
+});
