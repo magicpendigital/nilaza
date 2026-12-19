@@ -4,7 +4,11 @@ import { generateWithModelRoute } from "../_shared/model-router.ts";
 import { safeJsonParse, sanitizeProviderMetadata } from "../_shared/model-provider.ts";
 import { councilContract } from "../_shared/council-contract.ts";
 import { replaceHiddenSlugs } from "../_shared/guide-replacements.ts";
-import { accountTierPolicy, councilAllowance, localDayStart } from "../_shared/account-tier-policy.ts";
+import { accountTierPolicy, localDayStart } from "../_shared/account-tier-policy.ts";
+import { AiRequestError, aiAuthUserOrUnavailable, guardAiJsonRequest } from "../_shared/ai-request-guard.ts";
+import { claimDailyAttempt } from "../_shared/daily-attempts.ts";
+import { claimCouncilTurn, COUNCIL_EVENTS, councilTurnNeedsRefund, type CouncilReleaseReason } from "./quota.ts";
+import { assertCouncilInputBounds, COUNCIL_MAX_REQUEST_BYTES } from "./request.ts";
 import { configuredDailyLimit, readActiveFeatureConfig } from "../_shared/feature-config.ts";
 import { safetyRedirectFor } from "../_shared/crisis-safety.ts";
 import { featurePaused, featurePausedBody } from "../_shared/feature-switch.ts";
@@ -342,8 +346,29 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return jsonResponse({ error: "Method not allowed" }, 405);
 
+  // Set once a turn is claimed; any exit without a usable AI answer gives the claim back (lô 2.1).
+  let releaseClaim: ((reason: CouncilReleaseReason) => Promise<void>) | undefined;
   try {
-    const input = (await req.json()) as CouncilInput;
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
+    const authHeader = req.headers.get("Authorization") ?? "";
+    const supabase = supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: authHeader } }
+    }) : null;
+    // Owner decision 2026-10-31: AI Council needs a signed-in account. Lô 2.1: verified sign-in first, then a body
+    // bounded in size (96 KB) and read time (5 s); no body read, prompt lookup or model work before that.
+    const { input: requestInput, userId } = await guardAiJsonRequest(req, {
+      configured: Boolean(supabase),
+      maxBytes: COUNCIL_MAX_REQUEST_BYTES,
+      authenticate: async (token) => {
+        if (!supabase) return null;
+        const { data, error } = await supabase.auth.getUser(token);
+        return aiAuthUserOrUnavailable(data?.user, error);
+      }
+    });
+    if (!supabase) return jsonResponse({ error: "ai_unavailable" }, 503);
+    assertCouncilInputBounds(requestInput);
+    const input = requestInput as CouncilInput;
     const language = input.language ?? "vi";
     const userMessage = input.userMessage?.trim();
     const selectedPersonas = input.selectedPersonas ?? [];
@@ -356,42 +381,16 @@ serve(async (req) => {
       return jsonResponse({ error: "AI Council requires userMessage and at least two selectedPersonas" }, 400);
     }
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL");
-    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
-    const authHeader = req.headers.get("Authorization");
-    let supabase: ReturnType<typeof createClient> | null = null;
-    let userId: string | undefined;
-    let runtimeConfig = {
-      template: inputTemplate(input),
-      source: "mobile_payload" as "supabase_active_config" | "mobile_payload",
-      configVersionId: undefined as string | undefined,
-      configVersion: input.councilVersion
-    };
     let persistenceStatus = "skipped";
     let remoteSessionId: string | undefined;
+    const publishedConfig = await readPublishedCouncilConfig(supabase, input);
+    const runtimeConfig = {
+      template: publishedConfig.template,
+      source: publishedConfig.source,
+      configVersionId: publishedConfig.configVersionId,
+      configVersion: publishedConfig.configVersion ?? input.councilVersion
+    };
 
-    if (supabaseUrl && supabaseAnonKey && authHeader) {
-      supabase = createClient(supabaseUrl, supabaseAnonKey, {
-        global: { headers: { Authorization: authHeader } }
-      });
-      const accessToken = authHeader.replace(/^Bearer\s+/i, "");
-      const { data: userData, error: userError } = await supabase.auth.getUser(accessToken);
-      if (!userError && userData.user) {
-        userId = userData.user.id;
-        const publishedConfig = await readPublishedCouncilConfig(supabase, input);
-        runtimeConfig = {
-          template: publishedConfig.template,
-          source: publishedConfig.source,
-          configVersionId: publishedConfig.configVersionId,
-          configVersion: publishedConfig.configVersion ?? input.councilVersion
-        };
-      } else {
-        persistenceStatus = "auth_error";
-      }
-    }
-
-    // Owner decision 2026-10-31: AI Council needs a signed-in account and follows the shared daily allowance.
-    if (!supabase || !userId) return jsonResponse({ error: "sign_in_required", message: "Sign in to use AI Council." }, 401);
     // A safety message is answered before the allowance, so it never uses the day's council.
     const redirect = safetyRedirectFor(userMessage, language);
     if (redirect) {
@@ -414,16 +413,31 @@ serve(async (req) => {
       dailyCouncils: configuredDailyLimit(featureConfig, councilDefaults.dailyCouncils),
       followUpsPerCouncil: featureConfig?.followUps ?? councilDefaults.followUpsPerCouncil
     };
-    // Read one event more than the day's total allowance so a configured limit above 50 events is still enforced (default 5).
-    const { data: todaysEvents, error: usageReadError } = await supabase.from("usage_events")
-      .select("metadata")
-      .eq("user_id", userId)
-      .eq("event_name", "ai_council_turn_generated")
-      .gte("created_at", localDayStart().toISOString())
-      .limit(Math.max(50, councilLimits.dailyCouncils * (1 + councilLimits.followUpsPerCouncil) + 1));
-    if (usageReadError || !todaysEvents) return jsonResponse({ error: "usage_check_unavailable", message: "Usage could not be checked. Try again shortly." }, 503);
-    const allowance = councilAllowance(todaysEvents as Array<{ metadata?: { opening?: boolean } | null }>, isOpening, { ...accountTierPolicy, council: councilLimits });
-    if (allowance.allowed === false) return jsonResponse({ error: allowance.reason, message: "You have reached today's AI Council limit. Please return tomorrow." }, 429);
+    // Lô 2.1: claim the turn atomically (nilaza_claim_daily_attempt) BEFORE any model work; see quota.ts.
+    const claimNow = new Date();
+    const dayStart = localDayStart(claimNow);
+    const claim = await claimCouncilTurn(isOpening, councilLimits, {
+      readToday: async () => {
+        // Legacy rows from the previous build and refunds; read enough rows for a configured limit above 50 events.
+        const { data, error } = await supabase.from("usage_events")
+          .select("event_name, metadata")
+          .eq("user_id", userId)
+          .in("event_name", [COUNCIL_EVENTS.generated, COUNCIL_EVENTS.released])
+          .gte("created_at", dayStart.toISOString())
+          .limit(Math.max(200, councilLimits.dailyCouncils * (1 + councilLimits.followUpsPerCouncil) + 50));
+        return error || !Array.isArray(data) ? null : data as Array<{ event_name?: unknown; metadata?: unknown }>;
+      },
+      claim: (eventName, limit) => claimDailyAttempt(supabase as never, { userId, eventName, feature: "ai_council", limit, now: claimNow }),
+      release: async (scope, reason) => {
+        const { error } = await supabase.from("usage_events").insert({
+          user_id: userId, event_name: COUNCIL_EVENTS.released, feature: "ai_council", metadata: { scope, reason }
+        });
+        if (error) throw new Error("release_failed");
+      }
+    });
+    if (claim.status === "unavailable") return jsonResponse({ error: "usage_check_unavailable", message: "Usage could not be checked. Try again shortly." }, 503);
+    if (claim.status === "limit_reached") return jsonResponse({ error: claim.reason, message: "You have reached today's AI Council limit. Please return tomorrow." }, 429);
+    releaseClaim = claim.release;
 
     const runtimePersonas = await runtimePersonasFromTemplate(supabase, selectedPersonas, runtimeConfig.template.rosterSlugs);
     const maxGuides = Math.max(2, Math.min(runtimeConfig.template.maxGuidesPerTurn ?? runtimePersonas.length, 4));
@@ -498,6 +512,13 @@ serve(async (req) => {
     const parsedCouncil = parseCouncilOutput(generation.text, fallbackTurns, selectedRuntimePersonas, language);
     const turns = parsedCouncil.turns;
     const transcriptSummary = parsedCouncil.transcriptSummary ?? `${turns.length} guides responded to one ${runtimeConfig.template.meetingMode ?? "council"} turn with sanitized context only.`;
+    // Lô 2.1: no usable AI answer (canned fallback or unreadable output) gives the claim back (capped per day).
+    const refunded = councilTurnNeedsRefund(generation, parsedCouncil.parsed);
+    if (refunded) {
+      const release = releaseClaim;
+      releaseClaim = undefined;
+      await release?.("model_unavailable");
+    }
 
     if (supabase && userId) {
         if (generation.moderationStatus === "blocked") {
@@ -597,6 +618,9 @@ serve(async (req) => {
               persistence: messageError ? "message_error" : "stored",
               model: sanitizeProviderMetadata(generation),
               modelOutputParsed: parsedCouncil.parsed,
+              // Lô 2.1: counted by the claim rows, not by this row (rows without it are the previous build's).
+              quotaClaim: true,
+              refunded,
               ...systemPromptMetadata
             }
           });
@@ -614,6 +638,7 @@ serve(async (req) => {
       personaId: appIdByRuntimeId.get(turn.personaId) ?? turn.personaId,
       replyToPersonaId: turn.replyToPersonaId ? appIdByRuntimeId.get(turn.replyToPersonaId) ?? turn.replyToPersonaId : turn.replyToPersonaId
     }));
+    releaseClaim = undefined;
     return jsonResponse({
       schemaVersion: outputSchema,
       councilContractVersion: councilContract.version,
@@ -636,6 +661,13 @@ serve(async (req) => {
       remoteSessionId
     });
   } catch (error) {
+    // Lô 2.1: an error after the claim means no answer reached the person; give the claim back.
+    if (releaseClaim) await releaseClaim("error").catch(() => undefined);
+    if (error instanceof AiRequestError) {
+      // Same 401 body as before the guard, so the app keeps showing "sign in to use the council".
+      if (error.status === 401) return jsonResponse({ error: "sign_in_required", message: "Sign in to use AI Council." }, 401);
+      return jsonResponse({ error: error.code }, error.status);
+    }
     return jsonResponse({ error: error instanceof Error ? error.message : "Unknown error" }, 400);
   }
 });

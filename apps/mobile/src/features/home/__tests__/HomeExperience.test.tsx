@@ -1,7 +1,8 @@
 import React from "react";
 import { Image, StyleSheet, Text } from "react-native";
 import { act, fireEvent, render } from "@testing-library/react-native";
-import { HomeExperience, SIGN_STRIP_HEIGHT, homeGoalSuggestion, homeSubtitle, signFocusY, signStripOffset } from "../HomeExperience";
+import { HomeExperience, SIGN_STRIP_HEIGHT, homeGoalSuggestion, homeSubtitle, homeTopicSuggestion, signFocusY, signStripOffset } from "../HomeExperience";
+import { VERTICAL_FRAME } from "../../../a2ui/cardSpec";
 
 // The book quote card loads through bookQuoteService, which caches in device storage.
 jest.mock("@react-native-async-storage/async-storage", () => require("@react-native-async-storage/async-storage/jest/async-storage-mock"));
@@ -175,23 +176,39 @@ it("every Home card has a target and a visible action label", () => {
   const screen = render(<HomeExperience {...baseProps} onAstrology={onAstrology} onWritePrompt={onWritePrompt} primaryGoal="love" />);
   fireEvent.press(screen.getByLabelText("Bầu trời của bạn. Thêm ngày sinh để nhận lời nhắn theo cung mỗi ngày. Xem bầu trời của bạn"));
   expect(onAstrology).toHaveBeenCalledTimes(1);
-  expect(screen.getByText("Trải bài →")).toBeTruthy();
-  expect(screen.getByText("Hỏi Nilaza →")).toBeTruthy();
-  expect(screen.getByText("Viết →")).toBeTruthy();
+  // The arrow follows a no-break space so it never wraps alone (boards flex0-Rail).
+  expect(screen.getByText("Trải bài\u00a0→")).toBeTruthy();
+  expect(screen.getByText("Hỏi Nilaza\u00a0→")).toBeTruthy();
+  expect(screen.getByText("Viết vào nhật ký\u00a0→")).toBeTruthy();
   fireEvent.press(screen.getByLabelText("Viết về một mối quan hệ. Viết vào nhật ký"));
   expect(onWritePrompt).toHaveBeenCalledWith("Viết về một mối quan hệ");
 });
 
-it("shows the whole picture on the two rail picture cards: 3:2 frame of the 150-wide card, contain (Owner 03/12/2026, A1)", () => {
+it("shows the whole picture on the tarot rail card: the 144 x 96 frame of the vertical flexible card, contain (boards flex0-Rail, Owner 17/12/2026)", () => {
   const screen = render(<HomeExperience {...baseProps} primaryGoal="love" />);
-  const frames = screen.UNSAFE_getAllByType(Image).filter(image => image.props.resizeMode === "contain" && StyleSheet.flatten(image.props.style)?.height === 100);
-  expect(frames).toHaveLength(2);
-  for (const frame of frames) {
-    const style = StyleSheet.flatten(frame.props.style);
-    // A fixed 100 high on the 150-wide card is exactly 3:2. aspectRatio on this percent-width Image rendered about 600 high on the phone (13/12/2026).
-    expect(style.aspectRatio).toBeUndefined();
-    expect(style.width).toBe("100%");
-  }
+  const frames = screen.UNSAFE_getAllByType(Image).filter(image => image.props.resizeMode === "contain" && StyleSheet.flatten(image.props.style)?.height === VERTICAL_FRAME.height);
+  // Only the tarot card has a picture now; the ask and journal cards are compact cards with a small icon.
+  expect(frames).toHaveLength(1);
+  const style = StyleSheet.flatten(frames[0].props.style);
+  // A fixed number frame, never aspectRatio on a percent width (that rendered about 600 high on the phone, 13/12/2026).
+  expect(style.aspectRatio).toBeUndefined();
+  expect(style.width).toBe(VERTICAL_FRAME.width);
+});
+
+it("lays the \"Dành cho bạn\" cards in one FlexRail: a vertical tarot card then the compact pair, all with today's spoken labels", () => {
+  const onGoalSuggestion = jest.fn(), onAsk = jest.fn(), onWritePrompt = jest.fn();
+  const screen = render(<HomeExperience {...baseProps} primaryGoal="self" onGoalSuggestion={onGoalSuggestion} onAsk={onAsk} onWritePrompt={onWritePrompt} />);
+  expect(screen.getByTestId("home-for-you-rail")).toBeTruthy();
+  expect(screen.getByLabelText("Dành cho bạn · Bản thân")).toBeTruthy();
+  const goal = homeTopicSuggestion("self", "vi");
+  fireEvent.press(screen.getByLabelText(`${goal.title}. ${goal.detail}`));
+  expect(onGoalSuggestion).toHaveBeenCalledWith("self");
+  fireEvent.press(screen.getByLabelText(`${goal.person.title}. ${goal.person.detail}`));
+  expect(onAsk).toHaveBeenCalledWith(goal.person.prefill);
+  // The compact card keeps only the title and the button: the detail line is read aloud, not shown.
+  expect(screen.queryByText(goal.person.detail)).toBeNull();
+  fireEvent.press(screen.getByLabelText(`${goal.journalPrompt}. Viết vào nhật ký`));
+  expect(onWritePrompt).toHaveBeenCalledWith(goal.journalPrompt);
 });
 
 it("slides each zodiac picture inside the 70-high strip so the subject shows, not the middle of the scene (Owner 13/12/2026, Ma Kết lost its head)", () => {

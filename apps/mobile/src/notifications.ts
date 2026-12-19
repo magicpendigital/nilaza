@@ -1,6 +1,12 @@
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
+import { newGuestDeviceId } from "./features/tarot/guestDraw";
+import { loadJson, saveJson } from "./storage";
 import { DevicePushRegistration, Language, NotificationPermissionState } from "./types";
+
+// One random id per install (not a user id, no hardware data). The server revokes a registration by user_id + device_id,
+// so a fixed id per platform would let one phone's opt-out revoke every phone of the same account on that platform.
+export const notificationDeviceIdKey = "nilaza.notifications.deviceId";
 
 const androidDefaultChannelId = "nilaza-reflections";
 
@@ -16,8 +22,19 @@ export function notificationPlatform(): DevicePushRegistration["platform"] {
   return "unknown";
 }
 
-export function notificationDeviceId() {
-  return `nilaza-${notificationPlatform()}`;
+const STORED_DEVICE_ID = /^nilaza-(?:ios|android|web|unknown)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let cachedDeviceId: Promise<string> | undefined;
+
+// Created once and kept; if storage fails the id still holds for the session (the next registration just refreshes the row).
+export function notificationDeviceId(): Promise<string> {
+  cachedDeviceId ??= (async () => {
+    const stored = await loadJson<string | null>(notificationDeviceIdKey, null);
+    if (typeof stored === "string" && STORED_DEVICE_ID.test(stored)) return stored;
+    const created = `nilaza-${notificationPlatform()}-${newGuestDeviceId()}`;
+    await saveJson(notificationDeviceIdKey, created);
+    return created;
+  })();
+  return cachedDeviceId;
 }
 
 export async function getNotificationPermissionState(): Promise<NotificationPermissionState> {
@@ -75,7 +92,7 @@ export async function buildDevicePushRegistration(language: Language): Promise<D
   const expoPushToken = permissionStatus === "granted" ? await getExpoPushTokenSafe() : undefined;
   return {
     expoPushToken,
-    deviceId: notificationDeviceId(),
+    deviceId: await notificationDeviceId(),
     platform: notificationPlatform(),
     permissionStatus,
     locale: language,
