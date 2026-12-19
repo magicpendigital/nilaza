@@ -22,6 +22,10 @@ export type DeletionDeps = {
   // Billing lot 3: deletes the subscription-management customer; true when it is gone (2xx or 404).
   // Absent when billing is not configured, and the step is then skipped.
   deleteBillingCustomer?: (userId: string) => Promise<boolean>;
+  // Lot 1.1 (2026-12-18): true when the account has a purchase record from the subscription-management
+  // provider (a RevenueCat row in public.subscriptions). Used only when deleteBillingCustomer is absent:
+  // such an account must not be deleted while its customer record at the provider would survive.
+  hasBillingCustomer?: (userId: string) => Promise<boolean>;
 };
 
 const json = (body: unknown, status = 200) =>
@@ -67,6 +71,14 @@ export function createAccountDeleteHandler(depsFor: (req: Request) => DeletionDe
         try { await deps!.rpc("nilaza_account_delete_finish", { p_subject_hash: subjectHash, p_ok: false, p_error_code: code }); } catch { /* retry stays possible */ }
         return json({ error: "deletion_incomplete", retry: true }, 502);
       };
+
+      // Fail closed before anything is removed: without the billing key the provider's customer record of
+      // someone who bought would outlive the account. A failed lookup is treated the same way.
+      if (!deps!.deleteBillingCustomer && deps!.hasBillingCustomer) {
+        let known: boolean;
+        try { known = await deps!.hasBillingCustomer(userId); } catch { return await fail("billing_lookup_failed"); }
+        if (known) return await fail("billing_not_configured");
+      }
 
       let purge: RpcResult;
       try { purge = await deps!.rpc("nilaza_account_delete_purge", { p_user: userId, p_subject_hash: subjectHash, p_email_hash: emailHash }); }

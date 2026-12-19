@@ -3,14 +3,20 @@ title: "Delete your account and data"
 description: "How to delete a Nilaza account, what is deleted and what is kept."
 locale: en
 slug: account-deletion
-updatedAt: 2026-12-02
+updatedAt: 2026-12-18
 ---
 
 ## Delete in the app
 
-Open **Me › Account › Delete account**, read the explanation and confirm twice. You need to be signed in. Deletion cannot be undone.
+You need to be signed in.
 
-If you do not see this option yet, the app version you use has not turned on in-app deletion; use the method below.
+1. Open the **Me** tab, scroll down to the **Account** group and choose **Delete account** (the last row).
+2. Read the explanation of what is deleted and about subscriptions.
+3. Type **DELETE** in the confirmation box, then tap **Delete permanently**.
+
+To stop, tap the back button at the top of the screen before you tap **Delete permanently**. Deletion cannot be undone. Once it is done, the app clears the account's data on your phone and signs you out.
+
+If the app says your account could not be deleted yet, your account still exists; try again later or use the method below. If you do not see **Delete account**, the app version you use has not turned this on yet; update the app or use the method below.
 
 ## If you have Premium
 
