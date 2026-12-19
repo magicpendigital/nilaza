@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 19/12/2026** — Lô 2.1: Hội đồng giữ chỗ lượt dùng nguyên tử (chờ Owner duyệt deploy `ai-council`). Lô 1.1 (nút Xóa tài khoản bật; chờ Owner duyệt deploy `account-delete` + khóa RevenueCat). Lịch sử: [`docs/status/archive/2026-12-18-plan-history.md`](docs/status/archive/2026-12-18-plan-history.md); việc chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 19/12/2026** — Lô 2.1: Hội đồng giữ chỗ nguyên tử (chờ duyệt deploy `ai-council`). 19/12 thẻ 3a (#235); Lô 1.1 (nút Xóa tài khoản bật; chờ Owner duyệt deploy `account-delete` + khóa RevenueCat). Lịch sử: [`docs/status/archive/2026-12-18-plan-history.md`](docs/status/archive/2026-12-18-plan-history.md); việc chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -55,7 +55,7 @@ Bảng rà soát 30/10: 107 mục, **53 xong / 36 một phần / 18 chưa làm**
 ### App
 
 - ⛔ Xóa tài khoản: giao diện và hàm có, nhưng `accountDeleteLive=false` (`apps/mobile/App.tsx:228`) nên mọi bản build ẩn nút; Play bắt buộc (PR-01, lô 1.1) — [web](docs/feature-plans/web-account-deletion-page-2026-11-11.json), [RevenueCat](docs/feature-plans/revenuecat-account-deletion-legal-2026-11-16.json).
-- 🟡 Thẻ linh hoạt: bước 0 ✅ (PR #215, #219), bước 2 ✅ gộp `main` 18/12 (PR #221: FlexCard, FlexRail, trang xem thử chỉ khi phát triển; chưa dùng ở Trang chủ); bước 3 ở Trang chủ cần bản vẽ duyệt — [bước 2](docs/feature-plans/flex-card-ui-2026-12-18.json), [bước 0](docs/feature-plans/flex-card-step0-2026-12-17.json).
+- 🟡 Thẻ linh hoạt: bước 0 ✅ (#215, #219), bước 2 ✅ (#221), bước 3a (#235, chờ duyệt gộp): hàng «Dành cho bạn» dùng FlexRail; chưa thử điện thoại. 3b (thẻ cung/mời vào hàng, «Để sau») cần bản vẽ cả Trang chủ — [3a](docs/feature-plans/flex-card-home-rail-2026-12-19.json), [bước 2](docs/feature-plans/flex-card-ui-2026-12-18.json).
 - 🟡 «Ai đọc được chuyện bạn kể» bản rút gọn (18/12): có trang ở Tôi › Riêng tư & dữ liệu; còn `EXPO_PUBLIC_SUPPORT_EMAIL` (Owner đặt trên EAS), khung khách, thẻ nhanh S30–S32 — [hồ sơ](docs/feature-plans/customer-privacy-c4-lot-2026-12-18.json).
 - 🟡 Màn «Gói của bạn» và nhãn «Thông báo» (17/12, PR #218); P3, P6, S24, S25, S27, S29 chờ lô sau — [hồ sơ](docs/feature-plans/customer-plan-screen-lot1-2026-12-17.json).
 - 🟡 «Hai hệ cùng nhìn bạn»: 72 khối còn là bản nháp, màn ghi «Bản thử» — [hồ sơ](docs/feature-plans/two-systems-h0-h1-2026-11-28.json).
