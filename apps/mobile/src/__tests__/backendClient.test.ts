@@ -513,6 +513,20 @@ describe("backendClient", () => {
       expect(headers.Authorization).toBeUndefined();
     });
 
+    it("pack 1: a signed-out guest scope (no token) still reaches the public function; a closed scope does not", async () => {
+      const guestCards = [{ id: "major-00-the-fool", positionKey: "daily", reversed: false }];
+      const okBody = { status: "guest_draw", spread: "daily-one", topic: "open", lockDate: "2026-11-16", nextDrawAt: "2026-11-16T17:00:00.000Z", cards: guestCards };
+      const input = { deviceId: "8d2b6f1e-5c3a-4e7b-9a10-2f4c6d8e0a13", spread: "daily-one", topic: "open" };
+      const signedOutScope = { userId: undefined, accessToken: undefined, active: true } as unknown as NonNullable<typeof backendOptions.session>;
+      const guestOptions = { baseUrl: "https://abc.supabase.co/functions/v1", apiKey: "anon-key-for-tests", session: signedOutScope, timeoutMs: 1000 };
+      mockFetch.mockResolvedValueOnce({ ok: true, status: 200, json: async () => okBody });
+      await expect(requestGuestTarotDraw(input, guestOptions)).resolves.toMatchObject({ cards: guestCards });
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      const closedScope = { ...signedOutScope, active: false } as unknown as NonNullable<typeof backendOptions.session>;
+      await expect(requestGuestTarotDraw(input, { ...guestOptions, session: closedScope })).rejects.toMatchObject({ reason: "offline" });
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+    });
+
     it("pack 1: a guest draw that the server cannot give (secret not set, busy, malformed, offline) is a BackendUnavailableError, never local cards", async () => {
       const guestInput = { deviceId: "8d2b6f1e-5c3a-4e7b-9a10-2f4c6d8e0a13", spread: "daily-one", topic: "open" };
       mockFetch.mockResolvedValueOnce({ ok: false, status: 503, json: async () => ({ error: "guest_draw_unavailable" }) });
