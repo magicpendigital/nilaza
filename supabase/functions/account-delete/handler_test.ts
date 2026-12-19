@@ -11,6 +11,8 @@ function fixture(over: Partial<{
   anonymous: boolean; unauthenticated: boolean;
   // Billing lot 3: undefined = billing not configured (no dep); otherwise the dep's outcome.
   billing: "gone" | "failed" | "throws";
+  // Lot 1.1: undefined = no lookup dep; otherwise whether the account has a RevenueCat purchase record.
+  billingKnown: boolean | "throws";
 }> = {}) {
   const calls: string[] = []; const rpcs: Rpc[] = []; let deleted = 0; const billingUsers: string[] = [];
   const deps: DeletionDeps = {
@@ -19,6 +21,13 @@ function fixture(over: Partial<{
         calls.push("deleteBillingCustomer"); billingUsers.push(userId);
         if (over.billing === "throws") return Promise.reject(new Error("rc down sk_secret_value"));
         return Promise.resolve(over.billing === "gone");
+      }
+    } : {}),
+    ...(over.billingKnown !== undefined ? {
+      hasBillingCustomer: (userId: string) => {
+        calls.push("hasBillingCustomer"); billingUsers.push(userId);
+        if (over.billingKnown === "throws") return Promise.reject(new Error("relation public.subscriptions exploded"));
+        return Promise.resolve(over.billingKnown === true);
       }
     } : {}),
     authenticate: () => Promise.resolve(over.unauthenticated ? null : { id: USER, isAnonymous: over.anonymous ?? false }),
@@ -187,6 +196,41 @@ Deno.test("billing is not touched when the purge fails or the account is staff",
   assert(!purge.calls.includes("deleteBillingCustomer"));
   const staff = fixture({ billing: "gone", begin: { status: "staff_blocked" } }); await staff.handler(post(ok));
   assert(!staff.calls.includes("deleteBillingCustomer"));
+});
+
+Deno.test("billing key missing but the account bought through RevenueCat: stop before anything is removed", async () => {
+  const f = fixture({ billingKnown: true }); const r = await f.handler(post(ok)); const text = await r.text(); const body = JSON.parse(text);
+  assert(r.status === 502 && body.error === "deletion_incomplete" && body.retry === true && body.status === undefined);
+  assert(!f.calls.includes("nilaza_account_delete_purge") && !f.calls.includes("deleteUser") && f.deleted() === 0, f.calls.join(","));
+  const finish = f.rpcs.at(-1)!;
+  assert(finish.name === "nilaza_account_delete_finish" && finish.args.p_ok === false && finish.args.p_error_code === "billing_not_configured");
+  assert(f.billingUsers.length === 1 && f.billingUsers[0] === USER, "the lookup uses the verified user id only");
+  assert(!text.includes("billing_not_configured") && !text.includes(USER), "the internal reason stays in the deletion record");
+});
+
+Deno.test("billing key missing and the purchase lookup fails: fail closed without leaking", async () => {
+  const f = fixture({ billingKnown: "throws" }); const r = await f.handler(post(ok)); const text = await r.text();
+  assert(r.status === 502 && JSON.parse(text).retry === true && !text.includes("exploded") && !text.includes("subscriptions"));
+  assert(!f.calls.includes("nilaza_account_delete_purge") && f.deleted() === 0);
+  assert(f.rpcs.at(-1)!.args.p_error_code === "billing_lookup_failed");
+});
+
+Deno.test("billing key missing and no purchase record: deletion completes without the provider step", async () => {
+  const f = fixture({ billingKnown: false }); const r = await f.handler(post(ok));
+  assert(r.status === 200 && (await r.json()).status === "completed" && f.deleted() === 1);
+  assert(f.calls.join(",") === "nilaza_account_delete_begin,getEmail,hasBillingCustomer,nilaza_account_delete_purge,deleteUser,nilaza_account_delete_finish", f.calls.join(","));
+});
+
+Deno.test("billing key present: the purchase lookup is not needed and the provider delete runs", async () => {
+  const f = fixture({ billing: "gone", billingKnown: true }); const r = await f.handler(post(ok));
+  assert(r.status === 200 && !f.calls.includes("hasBillingCustomer") && f.calls.includes("deleteBillingCustomer") && f.deleted() === 1);
+});
+
+Deno.test("staff and completed requests never reach the purchase lookup", async () => {
+  const staff = fixture({ billingKnown: true, begin: { status: "staff_blocked" } }); await staff.handler(post(ok));
+  assert(!staff.calls.includes("hasBillingCustomer"));
+  const done = fixture({ billingKnown: true, begin: { status: "completed" } }); assert((await done.handler(post(ok))).status === 200);
+  assert(!done.calls.includes("hasBillingCustomer"));
 });
 
 Deno.test("a second request after success is safe", async () => {
