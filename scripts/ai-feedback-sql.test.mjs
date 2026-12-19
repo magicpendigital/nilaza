@@ -1,11 +1,19 @@
-import { PGlite } from '../output/mvp-20261002/quota-runtime/node_modules/@electric-sql/pglite/dist/index.js';
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+// PGlite comes from the pinned root devDependency (@electric-sql/pglite 0.5.8). NILAZA_PGLITE_MODULE may point at another
+// dist/index.js. Unlike the optional replays elsewhere, this file never skips: an unresolvable PGlite fails the run.
+async function loadPglite() {
+  const target = process.env.NILAZA_PGLITE_MODULE;
+  return (await import(target ? pathToFileURL(target).href : '@electric-sql/pglite')).PGlite;
+}
+const PGlite = await loadPglite();
+const lock = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
+
 test('feedback receipt, auth, privacy, triage and retention SQL executes with real PostgreSQL semantics', async () => {
-  const lock=JSON.parse(fs.readFileSync('output/mvp-20261002/quota-runtime/package-lock.json','utf8'));
   assert.equal(lock.packages['node_modules/@electric-sql/pglite'].version,'0.5.8');
   assert.equal(lock.packages['node_modules/@electric-sql/pglite'].integrity,'sha512-n9tsbUOhwx2epK1V0ZG9Ar4SHWUju04dhmzZXiSBXwBoleOvIfals33NAaWgagQVAL4Rbvx/Ptsu3P+pA09f6Q==');
   const db=await PGlite.create();

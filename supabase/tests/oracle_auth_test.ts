@@ -46,21 +46,26 @@ for (const mode of ["invalid", "offline", "anonymous", "missing-env"]) {
   });
 }
 
-Deno.test("authenticated Oracle pins the compiled candidate and minimizes fallback event", async () => {
-  const { handler, writes } = harness();
-  const result = await handler(new Request("https://qa.invalid", {
-    method: "POST", headers: { authorization: "Bearer synthetic-token", "Content-Type": "application/json" }, body: JSON.stringify({ userMessage: "draw tarot", language: "en" })
-  }));
-  assertEquals(result.status, 200);
-  const body = await result.json();
-  assertEquals(body.intent, "tarot_handoff");
-  assertEquals(body.moderationStatus, "fallback");
-  assertEquals(body.generationReason, "provider_gate_pending");
-  assertEquals(body.providerDispatched, false);
-  assertEquals(body.promptProvenance.locale, "en");
-  assertEquals(body.persistenceStatus, "stored");
-  assertEquals(writes.length, 1);
-  assertEquals(JSON.stringify(writes).includes("draw tarot"), false);
+// Since the Oracle answers with the model (2026-11-11), a configured factory always takes the model path: the shared
+// Chat+Oracle attempt is claimed through the service-role RPC before any model work. This harness has no service key,
+// so the claim is unavailable and the call must fail closed, with no provider call and no event written. The local
+// fallback body (tarot handoff, minimal event) is covered at handler level in ai-oracle-turn/handler_test.ts.
+Deno.test("authenticated Oracle refuses the call when the daily attempt cannot be claimed", async () => {
+  const previousFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = (() => { calls++; throw new Error("network dispatch forbidden when the claim is unavailable"); }) as typeof fetch;
+  try {
+    const { handler, writes } = harness();
+    const result = await handler(new Request("https://qa.invalid", {
+      method: "POST", headers: { authorization: "Bearer synthetic-token", "Content-Type": "application/json" }, body: JSON.stringify({ userMessage: "draw tarot", language: "en" })
+    }));
+    assertEquals(result.status, 503);
+    const body = await result.json();
+    assertEquals(body.error, "usage_check_unavailable");
+    assertEquals(body.reply, undefined);
+    assertEquals(calls, 0);
+    assertEquals(writes.length, 0);
+  } finally { globalThis.fetch = previousFetch; }
 });
 
 Deno.test("Oracle keeps crisis routing local and does not call the model", async () => {
@@ -77,18 +82,18 @@ Deno.test("Oracle keeps crisis routing local and does not call the model", async
   assertEquals(body.providerDispatched, false);
 });
 
-Deno.test("Oracle factory cannot activate a provider from available keys or request data", async () => {
+Deno.test("Oracle factory cannot dispatch a provider from available keys or request data without a usage claim", async () => {
   const previousFetch = globalThis.fetch;
   let calls = 0;
-  globalThis.fetch = (() => { calls++; throw new Error("network dispatch forbidden in source candidate"); }) as typeof fetch;
+  globalThis.fetch = (() => { calls++; throw new Error("network dispatch forbidden before the usage claim"); }) as typeof fetch;
   try {
     const { handler } = harness();
     const result = await handler(new Request("https://qa.invalid", {
       method: "POST", headers: { authorization: "Bearer synthetic-token", "Content-Type": "application/json" },
       body: JSON.stringify({ userMessage: "Reflect with me", language: "en" })
     }));
-    assertEquals(result.status, 200);
-    assertEquals((await result.json()).generationReason, "provider_gate_pending");
+    assertEquals(result.status, 503);
+    assertEquals((await result.json()).error, "usage_check_unavailable");
     assertEquals(calls, 0);
   } finally { globalThis.fetch = previousFetch; }
 });
