@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 18/12/2026** — Lô 0.1 (`claude/plan-cleanup-2026-12-18`, Owner duyệt gộp 18/12): PLAN rút từ 336 xuống ~120 dòng; lịch sử cũ (kể cả đoạn lô P0c 19/12) ở [`docs/status/archive/2026-12-18-plan-history.md`](docs/status/archive/2026-12-18-plan-history.md); việc chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 18/12/2026** — Lô 0.2 (`core-tests.yml`: Deno + SQL/Node test chạy mỗi PR). Lô 0.1: PLAN rút từ 336 xuống ~120 dòng; lịch sử cũ (kể cả đoạn lô P0c 19/12) ở [`docs/status/archive/2026-12-18-plan-history.md`](docs/status/archive/2026-12-18-plan-history.md); việc chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 

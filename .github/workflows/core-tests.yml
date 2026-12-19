@@ -1,0 +1,87 @@
+name: Core tests
+
+# Runs the backend test suites that the path-filtered Admin/Mobile workflows did not cover: every Deno test under
+# supabase/functions, supabase/tests and scripts/report-bench (billing, account deletion, RevenueCat, all AI functions),
+# the PGlite-backed SQL tests (ai-operations:test) and the Node tests that no other CI step ran.
+# No path filter on purpose: a change anywhere can break these, and a missed run is how they went unnoticed before.
+# No secrets are used. Deno tests import https://deno.land/std and https://esm.sh at test time, so the runner needs
+# outbound HTTPS (GitHub-hosted runners have it). No test file is excluded.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deno-tests:
+    name: Deno tests (Edge Functions and report-bench)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DENO_NO_UPDATE_CHECK: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+          cache: npm
+
+      # Deno is pinned through package-lock.json (devDependency "deno", resolved to 2.9.x). The platform binary
+      # arrives as an optional package, so --ignore-scripts is enough.
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Check the pinned Deno major version
+        run: |
+          npx deno --version
+          npx deno --version | head -n 1 | grep -E '^deno 2\.'
+
+      # Read and env only: no network, write or run permission is granted to the tests themselves.
+      - name: Deno tests for Edge Functions
+        run: npm run backend:deno:test
+
+      # report-bench also needs write access to a temp folder and reads only the three provider key names.
+      - name: Deno tests for report-bench
+        run: npm run report-bench:test
+
+  node-sql-tests:
+    name: AI operations SQL and extra Node tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      # PGlite comes from the pinned devDependency; scripts/ai-feedback-sql.test.mjs and
+      # scripts/model-route-publish-sql.test.mjs fail (never skip) when it cannot be loaded.
+      - name: AI operations tests (PGlite SQL replays)
+        run: npm run ai-operations:test
+
+      - name: Node tests that no other CI step covered
+        run: npm run core-extra:test
