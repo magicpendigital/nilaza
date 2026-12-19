@@ -1,0 +1,63 @@
+{
+ "schemaVersion": 1,
+ "batchId": "customer-privacy-c4-guest-2026-12-19",
+ "feature": "Trang «Ai đọc được chuyện bạn kể» (C4, khung khách V2 kèm thẻ S31) mở từ thanh «Xem thử Nilaza»",
+ "dataFiles": [
+  "docs/design/ux-analysis/customer-privacy-c4-guest-2026-12-19.copy.json"
+ ],
+ "reviewedAt": "2026-12-19",
+ "editor": "editor-in-chief agent (Claude Code, phiên này)",
+ "drafter": "Chữ lấy từ khung Pri-V2-35 đã duyệt 17/12; bốn câu sửa do người điều phối viết sau khi hai sub-agent độc lập đối chiếu mã; người rà là các sub-agent khác người soạn",
+ "panel": [
+  "language-translation",
+  "safety-ethics",
+  "code-fact-check"
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "scope": "Cả trang khách (17 chuỗi) so với mã trên main",
+   "verdict": "REVISE",
+   "note": "Lỗi mã: rút bài của khách không bao giờ tới máy chủ vì requestGuestTarotDraw dùng cấu hình đã bỏ địa chỉ máy chủ khi chưa đăng nhập (đã sửa trong lô, có kiểm thử). Chữ: «không gửi gì của bạn cho AI» dễ hiểu là không gì rời khỏi máy; «dùng một tính năng AI» hẹp hơn thực tế; lời hứa «cùng mã cho ra đúng lá» có điều kiện.",
+   "fixedKeys": [
+    "c4.v2.summary",
+    "c4.v2.ai.body",
+    "c4.v2.draw.body"
+   ]
+  },
+  {
+   "round": 2,
+   "scope": "Ba câu đã sửa",
+   "verdict": "REVISE-then-adopted",
+   "note": "summary và ai.body PASS. draw.body: câu cuối vẫn nghe như tự động; reviewer đề xuất nói rõ phải mở tiếp lá bài đã rút và tài khoản chưa rút cùng kiểu trong ngày; đã chép theo đề xuất, chưa qua vòng rà riêng và Owner đã duyệt câu cuối này ngày 19/12/2026."
+  }
+ ],
+ "changedStrings": [
+  {
+   "k": "c4.v2.summary",
+   "previousVi": "Bạn đang xem Nilaza không cần tài khoản. Ở chế độ này, Nilaza không có Nhật ký hay cuộc trò chuyện nào của bạn, và không gửi gì của bạn cho AI.",
+   "previousEn": "You are exploring Nilaza without an account. In this mode Nilaza has no Journal or conversation of yours, and sends nothing of yours to the AI."
+  },
+  {
+   "k": "c4.v2.ai.body",
+   "previousVi": "Không. Khi chưa có tài khoản, Nilaza không gửi gì của bạn cho AI. AI chỉ đọc khi bạn đăng nhập và dùng một tính năng AI, như nhắn cho một Người dẫn.",
+   "previousEn": "No. Without an account, Nilaza sends nothing of yours to the AI. The AI reads only when you are signed in and use an AI feature, such as messaging a Guide."
+  },
+  {
+   "k": "c4.v2.draw.body",
+   "previousVi": "Khi bạn rút một lá, ứng dụng gửi cho máy chủ một mã ngẫu nhiên của lần cài đặt này (không phải tên, email hay mã tài khoản) cùng loại trải bài. Máy chủ tự tính ngày hôm nay theo giờ Việt Nam, tính ra lá bài và trả lời, không lưu lá bài hay mã này vào cơ sở dữ liệu. Khi rút được, lá bài được giữ trên điện thoại này trong ngày; nếu bạn đăng nhập trong hôm nay, cùng mã đó cho ra đúng lá bài đó.",
+   "previousEn": "When you draw a card, the app sends the server a random code for this installation (not a name, email or account ID) and the type of spread. The server works out today’s date in Vietnam itself, calculates the card and replies; it does not save the card or this code in its database. When the draw succeeds, the card is kept on this phone for the day, and if you sign in today, the same code gives the same card."
+  }
+ ],
+ "notVerified": [
+  "Người rà đều là AI; không có chuyên gia con người (luật, ngôn ngữ).",
+  "Nhật ký kỹ thuật của nền tảng Supabase có giữ gì về yêu cầu rút bài không: chưa xác nhận; trang chỉ nói «không lưu vào cơ sở dữ liệu».",
+  "Chế độ khách có gửi sự kiện thống kê nào không: agent đọc mã không thấy công cụ thống kê và các cuộc gọi cần đăng nhập đều bị chặn khi chưa đăng nhập; chưa chạy trên máy thật.",
+  "Hàm tarot-guest-draw đang ACTIVE (v5, không cần JWT) nhưng chưa xác nhận khóa TAROT_GUEST_DRAW_SECRET đã đặt; không đọc bí mật."
+ ],
+ "ownerDecision": {
+  "date": "2026-12-19",
+  "status": "owner-approved",
+  "reference": "Owner «Duyệt cả hai» (ba câu sửa và sửa lỗi rút bài khách) và «Duyệt và gộp» (câu cuối đã viết lại của c4.v2.draw.body)."
+ }
+}
