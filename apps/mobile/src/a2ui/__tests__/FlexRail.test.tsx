@@ -60,6 +60,17 @@ it("no fade when everything fits", () => {
   expect(screen.queryByTestId("rail-fade", { includeHiddenElements: true })).toBeNull();
 });
 
+it("no fade when only the 20 dp trailing padding lies beyond the viewport (Home row of 370 dp on a 360 dp phone)", () => {
+  const screen = render(<FlexRail testID="rail" items={[vertical("a"), compact("b"), compact("c")]} />);
+  const scroll = screen.getByTestId("rail");
+  // content = 20 + 144 + 12 + 174 + 20 = 370: every card is visible at 360, only padding is cut
+  fireEvent(scroll, "layout", { nativeEvent: { layout: { width: 360, height: 208, x: 0, y: 0 } } });
+  expect(screen.queryByTestId("rail-fade", { includeHiddenElements: true })).toBeNull();
+  // a phone of 340 dp really hides part of the pair, so the fade comes back
+  fireEvent(scroll, "layout", { nativeEvent: { layout: { width: 340, height: 208, x: 0, y: 0 } } });
+  expect(screen.getByTestId("rail-fade", { includeHiddenElements: true })).toBeTruthy();
+});
+
 it("the invite card keeps its own two buttons inside a rail", () => {
   const screen = render(<FlexRail items={[vertical("a"), invite("Thêm ngày sinh?")]} />);
   expect(screen.getByLabelText("Thêm")).toBeTruthy();

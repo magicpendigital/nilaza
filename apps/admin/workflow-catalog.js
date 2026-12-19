@@ -445,7 +445,7 @@
   },
   {
     "path": "apps/mobile/App.tsx",
-    "sha256": "bdaac125e2df7fb7ccd84274412278ac82c9bcf31893c585ec77b7a9aae2632b"
+    "sha256": "d3cbc2b74eacd325d8d37f89fae00beaa063f7221fcafc06f06b1140ed5e8623"
   },
   {
     "path": "docs/FEATURE_PRD.md",
@@ -537,7 +537,7 @@
   },
   {
     "path": "supabase/functions/ai-council/index.ts",
-    "sha256": "a2a1071ca58e1d2e7b88bc81cba037b3da9a328e774e8b6255fea8cc2ff2c87f"
+    "sha256": "6674735a8fa2029317c83570429e6badc5f28f2aed87d559a423bbe3773b9333"
   },
   {
     "path": "supabase/functions/ai-daily-insight/index.ts",

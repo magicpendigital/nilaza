@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "taskId": "plan-cleanup-2026-12-18",
+  "ownerAgent": "backend_ai_agent",
+  "lane": "Docs and governance tooling: PLAN.md cleanup, Owner queue split, backlog sync, plan size check (batch 0.1 of the 18/12/2026 completion plan)",
+  "goal": "Bring PLAN.md back under its own limit of 200 lines and 400 characters per line by moving the old history verbatim into docs/status/archive, correct the stale statements found against the code, split the Owner decisions into docs/OWNER_QUEUE.md, sync the review backlog JSON, and add a size check wired into validate:governance.",
+  "successCriteria": [
+    "PLAN.md has at most 200 lines and no line over 400 characters; the full old text is preserved word for word in docs/status/archive/2026-12-18-plan-history.md with evidence for each correction.",
+    "docs/OWNER_QUEUE.md lists each pending Owner decision once and names which ones need separate approval under CLAUDE.md.",
+    "review-2026-10-30.json status changes are made only where code evidence exists; npm run validate:governance, the new node test and feature preflight pass."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md",
+    "docs/status/archive/2026-12-18-plan-history.md",
+    "docs/backlog/review-2026-10-30.json",
+    "scripts/check-plan-size.mjs",
+    "scripts/check-plan-size.test.mjs",
+    "package.json"
+  ],
+  "untouchedSurfaces": [
+    "No app, Admin, Edge Function, SQL, secret, setting or workflow file is changed; .github/workflows is left alone on purpose so other batches do not conflict.",
+    "package.json changes only the validate:governance script line."
+  ],
+  "impact": {
+    "entryPoint": "PLAN.md and docs/OWNER_QUEUE.md, the first files every agent and the Owner read; npm run validate:governance gains one check.",
+    "dataWrite": "None: documentation text, one JSON backlog file and a local check script only; no database or Admin data is written.",
+    "backendContract": "None: no endpoint, Edge Function or migration is touched.",
+    "adminVisibility": "None for users; Admin staging rebuilds on any push to main as usual.",
+    "privacySafety": "None: no user data, secret or personal detail is added; only text already in the repository is moved.",
+    "observability": "The new check fails CI with a clear Vietnamese message when PLAN.md grows past its limits or cites an unknown backlog code.",
+    "rollback": "git revert of the batch commit restores the old PLAN.md and removes the check."
+  },
+  "canonicalContracts": [
+    "CLAUDE.md delivery rule and Owner approval list",
+    "PLAN.md update rules 1-6",
+    "docs/backlog/review-2026-10-30.json schema (id, status, pr, note)"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Repository rules and the validation commands for governance changes.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Router rules for docs and scripts changes and which commands verify them.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Plan and QC protocol that requires this record and the preflight.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "reason": "Evidence that accountDeleteLive is still false at line 228 of the app.",
+      "sha256": "bdaac125e2df7fb7ccd84274412278ac82c9bcf31893c585ec77b7a9aae2632b"
+    },
+    {
+      "path": "supabase/functions/generate-today-pulse/index.ts",
+      "reason": "Evidence that the function returns a mocked pulse and is a stub.",
+      "sha256": "9da1996781dd8125a954a675f9b917812dfac06217cd2e5cd789dc176ab0d5ee"
+    },
+    {
+      "path": "apps/admin/timeline.js",
+      "reason": "Evidence for backlog item AD-20 (server timeline with filters).",
+      "sha256": "138e356724e3b080d3e2fd65c0fb22c96df54123e25786ecb0220f91df21cae2"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record written and preflight run before any edit; no merge or push without Owner approval."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Pure repository text and a Node built-in test; no new package, provider or external source."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database object or permission is touched.",
+    "sensitiveData": "No user data; only text already committed to the repository is moved to an archive file.",
+    "secretsLogging": "No secret read or written; .env not read; the check script prints only line numbers and codes.",
+    "externalInput": "The check reads PLAN.md and the backlog JSON from the repository only.",
+    "dependencies": "No package added; node:test and node:fs only.",
+    "migrationRelease": "No migration, deploy or release step; a push to main still deploys Admin staging as for any push.",
+    "stopCondition": "Stop if an old PLAN.md fact cannot be kept in the archive word for word, or a backlog status change lacks code evidence.",
+    "unresolvedHighRisks": []
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node --test scripts/check-plan-size.test.mjs",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở PLAN.md: dưới 200 dòng, mỗi dòng ngắn; dòng Cập nhật lần cuối trỏ tới docs/status/archive/2026-12-18-plan-history.md; docs/OWNER_QUEUE.md liệt kê từng quyết định chờ Owner; chạy npm run validate:governance phải đạt.",
+  "residualRisk": "Các phiên khác chạy song song vẫn có thể thêm đoạn dài vào PLAN.md; kiểm tra kích thước sẽ chặn ở CI, người gộp sau phải rút gọn trước khi đẩy.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}

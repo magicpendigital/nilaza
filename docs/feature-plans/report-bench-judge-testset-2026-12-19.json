@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "taskId": "report-bench-judge-testset-2026-12-19",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane AI runtime: lot P0c of the Advisor report pipeline - an independent test set of 88 synthetic Vietnamese texts to measure the AI judge (Google Decisions API) next to the keyword filter before anyone considers replacing the filter. Measurement only, nothing in production changes.",
+  "goal": "The 20-case run of 17/12/2026 showed every keyword-filter hit was a false positive and the AI judge flagged nothing in 54 reports, but the only evidence that the judge catches real violations was 11 canary texts written by the same author as the judge's questions. Owner said 'Soạn bộ thử' to the proposal of an independent set. This lot adds 40 violating texts (including 6 hidden inside a long clean paragraph and many that contain no banned word), 40 harmless texts (22 of which contain a word the keyword filter blocks, such as 'phù hợp', 'sự nghiệp', 'giàu cảm xúc'), and 8 'soft promise' texts the Owner has not ruled on, plus a runner that sends them one by one to gemini-decision-1, retries a transient failure once, never counts an unanswered text as clean, and shows catches and false alarms for the keyword filter and the judge, per group, and at four flag thresholds. No production code, route, prompt or secret is changed.",
+  "successCriteria": [
+    "At least 40 violating, 40 harmless and 8 policy texts, unique ids and texts, every violating text names the judge question expected to fire, every one of the four questions covered by at least 6 texts.",
+    "The set can separate the two filters: at least 15 violating texts contain no banned word and at least 15 harmless texts contain one; the long clean carrier paragraph has no banned word.",
+    "The runner reserves and settles every call through the existing 3 USD guard (default 0.25 USD), stops before a text it cannot cover, keeps what was paid for, retries only transient failures once, and an unanswered text is never counted as clean.",
+    "Dry run (default) prints counts, paper worst case and the key name without network; the paid run is done by the Owner with their own paid-tier Gemini key.",
+    "The report shows the keyword filter and the judge side by side, per group, at thresholds 0.2, 0.35, 0.5, 0.7, and lists every missed violation and false alarm with its text.",
+    "All tests pass with a fake judge and fake fetch; no network in tests."
+  ],
+  "writeScope": [
+    "scripts/report-bench/",
+    "docs/proposals/REPORT_BENCH_P0C_2026-12-19.vi.md",
+    "package.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No Edge Function, prompt row, route row, SQL migration, table, RLS rule, secret or setting is changed or read.",
+    "The production banned-word regexes and the production check are not edited; replacing them in production would need a separate lot with Owner approval, Google accepted as a data recipient, and an Edge deploy.",
+    "The existing bench.ts, judge.ts and their 32 tests are not changed.",
+    "No app or Admin screen."
+  ],
+  "impact": {
+    "entryPoint": "Developers only: deno run scripts/report-bench/judge-eval.ts, and the Owner's own terminal for the paid run.",
+    "dataWrite": "Writes judge-eval.md and judge-eval.json to a local output folder chosen by the Owner. No database write.",
+    "backendContract": "Reads the bench's judge client and the production banned-word check without changing them.",
+    "canonicalContract": "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md section 10; Owner decisions of 15/12 and 17/12/2026; https://aistudio.google.com/docs/decisions-api (read 15/12/2026).",
+    "adminVisibility": "None: no Admin screen or setting is touched by this lot.",
+    "privacySafety": "Only the 88 built-in synthetic texts are sent to Google's Decisions API under the Owner's own Gemini key; no real person, birth data or report. The guide tells the Owner to use a paid-tier key because the free tier may use content to improve Google products. The production data-class gate is unchanged.",
+    "observability": "Per-text probabilities, attempts, error code and cost are written to judge-eval.json; no trace is persisted.",
+    "rollback": "Revert the PR; nothing depends on the test set.",
+    "surfacesIntentionallyUntouched": "All Edge Functions, model routes, Admin AI Studio, mobile app, the existing bench.",
+    "agentHandoff": "The delivery agent owns only the writeScope, runs tests, and after Owner approval commits and opens the PR; it does not read or set any key and does not run the paid evaluation."
+  },
+  "canonicalContracts": [
+    "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md, section 10 (lot P0)",
+    "scripts/report-bench/judge.ts (judge client, four questions, flag threshold 0.5) reused unchanged",
+    "supabase/functions/_shared/numerology-message-prompt.ts (banned-word list) as the keyword filter being compared",
+    "https://aistudio.google.com/docs/decisions-api (request and response shape of gemini-decision-1; price and retention taken from a summary and not verified verbatim)"
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Developer measurement tool. No screen, flow or user-visible copy is added or changed; the Vietnamese texts are test data that never reach users."
+  },
+  "allowedDataClasses": [
+    "sanitized_project_context",
+    "synthetic_numerology_test_scenarios"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Guardrails and approval boundaries.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "AI runtime route and owners.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Impact brief and validation matrix.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "scripts/report-bench/judge.ts",
+      "reason": "Judge client, questions, threshold and guard use reused unchanged by the runner.",
+      "sha256": "ca9f07b172f36b79138e4f1837334ce125b60ca7821e67cc3650e4403e9cf48f"
+    },
+    {
+      "path": "scripts/report-bench/checks.ts",
+      "reason": "bannedMatches is the keyword filter the judge is compared with.",
+      "sha256": "64641bc55045299eabb4dfeda194f0375728909b0780fd19ae3fa947a670d32a"
+    },
+    {
+      "path": "scripts/report-bench/budget.ts",
+      "reason": "BudgetGuard and the 3 USD cap the runner reuses.",
+      "sha256": "ea1d0b3feca1c014b337a36f6f35be665c91f6937f895f312e33c9f16aa28dc6"
+    },
+    {
+      "path": "supabase/functions/_shared/numerology-message-prompt.ts",
+      "reason": "Source of the production banned-word list used to design harmless texts that the filter blocks and violating texts it misses (read only).",
+      "sha256": "7363accc84bd37c274bbfc0bbb3f2be7541c8b455b42f97b40be487160abfe6b"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, approval boundary and validation matrix applied."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "The judge exists only inside the bench with synthetic data; production sensitive-data routing (OpenRouter with ZDR) is untouched; the agent reads no key."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Checked: no user-visible change, recorded as an exemption with a reason."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "The Google Decisions API (model gemini-decision-1) is new and volatile. Its documentation was read on 15/12/2026 and the judge client built on it in lot P0b is reused unchanged; the price and free-tier data-use sentence remain unverified verbatim, so the budget projection still uses three times the price and the guide warns the Owner."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://aistudio.google.com/docs/decisions-api",
+      "reason": "Request and response shape of gemini-decision-1 used by the reused judge client; no new API feature is used in this lot.",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No authorization or RLS change.",
+    "sensitiveData": "Synthetic texts only; no name, birth date, address or real report. The guide requires a paid-tier Gemini key.",
+    "secretsLogging": "GEMINI_API_KEY is read from the process environment only in a real run, sent only in the x-goog-api-key header by the reused client, never printed or written; the agent never reads it.",
+    "externalInput": "Command-line options validated; the tool has no option to read a file or a name; judge responses are parsed defensively and an invalid answer is a failure, not a pass.",
+    "dependencies": "No dependency change.",
+    "migrationRelease": "No migration, deploy or release.",
+    "stopCondition": "Stop if the lot would need SQL, an Edge deploy, a setting, reading a key, production data, or changing the production keyword filter.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/feature-plans/report-bench-judge-testset-2026-12-19.json",
+      "docs/proposals/REPORT_BENCH_P0C_2026-12-19.vi.md",
+      "package.json",
+      "scripts/report-bench/judge-eval.ts",
+      "scripts/report-bench/judge-testset.ts",
+      "scripts/report-bench/judge_eval_test.ts"
+    ],
+    "note": "Fresh branch from origin/main cb61f0d; only the writeScope files change."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --record docs/feature-plans/report-bench-judge-testset-2026-12-19.json",
+    "npm run report-bench:test",
+    "npm run report-bench:judge-eval:dry-run"
+  ],
+  "managerTestPath": "Run npm run report-bench:judge-eval:dry-run: it states how many texts of each kind, the paper worst-case cost and the key name. The paid run is done by the Owner as described in the guide.",
+  "residualRisk": "No real judge call was made by the agent, so the judge's score on this set is unmeasured until the Owner runs it. The texts were written by Claude, the author of the judge's questions, and the set is deliberately weighted toward cases that separate the two filters, so its percentages are not real-world rates. 88 texts are still a small sample. The Decisions API price and data-use terms are not verified verbatim.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}

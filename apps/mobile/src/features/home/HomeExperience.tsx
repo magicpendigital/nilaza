@@ -4,6 +4,7 @@ import { Image, ImageSourcePropType, Modal, Pressable, ScrollView, StyleSheet, T
 import { SafeAreaView } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Brand } from "../../a2ui/Brand";
+import { FlexRail, type FlexRailItem } from "../../a2ui/FlexRail";
 import { brandCopy, notificationLabel } from "../../brand/copy";
 import { getFeatureVisual, type FeatureVisualId } from "../../visualAssets";
 import { alpha, radius, typography, type Palette } from "../../theme";
@@ -99,8 +100,6 @@ const a11ySentence = (parts: string[]) => parts.map((part) => part.trim().replac
  * so each sign says where the strip sits (0 = top of the picture, 1 = bottom). Strip height and tile layout stay as designed.
  */
 export const SIGN_STRIP_HEIGHT = 70;
-const RAIL_CARD_WIDTH = 150;
-const RAIL_IMAGE_HEIGHT = RAIL_CARD_WIDTH * 2 / 3;
 export const signFocusY: Record<string, number> = {
   aries: 0.15, taurus: 0.45, gemini: 0.12, cancer: 1, leo: 0.4, virgo: 0.05,
   libra: 0.5, scorpio: 0.45, sagittarius: 0.2, capricorn: 0.18, aquarius: 0.15, pisces: 0.4
@@ -156,6 +155,17 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
   const openCard = () => { setCardOpened(revealed); setOpen(true); };
   const ask = (text: string) => { onAsk(text.trim()); setAskText(""); };
   const nextTopic = () => setTopic(current => topicOrder[(topicOrder.indexOf(current) + 1) % topicOrder.length]);
+
+  // "Dành cho bạn": one vertical card and a compact pair, as drawn on board flex0-Rail (Owner-approved 17/12/2026).
+  const arrow = "\u00a0→";
+  const forYouCards: FlexRailItem[] = [
+    { key: "tarot", card: { kind: "vertical", image: deckCover ?? getFeatureVisual("tarot"), title: goal.title, body: goal.detail, action: `${vi ? "Trải bài" : "Start reading"}${arrow}`,
+      accessibilityLabel: `${goal.title}. ${goal.detail}`, onPress: () => onGoalSuggestion(goal.topic) } },
+    { key: "ask", card: { kind: "compact", icon: <Ionicons name="chatbubble-ellipses-outline" size={20} color={colors.tealOnDark} />, title: goal.person.title, action: `${vi ? "Hỏi Nilaza" : "Ask Nilaza"}${arrow}`,
+      accessibilityLabel: `${goal.person.title}. ${goal.person.detail}`, onPress: () => onAsk(goal.person.prefill) } },
+    { key: "write", card: { kind: "compact", icon: <Ionicons name="book-outline" size={20} color={colors.rose} />, title: goal.journalPrompt, action: `${vi ? "Viết vào nhật ký" : "Write in journal"}${arrow}`,
+      accessibilityLabel: `${goal.journalPrompt}. ${vi ? "Viết vào nhật ký" : "Write in journal"}`, onPress: () => onWritePrompt(goal.journalPrompt) } }
+  ];
 
   return <View style={s.root}>
     <View style={s.header}>
@@ -236,21 +246,7 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
       <Text style={s.kicker}>{`${copy.forYou} · ${goal.label}`}</Text>
       <Pressable accessibilityRole="button" onPress={nextTopic} style={s.linkButton}><Text style={s.link}>{copy.changeTopic}</Text></Pressable>
     </View>
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.rail}>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${goal.title}. ${goal.detail}`} onPress={() => onGoalSuggestion(goal.topic)} style={s.railCard}>
-        <Image source={deckCover ?? getFeatureVisual("tarot")} style={s.railImage} resizeMode="contain" accessible={false} />
-        <View style={s.railCopy}><Text style={s.railTitle}>{goal.title}</Text><Text style={s.railBody}>{goal.detail}</Text><Text style={s.link}>{`${vi ? "Trải bài" : "Start reading"} →`}</Text></View>
-      </Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${goal.person.title}. ${goal.person.detail}`} onPress={() => onAsk(goal.person.prefill)} style={s.railCard}>
-        <Image source={getFeatureVisual("oracle")} style={s.railImage} resizeMode="contain" accessible={false} />
-        <View style={s.railCopy}><Text style={s.railTitle}>{goal.person.title}</Text><Text style={s.railBody}>{goal.person.detail}</Text><Text style={s.link}>{`${vi ? "Hỏi Nilaza" : "Ask Nilaza"} →`}</Text></View>
-      </Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${goal.journalPrompt}. ${vi ? "Viết vào nhật ký" : "Write in journal"}`} onPress={() => onWritePrompt(goal.journalPrompt)} style={[s.railCard, s.railNote]}>
-        <Ionicons name="book-outline" size={28} color={colors.rose} accessible={false} />
-        <Text style={s.railTitle}>{goal.journalPrompt}</Text>
-        <Text style={s.link}>{`${vi ? "Viết" : "Write"} →`}</Text>
-      </Pressable>
-    </ScrollView>
+    <FlexRail testID="home-for-you-rail" accessibilityLabel={`${copy.forYou} · ${goal.label}`} items={forYouCards} />
 
     {continuation}
     <View style={[s.sectionHeader, s.sectionGap]}>
@@ -339,14 +335,6 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   chipRow: { gap: 8, paddingTop: 12 },
   chip: { minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline },
   chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13 },
-  rail: { gap: 12, paddingTop: 4 },
-  railCard: { width: RAIL_CARD_WIDTH, borderRadius: radius.card, overflow: "hidden", backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
-  // 3:2 frame of the 150-wide card. A fixed height, not aspectRatio: aspectRatio on this percent-width Image rendered about 600 high on the phone.
-  railImage: { width: "100%", height: RAIL_IMAGE_HEIGHT, backgroundColor: colors.artWell },
-  railCopy: { paddingHorizontal: 14, paddingTop: 12, paddingBottom: 14, gap: 6 },
-  railTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 19, lineHeight: 22 },
-  railBody: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17 },
-  railNote: { padding: 16, justifyContent: "space-between", minHeight: 190 },
   latest: { flexDirection: "row", alignItems: "center", gap: 14, padding: 12, marginTop: 4, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
   thumbs: { width: 62, height: 60 },
   thumb: { position: "absolute", width: 32, height: 54, borderRadius: 4 },

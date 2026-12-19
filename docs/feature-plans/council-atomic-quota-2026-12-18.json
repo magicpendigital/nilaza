@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "taskId": "council-atomic-quota-2026-12-18",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Backend only: lô 2.1 của kế hoạch hoàn thiện 18/12 — ai-council giữ chỗ hạn mức nguyên tử trước khi gọi model và giới hạn kích thước đầu vào.",
+  "goal": "ai-council giữ chỗ lượt bằng nilaza_claim_daily_attempt (đã có trên máy chủ) TRƯỚC khi gọi model, hoàn lượt có trần khi AI lỗi hoặc đầu ra không đọc được, đọc body có giới hạn kích thước/thời gian qua _shared/ai-request-guard.ts và từ chối đầu vào quá dài bằng lỗi 4xx rõ ràng. Không SQL mới, không đổi hợp đồng phản hồi, không đổi giao diện.",
+  "successCriteria": [
+    "Hai yêu cầu song song khi chỉ còn một lượt: đúng một được gọi model, yêu cầu kia nhận 429 với mã cũ (daily_council_limit hoặc daily_followup_limit).",
+    "Khi AI lỗi (câu dự phòng cố định) hoặc đầu ra không đọc được, lượt được hoàn tối đa 2 lần mỗi phạm vi mỗi ngày; câu khủng hoảng 115 trả lời trước hạn mức và không tốn lượt.",
+    "Body quá 96 KB bị từ chối 413 trước khi đọc hết; userMessage quá 2000 ký tự, lịch sử quá 64 lượt hoặc lượt quá 800 ký tự bị từ chối 4xx.",
+    "npm run validate:backend, supabase:check, validate:governance và feature:preflight đạt; test Deno viết đủ (nói rõ nếu sandbox không chạy được)."
+  ],
+  "writeScope": [
+    "supabase/functions/ai-council/",
+    "docs/release/council-atomic-quota-2026-12-18/",
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js"
+  ],
+  "untouchedSurfaces": [
+    "App mobile (apps/mobile): không đổi mã, không đổi giao diện, không đổi cách gọi",
+    "Admin và web: không đổi màn hay trường nào",
+    "SQL/migration: không thêm migration; dùng RPC nilaza_claim_daily_attempt đã có",
+    "Các Edge Function AI khác và _shared/*: không sửa"
+  ],
+  "impact": {
+    "entryPoint": "Màn Hội đồng 3 góc nhìn trong app gọi POST /ai/ai-council như cũ; không đổi lối vào.",
+    "dataWrite": "usage_events thêm sự kiện ai_council_opening_claimed và ai_council_turn_claimed (ghi bởi RPC bằng khóa service), ai_council_turn_released (hoàn lượt); ai_council_turn_generated giữ nguyên, thêm metadata quotaClaim.",
+    "backendContract": "Phản hồi thành công, 401, 429 (daily_council_limit/daily_followup_limit), 503 usage_check_unavailable/feature_paused giữ nguyên; thêm 4xx mới cho body quá lớn hoặc đầu vào quá dài, app hiện hiểu là lỗi tạm thời.",
+    "adminVisibility": "Admin đổi số Hội đồng/ngày và câu hỏi tiếp qua ai_feature_configs vẫn có hiệu lực; không màn Admin mới.",
+    "privacySafety": "Không lưu thêm nội dung người dùng; sự kiện hạn mức chỉ có số đếm và mã lý do. Lọc khủng hoảng vẫn chạy trước hạn mức và trước model.",
+    "observability": "usage_events có sự kiện giữ chỗ và hoàn lượt (lý do model_unavailable, turn_limit, usage_unavailable, error) để đối chiếu chi phí.",
+    "rollback": "Deploy lại bản ai-council trước đó; sự kiện mới không ảnh hưởng hàm khác, không cần hoàn tác dữ liệu.",
+    "surfacesUntouched": "App, Admin, web, SQL, các hàm AI khác, cài đặt dịch vụ."
+  },
+  "canonicalContracts": [
+    "supabase/migrations/20261201090000_daily_attempt_claim.sql — RPC giữ chỗ nguyên tử",
+    "packages/agent-config/account-tier-policy.json — 1 Hội đồng/ngày + 4 câu hỏi tiếp",
+    "supabase/functions/_shared/ai-request-guard.ts — đọc body có giới hạn"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Ngữ cảnh agent; council-contract.json là nguồn hợp đồng Council, lô này không đổi hợp đồng.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Tìm tài liệu và lệnh kiểm tra tối thiểu cho thay đổi Edge Function AI.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Kế hoạch, bản đồ tác động và tiêu chí nghiệm thu trước khi sửa.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "supabase/functions/_shared/daily-attempts.ts",
+      "reason": "Cách gọi RPC nilaza_claim_daily_attempt và kết quả allowed/limit_reached/unavailable.",
+      "sha256": "e6528b0f86db2401b8ae2c3515453285b0c861c0b0987e38acc9c896171c5971"
+    },
+    {
+      "path": "supabase/functions/_shared/ai-request-guard.ts",
+      "reason": "Đọc body có giới hạn byte/thời gian và mã lỗi AiRequestError.",
+      "sha256": "cf1204cae48dac9cfc718dd93f5b4d2a93efffefef03b12fae0f73f680dae056"
+    },
+    {
+      "path": "supabase/functions/_shared/account-tier-policy.ts",
+      "reason": "Ngữ nghĩa councilAllowance hiện tại (mở hội đồng và tổng lượt trong ngày).",
+      "sha256": "a97e401ed48b436efce2ff8e3422bb5c4dbcae88e887e59cc98ee068c6727c44"
+    },
+    {
+      "path": "supabase/migrations/20261201090000_daily_attempt_claim.sql",
+      "reason": "Khóa theo (người dùng, sự kiện) và cách đếm trong RPC giữ chỗ.",
+      "sha256": "de02459e603b7b267e20fd361523d2a04b667565947c4d747d9f4ca1c003625c"
+    },
+    {
+      "path": "apps/mobile/src/features/council/useAiCouncilRoom.ts",
+      "reason": "Giới hạn app đang gửi (lịch sử 800 ký tự, tối đa 32 lượt, 4 người dẫn) và cách app hiểu 401/429/503.",
+      "sha256": "3045721157f953d8832314142900a228fcb8845660a0ebaa3981e62f47ce2d69"
+    },
+    {
+      "path": "apps/mobile/src/backendClient.ts",
+      "reason": "postJson: 401/429 thành BackendLimitError, mã khác thành lỗi tạm thời; gửi Content-Type application/json.",
+      "sha256": "b33affa658bc35261dccf0384df5a649e811d8f0575ad61af1543de2ffe83f81"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Mọi lượt gọi model cần đăng nhập, hạn mức và công tắc; an toàn khủng hoảng trả lời trước, không tốn lượt."
+    },
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ preflight trước khi sửa; báo cáo đã/chưa kiểm chứng; deploy cần Owner duyệt riêng."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói; chỉ dùng helper sẵn có trong _shared."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Người dùng xác thực qua guard (từ chối tài khoản ẩn danh như các hàm AI khác); RPC giữ chỗ chỉ service_role gọi được; user id lấy từ JWT đã kiểm.",
+    "sensitiveData": "Không lưu thêm nội dung; sự kiện hạn mức chỉ chứa số đếm và mã lý do.",
+    "secretsLogging": "Không đọc .env hay giá trị khóa; helper không ghi log khóa hay user id.",
+    "externalInput": "Body giới hạn 96 KB và 5 giây; userMessage, lịch sử, danh sách người dẫn, mục tiêu có trần độ dài, sai thì 4xx trước khi gọi model.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không SQL mới; cần Owner duyệt deploy ai-council. RPC 20261201090000 phải có sẵn trên project (đã dùng bởi các hàm AI khác).",
+    "stopCondition": "Dừng nếu cần SQL mới, đổi hợp đồng phản hồi app đang hiểu, hoặc đổi giao diện.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Nhánh mới cắt từ origin/main cb61f0d; cây làm việc sạch trước khi sửa.",
+    "paths": []
+  },
+  "validationCommands": [
+    "npm run validate:backend",
+    "npm run supabase:check",
+    "npm run validate:governance",
+    "npm run feature:preflight",
+    "npx --yes deno@2 test --no-lock supabase/functions/ai-council"
+  ],
+  "managerTestPath": "Sau khi Owner deploy ai-council: mở Hội đồng, hỏi một câu (được trả lời), hỏi tiếp 4 câu (được), mở hội đồng mới trong ngày (báo đã dùng lượt). Gõ câu khủng hoảng: hiện thẻ 115 và không mất lượt.",
+  "residualRisk": "Lượt hoàn có thể bị người dùng tự ghi sự kiện giả (RLS cho phép tự ghi usage_events) nhưng bị chặn bởi trần 2 lần/phạm vi/ngày; ngày deploy đếm cả sự kiện cũ. Test Deno có thể không chạy được trong sandbox.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Không SQL mới. Owner chỉ cần duyệt deploy một hàm: ai-council."
+}
