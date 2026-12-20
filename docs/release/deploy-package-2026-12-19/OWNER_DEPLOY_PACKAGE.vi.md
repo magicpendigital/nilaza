@@ -232,6 +232,14 @@ Ghi chú:
 
 **Chưa kiểm chứng:** mã trên máy chủ khớp từng dòng với `c97785b` (máy chủ chỉ cho phiên bản và mã băm gói); hành vi sau khi chạy SQL bước 3; nhật ký lỗi của 10 hàm.
 
+## 9d. Kết quả bước 4 — `account-delete` (20/12/2026)
+
+- Owner chạy `npx supabase functions deploy account-delete --project-ref etfajmrwyywokgafzxsb` từ commit `6eb862c` (mã `account-delete` không đổi so với `c97785b`). CLI tải 5 tệp (`index.ts`, `billing.ts`, `handler.ts`, `marketing-waitlist/helpers.ts`, `_shared/ai-request-guard.ts`), đúng tập tệp mong đợi; cảnh báo «Docker is not running» vô hại.
+- Agent đọc lại danh sách hàm (chỉ-đọc): `account-delete` **v9 → v10**, `ACTIVE`, `verify_jwt` bật; mọi hàm khác không đổi phiên bản.
+- Khóa `REVENUECAT_API_KEY`: **để trống** theo mặc định của gói (chưa ai có hồ sơ mua; closed test chạy `all_premium`). Agent không đọc, không đặt khóa. Quy tắc cứng giữ nguyên: không đặt khóa SDK RevenueCat cho bản dựng khi chưa có khóa máy chủ.
+- **Chưa kiểm chứng:** hành vi thật của hàm sau deploy (chưa xóa thử tài khoản thử trên staging); mã trên máy chủ khớp từng dòng với repo (máy chủ chỉ cho phiên bản và mã băm gói).
+- **Còn lại:** lô nội dung sửa câu «chưa có nút xóa tài khoản» ở trang «Ai đọc được chuyện bạn kể» (cần Owner duyệt lời văn) và AAB mới (nút xóa chỉ có trong bản app mới).
+
 ## 10. Câu duyệt mẫu (sao chép nếu đồng ý)
 
 - **Duyệt 0:** «Duyệt chạy 3 câu SQL chỉ-đọc ở mục 5 gói deploy 19/12.»
