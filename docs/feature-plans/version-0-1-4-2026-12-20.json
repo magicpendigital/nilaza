@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "taskId": "version-0-1-4-2026-12-20",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Cấu hình phát hành: nâng phiên bản hiển thị 0.1.3 → 0.1.4 cho AAB mới (Owner quyết 20/12) và ghi quyết định vào hướng dẫn AAB.",
+  "goal": "Đổi version trong apps/mobile/app.json và versionName trong android/app/build.gradle sang 0.1.4, giữ khớp nhau; versionCode do EAS remote tự tăng; ghi quyết định về email hỗ trợ (không ghi địa chỉ vào repo) và lô sửa câu xóa vào hướng dẫn.",
+  "successCriteria": [
+    "app.json version và build.gradle versionName cùng là 0.1.4; validate-mobile-release-config và validate-brand đạt.",
+    "Không địa chỉ email nào được ghi vào repo.",
+    "preflight, check-plan-size, governance, CI đạt; PR nháp tới khi Owner duyệt gộp."
+  ],
+  "writeScope": [
+    "apps/mobile/app.json",
+    "apps/mobile/android/app/build.gradle",
+    "docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Toàn bộ mã app, Admin, web, Edge Function, migration SQL",
+    "Mọi cài đặt Supabase, Vercel, EAS, Play, GitHub",
+    "Bí mật và tệp .env"
+  ],
+  "impact": {
+    "entryPoint": "Không có lối vào nào trong app: chỉ là tài liệu trong repo.",
+    "dataWrite": "Không ghi dữ liệu nào: chỉ thêm một tệp tài liệu.",
+    "backendContract": "Không đổi hợp đồng backend, không Edge Function, không SQL.",
+    "adminVisibility": "Không đổi trường hay màn nào của Admin.",
+    "privacySafety": "Chỉ đọc danh sách hàm, migration và bảng trên Supabase; không đọc dòng dữ liệu người dùng, không đọc bí mật.",
+    "observability": "Không thêm sự kiện hay số đo nào.",
+    "rollback": "Revert PR là đủ; không có thay đổi cần hoàn tác ở máy chủ.",
+    "surfacesUntouched": "App, Admin, web, backend, SQL, cài đặt dịch vụ."
+  },
+  "canonicalContracts": [
+    "PLAN.md — bảng tiến độ sống (nguồn đối chiếu)",
+    "docs/HANDOFF_CURRENT_STATE.vi.md — quyết định và việc cấm tự làm"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "PLAN.md",
+      "reason": "Đối chiếu trạng thái; PR này ghi lô 1.3 đã gộp và phiên bản 0.1.4.",
+      "sha256": "3fc9b70d2485f4c184991d03405bde98681382ad76a2f740b4cb5ced33f097a8"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Bảng chọn model/effort dùng cho lộ trình; giao việc về main cần Owner duyệt một lần."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Chỉ tài liệu, không đổi quyền hay RLS.",
+    "sensitiveData": "Không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không đọc .env hay khóa.",
+    "externalInput": "Không nhận đầu vào ngoài; nội dung do agent đọc mã trong repo.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy trong PR này; gộp vào main chỉ deploy lại Admin staging.",
+    "stopCondition": "Dừng nếu cần đọc giá trị bí mật, chạy SQL hoặc ghi lên dịch vụ thật.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Bốn tệp trong writeScope là thay đổi của lô này (cùng hồ sơ này); thư mục .claude/ (worktree tạm) không commit.",
+    "paths": [
+      "apps/mobile/app.json",
+      "apps/mobile/android/app/build.gradle",
+      "docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md",
+      "PLAN.md"
+    ]
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Chạy node scripts/validate-mobile-release-config.mjs; mở hướng dẫn AAB mục 7. Số phiên bản hiển thị trên máy chỉ thấy được sau khi dựng AAB mới.",
+  "residualRisk": "Phiên bản mới chỉ hiện trên máy sau khi Owner dựng AAB. Cổng khởi động đọc chính sách phiên bản từ máy chủ: 0.1.4 lớn hơn mọi mức tối thiểu đang dùng (0.1.3), nhưng chưa kiểm trên máy thật.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}

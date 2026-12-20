@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 21/12/2026** — `account-delete` + 10 hàm đã lên Singapore. Lô 1.3: dựng AAB + thử máy thật ([hướng dẫn](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)). Lô sửa câu xóa tài khoản: chờ Owner duyệt chữ. P0d: chờ Owner đo ([hướng dẫn](docs/proposals/REPORT_BENCH_P0D_2026-12-21.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 21/12/2026** — `account-delete` + 10 hàm đã lên Singapore. Lô 1.3 đã gộp: [dựng AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md); câu xóa tài khoản đã sửa. Bộ lọc AI: P0d đã gộp; soạn xong (chưa công bố) chính sách + Data safety Google ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -44,7 +44,7 @@ Ký hiệu: ✅ xong · 🟡 làm một phần · ⬜ chưa làm · ⛔ bị ch�
 | 1 | Làm sạch Android release (manifest) | ✅ |
 | 2 | Backend Singapore: 33 migration + seed 08/11, 18 hàm + khóa OpenRouter 09/11, Auth/SMTP Resend 15–16/11 | ✅ phần dựng; 🟡 sổ migration lệch, chưa có trần chi phí AI toàn hệ thống |
 | 3 | UI/UX trước closed test (Gói A + rà soát 30/10) | 🟡 phần lớn xong, xem mục 3 |
-| 4 | QA + AAB | 🟡 AAB 0.1.3 đã dựng nhiều lần (versionCode 8–12, bản 12 ở kênh nội bộ Play 02/12); AAB mới chờ Owner dựng ([lô 1.3](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)); chưa thử máy thật Back/TalkBack/chữ lớn; biến EAS `preview` chưa xác nhận đủ |
+| 4 | QA + AAB | 🟡 AAB 0.1.3 đã dựng nhiều lần (versionCode 8–12, bản 12 ở kênh nội bộ Play 02/12); AAB 0.1.4 chờ Owner dựng ([lô 1.3](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)); chưa thử máy thật Back/TalkBack/chữ lớn; biến EAS `preview` chưa xác nhận đủ |
 | 5 | Play Console, Data safety, store listing | 🟡 app tạo 27/11, thiết lập xong 07/12 ([biên nhận](docs/release/PLAY_CONSOLE_SETUP_2026-11-27.vi.md)); chính sách riêng tư công khai và Data safety cần viết lại (lô 1.2) |
 | 6–7 | Internal → Closed (≥12 người, ≥14 ngày) → Production | 🟡 nội bộ có; closed ghi 11 người thử (cần ≥12); chưa xác nhận đồng hồ 14 ngày (Q6) |
 
@@ -82,7 +82,7 @@ Các mục ⬜ ở AI/backend, Admin bảo mật và Phát hành lấy từ kế
 - ⬜ Trần chi phí AI toàn hệ thống chưa có; `ai-council` đếm hạn mức trước, ghi sau và `req.json()` không giới hạn (lô 2.1, 2.2) — [đo chi phí](docs/feature-plans/nil-cost-measurement-2026-12-04.json).
 - 🟡 Nil và Premium: mã RevenueCat xong; chưa có sản phẩm Play, offering, khóa SDK; webhook bỏ qua `TRANSFER` — [Nil v2](docs/feature-plans/nil-strategy-v2-2026-12-03.json), [giá model](docs/feature-plans/nil-model-pricing-2026-12-05.json), [webhook](docs/feature-plans/revenuecat-webhook-entitlement-2026-11-15.json).
 - ⬜ Giả mạo `safety_events` (RLS cho user tự INSERT) để lấy quyền Người dẫn Premium: sửa trước khi bật `premiumOnSale` (lô 2.3).
-- 🟡 Báo cáo 9 phần và lưu kết quả AI — [report-spec](docs/feature-plans/report-spec-contract-p1-2026-12-15.json), [lưu kết quả](docs/feature-plans/ai-result-persistence-2026-12-14.json). Bộ lọc AI: P0–P0c.1 ✅; P0d (chờ gộp) bộ 117 câu mù + câu hỏi v2, [Owner chạy đo](docs/proposals/REPORT_BENCH_P0D_2026-12-21.vi.md); [hồ sơ](docs/proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md): chưa deploy/SQL.
+- 🟡 Báo cáo 9 phần và lưu kết quả AI — [report-spec](docs/feature-plans/report-spec-contract-p1-2026-12-15.json), [lưu kết quả](docs/feature-plans/ai-result-persistence-2026-12-14.json). Bộ lọc AI: P0–P0d ✅; Owner chạy đo v1/v2 ([hướng dẫn](docs/proposals/REPORT_BENCH_P0D_2026-12-21.vi.md)); [hồ sơ](docs/proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md): chưa deploy/SQL; chính sách Google: nháp.
 - 🟡 Oracle/Hội đồng v4 và danh sách Người dẫn — [hồ sơ](docs/feature-plans/oracle-council-v4-2026-12-13.json), [gợi ý Người dẫn](docs/feature-plans/guide-recommender-gr1-2026-12-08.json).
 - 🟡 AI trong backlog: AI-06 (cờ không lưu dữ liệu), AI-07 (cổng chấm chưa phủ đổi chuỗi model), AI-08 một phần; ⬜ AI-03, AI-05, AI-10.
 - ⬜ Hai hàm stub `generate-today-pulse` và `group-chat-orchestrator` (trả dữ liệu soạn sẵn, không nơi nào gọi): chờ Owner duyệt xóa (Q4).
