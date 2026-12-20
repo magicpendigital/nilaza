@@ -180,7 +180,14 @@ serve(async (req) => {
       config.status = "active";
     }
 
-    await supabase.from("usage_events").insert({
+    // Lô 2.3 (18/12/2026): usage_events is written only with the service role (migration 20261218120000), for the
+    // verified admin's user id; best effort, as before.
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const serverEvents = supabaseUrl && serviceRoleKey ? createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    }) : null;
+    await serverEvents?.from("usage_events").insert({
       user_id: userId,
       event_name: "admin_ai_council_config_published",
       feature: "ai_council",

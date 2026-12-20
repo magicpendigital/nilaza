@@ -83,12 +83,12 @@
     },
     {
       "path": "docs/design/ARTIFACT_REGISTRY.json",
-      "sha256": "b451c476cded67b0158372b21008d0d6335a365f6830c8317194243559dfe432",
+      "sha256": "529049dc4dc0481ceb83da8da4a019f42ef533124d35405000e4fe3766458890",
       "reason": "Entry chat-room-v5-2026-12-15 đã owner-approved; lô này thêm hồ sơ vào featurePlans."
     },
     {
       "path": "docs/design/SCREEN_CONTRACTS.json",
-      "sha256": "d96d19b58606b770f56a342a252cbd8e0d5760602b350541fe1658205e07282f",
+      "sha256": "069484375e7d5735b259b42649ae5b110c4dc16756f5bb19d34c8e7397d2f9b5",
       "reason": "Năm hàng chat5-*; lô này cập nhật trạng thái."
     }
   ],

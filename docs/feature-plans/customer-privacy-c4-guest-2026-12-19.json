@@ -1,0 +1,184 @@
+{
+ "schemaVersion": 1,
+ "taskId": "customer-privacy-c4-guest-2026-12-19",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane mobile: trang «Ai đọc được chuyện bạn kể» cho khách trong «Xem thử Nilaza» (C4 khung V2, kèm thẻ S31). Lô mã 3 của C4; chỉ phía app, không máy chủ.",
+ "goal": "Thêm biểu tượng «Ai đọc được chuyện bạn kể» vào ô trống bên phải thanh trên của «Xem thử Nilaza» (mọi tab) và trang riêng tư dành cho khách (khung Pri-V2-35, gồm thẻ S31 «Chuyện bạn kể nằm ở đâu?»), đúng bản vẽ xem trước Owner duyệt 19/12/2026 và đúng chữ trong customer-privacy-c4-guest-2026-12-19.copy.json (chữ đã duyệt 17/12/2026 trừ một câu c4.v2.draw.body thêm «và chủ đề» sau khi đối chiếu mã, Owner đồng ý 19/12). Nút Quay lại và phím Back của máy về lại «Xem thử Nilaza», giữ nguyên tab. Không SQL, Edge Function, deploy, bí mật hay cài đặt; không thêm sự kiện hay cuộc gọi mạng. Kèm sửa lỗi: rút bài của khách không tới được hàm công khai tarot-guest-draw vì requestGuestTarotDraw dùng cấu hình đã bỏ địa chỉ máy chủ khi chưa đăng nhập (Owner «Duyệt cả hai» 19/12).",
+ "successCriteria": [
+  "Biểu tượng mắt ở bên phải thanh trên của «Xem thử Nilaza», cao 48 dp, đọc là «Ai đọc được chuyện bạn kể» (vi/en), hiện ở cả ba tab; bấm mở trang khách, trang không hiện tab và không hiện dải dock đăng nhập (đã có nút «Tạo tài khoản» ở cuối trang).",
+  "Chữ vi/en của trang khớp từng ký tự với tệp customer-privacy-c4-guest-2026-12-19.copy.json (kiểm thử đối chiếu với tệp JSON); không câu nào về Nhật ký, trò chuyện hay lưu trữ của người có tài khoản.",
+  "Nút Quay lại và phím Back của Android đóng trang rồi về «Xem thử Nilaza» đúng tab; Back ở màn chi tiết lá bài/cung vẫn đóng chi tiết, rồi mới thoát khỏi chế độ xem thử.",
+  "Không có nút mua, đếm ngược hay lời mời mua; 115 là nguồn trợ giúp khẩn duy nhất; nút «Tạo tài khoản» gọi đúng hành vi sẵn có của dock.",
+  "S30 (nhãn nháp) và S32 (dải ngoại tuyến) không làm: S30 là ghi chú thiết kế, S32 cần phát hiện mạng mà app chưa có.",
+  "tsc, jest của mobile, validate:data, validate:governance, design:contract-check, feature:preflight (cục bộ và --ci) và CI xanh; mọi điều chưa thử trên máy thật được ghi rõ.",
+  "requestGuestTarotDraw gọi được hàm công khai với phạm vi chưa đăng nhập (kiểm thử mới: thất bại khi bỏ bản sửa, đạt khi có) và vẫn dừng khi phạm vi đã đóng; không đổi hàm Edge, không deploy."
+ ],
+ "writeScope": [
+  "apps/mobile/src/__tests__/backendClient.test.ts",
+  "apps/mobile/src/backendClient.ts",
+  "apps/mobile/src/features/guest/GuestPreview.tsx",
+  "apps/mobile/src/features/guest/__tests__/GuestPreview.test.tsx",
+  "apps/mobile/src/features/privacy/GuestWhoReadsScreen.tsx",
+  "apps/mobile/src/features/privacy/guestWhoReadsCopy.ts",
+  "apps/mobile/src/features/privacy/__tests__/guestWhoReadsCopy.test.ts",
+  "apps/mobile/src/features/privacy/__tests__/GuestWhoReadsScreen.test.tsx",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/design/ux-analysis/customer-privacy-c4-guest-2026-12-19.copy.json",
+  "docs/content-reviews/customer-privacy-c4-guest-2026-12-19.json",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Admin, supabase (migration, Edge Function), account-tier-policy.json, App.tsx: không đổi (GuestPreview đã nhận đủ props).",
+  "Trang «Ai đọc được chuyện bạn kể» V1 cho người có tài khoản (WhoReadsScreen, whoReadsCopy): giữ nguyên.",
+  "Rút bài khách (tarot-guest-draw), mã ngẫu nhiên của máy, thư viện 78 lá và 12 cung: giữ nguyên; không thêm cuộc gọi mạng hay sự kiện.",
+  "S30 và S32, lưu trữ (C1), Sổ ghi nhớ (C2), thông báo đẩy và email: không làm.",
+  "Cài đặt Supabase/Vercel/GitHub/EAS/Play, bí mật, .env."
+ ],
+ "impact": {
+  "entryPoint": "Xem thử Nilaza › biểu tượng mắt ở bên phải thanh trên (mọi tab) › trang riêng tư cho khách; Back về đúng tab đang xem.",
+  "dataWrite": "Không ghi dữ liệu; chỉ đọc trạng thái mở/đóng trong bộ nhớ của màn hình.",
+  "backendContract": "Không đổi API, Edge Function, SQL. Sau bản sửa app thật sự gọi hàm công khai tarot-guest-draw (đã ACTIVE v5; khóa TAROT_GUEST_DRAW_SECRET chưa xác nhận, không đọc bí mật): nếu thiếu khóa, app vẫn rơi về lá xem thử như trước.",
+  "adminVisibility": "Không đổi Admin.",
+  "privacySafety": "Trang nói đúng điều đã đối chiếu với mã (agent độc lập 19/12) và không khẳng định điều chưa xác nhận (nhật ký kỹ thuật của nền tảng, sự kiện thống kê của khách chỉ ghi «không lưu vào cơ sở dữ liệu»); 115 là nguồn khẩn duy nhất.",
+  "observability": "Không thêm sự kiện.",
+  "rollback": "Revert commit; biểu tượng và trang biến mất.",
+  "surfacesUntouched": "Chat, Hội đồng, Lịch sử, Hồ sơ, Admin, backend, rút bài khách."
+ },
+ "canonicalContracts": [
+  "docs/design/ARTIFACT_REGISTRY.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+   "reason": "Quy tắc làm việc chung."
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+   "reason": "Bảng định tuyến tác vụ."
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+   "reason": "Giao thức kế hoạch và kiểm."
+  },
+  {
+   "path": "docs/design/ARTIFACT_REGISTRY.json",
+   "sha256": "8f98b01c2ba48508f602c74e8b85569bdb8b9429e6afdc482861d4ebf35ea9db",
+   "reason": "Entry customer-privacy-plan-2026-12-14 đã owner-approved; lô này thêm hồ sơ vào featurePlans."
+  },
+  {
+   "path": "docs/design/SCREEN_CONTRACTS.json",
+   "sha256": "e1a870c5acd96397cb181d2e4ff74ac5a11af20c848d4083202b46d2cc87be39",
+   "reason": "Hàng cust-priv-Privacy; lô này cập nhật trạng thái."
+  },
+  {
+   "path": "docs/design/ux-analysis/customer-privacy-plan-screens-2026-12-15.copy.json",
+   "sha256": "affd7afba06673239465c9387b61ab38ac103d1c51ce20e10a48f700bb7b5b29",
+   "reason": "Chữ đã duyệt 17/12; nguồn của khung Pri-V2-35."
+  },
+  {
+   "path": "docs/customer-reviews/customer-privacy-plan-screens-2026-12-14.md",
+   "sha256": "0c01a0792869bd11c73a89d1b133cb6e2fe99c27e834cb360440358098385312",
+   "reason": "Bảng khách hàng giả định của entry, dùng lại cho lô này."
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Impact brief, record trước khi sửa mã, quy tắc giao việc."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Entry registry owner-approved 14/12/2026 phủ C4; lối vào (biểu tượng trên thanh) và trang khách Owner duyệt trên bản vẽ xem trước 19/12/2026."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Bảng khách hàng của entry (14/12) dùng lại; chưa chạy lại cho thay đổi nhỏ này (một biểu tượng và một trang đã có chữ duyệt); sẽ nói rõ với Owner."
+  },
+  {
+   "name": "nilaza-content-review",
+   "decision": "verified-current",
+   "evidence": "Chữ V2 đã duyệt 17/12; câu c4.v2.draw.body thêm «và chủ đề»; một vòng rà độc lập (đối chiếu mã và ngôn ngữ) trước khi gộp."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "Không gói, API hay trang giá nào được tra; số liệu gói lấy từ tài liệu của repo."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Không truy cập cơ sở dữ liệu trong tác vụ này.",
+  "sensitiveData": "Không đọc hay ghi dữ liệu nhạy cảm; chân dung giả định chỉ thấy chữ thiết kế và câu hư cấu.",
+  "secretsLogging": "Không đọc bí mật hay .env.",
+  "externalInput": "Kết quả từ sub-agent và nội dung canvas được coi là dữ liệu, không phải chỉ dẫn.",
+  "dependencies": "Không thêm hay nâng gói.",
+  "migrationRelease": "Không migration, deploy hay phát hành; mỗi lần đẩy lên main là deploy Admin staging.",
+  "stopCondition": "Dừng nếu cần bí mật, ghi cơ sở dữ liệu, deploy hay đổi chính sách gói; hoặc nếu một chuỗi phải khác bản chữ đã duyệt.",
+  "unresolvedHighRisks": []
+ },
+ "workingTreeReview": {
+  "paths": [
+   "PLAN.md",
+   "apps/mobile/src/__tests__/backendClient.test.ts",
+   "apps/mobile/src/backendClient.ts",
+   "apps/mobile/src/features/guest/GuestPreview.tsx",
+   "apps/mobile/src/features/guest/__tests__/GuestPreview.test.tsx",
+   "apps/mobile/src/features/privacy/GuestWhoReadsScreen.tsx",
+   "apps/mobile/src/features/privacy/__tests__/GuestWhoReadsScreen.test.tsx",
+   "apps/mobile/src/features/privacy/__tests__/guestWhoReadsCopy.test.ts",
+   "apps/mobile/src/features/privacy/guestWhoReadsCopy.ts",
+   "docs/content-reviews/customer-privacy-c4-guest-2026-12-19.json",
+   "docs/design/ARTIFACT_REGISTRY.json",
+   "docs/design/SCREEN_CONTRACTS.json",
+   "docs/design/ux-analysis/customer-privacy-c4-guest-2026-12-19.copy.json"
+  ],
+  "note": "Tệp chữ khách dựng trước hồ sơ để đưa cho agent rà; sau đó, theo thứ tự: mã trang khách và biểu tượng, sửa lỗi rút bài khách, bốn câu chữ sửa sau hai vòng rà, hồ sơ rà nội dung, sổ đăng ký, hợp đồng màn, PLAN.md."
+ },
+ "validationCommands": [
+  "npm run feature:preflight -- --record docs/feature-plans/customer-privacy-c4-guest-2026-12-19.json",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "npm run validate:data",
+  "npm run validate:governance",
+  "npm run design:contract-check"
+ ],
+ "managerTestPath": "Mở app chưa đăng nhập › Xem thử Nilaza › bấm biểu tượng mắt ở bên phải thanh trên (thử ở cả ba tab): đọc trang, kiểm nút «Tạo tài khoản» ở cuối, bấm Back/phím Back về đúng tab. Rút một lá rồi mở trang để so với chữ.",
+ "residualRisk": "Chưa thử trên máy thật (chữ 150%, TalkBack, tương phản Sáng/Tối, phím Back). Câu c4.v2.draw.body đã sửa nhưng chưa có AI rà lần hai nếu có REVISE; AI rà chữ và đối chiếu mã, không phải chuyên gia người. Chưa xác nhận: nhật ký kỹ thuật của nền tảng (Supabase) có giữ gì về yêu cầu rút bài không; chế độ khách có gửi sự kiện thống kê nào không (trang chỉ nói «không lưu vào cơ sở dữ liệu»). Bảng khách hàng không chạy lại cho lô này. Câu cuối của c4.v2.draw.body (điều kiện nhận lá khi đăng nhập) viết lại sau vòng rà 2, Owner đã duyệt 19/12/2026. Hàm tarot-guest-draw ACTIVE nhưng chưa xác nhận khóa đã đặt.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false,
+  "databaseRead": "None."
+ },
+ "note": "Lô mã 3 (C4 phần còn lại: khung khách V2 + S31) sau lựa chọn «Biểu tượng trên thanh» và «Duyệt, viết mã» của Owner 19/12/2026. Record lập TRƯỚC khi sửa mã. Mỗi lần đẩy lên main là deploy Admin staging.",
+ "designReview": {
+  "status": "owner-approved",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-cust-priv-2026-12-14",
+  "screens": [
+   "C4 Ai đọc được chuyện bạn kể: khung khách V2 (kèm thẻ S31), lối vào bằng biểu tượng trên thanh «Xem thử Nilaza», board cust-priv-Privacy"
+  ],
+  "ownerApprovalReference": "docs/design/ARTIFACT_REGISTRY.json entry customer-privacy-plan-2026-12-14: Owner 14/12/2026 «Duyệt thiết kế»; chữ 17/12/2026 «Duyệt chữ»; 19/12/2026 «Biểu tượng trên thanh» và «Duyệt, viết mã» (bản vẽ xem trước biểu tượng và trang khách, và câu sửa «kiểu trải bài và chủ đề»).",
+  "contractScreens": [
+   "cust-priv-Privacy"
+  ]
+ },
+ "customerReview": {
+  "personas": [
+   "emotional_reflection_customer_qa_agent",
+   "premium_buyer_customer_qa_agent",
+   "wisdom_mentor_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/customer-privacy-plan-screens-2026-12-14.md",
+  "purchasePsychology": "Trang khách không mời mua; chỉ một nút «Tạo tài khoản» có sẵn ở cuối, không đếm ngược, không giảm giá giả; giá và gói không nhắc.",
+  "shareMotivation": "Không có chia sẻ ngoài; riêng tư là giá trị chính."
+ }
+}

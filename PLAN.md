@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 19/12/2026** — Chat v5 Lô 1 (PR #234). Lô 1.4: mã thiết bị thông báo riêng từng máy. Lô 2.1 (chờ duyệt deploy `ai-council`); thẻ 3a (#235); Lô 1.1 (chờ duyệt deploy `account-delete` + khóa RevenueCat). Lịch sử: [`docs/status/archive/2026-12-18-plan-history.md`](docs/status/archive/2026-12-18-plan-history.md); việc chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 19/12/2026** — Chat v5 Lô 1 (PR #234). C4 trang khách + sửa rút bài; Lô 2.3 (chờ duyệt deploy 10 hàm + SQL); Lô 2.1 (chờ duyệt deploy `ai-council`); thẻ 3a (#235); Lô 1.1 (chờ duyệt deploy `account-delete` + khóa RevenueCat). Lịch sử: [`docs/status/archive/2026-12-18-plan-history.md`](docs/status/archive/2026-12-18-plan-history.md); việc chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -58,7 +58,7 @@ Bảng rà soát 30/10: 107 mục, **53 xong / 36 một phần / 18 chưa làm**
 - ⬜ Chờ Owner quyết 5 điểm mở của bảng khách chat v5 (giữ bản vẽ đã duyệt tới lúc đó): xem CV1–CV5 trong [hàng chờ Owner](docs/OWNER_QUEUE.md).
 - ⛔ Xóa tài khoản: giao diện và hàm có, nhưng `accountDeleteLive=false` (`apps/mobile/App.tsx:228`) nên mọi bản build ẩn nút; Play bắt buộc (PR-01, lô 1.1) — [web](docs/feature-plans/web-account-deletion-page-2026-11-11.json), [RevenueCat](docs/feature-plans/revenuecat-account-deletion-legal-2026-11-16.json).
 - 🟡 Thẻ linh hoạt: bước 0 ✅ (#215, #219), bước 2 ✅ (#221), bước 3a (#235, chờ duyệt gộp): hàng «Dành cho bạn» dùng FlexRail; chưa thử điện thoại. 3b (thẻ cung/mời vào hàng, «Để sau») cần bản vẽ cả Trang chủ — [3a](docs/feature-plans/flex-card-home-rail-2026-12-19.json), [bước 2](docs/feature-plans/flex-card-ui-2026-12-18.json).
-- 🟡 «Ai đọc được chuyện bạn kể» bản rút gọn (18/12): có trang ở Tôi › Riêng tư & dữ liệu; còn `EXPO_PUBLIC_SUPPORT_EMAIL` (Owner đặt trên EAS), khung khách, thẻ nhanh S30–S32 — [hồ sơ](docs/feature-plans/customer-privacy-c4-lot-2026-12-18.json).
+- 🟡 «Ai đọc được chuyện bạn kể»: bản rút gọn (PR #222) và trang khách mở bằng biểu tượng mắt ở «Xem thử Nilaza» (19/12, chờ gộp); S30 không làm, S32 hoãn (chưa có phát hiện mạng); còn bản EAS mới để nhận email hỗ trợ; hàm `tarot-guest-draw` chưa xác nhận khóa — [hồ sơ](docs/feature-plans/customer-privacy-c4-guest-2026-12-19.json).
 - 🟡 Màn «Gói của bạn» và nhãn «Thông báo» (17/12, PR #218); P3, P6, S24, S25, S27, S29 chờ lô sau — [hồ sơ](docs/feature-plans/customer-plan-screen-lot1-2026-12-17.json).
 - 🟡 «Hai hệ cùng nhìn bạn»: 72 khối còn là bản nháp, màn ghi «Bản thử» — [hồ sơ](docs/feature-plans/two-systems-h0-h1-2026-11-28.json).
 - 🟡 Thông báo: nhắc cục bộ chạy; đẩy/email phía máy chủ chưa có nguồn gửi, cron, FCM; `notificationDeviceId()` trả chuỗi cố định theo nền tảng (lô 1.4).

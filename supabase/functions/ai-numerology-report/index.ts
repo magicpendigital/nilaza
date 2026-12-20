@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.7.1";
 import { generateWithModelRoute, resolveFeatureRoute } from "../_shared/model-router.ts";
 import { claimDeliveredAttempt } from "../_shared/daily-attempts.ts";
+import { insertServerEvent } from "../_shared/server-events.ts";
 import { aiAuthUserOrUnavailable } from "../_shared/ai-request-guard.ts";
 import { featureEnabledStrict } from "../_shared/feature-switch.ts";
 import { resolveGlobalPrompt } from "../_shared/global-prompt.ts";
@@ -9,12 +10,13 @@ import { numerologyReportDailyLimits } from "../_shared/account-tier-policy.ts";
 import { PREMIUM_ENTITLEMENTS, resolveServerTier } from "../_shared/premium-entitlement.ts";
 import { ATTEMPT_EVENT, createNumerologyReportHandler, DELIVERED_EVENT, FEATURE } from "./handler.ts";
 
-// Bản đồ số "Báo cáo tổng hợp" (Owner decisions 2026-11-28). Reads and writes run with the caller's own client (user
-// JWT) under RLS: the switch, the prompt, the subscription rows, the delivered usage_events row and safety_events. The
-// one exception is the daily attempt claim (D3, 2026-12-01): claimDeliveredAttempt counts and records the attempt
-// through the atomic service-role RPC nilaza_claim_daily_attempt, for the user id verified from the JWT. No model
-// campaign applies to this feature. The switch row is seeded enabled=false, so the function answers 503 feature_paused
-// until the Owner turns it on in Admin. The report itself is returned to the phone and saved there only.
+// Bản đồ số "Báo cáo tổng hợp" (Owner decisions 2026-11-28). Reads run with the caller's own client (user JWT) under
+// RLS: the switch, the prompt and the subscription rows. Two writes use the function's service key for the user id
+// verified from the JWT: the daily attempt claim (D3, 2026-12-01, the atomic RPC nilaza_claim_daily_attempt via
+// claimDeliveredAttempt) and, since lô 2.3 (18/12/2026, migration 20261218120000), the delivered usage_events row and
+// safety_events via insertServerEvent. No model campaign applies to this feature. The switch row is seeded
+// enabled=false, so the function answers 503 feature_paused until the Owner turns it on in Admin. The report itself is
+// returned to the phone and saved there only.
 const handler = createNumerologyReportHandler(req => {
   const url = Deno.env.get("SUPABASE_URL"), anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   if (!url || !anonKey) return null;
@@ -47,13 +49,13 @@ const handler = createNumerologyReportHandler(req => {
     resolveRoute: (userId, language) => resolveFeatureRoute(supabase, FEATURE, userId, { locale: language }),
     generate: input => generateWithModelRoute({ ...input, supabase }),
     recordUsage: async row => {
-      try {
-        const { error } = await supabase.from("usage_events").insert(row);
-        return !error;
-      } catch { return false; }
+      // Lô 2.3 (18/12/2026): usage_events and safety_events are written only by the server (migration 20261218120000),
+      // through insertServerEvent; the rows carry the user id the handler verified from the JWT.
+      const { error } = await insertServerEvent("usage_events", row);
+      return !error;
     },
     recordSafetyEvent: async row => {
-      try { await supabase.from("safety_events").insert(row); } catch { /* Best effort. */ }
+      await insertServerEvent("safety_events", row); // Best effort.
     }
   };
 });

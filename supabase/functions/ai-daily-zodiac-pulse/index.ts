@@ -115,8 +115,12 @@ serve(async (req) => {
       });
       const accessToken = authHeader.replace(/^Bearer\s+/i, "");
       const { data: userData, error: userError } = await supabase.auth.getUser(accessToken);
+      // Lô 2.3 (18/12/2026): usage_events is written only with the service role (migration 20261218120000), for the
+      // user id verified from the JWT.
+      const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+      const serverEvents = serviceRoleKey ? createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } }) : null;
       if (!userError && userData.user) {
-        const { error: usageError } = await supabase.from("usage_events").insert({
+        const { error: usageError } = serverEvents ? await serverEvents.from("usage_events").insert({
           user_id: userData.user.id,
           event_name: "daily_zodiac_pulse_generated",
           feature: "daily_zodiac_pulse",
@@ -127,7 +131,7 @@ serve(async (req) => {
             recentEntryCount: input.recentEntries?.length ?? 0,
             calculationVersion: "daily_zodiac_pulse_mvp_v1"
           }
-        });
+        }) : { error: { message: "server_events_unavailable" } };
         persistenceStatus = usageError ? "usage_error" : "stored";
       } else {
         persistenceStatus = "auth_error";
