@@ -3,7 +3,8 @@ import {
   compileOracleInput, readOracleQuestion, oracleIntent, oracleSafetySignal,
   oracleSafetyReply, oracleFallbackReply, OracleInputError, ORACLE_RUNTIME_READINESS
 } from "../_shared/oracle-runtime.mjs";
-import { ORACLE_TOOL_CONTRACT_VERSION, oracleActionsFromTools, oracleToolInstructions, oracleToolReminder, parseOracleToolOutput, type OracleHandoff } from "../_shared/oracle-tools.ts";
+import { ORACLE_TOOL_CONTRACT_VERSION, oracleActionCard, oracleActionsFromTools, oracleToolInstructions, oracleToolReminder, type OracleHandoff, type OracleToolKind } from "../_shared/oracle-tools.ts";
+import { resolveOracleOutput } from "../_shared/oracle-output-check.ts";
 import { featurePausedBody } from "../_shared/feature-switch.ts";
 import { userDataBlock } from "../_shared/ai-user-context.ts";
 
@@ -12,7 +13,6 @@ export const oracleCorsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type"
 };
 type OracleIntent = "reflect" | "tarot_handoff" | "persona_handoff" | "council_handoff" | "astrology_handoff" | "journal_handoff" | "safety_redirect";
-type ActionKind = "reflect_here" | "draw_tarot" | "ask_guide" | "open_council" | "cast_astrology" | "save_journal";
 type OracleHandlerDependencies = {
   configured: boolean;
   authenticate: (token: string) => Promise<{ id: string; isAnonymous?: boolean } | null>;
@@ -28,16 +28,6 @@ type OracleHandlerDependencies = {
   }) => Promise<{ text: string; moderationStatus: "passed" | "blocked" | "fallback"; finishReason?: string; model?: unknown }>;
   paused?: () => Promise<boolean>;
   claimAttempt?: (userId: string) => Promise<"allowed" | "limit_reached" | "unavailable">;
-};
-const actionCatalog: Record<ActionKind, {
-  icon: string; target: string; label: { vi: string; en: string }; detail: { vi: string; en: string };
-}> = {
-  reflect_here: { icon: "sparkles-outline", target: "oracle", label: { vi: "Soi tiếp ở đây", en: "Reflect here" }, detail: { vi: "Tiếp tục một câu hỏi phản chiếu ngắn.", en: "Continue a short reflection question." } },
-  draw_tarot: { icon: "hand-left-outline", target: "tarot", label: { vi: "Rút Tarot", en: "Draw Tarot" }, detail: { vi: "Khám phá câu hỏi bằng biểu tượng.", en: "Explore the question through symbolism." } },
-  ask_guide: { icon: "chatbubble-ellipses-outline", target: "persona", label: { vi: "Hỏi một guide", en: "Ask a guide" }, detail: { vi: "Chọn một guide lấy cảm hứng để trò chuyện.", en: "Choose an inspired guide to talk with." } },
-  open_council: { icon: "people-outline", target: "council", label: { vi: "Mở AI Council", en: "Open AI Council" }, detail: { vi: "Nhìn câu hỏi qua nhiều góc nhìn.", en: "Explore several perspectives on a question." } },
-  cast_astrology: { icon: "planet-outline", target: "astrology", label: { vi: "Xem các vì sao", en: "Explore astrology" }, detail: { vi: "Mở bản đồ được tính từ dữ liệu ngày sinh.", en: "Open a chart calculated from birth data." } },
-  save_journal: { icon: "journal-outline", target: "journal", label: { vi: "Lưu vào Journal", en: "Save to Journal" }, detail: { vi: "Bạn chọn nội dung muốn lưu vào nhật ký riêng.", en: "You choose what to save in your private journal." } }
 };
 function json(body: Record<string, unknown>, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...oracleCorsHeaders, "Content-Type": "application/json" } });
@@ -56,16 +46,18 @@ function handoff(question: string): OracleHandoff {
     suggestedAstrologyFocus: career ? "career" : love ? "love" : "soul"
   };
 }
-function actions(intent: OracleIntent, handoffContext: Record<string, unknown>) {
-  const kinds: Record<OracleIntent, ActionKind[]> = {
-    reflect: ["reflect_here", "draw_tarot", "open_council"],
+/** Local fallback cards. The cards come from the one catalog (oracle-actions.json), the same one the model path uses. */
+function actions(intent: OracleIntent, handoffContext: OracleHandoff) {
+  const kinds: Record<OracleIntent, OracleToolKind[]> = {
+    // No "reflect here": staying in the chat is just typing.
+    reflect: ["draw_tarot", "open_council"],
     tarot_handoff: ["draw_tarot", "ask_guide", "save_journal"],
     persona_handoff: ["ask_guide", "open_council", "draw_tarot"],
     council_handoff: ["open_council", "draw_tarot", "ask_guide"],
     astrology_handoff: ["cast_astrology", "ask_guide", "save_journal"],
-    journal_handoff: ["save_journal", "reflect_here"], safety_redirect: []
+    journal_handoff: ["save_journal"], safety_redirect: []
   };
-  return kinds[intent].map(kind => ({ id: kind, kind, ...actionCatalog[kind], enabled: true, handoffContext }));
+  return kinds[intent].flatMap(kind => { const card = oracleActionCard(kind, handoffContext); return card ? [card] : []; });
 }
 export const ORACLE_EVENT_ACK_TIMEOUT_MS = 250;
 async function eventAck(callback: () => Promise<boolean>, failure: string) {
@@ -190,7 +182,8 @@ async function modelTurn(deps: OracleHandlerDependencies, turn: {
     system: [oracleToolInstructions(turn.locale), turn.compiled.preview.system, oracleToolReminder(turn.locale)].join("\n\n"),
     messages: oracleModelMessages(turn.compiled.preview.messages, turn.dataBlock),
     safetyText: turn.question,
-    acceptOutput: (text, finishReason) => finishReason === "length" ? "incomplete" : parseOracleToolOutput(text).reason
+    // Inside the router: script, shape and guide-name problems return a content-free code so the fallback model gets one try.
+    acceptOutput: (text, finishReason) => finishReason === "length" ? "incomplete" : resolveOracleOutput(text, turn.locale, "strict").reason
   });
   if (generation.moderationStatus === "blocked") {
     const safetyPersistenceStatus = deps.recordSafety ? await eventAck(() => deps.recordSafety!(turn.userId, "model_safety_block"), "safety_error") : "skipped";
@@ -200,7 +193,9 @@ async function modelTurn(deps: OracleHandlerDependencies, turn: {
       generationStatus: "safety_support", promptVersionId, safetyPersistenceStatus, conversationPersisted: false, providerDispatched: true
     });
   }
-  const parsed = generation.moderationStatus === "passed" ? parseOracleToolOutput(generation.text).output : undefined;
+  // The router does not check its last candidate: check again here. A card that disagrees with the guide named in the reply is
+  // repaired; a foreign script, a hidden or unknown guide still ends in oracle_unavailable.
+  const parsed = generation.moderationStatus === "passed" ? resolveOracleOutput(generation.text, turn.locale, "repair").output : undefined;
   if (!parsed) {
     await recordUsage(deps, turn.userId, { language: turn.locale, generationStatus: "model_unavailable", promptVersionId, providerDispatched: true });
     return json({ error: "oracle_unavailable" }, 503);

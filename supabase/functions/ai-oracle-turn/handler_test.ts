@@ -193,3 +193,42 @@ Deno.test("Oracle data block omits profile values without profile consent", asyn
   const sent = f.calls[0] as unknown as { messages: Array<{ role: string; content: string }> };
   assert(sent.messages[0].content.includes("localDateTime") && !sent.messages[0].content.includes("Lan"), "nickname sent without consent");
 });
+
+// Roster/OS (21/12/2026): the local fallback builds its cards from the one catalog; «Ở lại đây» is gone.
+Deno.test("Oracle local fallback never offers reflect_here and takes its cards from the one catalog", async () => {
+  const seen = new Set<string>();
+  for (const userMessage of [
+    "Mình muốn nhìn lại một ngày bối rối.", "Hãy trải bài tarot cho mình", "Mình muốn xem lá số chiêm tinh",
+    "Mình nên chọn công việc nào, quyết định khó quá", "Mình muốn viết nhật ký", "Cho mình hỏi một người dẫn"
+  ]) {
+    const f = fixture(), body = await (await f.handler(request({ userMessage }))).json();
+    assert(body.actionCards.length > 0, `no cards for ${userMessage}`);
+    for (const card of body.actionCards as Array<{ kind: string; id: string; label: { vi: string; en: string }; handoffContext: unknown }>) {
+      seen.add(card.kind);
+      assert(card.kind !== "reflect_here" && card.id !== "reflect_here", "reflect_here offered by the fallback");
+      assert(card.label.vi.length > 0 && card.label.en.length > 0 && card.handoffContext, "card shape");
+    }
+  }
+  const reflect = await (await fixture().handler(request({ userMessage: "Mình muốn nhìn lại một ngày bối rối." }))).json();
+  equal(reflect.actionCards.map((card: { kind: string }) => card.kind), ["draw_tarot", "open_council"]);
+  equal(reflect.actionCards[0].label.vi, "Trải bài");
+  assert(!seen.has("reflect_here"), "reflect_here seen");
+});
+Deno.test("Oracle model turn: the router check is strict, the last candidate is repaired or refused after the router", async () => {
+  const strictCodes: Array<string | undefined> = [];
+  const f = modelFixture({ text: JSON.stringify({ reply: "Rowan hợp với chuyện chọn lựa.", tools: [{ tool: "ask_guide", guide: "the-love-oracle" }] }), moderationStatus: "passed" }, {
+    generate: async (input: { acceptOutput: (text: string) => string | undefined }) => {
+      strictCodes.push(input.acceptOutput(JSON.stringify({ reply: "Rowan hợp với chuyện chọn lựa.", tools: [{ tool: "ask_guide", guide: "the-love-oracle" }] })));
+      strictCodes.push(input.acceptOutput(JSON.stringify({ reply: "Hỏi 老子 nhé." })));
+      strictCodes.push(input.acceptOutput(JSON.stringify({ reply: "Mình nghe bạn." })));
+      return { text: JSON.stringify({ reply: "Rowan hợp với chuyện chọn lựa.", tools: [{ tool: "ask_guide", guide: "the-love-oracle" }] }), moderationStatus: "passed" };
+    }
+  });
+  const body = await (await f.handler(request())).json();
+  equal(strictCodes, ["guide_mismatch", "script:han", undefined]);
+  equal(body.handoffContext.suggestedPersonaSlug, "the-clear-strategist");
+  const foreign = modelFixture({ text: JSON.stringify({ reply: "Hỏi 老子 nhé.", tools: [{ tool: "ask_guide", guide: "laozi" }] }), moderationStatus: "passed" });
+  const refused = await foreign.handler(request());
+  equal(refused.status, 503); equal((await refused.json()).error, "oracle_unavailable");
+  assert(!JSON.stringify(foreign.usage).includes("老子"), "model text entered the usage log");
+});

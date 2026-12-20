@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 21/12/2026** — `account-delete` + 10 hàm đã lên Singapore ([gói](docs/release/deploy-package-2026-12-19/OWNER_DEPLOY_PACKAGE.vi.md)). Bộ lọc AI: P0d đã gộp; soạn xong (chưa công bố) chính sách + Data safety cho Google ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 21/12/2026** — Máy chủ Oracle (OS) mã xong. `account-delete` + 10 hàm đã lên Singapore ([gói](docs/release/deploy-package-2026-12-19/OWNER_DEPLOY_PACKAGE.vi.md)). Bộ lọc AI P0d đã gộp; soạn xong chính sách + Data safety cho Google ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Chờ: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -54,7 +54,7 @@ Bảng rà soát 30/10: 107 mục, **53 xong / 36 một phần / 18 chưa làm**
 
 ### App
 
-- 🟡 Phòng chat v5 · Lô 1 ✅ gộp 19/12 (PR #234, chỉ mã app): khung chung + Chat người dẫn, Hội đồng, Oracle. **Chưa thử trên điện thoại thật.** Lô 2 (máy chủ Oracle) **chưa làm**; thẻ ảnh chia sẻ, «còn N lượt» hoãn — [hồ sơ](docs/feature-plans/chat-v5-lo1-shared-frame-2026-12-18.json), [bảng khách](docs/customer-reviews/chat-v5-lo1-2026-12-18.md).
+- 🟡 Phòng chat v5 · Lô 1 ✅ gộp 19/12 (PR #234, chỉ mã app): khung chung + Chat người dẫn, Hội đồng, Oracle. **Chưa thử trên điện thoại thật.** Máy chủ Oracle làm riêng (dòng «Máy chủ Oracle (OS)» dưới); thẻ ảnh chia sẻ, «còn N lượt» hoãn — [hồ sơ](docs/feature-plans/chat-v5-lo1-shared-frame-2026-12-18.json), [bảng khách](docs/customer-reviews/chat-v5-lo1-2026-12-18.md).
 - 🟡 Chat v5 · Lô 1.2 (CV1–CV5, Owner duyệt bản vẽ Bản 4 và chữ 20/12; chờ duyệt gộp): Oracle ẩn Chia sẻ (giữ Lưu); thẻ «Hỏi …» có chip «AI» + lý do; mỗi thẻ cửa một dòng giá; «Thử hỏi» điền sẵn vào ô nhập; tờ ⓘ có đường tới «Ai đọc được chuyện bạn kể». Kiểm: tsc, 1700 test, preflight xanh; **chưa thử điện thoại thật** — [hồ sơ](docs/feature-plans/chat-v5-lo12-cv1-5-2026-12-20.json).
 - ⛔ Xóa tài khoản: giao diện và hàm có, nhưng `accountDeleteLive=false` (`apps/mobile/App.tsx:228`) nên mọi bản build ẩn nút; Play bắt buộc (PR-01, lô 1.1) — [web](docs/feature-plans/web-account-deletion-page-2026-11-11.json), [RevenueCat](docs/feature-plans/revenuecat-account-deletion-legal-2026-11-16.json).
 - 🟡 Thẻ linh hoạt: bước 0 ✅ (#215, #219), bước 2 ✅ (#221), bước 3a (#235, chờ duyệt gộp): hàng «Dành cho bạn» dùng FlexRail; chưa thử điện thoại. 3b (thẻ cung/mời vào hàng, «Để sau») cần bản vẽ cả Trang chủ — [3a](docs/feature-plans/flex-card-home-rail-2026-12-19.json), [bước 2](docs/feature-plans/flex-card-ui-2026-12-18.json).
@@ -83,6 +83,8 @@ Các mục ⬜ ở AI/backend, Admin bảo mật và Phát hành lấy từ kế
 - 🟡 Nil và Premium: mã RevenueCat xong; chưa có sản phẩm Play, offering, khóa SDK; webhook bỏ qua `TRANSFER` — [Nil v2](docs/feature-plans/nil-strategy-v2-2026-12-03.json), [giá model](docs/feature-plans/nil-model-pricing-2026-12-05.json), [webhook](docs/feature-plans/revenuecat-webhook-entitlement-2026-11-15.json).
 - ⬜ Giả mạo `safety_events` (RLS cho user tự INSERT) để lấy quyền Người dẫn Premium: sửa trước khi bật `premiumOnSale` (lô 2.3).
 - 🟡 Báo cáo 9 phần và lưu kết quả AI — [report-spec](docs/feature-plans/report-spec-contract-p1-2026-12-15.json), [lưu kết quả](docs/feature-plans/ai-result-persistence-2026-12-14.json). Bộ lọc AI: P0–P0d ✅; Owner chạy đo v1/v2 ([hướng dẫn](docs/proposals/REPORT_BENCH_P0D_2026-12-21.vi.md)); [hồ sơ](docs/proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md): chưa deploy/SQL; chính sách Google: nháp.
+- 🟡 Máy chủ Oracle (OS, 21/12; mã xong, chưa gộp, chưa deploy; không phải «Lô 2.1» Hội đồng): một nguồn tên người dẫn, bỏ `reflect_here`, kiểm chữ lạ (hai mô hình hỏng → 503), «Sổ tay Nilaza» vi+en nháp. Deno, validate xanh, **chưa thử mô hình thật** — [hồ sơ](docs/feature-plans/oracle-server-os-2026-12-21.json), [gói deploy](docs/release/oracle-server-os-2026-12-21/OWNER_DEPLOY_PACKAGE.vi.md).
+- ⬜ Sau Máy chủ Oracle: bộ kiểm chữ lạ cho chat người dẫn/Hội đồng (nay chỉ Oracle); `oracle_router_system` trong prompt-library lệch (cần phiên bản prompt mới); chuỗi thẻ máy chủ khác `chatV5Copy.ts` (chờ Owner); câu «bản tóm tắt ngắn» ở thẻ người dẫn chưa khớp (thực tế 180 ký tự đầu).
 - 🟡 Oracle/Hội đồng v4 và danh sách Người dẫn — [hồ sơ](docs/feature-plans/oracle-council-v4-2026-12-13.json), [gợi ý Người dẫn](docs/feature-plans/guide-recommender-gr1-2026-12-08.json).
 - 🟡 AI trong backlog: AI-06 (cờ không lưu dữ liệu), AI-07 (cổng chấm chưa phủ đổi chuỗi model), AI-08 một phần; ⬜ AI-03, AI-05, AI-10.
 - ⬜ Hai hàm stub `generate-today-pulse` và `group-chat-orchestrator` (trả dữ liệu soạn sẵn, không nơi nào gọi): chờ Owner duyệt xóa (Q4).
@@ -102,7 +104,7 @@ Toàn bộ danh sách, mỗi mục một quyết định và việc cần duyệ
 
 ## 5. Đã xong gần đây (đến 18/12)
 
-- ✅ 19/12: Phòng chat v5 Lô 1 (PR #234).
+- ✅ 19/12: Phòng chat v5 Lô 1 (PR #234); 20/12: Lô 1.2 (PR #240).
 - ✅ 18/12: «Ai đọc được chuyện bạn kể» (PR #222), biên nhận Bộ chọn hạng 1a (PR #223), Admin Bộ chọn hạng (PR #220), thẻ linh hoạt bước 2 (PR #221); 17/12: màn «Gói của bạn» (PR #218), bước 0 thẻ linh hoạt (PR #215).
 - ✅ Lịch sử đầy đủ trước 18/12 (mục 4 cũ, các lô 11/11–17/12, rà soát thiết kế–mã, Nil, Tarot, Bản đồ số, Chat tri thức, Soi chiếu, iOS): [kho lưu](docs/status/archive/2026-12-18-plan-history.md).
 

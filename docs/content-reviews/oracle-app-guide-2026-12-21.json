@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "batchId": "oracle-app-guide-2026-12-21",
+  "feature": "Máy chủ Oracle (OS) — «Sổ tay Nilaza»",
+  "dataFiles": [
+    "packages/content/data/oracle-app-guide.json"
+  ],
+  "reviewedAt": "2026-12-21",
+  "editor": "editor-in-chief agent (Claude Code, phiên Máy chủ Oracle)",
+  "drafter": "AI (this session)",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent (Sonnet 5.5, effort high)"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent (Sonnet 5.5, effort high)"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "claude-subagent (Sonnet 5.5, effort high) — kiểm mọi tuyên bố về app với mã"
+    }
+  ],
+  "rounds": "5 vòng: 1 (draft-1, 11 mục) → gộp còn 9 mục; 2–3 (draft-3); 4 (draft-5, cả 9 mục: ngôn ngữ 9/9 PASS, an toàn 9/9 PASS, sự thật 6 PASS + 3 REVISE); 5 (astrology, council, privacy: ngôn ngữ 3/3 PASS, sự thật 2 PASS + privacy REVISE đã áp đúng chữ đề xuất).",
+  "items": [
+    {
+      "id": "what_nilaza",
+      "contentSha256": "aa7039c33cbf974c39d50d04da1e9f9caa3192ae28ce8cb63e3b8d6281a6ac27",
+      "verdict": "PASS",
+      "round": 5,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "note": "Vòng 1 (draft-1): bản vi yếu hơn bản en ở câu «không đoán trước»; thiếu rào «không thay chuyên gia»; Khám phá chưa nêu Lời người xưa/Bản đồ số. Đã sửa."
+        }
+      ],
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "vi/en tương đương; tên tính năng khớp chatV5Copy.ts.",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Khung phản chiếu đúng: không chẩn đoán, không đoán trước, không thay chuyên gia; không giá/gói/Nil.",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Tarot, Chiêm tinh, Hội đồng, người dẫn AI, Nhật ký đều có; Khám phá có Lời người xưa và Bản đồ số.",
+          "evidence": "ExploreHome.tsx; chatV5Copy.ts info.notReal"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "oracle",
+      "contentSha256": "bc4bbcd8b47f8c13ca411423840012b5937a9cf21b959e39abbc7828d4045d05",
+      "verdict": "PASS",
+      "round": 5,
+      "history": [],
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Tương đương, rõ chủ thể (Oracle) và người dùng.",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Nêu Oracle không đoán tương lai, chỉ chỉ đường trong app.",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Khớp oracle.intro/capabilities; Oracle mở ask_guide, draw_tarot, open_council, cast_astrology, save_journal.",
+          "evidence": "chatV5Copy.ts; oracle-tools.ts"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "tarot",
+      "contentSha256": "5c80c3f3a01106394411d70572af08d2ed452ce3e33a2d57e0802c056d31b9fc",
+      "verdict": "PASS",
+      "round": 5,
+      "history": [],
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Tương đương; khớp dòng giá của cửa Tarot.",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Không đoán trước, không nêu số lượt.",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Người dùng tự chạm chọn lá; rút bài không tốn lượt trò chuyện; giải thích AI có bộ đếm riêng.",
+          "evidence": "TarotDeckFan.tsx; account-tier-policy.json"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "astrology",
+      "contentSha256": "6e38786e91772a62a2bdb37560a32c5d34a7efac80c29776d1751ffed3edf352",
+      "verdict": "PASS",
+      "round": 5,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "note": "Vòng 1–3: thiếu giờ/nơi sinh; «giờ, nơi sinh nếu có» sai vì nơi sinh bắt buộc (chỉ giờ sinh tùy chọn) → vòng 4 sửa «ngày sinh, nơi sinh và giờ sinh (nếu biết)»; vòng 5 PASS."
+        }
+      ],
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Tương đương (vòng 5).",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Oracle không nhận ngày/giờ/nơi sinh đã lưu — khớp consentFlags.birthProfile=false.",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Vòng 5 PASS: form nhập ngày, giờ (có «Không rõ giờ») và nơi sinh xác nhận; xem lá số tính trên máy; AI Chiêm tinh có lượt riêng.",
+          "evidence": "AstrologyExperience.tsx; handler.ts oracleDataBlock"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "council",
+      "contentSha256": "71c9e6dedfdbb3602c76fcce60e192c77cbeaf22f28301e53ec42ef60e692f96",
+      "verdict": "PASS",
+      "round": 5,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "note": "Vòng 2–3: câu «cuộc nói chuyện dài hơn» không có căn cứ trong mã; vòng 4: «ba góc nhìn» không luôn đúng (mẫu overthinking = 2; tùy chỉnh 2–4) → «vài người dẫn (thường ba)»; vòng 5 PASS."
+        }
+      ],
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Tương đương (vòng 5).",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Mô tả trung tính, không hứa hẹn, không số cụ thể.",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Hội đồng có bộ đếm riêng, không trừ persona_message_attempted; thường 3 người dẫn.",
+          "evidence": "ai-council.json; ai-council/quota.ts"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "guides",
+      "contentSha256": "a2c0564d4fafedb098717a1a88fceb58412d6062c0be6a39d1602c2d7a35567f",
+      "verdict": "PASS",
+      "round": 5,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "note": "Vòng 1–3: «truyền thống» sai thành sách/nhân vật xưa; vòng 3: sáu người dẫn do Nilaza tạo không «lấy cảm hứng từ sách» → «một số do Nilaza tạo, một số lấy cảm hứng…». PASS vòng 4."
+        }
+      ],
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Tương đương; không gọi người dẫn AI là «một người».",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Nêu rõ là nhân vật AI, không phải người thật hay chuyên gia; không số lượt.",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Sáu nhân vật do Nilaza tạo + người dẫn cổ điển; dùng chung persona_message_attempted với Oracle.",
+          "evidence": "persona-roster-v4.json; ai-oracle-turn/index.ts"
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "journal",
+      "contentSha256": "f9ec9b42eefd405f8031e7bada34480dcf24914ca17fab73033b09041d2c623d",
+      "verdict": "PASS",
+      "round": 5,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "note": "Vòng 1–3: «Nhật ký chỉ lưu trên thiết bị» sai (Nhật ký có đồng bộ); «Oracle chỉ thấy điều gõ» quá tuyệt đối; thiếu biệt danh/mục tiêu. Đã sửa; PASS vòng 4."
+        }
+      ],
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Tương đương; rõ ai thấy gì.",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Mọi tuyên bố về dữ liệu khớp mã: không nhận nội dung Nhật ký; biệt danh/mục tiêu chỉ khi đăng nhập và cho phép hồ sơ.",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "save_journal chỉ chạy khi người dùng bấm; consentFlags {journalMemory:false, birthProfile:false, history:true, profile:true}.",
+          "evidence": "App.tsx; handler.ts"
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "privacy",
+      "contentSha256": "d174366b5e170b1c87dd43fb6c72e116c45c254ab4fad52240527b7a5ac84e81",
+      "verdict": "PASS",
+      "round": 5,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "note": "Vòng 2–5: mô tả tóm tắt sai (người dẫn nhận 180 ký tự đầu câu gõ, câu hỏi tối đa 300, có thể do Oracle diễn đạt lại ≤140); ⓘ chỉ khi đã đăng nhập. Bản chốt dùng đúng chữ reviewer sự thật đề xuất ở vòng 5; biên tập viên không chạy thêm vòng ngôn ngữ riêng cho chữ cuối này."
+        }
+      ],
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 5 PASS cho bản trước chữ «có thể kèm câu hỏi Oracle tóm lại»; tên trang khớp chatV5Copy.ts.",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Vòng 4 PASS: không hứa thay Oracle; chỉ hướng tới trang riêng tư.",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Vòng 5 REVISE → đã áp: người dẫn nhận đoạn ngắn từ tin gần nhất (có thể kèm câu Oracle tóm lại), không nhận cả cuộc trò chuyện.",
+          "evidence": "handler.ts handoff(); oracle-tools.ts; chat-handoff.ts"
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "ways_to_answer",
+      "contentSha256": "9a48e2ba76f724170a8ce59fe830f82d06428a3f0e29122bab33c53db710b87d",
+      "verdict": "PASS",
+      "round": 5,
+      "history": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "note": "Vòng 2–3: thiếu lối cho người dùng đang khó khăn và dòng 115 có điều kiện. Đã thêm; PASS vòng 4."
+        }
+      ],
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Tương đương; «mình» = Oracle, giống lời chào trong app.",
+          "evidence": "none"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Chỉ nêu 115; lắng nghe trước; không cản người hỏi Nilaza có gì.",
+          "evidence": "none"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "Không có sự kiện về app ngoài 115; số lượt/giá cố ý không có. Đường thật: câu khủng hoảng tĩnh đi trước mô hình.",
+          "evidence": "handler.ts oracleSafetySignal"
+        }
+      ],
+      "ownerSpotCheck": true
+    }
+  ],
+  "summary": {
+    "pass": 9,
+    "revise": 0,
+    "block": 0,
+    "unsure": 0
+  },
+  "notVerified": [
+    "Không có chuyên gia người thật; đây là rà bằng AI, không chứng minh hoàn hảo.",
+    "Phần «Persona fidelity» của quy trình KHÔNG chạy riêng vì sổ tay không chứa lời người dẫn nói (chỉ «ai hợp việc gì», lấy từ oracle-guide-reasons.json đã duyệt từ trước).",
+    "Chữ cuối của mục privacy (thêm «có thể kèm câu hỏi Oracle tóm lại») do biên tập viên áp đúng chữ reviewer sự thật đề xuất, chưa có vòng ngôn ngữ riêng cho đúng câu này.",
+    "Chưa thử trên mô hình thật: Oracle có diễn đạt lại đúng, không nêu số hay lời hứa ngoài sổ tay hay không.",
+    "Các con số lượt (Tarot AI, Chiêm tinh AI, Hội đồng, chat) cố ý không có trong sổ tay vì đổi theo cấu hình Admin.",
+    "Nếu app đổi consentFlags.profile/history hoặc chuỗi chatV5Copy.ts, các mục journal, privacy, ways_to_answer phải cập nhật theo.",
+    "Lưu ý ngoài phạm vi: nhãn «Hội đồng 3 góc nhìn» và câu «Ba người dẫn cùng soi một câu hỏi» (oracle-actions.json) cũng không luôn đúng (mẫu 2 người); câu «chỉ lưu trên thiết bị của bạn» của thẻ save_journal trong oracle-actions.json lệch với việc Nhật ký có đồng bộ — chuỗi đã duyệt, không tự đổi; chờ Owner."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "date": null,
+    "note": null
+  }
+}
