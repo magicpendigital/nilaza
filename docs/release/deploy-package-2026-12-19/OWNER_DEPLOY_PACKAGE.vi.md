@@ -227,7 +227,8 @@ Ghi chú:
 - Chạy đúng tệp `20261218120000_lock_safety_usage_events_writes.sql` (sha256 `8fc5c598…6f74`) trên Singapore bằng `execute_sql`. Lần đầu hết hạn vì hộp xác nhận không ai bấm (trạng thái lúc đó chưa rõ); lần hai Owner bấm xác nhận và lệnh trả về không lỗi (tệp có giao dịch và tự kiểm).
 - Bốn câu kiểm chỉ-đọc sau khi áp: `authenticated` chỉ còn SELECT trên cả hai bảng; `anon` không còn quyền nào; `has_table_privilege` = false, false, true; còn đúng ba policy («admins review safety events» UPDATE, «users read own safety reports» SELECT, «users read own usage events» SELECT); `safety_events` có 0 dòng tương lai. `service_role` còn thêm vài quyền mặc định của Supabase (REFERENCES, TRIGGER, TRUNCATE…), không do tệp này cấp.
 - Sổ migration của Supabase **không** có bản ghi cho tệp này (chạy bằng `execute_sql`); đối chiếu sổ làm trong lô 0.3.
-- Thử app sau SQL (mục 1, 5, 6) và chờ ≥24 giờ trước `premiumOnSale`: **chưa làm**.
+- Thử app sau SQL (Owner báo 20/12): mục 1 (chat), 5 (Hội đồng), 6 (câu khủng hoảng) đều hoạt động tốt. Đọc lại hai bảng (chỉ-đọc, không lấy mã người dùng): các dòng mới do máy chủ ghi vẫn xuất hiện sau SQL (`persona_message_attempted/generated`, `ai_council_turn_claimed/generated`, `blocked_topic` trong `safety_events`, `daily_zodiac_pulse_generated`) nên khóa ghi không làm mất nhật ký.
+- Chờ ≥24 giờ trước `premiumOnSale`: tính từ lúc áp SQL (khoảng 13 giờ 40 theo giờ UTC của cơ sở dữ liệu, 20/12); không bật sớm hơn 14 giờ UTC ngày 21/12/2026.
 
 **Chưa kiểm chứng:** mã trên máy chủ khớp từng dòng với `c97785b` (máy chủ chỉ cho phiên bản và mã băm gói); hành vi sau khi chạy SQL bước 3; nhật ký lỗi của 10 hàm.
 
