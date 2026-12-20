@@ -11,7 +11,7 @@
 | Q1 | Premium: (a) closed test chạy `all_premium` như hiện nay, chốt bán ở cổng Production; hay (b) làm trọn Nil + RevenueCat trước closed test | (a); làm Nil/billing song song 14 ngày closed test. Trái chữ quyết định 15/11 «bán Premium từ bản đầu», cần Owner xác nhận | Có: SQL, deploy, sản phẩm Play/RevenueCat khi làm |
 | Q2 | Đăng nhập Apple và iOS | Hoãn iOS đến sau Play Production; chỉ làm khi Owner đăng ký Apple Developer | Có: tài khoản Apple, chứng chỉ, nộp duyệt |
 | Q3 | Đợt 2 Soi chiếu (Big Five, Enneagram, Rune, Bói Kiều): chưa có mã, chỉ có cờ | Hoãn sau Play Production; mỗi tính năng cần thiết kế và duyệt nội dung | Không (khi làm: bản vẽ + `nilaza-content-review`) |
-| Q4 | Xóa hai hàm stub `generate-today-pulse`, `group-chat-orchestrator` trên Singapore (không nơi nào gọi) | Đồng ý xóa | Có: deploy/xóa Edge Function |
+| Q4 | Xóa hai hàm stub `generate-today-pulse`, `group-chat-orchestrator` trên Singapore (không nơi nào gọi) | Đồng ý xóa. Đối chiếu 19/12: hai hàm **không có** trên Singapore, chỉ còn mã trong repo | Có: xóa mã trong repo (không cần xóa trên máy chủ) |
 | Q5 | Trần chi phí AI toàn hệ thống: mức mỗi ngày và hành vi khi chạm trần | Owner chọn số; đề xuất «tạm dừng AI, báo thân thiện, giữ nội dung tĩnh» | Có: SQL + deploy (lô 2.2) |
 | Q6 | Đồng hồ closed test (≥12 người × 14 ngày) đã chạy chưa? Biên nhận 27/11 ghi 11 người thử | Owner xem Play Console và báo lại; quyết định thứ tự mọi việc sau | Có: cài đặt Play |
 
