@@ -125,7 +125,7 @@ Dùng **tài khoản thử** (không dùng tài khoản Owner hay quản trị),
 4. Tarot: rút bài và xin diễn giải → ra như cũ.
 5. Hội đồng: mở một lần (được), hỏi tiếp tối đa 4 câu (được), mở lần thứ hai cùng ngày → báo đã dùng lượt.
 6. Gõ một câu khủng hoảng trong chat → thẻ hỗ trợ 115 hiện, trả lời bình thường.
-7. Admin › hàng chờ an toàn và tổng quan mở được.
+7. Admin › «Tổng quan» và «Vận hành › Phản hồi người dùng» mở được. (Đã sửa 20/12: bản đầu ghi «hàng chờ an toàn», nhưng Admin web không có màn đó; hàm máy chủ `get_safety_queue` không có trang Admin nào gọi.)
 
 Mọi mục đều phải như trước. Có mục nào khác → dừng, **không** chạy SQL, báo agent.
 
@@ -211,6 +211,19 @@ Ghi chú:
 - Nếu CLI của bạn là bản mới và báo không biết `--project-ref`, thay bằng `--remote=etfajmrwyywokgafzxsb`. Nếu CLI hỏi xác nhận, đọc tên hàm và dự án rồi xác nhận; không thêm `--prune` và không thêm `--no-verify-jwt` (cả 10 hàm đang chạy với `verify_jwt` bật, giữ nguyên).
 - Không deploy `account-delete` ở lần này (bước 4, duyệt riêng).
 - Sau khi xong, báo agent. Agent đọc lại danh sách hàm (chỉ-đọc) để kiểm số phiên bản đã tăng, rồi hướng dẫn mục 6.
+
+## 9c. Kết quả bước 1 và bước 2 (20/12/2026)
+
+**Bước 1 — deploy 10 hàm (Owner duyệt «Duyệt, bạn deploy»; commit nguồn `c97785b`):**
+- Hai hàm một tệp (`admin-ai-council-config`, `ai-daily-zodiac-pulse`) do agent deploy qua kết nối Supabase MCP (Nilaza); 8 hàm nhiều tệp do Owner chạy bằng CLI trên máy mình (gửi cả gói qua kết nối MCP là quá lớn, dễ sai).
+- Agent đọc lại danh sách hàm (chỉ-đọc): cả 10 hàm tăng đúng 1 phiên bản, đều `ACTIVE`, `verify_jwt` vẫn bật. Phiên bản mới: admin-ai-council-config 10, ai-daily-zodiac-pulse 10, ai-daily-insight 17, ai-astrology-insight 17, ai-numerology-message 9, ai-numerology-report 9, ai-tarot-reading 24, ai-oracle-turn 20, ai-council 17, ai-persona-chat 28.
+- `account-delete` vẫn v9; các hàm khác không đổi.
+
+**Bước 2 — thử trên app và Admin (tài khoản thử, Owner báo):**
+- Mục 1–6 đạt theo lời Owner (chat, Oracle, Lời chào ngày/Nhịp hoàng đạo, Tarot, Hội đồng, câu khủng hoảng).
+- Mục 7: «Tổng quan» và «Phản hồi người dùng» mở được (ảnh chụp của Owner, môi trường STAGING · Singapore). «Phản hồi người dùng» tải xong (0 phản hồi). «Tổng quan» mở được nhưng các khối số liệu hiện «Chưa tải» kèm lời nhắc «Bấm Tải lại»; chưa xác nhận số liệu hiện sau khi bấm «Tải lại».
+
+**Chưa kiểm chứng:** mã trên máy chủ khớp từng dòng với `c97785b` (máy chủ chỉ cho phiên bản và mã băm gói); hành vi sau khi chạy SQL bước 3; nhật ký lỗi của 10 hàm.
 
 ## 10. Câu duyệt mẫu (sao chép nếu đồng ý)
 

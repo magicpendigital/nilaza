@@ -54,8 +54,8 @@
     },
     {
       "path": "PLAN.md",
-      "reason": "Đối chiếu trạng thái; PR này thêm một câu trỏ tới gói deploy ở dòng «Cập nhật lần cuối».",
-      "sha256": "3544ffc192b920f146219acd907ea0c069186f1eda6f59db14a365a94d656ca5"
+      "reason": "Đối chiếu trạng thái; PR này ghi kết quả deploy vào dòng «Cập nhật lần cuối».",
+      "sha256": "0212fe1f93aa2496eb16a547bca18463c8ca04b07509857fa04c04eed057f5c0"
     }
   ],
   "skillReview": [
