@@ -7,7 +7,8 @@ describe("chatV5Copy", () => {
   const sample = (language: "vi" | "en") => {
     const copy = chatV5Copy(language);
     const doors = [
-      copy.oracle.door.guide("Ines", "love"), copy.oracle.door.tarot("career"), copy.oracle.door.council("Chuyện tình cảm"),
+      copy.oracle.door.guide("Ines", "love"), copy.oracle.door.guide("Aristotle", "career"), copy.oracle.door.guide("Runa"),
+      copy.oracle.door.tarot("career"), copy.oracle.door.council("Chuyện tình cảm"),
       copy.oracle.door.astrology(false), copy.oracle.door.astrology(true)
     ];
     return strings({ ...copy, oracle: { ...copy.oracle, door: undefined } }).concat(strings(doors));
@@ -33,7 +34,39 @@ describe("chatV5Copy", () => {
   it("tells the truth about what the Council door does: only a send uses the turn", () => {
     const door = chatV5Copy("vi").oracle.door.council("Chuyện tình cảm");
     expect(door.text).toMatch(/chỉ tính lượt khi bạn bấm gửi/);
+    expect(door.price).toMatch(/không trừ lượt trò chuyện/);
     expect(chatV5Copy("en").oracle.door.council("Love").text).toMatch(/only used when you press send/);
+  });
+
+  it("keeps the price lines in one mold and prints no hard turn counts that Admin could change (CV3)", () => {
+    for (const language of ["vi", "en"] as const) {
+      const door = chatV5Copy(language).oracle.door;
+      const prices = [door.guide("Ines").price, door.tarot("love").price, door.astrology(true).price, door.council("Love").price];
+      for (const price of prices) expect(price).toMatch(/ · /);
+      expect(prices.slice(0, 3).join(" ")).not.toMatch(/\d/);
+    }
+  });
+
+  it("says a tapped starter only fills the box, in both languages (CV4)", () => {
+    expect(chatV5Copy("vi").oracle.startersHint).toMatch(/điền sẵn vào ô nhập/);
+    expect(chatV5Copy("vi").oracle.startersHint).not.toMatch(/gửi ngay/);
+    expect(chatV5Copy("en").oracle.startersHint).toMatch(/fill it into the message box/);
+    expect(chatV5Copy("en").oracle.startersHint).not.toMatch(/sends it right away/);
+  });
+
+  it("names the privacy page exactly as the page itself does (CV5)", () => {
+    expect(chatV5Copy("vi").oracle.infoPrivacyLink).toBe("Ai đọc được chuyện bạn kể");
+    expect(chatV5Copy("vi").oracle.infoPrivacyGuest).toMatch(/Đăng nhập/);
+    expect(chatV5Copy("en").oracle.infoPrivacyLink).toBe("Who can read what you tell Nilaza");
+  });
+
+  it("names a topic in the reason only when asked, and says the guide is an AI", () => {
+    const door = chatV5Copy("vi").oracle.door;
+    expect(door.guide("Ines", "love").reason).toMatch(/chuyện tình cảm/);
+    expect(door.guide("Aristotle", "career").reason).toMatch(/chuyện công việc/);
+    expect(door.guide("Runa").reason).not.toMatch(/tình cảm|công việc/);
+    expect(door.guide("Ines").a11yTitle).toBe("Hỏi Ines, người dẫn AI");
+    expect(chatV5Copy("vi").oracle.aiBadge).toBe("AI");
   });
 
   it("never sends the birth date to Oracle", () => {

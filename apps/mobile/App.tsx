@@ -3242,7 +3242,9 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   // Premium comes from the account's own subscription row (or an active store purchase on this
   // device while the row catches up). Server endpoints keep their own entitlement checks.
   // Section the Profile screen opens on (set when a locked feature sends the user to Premium).
-  const [profileEntrySection, setProfileEntrySection] = useState<"premium" | "appearance" | undefined>(undefined);
+  const [profileEntrySection, setProfileEntrySection] = useState<"premium" | "appearance" | "whoReads" | undefined>(undefined);
+  // True while the privacy page «Ai đọc được chuyện bạn kể» was opened from the Oracle ⓘ sheet: Back returns to the room, draft kept.
+  const [profileReturnsToChat, setProfileReturnsToChat] = useState(false);
   const { noticePending: themeNoticePending, dismissNotice: dismissThemeNotice } = useTheme();
   const premium = usePremium({
     userId: authState.status === "signed_in" ? scope.userId : undefined,
@@ -4235,8 +4237,15 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setShowAdmin(false);
     if (next === "journal") setJournalEntryToOpen(journalEntryId ?? null);
     setProfileEntrySection(undefined);
+    setProfileReturnsToChat(false);
     setScreen(next);
     recordEvent("screen_opened", { screen: next });
+  };
+  /** Oracle ⓘ → «Ai đọc được chuyện bạn kể» (CV5). chatMode and the Oracle draft live in App state, so Back finds the room as it was. */
+  const openWhoReadsFromOracle = () => {
+    navigate("profile");
+    setProfileEntrySection("whoReads");
+    setProfileReturnsToChat(true);
   };
   const openPremium = () => {
     navigate("profile");
@@ -4362,6 +4371,10 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     }
     if (screen === "tarot") {
       handleTarotBack();
+      return true;
+    }
+    if (screen === "profile" && profileReturnsToChat) {
+      navigate("chat");
       return true;
     }
     if (screen === "chat" && chatMode !== "list") {
@@ -6186,6 +6199,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         onBack={() => setChatMode("list")}
         onChangeInput={setOracleInput}
         onOpenJournal={() => navigate("journal")}
+        onOpenWhoReads={authState.status === "signed_in" ? openWhoReadsFromOracle : undefined}
         onNew={() => requestConfirmation({
           // Oracle mới asks first, like a new guide chat (analysis OR-03).
           title: language === "vi" ? "Bắt đầu lượt Oracle mới?" : "Start a new Oracle chat?",
@@ -6618,6 +6632,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
               <ProfileScreen
                 key={profileEntrySection ?? "profile"}
                 initialSection={profileEntrySection}
+                onBackToChat={profileReturnsToChat ? () => navigate("chat") : undefined}
                 premium={premium}
                 premiumUserId={authState.status === "signed_in" ? scope.userId : undefined}
                 onSignIn={isSupabaseAuthConfigured ? () => { setAuthView("sign-in"); signOutLocally(); } : undefined}
@@ -9604,6 +9619,7 @@ function ProfileScreen({
   guideFit,
   onToggleNotificationPreference,
   initialSection,
+  onBackToChat,
   premium,
   premiumUserId,
   onSignIn,
@@ -9661,7 +9677,9 @@ function ProfileScreen({
   onDailyReminderChange: (next: DailyReminder) => void;
   onDeleteAccount: () => Promise<string | null>;
   /** Opens a section directly, e.g. Premium from a locked feature. */
-  initialSection?: "premium" | "appearance";
+  initialSection?: "premium" | "appearance" | "whoReads";
+  /** Set when the page was opened from a chat room: Back from that page returns there instead of the overview. */
+  onBackToChat?: () => void;
   /** Tôi là ai (Lô 4): saved charts are read from this account's device store. */
   storage: AstrologyPersistence & ReportStorage;
   journalEntries: JournalEntry[];
@@ -9846,6 +9864,7 @@ function ProfileScreen({
           onChange={theme.setPreference} onBack={() => setProfileSection("overview")} />
       ) : (
         <SubflowTopBar title={detailTitles[profileSection]} onLeft={() => {
+          if (profileSection === "whoReads" && onBackToChat) { onBackToChat(); return; }
           const back = profileSection === "twoSystems" ? "whoAmI" : returnSection && profileSection !== "whoAmI" ? returnSection : "overview";
           setReturnSection(null);
           setProfileSection(back);

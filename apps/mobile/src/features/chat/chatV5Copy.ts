@@ -1,8 +1,9 @@
 import type { Language } from "../../types";
 
 /**
- * Copy for the shared chat-room frame «Phòng chat v5» (Lô 1). Every string here is NEW and goes through
- * nilaza-content-review (record: docs/content-reviews/chat-v5-lo1-2026-12-18.json) before it is shown.
+ * Copy for the shared chat-room frame «Phòng chat v5» (Lô 1, Lô 1.2). Every string here is NEW and goes through
+ * nilaza-content-review (records: docs/content-reviews/chat-v5-lo1-2026-12-18.json and
+ * chat-v5-lo12-cv1-5-2026-12-19.json) before it is shown.
  * Rules baked in: no Nil numbers, no countdown, no discount, no pressure; costs are named as «lượt», never money;
  * only 115 is named for emergencies (Owner 31/10/2026).
  */
@@ -28,7 +29,7 @@ export type ChatV5Copy = {
   };
   actions: { save: string; saved: string; share: string };
   toast: { saved: string; view: string };
-  share: { footerGuide: string; footerCouncil: string; footerOracle: string };
+  share: { footerGuide: string; footerCouncil: string };
   council: {
     subtitleOpen: string;
     subtitleDone: string;
@@ -49,6 +50,7 @@ export type ChatV5Copy = {
     capabilities: string[];
     startersLabel: string;
     starters: string[];
+    /** Says a tapped starter only fills the message box (CV4). */
     startersHint: string;
     doorsLabel: string;
     reopen: string;
@@ -57,19 +59,24 @@ export type ChatV5Copy = {
     limitTitle: string;
     limitBody: string;
     infoLimit: string;
+    /** Link row in the ⓘ sheet to the privacy page «Ai đọc được chuyện bạn kể» (CV5), and the line a guest sees instead. */
+    infoPrivacyLink: string;
+    infoPrivacyGuest: string;
+    /** Chip on the guide door: the guide is an AI (CV2). */
+    aiBadge: string;
+    /**
+     * One door says what opens (title, text) and what it uses (price, CV3): «{kích hoạt} · {mức dùng}».
+     * No number of turns is printed (Admin can change it), no Nil, no countdown, no discount.
+     * The guide door adds a reason line (CV2): the topic is named only when the guide really fits it.
+     */
     door: {
-      guide: (name: string, topic: ChatV5Topic) => { title: string; text: string };
-      tarot: (topic: ChatV5Topic) => { title: string; text: string };
-      council: (templateName: string) => { title: string; text: string };
-      astrology: (hasBirthDate: boolean) => { title: string; text: string };
+      guide: (name: string, reason?: "love" | "career") => { title: string; a11yTitle: string; reason: string; text: string; price: string };
+      tarot: (topic: ChatV5Topic) => { title: string; text: string; price: string };
+      council: (templateName: string) => { title: string; text: string; price: string };
+      astrology: (hasBirthDate: boolean) => { title: string; text: string; price: string };
     };
   };
 };
-
-const topicWord = (language: Language, topic: ChatV5Topic) =>
-  language === "vi"
-    ? topic === "love" ? "chuyện tình cảm" : topic === "career" ? "công việc" : "điều bạn đang nghĩ"
-    : topic === "love" ? "love" : topic === "career" ? "work" : "what is on your mind";
 
 const topicTitle = (language: Language, topic: ChatV5Topic) =>
   language === "vi"
@@ -95,7 +102,7 @@ const vi: ChatV5Copy = {
   },
   actions: { save: "Lưu", saved: "Đã lưu", share: "Chia sẻ" },
   toast: { saved: "Đã lưu vào Nhật ký", view: "Xem" },
-  share: { footerGuide: "Nilaza", footerCouncil: "Hội đồng Nilaza", footerOracle: "Nilaza Oracle" },
+  share: { footerGuide: "Nilaza", footerCouncil: "Hội đồng Nilaza" },
   council: {
     subtitleOpen: "AI mô phỏng · 1 lượt mỗi ngày",
     subtitleDone: "AI mô phỏng · hết lượt hôm nay",
@@ -121,7 +128,7 @@ const vi: ChatV5Copy = {
     ],
     startersLabel: "Thử hỏi",
     starters: ["Nilaza có gì cho mình?", "Mình đang rối, nên bắt đầu từ đâu?", "Người dẫn nào hợp với mình?"],
-    startersHint: "Chạm vào một câu là gửi ngay.",
+    startersHint: "Chạm một câu để điền sẵn vào ô nhập. Bạn sửa được, rồi bấm gửi khi sẵn sàng.",
     doorsLabel: "Mình có thể mở giúp bạn",
     reopen: "Mở lại",
     placeholder: "Nói với Oracle…",
@@ -129,24 +136,37 @@ const vi: ChatV5Copy = {
     limitTitle: "Lượt trò chuyện với AI hôm nay đã hết.",
     limitBody: "Lượt mới mở lại vào ngày mai. Bạn vẫn có thể xem lại các gợi ý Oracle đã mở, rút bài Tarot và viết Nhật ký. Nếu bạn đang gặp nguy hiểm, hãy gọi 115 ngay.",
     infoLimit: "Oracle dùng chung lượt trò chuyện hằng ngày với người dẫn.",
+    infoPrivacyLink: "Ai đọc được chuyện bạn kể",
+    infoPrivacyGuest: "Đăng nhập để xem trang «Ai đọc được chuyện bạn kể».",
+    aiBadge: "AI",
     door: {
-      guide: (name, topic) => ({
+      guide: (name, reason) => ({
         title: `Hỏi ${name}`,
-        text: `Trò chuyện về ${topicWord("vi", topic)}. Mình gửi kèm một tóm tắt ngắn; bạn xem lại được ở đầu phòng chat.`
+        a11yTitle: `Hỏi ${name}, người dẫn AI`,
+        reason: reason === "love"
+          ? `Mình gợi ý ${name} vì bạn vừa nhắc đến chuyện tình cảm.`
+          : reason === "career"
+            ? `Mình gợi ý ${name} vì bạn vừa nhắc đến chuyện công việc.`
+            : "Đây là một gợi ý để bạn thử; bạn đổi người dẫn lúc nào cũng được.",
+        text: `Nếu bạn mở, ${name} (AI) nhận một bản tóm tắt ngắn để hiểu bối cảnh; bạn xem lại được ở đầu cuộc trò chuyện.`,
+        price: "Mỗi tin bạn gửi · dùng lượt trò chuyện hằng ngày"
       }),
       tarot: (topic) => ({
         title: `Rút bài Tarot về ${topicTitle("vi", topic)}`,
-        text: "Mở Tarot ở bước chọn trải bài. Bạn tự chọn lá."
+        text: "Mở Tarot ở bước chọn trải bài. Bạn tự chọn lá.",
+        price: "Rút bài không tốn lượt · giải thích AI sâu có lượt riêng mỗi ngày"
       }),
       council: (templateName) => ({
         title: `Hội đồng «${templateName}»`,
-        text: "3 góc nhìn · dùng 1 lượt Hội đồng hôm nay, kèm vài câu hỏi tiếp. Mình điền sẵn câu hỏi; chỉ tính lượt khi bạn bấm gửi."
+        text: "Ba góc nhìn. Mình điền sẵn câu hỏi; chỉ tính lượt khi bạn bấm gửi.",
+        price: "Khi bạn gửi · 1 lượt Hội đồng, không trừ lượt trò chuyện"
       }),
       astrology: (hasBirthDate) => ({
         title: "Mở Chiêm tinh",
         text: hasBirthDate
           ? "Mở Chiêm tinh với chủ đề này. Ngày sinh chỉ dùng trong màn Chiêm tinh, không gửi cho Oracle."
-          : "Cần ngày sinh của bạn. Bạn nhập ở màn Chiêm tinh; ngày sinh không được gửi vào cuộc trò chuyện với Oracle."
+          : "Cần ngày sinh của bạn. Bạn nhập ở màn Chiêm tinh; ngày sinh không được gửi vào cuộc trò chuyện với Oracle.",
+        price: "Xem lá số không tốn lượt · giải thích AI có lượt riêng mỗi ngày"
       }),
     }
   }
@@ -171,7 +191,7 @@ const en: ChatV5Copy = {
   },
   actions: { save: "Save", saved: "Saved", share: "Share" },
   toast: { saved: "Saved to Journal", view: "View" },
-  share: { footerGuide: "Nilaza", footerCouncil: "Nilaza Council", footerOracle: "Nilaza Oracle" },
+  share: { footerGuide: "Nilaza", footerCouncil: "Nilaza Council" },
   council: {
     subtitleOpen: "AI simulation · 1 turn a day",
     subtitleDone: "AI simulation · no turns left today",
@@ -197,7 +217,7 @@ const en: ChatV5Copy = {
     ],
     startersLabel: "Try asking",
     starters: ["What does Nilaza have for me?", "I feel lost. Where do I start?", "Which guide suits me?"],
-    startersHint: "Tapping a question sends it right away.",
+    startersHint: "Tap a question to fill it into the message box. You can edit it, then press send when you are ready.",
     doorsLabel: "I can open this for you",
     reopen: "Open again",
     placeholder: "Talk to Oracle…",
@@ -205,24 +225,37 @@ const en: ChatV5Copy = {
     limitTitle: "Today's AI chat turns are used up.",
     limitBody: "New turns open tomorrow. You can still look back at the suggestions Oracle already opened, draw Tarot cards and write in your Journal. If you are in danger, call 115 now.",
     infoLimit: "Oracle shares the daily chat turns with the guides.",
+    infoPrivacyLink: "Who can read what you tell Nilaza",
+    infoPrivacyGuest: "Sign in to see the page «Who can read what you tell Nilaza».",
+    aiBadge: "AI",
     door: {
-      guide: (name, topic) => ({
+      guide: (name, reason) => ({
         title: `Ask ${name}`,
-        text: `Talk about ${topicWord("en", topic)}. I send a short summary along; you can read it again at the top of the chat.`
+        a11yTitle: `Ask ${name}, an AI guide`,
+        reason: reason === "love"
+          ? `I suggest ${name} because you just mentioned love.`
+          : reason === "career"
+            ? `I suggest ${name} because you just mentioned work.`
+            : "This is only a suggestion to try; you can switch guides any time.",
+        text: `If you open it, ${name} (AI) gets a short summary to understand the context; you can read it again at the top of the chat.`,
+        price: "Each message you send · uses your daily chat turns"
       }),
       tarot: (topic) => ({
         title: `Draw Tarot cards about ${topicTitle("en", topic)}`,
-        text: "Opens Tarot at the spread step. You choose the cards."
+        text: "Opens Tarot at the spread step. You choose the cards.",
+        price: "Drawing cards uses no turns · the deep AI explanation has its own daily turn"
       }),
       council: (templateName) => ({
         title: `Council «${templateName}»`,
-        text: "3 perspectives · uses 1 Council turn today, with a few follow-up questions. Your question is filled in; a turn is only used when you press send."
+        text: "Three perspectives. Your question is filled in; a turn is only used when you press send.",
+        price: "When you send · 1 Council turn, not taken from your chat turns"
       }),
       astrology: (hasBirthDate) => ({
         title: "Open Astrology",
         text: hasBirthDate
           ? "Opens Astrology with this topic. Your birth date is only used on the Astrology screen, not sent to Oracle."
-          : "Needs your birth date. You enter it on the Astrology screen; it is not sent into your chat with Oracle."
+          : "Needs your birth date. You enter it on the Astrology screen; it is not sent into your chat with Oracle.",
+        price: "Viewing your chart uses no turns · the AI explanation has its own daily turn"
       }),
     }
   }

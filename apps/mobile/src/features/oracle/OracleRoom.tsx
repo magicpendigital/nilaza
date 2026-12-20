@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import type { ImageSourcePropType } from "react-native";
 
 import {
@@ -16,7 +16,6 @@ import {
   ChatToast
 } from "../../a2ui";
 import { chatV5Copy } from "../chat/chatV5Copy";
-import { shareChatExcerpt } from "../chat/chatShare";
 import { radius, spacing, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import { Language, OracleActionCard, OracleTurn } from "../../types";
@@ -44,6 +43,11 @@ type OracleRoomProps = {
   onChangeInput: (text: string) => void;
   onNew: () => void;
   onOpenJournal?: () => void;
+  /**
+   * Opens the privacy page «Ai đọc được chuyện bạn kể» from the ⓘ sheet (CV5). Pass it only for a signed-in person:
+   * without it the sheet shows a line that asks to sign in instead of a link.
+   */
+  onOpenWhoReads?: () => void;
   onReport: () => void;
   /** Saves one reply to the Journal; resolves true when it was saved (the room then shows its own toast). */
   onSaveTurn: (turnId: string) => boolean | Promise<boolean>;
@@ -64,6 +68,7 @@ export function OracleRoom({
   onChangeInput,
   onNew,
   onOpenJournal,
+  onOpenWhoReads,
   onReport,
   onSaveTurn,
   onSend,
@@ -72,9 +77,17 @@ export function OracleRoom({
   const { colors } = useTheme();
   const styles = useThemedStyles(makeStyles);
   const scrollRef = useRef<ScrollView>(null);
+  const inputRef = useRef<TextInput>(null);
   const v5 = chatV5Copy(language);
   const copy = v5.oracle;
   const typing = input.trim().length > 0;
+  // CV4: a tapped starter only fills the box. While the box holds exactly a starter the list stays (that one is marked),
+  // so the person can pick another; once they edit it, the list hides like any typing.
+  const startersFilled = copy.starters.includes(input);
+  const fillStarter = (starter: string) => {
+    onChangeInput(starter);
+    inputRef.current?.focus?.();
+  };
   const [savedTurnIds, setSavedTurnIds] = useState<Set<string>>(() => new Set());
   const [usedDoors, setUsedDoors] = useState<Set<string>>(() => new Set());
   const [toastVisible, setToastVisible] = useState(false);
@@ -106,8 +119,10 @@ export function OracleRoom({
           : "Oracle reads what you share on your device and suggests where to go next. No AI answers and nothing is sent.",
       copy.infoLimit,
       v5.info.notReal,
-      crisisSupportCopy(language).body
-    ]
+      crisisSupportCopy(language).body,
+      ...(onOpenWhoReads ? [] : [copy.infoPrivacyGuest])
+    ],
+    link: onOpenWhoReads ? { label: copy.infoPrivacyLink, onPress: onOpenWhoReads } : undefined
   };
 
   return (
@@ -160,6 +175,7 @@ export function OracleRoom({
                 sendLabel={language === "vi" ? "Gửi" : "Send"}
                 accessibilityLabel={language === "vi" ? "Tin nhắn gửi Oracle" : "Message to Oracle"}
                 disabled={generating}
+                inputRef={inputRef}
                 onChangeText={onChangeInput}
                 onSend={() => onSend()}
                 placeholder={turns.length === 0 ? copy.placeholder : copy.placeholderFollowUp}
@@ -185,7 +201,7 @@ export function OracleRoom({
                 </View>
               ))}
             </View>
-            {!typing && !limitReached ? (
+            {(!typing || startersFilled) && !limitReached ? (
               <View style={styles.block}>
                 <ChatSectionLabel>{copy.startersLabel}</ChatSectionLabel>
                 {copy.starters.map((starter) => (
@@ -193,11 +209,12 @@ export function OracleRoom({
                     key={starter}
                     accessibilityLabel={starter}
                     accessibilityRole="button"
-                    onPress={() => onSend(starter)}
-                    style={({ pressed }) => [styles.starter, pressed && styles.starterPressed]}
+                    accessibilityState={{ selected: input === starter }}
+                    onPress={() => fillStarter(starter)}
+                    style={({ pressed }) => [styles.starter, input === starter && styles.starterSelected, pressed && styles.starterPressed]}
                   >
                     <Text style={styles.starterText}>{starter}</Text>
-                    <Ionicons name="arrow-up-circle-outline" size={20} color={colors.gold} />
+                    <Ionicons name="create-outline" size={20} color={colors.gold} />
                   </Pressable>
                 ))}
                 <Text style={styles.hint}>{copy.startersHint}</Text>
@@ -233,10 +250,8 @@ export function OracleRoom({
               {turn.role === "oracle" && !turn.safety ? (
                 <ChatActionRow
                   onSave={() => saveTurn(turn.id)}
-                  onShare={() => { void shareChatExcerpt(turn.text, v5.share.footerOracle); }}
                   saved={savedTurnIds.has(turn.id)}
                   saveLabel={savedTurnIds.has(turn.id) ? v5.actions.saved : v5.actions.save}
-                  shareLabel={v5.actions.share}
                 />
               ) : null}
               {/* Doors hide while the person types and keep the last paragraph; old turns fade but stay pressable. */}
@@ -248,6 +263,8 @@ export function OracleRoom({
                     return (
                       <ChatDoorCard
                         key={door.id}
+                        a11yTitle={door.a11yTitle}
+                        aiBadge={door.aiBadge}
                         dimmed={!isLastOracle}
                         goLabel={used ? copy.reopen : undefined}
                         icon={door.icon}
@@ -257,6 +274,8 @@ export function OracleRoom({
                         }}
                         portrait={door.portraitGuideSlug ? doorContext.portraitFor?.(door.portraitGuideSlug) : undefined}
                         portraitName={door.portraitName}
+                        price={door.price}
+                        reason={door.reason}
                         text={door.text}
                         title={door.title}
                       />
@@ -353,6 +372,9 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     minHeight: 48,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm
+  },
+  starterSelected: {
+    borderColor: colors.accentBorder
   },
   starterPressed: {
     opacity: 0.8
