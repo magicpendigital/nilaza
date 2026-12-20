@@ -445,7 +445,7 @@
   },
   {
     "path": "apps/mobile/App.tsx",
-    "sha256": "d3cbc2b74eacd325d8d37f89fae00beaa063f7221fcafc06f06b1140ed5e8623"
+    "sha256": "2badc93c78e892f4f5118a48e36094a76e9162c3426dca7e53d9c6596314d1d5"
   },
   {
     "path": "docs/FEATURE_PRD.md",
@@ -549,7 +549,7 @@
   },
   {
     "path": "supabase/functions/ai-oracle-turn/handler.ts",
-    "sha256": "84883a7686675725168ecb63b55b7905a8516674371997f5541cbfe21450a4d2"
+    "sha256": "8ee992b1909dd2961cc8e5049f25ca9c34d9430b026e7b9e967f926c51d7e4f8"
   },
   {
     "path": "supabase/functions/ai-oracle-turn/index.ts",

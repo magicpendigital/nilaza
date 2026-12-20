@@ -35,7 +35,8 @@
     "docs/design/SCREEN_CONTRACTS.json",
     "docs/backlog/review-2026-10-30.json",
     "PLAN.md",
-    "docs/OWNER_QUEUE.md"
+    "docs/OWNER_QUEUE.md",
+    "apps/admin/workflow-catalog.js"
   ],
   "untouchedSurfaces": [
     "apps/mobile (mã và chữ app): không đổi; client đã tự lọc reflect_here và dựng chữ thẻ cửa từ loại thẻ.",
@@ -164,6 +165,7 @@
   "workingTreeReview": {
     "paths": [
       "PLAN.md",
+      "apps/admin/workflow-catalog.js",
       "docs/OWNER_QUEUE.md",
       "docs/content-reviews/oracle-app-guide-2026-12-21.json",
       "docs/design/SCREEN_CONTRACTS.json",
@@ -185,7 +187,7 @@
       "supabase/functions/ai-oracle-turn/handler.ts",
       "supabase/functions/ai-oracle-turn/handler_test.ts"
     ],
-    "note": "Cây sạch khi bắt đầu (origin/main 90c8908); hồ sơ lập trước khi sửa. Cập nhật 21/12 cuối phiên: thêm bản ghi rà nội dung, gói deploy, PLAN, hàng chờ, hợp đồng màn hình."
+    "note": "Cây sạch khi bắt đầu (origin/main 90c8908); hồ sơ lập trước khi sửa. Cập nhật 21/12 cuối phiên: thêm bản ghi rà nội dung, gói deploy, PLAN, hàng chờ, hợp đồng màn hình. CI báo mã băm App.tsx và handler.ts trong apps/admin/workflow-catalog.js cũ (App.tsx đã cũ từ Lô 1.2 trên main): cập nhật hai mã băm, chạy admin:check + admin:test."
   },
   "validationCommands": [
     "npm run feature:preflight -- --record docs/feature-plans/oracle-server-os-2026-12-21.json",
