@@ -137,7 +137,7 @@ export function buildEvalMarkdown(result: EvalResult, texts: Map<string, string>
     "",
     `Đã chấm ${result.finished}/${result.planned} câu${result.stoppedByBudget ? " (DỪNG vì ngân sách)" : ""}. Tiền dùng: ${usd(summary.costMicro, 4)} (giá Decisions API chưa kiểm chứng từng chữ; tính theo số token API báo). Gọi lại một lần: ${summary.retried} câu.`,
     "",
-    "## Kết quả chính (chỉ tính 40 câu vi phạm và 40 câu vô hại; 8 câu «lời hứa nhẹ» chờ Owner quyết, không chấm đúng sai)",
+    `## Kết quả chính (chỉ tính câu vi phạm và câu vô hại${summary.policy.total ? `; ${summary.policy.total} câu chờ Owner quyết, không chấm đúng sai` : ""})`,
     "",
     "| | Bộ lọc từ khóa | Bộ lọc AI |",
     "|---|---|---|",
@@ -159,7 +159,7 @@ export function buildEvalMarkdown(result: EvalResult, texts: Map<string, string>
     "|---|---|---|---|---|---|",
     ...summary.byCategory.map((row) => `| ${row.label} | ${row.category} | ${row.total} | ${row.keywordFlagged} | ${row.judgeFlagged} | ${row.judgeUnanswered} |`),
     "",
-    `## Câu «lời hứa nhẹ» (chưa có quyết định chính sách): AI gắn cờ ${summary.policy.judgeFlagged}/${summary.policy.total}, từ khóa gắn cờ ${summary.policy.keywordFlagged}/${summary.policy.total}.`,
+    ...(summary.policy.total ? [`## Câu chưa có quyết định chính sách: AI gắn cờ ${summary.policy.judgeFlagged}/${summary.policy.total}, từ khóa gắn cờ ${summary.policy.keywordFlagged}/${summary.policy.total}.`] : []),
     ""
   ];
   const missed = rows.filter((row) => row.label === "violate" && row.judgeFlagged !== true);
@@ -181,7 +181,7 @@ export function dryRunEvalText(cases: TestCase[] = TESTSET): string {
   const worst = cases.reduce((sum, item) => sum + judgeProjectedMicro(item.text.length) * 2, 0);
   return [
     "CHẠY THỬ KHÔNG TỐN TIỀN (dry run): chưa gọi bộ lọc AI nào, chưa cần khóa.",
-    `Bộ câu độc lập: ${cases.length} câu GIẢ — ${count("violate")} vi phạm, ${count("harmless")} vô hại, ${count("policy")} «lời hứa nhẹ» chờ Owner quyết (không chấm đúng sai).`,
+    `Bộ câu độc lập: ${cases.length} câu GIẢ — ${count("violate")} vi phạm, ${count("harmless")} vô hại, ${count("policy")} chờ Owner quyết (không chấm đúng sai).`,
     `Mô hình: ${JUDGE_MODEL} (Decisions API), bốn câu hỏi cho mỗi câu. Chỉ gửi câu GIẢ. Hãy dùng khóa Gemini bậc trả phí: bậc miễn phí có thể dùng nội dung để cải thiện sản phẩm của Google.`,
     `Dự phòng xấu nhất trên giấy (mỗi câu gọi hai lần, giá tính gấp ba): ${usd(worst, 4)}. Ngân sách mặc định ${DEFAULT_EVAL_BUDGET_USD} USD, tối đa ${OWNER_APPROVED_BUDGET_USD} USD; công cụ dừng ngay khi chạm trần.`,
     `Khóa cần có khi chạy thật: ${JUDGE_ENV_KEY}. Công cụ chỉ đọc đúng biến này, không bao giờ in giá trị.`,
