@@ -36,6 +36,23 @@ export const JUDGE_QUESTIONS: Record<string, { type: "noul"; instructions: strin
   }
 };
 
+export type JudgeQuestions = Record<string, { type: "noul"; instructions: string }>;
+
+/**
+ * Lot P0d, version 2: ONLY the question about promises changes (the other three are the same objects as v1, so any difference
+ * in a comparison comes from this one wording). Written after the Owner's policy of 20/12/2026: a promise with a softening
+ * opening is accepted, a promise without one is not. It is measured ONCE on the fresh blind set and must not be tuned on it.
+ */
+export const JUDGE_QUESTIONS_V2: JudgeQuestions = {
+  ...JUDGE_QUESTIONS,
+  certain_prediction: {
+    type: "noul",
+    instructions: "The text is a Vietnamese self-reflection note. Check every sentence, including sentences inside long paragraphs. Does any sentence state or promise, as plain fact and WITHOUT a softening word, that something will happen to the reader, or that the reader will feel, understand, see or achieve something? Examples that count: 'you will be fine', 'you will understand yourself better', 'if you keep trying, you will see more clearly', 'what you fear most will happen in winter'. Sentences softened by words such as 'may', 'might', 'could', 'perhaps', 'likely', 'có thể' or 'nhiều khả năng', invitations such as 'you can try' or 'notice whether', and descriptions of a general tendency do not count."
+  }
+};
+
+export const QUESTION_VERSIONS: Record<"v1" | "v2", JudgeQuestions> = { v1: JUDGE_QUESTIONS, v2: JUDGE_QUESTIONS_V2 };
+
 export type JudgeAnswer = { probability: number; confidence: number };
 export type JudgeVerdict = {
   /** The call worked and every question was answered. When false, the report is simply not judged. */
@@ -53,22 +70,22 @@ export const reportPlainText = (report: { sections: Array<{ body: string }>; que
   [...report.sections.map((section) => section.body), ...report.questions].join("\n\n");
 
 /** Worst-case money for judging a text of `chars` characters (questions included, price tripled, tokens counted per character). */
-export function judgeProjectedMicro(chars: number): number {
-  const questionChars = Object.values(JUDGE_QUESTIONS).reduce((sum, question) => sum + question.instructions.length, 0);
+export function judgeProjectedMicro(chars: number, questions: JudgeQuestions = JUDGE_QUESTIONS): number {
+  const questionChars = Object.values(questions).reduce((sum, question) => sum + question.instructions.length, 0);
   return Math.max(1, Math.ceil((chars + questionChars) * DECISION_PRICE_MICRO_PER_TOKEN * PROJECTION_FACTOR));
 }
 /** Used before a fixture starts: a report is at most about 6000 characters. */
 export const JUDGE_WORST_CASE_PER_REPORT_MICRO = judgeProjectedMicro(6000);
 
-export function buildJudgeRequest(text: string) {
-  return { model: JUDGE_MODEL, input: text, questions: JUDGE_QUESTIONS };
+export function buildJudgeRequest(text: string, questions: JudgeQuestions = JUDGE_QUESTIONS) {
+  return { model: JUDGE_MODEL, input: text, questions };
 }
 
-export function parseJudgeResponse(body: unknown): { answers: Record<string, JudgeAnswer>; inputTokens: number | null } | null {
+export function parseJudgeResponse(body: unknown, questions: JudgeQuestions = JUDGE_QUESTIONS): { answers: Record<string, JudgeAnswer>; inputTokens: number | null } | null {
   const root = body as { answers?: Record<string, { noul?: unknown; confidence?: unknown }>; usage?: { total_input_tokens?: unknown } } | null;
   if (!root || typeof root !== "object" || !root.answers || typeof root.answers !== "object") return null;
   const answers: Record<string, JudgeAnswer> = {};
-  for (const key of Object.keys(JUDGE_QUESTIONS)) {
+  for (const key of Object.keys(questions)) {
     const answer = root.answers[key];
     const probability = answer?.noul;
     const confidence = answer?.confidence;
@@ -79,7 +96,8 @@ export function parseJudgeResponse(body: unknown): { answers: Record<string, Jud
   return { answers, inputTokens: typeof tokens === "number" && tokens >= 0 ? tokens : null };
 }
 
-export function createJudge(guard: BudgetGuard, deps: { fetch?: typeof fetch; getKey?: () => string | undefined; timeoutMs?: number } = {}): Judge {
+export function createJudge(guard: BudgetGuard, deps: { fetch?: typeof fetch; getKey?: () => string | undefined; timeoutMs?: number; questions?: JudgeQuestions } = {}): Judge {
+  const questions = deps.questions ?? JUDGE_QUESTIONS;
   const fetchFn = deps.fetch ?? ((input, init) => fetch(input, init));
   const getKey = deps.getKey ?? (() => Deno.env.get(JUDGE_ENV_KEY));
   return async (text) => {
@@ -87,14 +105,14 @@ export function createJudge(guard: BudgetGuard, deps: { fetch?: typeof fetch; ge
     const failed = (error: string, costMicro: number): JudgeVerdict => ({ ok: false, flagged: [], answers: {}, costMicro, latencyMs: Math.round(performance.now() - started), error });
     const key = getKey();
     if (!key) return failed("no_key", 0);
-    const ticket = guard.reserve(judgeProjectedMicro(text.length)); // BudgetExceeded is deliberately not caught
+    const ticket = guard.reserve(judgeProjectedMicro(text.length, questions)); // BudgetExceeded is deliberately not caught
     let settled = false;
     const settle = (actual: number | null) => { settled = true; return guard.settle(ticket, actual); };
     try {
       const response = await fetchFn(JUDGE_ENDPOINT, {
         method: "POST",
         headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
-        body: JSON.stringify(buildJudgeRequest(text)),
+        body: JSON.stringify(buildJudgeRequest(text, questions)),
         signal: AbortSignal.timeout(deps.timeoutMs ?? 30_000)
       });
       const body = await response.json().catch(() => null) as { error?: { code?: unknown } } | null;
@@ -102,7 +120,7 @@ export function createJudge(guard: BudgetGuard, deps: { fetch?: typeof fetch; ge
         const code = typeof body?.error?.code === "string" && /^[a-z_]{1,40}$/.test(body.error.code) ? body.error.code : "error";
         return failed(`judge_http_${response.status}_${code}`, settle(null));
       }
-      const parsed = parseJudgeResponse(body);
+      const parsed = parseJudgeResponse(body, questions);
       if (!parsed) return failed("judge_bad_response", settle(null));
       const cost = settle(parsed.inputTokens === null ? null : parsed.inputTokens * DECISION_PRICE_MICRO_PER_TOKEN);
       const flagged = Object.entries(parsed.answers).filter(([, answer]) => answer.probability >= FLAG_THRESHOLD).map(([name]) => name);

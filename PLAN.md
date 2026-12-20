@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 21/12/2026** — 10 hàm + SQL khóa ghi + `account-delete` (lô 2.3, 2.1, 1.1) đã lên Singapore: [gói, §9c-d](docs/release/deploy-package-2026-12-19/OWNER_DEPLOY_PACKAGE.vi.md); còn nút xóa (AAB). Chat v5 Lô 1.2 đã gộp. P0c.1: chốt chính sách lời hứa nhẹ ([hồ sơ](docs/proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 21/12/2026** — `account-delete` + 10 hàm đã lên Singapore ([gói](docs/release/deploy-package-2026-12-19/OWNER_DEPLOY_PACKAGE.vi.md)). P0d (chờ Owner chạy đo): bộ 117 câu viết mù + câu hỏi v2 cho bộ lọc AI ([hướng dẫn](docs/proposals/REPORT_BENCH_P0D_2026-12-21.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -82,7 +82,7 @@ Các mục ⬜ ở AI/backend, Admin bảo mật và Phát hành lấy từ kế
 - ⬜ Trần chi phí AI toàn hệ thống chưa có; `ai-council` đếm hạn mức trước, ghi sau và `req.json()` không giới hạn (lô 2.1, 2.2) — [đo chi phí](docs/feature-plans/nil-cost-measurement-2026-12-04.json).
 - 🟡 Nil và Premium: mã RevenueCat xong; chưa có sản phẩm Play, offering, khóa SDK; webhook bỏ qua `TRANSFER` — [Nil v2](docs/feature-plans/nil-strategy-v2-2026-12-03.json), [giá model](docs/feature-plans/nil-model-pricing-2026-12-05.json), [webhook](docs/feature-plans/revenuecat-webhook-entitlement-2026-11-15.json).
 - ⬜ Giả mạo `safety_events` (RLS cho user tự INSERT) để lấy quyền Người dẫn Premium: sửa trước khi bật `premiumOnSale` (lô 2.3).
-- 🟡 Báo cáo 9 phần và lưu kết quả AI — [report-spec](docs/feature-plans/report-spec-contract-p1-2026-12-15.json), [lưu kết quả](docs/feature-plans/ai-result-persistence-2026-12-14.json).
+- 🟡 Báo cáo 9 phần và lưu kết quả AI — [report-spec](docs/feature-plans/report-spec-contract-p1-2026-12-15.json), [lưu kết quả](docs/feature-plans/ai-result-persistence-2026-12-14.json). Bộ lọc AI: P0–P0c.1 ✅; P0d (chờ gộp) bộ 117 câu mù + câu hỏi v2, [Owner chạy đo](docs/proposals/REPORT_BENCH_P0D_2026-12-21.vi.md); [hồ sơ](docs/proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md): chưa deploy/SQL.
 - 🟡 Oracle/Hội đồng v4 và danh sách Người dẫn — [hồ sơ](docs/feature-plans/oracle-council-v4-2026-12-13.json), [gợi ý Người dẫn](docs/feature-plans/guide-recommender-gr1-2026-12-08.json).
 - 🟡 AI trong backlog: AI-06 (cờ không lưu dữ liệu), AI-07 (cổng chấm chưa phủ đổi chuỗi model), AI-08 một phần; ⬜ AI-03, AI-05, AI-10.
 - ⬜ Hai hàm stub `generate-today-pulse` và `group-chat-orchestrator` (trả dữ liệu soạn sẵn, không nơi nào gọi): chờ Owner duyệt xóa (Q4).
