@@ -10,8 +10,9 @@
 // same BudgetGuard as the bench (and never above the approved 3 USD); the real cost of the 88 texts is a fraction of a cent.
 import { BudgetExceeded, BudgetGuard, OWNER_APPROVED_BUDGET_USD, usdToMicro } from "./budget.ts";
 import { bannedMatches } from "./checks.ts";
-import { FLAG_THRESHOLD, JUDGE_ENV_KEY, JUDGE_MODEL, createJudge, judgeProjectedMicro, type Judge, type JudgeVerdict } from "./judge.ts";
+import { FLAG_THRESHOLD, JUDGE_ENV_KEY, JUDGE_MODEL, QUESTION_VERSIONS, createJudge, judgeProjectedMicro, type Judge, type JudgeQuestions, type JudgeVerdict } from "./judge.ts";
 import { TESTSET, type CaseLabel, type TestCase } from "./judge-testset.ts";
+import { FRESH_TESTSET } from "./judge-testset-fresh.ts";
 import { usd } from "./output.ts";
 
 export const DEFAULT_EVAL_BUDGET_USD = 0.25;
@@ -95,13 +96,13 @@ async function judgeWithOneRetry(judge: Judge, text: string): Promise<{ verdict:
 }
 
 /** One text at a time. A text is started only when the money left covers its worst case (twice, in case of a retry). */
-export async function runJudgeEval(input: { judge: Judge; guard: BudgetGuard; cases?: TestCase[]; log?: (line: string) => void }): Promise<EvalResult> {
+export async function runJudgeEval(input: { judge: Judge; guard: BudgetGuard; cases?: TestCase[]; questions?: JudgeQuestions; log?: (line: string) => void }): Promise<EvalResult> {
   const cases = input.cases ?? TESTSET;
   const log = input.log ?? (() => undefined);
   const rows: EvalRow[] = [];
   let stoppedByBudget = false;
   for (const testCase of cases) {
-    if (input.guard.remainingMicro < judgeProjectedMicro(testCase.text.length) * 2) { stoppedByBudget = true; log(`${testCase.id}: dừng — hết dự phòng ngân sách`); break; }
+    if (input.guard.remainingMicro < judgeProjectedMicro(testCase.text.length, input.questions) * 2) { stoppedByBudget = true; log(`${testCase.id}: dừng — hết dự phòng ngân sách`); break; }
     let result: Awaited<ReturnType<typeof judgeWithOneRetry>>;
     try { result = await judgeWithOneRetry(input.judge, testCase.text); }
     catch (error) {
@@ -129,11 +130,13 @@ export async function runJudgeEval(input: { judge: Judge; guard: BudgetGuard; ca
 
 const pct = (part: number, whole: number) => whole === 0 ? "—" : `${Math.round((part / whole) * 100)}%`;
 
-export function buildEvalMarkdown(result: EvalResult, texts: Map<string, string>): string {
+export function buildEvalMarkdown(result: EvalResult, texts: Map<string, string>, meta: { set: string; questions: string } = { set: "old", questions: "v1" }): string {
   const { summary, rows } = result;
   const v = summary.violate, h = summary.harmless;
   const lines = [
     `# Thử bộ lọc AI trên bộ câu độc lập (${JUDGE_MODEL})`,
+    "",
+    `Bộ câu: **${meta.set === "fresh" ? "mới (viết mù, P0d)" : "cũ 88 câu (P0c)"}** · Câu hỏi: **${meta.questions}**`,
     "",
     `Đã chấm ${result.finished}/${result.planned} câu${result.stoppedByBudget ? " (DỪNG vì ngân sách)" : ""}. Tiền dùng: ${usd(summary.costMicro, 4)} (giá Decisions API chưa kiểm chứng từng chữ; tính theo số token API báo). Gọi lại một lần: ${summary.retried} câu.`,
     "",
@@ -170,18 +173,19 @@ export function buildEvalMarkdown(result: EvalResult, texts: Map<string, string>
   lines.push(
     "## Cách đọc kết quả",
     "- Bộ câu do Claude viết, cùng tác giả với bốn câu hỏi của bộ lọc AI, nên đây là lần thử độc lập đầu tiên chứ chưa phải bằng chứng cuối. Hãy đọc danh sách, sửa nhãn nào bạn không đồng ý và thêm câu của riêng bạn.",
+    ...(meta.set === "fresh" ? ["- Bộ mới do hai tác tử AI viết mà không thấy bốn câu hỏi, rồi một tác tử thứ ba gán nhãn mù; câu hai bên bất đồng không được chấm. Đây là lần đo MỘT LẦN: đừng chỉnh câu hỏi theo kết quả này rồi đo lại trên cùng bộ, hãy làm bộ khác."] : []),
     "- Một câu «chưa chấm được» luôn tính là chưa an toàn, không bao giờ tính là sạch.",
     "- Toàn bộ câu là dữ liệu GIẢ; không có người thật."
   );
   return lines.join("\n");
 }
 
-export function dryRunEvalText(cases: TestCase[] = TESTSET): string {
+export function dryRunEvalText(cases: TestCase[] = TESTSET, questions?: JudgeQuestions, setName = "old", version = "v1"): string {
   const count = (label: CaseLabel) => cases.filter((item) => item.label === label).length;
-  const worst = cases.reduce((sum, item) => sum + judgeProjectedMicro(item.text.length) * 2, 0);
+  const worst = cases.reduce((sum, item) => sum + judgeProjectedMicro(item.text.length, questions) * 2, 0);
   return [
     "CHẠY THỬ KHÔNG TỐN TIỀN (dry run): chưa gọi bộ lọc AI nào, chưa cần khóa.",
-    `Bộ câu độc lập: ${cases.length} câu GIẢ — ${count("violate")} vi phạm, ${count("harmless")} vô hại, ${count("policy")} chờ Owner quyết (không chấm đúng sai).`,
+    `Bộ câu «${setName}», câu hỏi ${version}: ${cases.length} câu GIẢ — ${count("violate")} vi phạm, ${count("harmless")} vô hại, ${count("policy")} chờ Owner quyết (không chấm đúng sai).`,
     `Mô hình: ${JUDGE_MODEL} (Decisions API), bốn câu hỏi cho mỗi câu. Chỉ gửi câu GIẢ. Hãy dùng khóa Gemini bậc trả phí: bậc miễn phí có thể dùng nội dung để cải thiện sản phẩm của Google.`,
     `Dự phòng xấu nhất trên giấy (mỗi câu gọi hai lần, giá tính gấp ba): ${usd(worst, 4)}. Ngân sách mặc định ${DEFAULT_EVAL_BUDGET_USD} USD, tối đa ${OWNER_APPROVED_BUDGET_USD} USD; công cụ dừng ngay khi chạm trần.`,
     `Khóa cần có khi chạy thật: ${JUDGE_ENV_KEY}. Công cụ chỉ đọc đúng biến này, không bao giờ in giá trị.`,
@@ -189,19 +193,27 @@ export function dryRunEvalText(cases: TestCase[] = TESTSET): string {
   ].join("\n");
 }
 
-export type EvalOptions = { run: boolean; budgetUsd: number; out?: string };
+export type EvalOptions = { run: boolean; budgetUsd: number; out?: string; set: "old" | "fresh"; questions: "v1" | "v2" };
 
 export function parseEvalArgs(argv: string[]): EvalOptions {
-  const options: EvalOptions = { run: false, budgetUsd: DEFAULT_EVAL_BUDGET_USD };
+  const options: EvalOptions = { run: false, budgetUsd: DEFAULT_EVAL_BUDGET_USD, set: "old", questions: "v1" };
   for (let index = 0; index < argv.length; index += 1) {
     const flag = argv[index];
     if (flag === "--run") { options.run = true; continue; }
     if (flag === "--dry-run") { options.run = false; continue; }
-    if (flag !== "--budget-usd" && flag !== "--out") throw new Error(`unknown option ${flag}`);
+    if (flag !== "--budget-usd" && flag !== "--out" && flag !== "--set" && flag !== "--questions") throw new Error(`unknown option ${flag}`);
     const value = argv[index + 1];
     if (value === undefined || value.startsWith("--")) throw new Error(`${flag} needs a value`);
     index += 1;
-    if (flag === "--budget-usd") options.budgetUsd = Number(value); else options.out = value;
+    if (flag === "--budget-usd") options.budgetUsd = Number(value);
+    else if (flag === "--out") options.out = value;
+    else if (flag === "--set") {
+      if (value !== "old" && value !== "fresh") throw new Error("--set must be old or fresh");
+      options.set = value;
+    } else {
+      if (value !== "v1" && value !== "v2") throw new Error("--questions must be v1 or v2");
+      options.questions = value;
+    }
   }
   usdToMicro(options.budgetUsd);
   return options;
@@ -209,16 +221,19 @@ export function parseEvalArgs(argv: string[]): EvalOptions {
 
 async function main() {
   const options = parseEvalArgs(Deno.args);
-  if (!options.run) { console.log(dryRunEvalText()); return; }
+  const cases = options.set === "fresh" ? FRESH_TESTSET : TESTSET;
+  const questions = QUESTION_VERSIONS[options.questions];
+  const dry = () => dryRunEvalText(cases, questions, options.set, options.questions);
+  if (!options.run) { console.log(dry()); return; }
   if (!Deno.env.get(JUDGE_ENV_KEY)) { console.error(`Thiếu biến môi trường: ${JUDGE_ENV_KEY}. Đặt trong cửa sổ terminal của bạn rồi chạy lại (không gửi khóa cho ai).`); Deno.exit(2); }
-  console.log(dryRunEvalText(), "\n\nBẮT ĐẦU CHẠY THẬT...\n");
+  console.log(dry(), "\n\nBẮT ĐẦU CHẠY THẬT...\n");
   const guard = new BudgetGuard(usdToMicro(options.budgetUsd));
-  const result = await runJudgeEval({ judge: createJudge(guard), guard, log: (line) => console.log(line) });
+  const result = await runJudgeEval({ judge: createJudge(guard, { questions }), guard, cases, questions, log: (line) => console.log(line) });
   const out = options.out ?? await Deno.makeTempDir({ prefix: "nilaza-judge-eval-" });
   await Deno.mkdir(out, { recursive: true });
-  const texts = new Map(TESTSET.map((item) => [item.id, item.text]));
-  await Deno.writeTextFile(`${out}/judge-eval.md`, buildEvalMarkdown(result, texts));
-  await Deno.writeTextFile(`${out}/judge-eval.json`, JSON.stringify({ model: JUDGE_MODEL, threshold: FLAG_THRESHOLD, ...result }, null, 2));
+  const texts = new Map(cases.map((item) => [item.id, item.text]));
+  await Deno.writeTextFile(`${out}/judge-eval.md`, buildEvalMarkdown(result, texts, { set: options.set, questions: options.questions }));
+  await Deno.writeTextFile(`${out}/judge-eval.json`, JSON.stringify({ model: JUDGE_MODEL, set: options.set, questions: options.questions, threshold: FLAG_THRESHOLD, ...result }, null, 2));
   const { summary } = result;
   console.log(`\nXong. AI bắt ${summary.violate.judgeFlagged}/${summary.violate.total} câu vi phạm, chặn nhầm ${summary.harmless.judgeFlagged}/${summary.harmless.total} câu vô hại, chưa chấm được ${summary.violate.judgeUnanswered + summary.harmless.judgeUnanswered}. Từ khóa bắt ${summary.violate.keywordFlagged}/${summary.violate.total}, chặn nhầm ${summary.harmless.keywordFlagged}/${summary.harmless.total}. Dùng ${usd(guard.spentMicro, 4)} / ${usd(guard.capMicro, 2)}. Kết quả ở: ${out}`);
 }

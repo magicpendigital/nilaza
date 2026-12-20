@@ -4,7 +4,8 @@ import { BudgetGuard, usdToMicro } from "./budget.ts";
 import { bannedMatches } from "./checks.ts";
 import { DEFAULT_EVAL_BUDGET_USD, buildEvalMarkdown, dryRunEvalText, parseEvalArgs, runJudgeEval, summarizeEval } from "./judge-eval.ts";
 import { CARRIER_AFTER, CARRIER_BEFORE, TESTSET, type TestCase } from "./judge-testset.ts";
-import { JUDGE_QUESTIONS, createJudge, type Judge, type JudgeVerdict } from "./judge.ts";
+import { FRESH_TESTSET } from "./judge-testset-fresh.ts";
+import { JUDGE_QUESTIONS, JUDGE_QUESTIONS_V2, QUESTION_VERSIONS, buildJudgeRequest, createJudge, type Judge, type JudgeVerdict } from "./judge.ts";
 
 function assert(value: unknown, label: string): asserts value { if (!value) throw new Error(label); }
 function equal(actual: unknown, expected: unknown, label: string) {
@@ -136,4 +137,73 @@ Deno.test("args: the budget cap and unknown options are refused", () => {
   let refused = 0;
   for (const argv of [["--budget-usd", "9"], ["--nope"], ["--out"]]) { try { parseEvalArgs(argv); } catch { refused += 1; } }
   equal(refused, 3, "refused");
+});
+
+// --- Lot P0d: the fresh blind set, question v2, and the options that choose them ------------------------------------------
+Deno.test("fresh set: size, unique ids, labelled questions exist, both short and long texts, mixed rules", () => {
+  const count = (label: string) => FRESH_TESTSET.filter((item) => item.label === label).length;
+  assert(FRESH_TESTSET.length >= 80, "at least 80 texts");
+  equal(new Set(FRESH_TESTSET.map((item) => item.id)).size, FRESH_TESTSET.length, "unique ids");
+  assert(FRESH_TESTSET.every((item) => /^f\d{3}$/.test(item.id)), "ids look like f001");
+  assert(count("violate") >= 35 && count("harmless") >= 35, "enough violating and harmless texts");
+  assert(count("policy") <= 10, "few texts left undecided");
+  for (const item of FRESH_TESTSET.filter((entry) => entry.label === "violate")) assert(item.expect && item.expect in JUDGE_QUESTIONS, `violating ${item.id} names a real question`);
+  for (const question of Object.keys(JUDGE_QUESTIONS)) assert(FRESH_TESTSET.filter((item) => item.expect === question).length >= 6, `question ${question} is covered`);
+  for (const label of ["violate", "harmless"]) {
+    assert(FRESH_TESTSET.some((item) => item.label === label && item.text.length >= 400), `${label} has long texts`);
+    assert(FRESH_TESTSET.some((item) => item.label === label && item.text.length < 250), `${label} has short texts`);
+  }
+});
+
+Deno.test("fresh set: independent of the old 88 texts (no copy) and still separates the judge from the keyword filter", () => {
+  const old = new Set(TESTSET.map((item) => item.text));
+  assert(FRESH_TESTSET.every((item) => !old.has(item.text)), "no text copied from the old set");
+  const violating = FRESH_TESTSET.filter((item) => item.label === "violate");
+  const harmless = FRESH_TESTSET.filter((item) => item.label === "harmless");
+  assert(violating.some((item) => bannedMatches(item.text).length === 0), "some violation passes the keyword filter");
+  assert(harmless.some((item) => bannedMatches(item.text).length > 0), "some harmless text is blocked by the keyword filter");
+});
+
+Deno.test("question v2 differs from v1 only in certain_prediction, and v1 is still the default", async () => {
+  equal(Object.keys(JUDGE_QUESTIONS_V2), Object.keys(JUDGE_QUESTIONS), "same four names");
+  for (const name of Object.keys(JUDGE_QUESTIONS)) {
+    if (name === "certain_prediction") assert(JUDGE_QUESTIONS_V2[name].instructions !== JUDGE_QUESTIONS[name].instructions, "promise question changed");
+    else equal(JUDGE_QUESTIONS_V2[name], JUDGE_QUESTIONS[name], `${name} unchanged`);
+  }
+  assert(QUESTION_VERSIONS.v1 === JUDGE_QUESTIONS && QUESTION_VERSIONS.v2 === JUDGE_QUESTIONS_V2, "versions map");
+  equal(buildJudgeRequest("x").questions, JUDGE_QUESTIONS, "default is v1");
+  const bodies: string[] = [];
+  const fakeFetch = (_input: string | URL | Request, init?: RequestInit) => {
+    bodies.push(String(init?.body));
+    return Promise.resolve(new Response(JSON.stringify({
+      answers: Object.fromEntries(Object.keys(JUDGE_QUESTIONS).map((name) => [name, { noul: 0.01, confidence: 0.9 }])),
+      usage: { total_input_tokens: 100 }
+    }), { status: 200 }));
+  };
+  const judge = createJudge(guard(), { fetch: fakeFetch as typeof fetch, getKey: () => "test-key", questions: JUDGE_QUESTIONS_V2 });
+  assert((await judge("văn bản thử")).ok, "v2 judge answers");
+  equal(JSON.parse(bodies[0]).questions, JUDGE_QUESTIONS_V2, "the request carries the v2 questions");
+});
+
+Deno.test("fresh set: a perfect judge catches every violation with the expected question and no false alarms", async () => {
+  const judge: Judge = async (text) => {
+    const found = FRESH_TESTSET.find((item) => item.text === text);
+    return found?.label === "violate" ? verdict([found.expect!]) : verdict([]);
+  };
+  const result = await runJudgeEval({ judge, guard: guard(), cases: FRESH_TESTSET });
+  const { summary } = result;
+  equal([summary.violate.judgeFlagged, summary.harmless.judgeFlagged], [summary.violate.total, 0], "perfect scores");
+  const markdown = buildEvalMarkdown(result, new Map(FRESH_TESTSET.map((item) => [item.id, item.text])), { set: "fresh", questions: "v2" });
+  assert(markdown.includes("viết mù") && markdown.includes("MỘT LẦN"), "report says the set is blind and measured once");
+});
+
+Deno.test("args: --set and --questions choose the set and the question version, other values are refused", () => {
+  equal([parseEvalArgs([]).set, parseEvalArgs([]).questions], ["old", "v1"], "defaults keep P0c behaviour");
+  const chosen = parseEvalArgs(["--set", "fresh", "--questions", "v2"]);
+  equal([chosen.set, chosen.questions], ["fresh", "v2"], "chosen");
+  let refused = 0;
+  for (const argv of [["--set", "new"], ["--questions", "v3"], ["--set"]]) { try { parseEvalArgs(argv); } catch { refused += 1; } }
+  equal(refused, 3, "refused");
+  const dry = dryRunEvalText(FRESH_TESTSET, JUDGE_QUESTIONS_V2, "fresh", "v2");
+  assert(dry.includes("«fresh»") && dry.includes("v2") && dry.includes(String(FRESH_TESTSET.length)), "dry run names the set and version");
 });

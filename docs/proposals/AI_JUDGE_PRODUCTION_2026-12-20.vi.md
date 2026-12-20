@@ -1,5 +1,7 @@
 # Đưa bộ lọc AI độc lập vào báo cáo Bản đồ số thật — hồ sơ thiết kế (20/12/2026)
 
+> **Cập nhật 21/12/2026:** Owner đồng ý soạn P0d (đã soạn, chờ chạy đo) và đồng ý **về nguyên tắc** việc gửi nội dung báo cáo cho Google (quyết định J3). Chưa deploy, chưa chạy SQL, chưa sửa chính sách riêng tư hay khai báo Play: từng việc sẽ có hồ sơ riêng, nêu rõ tệp/hàm và mã băm, rồi xin duyệt.
+
 Nối tiếp [`REPORT_BENCH_P0C_2026-12-19.vi.md`](REPORT_BENCH_P0C_2026-12-19.vi.md). Tài liệu này **chỉ là thiết kế và danh sách việc cần duyệt**. Chưa có dòng mã nào của bản chạy thật bị đổi, chưa deploy, chưa đặt khóa, chưa chạy SQL.
 
 ## 1. Quyết định của Owner (20/12/2026)
@@ -53,7 +55,7 @@ Hàm `ai-numerology-report` (`handler.ts`): sinh báo cáo qua router, kiểm b�
 
 ## 7. Thứ tự lô đề xuất
 
-1. **P0d — bộ câu mới và sửa câu hỏi** (chỉ trong bench, tốn dưới 1 xu mỗi lần chạy): bộ khoảng 100 câu do **người/tác tử khác** viết, gồm cả đoạn dài nhiều chương; sửa bốn câu hỏi (đặc biệt lời hứa không có lời mở); Owner đọc nhãn. Đo một lần trên bộ mới, không chỉnh lại theo kết quả.
+1. **[ĐÃ SOẠN 21/12, chờ Owner chạy đo một lần — xem `REPORT_BENCH_P0D_2026-12-21.vi.md`]** **P0d — bộ câu mới và sửa câu hỏi** (chỉ trong bench, tốn dưới 1 xu mỗi lần chạy): bộ khoảng 100 câu do **người/tác tử khác** viết, gồm cả đoạn dài nhiều chương; sửa bốn câu hỏi (đặc biệt lời hứa không có lời mở); Owner đọc nhãn. Đo một lần trên bộ mới, không chỉnh lại theo kết quả.
 2. **J1 — mã bóng** (cần duyệt thiết kế UI/Admin nếu thêm công tắc hiển thị; mã máy chủ có test với bộ lọc AI giả).
 3. **J2 — deploy bóng** (cần duyệt deploy + khóa) → thu số liệu báo cáo thật vài ngày.
 4. **J3 — chế độ thật** (cần duyệt deploy riêng).
