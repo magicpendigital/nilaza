@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "taskId": "c4-delete-copy-2026-12-20",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Nội dung: thay câu «chưa có nút xóa tài khoản» trên trang «Ai đọc được chuyện bạn kể» bằng hướng dẫn xóa trong app (chỉ đổi chữ, không đổi bố cục).",
+  "goal": "Hai chuỗi c4.delete.server.body và c4.delete.server.noEmail (vi và en) nói đúng hiện trạng: khi đã đăng nhập có thể xóa tài khoản ngay trong app (Tôi → Tài khoản → «Xóa tài khoản»). Sửa chữ nhầm tên tab «Hồ sơ» → «Tôi» trong hướng dẫn AAB. Không đổi bố cục, không đổi mã ngoài hai chuỗi và một bài kiểm tra.",
+  "successCriteria": [
+    "Chữ mới qua rà soát nilaza-content-review (Safety, Sources, Language, Fact-check): vòng 2 đều PASS, hồ sơ docs/content-reviews/c4-delete-copy-2026-12-20.json.",
+    "Owner duyệt chữ cuối bằng lời của mình trước khi gộp; hồ sơ rà soát giữ status pending tới lúc đó.",
+    "Jest và tsc của apps/mobile đạt; tệp copy JSON khớp whoReadsCopy.ts từng ký tự.",
+    "preflight, check-plan-size và governance đạt; PR giữ ở trạng thái nháp tới khi Owner duyệt gộp."
+  ],
+  "writeScope": [
+    "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+    "apps/mobile/src/features/privacy/__tests__/WhoReadsScreen.test.tsx",
+    "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json",
+    "docs/content-reviews/c4-delete-copy-2026-12-20.json",
+    "docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Bố cục, màn hình, luồng xóa tài khoản và hàm account-delete",
+    "Admin, web, Edge Function, migration SQL",
+    "Mọi cài đặt Supabase, Vercel, EAS, Play, GitHub",
+    "Bí mật và tệp .env; địa chỉ email hỗ trợ không ghi vào repo"
+  ],
+  "impact": {
+    "entryPoint": "Trang «Tôi → Riêng tư & dữ liệu → Ai đọc được chuyện bạn kể», mục «Làm sao để xóa?»; chỉ đổi một đoạn chữ.",
+    "dataWrite": "Không ghi dữ liệu.",
+    "backendContract": "Không đổi; chữ mô tả đúng hàm account-delete v10 đã deploy.",
+    "adminVisibility": "Không đổi trường hay màn nào của Admin; chỉ đổi chữ trên màn của người dùng app.",
+    "privacySafety": "Chữ nói đúng điều đã làm: xóa tài khoản, hồ sơ, Nhật ký, trò chuyện, bài đọc AI; câu về bản sao lưu và «không lấy lại được» giữ ở hai đoạn kề bên. Câu chỉ đúng khi accountDeleteLive=true.",
+    "observability": "Không thêm sự kiện hay số đo nào; chỉ đổi chữ.",
+    "rollback": "Revert PR; chữ cũ nằm ở previousVi/previousEn trong tệp copy JSON.",
+    "surfacesUntouched": "Mọi màn khác, backend, SQL, cài đặt dịch vụ."
+  },
+  "canonicalContracts": [
+    "PLAN.md — bảng tiến độ sống (nguồn đối chiếu)",
+    "docs/HANDOFF_CURRENT_STATE.vi.md — quyết định và việc cấm tự làm"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Đọc để lập hồ sơ.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Đọc để lập hồ sơ.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Đọc để lập hồ sơ.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "PLAN.md",
+      "reason": "Thêm lô sửa câu xóa vào dòng «Cập nhật lần cuối».",
+      "sha256": "96126c5f85f37c4f9674cb60ff7e86fd689905778733ec67d8d61e059516c295"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Bảng chọn model/effort dùng cho lộ trình; giao việc về main cần Owner duyệt một lần."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Chỉ tài liệu, không đổi quyền hay RLS.",
+    "sensitiveData": "Không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không đọc .env hay khóa.",
+    "externalInput": "Không nhận đầu vào ngoài; nội dung do agent đọc mã trong repo.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy trong PR này; gộp vào main chỉ deploy lại Admin staging.",
+    "stopCondition": "Dừng nếu cần đọc giá trị bí mật, chạy SQL hoặc ghi lên dịch vụ thật.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Sáu tệp trong writeScope là thay đổi của lô này; thư mục .claude/ (worktree tạm) không commit.",
+    "paths": [
+      "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+      "apps/mobile/src/features/privacy/__tests__/WhoReadsScreen.test.tsx",
+      "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json",
+      "docs/content-reviews/c4-delete-copy-2026-12-20.json",
+      "docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md",
+      "PLAN.md"
+    ]
+  },
+  "validationCommands": [
+    "cd apps/mobile && npx jest && npx tsc --noEmit",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở app đã đăng nhập → Tôi → Riêng tư & dữ liệu → «Ai đọc được chuyện bạn kể» → mục «Làm sao để xóa?»: đọc đoạn mới và thử đi theo đường dẫn nó chỉ.",
+  "residualRisk": "Chưa thấy trên máy thật. Chữ chỉ đúng khi nút xóa đang bật (accountDeleteLive=true). Chưa nhắc gói Premium Google Play không tự hủy (màn xóa đã có thông báo riêng).",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null,
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ đổi một đoạn chữ trên màn C4 rút gọn đã được Owner duyệt 18/12; không đổi bố cục hay luồng. Chữ cuối cần Owner duyệt trước khi gộp."
+  },
+  "customerReview": {
+    "exempt": true,
+    "exemptReason": "Không có màn mới; nội dung qua nilaza-content-review (rà độc lập, vòng 2 PASS) thay cho hội đồng khách."
+  }
+}

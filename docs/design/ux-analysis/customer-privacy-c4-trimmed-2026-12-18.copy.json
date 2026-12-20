@@ -394,28 +394,28 @@
   {
    "k": "c4.delete.server.body",
    "role": "body",
-   "vi": "Hiện ứng dụng chưa có nút xóa cuộc trò chuyện với Người dẫn và Hội đồng, hồ sơ, bài đọc Tarot và Chiêm tinh bằng AI, hay tài khoản trên máy chủ. Nếu muốn xóa sớm, hãy gửi email tới {supportEmail} từ địa chỉ bạn dùng để đăng nhập, để Nilaza biết đúng tài khoản.",
-   "en": "The app does not have a button yet to delete your Guide and Council conversations, your profile, your Tarot and Astrology AI readings or your account on the server. If you want them deleted early, please email {supportEmail} from the address you sign in with, so Nilaza knows which account it is.",
+   "vi": "Khi đã đăng nhập, bạn xóa được tài khoản ngay trong ứng dụng: vào Tôi → Tài khoản → «Xóa tài khoản». Việc này xóa tài khoản trên máy chủ cùng hồ sơ, Nhật ký, cuộc trò chuyện với Người dẫn và Hội đồng, bài đọc Tarot và Chiêm tinh bằng AI. Nếu cần hỗ trợ, hãy gửi email tới {supportEmail} từ địa chỉ bạn dùng để đăng nhập, để Nilaza biết đúng tài khoản.",
+   "en": "When you are signed in, you can delete your account in the app: go to Me → Account → “Delete account”. This removes your account on the server together with your profile, Journal, Guide and Council conversations, and Tarot and Astrology AI readings. If you need help, please email {supportEmail} from the address you sign in with, so Nilaza knows which account it is.",
    "dependsOn": [
-    "!accountDeleteLive"
+    "accountDeleteLive"
    ],
-   "note": "Shown when the support email is configured (placeholder {supportEmail}); otherwise c4.delete.server.noEmail is shown.",
-   "previousVi": "Hiện ứng dụng chưa có nút xóa dữ liệu trên máy chủ. Nếu muốn xóa sớm, hãy gửi email tới {supportEmail} từ địa chỉ bạn dùng để đăng nhập, để Nilaza biết đúng tài khoản.",
-   "previousEn": "The app does not have a button to delete data on the server yet. If you want it deleted early, please email {supportEmail} from the address you sign in with, so Nilaza knows which account it is.",
-   "status": "revised-after-code-check-2026-12-18"
+   "note": "Chỉ đúng khi nút «Xóa tài khoản» đang bật (accountDeleteLive=true, hàng chỉ hiện khi đã đăng nhập). Nếu tắt công tắc này, câu phải quay về bản «chưa có nút» trước 20/12. Dùng khi bản dựng có email hỗ trợ ({supportEmail}); không thì dùng c4.delete.server.noEmail.",
+   "previousVi": "Hiện ứng dụng chưa có nút xóa cuộc trò chuyện với Người dẫn và Hội đồng, hồ sơ, bài đọc Tarot và Chiêm tinh bằng AI, hay tài khoản trên máy chủ. Nếu muốn xóa sớm, hãy gửi email tới {supportEmail} từ địa chỉ bạn dùng để đăng nhập, để Nilaza biết đúng tài khoản.",
+   "previousEn": "The app does not have a button yet to delete your Guide and Council conversations, your profile, your Tarot and Astrology AI readings or your account on the server. If you want them deleted early, please email {supportEmail} from the address you sign in with, so Nilaza knows which account it is.",
+   "status": "revised-2026-12-20-delete-row-live"
   },
   {
    "k": "c4.delete.server.noEmail",
    "role": "body",
-   "status": "revised-after-code-check-2026-12-18",
-   "vi": "Hiện ứng dụng chưa có nút xóa cuộc trò chuyện với Người dẫn và Hội đồng, hồ sơ, bài đọc Tarot và Chiêm tinh bằng AI, hay tài khoản trên máy chủ.",
-   "en": "The app does not have a button yet to delete your Guide and Council conversations, your profile, your Tarot and Astrology AI readings or your account on the server.",
+   "status": "revised-2026-12-20-delete-row-live",
+   "vi": "Khi đã đăng nhập, bạn xóa được tài khoản ngay trong ứng dụng: vào Tôi → Tài khoản → «Xóa tài khoản». Việc này xóa tài khoản trên máy chủ cùng hồ sơ, Nhật ký, cuộc trò chuyện với Người dẫn và Hội đồng, bài đọc Tarot và Chiêm tinh bằng AI.",
+   "en": "When you are signed in, you can delete your account in the app: go to Me → Account → “Delete account”. This removes your account on the server together with your profile, Journal, Guide and Council conversations, and Tarot and Astrology AI readings.",
    "dependsOn": [
-    "!accountDeleteLive"
+    "accountDeleteLive"
    ],
-   "note": "Fallback used only when the build has no support email configured: the approved first sentence alone, so the page never points to a contact channel that does not exist. The email address is never written in the repo.",
-   "previousVi": "Hiện ứng dụng chưa có nút xóa dữ liệu trên máy chủ. Nếu muốn xóa sớm, hãy liên hệ hỗ trợ của Nilaza từ địa chỉ email bạn dùng để đăng nhập, để Nilaza biết đúng tài khoản.",
-   "previousEn": "The app does not have a button to delete data on the server yet. If you want it deleted early, please contact Nilaza support from the email address you sign in with, so Nilaza knows which account it is."
+   "note": "Chỉ đúng khi nút «Xóa tài khoản» đang bật (accountDeleteLive=true, hàng chỉ hiện khi đã đăng nhập). Nếu tắt công tắc này, câu phải quay về bản «chưa có nút» trước 20/12. Dự phòng khi bản dựng không có email hỗ trợ: chỉ hai câu đầu, không gắn kênh liên hệ chưa có. Địa chỉ email không bao giờ được ghi trong repo.",
+   "previousVi": "Hiện ứng dụng chưa có nút xóa cuộc trò chuyện với Người dẫn và Hội đồng, hồ sơ, bài đọc Tarot và Chiêm tinh bằng AI, hay tài khoản trên máy chủ.",
+   "previousEn": "The app does not have a button yet to delete your Guide and Council conversations, your profile, your Tarot and Astrology AI readings or your account on the server."
   },
   {
    "k": "c4.delete.after.body",
