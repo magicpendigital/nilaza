@@ -7,14 +7,14 @@ Tài liệu này **chỉ chuẩn bị**. Agent không đăng nhập EAS hay Play
 - **Vì sao cần AAB mới:** bản đang ở kênh thử nội bộ Play là 0.1.3, versionCode 12 (02/12). Từ đó đến nay `main` có thêm hơn 40 commit trong app (nút Xóa tài khoản, trang «Ai đọc được chuyện bạn kể», phòng chat v5, 6 Người dẫn mới, giao diện sáng, thẻ linh hoạt, mã thiết bị thông báo riêng…). App chưa có cập nhật qua mạng (không dùng `expo-updates`), nên mọi thay đổi chỉ tới điện thoại qua AAB mới.
 - **Đã kiểm chứng (20/12, trên `main` = `d5f754b`):** `tsc --noEmit` sạch; Jest 176 bộ, **1700 test đạt**; `validate-mobile-release-config` đạt; manifest Android chỉ còn 4 quyền cần (INTERNET, POST_NOTIFICATIONS, VIBRATE, BILLING) và gỡ 3 quyền thừa; Google đã sign-in thử thật trên bản 12 (02–05/12).
 - **Chưa kiểm chứng:** mọi thứ trên máy thật với bản mới (mục 6); các biến đang có trên EAS (agent không xem được); số versionCode kế tiếp trên EAS; việc Play nhận AAB mới.
-- **Việc Owner cần làm, theo thứ tự:** (1) xem biến EAS môi trường `preview` — mục 3; (2) quyết 2 điều ở mục 7; (3) cập nhật máy: `git pull` rồi dựng AAB — mục 5; (4) đưa AAB lên kênh thử nội bộ Play; (5) thử máy thật theo mục 6 và gửi kết quả cho agent.
+- **Việc Owner cần làm, theo thứ tự:** (1) xem biến EAS môi trường `preview` — mục 3; (2) đặt `EXPO_PUBLIC_SUPPORT_EMAIL` (mục 7); (3) chờ lô sửa câu xóa tài khoản gộp, rồi cập nhật máy: `git pull` rồi dựng AAB — mục 5; (4) đưa AAB lên kênh thử nội bộ Play; (5) thử máy thật theo mục 6 và gửi kết quả cho agent.
 
 ## 2. Đối chiếu `eas.json` ↔ `app.json` ↔ Play
 
 | Mục | Giá trị trong repo | Khớp / ghi chú |
 |---|---|---|
 | Tên gói Android | `app.nilaza.mobile` (`app.json`) | Khớp Play Console (ứng dụng đã tạo 27/11). |
-| Phiên bản hiển thị | `0.1.3` (`app.json`) và `versionName "0.1.3"` (`android/app/build.gradle`) | Khớp nhau (script kiểm đạt). Có thể giữ 0.1.3 hoặc nâng 0.1.4 — xem mục 7. |
+| Phiên bản hiển thị | `0.1.4` (`app.json`) và `versionName "0.1.4"` (`android/app/build.gradle`), nâng từ 0.1.3 theo quyết định 20/12 | Khớp nhau (script kiểm đạt). |
 | versionCode | `app.json` ghi `4`, `build.gradle` ghi `4` | **Không dùng khi dựng EAS**: `eas.json` đặt `appVersionSource: remote` + `autoIncrement: true`, EAS tự lấy số kế tiếp trên máy chủ EAS. Bản đã dựng là 8–12, nên bản mới dự kiến **13**. Số thật chỉ biết sau khi dựng. |
 | Hồ sơ build | `play-internal`: `distribution: store`, `buildType: app-bundle` | Dựng ra **AAB**, đúng thứ Play yêu cầu. `development` và `preview` dựng APK — không dùng cho Play. |
 | Môi trường biến EAS | `play-internal` dùng `environment: preview` | Biến phải có ở môi trường **preview** (không phải production). `production` là hồ sơ khác, chưa dùng. |
@@ -52,7 +52,7 @@ Chạy 20/12/2026 trên `main` (`d5f754b`), trong môi trường cloud của age
 |---|---|
 | `npx tsc --noEmit` (apps/mobile) | Đạt, không lỗi |
 | `npx jest` (apps/mobile) | 176 bộ, 1700 test, tất cả đạt |
-| `node scripts/validate-mobile-release-config.mjs` | Đạt: 0.1.3, Android 4, iOS 4 (số này không ảnh hưởng EAS remote) |
+| `node scripts/validate-mobile-release-config.mjs` | Đạt: 0.1.3 lúc kiểm (20/12); sau khi nâng là 0.1.4, Android 4, iOS 4 (số versionCode này không ảnh hưởng EAS remote) |
 | Đối chiếu quyền `AndroidManifest.xml` ↔ `app.json` | Khớp |
 | `accountDeleteLive` | `true` trong mã: AAB mới sẽ có nút «Xóa tài khoản» trong Hồ sơ |
 
@@ -159,11 +159,11 @@ Cài đặt → Hỗ trợ tiếp cận → TalkBack bật. Vuốt qua các nút
 
 Gửi agent bảng kết quả (chụp màn hình các dòng ❌ càng tốt). Agent ghi vào `PLAN.md`, mở lô sửa lỗi và chuyển bạn dựng lại nếu cần.
 
-## 7. Cần Owner quyết
+## 7. Quyết định của Owner (20/12/2026)
 
-1. **Số phiên bản.** Giữ `0.1.3` (chỉ versionCode đổi, ví dụ 13) hay nâng `0.1.4` cho người thử dễ phân biệt? Nâng cần agent sửa đồng bộ `app.json`, `build.gradle`, `ios.buildNumber` và qua một PR nhỏ **trước** khi bạn dựng. *Đề xuất: nâng lên 0.1.4* (bản mới khác bản 12 rất nhiều, dễ ghi chú phát hành).
-2. **Địa chỉ email hỗ trợ** cho `EXPO_PUBLIC_SUPPORT_EMAIL` (địa chỉ thật bạn đọc thường xuyên; agent không ghi nó vào repo). Chưa quyết thì AAB ra không có địa chỉ.
-3. **Câu «chưa có nút xóa tài khoản»** trên trang «Ai đọc được chuyện bạn kể» và khóa `c4.delete.server.*`: từ AAB này đã có nút, câu cũ sẽ nói sai. Cần một lô nội dung (qua `nilaza-content-review`, bạn duyệt chữ). *Đề xuất: làm lô này **trước khi dựng AAB**, để bản mới không chứa câu sai.* Nếu muốn dựng ngay, bản này vẫn dùng được nhưng ghi nhận là còn câu cũ.
+1. **Số phiên bản: nâng lên `0.1.4`** (Owner chọn theo đề xuất). Đã sửa `app.json` và `build.gradle` (versionName); versionCode vẫn do EAS tự tăng. Bản 0.1.4 sẽ khác bản 12 (0.1.3) rõ ràng trong ghi chú phát hành.
+2. **Email hỗ trợ:** Owner đã cho địa chỉ. Địa chỉ này **không ghi trong repo**: Owner tự đặt làm giá trị `EXPO_PUBLIC_SUPPORT_EMAIL` trên EAS (môi trường `preview`, Plain text) ở mục 3.
+3. **Câu «chưa có nút xóa tài khoản»:** Owner đồng ý làm lô nội dung riêng (qua `nilaza-content-review`, Owner duyệt chữ). *Đề xuất giữ nguyên: dựng AAB sau khi lô này gộp*, để bản mới không chứa câu sai.
 
 ## 8. Chưa kiểm chứng và rủi ro
 
