@@ -36,11 +36,11 @@ test("chips are readable words with matching accessibility labels", () => {
   expect(screen.getAllByRole("header").length).toBeGreaterThanOrEqual(12);
 });
 
-test("without a support email only the first sentence of the deletion note is shown, with no button", () => {
+test("without a support email the deletion note points to the in-app delete row and has no support sentence or button", () => {
   const screen = render(<WhoReadsScreen language="vi" showHeader={false} />);
   expect(screen.queryByText("Ai đọc được chuyện bạn kể")).toBeNull();
   expect(screen.getByText("Ai đọc được chuyện bạn kể?")).toBeTruthy();
-  expect(screen.getByText(/^Hiện ứng dụng chưa có nút xóa cuộc trò chuyện với Người dẫn và Hội đồng.*máy chủ\.$/)).toBeTruthy();
+  expect(screen.getByText(/^Khi đã đăng nhập, bạn xóa được tài khoản ngay trong ứng dụng: vào Tôi → Tài khoản → «Xóa tài khoản»\..*Chiêm tinh bằng AI\.$/)).toBeTruthy();
   expect(screen.queryByText(/liên hệ|gửi email/)).toBeNull();
   expect(screen.queryAllByRole("button")).toHaveLength(0);
 });

@@ -54,7 +54,7 @@ Chạy 20/12/2026 trên `main` (`d5f754b`), trong môi trường cloud của age
 | `npx jest` (apps/mobile) | 176 bộ, 1700 test, tất cả đạt |
 | `node scripts/validate-mobile-release-config.mjs` | Đạt: 0.1.3 lúc kiểm (20/12); sau khi nâng là 0.1.4, Android 4, iOS 4 (số versionCode này không ảnh hưởng EAS remote) |
 | Đối chiếu quyền `AndroidManifest.xml` ↔ `app.json` | Khớp |
-| `accountDeleteLive` | `true` trong mã: AAB mới sẽ có nút «Xóa tài khoản» trong Hồ sơ |
+| `accountDeleteLive` | `true` trong mã: AAB mới sẽ có hàng «Xóa tài khoản» ở tab «Tôi», mục «Tài khoản» (chỉ hiện khi đã đăng nhập) |
 
 **Chưa chạy được ở đây:** dựng thật (cần EAS), manifest sau khi gộp của bản dựng, chạy trên máy/giả lập Android.
 
@@ -97,7 +97,7 @@ Dùng 1 điện thoại Android thật (nên Android 13 trở lên để thử x
 | # | Việc làm | Kết quả đúng | KQ |
 |---|---|---|---|
 | B1 | Ở Trang chủ bấm Back | Thoát app hoặc hỏi thoát theo thiết kế, không đứng yên | ☐ |
-| B2 | Vào Hồ sơ → một mục con (Tài khoản, Thông báo…) → Back | Quay về từng cấp, không văng ra ngoài app | ☐ |
+| B2 | Vào tab «Tôi» → một mục con (Gói của bạn, Thông báo khác, Cài đặt khác…) → Back | Quay về từng cấp, không văng ra ngoài app | ☐ |
 | B3 | Đang rút Tarot / mở kết quả → Back | Về màn trước, không mất kết quả đã lưu | ☐ |
 | B4 | Mở Chiêm tinh / Thần số học, vào màn con → Back | Quay về đúng màn, không nhảy cóc | ☐ |
 | B5 | Mở hộp chọn/tờ phủ (sheet) → Back | Đóng hộp, chưa thoát màn bên dưới | ☐ |
@@ -107,7 +107,7 @@ Dùng 1 điện thoại Android thật (nên Android 13 trở lên để thử x
 Cài đặt Android → Màn hình → Cỡ chữ: kéo lên mức **lớn nhất**; thử cả «Kích thước hiển thị» lớn.
 | # | Màn | Kết quả đúng | KQ |
 |---|---|---|---|
-| C1 | Trang chủ, Hồ sơ | Cuộn được, không chữ bị cắt, nút còn bấm được | ☐ |
+| C1 | Trang chủ, tab «Tôi» | Cuộn được, không chữ bị cắt, nút còn bấm được | ☐ |
 | C2 | Đăng nhập / Tạo tài khoản | Đủ ô, nút Google không đè chữ | ☐ |
 | C3 | Tarot kết quả, Chat (người dẫn) | Đọc được hết, ô nhập không che mất | ☐ |
 | C4 | Thanh tab dưới | Nhãn vẫn đọc được hoặc ghi lại cách hiện | ☐ |
@@ -123,7 +123,7 @@ Cài đặt → Hỗ trợ tiếp cận → TalkBack bật. Vuốt qua các nút
 ### E. Nhắc buổi sáng (thông báo cục bộ)
 | # | Việc làm | Kết quả đúng | KQ |
 |---|---|---|---|
-| E1 | Hồ sơ → «Thông báo» → bật nhắc | Android 13+ hiện hộp xin quyền; cho phép | ☐ |
+| E1 | Tôi → mục «Thông báo» → «Nhắc lá bài hôm nay» → bật | Android 13+ hiện hộp xin quyền; cho phép | ☐ |
 | E2 | Đặt giờ nhắc cách hiện tại vài phút, khóa màn hình | Đúng giờ nhận thông báo, biểu tượng đúng (vàng) | ☐ |
 | E3 | Chạm vào thông báo | Mở app đúng chỗ | ☐ |
 | E4 | Tắt nhắc, chờ qua giờ | Không nhận nữa | ☐ |
@@ -147,12 +147,12 @@ Cài đặt → Hỗ trợ tiếp cận → TalkBack bật. Vuốt qua các nút
 ### H. Tính năng mới từ bản 12 (chưa từng thử máy thật)
 | # | Việc làm | Kết quả đúng | KQ |
 |---|---|---|---|
-| H1 | Hồ sơ → «Ai đọc được chuyện bạn kể» | Trang mở được; có địa chỉ hỗ trợ nếu đã đặt `EXPO_PUBLIC_SUPPORT_EMAIL`, nếu chưa thì câu rút gọn. Câu «chưa có nút xóa tài khoản» sẽ **cần sửa** (xem mục 7) | ☐ |
-| H2 | Dùng **tài khoản thử riêng**: Hồ sơ → «Xóa tài khoản» → xác nhận | Tài khoản bị xóa, quay về màn đăng nhập; không còn đăng nhập được bằng tài khoản đó. **Chỉ làm với tài khoản chỉ để thử.** | ☐ |
+| H1 | Tôi → «Riêng tư & dữ liệu» → «Ai đọc được chuyện bạn kể» | Trang mở được; có địa chỉ hỗ trợ nếu đã đặt `EXPO_PUBLIC_SUPPORT_EMAIL`, nếu chưa thì câu rút gọn. Câu «chưa có nút xóa tài khoản» sẽ **cần sửa** (xem mục 7) | ☐ |
+| H2 | Dùng **tài khoản thử riêng**: Tôi → «Tài khoản» → «Xóa tài khoản» → gõ XÓA → xác nhận | Tài khoản bị xóa, quay về màn đăng nhập; không còn đăng nhập được bằng tài khoản đó. **Chỉ làm với tài khoản chỉ để thử.** | ☐ |
 | H3 | Khách: «Xem thử Nilaza» → biểu tượng mắt | Trang riêng tư dành cho khách mở được | ☐ |
 | H4 | Trang chủ: hàng «Dành cho bạn» | Hiện thẻ, cuộn ngang được | ☐ |
 | H5 | Chat Người dẫn, Hội đồng, Oracle (phòng chat v5) | Gửi nhận được; chip AI + lý do, dòng giá, «Thử hỏi» điền sẵn hiện đúng; **Chia sẻ** ở Oracle bị ẩn (quyết CV) | ☐ |
-| H6 | Giao diện sáng/tối (Hồ sơ → «Giao diện») | Đổi được, mọi màn đọc rõ | ☐ |
+| H6 | Giao diện sáng/tối (Tôi → «Giao diện») | Đổi được, mọi màn đọc rõ | ☐ |
 | H7 | Danh sách Người dẫn | Có 6 người mới (Ines, Runa, Noa, Rowan, Zoe, Astrid), nhãn Premium đúng | ☐ |
 | H8 | Màn «Gói của bạn» | Hiện đúng gói; **không có nút mua** (chưa bán Premium) | ☐ |
 | H9 | Tắt Wi-Fi/4G rồi mở app | Báo ngoại tuyến rõ ràng; mở lại khi có mạng thì vào được | ☐ |
