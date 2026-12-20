@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "taskId": "docs-guest-notes-2026-12-21",
+  "ownerAgent": "backend_ai_agent",
+  "lane": "Docs only: sửa ba ghi chú sai về lô C4 khách sau khi thử trên điện thoại (PLAN.md, hợp đồng màn hình cust-priv-Privacy)",
+  "goal": "Đưa ghi chú về trạng thái thật sau lần thử trên điện thoại 20-21/12/2026: hàm tarot-guest-draw đã cấu hình và trả mã 200, S30 là thẻ nhanh «AI có đọc không?» chưa quyết vị trí (không phải nhãn nháp), S32 cần thư viện phát hiện mạng (phần native) nên cần bản dựng EAS mới, và lô trang khách đã gộp (#238) và đã thử trên máy.",
+  "successCriteria": [
+    "PLAN.md dòng 61 không còn «chờ gộp» và «chưa xác nhận khóa», nêu đúng bằng chứng đã kiểm và việc chưa kiểm; PLAN.md vẫn tối đa 200 dòng, mỗi dòng tối đa 400 ký tự.",
+    "Ô gaps của cust-priv-Privacy sửa câu sai về S30, ghi S32 phụ thuộc thư viện phát hiện mạng và bản dựng EAS mới, và cập nhật mục «Chưa thử trên điện thoại» theo kết quả thật.",
+    "npm run validate:governance, design:contract-check và feature preflight đạt."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "untouchedSurfaces": [
+    "Không đổi mã ứng dụng, Admin, Edge Function, SQL, bí mật, cài đặt hay workflow.",
+    "Không đổi trạng thái hay verification của khung trong hợp đồng màn hình, chỉ sửa câu chữ trong gaps."
+  ],
+  "impact": {
+    "entryPoint": "PLAN.md và docs/design/SCREEN_CONTRACTS.json, hai tệp mọi tác nhân đọc đầu tiên; không có màn hình hay luồng nào đổi.",
+    "dataWrite": "Không: chỉ văn bản tài liệu và một tệp JSON hợp đồng.",
+    "backendContract": "Không: không chạm endpoint, hàm hay migration.",
+    "adminVisibility": "Không với người dùng; Admin staging vẫn dựng lại khi đẩy lên main như mọi lần.",
+    "privacySafety": "Không: không thêm dữ liệu người dùng, bí mật hay thông tin cá nhân; khóa công khai và email hỗ trợ không được ghi.",
+    "observability": "validate:governance kiểm kích thước PLAN.md; design:contract-check kiểm hợp đồng màn hình.",
+    "rollback": "git revert của commit khôi phục hai tệp."
+  },
+  "canonicalContracts": [
+    "CLAUDE.md quy tắc giao việc và danh sách việc cần Owner duyệt",
+    "PLAN.md quy tắc cập nhật",
+    "docs/design/SCREEN_CONTRACTS.json schema"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Quy tắc repo và lệnh kiểm cho thay đổi tài liệu.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Giao thức kế hoạch và QC yêu cầu hồ sơ này và preflight.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Bảng định tuyến cho thay đổi tài liệu và lệnh kiểm tương ứng.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "PLAN.md",
+      "reason": "Dòng 61 hiện còn ghi «chờ gộp» và «chưa xác nhận khóa»: cần đối chiếu với kết quả thử trên máy.",
+      "sha256": "82a08f062e4f764f0ac5ad646299696d3320adb82b5888c1c79317b44fc6ff6f"
+    },
+    {
+      "path": "docs/design/SCREEN_CONTRACTS.json",
+      "reason": "Hợp đồng màn hình cust-priv-Privacy: ô gaps ghi sai về S30 và chưa ghi phụ thuộc của S32.",
+      "sha256": "0a5fdf88ce149ec6046b012563421c33dcbcf07e8db434327b7a59905f9db132"
+    },
+    {
+      "path": "docs/feature-plans/customer-privacy-c4-guest-2026-12-19.json",
+      "reason": "Hồ sơ lô C4 khách, nguồn của câu «S30 là nhãn nháp».",
+      "sha256": "4204a1e044ce5359e40b25fccf8dd22a550a6269e49e7570e344ced2a640efbe"
+    },
+    {
+      "path": "docs/feature-plans/customer-privacy-c4-lot-2026-12-18.json",
+      "reason": "Hồ sơ lô C4 trước đó ghi đúng S30 là thẻ nhanh chưa làm.",
+      "sha256": "37c9985c811ba9c01e97e14496753db22750bfee3a29a5e12a89ca6778a9070c"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ viết và preflight chạy trước khi sửa; không gộp hay đẩy khi chưa có duyệt của Owner."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Chỉ văn bản trong repo; không thêm gói, nhà cung cấp hay nguồn ngoài."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không chạm đối tượng cơ sở dữ liệu hay quyền.",
+    "sensitiveData": "Không dữ liệu người dùng; không ghi khóa công khai, địa chỉ email hỗ trợ hay mã nhận diện máy.",
+    "secretsLogging": "Không đọc hay ghi bí mật; không đọc .env.",
+    "externalInput": "Chỉ đọc tệp trong repo.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, deploy hay phát hành; đẩy lên main vẫn dựng lại Admin staging.",
+    "stopCondition": "Dừng nếu một câu mới không có bằng chứng từ lần thử trên máy hoặc từ mã.",
+    "unresolvedHighRisks": []
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "npm run design:contract-check",
+    "node scripts/check-plan-size.mjs",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở PLAN.md dòng về «Ai đọc được chuyện bạn kể»: ghi đã gộp, đã thử trên máy, hàm tarot-guest-draw đã trả mã 200; mở ô gaps của cust-priv-Privacy trong SCREEN_CONTRACTS.json: S30 là thẻ nhanh chưa quyết vị trí, S32 cần bản EAS mới.",
+  "residualRisk": "Các phiên khác có thể sửa PLAN.md song song; gộp main trước khi đẩy.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/design/SCREEN_CONTRACTS.json"
+    ],
+    "note": "Hai tệp đã sửa sau khi hồ sơ qua preflight lần đầu; băm trong sourceReview là băm sau khi sửa."
+  }
+}
