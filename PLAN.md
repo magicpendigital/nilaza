@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 21/12/2026** — `account-delete` + 10 hàm đã lên Singapore ([gói](docs/release/deploy-package-2026-12-19/OWNER_DEPLOY_PACKAGE.vi.md)). P0d (chờ Owner chạy đo): bộ 117 câu viết mù + câu hỏi v2 cho bộ lọc AI ([hướng dẫn](docs/proposals/REPORT_BENCH_P0D_2026-12-21.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 21/12/2026** — `account-delete` + 10 hàm đã lên Singapore ([gói](docs/release/deploy-package-2026-12-19/OWNER_DEPLOY_PACKAGE.vi.md)). Lô 1.3: dựng AAB + thử máy thật ([hướng dẫn](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)). P0d: chờ Owner đo ([hướng dẫn](docs/proposals/REPORT_BENCH_P0D_2026-12-21.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -44,7 +44,7 @@ Ký hiệu: ✅ xong · 🟡 làm một phần · ⬜ chưa làm · ⛔ bị ch�
 | 1 | Làm sạch Android release (manifest) | ✅ |
 | 2 | Backend Singapore: 33 migration + seed 08/11, 18 hàm + khóa OpenRouter 09/11, Auth/SMTP Resend 15–16/11 | ✅ phần dựng; 🟡 sổ migration lệch, chưa có trần chi phí AI toàn hệ thống |
 | 3 | UI/UX trước closed test (Gói A + rà soát 30/10) | 🟡 phần lớn xong, xem mục 3 |
-| 4 | QA + AAB | 🟡 AAB 0.1.3 đã dựng nhiều lần (versionCode 8–12, bản 12 ở kênh nội bộ Play 02/12); chưa thử máy thật Back/TalkBack/chữ lớn; biến EAS `play-internal` dùng env `preview`, chưa xác nhận đủ biến |
+| 4 | QA + AAB | 🟡 AAB 0.1.3 đã dựng nhiều lần (versionCode 8–12, bản 12 ở kênh nội bộ Play 02/12); AAB mới chờ Owner dựng ([lô 1.3](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)); chưa thử máy thật Back/TalkBack/chữ lớn; biến EAS `preview` chưa xác nhận đủ |
 | 5 | Play Console, Data safety, store listing | 🟡 app tạo 27/11, thiết lập xong 07/12 ([biên nhận](docs/release/PLAY_CONSOLE_SETUP_2026-11-27.vi.md)); chính sách riêng tư công khai và Data safety cần viết lại (lô 1.2) |
 | 6–7 | Internal → Closed (≥12 người, ≥14 ngày) → Production | 🟡 nội bộ có; closed ghi 11 người thử (cần ≥12); chưa xác nhận đồng hồ 14 ngày (Q6) |
 
@@ -61,10 +61,10 @@ Bảng rà soát 30/10: 107 mục, **53 xong / 36 một phần / 18 chưa làm**
 - 🟡 «Ai đọc được chuyện bạn kể»: bản rút gọn (PR #222) và trang khách mở bằng biểu tượng mắt ở «Xem thử Nilaza» (19/12, chờ gộp); S30 không làm, S32 hoãn (chưa có phát hiện mạng); còn bản EAS mới để nhận email hỗ trợ; hàm `tarot-guest-draw` chưa xác nhận khóa — [hồ sơ](docs/feature-plans/customer-privacy-c4-guest-2026-12-19.json).
 - 🟡 Màn «Gói của bạn» và nhãn «Thông báo» (17/12, PR #218); P3, P6, S24, S25, S27, S29 chờ lô sau — [hồ sơ](docs/feature-plans/customer-plan-screen-lot1-2026-12-17.json).
 - 🟡 «Hai hệ cùng nhìn bạn»: 72 khối còn là bản nháp, màn ghi «Bản thử» — [hồ sơ](docs/feature-plans/two-systems-h0-h1-2026-11-28.json).
-- 🟡 Thông báo: nhắc cục bộ chạy; đẩy/email phía máy chủ chưa có nguồn gửi, cron, FCM; `notificationDeviceId()` trả chuỗi cố định theo nền tảng (lô 1.4).
+- 🟡 Thông báo: nhắc cục bộ chạy; đẩy/email phía máy chủ chưa có nguồn gửi, cron, FCM; `notificationDeviceId()` đã cấp mã riêng từng máy (lô 1.4, 19/12).
 - ⬜ CH-12 bàn phím che ô nhập (cần máy Android thật) · HO-07 nối «lá hôm nay» với Tarot · JO-08 xuất Nhật ký · chữ lớn 150–200%, danh sách dài, màu cứng (~100 chỗ).
 - 🟡 Còn một phần trong backlog: TA-06, HO-04, JO-06, JO-07, JO-09, CH-13, N-04, PR-04, CO-03 (chi tiết trong JSON).
-- 🔍 Chờ thử trên máy thật: Back, TalkBack, nhắc buổi sáng, chọn ngày giờ native, bàn phím, chữ lớn. Google Sign-In đã thử trên điện thoại thật 02–05/12 ([hồ sơ](docs/feature-plans/google-sign-in-2026-11-29.json)).
+- 🔍 Chờ thử trên máy thật ([kịch bản mục 6](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)): Back, TalkBack, nhắc buổi sáng, chọn ngày giờ native, bàn phím, chữ lớn. Google Sign-In đã thử trên điện thoại thật 02–05/12 ([hồ sơ](docs/feature-plans/google-sign-in-2026-11-29.json)).
 - ⬜ Chưa làm: đăng nhập Apple (không có mã), đợt 2 Soi chiếu (Big Five, Enneagram, Rune, Bói Kiều: mới có cờ), Vận 9 như tính năng riêng (chỉ là mục trong hồ sơ Kinh Dịch), crash reporting, e2e trên thiết bị.
 
 ### Admin
