@@ -7,6 +7,7 @@ jest.mock("../../../responsive", () => ({ useAdaptiveLayout: () => ({ layoutMode
 jest.mock("../../chat/chatShare", () => ({ shareChatExcerpt: jest.fn(async () => "returned") }));
 
 const { shareChatExcerpt } = jest.requireMock("../../chat/chatShare") as { shareChatExcerpt: jest.Mock };
+const loveContext = { sourceType: "oracle" as const, sourceId: "s", userMessage: "q", safeSummary: "q", suggestedPersonaSlug: "the-love-oracle", suggestedTarotTopic: "love" };
 
 const doorContext = {
   hasBirthDate: false,
@@ -38,13 +39,30 @@ describe("OracleRoom (Phòng chat v5)", () => {
     expect(screen.getByText("Mình giúp được")).toBeTruthy();
     expect(screen.getByText("Thử hỏi")).toBeTruthy();
     expect(screen.queryByText("Mình có thể mở giúp bạn")).toBeNull();
-    fireEvent.press(screen.getByText("Người dẫn nào hợp với mình?"));
-    expect(props.onSend).toHaveBeenCalledWith("Người dẫn nào hợp với mình?");
   });
 
-  it("hides the starters while the person types", () => {
-    const screen = render(<OracleRoom {...props} input="Mình đang" turns={[]} />);
-    expect(screen.queryByText("Thử hỏi")).toBeNull();
+  it("fills the box with a tapped starter instead of sending it (CV4)", () => {
+    const screen = render(<OracleRoom {...props} turns={[]} />);
+    expect(screen.getByText(/điền sẵn vào ô nhập/)).toBeTruthy();
+    fireEvent.press(screen.getByText("Người dẫn nào hợp với mình?"));
+    expect(props.onChangeInput).toHaveBeenCalledWith("Người dẫn nào hợp với mình?");
+    expect(props.onSend).not.toHaveBeenCalled();
+  });
+
+  it("keeps the starters while the box holds exactly one starter, marks it, and lets the person pick another (CV4)", () => {
+    const screen = render(<OracleRoom {...props} input="Nilaza có gì cho mình?" turns={[]} />);
+    expect(screen.getByText("Thử hỏi")).toBeTruthy();
+    expect(screen.getByLabelText("Nilaza có gì cho mình?").props.accessibilityState).toEqual({ selected: true });
+    expect(screen.getByLabelText("Người dẫn nào hợp với mình?").props.accessibilityState).toEqual({ selected: false });
+    fireEvent.press(screen.getByText("Người dẫn nào hợp với mình?"));
+    expect(props.onChangeInput).toHaveBeenCalledWith("Người dẫn nào hợp với mình?");
+  });
+
+  it("hides the starters once the person types or edits, so typed words are never replaced (CV4)", () => {
+    const typed = render(<OracleRoom {...props} input="Mình đang" turns={[]} />);
+    expect(typed.queryByText("Thử hỏi")).toBeNull();
+    const edited = render(<OracleRoom {...props} input="Nilaza có gì cho mình? Và" turns={[]} />);
+    expect(edited.queryByText("Thử hỏi")).toBeNull();
   });
 
   it("shows the reply with the official avatar and no technical routing labels", () => {
@@ -89,13 +107,46 @@ describe("OracleRoom (Phòng chat v5)", () => {
     expect(screen.queryByText("Mình có thể mở giúp bạn")).toBeNull();
   });
 
-  it("saves in place with a toast, and shares only the AI excerpt with the Oracle footer", async () => {
+  it("saves in place with a toast and has no Share button on an Oracle reply (CV1)", async () => {
     const screen = render(<OracleRoom {...props} onOpenJournal={jest.fn()} turns={[oracleTurn()]} />);
+    expect(screen.queryByText("Chia sẻ")).toBeNull();
     fireEvent.press(screen.getByText("Lưu"));
     expect(props.onSaveTurn).toHaveBeenCalledWith("o1");
     expect(await screen.findByText(/Đã lưu vào Nhật ký/)).toBeTruthy();
-    fireEvent.press(screen.getByText("Chia sẻ"));
-    expect(shareChatExcerpt).toHaveBeenCalledWith("Mình nghe bạn.", "Nilaza Oracle");
+    expect(screen.queryByText("Chia sẻ")).toBeNull();
+    expect(shareChatExcerpt).not.toHaveBeenCalled();
+  });
+
+  it("shows the AI chip, a topic reason only for the guide that fits it, the body and one price line on every door (CV2, CV3)", () => {
+    const screen = render(<OracleRoom {...props} turns={[oracleTurn({ actionCards: [card("ask_guide", { handoffContext: loveContext }), card("draw_tarot"), card("open_council")] })]} />);
+    expect(screen.getByText("AI", { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByText("Mình gợi ý Ines vì bạn vừa nhắc đến chuyện tình cảm.")).toBeTruthy();
+    expect(screen.getByText(/Ines \(AI\) nhận một bản tóm tắt ngắn/)).toBeTruthy();
+    expect(screen.getByText("Mỗi tin bạn gửi · dùng lượt trò chuyện hằng ngày")).toBeTruthy();
+    expect(screen.getByText("Rút bài không tốn lượt · giải thích AI sâu có lượt riêng mỗi ngày")).toBeTruthy();
+    expect(screen.getByText("Khi bạn gửi · 1 lượt Hội đồng, không trừ lượt trò chuyện")).toBeTruthy();
+    expect(screen.getByLabelText(/^Hỏi Ines, người dẫn AI\./)).toBeTruthy();
+  });
+
+  it("uses the neutral reason when the suggested guide is not the one for the topic (CV2)", () => {
+    const mystic = { ...props, doorContext: { ...doorContext, guideForCard: () => ({ slug: "the-mystic", name: "Runa" }) } };
+    const screen = render(<OracleRoom {...mystic} turns={[oracleTurn({ actionCards: [card("ask_guide", { handoffContext: loveContext })] })]} />);
+    expect(screen.queryByText(/vì bạn vừa nhắc đến chuyện tình cảm/)).toBeNull();
+    expect(screen.getByText("Đây là một gợi ý để bạn thử; bạn đổi người dẫn lúc nào cũng được.")).toBeTruthy();
+  });
+
+  it("opens the privacy page from the ⓘ sheet when a link is given, and asks a guest to sign in otherwise (CV5)", () => {
+    const onOpenWhoReads = jest.fn();
+    const signedIn = render(<OracleRoom {...props} onOpenWhoReads={onOpenWhoReads} turns={[]} />);
+    fireEvent.press(signedIn.getByLabelText("Giới thiệu AI & giới hạn"));
+    fireEvent.press(signedIn.getByLabelText("Ai đọc được chuyện bạn kể"));
+    expect(onOpenWhoReads).toHaveBeenCalledTimes(1);
+    expect(signedIn.queryByText(/Đăng nhập để xem trang/)).toBeNull();
+
+    const guest = render(<OracleRoom {...props} turns={[]} />);
+    fireEvent.press(guest.getByLabelText("Giới thiệu AI & giới hạn"));
+    expect(guest.getByText("Đăng nhập để xem trang «Ai đọc được chuyện bạn kể».")).toBeTruthy();
+    expect(guest.queryByLabelText("Ai đọc được chuyện bạn kể")).toBeNull();
   });
 
   it("replaces the composer with the out-of-turns box, with 115 and no countdown", () => {

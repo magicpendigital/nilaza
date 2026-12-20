@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "batchId": "chat-v5-lo12-cv1-5-2026-12-19",
+  "feature": "Phòng chat v5, Lô 1.2 (CV1–CV5): nhãn AI và lý do trên thẻ «Hỏi người dẫn», dòng giá cùng khuôn trên mọi thẻ cửa Oracle, chữ «Thử hỏi» điền sẵn, liên kết «Ai đọc được chuyện bạn kể» trong tờ ⓘ",
+  "dataFiles": [
+    "apps/mobile/src/features/chat/chatV5Copy.ts"
+  ],
+  "reviewedAt": "2026-12-19",
+  "editor": "phiên dựng Lô 1.2 (Claude Code) làm người điều phối",
+  "drafter": "Chữ nháp do người điều phối viết từ năm quyết định CV1–CV5 của Owner 19/12/2026; ba người rà là sub-agent độc lập khác người soạn (Sonnet 5.5, effort high), mỗi người chạy riêng",
+  "panel": [
+    "language-translation",
+    "safety-ethics",
+    "code-fact-check"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "scope": "Chữ vi của CV1–CV5 trên bản vẽ Bản 4: dòng lý do, thân thẻ «Hỏi người dẫn», năm dòng giá, thân thẻ Hội đồng, chữ gợi ý «Thử hỏi», liên kết và câu thay thế cho khách",
+      "verdict": "REVISE",
+      "note": "Không có BLOCK. Không số Nil, giảm giá, đếm ngược; không in số lượt cứng (Admin đổi được). Sai thật hoặc dễ hiểu sai: «tình cảm» chỉ nói được khi người dẫn là Ines VÀ chủ đề tình cảm vì Oracle chọn người dẫn chủ yếu bằng mô hình, nên mọi trường hợp khác dùng câu trung tính; «lượt riêng» mơ hồ nên viết rõ «có lượt riêng mỗi ngày»; «gửi tóm tắt» chưa nói gửi cho ai nên ghi «Ines (AI) nhận một bản tóm tắt ngắn»; câu giá Hội đồng phải nói không trừ lượt trò chuyện (đúng theo mã: bộ đếm Hội đồng riêng); «Mở miễn phí» bị đọc quá tay nên đổi thành «Chỉ xem · không tốn lượt». Hướng dẫn gợi ý đổi nghĩa từ «chạm là gửi» sang «điền sẵn vào ô nhập».",
+      "fixedKeys": [
+        "oracle.door.guide.reason",
+        "oracle.door.guide.reasonFallback",
+        "oracle.door.guide.body",
+        "oracle.door.guide.price",
+        "oracle.door.tarot.price",
+        "oracle.door.astrology.price",
+        "oracle.door.council.price",
+        "oracle.door.council.body",
+        "oracle.door.guideList.price",
+        "oracle.startersHint",
+        "oracle.info.privacyLink",
+        "oracle.info.privacyLinkGuest"
+      ]
+    }
+  ],
+  "openForOwner": [
+    "Lý do «tình cảm» chỉ hiện khi người dẫn là Ines và chủ đề là tình cảm (tương tự công việc với Aristotle); các trường hợp còn lại dùng câu trung tính. Muốn chắc hơn cần thêm cờ nguồn trong handoffContext ở máy chủ (Lô 2, ngoài lô này).",
+    "Không hiện «Hôm nay còn X lượt» cạnh lời kể (an toàn) và không làm thẻ Ines nổi hơn (trái quyết định 15/12); chưa làm, Owner quyết nếu muốn.",
+    "Chia sẻ ở phòng Người dẫn và Hội đồng vẫn xuất chữ thô; ngoài phạm vi lô này.",
+    "Bản tiếng Anh do người điều phối viết theo bản vi, chưa có người rà tiếng Anh riêng; số lượt mặc định có thể đã bị Admin đổi trên bản đang chạy."
+  ]
+}

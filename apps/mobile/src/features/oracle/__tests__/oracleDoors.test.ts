@@ -1,5 +1,5 @@
 import type { OracleActionCard, OracleActionKind } from "../../../types";
-import { buildOracleDoors, filterOracleActions, MAX_ORACLE_DOORS } from "../oracleDoors";
+import { buildOracleDoors, filterOracleActions, MAX_ORACLE_DOORS, oracleGuideReason } from "../oracleDoors";
 
 const card = (kind: OracleActionKind, extra: Partial<OracleActionCard> = {}): OracleActionCard => ({
   id: `${kind}-1`, kind, label: { vi: kind, en: kind }, detail: { vi: "", en: "" }, icon: "sparkles-outline", target: "oracle", enabled: true, ...extra
@@ -54,7 +54,48 @@ describe("Oracle door cards", () => {
   });
 
   it("uses no money, countdown or discount wording", () => {
-    const all = buildOracleDoors([card("ask_guide"), card("draw_tarot"), card("open_council")], context).map((door) => `${door.title} ${door.text}`).join(" ");
+    const all = buildOracleDoors([card("ask_guide"), card("draw_tarot"), card("open_council"), card("cast_astrology")], context)
+      .map((door) => `${door.title} ${door.reason ?? ""} ${door.text} ${door.price}`).join(" ");
     expect(all).not.toMatch(/\bNil\b|giảm giá|đếm ngược|miễn phí|₫|\d+\s?đồng|vnđ/i);
+  });
+
+  it("gives every door one price line in the same mold «kích hoạt · mức dùng» and prints no turn count except the Council's one turn (CV3)", () => {
+    const doors = buildOracleDoors([card("ask_guide"), card("draw_tarot"), card("open_council"), card("cast_astrology")], { ...context, hasBirthDate: true });
+    expect(doors).toHaveLength(3);
+    const astrology = buildOracleDoors([card("cast_astrology")], { ...context, hasBirthDate: true })[0];
+    for (const door of [...doors, astrology]) expect(door.price).toMatch(/ · /);
+    expect(doors[0].price).toBe("Mỗi tin bạn gửi · dùng lượt trò chuyện hằng ngày");
+    expect(doors[1].price).toBe("Rút bài không tốn lượt · giải thích AI sâu có lượt riêng mỗi ngày");
+    expect(doors[2].price).toBe("Khi bạn gửi · 1 lượt Hội đồng, không trừ lượt trò chuyện");
+    expect(astrology.price).toBe("Xem lá số không tốn lượt · giải thích AI có lượt riêng mỗi ngày");
+    expect(doors[2].text).toBe("Ba góc nhìn. Mình điền sẵn câu hỏi; chỉ tính lượt khi bạn bấm gửi.");
+  });
+
+  it("marks only the guide door as an AI and gives it a reason line (CV2)", () => {
+    const doors = buildOracleDoors([card("ask_guide"), card("draw_tarot")], context);
+    expect(doors[0].aiBadge).toBe("AI");
+    expect(doors[0].a11yTitle).toBe("Hỏi Ines, người dẫn AI");
+    expect(doors[0].reason).toMatch(/gợi ý/);
+    expect(doors[1].aiBadge).toBeUndefined();
+    expect(doors[1].reason).toBeUndefined();
+  });
+
+  it("names a topic in the reason only when the guide fits it (love with Ines, work with Aristotle), never otherwise", () => {
+    expect(oracleGuideReason("the-love-oracle", "love")).toBe("love");
+    expect(oracleGuideReason("aristotle", "career")).toBe("career");
+    expect(oracleGuideReason("the-mystic", "love")).toBeUndefined();
+    expect(oracleGuideReason("the-love-oracle", "career")).toBeUndefined();
+    expect(oracleGuideReason(undefined, "love")).toBeUndefined();
+    const mystic = buildOracleDoors([card("ask_guide")], { ...context, guideForCard: () => ({ slug: "the-mystic", name: "Runa" }) })[0];
+    expect(mystic.reason).toBe("Đây là một gợi ý để bạn thử; bạn đổi người dẫn lúc nào cũng được.");
+    const love = buildOracleDoors([card("ask_guide", { handoffContext: { sourceType: "oracle", sourceId: "s", userMessage: "q", safeSummary: "q", suggestedPersonaSlug: "the-love-oracle" } })], context)[0];
+    expect(love.reason).toBe("Mình gợi ý Ines vì bạn vừa nhắc đến chuyện tình cảm.");
+  });
+
+  it("builds the same door fields in English", () => {
+    const door = buildOracleDoors([card("ask_guide")], { ...context, language: "en" })[0];
+    expect(door.title).toBe("Ask Ines");
+    expect(door.a11yTitle).toBe("Ask Ines, an AI guide");
+    expect(door.price).toMatch(/ · /);
   });
 });

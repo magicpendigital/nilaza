@@ -34,7 +34,13 @@ export type OracleDoor = {
   card: OracleActionCard;
   title: string;
   text: string;
+  /** One price line in the same mold on every door: «{kích hoạt} · {mức dùng}» (CV3). */
+  price: string;
   icon: string;
+  /** «Hỏi {người dẫn}» only (CV2): the guide is an AI, shown as a chip, and why this guide is suggested. */
+  aiBadge?: string;
+  a11yTitle?: string;
+  reason?: string;
   /** Set for «Hỏi {người dẫn}»: the room shows that guide's real portrait. */
   portraitGuideSlug?: string;
   portraitName?: string;
@@ -58,6 +64,16 @@ export function oracleTopic(card: OracleActionCard, fallback?: OracleHandoffCont
   return "self";
 }
 
+/**
+ * The reason line may name a topic only when the guide really fits it: Oracle picks the guide mostly through the model,
+ * so «tình cảm» is said for Ines (the-love-oracle) and «công việc» for Aristotle, never for any other guide.
+ */
+export function oracleGuideReason(guideSlug: string | undefined, topic: ChatV5Topic): "love" | "career" | undefined {
+  if (guideSlug === "the-love-oracle" && topic === "love") return "love";
+  if (guideSlug === "aristotle" && topic === "career") return "career";
+  return undefined;
+}
+
 export function buildOracleDoors(
   cards: OracleActionCard[] | undefined,
   context: OracleDoorContext,
@@ -70,8 +86,11 @@ export function buildOracleDoors(
     const topic = oracleTopic(card, turnContext);
     if (card.kind === "ask_guide") {
       const guide = context.guideForCard(card, turnContext);
-      const text = copy.guide(guide?.name ?? (context.language === "vi" ? "một người dẫn" : "a guide"), topic);
-      return { id: card.id, card, icon: "chatbubble-ellipses-outline", portraitGuideSlug: guide?.slug, portraitName: guide?.name, ...text };
+      const { a11yTitle, reason, ...text } = copy.guide(guide?.name ?? (context.language === "vi" ? "một người dẫn" : "a guide"), oracleGuideReason(guide?.slug, topic));
+      return {
+        id: card.id, card, icon: "chatbubble-ellipses-outline", portraitGuideSlug: guide?.slug, portraitName: guide?.name,
+        aiBadge: chatV5Copy(context.language).oracle.aiBadge, a11yTitle, reason, ...text
+      };
     }
     if (card.kind === "draw_tarot") return { id: card.id, card, icon: "albums-outline", ...copy.tarot(topic) };
     if (card.kind === "open_council") {
