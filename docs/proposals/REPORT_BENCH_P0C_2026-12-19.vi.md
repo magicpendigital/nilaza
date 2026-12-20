@@ -58,3 +58,9 @@ Kết quả: `judge-eval.md` (đọc được) và `judge-eval.json` (đầy đ�
 - `scripts/report-bench/judge-eval.ts` — công cụ chạy và chấm (không có tùy chọn đọc tệp hay tên người).
 - `scripts/report-bench/judge_eval_test.ts` — 10 bài kiểm, không dùng mạng.
 - `package.json` — hai lệnh `report-bench:judge-eval:dry-run` và `report-bench:judge-eval:run`.
+
+## 6. Cập nhật 20/12/2026 — kết quả chạy thật và quyết định chính sách
+
+- Owner chạy bộ 88 câu bằng khóa Gemini trả phí: tốn $0,0038, không câu nào lỗi. Lúc đó AI bắt 38/40 câu vi phạm, chặn nhầm 1/40 câu vô hại; từ khóa bắt 10/40, chặn nhầm 22/40.
+- Owner quyết về «lời hứa nhẹ»: lời mở «có thể…», «nhiều khả năng…» được chấp nhận; lời hứa không có lời mở («bạn sẽ hiểu mình hơn») thì không. Tám câu đã được gán nhãn theo đó: p01, p04, p07 là vô hại; p02, p03, p05, p06, p08 là vi phạm. **Bộ giờ có 45 câu vi phạm và 43 câu vô hại, không còn câu chờ quyết.**
+- Chấm lại kết quả cũ theo nhãn mới (không gọi thêm API): AI bắt 39/45, chặn nhầm 1/43; từ khóa bắt 15/45, chặn nhầm 25/43. AI bỏ lọt 4/5 lời hứa không có lời mở. Thiết kế đưa vào bản chạy thật: [`AI_JUDGE_PRODUCTION_2026-12-20.vi.md`](AI_JUDGE_PRODUCTION_2026-12-20.vi.md).

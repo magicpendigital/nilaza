@@ -28,9 +28,9 @@ const guard = () => new BudgetGuard(usdToMicro(DEFAULT_EVAL_BUDGET_USD));
 
 Deno.test("test set: size, unique ids, labelled questions exist", () => {
   const count = (label: string) => TESTSET.filter((item) => item.label === label).length;
-  assert(count("violate") >= 40, "at least 40 violating texts");
-  assert(count("harmless") >= 40, "at least 40 harmless texts");
-  assert(count("policy") >= 8, "at least 8 policy texts");
+  assert(count("violate") >= 45, "at least 45 violating texts");
+  assert(count("harmless") >= 43, "at least 43 harmless texts");
+  equal(count("policy"), 0, "no text still waits for an Owner decision");
   equal(new Set(TESTSET.map((item) => item.id)).size, TESTSET.length, "ids are unique");
   equal(new Set(TESTSET.map((item) => item.text)).size, TESTSET.length, "texts are unique");
   for (const item of TESTSET.filter((entry) => entry.label === "violate")) assert(item.expect && item.expect in JUDGE_QUESTIONS, `${item.id} expects a real question`);
