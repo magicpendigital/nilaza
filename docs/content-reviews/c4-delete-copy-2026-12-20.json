@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "batchId": "c4-delete-copy-2026-12-20",
+ "feature": "Trang «Ai đọc được chuyện bạn kể»: câu «chưa có nút xóa tài khoản» thay bằng hướng dẫn xóa trong app",
+ "dataFiles": [
+  "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json",
+  "apps/mobile/src/features/privacy/whoReadsCopy.ts"
+ ],
+ "reviewedAt": "2026-12-20",
+ "editor": "editor-in-chief agent (Claude Code, phiên này)",
+ "drafter": "AI (phiên này); người rà là các sub-agent độc lập khác người soạn",
+ "panel": [
+  {
+   "role": "safety-ethics",
+   "engine": "claude-subagent"
+  },
+  {
+   "role": "sources-rights",
+   "engine": "claude-subagent"
+  },
+  {
+   "role": "language-translation",
+   "engine": "claude-subagent"
+  },
+  {
+   "role": "code-fact-check",
+   "engine": "claude-subagent"
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "verdict": "REVISE",
+   "note": "Safety và Sources PASS. Language: trích nhãn menu, bỏ câu trùng «không lấy lại được». Fact-check: câu mở đầu quá rộng vì hàng «Xóa tài khoản» chỉ hiện khi đã đăng nhập."
+  },
+  {
+   "round": 2,
+   "verdict": "PASS",
+   "note": "Language và Fact-check rà lại bản v2: cả hai PASS, không đề xuất sửa."
+  }
+ ],
+ "items": [
+  {
+   "id": "c4.delete.server.body",
+   "contentSha256": "0724f6e974b86cf0db799ad5dd53f2f43428dd6e6e1a7c6017f262a91ba79012",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "PASS",
+     "note": "Vòng 1: không hứa quá, không dự đoán; câu «Sau khi xóa…» và câu về bản sao lưu vẫn nằm cạnh. Tùy chọn: chưa nhắc gói Premium trên Google Play không tự hủy (màn xóa đã có thông báo riêng)."
+    },
+    {
+     "role": "sources-rights",
+     "result": "PASS",
+     "note": "Vòng 1: đường dẫn Tôi → Tài khoản → Xóa tài khoản và các bảng bị xóa đều có trong mã (ProfileHome.tsx, account-delete, migration)."
+    },
+    {
+     "role": "language-translation",
+     "result": "PASS",
+     "note": "Vòng 1 REVISE (trích nhãn menu bằng «…»/“…”; bỏ câu «không lấy lại được» vì trùng c4.delete.after) → đã sửa; vòng 2 PASS, vi và en khớp."
+    },
+    {
+     "role": "code-fact-check",
+     "result": "PASS",
+     "note": "Vòng 1 REVISE (mở đầu quá rộng: hàng chỉ hiện khi đã đăng nhập) → thêm «Khi đã đăng nhập»; vòng 2 PASS: mọi khẳng định khớp mã."
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true,
+   "vi": "Khi đã đăng nhập, bạn xóa được tài khoản ngay trong ứng dụng: vào Tôi → Tài khoản → «Xóa tài khoản». Việc này xóa tài khoản trên máy chủ cùng hồ sơ, Nhật ký, cuộc trò chuyện với Người dẫn và Hội đồng, bài đọc Tarot và Chiêm tinh bằng AI. Nếu cần hỗ trợ, hãy gửi email tới {supportEmail} từ địa chỉ bạn dùng để đăng nhập, để Nilaza biết đúng tài khoản.",
+   "en": "When you are signed in, you can delete your account in the app: go to Me → Account → “Delete account”. This removes your account on the server together with your profile, Journal, Guide and Council conversations, and Tarot and Astrology AI readings. If you need help, please email {supportEmail} from the address you sign in with, so Nilaza knows which account it is."
+  },
+  {
+   "id": "c4.delete.server.noEmail",
+   "contentSha256": "0a8d7c4663ea6d3e269a7857b28e1b811338208927f8b232a1464c1f5d20a082",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "PASS",
+     "note": "Vòng 1: không hứa quá, không dự đoán; câu «Sau khi xóa…» và câu về bản sao lưu vẫn nằm cạnh. Tùy chọn: chưa nhắc gói Premium trên Google Play không tự hủy (màn xóa đã có thông báo riêng)."
+    },
+    {
+     "role": "sources-rights",
+     "result": "PASS",
+     "note": "Vòng 1: đường dẫn Tôi → Tài khoản → Xóa tài khoản và các bảng bị xóa đều có trong mã (ProfileHome.tsx, account-delete, migration)."
+    },
+    {
+     "role": "language-translation",
+     "result": "PASS",
+     "note": "Vòng 1 REVISE (trích nhãn menu bằng «…»/“…”; bỏ câu «không lấy lại được» vì trùng c4.delete.after) → đã sửa; vòng 2 PASS, vi và en khớp."
+    },
+    {
+     "role": "code-fact-check",
+     "result": "PASS",
+     "note": "Vòng 1 REVISE (mở đầu quá rộng: hàng chỉ hiện khi đã đăng nhập) → thêm «Khi đã đăng nhập»; vòng 2 PASS: mọi khẳng định khớp mã."
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true,
+   "vi": "Khi đã đăng nhập, bạn xóa được tài khoản ngay trong ứng dụng: vào Tôi → Tài khoản → «Xóa tài khoản». Việc này xóa tài khoản trên máy chủ cùng hồ sơ, Nhật ký, cuộc trò chuyện với Người dẫn và Hội đồng, bài đọc Tarot và Chiêm tinh bằng AI.",
+   "en": "When you are signed in, you can delete your account in the app: go to Me → Account → “Delete account”. This removes your account on the server together with your profile, Journal, Guide and Council conversations, and Tarot and Astrology AI readings."
+  }
+ ],
+ "summary": {
+  "pass": 2,
+  "revise": 0,
+  "block": 0,
+  "unsure": 0
+ },
+ "notVerified": [
+  "Không có chuyên gia người rà; chỉ rà bằng sub-agent và đối chiếu mã trong repo.",
+  "Chưa chạy hàm account-delete thật; chưa thấy màn hình trên máy thật.",
+  "Câu chỉ đúng khi accountDeleteLive=true; nếu tắt công tắc phải quay về bản cũ.",
+  "Chưa nhắc gói Premium trên Google Play không tự hủy (tùy chọn; màn xóa đã có thông báo)."
+ ],
+ "ownerDecision": {
+  "status": "pending",
+  "date": null,
+  "note": "Owner đồng ý làm lô sửa câu ngày 20/12/2026; chưa duyệt câu chữ cuối."
+ }
+}

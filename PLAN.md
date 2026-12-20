@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 21/12/2026** — Máy chủ Oracle (OS) mã xong. `account-delete` + 10 hàm đã lên Singapore ([gói](docs/release/deploy-package-2026-12-19/OWNER_DEPLOY_PACKAGE.vi.md)). Bộ lọc AI P0d đã gộp; soạn xong chính sách + Data safety cho Google ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Chờ: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 21/12/2026** — Máy chủ Oracle (OS) mã xong. `account-delete` + 10 hàm đã lên Singapore. Lô 1.3 đã gộp: [dựng AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Bộ lọc AI P0d đã gộp; soạn xong chính sách + Data safety Google ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -44,7 +44,7 @@ Ký hiệu: ✅ xong · 🟡 làm một phần · ⬜ chưa làm · ⛔ bị ch�
 | 1 | Làm sạch Android release (manifest) | ✅ |
 | 2 | Backend Singapore: 33 migration + seed 08/11, 18 hàm + khóa OpenRouter 09/11, Auth/SMTP Resend 15–16/11 | ✅ phần dựng; 🟡 sổ migration lệch, chưa có trần chi phí AI toàn hệ thống |
 | 3 | UI/UX trước closed test (Gói A + rà soát 30/10) | 🟡 phần lớn xong, xem mục 3 |
-| 4 | QA + AAB | 🟡 AAB 0.1.3 đã dựng nhiều lần (versionCode 8–12, bản 12 ở kênh nội bộ Play 02/12); AAB mới chờ Owner dựng ([lô 1.3](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)); chưa thử máy thật Back/TalkBack/chữ lớn; biến EAS `preview` chưa xác nhận đủ |
+| 4 | QA + AAB | 🟡 AAB 0.1.3 đã dựng nhiều lần (versionCode 8–12, bản 12 ở kênh nội bộ Play 02/12); AAB 0.1.4 chờ Owner dựng ([lô 1.3](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)); chưa thử máy thật Back/TalkBack/chữ lớn; biến EAS `preview` chưa xác nhận đủ |
 | 5 | Play Console, Data safety, store listing | 🟡 app tạo 27/11, thiết lập xong 07/12 ([biên nhận](docs/release/PLAY_CONSOLE_SETUP_2026-11-27.vi.md)); chính sách riêng tư công khai và Data safety cần viết lại (lô 1.2) |
 | 6–7 | Internal → Closed (≥12 người, ≥14 ngày) → Production | 🟡 nội bộ có; closed ghi 11 người thử (cần ≥12); chưa xác nhận đồng hồ 14 ngày (Q6) |
 
