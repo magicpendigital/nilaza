@@ -105,6 +105,16 @@ select count(*) from public.safety_events where created_at > now();
 
 Nếu câu 1 không ra dòng nào: **dừng**, không deploy `ai-council` cho tới khi xử lý.
 
+**Kết quả bước 0 (Owner duyệt, agent chạy ngày 20/12/2026, chỉ-đọc, Supabase Singapore):**
+
+| Câu | Kết quả | Ý nghĩa |
+|---|---|---|
+| 1 | Có 1 dòng: `nilaza_claim_daily_attempt` | Hàm giữ chỗ lượt **có** trên máy chủ; Hội đồng mới không bị 503 vì thiếu hàm |
+| 2 | `true`, `true` | Đúng như dự kiến **trước** khi áp SQL: người dùng còn quyền tự ghi hai bảng |
+| 3 | 0 | Không có dòng sự kiện an toàn giả mang thời điểm tương lai |
+
+Chưa chạy gì khác. Điều kiện «chưa kiểm» về hàm `nilaza_claim_daily_attempt` ở mục 9 nay đã đóng.
+
 ## 6. Bước 2 — Thử sau khi deploy 10 hàm (trước khi chạy SQL)
 
 Dùng **tài khoản thử** (không dùng tài khoản Owner hay quản trị), trên bản app đang có:
@@ -160,7 +170,6 @@ Làm riêng, **sau** bước 1–3 hoặc song song nhưng không gộp chung l�
 - Test của các lô (PGlite, Deno, Jest) và CI GitHub đạt khi gộp (xem báo cáo từng lô).
 
 **Chưa kiểm chứng:**
-- Hàm SQL `nilaza_claim_daily_attempt` có trên máy chủ hay không (chờ bước 0).
 - Kết nối Supabase của phiên có quyền deploy/ghi hay không.
 - Hành vi thật của 10 hàm sau deploy; SQL trên Postgres thật (mới thử trên PGlite).
 - Khác biệt giữa mã đang chạy và mã nguồn ngoài so sánh theo ngày; mã băm của Supabase (`ezbr_sha256`) không so trực tiếp được với tệp trong repo.
