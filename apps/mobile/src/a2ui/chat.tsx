@@ -46,6 +46,8 @@ export type ChatHeaderMenuAction = {
   confirmLabel?: string;
   cancelLabel?: string;
   disabled?: boolean;
+  /** "danger" draws the row in the error colour and keeps it last in the ⋮ sheet (report). */
+  tone?: "danger";
 };
 
 type ChatScrollHandler = (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
@@ -162,14 +164,25 @@ export function ChatParticipantStrip({
   );
 }
 
+export type ChatInfoContent = {
+  /** Screen reader label of the ⓘ button and title of the sheet. */
+  title: string;
+  paragraphs: string[];
+  closeLabel: string;
+};
+
+/** Chat room header, v5: one row (back, portrait, name, ⓘ, ⋮). History and room actions live in the ⋮ sheet. */
 export function ChatRoomHeader({
   activeSessionId,
   avatar,
+  avatarLetter,
+  avatarTint,
   backLabel = "Quay lại",
   menuLabel = "Thêm tùy chọn",
   emptyHistoryLabel,
   historyLabel,
   historyTitle,
+  info,
   menuActions = [],
   onBack,
   onResumeSession,
@@ -179,12 +192,18 @@ export function ChatRoomHeader({
 }: {
   activeSessionId?: string;
   avatar?: ImageSourcePropType;
+  /** Letter shown on a coloured tile when there is no portrait (Oracle uses «O»). */
+  avatarLetter?: string;
+  avatarTint?: string;
   /** Screen reader labels in the app language (analysis CH-10). */
   backLabel?: string;
   menuLabel?: string;
   emptyHistoryLabel?: string;
-  historyLabel: string;
-  historyTitle: string;
+  /** With a history label the ⋮ sheet starts with a «history» row that lists the saved sessions. */
+  historyLabel?: string;
+  historyTitle?: string;
+  /** The «Giới thiệu AI & giới hạn» sheet opened by ⓘ and by the same row in the ⋮ sheet. */
+  info?: ChatInfoContent;
   menuActions?: ChatHeaderMenuAction[];
   onBack: () => void;
   onResumeSession?: (sessionId: string) => void;
@@ -194,18 +213,28 @@ export function ChatRoomHeader({
 }) {
   const { colors } = useTheme();
   const chatStyles = useThemedStyles(makeChatStyles);
-  const [historyOpen, setHistoryOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [sheet, setSheet] = useState<"none" | "menu" | "history" | "info">("none");
   const [confirmAction, setConfirmAction] = useState<ChatHeaderMenuAction | null>(null);
 
   const runAction = (action: ChatHeaderMenuAction) => {
-    setMenuOpen(false);
+    setSheet("none");
     if (action.confirmTitle || action.confirmBody) {
       setConfirmAction(action);
       return;
     }
     action.onPress();
   };
+
+  // Danger rows (report) stay last; the info row sits just before them.
+  const firstDanger = menuActions.findIndex((action) => action.tone === "danger");
+  const insertAt = firstDanger === -1 ? menuActions.length : firstDanger;
+  const rows: { key: string; label: string; icon: IconName; tone?: "danger"; disabled?: boolean; onPress: () => void }[] = [];
+  if (historyLabel) rows.push({ key: "history", label: historyLabel, icon: "time-outline", onPress: () => setSheet("history") });
+  menuActions.forEach((action, index) => {
+    if (info && index === insertAt) rows.push({ key: "info", label: info.title, icon: "information-circle-outline", onPress: () => setSheet("info") });
+    rows.push({ key: action.id, label: action.label, icon: action.icon, tone: action.tone, disabled: action.disabled, onPress: () => runAction(action) });
+  });
+  if (info && insertAt >= menuActions.length) rows.push({ key: "info", label: info.title, icon: "information-circle-outline", onPress: () => setSheet("info") });
 
   return (
     <View style={chatStyles.roomHeaderBlock}>
@@ -215,93 +244,103 @@ export function ChatRoomHeader({
         </Pressable>
 
         {avatar ? (
-          <Image resizeMode="cover" source={avatar} style={chatStyles.roomHeaderAvatar} />
+          <Image accessibilityIgnoresInvertColors resizeMode="cover" source={avatar} style={chatStyles.roomHeaderAvatar} />
         ) : (
-          <View style={chatStyles.roomHeaderAvatarFallback}>
-            <Ionicons name="sparkles-outline" size={16} color={colors.gold} />
+          <View style={[chatStyles.roomHeaderAvatarFallback, avatarTint ? { backgroundColor: avatarTint, borderColor: avatarTint } : null]}>
+            {avatarLetter ? (
+              <Text style={[chatStyles.avatarFallbackText, avatarTint ? { color: "#151416" } : null]}>{avatarLetter}</Text>
+            ) : (
+              <Ionicons name="sparkles-outline" size={16} color={colors.gold} />
+            )}
           </View>
         )}
 
         <View style={chatStyles.roomHeaderCopy}>
-          {/* Two lines so long guide names are not cut (device test 28/11: "Người Dẫn Đư…"). */}
           <Text numberOfLines={2} style={chatStyles.roomHeaderTitle}>{title}</Text>
           {subtitle ? <Text numberOfLines={1} style={chatStyles.roomHeaderSubtitle}>{subtitle}</Text> : null}
         </View>
 
-        <Pressable
-          accessibilityLabel={historyLabel}
-          accessibilityRole="button"
-          accessibilityState={{ expanded: historyOpen }}
-          onPress={() => {
-            setHistoryOpen((value) => !value);
-            setMenuOpen(false);
-          }}
-          style={chatStyles.roomHeaderButton}
-        >
-          <Ionicons name="time-outline" size={20} color={colors.gold} />
-        </Pressable>
+        {info ? (
+          <Pressable
+            accessibilityLabel={info.title}
+            accessibilityRole="button"
+            hitSlop={4}
+            onPress={() => setSheet("info")}
+            style={chatStyles.roomHeaderButtonGhost}
+          >
+            <Ionicons name="information-circle-outline" size={22} color={colors.ivory} />
+          </Pressable>
+        ) : null}
 
         <Pressable
           accessibilityLabel={menuLabel}
           accessibilityRole="button"
-          accessibilityState={{ expanded: menuOpen }}
-          onPress={() => {
-            setMenuOpen((value) => !value);
-            setHistoryOpen(false);
-          }}
-          style={chatStyles.roomHeaderButton}
+          accessibilityState={{ expanded: sheet === "menu" }}
+          hitSlop={4}
+          onPress={() => setSheet("menu")}
+          style={chatStyles.roomHeaderButtonGhost}
         >
           <Ionicons name="ellipsis-vertical" size={20} color={colors.ivory} />
         </Pressable>
       </View>
 
-      {historyOpen ? (
-        <View style={chatStyles.headerPanel}>
-          <Text style={chatStyles.headerPanelTitle}>{historyTitle}</Text>
-          {sessions.length > 0 ? (
-            sessions.slice(0, 8).map((session) => {
-              const active = session.id === activeSessionId;
-              return (
-                <Pressable
-                  key={session.id}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: active }}
-                  onPress={() => {
-                    onResumeSession?.(session.id);
-                    setHistoryOpen(false);
-                  }}
-                  style={[chatStyles.sessionRow, active && chatStyles.sessionRowActive]}
-                >
-                  <View style={chatStyles.sessionCopy}>
-                    <Text numberOfLines={1} style={chatStyles.sessionTitle}>{session.title}</Text>
-                    {session.meta ? <Text numberOfLines={1} style={chatStyles.sessionMeta}>{session.meta}</Text> : null}
-                  </View>
-                  <Ionicons name={active ? "checkmark-circle-outline" : "chevron-forward-outline"} size={18} color={active ? colors.gold : colors.moon} />
-                </Pressable>
-              );
-            })
-          ) : (
-            <Text style={chatStyles.sessionEmpty}>{emptyHistoryLabel}</Text>
-          )}
-        </View>
-      ) : null}
+      {sheet !== "none" ? (
+        <Modal animationType="fade" transparent visible onRequestClose={() => setSheet("none")}>
+          <Pressable accessibilityLabel={info?.closeLabel ?? backLabel} style={chatStyles.sheetBackdrop} onPress={() => setSheet("none")}>
+            <Pressable style={chatStyles.confirmSheet}>
+              {sheet === "menu" ? (
+                <View style={chatStyles.menuList}>
+                  {rows.map((row) => (
+                    <Pressable
+                      key={row.key}
+                      accessibilityRole="button"
+                      accessibilityState={{ disabled: row.disabled }}
+                      disabled={row.disabled}
+                      onPress={row.onPress}
+                      style={[chatStyles.menuRow, row.disabled && chatStyles.disabled]}
+                    >
+                      <Ionicons name={row.icon} size={20} color={row.tone === "danger" ? colors.errorText : colors.gold} />
+                      <Text style={[chatStyles.menuRowText, row.tone === "danger" && { color: colors.errorText }]}>{row.label}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+              ) : null}
 
-      {menuOpen ? (
-        <View style={chatStyles.headerPanel}>
-          {menuActions.map((action) => (
-            <Pressable
-              key={action.id}
-              accessibilityRole="button"
-              accessibilityState={{ disabled: action.disabled }}
-              disabled={action.disabled}
-              onPress={() => runAction(action)}
-              style={[chatStyles.menuAction, action.disabled && chatStyles.disabled]}
-            >
-              <Ionicons name={action.icon} size={18} color={colors.gold} />
-              <Text style={chatStyles.menuActionText}>{action.label}</Text>
+              {sheet === "history" ? (
+                <View style={chatStyles.menuList}>
+                  <Text accessibilityRole="header" style={chatStyles.confirmTitle}>{historyTitle ?? historyLabel}</Text>
+                  {sessions.length > 0 ? (
+                    sessions.slice(0, 8).map((session) => {
+                      const active = session.id === activeSessionId;
+                      return (
+                        <Pressable
+                          key={session.id}
+                          accessibilityRole="button"
+                          accessibilityState={{ selected: active }}
+                          onPress={() => {
+                            onResumeSession?.(session.id);
+                            setSheet("none");
+                          }}
+                          style={[chatStyles.sessionRow, active && chatStyles.sessionRowActive]}
+                        >
+                          <View style={chatStyles.sessionCopy}>
+                            <Text numberOfLines={1} style={chatStyles.sessionTitle}>{session.title}</Text>
+                            {session.meta ? <Text numberOfLines={1} style={chatStyles.sessionMeta}>{session.meta}</Text> : null}
+                          </View>
+                          <Ionicons name={active ? "checkmark-circle-outline" : "chevron-forward-outline"} size={18} color={active ? colors.gold : colors.moon} />
+                        </Pressable>
+                      );
+                    })
+                  ) : (
+                    <Text style={chatStyles.sessionEmpty}>{emptyHistoryLabel}</Text>
+                  )}
+                </View>
+              ) : null}
+
+              {sheet === "info" && info ? <ChatInfoSheetBody info={info} onClose={() => setSheet("none")} /> : null}
             </Pressable>
-          ))}
-        </View>
+          </Pressable>
+        </Modal>
       ) : null}
 
       {confirmAction ? (
@@ -330,6 +369,23 @@ export function ChatRoomHeader({
           </Pressable>
         </Modal>
       ) : null}
+    </View>
+  );
+}
+
+function ChatInfoSheetBody({ info, onClose }: { info: ChatInfoContent; onClose: () => void }) {
+  const chatStyles = useThemedStyles(makeChatStyles);
+  return (
+    <View style={chatStyles.menuList}>
+      <Text accessibilityRole="header" style={chatStyles.confirmTitle}>{info.title}</Text>
+      <ScrollView style={chatStyles.infoScroll}>
+        {info.paragraphs.map((paragraph, index) => (
+          <Text key={index} style={[chatStyles.confirmBody, index > 0 && chatStyles.infoGap]}>{paragraph}</Text>
+        ))}
+      </ScrollView>
+      <Pressable accessibilityRole="button" onPress={onClose} style={chatStyles.confirmSecondary}>
+        <Text style={chatStyles.confirmSecondaryText}>{info.closeLabel}</Text>
+      </Pressable>
     </View>
   );
 }
@@ -737,6 +793,28 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     flex: 1,
     minWidth: 0
   },
+  roomHeaderButtonGhost: {
+    alignItems: "center",
+    height: layout.minimumTouchTarget,
+    justifyContent: "center",
+    width: layout.minimumTouchTarget
+  },
+  menuList: { gap: spacing.xs },
+  menuRow: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: spacing.md,
+    minHeight: 48,
+    paddingHorizontal: spacing.xs
+  },
+  menuRowText: {
+    color: colors.ivory,
+    flex: 1,
+    fontFamily: typography.bodySemiBoldFontFamily,
+    fontSize: 15
+  },
+  infoScroll: { maxHeight: 320 },
+  infoGap: { marginTop: spacing.sm },
   roomHeaderTitle: {
     color: colors.ivory,
     fontFamily: typography.bodySemiBoldFontFamily,
@@ -1001,9 +1079,10 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     backgroundColor: colors.panel,
     borderColor: colors.border
   },
+  // Owner 16/12/2026: the person's bubble is dimmed (surface-hi, ivory text, gold label, soft gold border).
   userBubble: {
-    backgroundColor: colors.bubbleUser,
-    borderColor: colors.bubbleUser
+    backgroundColor: colors.surfaceHigh,
+    borderColor: colors.accentBorder
   },
   bubbleAvatar: {
     borderRadius: radius.control,
@@ -1027,7 +1106,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     marginBottom: 4
   },
   userBubbleAuthor: {
-    color: colors.onBubbleUserAccent
+    color: colors.gold
   },
   bubbleBody: {
     color: colors.ivory,
@@ -1036,7 +1115,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     lineHeight: 22
   },
   userBubbleBody: {
-    color: colors.onBubbleUser
+    color: colors.ivory
   },
   bubbleFooter: {
     alignItems: "center",
@@ -1053,7 +1132,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     fontSize: 11
   },
   userBubbleMeta: {
-    color: colors.onBubbleUserMeta
+    color: colors.textSmall
   },
   systemMessage: {
     alignSelf: "center",

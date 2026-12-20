@@ -1055,7 +1055,9 @@ export async function requestTarotDraw(input: TarotDrawInput, options: BackendOp
  * (offline, busy, or the secret not set): the caller then shows a local preview card instead.
  */
 export async function requestGuestTarotDraw(input: { deviceId: string; spread: string; topic: string }, options: BackendOptions): Promise<TarotGuestDraw> {
-  const current = currentOptions(options);
+  // Not currentOptions(): it drops baseUrl for a signed-out scope, and this public function is exactly for signed-out guests.
+  // A closed scope (account switched or deleted) still stops the call below.
+  const current = options;
   if (!current.baseUrl || current.session?.active === false) throw new BackendUnavailableError("offline");
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);

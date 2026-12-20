@@ -102,3 +102,37 @@ test("pack 1: when the server cannot give a card the preview is local, says so h
   await act(async () => { fireEvent.press(unknown.screen.getByText("Rút một lá")); });
   await waitFor(() => expect(unknown.screen.getByText(/chỉ là lá xem thử/)).toBeTruthy());
 });
+
+test("the eye icon opens the guest privacy page from every tab and Back returns to the same tab (C4)", () => {
+  const { props, screen } = renderPreview();
+  for (const tab of ["12 cung", "Rút bài", "78 lá bài"]) {
+    fireEvent.press(screen.getByText(tab));
+    fireEvent.press(screen.getByLabelText("Ai đọc được chuyện bạn kể"));
+    expect(screen.getByTestId("guest-who-reads-screen")).toBeTruthy();
+    expect(screen.getByText("Rút bài thì máy chủ biết gì?")).toBeTruthy();
+    // No tabs and no sign-in dock on the page; its own create-account button is the only action.
+    expect(screen.queryByText("12 cung")).toBeNull();
+    expect(screen.queryByText("Đăng nhập")).toBeNull();
+    fireEvent.press(screen.getByLabelText("Quay lại"));
+    expect(screen.queryByTestId("guest-who-reads-screen")).toBeNull();
+    expect(screen.getByText("12 cung")).toBeTruthy();
+    expect(screen.getByText("Đăng nhập")).toBeTruthy();
+  }
+  expect(props.onExit).not.toHaveBeenCalled();
+});
+
+test("the privacy page create-account button uses the same action as the dock; Back from the page does not leave the preview", () => {
+  const { props, screen } = renderPreview();
+  fireEvent.press(screen.getByLabelText("Ai đọc được chuyện bạn kể"));
+  fireEvent.press(screen.getByTestId("guest-who-reads-create-account"));
+  expect(props.onCreateAccount).toHaveBeenCalledTimes(1);
+  fireEvent.press(screen.getByLabelText("Quay lại"));
+  expect(props.onExit).not.toHaveBeenCalled();
+  fireEvent.press(screen.getByLabelText("Quay lại"));
+  expect(props.onExit).toHaveBeenCalledTimes(1);
+});
+
+test("the icon is labelled in English too", () => {
+  const { screen } = renderPreview({ language: "en" });
+  expect(screen.getByLabelText("Who can read what you tell Nilaza")).toBeTruthy();
+});

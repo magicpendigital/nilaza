@@ -6,6 +6,8 @@ import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
 import { CardLibrary, type LibraryCard } from "../tarot/CardLibrary";
 import { drawRandomCards, type RandomSource } from "../tarot/randomDraw";
+import { GuestWhoReadsScreen } from "../privacy/GuestWhoReadsScreen";
+import { guestWhoReadsCopy, guestWhoReadsLanguage } from "../privacy/guestWhoReadsCopy";
 
 // Xem thử không cần tài khoản (analysis N-01, Owner decision 2026-10-31): static content only, the
 // 78-card library with meanings and the 12 sign guides. Nothing here calls AI or stores data.
@@ -14,6 +16,7 @@ import { drawRandomCards, type RandomSource } from "../tarot/randomDraw";
 // Pack 1 (Owner 2026-11-16, option A): the card is issued by the server for this device and day (onDrawGuestCard), so after
 // sign-in the account keeps the same card and only the AI analysis is left. Offline or without the server secret the card is a
 // local preview that is not kept, and the screen says so.
+// C4 (Owner 19/12/2026): the eye icon in the top bar opens «Ai đọc được chuyện bạn kể» for guests; Back closes it.
 type Tab = "cards" | "draw" | "signs";
 
 export function GuestPreview({ language, deckName, cards, renderCard, signs, renderSign, onCreateAccount, onSignIn, onExit, onDrawGuestCard, random }: {
@@ -39,9 +42,14 @@ export function GuestPreview({ language, deckName, cards, renderCard, signs, ren
   const [signId, setSignId] = useState<string | null>(null);
   const [drawn, setDrawn] = useState<{ card: LibraryCard; reversed: boolean; kept: boolean } | null>(null);
   const [drawing, setDrawing] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const scrollRef = useRef<ScrollView | null>(null);
   const detailOpen = Boolean(tab === "cards" ? cardId : signId);
   const back = () => {
+    if (privacyOpen) {
+      setPrivacyOpen(false);
+      return;
+    }
     if (detailOpen) {
       setCardId(null);
       setSignId(null);
@@ -56,7 +64,7 @@ export function GuestPreview({ language, deckName, cards, renderCard, signs, ren
     const subscription = BackHandler.addEventListener("hardwareBackPress", () => { backRef.current(); return true; });
     return () => subscription.remove();
   }, []);
-  useEffect(() => { scrollRef.current?.scrollTo?.({ y: 0, animated: false }); }, [tab, cardId, signId]);
+  useEffect(() => { scrollRef.current?.scrollTo?.({ y: 0, animated: false }); }, [tab, cardId, signId, privacyOpen]);
   const openCard = (id: string) => setCardId(id);
   const drawOne = async () => {
     if (drawing) return;
@@ -82,9 +90,18 @@ export function GuestPreview({ language, deckName, cards, renderCard, signs, ren
           <Ionicons name="arrow-back-outline" size={20} color={colors.ivory} />
         </Pressable>
         <Text style={s.topTitle}>{vi ? "Xem thử Nilaza" : "Explore Nilaza"}</Text>
-        <View style={s.iconButton} />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={guestWhoReadsCopy[guestWhoReadsLanguage(language)]["c4.title"]}
+          accessibilityState={{ selected: privacyOpen }}
+          onPress={() => setPrivacyOpen(true)}
+          style={s.iconButton}
+          testID="guest-privacy-button"
+        >
+          <Ionicons name="eye-outline" size={20} color={colors.gold} />
+        </Pressable>
       </View>
-      {!detailOpen ? (
+      {!detailOpen && !privacyOpen ? (
         <View accessibilityRole="tablist" style={s.tabs}>
           {([["cards", vi ? "78 lá bài" : "78 cards"], ["draw", vi ? "Rút bài" : "Draw"], ["signs", vi ? "12 cung" : "12 signs"]] as const).map(([id, label]) => (
             <Pressable key={id} accessibilityRole="tab" accessibilityState={{ selected: tab === id }} onPress={() => setTab(id)} style={[s.tab, tab === id && s.tabActive]}>
@@ -94,7 +111,9 @@ export function GuestPreview({ language, deckName, cards, renderCard, signs, ren
         </View>
       ) : null}
       <ScrollView ref={scrollRef} contentContainerStyle={s.content}>
-        {tab === "draw" ? (
+        {privacyOpen ? (
+          <GuestWhoReadsScreen language={language} onCreateAccount={onCreateAccount} />
+        ) : tab === "draw" ? (
           <View style={s.drawBox}>
             <Text accessibilityRole="header" style={s.detailTitle}>{vi ? "Rút một lá cho bạn" : "Draw a card for you"}</Text>
             <Text style={s.drawLead}>{vi
@@ -153,6 +172,7 @@ export function GuestPreview({ language, deckName, cards, renderCard, signs, ren
             </View>
           )}
       </ScrollView>
+      {privacyOpen ? null : (
       <View style={s.dock}>
         <Text style={s.dockText}>
           {vi ? "Tạo tài khoản để rút bài, trò chuyện với người dẫn đường và lưu Nhật ký." : "Create an account to draw cards, talk with guides and keep a Journal."}
@@ -166,6 +186,7 @@ export function GuestPreview({ language, deckName, cards, renderCard, signs, ren
           </Pressable>
         </View>
       </View>
+      )}
     </View>
   );
 }
