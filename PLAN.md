@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 21/12/2026** — 10 hàm + SQL khóa ghi (lô 2.3, 2.1) đã lên Singapore: [gói, §9c](docs/release/deploy-package-2026-12-19/OWNER_DEPLOY_PACKAGE.vi.md); còn `account-delete`. Chat v5 Lô 1.2 (CV1–CV5, chờ duyệt gộp). P0c.1: chốt chính sách lời hứa nhẹ ([hồ sơ](docs/proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md)). Việc chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 21/12/2026** — 10 hàm + SQL khóa ghi + `account-delete` (lô 2.3, 2.1, 1.1) đã lên Singapore: [gói, §9c-d](docs/release/deploy-package-2026-12-19/OWNER_DEPLOY_PACKAGE.vi.md); còn nút xóa (AAB). Chat v5 Lô 1.2 đã gộp. P0c.1: chốt chính sách lời hứa nhẹ ([hồ sơ](docs/proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
