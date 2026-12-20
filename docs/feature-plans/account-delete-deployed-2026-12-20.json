@@ -54,7 +54,7 @@
     {
       "path": "PLAN.md",
       "reason": "Đối chiếu trạng thái; PR này ghi account-delete đã deploy vào dòng «Cập nhật lần cuối».",
-      "sha256": "35fbadfc1e10c407c17b0014a1f184984765cdded33e1f33fa0b8eeede61f11a"
+      "sha256": "220e52718d0decf277fc2b9bb57809a03a20e0bb17b86fb00bc86a0a7526612c"
     }
   ],
   "skillReview": [

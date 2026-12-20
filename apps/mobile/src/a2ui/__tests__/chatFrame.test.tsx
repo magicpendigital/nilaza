@@ -22,6 +22,37 @@ describe("shared chat frame", () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
+  it("shows the AI chip, the reason and one price line on a door, and reads the guide as an AI", () => {
+    const screen = render(
+      <ChatDoorCard
+        a11yTitle="Hỏi Ines, người dẫn AI"
+        aiBadge="AI"
+        onPress={jest.fn()}
+        price="Mỗi tin bạn gửi · dùng lượt trò chuyện hằng ngày"
+        reason="Đây là một gợi ý để bạn thử."
+        text="Mô tả"
+        title="Hỏi Ines"
+      />
+    );
+    // The chip is hidden from the screen reader on purpose: the spoken title already says «người dẫn AI».
+    expect(screen.getByText("AI", { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByText("Đây là một gợi ý để bạn thử.")).toBeTruthy();
+    expect(screen.getByText("Mỗi tin bạn gửi · dùng lượt trò chuyện hằng ngày")).toBeTruthy();
+    expect(screen.getByLabelText(/^Hỏi Ines, người dẫn AI\. Đây là một gợi ý/)).toBeTruthy();
+  });
+
+  it("renders a door without the optional lines exactly as before", () => {
+    const screen = render(<ChatDoorCard onPress={jest.fn()} text="Mô tả" title="Rút bài" />);
+    expect(screen.queryByText("AI", { includeHiddenElements: true })).toBeNull();
+    expect(screen.getByLabelText("Rút bài. Mô tả")).toBeTruthy();
+  });
+
+  it("shows no Share button when the room gives no onShare (Oracle, CV1)", () => {
+    const screen = render(<ChatActionRow onSave={jest.fn()} saveLabel="Lưu" />);
+    expect(screen.getByText("Lưu")).toBeTruthy();
+    expect(screen.queryByText("Chia sẻ")).toBeNull();
+  });
+
   it("falls back to the initial letter without a portrait", () => {
     const screen = render(<ChatPortrait name="Ines" />);
     expect(screen.getByText("I")).toBeTruthy();
@@ -54,5 +85,21 @@ describe("shared chat frame", () => {
     expect(infoIndex).toBeGreaterThanOrEqual(0);
     fireEvent.press(screen.getByText("Báo cáo nội dung"));
     expect(onReport).toHaveBeenCalled();
+  });
+
+  it("closes the info sheet and runs the link when the person presses it (CV5)", () => {
+    const onLink = jest.fn();
+    const screen = render(
+      <ChatRoomHeader
+        info={{ title: "Giới thiệu AI & giới hạn", paragraphs: ["Đoạn một."], closeLabel: "Đóng", link: { label: "Ai đọc được chuyện bạn kể", onPress: onLink } }}
+        onBack={jest.fn()}
+        title="Phòng"
+      />
+    );
+    fireEvent.press(screen.getByLabelText("Giới thiệu AI & giới hạn"));
+    expect(screen.getByText("Đoạn một.")).toBeTruthy();
+    fireEvent.press(screen.getByLabelText("Ai đọc được chuyện bạn kể"));
+    expect(onLink).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText("Đoạn một.")).toBeNull();
   });
 });

@@ -43,7 +43,8 @@ export function ChatActionRow({
   onSave?: () => void;
   onShare?: () => void;
   saveLabel: string;
-  shareLabel: string;
+  /** Only read when onShare is set (the Oracle room has no Share button, CV1). */
+  shareLabel?: string;
   saved?: boolean;
 }) {
   const { colors } = useTheme();
@@ -71,17 +72,26 @@ export function ChatActionRow({
 /**
  * One Oracle door: what opens, what travels with it, what it costs. All doors share the same neutral
  * background (Owner 15/12/2026: no gold fill or border, not even for «Hỏi Ines»).
+ * Lô 1.2: the guide door may carry an «AI» chip and one reason line (CV2); every door may carry one price line (CV3).
  */
 export function ChatDoorCard({
+  a11yTitle,
+  aiBadge,
   dimmed,
   goLabel,
   icon,
   onPress,
   portrait,
   portraitName,
+  price,
+  reason,
   text,
   title
 }: {
+  /** Replaces the title in the screen reader label, e.g. «Hỏi Ines, người dẫn AI». */
+  a11yTitle?: string;
+  /** Small chip next to the title that says the guide is an AI. */
+  aiBadge?: string;
   /** Doors of an older turn fade but stay pressable. */
   dimmed?: boolean;
   /** Replaces the chevron, e.g. «Mở lại» after the door was used. */
@@ -90,14 +100,19 @@ export function ChatDoorCard({
   onPress: () => void;
   portrait?: ImageSourcePropType;
   portraitName?: string;
+  /** One line in the mold «{kích hoạt} · {mức dùng}». */
+  price?: string;
+  /** Why this guide is suggested; one line, never pressure. */
+  reason?: string;
   text: string;
   title: string;
 }) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
+  const spoken = [a11yTitle ?? title, reason, text, price, goLabel].filter(Boolean).join(". ");
   return (
     <Pressable
-      accessibilityLabel={`${title}. ${text}${goLabel ? `. ${goLabel}` : ""}`}
+      accessibilityLabel={spoken}
       accessibilityRole="button"
       onPress={onPress}
       style={[s.door, dimmed && s.doorDimmed]}
@@ -110,8 +125,13 @@ export function ChatDoorCard({
         )}
       </View>
       <View style={s.doorCopy}>
-        <Text style={s.doorTitle}>{title}</Text>
+        <View style={s.doorTitleRow}>
+          <Text style={s.doorTitle}>{title}</Text>
+          {aiBadge ? <Text accessibilityElementsHidden importantForAccessibility="no" style={s.doorBadge}>{aiBadge}</Text> : null}
+        </View>
+        {reason ? <Text style={s.doorText}>{reason}</Text> : null}
         <Text style={s.doorText}>{text}</Text>
+        {price ? <Text style={s.doorPrice}>{price}</Text> : null}
       </View>
       {goLabel ? <Text style={s.doorGo}>{goLabel}</Text> : <Ionicons name="chevron-forward-outline" size={18} color={colors.moon} />}
     </Pressable>
@@ -215,6 +235,19 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     width: 36
   },
   doorCopy: { flex: 1, gap: 2, minWidth: 0 },
+  doorTitleRow: { alignItems: "center", flexDirection: "row", flexWrap: "wrap", gap: spacing.xs },
+  doorBadge: {
+    borderColor: colors.accentBorder,
+    borderRadius: 6,
+    borderWidth: 1,
+    color: colors.gold,
+    fontFamily: typography.bodySemiBoldFontFamily,
+    fontSize: 11,
+    lineHeight: 15,
+    overflow: "hidden",
+    paddingHorizontal: 6
+  },
+  doorPrice: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17 },
   doorTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 19 },
   doorText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 18 },
   doorGo: { color: colors.tealOnDark, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12.5 },

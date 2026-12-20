@@ -15,9 +15,9 @@
 | Q5 | Trần chi phí AI toàn hệ thống: mức mỗi ngày và hành vi khi chạm trần | Owner chọn số; đề xuất «tạm dừng AI, báo thân thiện, giữ nội dung tĩnh» | Có: SQL + deploy (lô 2.2) |
 | Q6 | Đồng hồ closed test (≥12 người × 14 ngày) đã chạy chưa? Biên nhận 27/11 ghi 11 người thử | Owner xem Play Console và báo lại; quyết định thứ tự mọi việc sau | Có: cài đặt Play |
 
-### Phòng chat v5 · Lô 1 — 5 điểm mở từ bảng khách giả định (19/12/2026)
+### Phòng chat v5 · Lô 1 — 5 điểm mở từ bảng khách giả định (19/12/2026) — ĐÃ QUYẾT
 
-Lô 1 đã gộp `main` (PR #234) theo bản vẽ đã duyệt; các điểm dưới đây đòi khác bản vẽ nên chờ Owner. Chi tiết: [bảng khách](customer-reviews/chat-v5-lo1-2026-12-18.md). Lô 2 (máy chủ Oracle) chưa làm.
+Owner chốt 19/12 theo đề xuất và duyệt bản vẽ Bản 4 + chữ 20/12; mã nằm ở Lô 1.2 (chờ duyệt gộp, chưa thử điện thoại thật): [hồ sơ](feature-plans/chat-v5-lo12-cv1-5-2026-12-20.json), [bảng khách](customer-reviews/chat-v5-lo12-cv1-5-2026-12-19.md). Lô 2 (máy chủ Oracle) chưa làm. Bảng dưới giữ làm lịch sử.
 
 | # | Câu hỏi cho Owner | Đề xuất của điều phối viên | Cần duyệt riêng sau đó |
 |---|---|---|---|

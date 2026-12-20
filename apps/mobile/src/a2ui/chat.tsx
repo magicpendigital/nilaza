@@ -1,5 +1,5 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Fragment, ReactNode, RefObject, useEffect, useRef, useState } from "react";
+import { Fragment, ReactNode, Ref, RefObject, useEffect, useRef, useState } from "react";
 import {
   Image,
   Animated,
@@ -169,6 +169,8 @@ export type ChatInfoContent = {
   title: string;
   paragraphs: string[];
   closeLabel: string;
+  /** Optional row under the paragraphs that opens another page (Oracle: «Ai đọc được chuyện bạn kể»). The sheet closes first. */
+  link?: { label: string; onPress: () => void };
 };
 
 /** Chat room header, v5: one row (back, portrait, name, ⓘ, ⋮). History and room actions live in the ⋮ sheet. */
@@ -374,6 +376,7 @@ export function ChatRoomHeader({
 }
 
 function ChatInfoSheetBody({ info, onClose }: { info: ChatInfoContent; onClose: () => void }) {
+  const { colors } = useTheme();
   const chatStyles = useThemedStyles(makeChatStyles);
   return (
     <View style={chatStyles.menuList}>
@@ -383,6 +386,17 @@ function ChatInfoSheetBody({ info, onClose }: { info: ChatInfoContent; onClose: 
           <Text key={index} style={[chatStyles.confirmBody, index > 0 && chatStyles.infoGap]}>{paragraph}</Text>
         ))}
       </ScrollView>
+      {info.link ? (
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={info.link.label}
+          onPress={() => { onClose(); info.link?.onPress(); }}
+          style={chatStyles.infoLink}
+        >
+          <Text style={chatStyles.infoLinkText}>{info.link.label}</Text>
+          <Ionicons name="chevron-forward-outline" size={16} color={colors.tealOnDark} />
+        </Pressable>
+      ) : null}
       <Pressable accessibilityRole="button" onPress={onClose} style={chatStyles.confirmSecondary}>
         <Text style={chatStyles.confirmSecondaryText}>{info.closeLabel}</Text>
       </Pressable>
@@ -529,6 +543,7 @@ export function ChatComposer({
   accessibilityLabel,
   sendLabel = "Gửi",
   disabled,
+  inputRef,
   onChangeText,
   onSend,
   placeholder,
@@ -536,6 +551,8 @@ export function ChatComposer({
   value
 }: {
   accessibilityLabel?: string;
+  /** Lets a room put the cursor in the box after it fills a starter question (Oracle). */
+  inputRef?: Ref<TextInput>;
   /** Screen reader label of the send button, in the app language. */
   sendLabel?: string;
   disabled?: boolean;
@@ -557,6 +574,7 @@ export function ChatComposer({
         onChangeText={onChangeText}
         placeholder={placeholder}
         placeholderTextColor={colors.moon}
+        ref={inputRef}
         style={chatStyles.composerInput}
         value={value}
       />
@@ -815,6 +833,18 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
   },
   infoScroll: { maxHeight: 320 },
   infoGap: { marginTop: spacing.sm },
+  infoLink: {
+    alignItems: "center",
+    borderColor: colors.accentBorder,
+    borderRadius: radius.control,
+    borderWidth: 1,
+    flexDirection: "row",
+    gap: spacing.xs,
+    justifyContent: "space-between",
+    minHeight: layout.minimumTouchTarget,
+    paddingHorizontal: spacing.md
+  },
+  infoLinkText: { color: colors.tealOnDark, flexShrink: 1, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 20 },
   roomHeaderTitle: {
     color: colors.ivory,
     fontFamily: typography.bodySemiBoldFontFamily,
