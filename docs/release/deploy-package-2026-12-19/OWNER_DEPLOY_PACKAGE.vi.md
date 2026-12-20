@@ -223,6 +223,12 @@ Ghi chú:
 - Mục 1–6 đạt theo lời Owner (chat, Oracle, Lời chào ngày/Nhịp hoàng đạo, Tarot, Hội đồng, câu khủng hoảng).
 - Mục 7: «Tổng quan» và «Phản hồi người dùng» mở được (ảnh chụp của Owner, môi trường STAGING · Singapore). «Phản hồi người dùng» tải xong (0 phản hồi). «Tổng quan» mở được nhưng các khối số liệu hiện «Chưa tải» kèm lời nhắc «Bấm Tải lại»; chưa xác nhận số liệu hiện sau khi bấm «Tải lại».
 
+**Bước 3 — SQL khóa ghi hai bảng (Owner duyệt «Duyệt chạy SQL bước 3 bằng execute_sql», 20/12/2026):**
+- Chạy đúng tệp `20261218120000_lock_safety_usage_events_writes.sql` (sha256 `8fc5c598…6f74`) trên Singapore bằng `execute_sql`. Lần đầu hết hạn vì hộp xác nhận không ai bấm (trạng thái lúc đó chưa rõ); lần hai Owner bấm xác nhận và lệnh trả về không lỗi (tệp có giao dịch và tự kiểm).
+- Bốn câu kiểm chỉ-đọc sau khi áp: `authenticated` chỉ còn SELECT trên cả hai bảng; `anon` không còn quyền nào; `has_table_privilege` = false, false, true; còn đúng ba policy («admins review safety events» UPDATE, «users read own safety reports» SELECT, «users read own usage events» SELECT); `safety_events` có 0 dòng tương lai. `service_role` còn thêm vài quyền mặc định của Supabase (REFERENCES, TRIGGER, TRUNCATE…), không do tệp này cấp.
+- Sổ migration của Supabase **không** có bản ghi cho tệp này (chạy bằng `execute_sql`); đối chiếu sổ làm trong lô 0.3.
+- Thử app sau SQL (mục 1, 5, 6) và chờ ≥24 giờ trước `premiumOnSale`: **chưa làm**.
+
 **Chưa kiểm chứng:** mã trên máy chủ khớp từng dòng với `c97785b` (máy chủ chỉ cho phiên bản và mã băm gói); hành vi sau khi chạy SQL bước 3; nhật ký lỗi của 10 hàm.
 
 ## 10. Câu duyệt mẫu (sao chép nếu đồng ý)
