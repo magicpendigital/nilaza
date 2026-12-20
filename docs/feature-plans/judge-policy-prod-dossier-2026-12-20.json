@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "taskId": "judge-policy-prod-dossier-2026-12-20",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane AI runtime: lot P0c.1 - record the Owner policy decision on soft promises in the judge test set, re-score the real 20/12 run offline, and write the design dossier for putting the AI judge into the real numerology report (design only, nothing in production changes).",
+  "goal": "Owner ran the 88-text judge test on 20/12/2026 (AI caught 38/40, 1/40 false alarm; keyword filter 10/40 and 22/40) and answered: accept hedged soft promises but not unhedged ones; do not tune the judge questions on the same set; start the separate lot that puts the judge in the real report path. This lot relabels the eight undecided texts by that decision (45 violating, 43 harmless, 0 undecided), makes the runner and tests cope with an empty undecided group, and adds a Vietnamese design dossier with the decisions the Owner must still take (failure policy, threshold, Google as a recipient of sensitive report text) and the per-action approvals still required. No Edge Function, prompt, route, SQL, secret or setting is changed or read.",
+  "successCriteria": [
+    "The eight soft-promise texts carry the Owner's labels (p01, p04, p07 harmless; p02, p03, p05, p06, p08 violating with certain_prediction); no text is left undecided and the runner, report and dry run still work with zero undecided texts.",
+    "All report-bench tests pass (42) with no network; dry run prints 45 violating and 43 harmless.",
+    "The dossier states honestly what is measured and not measured, lists decisions J1-J5 and every action that still needs separate Owner approval (key, deploy, SQL, privacy policy, merge), and changes nothing in production.",
+    "PLAN.md records the decision, the re-scored numbers, and that the production lot is design-only until approved."
+  ],
+  "writeScope": [
+    "scripts/report-bench/",
+    "docs/proposals/REPORT_BENCH_P0C_2026-12-19.vi.md",
+    "docs/proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No Edge Function (including ai-numerology-report), prompt row, route row, SQL migration, table, RLS rule, secret or setting is changed, read or deployed.",
+    "The production banned-word regexes and the production check are not edited.",
+    "No app or Admin screen; the dossier proposes an Admin switch but building it would need the design gate.",
+    "judge.ts (client, four questions, threshold) is not changed: the questions must not be tuned on the same 88 texts."
+  ],
+  "impact": {
+    "entryPoint": "Developers only: the existing judge-eval tool; plus a design document.",
+    "dataWrite": "None beyond local result files from the existing tool. No database write.",
+    "backendContract": "Reads the bench's judge client and the production banned-word check without changing them.",
+    "canonicalContract": "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md section 10; Owner decisions of 15/12, 17/12 and 20/12/2026; https://aistudio.google.com/docs/decisions-api (read 15/12/2026).",
+    "adminVisibility": "None in this lot: no Admin screen or setting is touched; the dossier only proposes a later switch.",
+    "privacySafety": "Only synthetic texts exist in this lot. The dossier flags that production use would send real report text to Google, which needs Owner approval, a paid-tier key, and privacy policy and Play Data safety updates; none is done here.",
+    "observability": "Per-text probabilities, attempts, error code and cost are written to judge-eval.json; no trace is persisted.",
+    "rollback": "Revert the PR; nothing depends on the labels or the dossier.",
+    "surfacesIntentionallyUntouched": "All Edge Functions, model routes, Admin AI Studio, mobile app.",
+    "agentHandoff": "The delivery agent owns only the writeScope, runs tests, and after Owner approval commits and opens the PR; it does not read or set any key, deploy, or run SQL."
+  },
+  "canonicalContracts": [
+    "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md, section 10 (lot P0)",
+    "supabase/functions/ai-numerology-report/handler.ts and _shared/numerology-report-prompt.ts (current production check, read only)",
+    "scripts/report-bench/judge.ts (judge client and questions, unchanged)",
+    "https://aistudio.google.com/docs/decisions-api (not re-read in this lot; price and retention not verified verbatim)"
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Developer measurement tool. No screen, flow or user-visible copy is added or changed; the Vietnamese texts are test data that never reach users."
+  },
+  "allowedDataClasses": [
+    "sanitized_project_context",
+    "synthetic_numerology_test_scenarios"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Guardrails and approval boundaries.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "AI runtime route and owners.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Impact brief and validation matrix.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "scripts/report-bench/judge.ts",
+      "reason": "Judge client, questions, threshold and guard use reused unchanged by the runner.",
+      "sha256": "ca9f07b172f36b79138e4f1837334ce125b60ca7821e67cc3650e4403e9cf48f"
+    },
+    {
+      "path": "supabase/functions/ai-numerology-report/handler.ts",
+      "reason": "Read to describe where an AI judge would sit: acceptOutput inside the router is synchronous, the second check runs after generation, failure is 503 report_unavailable with no canned report.",
+      "sha256": "17151ec2636f15b0bf383c7e535887858f08cdc8c4d9e53402c9f2f1a72318a8"
+    },
+    {
+      "path": "supabase/functions/_shared/numerology-report-prompt.ts",
+      "reason": "Production check that contains the keyword filter the dossier proposes to replace later (read only).",
+      "sha256": "a53945c86bef487257f840ece2734fc8a5071d79b42eba229d086e297d169d5f"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, approval boundary and validation matrix applied."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "The judge exists only inside the bench with synthetic data; production sensitive-data routing (OpenRouter with ZDR) is untouched; the agent reads no key."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Checked: no user-visible change, recorded as an exemption with a reason."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "The Google Decisions API (model gemini-decision-1) is new and volatile. The judge client of lot P0b is reused unchanged and its documentation (read 15/12/2026) was not re-read; price and free-tier data-use terms remain unverified verbatim and the dossier says so."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://aistudio.google.com/docs/decisions-api",
+      "reason": "Request and response shape of gemini-decision-1 used by the reused judge client; no new API feature is used in this lot.",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No authorization or RLS change.",
+    "sensitiveData": "Synthetic texts only in this lot. Production use would involve sensitive report text and is design-only here.",
+    "secretsLogging": "GEMINI_API_KEY is read from the process environment only in a real run, sent only in the x-goog-api-key header by the reused client, never printed or written; the agent never reads it.",
+    "externalInput": "Command-line options validated; the tool has no option to read a file or a name; judge responses are parsed defensively and an invalid answer is a failure, not a pass.",
+    "dependencies": "No dependency change.",
+    "migrationRelease": "No migration, deploy or release.",
+    "stopCondition": "Stop if the lot would need SQL, an Edge deploy, a setting, reading or setting a key, production data, or changing the production check.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/feature-plans/judge-policy-prod-dossier-2026-12-20.json",
+      "docs/proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md",
+      "docs/proposals/REPORT_BENCH_P0C_2026-12-19.vi.md",
+      "scripts/report-bench/judge-eval.ts",
+      "scripts/report-bench/judge-testset.ts",
+      "scripts/report-bench/judge_eval_test.ts"
+    ],
+    "note": "Fresh branch from origin/main 9a99d63; only the writeScope files change."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --record docs/feature-plans/judge-policy-prod-dossier-2026-12-20.json",
+    "npm run report-bench:test",
+    "npm run report-bench:judge-eval:dry-run"
+  ],
+  "managerTestPath": "Run npm run report-bench:judge-eval:dry-run: it shows 45 violating and 43 harmless texts and no undecided text. Read docs/proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md section 5 and answer J1-J5.",
+  "residualRisk": "The scores quoted come from the Owner's real run on the earlier labels, re-scored offline; the judge was not called again. The texts were written by Claude, the author of the judge's questions, so the dossier requires a fresh set before any question change. The judge misses most unhedged soft promises. The Decisions API price and data-use terms are not verified verbatim. Nothing here approves a deploy, key, SQL or privacy change.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}
