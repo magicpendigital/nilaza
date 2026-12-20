@@ -121,3 +121,21 @@ Keep the existing item "technical logs of AI calls" as it is. Add to "Data kept"
 ## Note on the update date
 
 When publishing, change `updatedAt` of `privacy.md` in both languages in the same edit, and update the Data safety form on Google Play (an Owner task).
+
+---
+
+## 8. Section "Combined Numerology Map report": add Google as processor of the quality check (drafted 21 Dec 2026)
+
+**Condition to publish (mandatory):** publish only when Google's AI check actually runs in the report path (lots J2/J3 of the [AI judge dossier](../proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md)), each step approved by the Owner and verified; shadow mode already sends text, so it must also be published before or together. The policy must not describe something the app does not yet do. The Owner agreed **in principle** (21 Dec 2026) to sending report text to Google; no feature is switched on.
+
+**Current text:** this section says the report is written by Anthropic's Claude model, or else a DeepSeek model via OpenRouter, and that your account ID is not sent to the model provider.
+
+**Proposed:** add a bullet right after "Processing":
+
+> - **Quality check by Google AI:** before showing you the report, Nilaza's server sends **the text of the report just written** (per chapter or whole) to Google's Decisions API (Google LLC) so an independent AI model can check whether any sentence promises something with certainty, touches sensitive topics (money, health, pregnancy, marriage, lifespan), blames fate, or is frightening. Google processes the data on Nilaza's behalf under Nilaza's paid account. The text sent is AI-written from the numbers you chose to send; it **does not** include your name, birth date, email or account ID. Nilaza does not store this text on its server after the check; the server only records technical results (flagged or not, category, time, cost). [awaiting the lawyer: whether Google may use this text to improve its products under the paid-tier terms, and where Nilaza keeps proof of those terms; write "not used for training" only after reading the current terms verbatim. This is NOT yet verified.]
+
+Internal notes (not for publication):
+- The text sent is the generated report, **not** the original inputs; because it derives from the user's numbers, Nilaza treats it as personal data even though it cannot link it to an account on Google's side.
+- If the check later extends to other features (chat, Tarot, journal) the text will be far more sensitive: the relevant section must be changed and approved separately, not automatically.
+- Shadow vs real mode is the Owner's decision at lot J1; the wording above is right for both.
+- The English wording has not been checked word by word against the lawyer questions; re-check on publication.

@@ -121,3 +121,21 @@ Giữ nguyên mục "nhật ký kỹ thuật của các lần gọi AI" như hi�
 ## Ghi chú về ngày cập nhật
 
 Khi công bố, đổi `updatedAt` của `privacy.md` ở cả hai ngôn ngữ trong cùng một lần sửa, và cập nhật khai báo An toàn dữ liệu trên Google Play (việc của Owner).
+
+---
+
+## 8. Mục "Báo cáo tổng hợp Bản đồ số": thêm Google làm bên xử lý bộ lọc chất lượng (soạn 21/12/2026)
+
+**Điều kiện công bố (bắt buộc):** chỉ công bố khi bộ lọc AI của Google thật sự chạy trong đường tạo báo cáo (lô J2/J3 của [hồ sơ bộ lọc AI](../proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md)), đã được Owner duyệt từng bước và kiểm chứng; chạy ngầm cũng đã gửi chữ đi nên cũng phải công bố trước hoặc cùng lúc. Chính sách không được nói trước điều ứng dụng chưa làm. Owner đã đồng ý **về nguyên tắc** việc gửi nội dung báo cáo cho Google (21/12/2026); chưa có tính năng nào được bật.
+
+**Hiện tại:** mục này nói báo cáo do mô hình Claude của Anthropic viết, nếu không được thì mô hình DeepSeek qua OpenRouter, và Mã tài khoản không được gửi cho nhà cung cấp mô hình.
+
+**Đề xuất:** thêm một gạch đầu dòng ngay sau gạch "Xử lý":
+
+> - **Kiểm tra chất lượng bằng AI của Google:** trước khi hiện báo cáo cho bạn, máy chủ Nilaza gửi **chữ của báo cáo vừa được viết** (từng phần hoặc cả báo cáo) cho dịch vụ Decisions API của Google (Google LLC) để một mô hình AI độc lập kiểm tra xem có câu nào hứa chắc chắn điều chưa xảy ra, đụng chủ đề nhạy cảm (tiền, sức khỏe, thai sản, hôn nhân, tuổi thọ), đổ lỗi cho số phận hay làm bạn lo sợ hay không. Google xử lý dữ liệu thay cho Nilaza qua tài khoản trả phí của Nilaza. Chữ gửi đi là chữ do AI viết từ các con số bạn đã chọn gửi; **không** kèm họ tên, ngày sinh, email hay mã tài khoản của bạn. Nilaza không lưu chữ này trên máy chủ sau khi kiểm tra; máy chủ chỉ ghi kết quả kỹ thuật (có gắn cờ hay không, nhóm lỗi, thời gian, chi phí). [chờ luật sư: Google có được dùng chữ này để cải thiện sản phẩm của họ hay không theo điều khoản của gói trả phí, và Nilaza giữ ở đâu bằng chứng điều khoản đó; chỉ viết «không dùng để huấn luyện» khi đã đọc nguyên văn điều khoản hiện hành. Giá trị này CHƯA được kiểm chứng.]
+
+Ghi chú nội bộ (không công bố):
+- Chữ gửi đi là báo cáo đã sinh ra, **không** gồm dữ liệu đầu vào gốc; vì bắt nguồn từ các con số của người dùng nên Nilaza coi nó là dữ liệu cá nhân, dù Nilaza không nối được nó với tài khoản ở phía Google.
+- Nếu bộ lọc sau này mở sang tính năng khác (trò chuyện, Tarot, nhật ký) thì chữ gửi đi sẽ nhạy cảm hơn nhiều: phải sửa mục tương ứng và xin duyệt riêng, không áp dụng tự động.
+- Chọn chạy ngầm (J-shadow) hay chạy thật: Owner quyết ở lô J1; câu chữ trên đúng cho cả hai.
+- Bản tiếng Anh ở tệp `.en.md` chưa được đối chiếu từng chữ; kiểm lại khi công bố.

@@ -111,6 +111,13 @@ Ba câu hỏi thêm cho (c):
 - **(c2)** Sau khi người dùng chọn "Không", hỏi lại đúng một lần ở thời điểm họ vừa dùng xong một tính năng hữu ích có chấp nhận được không? Nếu không, nhóm bỏ việc hỏi lại.
 - **(c3)** Chặn không cho đi tiếp cho tới khi chọn một trong hai nút có chấp nhận được không (chọn "Không" vẫn tạo được tài khoản)?
 
+### Câu hỏi (d): thêm Google làm bên xử lý bộ lọc chất lượng báo cáo (soạn 21/12/2026)
+
+Nilaza dự định gửi **chữ của báo cáo Bản đồ số đã được AI viết** (không họ tên, ngày sinh, email, mã tài khoản) cho Google (Decisions API, gói trả phí) để một AI độc lập kiểm tra câu hứa chắc chắn và chủ đề nhạy cảm; Nilaza không lưu chữ này sau khi kiểm tra. Xem [mục 8 của bản nháp chính sách](PRIVACY_DRAFT_2026-12.vi.md) và [bản nháp khai báo Play](PLAY_DATA_SAFETY_GOOGLE_JUDGE_2026-12-21.vi.md).
+1. Chữ báo cáo sinh từ các con số của người dùng nhưng không kèm danh tính: có phải dữ liệu cá nhân theo luật Việt Nam, và Google có cần được nêu tên trong chính sách như bên xử lý không?
+2. Có cần thêm sự đồng ý riêng hoặc thông báo trong ứng dụng cho việc chuyển chữ này ra nước ngoài không (Owner đã quyết 17/12 là chưa cần thông báo trong ứng dụng cho Gemini; xin ý kiến lại cho riêng việc chuyển dữ liệu ra nước ngoài)?
+3. Với khai báo «Chia sẻ» trên Play: bên xử lý thay mặt có được coi là ngoại lệ không?
+
 ## 3. Điều nhóm đã đọc và chưa đọc
 
 | Nội dung | Đã đọc | Chưa đọc hoặc chưa chắc |
