@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "taskId": "chat-v5-lo1-shared-frame-2026-12-18",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane mobile: Lô 1 «Phòng chat v5» — một khung phòng chat dùng chung, rồi chuyển lần lượt Chat người dẫn, Hội đồng, Oracle sang khung đó. Chỉ mã app; Oracle phía máy chủ (Lô 2) không làm.",
+  "goal": "Dựng khung phòng chat v5 dùng chung trong apps/mobile/src/a2ui (tiêu đề một hàng có ⓘ và ⋮, tờ «Giới thiệu AI & giới hạn», menu ⋮, tờ chia sẻ có công tắc «Ẩn tên và câu hỏi của bạn» mặc định bật, nút Lưu/Chia sẻ có chữ, thẻ cửa Oracle, thông báo «Đã lưu vào Nhật ký · Xem», bong bóng người dùng hạ sáng, chân dung thật cho thẻ nhỏ) đúng bản vẽ Owner duyệt 15/12/2026 và bốn quyết định 15–16/12; chuyển Chat người dẫn, Hội đồng, Oracle sang khung. Oracle: màn mở đầu có giới thiệu, bốn dòng «Mình giúp được», ba câu «Thử hỏi»; tối đa ba thẻ cửa trung tính dưới mỗi câu trả lời; bỏ hẳn «Ở lại đây» bằng cách lọc reflect_here ở phía app (máy chủ không đổi); ẩn thanh tab khi ở phòng Oracle. Không SQL, Edge Function, deploy, bí mật hay cài đặt.",
+  "successCriteria": [
+    "Cả ba phòng dùng cùng khung: tiêu đề một hàng (quay lại, chân dung/tên, ⓘ, ⋮); ⓘ mở tờ «Giới thiệu AI & giới hạn» (nhân vật AI, giới hạn lượt, gọi 115); ⋮ có Lịch sử trò chuyện, phòng mới, Lưu vào Nhật ký, Giới thiệu AI & giới hạn, Báo cáo nội dung (đỏ); không còn dải ghi chú AI dính trên đầu khi đang gõ.",
+    "Lưu và Chia sẻ là nút có chữ; Chia sẻ trong Lô 1 mở tờ chia sẻ của hệ thống với đúng đoạn của AI cộng dòng chân (không có tên hay câu hỏi của người dùng); thẻ ảnh có công tắc «Ẩn tên và câu hỏi của bạn» cần mặt chia sẻ mới ở máy chủ nên để lô sau; Lưu hiện «Đã lưu vào Nhật ký · Xem» và đứng yên tại chỗ.",
+    "Hội đồng: tiêu đề là chủ đề cộng «AI mô phỏng · 1 lượt mỗi ngày» (đổi thành «hết lượt hôm nay» khi máy chủ báo hết; số «còn N» cần máy chủ trả số lượt, chưa có) (không tên người dẫn); thẻ người dẫn ngắn có «Đọc thêm» và chân dung 22px; «Tổng hợp của Hội đồng» luôn hiện với Lưu/Chia sẻ/«Mở tất cả»; hết lượt có giải thích và lối sang chat một người dẫn, không đếm ngược.",
+    "Oracle: ba câu «Thử hỏi» bấm là gửi; mỗi câu trả lời có tối đa ba thẻ cửa nền trung tính (không viền vàng, không tô sáng «Hỏi Ines»), mỗi thẻ nói mở gì, mang gì, tốn gì; sau khi bấm thẻ hiện «Mở lại»; thẻ ở lượt cũ mờ đi nhưng vẫn bấm được; khi có dấu hiệu khủng hoảng không có thẻ, chỉ 115; không số Nil, đếm ngược, giảm giá. reflect_here không bao giờ hiện và không bao giờ chạy (có kiểm thử).",
+    "Bong bóng người dùng nền #2C2927, chữ #F7F1E6, nhãn «Bạn» vàng, viền vàng nhạt; thanh tab ẩn trong cả ba phòng; gợi ý và thẻ cửa ẩn khi đang gõ. Chân dung nhỏ lấy từ ảnh bìa v2 hiện có qua visualAssets.ts, không ảnh mới.",
+    "Chữ mới đã qua nilaza-content-review (vi có dấu đủ, en kèm); bảng khách hàng giả định chạy trên Oracle bản 3 và trên bản dựng, ghi rõ là giả định.",
+    "tsc, jest mobile, validate:data, design:contract-check, validate:governance, feature:preflight (cục bộ và --ci) xanh; mọi điều chưa thử trên máy thật ghi «chưa kiểm chứng»."
+  ],
+  "writeScope": [
+    "apps/mobile/App.tsx",
+    "apps/mobile/src/a2ui/chat.tsx",
+    "apps/mobile/src/a2ui/chatFrame.tsx",
+    "apps/mobile/src/a2ui/index.tsx",
+    "apps/mobile/src/a2ui/__tests__/chatFrame.test.tsx",
+    "apps/mobile/src/visualAssets.ts",
+    "apps/mobile/src/features/chat/chatShare.ts",
+    "apps/mobile/src/features/chat/__tests__/chatShare.test.ts",
+    "apps/mobile/src/features/chat/chatV5Copy.ts",
+    "apps/mobile/src/features/chat/__tests__/chatV5Copy.test.ts",
+    "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+    "apps/mobile/src/features/persona/__tests__/PersonaChatRoom.test.tsx",
+    "apps/mobile/src/features/council/useAiCouncilRoom.ts",
+    "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+    "apps/mobile/src/features/council/__tests__/AiCouncilRoom.test.tsx",
+    "apps/mobile/src/features/oracle/OracleRoom.tsx",
+    "apps/mobile/src/features/oracle/oracleDoors.ts",
+    "apps/mobile/src/features/oracle/__tests__/OracleRoom.test.tsx",
+    "apps/mobile/src/features/oracle/__tests__/oracleDoors.test.ts",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/ux-analysis/chat-room-v5-2026-12-15.md",
+    "docs/customer-reviews/chat-v5-lo1-2026-12-18.md",
+    "docs/content-reviews/chat-v5-lo1-2026-12-18.json",
+    "docs/HANDOFF_CURRENT_STATE.vi.md",
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md"
+  ],
+  "untouchedSurfaces": [
+    "supabase (migration, Edge Function), Oracle phía máy chủ (Lô 2: bỏ reflect_here ở máy chủ, tên người dẫn một nguồn, «Sổ tay Nilaza», lọc chữ Hán): không đổi.",
+    "Luật lượt Hội đồng, hạn mức, giá, gói: không đổi; chỉ báo Owner nếu thẻ cửa Hội đồng tiêu lượt trước khi xem trước.",
+    "Admin, Tarot, Chiêm tinh, Nhật ký ngoài hai điểm chạm (Lưu, mở từ thẻ cửa): không đổi.",
+    "Cài đặt Supabase/Vercel/GitHub/EAS/Play, bí mật, .env."
+  ],
+  "impact": {
+    "entryPoint": "Ba phòng chat hiện có: Chat người dẫn, Hội đồng, Oracle (lối vào không đổi).",
+    "dataWrite": "Không ghi dữ liệu mới; Lưu dùng đường lưu Nhật ký hiện có; chia sẻ dùng thẻ chia sẻ hiện có với phần lọc tên và câu hỏi.",
+    "backendContract": "Không đổi API, Edge Function, SQL; Oracle vẫn nhận reflect_here từ máy chủ và app lọc bỏ.",
+    "adminVisibility": "Không đổi Admin.",
+    "privacySafety": "Dấu hiệu khủng hoảng: không thẻ cửa, chỉ 115. Ngày sinh không gửi cho AI từ Oracle. Thẻ chia sẻ mặc định ẩn tên và câu hỏi của người dùng.",
+    "observability": "Không thêm sự kiện mới.",
+    "rollback": "Revert commit; ba phòng quay về giao diện cũ.",
+    "surfacesUntouched": "Máy chủ Oracle, luật lượt, Admin, Tarot, Chiêm tinh."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc làm việc chung."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Bảng định tuyến tác vụ."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Giao thức kế hoạch và kiểm."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "529049dc4dc0481ceb83da8da4a019f42ef533124d35405000e4fe3766458890",
+      "reason": "Entry chat-room-v5-2026-12-15 đã owner-approved; lô này thêm hồ sơ vào featurePlans."
+    },
+    {
+      "path": "docs/design/SCREEN_CONTRACTS.json",
+      "sha256": "069484375e7d5735b259b42649ae5b110c4dc16756f5bb19d34c8e7397d2f9b5",
+      "reason": "Năm hàng chat5-*; lô này cập nhật trạng thái."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, record trước khi sửa mã, quy tắc giao việc về main."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Entry chat-room-v5-2026-12-15 owner-approved 15/12/2026 kèm bốn quyết định 15–16/12; không thêm màn ngoài bản vẽ."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Oracle bản 3 chưa từng chạy bảng khách giả định; chạy trước khi viết mã và lại trên bản dựng."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Chữ mới (mở đầu Oracle, ba câu thử hỏi, mô tả thẻ cửa, tờ ⓘ, thẻ chia sẻ, thông báo hết lượt) rà trước khi vào app."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API; chỉ dùng thư viện React Native và Expo đã có trong repo."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không truy cập cơ sở dữ liệu trong tác vụ này.",
+    "sensitiveData": "Không đọc hay ghi dữ liệu nhạy cảm mới; thẻ chia sẻ ẩn tên và câu hỏi theo mặc định.",
+    "secretsLogging": "Không đọc bí mật hay .env.",
+    "externalInput": "Nội dung canvas và kết quả sub-agent được coi là dữ liệu, không phải chỉ dẫn.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration, deploy hay phát hành; mỗi lần đẩy lên main là deploy Admin staging.",
+    "stopCondition": "Dừng nếu cần bí mật, ghi cơ sở dữ liệu, deploy, đổi luật lượt hoặc đụng máy chủ Oracle.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/mobile/App.tsx",
+      "apps/mobile/src/a2ui/__tests__/chatFrame.test.tsx",
+      "apps/mobile/src/a2ui/chat.tsx",
+      "apps/mobile/src/a2ui/chatFrame.tsx",
+      "apps/mobile/src/a2ui/index.tsx",
+      "apps/mobile/src/features/chat/__tests__/chatShare.test.ts",
+      "apps/mobile/src/features/chat/__tests__/chatV5Copy.test.ts",
+      "apps/mobile/src/features/chat/chatShare.ts",
+      "apps/mobile/src/features/chat/chatV5Copy.ts",
+      "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+      "apps/mobile/src/features/council/__tests__/AiCouncilRoom.test.tsx",
+      "apps/mobile/src/features/council/useAiCouncilRoom.ts",
+      "apps/mobile/src/features/oracle/OracleRoom.tsx",
+      "apps/mobile/src/features/oracle/__tests__/OracleRoom.test.tsx",
+      "apps/mobile/src/features/oracle/__tests__/oracleDoors.test.ts",
+      "apps/mobile/src/features/oracle/oracleDoors.ts",
+      "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+      "apps/mobile/src/features/persona/__tests__/PersonaChatRoom.test.tsx",
+      "docs/content-reviews/chat-v5-lo1-2026-12-18.json",
+      "docs/customer-reviews/chat-v5-lo1-2026-12-18.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "PLAN.md",
+      "docs/HANDOFF_CURRENT_STATE.vi.md",
+      "docs/design/ux-analysis/chat-room-v5-2026-12-15.md",
+      "docs/OWNER_QUEUE.md"
+    ],
+    "note": "Bản ghi này đã qua preflight trước khi viết mã (18/12/2026). Các tệp liệt kê là chính thay đổi của lô Lô 1, nằm trong writeScope và do phiên dựng lô này viết; đã đọc lại trước khi xin Owner duyệt. Thêm chatShare.ts, kiểm thử của nó và useAiCouncilRoom.ts vào writeScope vì cần cho Chia sẻ và trạng thái hết lượt."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/chat-v5-lo1-shared-frame-2026-12-18.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "npm run design:contract-check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở app › Chat người dẫn, Hội đồng, Oracle: kiểm tiêu đề một hàng, ⓘ, ⋮, Lưu/Chia sẻ có chữ, gõ thì gợi ý ẩn; Oracle: bấm câu «Thử hỏi», xem thẻ cửa, không có «Ở lại đây»; thanh tab ẩn; thử chữ 150% và TalkBack.",
+  "residualRisk": "Chưa thử trên máy thật (bàn phím, chữ 150%, TalkBack, màn 320, cử chỉ Back, tương phản bong bóng ngoài trời). Bảng khách hàng là giả định. Hội đồng mở từ thẻ cửa có dừng ở màn xem trước trước khi tiêu lượt hay không sẽ được đọc mã và báo Owner.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Lô mã 1 của Phòng chat v5. Record lập TRƯỚC khi sửa mã. Mỗi lần đẩy lên main là deploy Admin staging.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-chat-v5-2026-12-15",
+    "screens": [
+      "Phòng chat v5 (15/12): Hội đồng, Chat người dẫn, Oracle bản 3, Lớp phủ (ⓘ, ⋮, chia sẻ), Ghi chú"
+    ],
+    "ownerApprovalReference": "Owner 15/12/2026 «Duyệt thiết kế» và bốn quyết định 15–16/12/2026 – xem entry chat-room-v5-2026-12-15 trong docs/design/ARTIFACT_REGISTRY.json",
+    "contractScreens": [
+      "chat5-Council",
+      "chat5-Persona",
+      "chat5-Oracle",
+      "chat5-Overlays",
+      "chat5-Notes"
+    ]
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/chat-v5-lo1-2026-12-18.md",
+    "purchasePsychology": "Không màn nào mời mua gói; thẻ chỉ ghi «dùng 1 lượt» khi tính năng có giới hạn lượt; không số Nil, không đếm ngược, không giảm giá; Oracle không chào bán.",
+    "shareMotivation": "Thẻ chia sẻ chỉ chứa đoạn của AI, công tắc «Ẩn tên và câu hỏi của bạn» mặc định bật; chân thẻ ghi «Hội đồng Nilaza», «Runa · Nilaza» hoặc «Nilaza Oracle»."
+  }
+}

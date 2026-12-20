@@ -51,6 +51,12 @@ function expectText(tree: renderer.ReactTestRenderer, value: string) {
   expect(textContent(tree.toJSON())).toContain(value);
 }
 
+/** The ⓘ sheet (v5 header) carries the transparency text; read what the room hands to the header. */
+function infoParagraphs(tree: renderer.ReactTestRenderer): string[] {
+  const holder = tree.root.findAll((node) => Boolean(node.props.info && Array.isArray(node.props.info.paragraphs)))[0];
+  return holder ? holder.props.info.paragraphs : [];
+}
+
 function baseProps() {
   return {
     chatError: "",
@@ -90,8 +96,8 @@ describe("PersonaChatRoom", () => {
     const tree = renderTree(<PersonaChatRoom {...props} />);
 
     expectText(tree, "Marcus");
-    expectText(tree, "AI guide inspired by Marcus.");
-    expectText(tree, "Details");
+    expectText(tree, "AI · inspired by Marcus");
+    expect(infoParagraphs(tree).join(" ")).toContain("AI guide inspired by Marcus.");
     expectText(tree, "I am here.");
     expectText(tree, "I need perspective");
 
@@ -292,7 +298,7 @@ describe("PersonaChatRoom", () => {
   it("names the book a book guide is inspired by in the header and the honesty note", () => {
     const tree = renderTree(<PersonaChatRoom {...baseProps()} language="vi" personaName="Người dẫn Kinh Dịch" personaInspiration="sách Kinh Dịch" />);
     expectText(tree, "sách Kinh Dịch");
-    expectText(tree, "Không phải tác giả, cuốn sách");
+    expect(infoParagraphs(tree).join(" ")).toContain("Không phải tác giả, cuốn sách");
   });
 
   it("keeps interrupted partial text marked as not saved, next to Retry", () => {

@@ -15,6 +15,18 @@
 | Q5 | Trần chi phí AI toàn hệ thống: mức mỗi ngày và hành vi khi chạm trần | Owner chọn số; đề xuất «tạm dừng AI, báo thân thiện, giữ nội dung tĩnh» | Có: SQL + deploy (lô 2.2) |
 | Q6 | Đồng hồ closed test (≥12 người × 14 ngày) đã chạy chưa? Biên nhận 27/11 ghi 11 người thử | Owner xem Play Console và báo lại; quyết định thứ tự mọi việc sau | Có: cài đặt Play |
 
+### Phòng chat v5 · Lô 1 — 5 điểm mở từ bảng khách giả định (19/12/2026)
+
+Lô 1 đã gộp `main` (PR #234) theo bản vẽ đã duyệt; các điểm dưới đây đòi khác bản vẽ nên chờ Owner. Chi tiết: [bảng khách](customer-reviews/chat-v5-lo1-2026-12-18.md). Lô 2 (máy chủ Oracle) chưa làm.
+
+| # | Câu hỏi cho Owner | Đề xuất của điều phối viên | Cần duyệt riêng sau đó |
+|---|---|---|---|
+| CV1 | Ẩn nút Chia sẻ ở lượt chỉ đường của Oracle trong lúc chưa có thẻ ảnh? | Ẩn, giữ Lưu | Không (mã app) |
+| CV2 | Thêm nhãn «AI» và lý do chọn người dẫn lên thẻ «Hỏi …»? | Thêm một dòng | Không (mã app, cần duyệt chữ) |
+| CV3 | Mỗi thẻ cửa một dòng giá cùng khuôn + câu «Hội đồng có lượt riêng»? | Có | Không (mã app, cần duyệt chữ) |
+| CV4 | «Thử hỏi» điền sẵn vào ô nhập thay vì gửi ngay? | Điền sẵn cho câu chạm cảm xúc | Không (mã app) |
+| CV5 | Từ tờ ⓘ chỉ tới trang riêng tư «Ai đọc được chuyện bạn kể»? | Có | Không (mã app) |
+
 ## B. Việc chỉ Owner làm được (agent không làm thay)
 
 | # | Việc | Vì sao | Loại duyệt |

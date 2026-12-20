@@ -1,69 +1,114 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import type { ImageSourcePropType } from "react-native";
 
-import { ChatComposer, ChatMessageBubble, ChatSurface, ChatThinkingIndicator, IconButton, QuickReplyRail } from "../../a2ui";
-import { localizedText } from "../../i18n";
-import { alpha, radius, spacing, typography, type Palette } from "../../theme";
+import {
+  ChatActionRow,
+  ChatComposer,
+  ChatDoorCard,
+  ChatLimitBox,
+  ChatMessageBubble,
+  ChatRoomHeader,
+  ChatSectionLabel,
+  ChatSurface,
+  ChatThinkingIndicator,
+  ChatToast
+} from "../../a2ui";
+import { chatV5Copy } from "../chat/chatV5Copy";
+import { shareChatExcerpt } from "../chat/chatShare";
+import { radius, spacing, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import { Language, OracleActionCard, OracleTurn } from "../../types";
-import { useAdaptiveLayout } from "../../responsive";
-import { CrisisSupportCard } from "../safety/CrisisSupportCard";
+import { CrisisSupportCard, crisisSupportCopy } from "../safety/CrisisSupportCard";
+import { buildOracleDoors, type OracleDoorContext } from "./oracleDoors";
 
 const oracleAvatar = require("../../../assets/runtime/brand/open-reflection-v1/logo/symbol-ivory.png");
+
+/** Oracle keeps the gold letter «O» in the header instead of a portrait (Owner 15/12/2026). */
+const ORACLE_TINT = "#C9A45C";
 
 type OracleRoomProps = {
   /** The server AI answers (signed in with a backend); otherwise the on-device router suggests a path. */
   aiEnabled?: boolean;
+  /** What opens each door: the guide, the Council template, the birth-date state and the guide's real portrait. */
+  doorContext: Omit<OracleDoorContext, "language"> & { portraitFor?: (slug: string) => ImageSourcePropType | undefined };
   error: string;
   generating: boolean;
   input: string;
   language: Language;
-  memoryAllowed: boolean;
-  onAction: (action: OracleActionCard) => void;
+  /** The day's AI turns are used: the composer is replaced by an explanation. */
+  limitReached?: boolean;
+  onAction: (action: OracleActionCard, turn: OracleTurn) => void;
+  onBack: () => void;
   onChangeInput: (text: string) => void;
   onNew: () => void;
+  onOpenJournal?: () => void;
   onReport: () => void;
-  onSaveLast: () => void;
+  /** Saves one reply to the Journal; resolves true when it was saved (the room then shows its own toast). */
+  onSaveTurn: (turnId: string) => boolean | Promise<boolean>;
   onSend: (preset?: string) => void;
-  onToggleMemory: () => void;
   turns: OracleTurn[];
 };
 
 export function OracleRoom({
   aiEnabled = false,
+  doorContext,
   error,
   generating,
   input,
   language,
-  memoryAllowed,
+  limitReached = false,
   onAction,
+  onBack,
   onChangeInput,
   onNew,
+  onOpenJournal,
   onReport,
-  onSaveLast,
+  onSaveTurn,
   onSend,
-  onToggleMemory,
   turns
 }: OracleRoomProps) {
   const { colors } = useTheme();
   const styles = useThemedStyles(makeStyles);
-  const adaptiveLayout = useAdaptiveLayout();
   const scrollRef = useRef<ScrollView>(null);
-  const starterPrompts = [
-    {
-      id: "love",
-      label: language === "vi" ? "Mình đang rối chuyện tình cảm." : "I feel confused about love."
-    },
-    {
-      id: "decision",
-      label: language === "vi" ? "Mình cần quyết định một việc lớn." : "I need to make a big decision."
-    },
-    {
-      id: "tarot",
-      label: language === "vi" ? "Hãy giúp mình mở một trải bài." : "Help me open a tarot reading."
-    }
-  ];
+  const v5 = chatV5Copy(language);
+  const copy = v5.oracle;
+  const typing = input.trim().length > 0;
+  const [savedTurnIds, setSavedTurnIds] = useState<Set<string>>(() => new Set());
+  const [usedDoors, setUsedDoors] = useState<Set<string>>(() => new Set());
+  const [toastVisible, setToastVisible] = useState(false);
+
+  useEffect(() => {
+    if (!toastVisible) return undefined;
+    const timer = setTimeout(() => setToastVisible(false), 4000);
+    return () => clearTimeout(timer);
+  }, [toastVisible]);
+
+  const lastOracleTurn = [...turns].reverse().find((turn) => turn.role === "oracle");
+  const lastSaveable = [...turns].reverse().find((turn) => turn.role === "oracle" && !turn.safety);
+  const saveTurn = async (turnId: string) => {
+    if (!(await onSaveTurn(turnId))) return;
+    setSavedTurnIds((current) => new Set(current).add(turnId));
+    setToastVisible(true);
+  };
+
+  const info = {
+    title: v5.info.title,
+    closeLabel: v5.info.close,
+    paragraphs: [
+      aiEnabled
+        ? language === "vi"
+          ? "Oracle là AI: đọc câu bạn kể rồi gợi ý chỗ mở tiếp theo trong Nilaza."
+          : "Oracle is an AI: it reads what you share and suggests where to go next in Nilaza."
+        : language === "vi"
+          ? "Oracle đọc câu bạn kể ngay trên máy rồi gợi ý nên đi tiếp đâu. Không có AI trả lời và không gửi đi đâu."
+          : "Oracle reads what you share on your device and suggests where to go next. No AI answers and nothing is sent.",
+      copy.infoLimit,
+      v5.info.notReal,
+      crisisSupportCopy(language).body
+    ]
+  };
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.shell}>
@@ -71,101 +116,167 @@ export function OracleRoom({
         scrollRef={scrollRef}
         contentContainerStyle={turns.length === 0 ? styles.emptyMessages : undefined}
         header={
-          <View style={styles.header}>
-            <View style={styles.oracleMark}>
-              <Ionicons name="sparkles-outline" size={18} color={colors.gold} />
-            </View>
-            <View style={styles.headerCopy}>
-              <Text style={styles.title}>Nilaza Oracle</Text>
-              <Text style={styles.subtitle}>
-                {language === "vi" ? "Lắng nghe, rồi mở đúng thực hành phản chiếu" : "Listens, then opens the right reflection path"}
-              </Text>
-            </View>
-            <IconButton accessibilityLabel={language === "vi" ? "Lưu câu trả lời gần nhất" : "Save latest response"} name="bookmark-outline" onPress={onSaveLast} />
-            <IconButton accessibilityLabel={language === "vi" ? "Báo cáo câu trả lời" : "Report response"} name="flag-outline" onPress={onReport} />
-          </View>
+          <ChatRoomHeader
+            avatarLetter="O"
+            avatarTint={ORACLE_TINT}
+            backLabel={v5.menu.back}
+            emptyHistoryLabel={v5.menu.emptyHistory}
+            info={info}
+            menuActions={[
+              {
+                id: "new-oracle",
+                label: language === "vi" ? "Oracle mới" : "New Oracle chat",
+                icon: "add-circle-outline",
+                onPress: onNew
+              },
+              {
+                id: "save-journal",
+                label: v5.menu.saveToJournal,
+                icon: "bookmark-outline",
+                disabled: !lastSaveable,
+                onPress: () => { if (lastSaveable) saveTurn(lastSaveable.id); }
+              },
+              {
+                id: "report",
+                label: v5.menu.report,
+                icon: "flag-outline",
+                tone: "danger",
+                onPress: onReport
+              }
+            ]}
+            menuLabel={v5.menu.open}
+            onBack={onBack}
+            subtitle={copy.subtitle}
+            title={copy.title}
+          />
         }
         composer={
           <View style={styles.composerWrap}>
-            {turns.length === 0 ? <QuickReplyRail prompts={starterPrompts} onSelect={(prompt) => onSend(prompt.label)} wrap={adaptiveLayout.layoutMode !== "compact" && !adaptiveLayout.isCompactHeight} /> : null}
-            <ChatComposer
-              sendLabel={language === "vi" ? "Gửi" : "Send"}
-              accessibilityLabel={language === "vi" ? "Tin nhắn gửi Nilaza Oracle" : "Message to Nilaza Oracle"}
-              disabled={generating}
-              onChangeText={onChangeInput}
-              onSend={() => onSend()}
-              placeholder={language === "vi" ? "Nói với Nilaza Oracle..." : "Ask Nilaza Oracle..."}
-              sendIcon="sparkles-outline"
-              value={input}
-            />
+            {toastVisible ? <ChatToast actionLabel={onOpenJournal ? v5.toast.view : undefined} onAction={onOpenJournal} text={v5.toast.saved} /> : null}
+            {limitReached ? (
+              <ChatLimitBox body={copy.limitBody} title={copy.limitTitle} />
+            ) : (
+              <ChatComposer
+                sendLabel={language === "vi" ? "Gửi" : "Send"}
+                accessibilityLabel={language === "vi" ? "Tin nhắn gửi Oracle" : "Message to Oracle"}
+                disabled={generating}
+                onChangeText={onChangeInput}
+                onSend={() => onSend()}
+                placeholder={turns.length === 0 ? copy.placeholder : copy.placeholderFollowUp}
+                sendIcon="sparkles-outline"
+                value={input}
+              />
+            )}
           </View>
         }
         style={styles.surface}
       >
-        {/* Signed in, Oracle is an AI host (Owner 2026-11-11); without a backend it stays an on-device chooser. */}
-        <View style={styles.privacyPanel}>
-          <Ionicons name={aiEnabled ? "sparkles-outline" : "lock-closed-outline"} size={16} color={colors.gold} />
-          <Text style={styles.privacyText}>
-            {aiEnabled
-              ? language === "vi"
-                ? "Oracle là AI: lắng nghe câu bạn kể rồi gợi ý bước tiếp theo. Dùng chung lượt trò chuyện mỗi ngày với người dẫn đường."
-                : "Oracle is AI: it listens, then suggests a next step. It shares the daily conversations with guide chat."
-              : language === "vi"
-                ? "Oracle đọc câu bạn kể ngay trên máy rồi gợi ý nên đi tiếp đâu. Không có AI trả lời và không gửi đi đâu."
-                : "Oracle reads what you share on your device and suggests where to go next. No AI answers and nothing is sent."}
-          </Text>
-        </View>
-
         {turns.length === 0 ? (
-          <View style={styles.emptyState}>
-            <Text style={styles.emptyTitle}>{language === "vi" ? "Bạn đang mang theo điều gì?" : "What are you carrying?"}</Text>
-            <Text style={styles.emptyBody}>
-              {language === "vi"
-                ? "Kể một chuyện ngắn. Oracle gợi ý nên trải bài, hỏi một người dẫn, mở Hội đồng 3 góc nhìn hay viết vài dòng vào Nhật ký."
-                : "Share a short situation. Oracle suggests a spread, a guide, the three-view council or a few lines in your Journal."}
-            </Text>
+          <View style={styles.opening}>
+            <ChatMessageBubble author={copy.name} avatar={oracleAvatar} tone="guide">
+              {copy.intro}
+            </ChatMessageBubble>
+            <View style={styles.block}>
+              <ChatSectionLabel>{copy.capabilitiesLabel}</ChatSectionLabel>
+              {copy.capabilities.map((line) => (
+                <View key={line} style={styles.capability}>
+                  <Ionicons name="checkmark-outline" size={16} color={colors.gold} />
+                  <Text style={styles.capabilityText}>{line}</Text>
+                </View>
+              ))}
+            </View>
+            {!typing && !limitReached ? (
+              <View style={styles.block}>
+                <ChatSectionLabel>{copy.startersLabel}</ChatSectionLabel>
+                {copy.starters.map((starter) => (
+                  <Pressable
+                    key={starter}
+                    accessibilityLabel={starter}
+                    accessibilityRole="button"
+                    onPress={() => onSend(starter)}
+                    style={({ pressed }) => [styles.starter, pressed && styles.starterPressed]}
+                  >
+                    <Text style={styles.starterText}>{starter}</Text>
+                    <Ionicons name="arrow-up-circle-outline" size={20} color={colors.gold} />
+                  </Pressable>
+                ))}
+                <Text style={styles.hint}>{copy.startersHint}</Text>
+              </View>
+            ) : null}
           </View>
         ) : null}
 
-        {turns.map((turn, index) => (
-          <View key={turn.id} style={styles.turnBlock}
-            onLayout={index === turns.length - 1 ? (event) => scrollRef.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - spacing.sm), animated: false }) : undefined}
-          >
-            <ChatMessageBubble
-              author={turn.role === "oracle" ? "Nilaza Oracle" : language === "vi" ? "Bạn" : "You"}
-              avatar={turn.role === "oracle" ? oracleAvatar : undefined}
-              meta={turn.role === "oracle" && turn.moderationStatus === "fallback"
-                ? language === "vi" ? "Gợi ý của Nilaza trên máy, không phải AI trả lời." : "Suggestion from Nilaza on your device, not an AI answer."
-                : undefined}
-              tone={turn.role === "user" ? "user" : "guide"}
+        {turns.map((turn, index) => {
+          const isLast = index === turns.length - 1;
+          const isLastOracle = turn.id === lastOracleTurn?.id;
+          // With today's turns used a guide chat would hit the same limit, so that door is not offered.
+          const doors = turn.role === "oracle"
+            ? buildOracleDoors(turn.actionCards, { ...doorContext, language }, turn.safety, turn.handoffContext).filter((door) => !(limitReached && door.card.kind === "ask_guide"))
+            : [];
+          return (
+            <View
+              key={turn.id}
+              style={styles.turnBlock}
+              onLayout={isLast ? (event) => scrollRef.current?.scrollTo({ y: Math.max(0, event.nativeEvent.layout.y - spacing.sm), animated: false }) : undefined}
             >
-              {turn.text}
-            </ChatMessageBubble>
-            {turn.role === "oracle" && turn.safety === "crisis" ? <CrisisSupportCard language={language} /> : null}
-            {turn.role === "oracle" && turn.actionCards?.length ? (
-              <OracleActionRail actions={turn.actionCards} language={language} onAction={onAction} />
-            ) : null}
-          </View>
-        ))}
+              <ChatMessageBubble
+                author={turn.role === "oracle" ? copy.name : v5.council.you}
+                avatar={turn.role === "oracle" ? oracleAvatar : undefined}
+                meta={turn.role === "oracle" && turn.moderationStatus === "fallback"
+                  ? language === "vi" ? "Gợi ý của Nilaza trên máy, không phải AI trả lời." : "Suggestion from Nilaza on your device, not an AI answer."
+                  : undefined}
+                tone={turn.role === "user" ? "user" : "guide"}
+              >
+                {turn.text}
+              </ChatMessageBubble>
+              {turn.role === "oracle" && turn.safety === "crisis" ? <CrisisSupportCard language={language} /> : null}
+              {turn.role === "oracle" && !turn.safety ? (
+                <ChatActionRow
+                  onSave={() => saveTurn(turn.id)}
+                  onShare={() => { void shareChatExcerpt(turn.text, v5.share.footerOracle); }}
+                  saved={savedTurnIds.has(turn.id)}
+                  saveLabel={savedTurnIds.has(turn.id) ? v5.actions.saved : v5.actions.save}
+                  shareLabel={v5.actions.share}
+                />
+              ) : null}
+              {/* Doors hide while the person types and keep the last paragraph; old turns fade but stay pressable. */}
+              {doors.length > 0 && !(typing && isLastOracle) ? (
+                <View style={styles.doors}>
+                  <ChatSectionLabel>{copy.doorsLabel}</ChatSectionLabel>
+                  {doors.map((door) => {
+                    const used = usedDoors.has(`${turn.id}:${door.id}`);
+                    return (
+                      <ChatDoorCard
+                        key={door.id}
+                        dimmed={!isLastOracle}
+                        goLabel={used ? copy.reopen : undefined}
+                        icon={door.icon}
+                        onPress={() => {
+                          setUsedDoors((current) => new Set(current).add(`${turn.id}:${door.id}`));
+                          onAction(door.card, turn);
+                        }}
+                        portrait={door.portraitGuideSlug ? doorContext.portraitFor?.(door.portraitGuideSlug) : undefined}
+                        portraitName={door.portraitName}
+                        text={door.text}
+                        title={door.title}
+                      />
+                    );
+                  })}
+                </View>
+              ) : null}
+            </View>
+          );
+        })}
 
         {generating ? (
-          <ChatMessageBubble author="Nilaza Oracle" avatar={oracleAvatar}>
-            <ChatThinkingIndicator label={language === "vi" ? "Oracle đang lắng nghe và chọn thực hành phản chiếu phù hợp..." : "Oracle is listening and choosing the right reflection path..."} />
+          <ChatMessageBubble author={copy.name} avatar={oracleAvatar}>
+            <ChatThinkingIndicator label={language === "vi" ? "Oracle đang lắng nghe và chọn chỗ mở phù hợp..." : "Oracle is listening and choosing where to open..."} />
           </ChatMessageBubble>
         ) : null}
 
-        {error ? (
+        {error && !limitReached ? (
           <View style={styles.errorPanel}>
             <Text style={styles.errorText}>{error}</Text>
-          </View>
-        ) : null}
-
-        {turns.length > 0 ? (
-          <View style={styles.footerActions}>
-            <Pressable accessibilityRole="button" style={styles.footerButton} onPress={onNew}>
-              <Ionicons name="add-circle-outline" size={16} color={colors.gold} />
-              <Text style={styles.footerButtonText}>{language === "vi" ? "Oracle mới" : "New Oracle chat"}</Text>
-            </Pressable>
           </View>
         ) : null}
       </ChatSurface>
@@ -173,109 +284,38 @@ export function OracleRoom({
   );
 }
 
-function OracleActionRail({
-  actions,
-  language,
-  onAction
-}: {
-  actions: OracleActionCard[];
-  language: Language;
-  onAction: (action: OracleActionCard) => void;
-}) {
-  const { colors } = useTheme();
-  const styles = useThemedStyles(makeStyles);
-  // Compact one-line chips (Owner 2026-11-11): the first tool is the suggested one; the detail is the hint.
-  return (
-    <View style={styles.actionRail}>
-      {actions.slice(0, 3).map((action, index) => (
-        <Pressable
-          key={action.id}
-          accessibilityRole="button"
-          accessibilityHint={localizedText(action.detail, language)}
-          accessibilityState={{ disabled: !action.enabled }}
-          disabled={!action.enabled}
-          onPress={() => onAction(action)}
-          style={({ pressed }) => [styles.actionChip, index === 0 && styles.actionChipPrimary, !action.enabled && styles.actionCardDisabled, pressed && styles.actionChipPressed]}
-        >
-          <Ionicons name={action.icon as any} size={15} color={index === 0 ? colors.ink : colors.gold} />
-          <Text numberOfLines={1} style={[styles.actionTitle, index === 0 && styles.actionTitlePrimary]}>{localizedText(action.label, language)}</Text>
-        </Pressable>
-      ))}
-    </View>
-  );
-}
-
 const makeStyles = (colors: Palette) => StyleSheet.create({
-  actionChip: {
-    alignItems: "center",
-    borderColor: alpha(colors.gold, 0.45),
-    borderRadius: 999,
-    borderWidth: 1,
-    flexDirection: "row",
-    gap: 6,
-    maxWidth: "100%",
-    minHeight: 40,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 8
-  },
-  actionChipPrimary: {
-    backgroundColor: colors.gold,
-    borderColor: colors.gold
-  },
-  actionChipPressed: {
-    opacity: 0.8
-  },
-  actionCardDisabled: {
-    opacity: 0.5
-  },
-  actionRail: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+  block: {
     gap: spacing.xs,
-    paddingLeft: spacing.md + 44,
-    paddingRight: spacing.md,
-    paddingVertical: spacing.xs
+    marginHorizontal: spacing.md
   },
-  actionTitle: {
-    color: colors.ivory,
-    flexShrink: 1,
-    fontFamily: typography.bodySemiBoldFontFamily,
-    fontSize: 13
+  capability: {
+    alignItems: "flex-start",
+    flexDirection: "row",
+    gap: spacing.xs
   },
-  actionTitlePrimary: {
-    color: colors.ink
+  capabilityText: {
+    color: colors.textBody,
+    flex: 1,
+    fontFamily: typography.bodyFontFamily,
+    fontSize: 14,
+    lineHeight: 20
   },
   composerWrap: {
     backgroundColor: colors.surface,
     paddingTop: spacing.xs
   },
+  doors: {
+    gap: spacing.xs,
+    marginHorizontal: spacing.md,
+    marginTop: spacing.xs
+  },
   emptyMessages: {
     justifyContent: "flex-end"
   },
-  emptyBody: {
-    color: colors.moon,
-    fontFamily: typography.bodyFontFamily,
-    fontSize: 14,
-    lineHeight: 20,
-    textAlign: "center"
-  },
-  emptyState: {
-    alignItems: "center",
-    borderColor: colors.border,
-    borderRadius: radius.card,
-    borderWidth: 1,
-    gap: spacing.sm,
-    marginHorizontal: spacing.md,
-    padding: spacing.lg
-  },
-  emptyTitle: {
-    color: colors.ivory,
-    fontFamily: typography.headlineFontFamily,
-    fontSize: 24
-  },
   errorPanel: {
-    backgroundColor: alpha(colors.rose, 0.12),
-    borderColor: alpha(colors.rose, 0.34),
+    backgroundColor: colors.panel,
+    borderColor: colors.border,
     borderRadius: radius.card,
     borderWidth: 1,
     marginHorizontal: spacing.md,
@@ -287,88 +327,47 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     fontSize: 13,
     lineHeight: 18
   },
-  footerActions: {
-    alignItems: "center",
-    paddingBottom: spacing.lg
-  },
-  footerButton: {
-    alignItems: "center",
-    borderColor: colors.border,
-    borderRadius: radius.control,
-    borderWidth: 1,
-    flexDirection: "row",
-    gap: spacing.xs,
-    minHeight: 44,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm
-  },
-  footerButtonText: {
-    color: colors.gold,
-    fontFamily: typography.bodySemiBoldFontFamily,
-    fontSize: 13
-  },
-  header: {
-    alignItems: "center",
-    backgroundColor: colors.surfaceContainer,
-    borderBottomColor: colors.border,
-    borderBottomWidth: 1,
-    flexDirection: "row",
-    gap: spacing.sm,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm
-  },
-  headerCopy: {
-    flex: 1,
-    minWidth: 0
-  },
-  oracleMark: {
-    alignItems: "center",
-    backgroundColor: alpha(colors.gold, 0.14),
-    borderColor: alpha(colors.gold, 0.34),
-    borderRadius: radius.control,
-    borderWidth: 1,
-    height: 38,
-    justifyContent: "center",
-    width: 38
-  },
-  privacyPanel: {
-    alignItems: "center",
-    backgroundColor: alpha(colors.teal, 0.16),
-    borderColor: alpha(colors.teal, 0.38),
-    borderRadius: radius.card,
-    borderWidth: 1,
-    flexDirection: "row",
-    gap: spacing.sm,
-    marginHorizontal: spacing.md,
-    padding: spacing.sm
-  },
-  privacyText: {
-    color: colors.ivory,
-    flex: 1,
+  hint: {
+    color: colors.textSmall,
     fontFamily: typography.bodyFontFamily,
-    fontSize: 12,
-    lineHeight: 17
+    fontSize: 12
+  },
+  opening: {
+    gap: spacing.md,
+    paddingBottom: spacing.sm
   },
   shell: {
     alignItems: "center",
     backgroundColor: colors.surface,
     flex: 1
   },
-  subtitle: {
-    color: colors.textSmall,
-    fontFamily: typography.bodyFontFamily,
-    fontSize: 12,
-    marginTop: 2
+  starter: {
+    alignItems: "center",
+    backgroundColor: colors.panel,
+    borderColor: colors.border,
+    borderRadius: radius.card,
+    borderWidth: 1,
+    flexDirection: "row",
+    gap: spacing.sm,
+    justifyContent: "space-between",
+    minHeight: 48,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm
+  },
+  starterPressed: {
+    opacity: 0.8
+  },
+  starterText: {
+    color: colors.ivory,
+    flex: 1,
+    fontFamily: typography.bodySemiBoldFontFamily,
+    fontSize: 14,
+    lineHeight: 20
   },
   surface: {
     flex: 1,
     maxWidth: 760,
     width: "100%"
-  },
-  title: {
-    color: colors.ivory,
-    fontFamily: typography.bodySemiBoldFontFamily,
-    fontSize: 16
   },
   turnBlock: {
     gap: spacing.xs

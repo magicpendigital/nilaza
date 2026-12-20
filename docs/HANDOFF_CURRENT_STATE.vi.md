@@ -52,6 +52,7 @@ Quyết định trước đó vẫn hiệu lực: Supabase **Singapore** (`etfaj
 
 ## 5. Bằng chứng kiểm chứng đã có (và giới hạn)
 
+- **Phòng chat v5 · Lô 1 (19/12/2026, chưa merge):** độ tương phản bong bóng người dùng **tính bằng công thức WCAG, chưa đo trên điện thoại thật**: chủ đề tối — chữ #F7F1E6 trên nền #2C2927 = 12,85:1; nhãn «Bạn» vàng #C9A45C = 6,16:1; chữ phụ #B8B0A4 = 6,73:1; bong bóng so với nền trang #151416 chỉ 1,27:1 (tách bằng viền vàng nhạt, không bằng màu nền). Chủ đề sáng: chữ 14,57:1, nhãn xanh lục 6,34:1, chữ phụ 6,32:1. Chưa kiểm chứng: ngoài nắng, chữ hệ thống 150%, TalkBack, màn 320, bàn phím, cử chỉ Back.
 - **CI GitHub Actions (Linux, Node 24.19.0):** Mobile quality ✔ (24/10 và trên `main` 25/10), Admin quality ✔ (24/10), Feature governance ✔ (trên PR thử). Mobile: **327/327 test, 53 suites**, tsc, xuất bundle web và Android nhúng ✔.
 - **Local (Windows):** Deno 41/41 (13 test mới của `account-delete` + 28 của guard/worker); replay **31/31 migration** trên PostgreSQL 17.5 (PGlite) + 10/10 kiểm tra SQL xóa tài khoản kèm đối chứng âm (xem `docs/release/singapore-backend-readiness-2026-10-25/`).
 - **Chưa kiểm chứng:** AAB thật (chữ ký, kích thước, căn chỉnh 16 KB); hành vi trên Supabase thật (`auth.admin.deleteUser`, JWT, vai trò, extension gói Free, tranh chấp nhiều kết nối); hộp thoại quyền thông báo trên Android 13; chất lượng AI online (chưa chạy đánh giá R21); Docker/replay native bản 31 migration; đăng nhập Admin trên bản Vercel mới; vùng/trạng thái project Singapore qua connector (không có công cụ đọc metadata).

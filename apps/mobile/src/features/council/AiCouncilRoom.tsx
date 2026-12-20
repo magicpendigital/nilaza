@@ -1,12 +1,14 @@
 ﻿import Ionicons from "@expo/vector-icons/Ionicons";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Image, ImageSourcePropType, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import personaShortNamesData from "../../../../../packages/content/data/persona-short-names.json";
 
 import {
+  ChatActionRow,
   ChatComposer,
-  ChatContextNotice,
+  ChatLimitBox,
   ChatMessageBubble,
+  ChatPortrait,
   ChatParticipant,
   ChatParticipantStrip,
   ChatRoomHeader,
@@ -16,7 +18,10 @@ import {
 import { localizedText } from "../../i18n";
 import { alpha, layout, radius, spacing, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
-import { CrisisSupportCard } from "../safety/CrisisSupportCard";
+import { CrisisSupportCard, crisisSupportCopy } from "../safety/CrisisSupportCard";
+import { chatV5Copy } from "../chat/chatV5Copy";
+import { shareChatExcerpt } from "../chat/chatShare";
+import { firstSentence } from "../tarot/shareText";
 import { AiCouncilTemplate, Language, Persona } from "../../types";
 
 export type AiCouncilTurn = {
@@ -107,6 +112,10 @@ export type AiCouncilRoomProps = {
   roomNotice?: string | null;
   /** Opens the shared feedback panel for one guide turn (analysis CH-02). */
   onReportTurn?: (turnId: string) => void;
+  /** Today's council turn is used (the server said so). Replaces the composer with the out-of-turns box. */
+  limitReached?: boolean;
+  /** Leaves the council for the guide list, offered when no turn is left today. */
+  onChatWithGuide?: () => void;
 };
 
 export function AiCouncilRoom({
@@ -148,6 +157,8 @@ export function AiCouncilRoom({
   safetyNotice,
   roomNotice,
   onReportTurn,
+  limitReached,
+  onChatWithGuide,
   sessionSummaries,
   setupExpanded,
   template,
@@ -156,6 +167,17 @@ export function AiCouncilRoom({
   const { colors } = useTheme();
   const styles = useThemedStyles(makeStyles);
   const vi = language === "vi";
+  const v5 = chatV5Copy(language);
+  const [expandedTurns, setExpandedTurns] = useState<Set<string>>(new Set());
+  const [synthesisOpen, setSynthesisOpen] = useState(false);
+  const toggleTurn = (id: string) => setExpandedTurns((current) => {
+    const next = new Set(current);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    return next;
+  });
+  const roleByPersonaId = new Map(guideDetails.map((detail) => [detail.persona.id, detail.role]));
+  const lastGuideTurn = [...thread].reverse().find((turn) => turn.role === "guide" && turn.persona);
+  const shareSynthesisText = synthesis ? `${synthesis.nextStep}\n${synthesis.reflectionQuestion}`.trim() : "";
   // Keep the newest turn in view as the council answers, like persona chat.
   const scrollRef = useRef<ScrollView | null>(null);
   useEffect(() => {
@@ -195,11 +217,24 @@ export function AiCouncilRoom({
     <View style={styles.screen}>
       <ChatRoomHeader
         activeSessionId={activeSessionId}
-        backLabel={vi ? "Quay lại" : "Back"}
-        menuLabel={vi ? "Thêm tùy chọn" : "More options"}
+        backLabel={v5.menu.back}
+        menuLabel={v5.menu.open}
         emptyHistoryLabel={language === "vi" ? "Chưa có hội đồng nào trước đó." : "No previous council yet."}
-        historyLabel={language === "vi" ? "Lịch sử" : "History"}
+        historyLabel={v5.menu.history}
         historyTitle={language === "vi" ? "Tiếp tục hội đồng" : "Continue a council"}
+        info={{
+          closeLabel: v5.info.close,
+          paragraphs: [
+            councilNotice,
+            vi
+              ? "Mỗi người dẫn là AI được thiết kế theo một góc nhìn riêng, không phải người thật hay đại diện chính thức cho bất kỳ nhân vật, tác giả hoặc tổ chức nào."
+              : "Each guide is a designed AI persona with a distinct lens, not a real person or an official representative of any figure, author, or organization.",
+            v5.info.limitCouncil,
+            v5.info.notReal,
+            crisisSupportCopy(language).body
+          ],
+          title: v5.info.title
+        }}
         menuActions={[
           {
             icon: "person-add-outline",
@@ -223,26 +258,27 @@ export function AiCouncilRoom({
             disabled: thread.length === 0,
             icon: "bookmark-outline",
             id: "save-transcript",
-            label: language === "vi" ? "Lưu biên bản" : "Save transcript",
+            label: v5.menu.saveToJournal,
             onPress: onSaveTranscript
+          },
+          {
+            disabled: !lastGuideTurn || !onReportTurn,
+            icon: "flag-outline",
+            id: "report",
+            label: v5.menu.report,
+            onPress: () => { if (lastGuideTurn) onReportTurn?.(lastGuideTurn.id); },
+            tone: "danger"
           }
         ]}
         onBack={onBack}
         onResumeSession={onResumeSession}
         sessions={councilHistory}
-        subtitle={councilTopicLabel(template, language)}
-        title={councilTitle}
+        subtitle={limitReached ? v5.council.subtitleDone : v5.council.subtitleOpen}
+        title={customCouncilName.trim() || (thread.length > 0 ? localizedText(template.name, language) : councilTitle)}
       />
 
       {thread.length > 0 ? (
         <>
-          <ChatContextNotice
-            brief={councilNotice}
-            detail={language === "vi"
-              ? "Mỗi người dẫn là AI được thiết kế theo một góc nhìn riêng, không phải người thật hay đại diện chính thức cho bất kỳ nhân vật, tác giả hoặc tổ chức nào."
-              : "Each guide is a designed AI persona with a distinct lens, not a real person or an official representative of any figure, author, or organization."}
-            detailLabel={language === "vi" ? "Chi tiết" : "Details"}
-          />
           <ChatParticipantStrip
             addLabel={language === "vi" ? "Tự chọn" : "Choose"}
             density="compact"
@@ -422,7 +458,7 @@ export function AiCouncilRoom({
           <View style={styles.transcript}>
             <Text style={styles.sectionKicker}>{language === "vi" ? "Biên bản hội đồng" : "Council transcript"}</Text>
             {thread.map((turn) => turn.role === "user" ? (
-              <ChatMessageBubble key={turn.id} author={language === "vi" ? "Bạn" : "You"} tone="user">
+              <ChatMessageBubble key={turn.id} author={v5.council.you} tone="user">
                 {turn.text}
               </ChatMessageBubble>
             ) : (() => {
@@ -432,57 +468,71 @@ export function AiCouncilRoom({
                 : turn.kind === "opening"
                   ? (language === "vi" ? "Mở vòng thảo luận" : "Opening the round")
                   : turn.lens;
-              return <ChatMessageBubble
-                key={turn.id}
-                action={turn.persona || onReportTurn ? (
-                  <View style={styles.turnActions}>
+              const expanded = expandedTurns.has(turn.id);
+              const excerpt = firstSentence(turn.text) || turn.text.slice(0, 160).trim();
+              const hasMore = excerpt.length < turn.text.trim().length;
+              const role = turn.persona ? roleByPersonaId.get(turn.persona.id) : undefined;
+              const guideName = localizedText(turn.persona?.name, language, "Guide");
+              return (
+                <View key={turn.id} style={styles.guideCard}>
+                  <View style={styles.guideCardHead}>
+                    {turn.persona ? <ChatPortrait name={guideName} size={22} source={getPersonaThumbnail(turn.persona)} ring={colors.gold} /> : null}
+                    <Text numberOfLines={1} style={styles.guideCardName}>{role ? `${guideName} · ${role}` : guideName}</Text>
                     {turn.persona ? (
-                      <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Trò chuyện riêng với người dẫn này" : "Chat with this guide"} onPress={() => onOpenGuideChat(turn)} style={styles.bubbleAction}>
+                      <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Trò chuyện riêng với người dẫn này" : "Chat with this guide"} hitSlop={8} onPress={() => onOpenGuideChat(turn)} style={styles.bubbleAction}>
                         <Ionicons name="chatbubble-outline" size={17} color={colors.gold} />
                       </Pressable>
                     ) : null}
-                    {onReportTurn ? (
-                      <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Báo cáo câu trả lời này" : "Report this answer"} onPress={() => onReportTurn(turn.id)} style={styles.bubbleAction}>
-                        <Ionicons name="flag-outline" size={17} color={colors.gold} />
-                      </Pressable>
-                    ) : null}
                   </View>
-                ) : null}
-                author={localizedText(turn.persona?.name, language, "Guide")}
-                avatar={turn.persona ? getPersonaThumbnail(turn.persona) : undefined}
-                meta={turn.fallback ? (vi ? "Câu trả lời dự phòng — AI chưa kết nối được." : "Fallback reply — AI is not connected.") : interactionMeta}
-                tone="guide"
-              >
-                {turn.text}
-              </ChatMessageBubble>
+                  {interactionMeta ? <Text style={styles.guideCardMeta}>{turn.fallback ? (vi ? "Câu trả lời dự phòng — AI chưa kết nối được." : "Fallback reply — AI is not connected.") : interactionMeta}</Text> : null}
+                  <Text style={styles.guideCardText}>{expanded || !hasMore ? turn.text : excerpt}</Text>
+                  {hasMore ? (
+                    <Pressable accessibilityRole="button" accessibilityState={{ expanded }} onPress={() => toggleTurn(turn.id)} style={styles.readMore}>
+                      <Text style={styles.readMoreText}>{expanded ? (vi ? "Thu gọn" : "Show less") : v5.council.readMore}</Text>
+                    </Pressable>
+                  ) : null}
+                </View>
+              );
             })())}
             {synthesis ? (
               <View style={styles.synthesisPanel}>
-                <Text style={styles.synthesisTitle}>{language === "vi" ? "Tổng hợp" : "Structured synthesis"}</Text>
-                <Text style={styles.synthesisLabel}>{language === "vi" ? "Điểm chung" : "Consensus"}</Text>
-                <Text style={styles.synthesisBody}>{synthesis.consensus}</Text>
-                {synthesis.tensions.length > 0 ? (
+                <Text accessibilityRole="header" style={styles.synthesisTitle}>{v5.council.synthesisLabel}</Text>
+                <Text style={styles.synthesisBody}>
+                  <Text style={styles.synthesisLead}>{vi ? "Bước nhỏ tiếp theo: " : "Next small step: "}</Text>
+                  {synthesis.nextStep}
+                </Text>
+                {synthesisOpen ? (
                   <>
-                    <Text style={styles.synthesisLabel}>{language === "vi" ? "Điểm còn căng" : "Tensions"}</Text>
-                    {synthesis.tensions.map((item, index) => <Text key={`tension-${index}`} style={styles.synthesisBullet}>• {item}</Text>)}
+                    <Text style={styles.synthesisLabel}>{vi ? "Điểm chung" : "Consensus"}</Text>
+                    <Text style={styles.synthesisBody}>{synthesis.consensus}</Text>
+                    {synthesis.tensions.length > 0 ? (
+                      <>
+                        <Text style={styles.synthesisLabel}>{vi ? "Điểm còn căng" : "Tensions"}</Text>
+                        {synthesis.tensions.map((item, index) => <Text key={`tension-${index}`} style={styles.synthesisBullet}>• {item}</Text>)}
+                      </>
+                    ) : null}
+                    {synthesis.assumptions.length > 0 ? (
+                      <>
+                        <Text style={styles.synthesisLabel}>{vi ? "Giả định cần kiểm tra" : "Assumptions to check"}</Text>
+                        {synthesis.assumptions.map((item, index) => <Text key={`assumption-${index}`} style={styles.synthesisBullet}>• {item}</Text>)}
+                      </>
+                    ) : null}
+                    <Text style={styles.synthesisLabel}>{vi ? "Câu hỏi mở" : "Open question"}</Text>
+                    <Text style={styles.synthesisBody}>{synthesis.reflectionQuestion}</Text>
                   </>
                 ) : null}
-                {synthesis.assumptions.length > 0 ? (
-                  <>
-                    <Text style={styles.synthesisLabel}>{language === "vi" ? "Giả định cần kiểm tra" : "Assumptions to check"}</Text>
-                    {synthesis.assumptions.map((item, index) => <Text key={`assumption-${index}`} style={styles.synthesisBullet}>• {item}</Text>)}
-                  </>
-                ) : null}
-                <Text style={styles.synthesisLabel}>{language === "vi" ? "Bước nhỏ tiếp theo" : "Next small step"}</Text>
-                <Text style={styles.synthesisBody}>{synthesis.nextStep}</Text>
-                <Text style={styles.synthesisLabel}>{language === "vi" ? "Câu hỏi mở" : "Open question"}</Text>
-                <Text style={styles.synthesisBody}>{synthesis.reflectionQuestion}</Text>
+                <ChatActionRow
+                  saveLabel={v5.actions.save}
+                  shareLabel={v5.actions.share}
+                  onSave={onSaveTranscript}
+                  onShare={() => { void shareChatExcerpt(shareSynthesisText, v5.share.footerCouncil); }}
+                >
+                  <Pressable accessibilityRole="button" accessibilityState={{ expanded: synthesisOpen }} onPress={() => setSynthesisOpen((open) => !open)} style={styles.readMore}>
+                    <Text style={styles.readMoreText}>{synthesisOpen ? (vi ? "Thu gọn" : "Show less") : v5.council.openAll}</Text>
+                  </Pressable>
+                </ChatActionRow>
               </View>
             ) : null}
-            <Pressable accessibilityRole="button" onPress={onSaveTranscript} style={styles.transcriptSaveAction}>
-              <Ionicons name="bookmark-outline" size={16} color={colors.gold} />
-              <Text style={styles.transcriptSaveText}>{language === "vi" ? "Lưu biên bản" : "Save transcript"}</Text>
-            </Pressable>
           </View>
         )}
 
@@ -508,20 +558,27 @@ export function AiCouncilRoom({
         ) : null}
       </ScrollView>
 
-      <View style={styles.composerPanel}>
-        {thread.length > 0 ? <QuickReplyRail prompts={quickReplies} onSelect={onSelectQuickReply} /> : null}
-        <ChatComposer
-          sendLabel={language === "vi" ? "Gửi" : "Send"}
-          disabled={generating}
-          onChangeText={onQuestionChange}
-          onSend={onSend}
-          placeholder={vi ? (thread.length ? "Hỏi tiếp hội đồng…" : "Viết tình huống của bạn…") : thread.length ? "Ask the council more…" : "Write your situation…"}
-          sendIcon={generating ? "hourglass-outline" : "send-outline"}
-          value={question}
+      {limitReached ? (
+        <ChatLimitBox
+          actionLabel={onChatWithGuide ? v5.council.limitAction : undefined}
+          body={v5.council.limitBody}
+          onAction={onChatWithGuide}
+          title={v5.council.limitTitle}
         />
-        {/* ai-council enforces one council per local day (deployed to staging 2026-10-31). */}
-        <Text style={styles.footerNote}>{vi ? "AI mô phỏng nhiều góc nhìn để tự phản chiếu · 1 lượt hội đồng mỗi ngày" : "AI simulates several perspectives for self-reflection · 1 council a day"}</Text>
-      </View>
+      ) : (
+        <View style={styles.composerPanel}>
+          {thread.length > 0 && !question.trim() ? <QuickReplyRail prompts={quickReplies.slice(0, 1)} onSelect={onSelectQuickReply} /> : null}
+          <ChatComposer
+            sendLabel={language === "vi" ? "Gửi" : "Send"}
+            disabled={generating}
+            onChangeText={onQuestionChange}
+            onSend={onSend}
+            placeholder={vi ? (thread.length ? "Hỏi tiếp hội đồng…" : "Viết tình huống của bạn…") : thread.length ? "Ask the council more…" : "Write your situation…"}
+            sendIcon={generating ? "hourglass-outline" : "send-outline"}
+            value={question}
+          />
+        </View>
+      )}
     </View>
   );
 }
@@ -565,6 +622,14 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     paddingTop: spacing.sm,
     position: "relative"
   },
+  guideCard: { backgroundColor: colors.panel, borderColor: colors.border, borderRadius: radius.card, borderWidth: 1, gap: 6, marginTop: spacing.xs, padding: spacing.md },
+  guideCardHead: { alignItems: "center", flexDirection: "row", gap: 8 },
+  guideCardName: { color: colors.ivory, flex: 1, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
+  guideCardMeta: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12 },
+  guideCardText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22 },
+  readMore: { alignItems: "center", justifyContent: "center", minHeight: 40, paddingHorizontal: 4 },
+  readMoreText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
+  synthesisLead: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily },
   synthesisPanel: {
     backgroundColor: alpha(colors.teal, 0.2),
     borderColor: alpha(colors.gold, 0.3),

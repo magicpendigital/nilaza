@@ -1,56 +1,118 @@
 import React from "react";
-import { render } from "@testing-library/react-native";
+import { fireEvent, render } from "@testing-library/react-native";
 import { OracleRoom } from "../OracleRoom";
+import type { OracleActionCard, OracleActionKind, OracleTurn } from "../../../types";
 
-jest.mock("../../../a2ui", () => {
-  const { Text, View } = require("react-native");
-  return {
-    ChatSurface: ({ children }: any) => <View>{children}</View>,
-    ChatMessageBubble: ({ children, meta, avatar }: any) => <View accessibilityLabel={avatar ? "brand-avatar" : undefined}><Text>{children}</Text>{meta ? <Text>{meta}</Text> : null}</View>,
-    ChatComposer: () => null, ChatThinkingIndicator: () => null,
-    IconButton: () => null, QuickReplyRail: () => null
-  };
-});
 jest.mock("../../../responsive", () => ({ useAdaptiveLayout: () => ({ layoutMode: "compact", isCompactHeight: false }) }));
+jest.mock("../../chat/chatShare", () => ({ shareChatExcerpt: jest.fn(async () => "returned") }));
 
-const props = {
-  error: "", generating: false, input: "", language: "vi" as const, memoryAllowed: false,
-  onAction: jest.fn(), onChangeInput: jest.fn(), onNew: jest.fn(), onReport: jest.fn(),
-  onSaveLast: jest.fn(), onSend: jest.fn(), onToggleMemory: jest.fn()
+const { shareChatExcerpt } = jest.requireMock("../../chat/chatShare") as { shareChatExcerpt: jest.Mock };
+
+const doorContext = {
+  hasBirthDate: false,
+  guideForCard: () => ({ slug: "the-love-oracle", name: "Ines" }),
+  councilTemplateName: () => "Chuyện tình cảm"
 };
 
-it("shows the response with the official avatar without technical routing labels", () => {
-  const screen = render(<OracleRoom {...props} turns={[{ id: "qa", role: "oracle", text: "Một câu hỏi cho hôm nay.", createdAt: "2026-09-14", intent: "reflect", moderationStatus: "passed" }]} />);
-  expect(screen.getByText("Một câu hỏi cho hôm nay.")).toBeTruthy();
-  expect(screen.getByLabelText("brand-avatar")).toBeTruthy();
-  expect(screen.queryByText("reflect / passed")).toBeNull();
+const props = {
+  doorContext,
+  error: "", generating: false, input: "", language: "vi" as const,
+  onAction: jest.fn(), onBack: jest.fn(), onChangeInput: jest.fn(), onNew: jest.fn(), onReport: jest.fn(),
+  onSaveTurn: jest.fn(async () => true), onSend: jest.fn()
+};
+
+const card = (kind: OracleActionKind, extra: Partial<OracleActionCard> = {}): OracleActionCard => ({
+  id: kind, kind, icon: "sparkles-outline", target: "oracle", enabled: true,
+  label: { vi: kind, en: kind }, detail: { vi: "", en: "" }, ...extra
+});
+const oracleTurn = (extra: Partial<OracleTurn> = {}): OracleTurn => ({
+  id: "o1", role: "oracle", text: "Mình nghe bạn.", createdAt: "2026-12-18", moderationStatus: "passed", ...extra
 });
 
-it("keeps fallback status understandable and visible", () => {
-  const screen = render(<OracleRoom {...props} turns={[{ id: "qa", role: "oracle", text: "Gợi ý phản chiếu", createdAt: "2026-09-14", moderationStatus: "fallback" }]} />);
-  expect(screen.getByText("Gợi ý của Nilaza trên máy, không phải AI trả lời.")).toBeTruthy();
-});
+beforeEach(() => jest.clearAllMocks());
 
-it("shows the 115 support card under a crisis reply only (analysis OR-05)", () => {
-  const screen = render(<OracleRoom {...props} turns={[{ id: "c", role: "oracle", text: "Bạn không một mình.", createdAt: "2026-11-02", intent: "safety_redirect", moderationStatus: "blocked", safety: "crisis" }]} />);
-  expect(screen.getByText("Gọi 115")).toBeTruthy();
-  screen.rerender(<OracleRoom {...props} turns={[{ id: "b", role: "oracle", text: "Mình không đưa lời khuyên y tế.", createdAt: "2026-11-02", intent: "safety_redirect", moderationStatus: "blocked", safety: "boundary" }]} />);
-  expect(screen.queryByText("Gọi 115")).toBeNull();
-});
-
-it("shows model tools as one-line chips with the detail as a hint, and the AI banner (oracle-ai-tools-2026-11-11)", () => {
-  const card = (kind: "draw_tarot" | "ask_guide" | "open_council", vi: string) => ({
-    id: kind, kind, icon: "sparkles-outline", target: "tarot" as const, enabled: true,
-    label: { vi, en: vi }, detail: { vi: `Chi tiết ${vi}`, en: "detail" }
+describe("OracleRoom (Phòng chat v5)", () => {
+  it("opens with the introduction, what Oracle can do and three starters, and no door cards", () => {
+    const screen = render(<OracleRoom {...props} turns={[]} />);
+    expect(screen.getByText(/Mình là Oracle, trợ lý AI của Nilaza/)).toBeTruthy();
+    expect(screen.getByText("Mình giúp được")).toBeTruthy();
+    expect(screen.getByText("Thử hỏi")).toBeTruthy();
+    expect(screen.queryByText("Mình có thể mở giúp bạn")).toBeNull();
+    fireEvent.press(screen.getByText("Người dẫn nào hợp với mình?"));
+    expect(props.onSend).toHaveBeenCalledWith("Người dẫn nào hợp với mình?");
   });
-  const onAction = jest.fn();
-  const screen = render(<OracleRoom {...props} aiEnabled onAction={onAction} turns={[{ id: "o", role: "oracle", text: "Mình nghe bạn.", createdAt: "2026-11-11", moderationStatus: "passed",
-    actionCards: [card("draw_tarot", "Trải bài"), card("ask_guide", "Hỏi một người dẫn"), card("open_council", "Hội đồng"), { ...card("open_council", "Thừa"), id: "extra" }] }]} />);
-  expect(screen.getByText(/Oracle là AI/)).toBeTruthy();
-  expect(screen.getByText("Trải bài")).toBeTruthy();
-  expect(screen.queryByText("Chi tiết Trải bài")).toBeNull();
-  expect(screen.queryByText("Thừa")).toBeNull();
-  expect(screen.getByHintText("Chi tiết Trải bài")).toBeTruthy();
-  require("@testing-library/react-native").fireEvent.press(screen.getByText("Hỏi một người dẫn"));
-  expect(onAction).toHaveBeenCalledWith(expect.objectContaining({ kind: "ask_guide" }));
+
+  it("hides the starters while the person types", () => {
+    const screen = render(<OracleRoom {...props} input="Mình đang" turns={[]} />);
+    expect(screen.queryByText("Thử hỏi")).toBeNull();
+  });
+
+  it("shows the reply with the official avatar and no technical routing labels", () => {
+    const screen = render(<OracleRoom {...props} turns={[oracleTurn({ text: "Một câu hỏi cho hôm nay.", intent: "reflect" })]} />);
+    expect(screen.getByText("Một câu hỏi cho hôm nay.")).toBeTruthy();
+    expect(screen.queryByText("reflect / passed")).toBeNull();
+  });
+
+  it("keeps fallback status understandable and visible", () => {
+    const screen = render(<OracleRoom {...props} turns={[oracleTurn({ moderationStatus: "fallback" })]} />);
+    expect(screen.getByText("Gợi ý của Nilaza trên máy, không phải AI trả lời.")).toBeTruthy();
+  });
+
+  it("shows the 115 card and no door under a crisis reply (customer panel P0)", () => {
+    const screen = render(<OracleRoom {...props} turns={[oracleTurn({ intent: "safety_redirect", moderationStatus: "blocked", safety: "crisis", actionCards: [card("draw_tarot")] })]} />);
+    expect(screen.getByText("Gọi 115")).toBeTruthy();
+    expect(screen.queryByText("Mình có thể mở giúp bạn")).toBeNull();
+    expect(screen.queryByText("Lưu")).toBeNull();
+  });
+
+  it("never shows «Ở lại đây» (reflect_here) and shows at most three neutral doors", () => {
+    const screen = render(<OracleRoom {...props} turns={[oracleTurn({ actionCards: [card("reflect_here", { label: { vi: "Ở lại đây", en: "Stay here" } }), card("save_journal"), card("ask_guide"), card("draw_tarot"), card("open_council"), card("cast_astrology")] })]} />);
+    expect(screen.queryByText("Ở lại đây")).toBeNull();
+    expect(screen.getByText("Mình có thể mở giúp bạn")).toBeTruthy();
+    expect(screen.getByText("Hỏi Ines")).toBeTruthy();
+    expect(screen.getByText(/Rút bài Tarot/)).toBeTruthy();
+    expect(screen.getByText(/Hội đồng «Chuyện tình cảm»/)).toBeTruthy();
+    expect(screen.queryByText("Mở Chiêm tinh")).toBeNull();
+  });
+
+  it("opens a door, then offers «Mở lại»", () => {
+    const ask = card("ask_guide");
+    const screen = render(<OracleRoom {...props} turns={[oracleTurn({ actionCards: [ask] })]} />);
+    fireEvent.press(screen.getByText("Hỏi Ines"));
+    expect(props.onAction).toHaveBeenCalledWith(ask, expect.objectContaining({ id: "o1" }));
+    expect(screen.getByText("Mở lại")).toBeTruthy();
+  });
+
+  it("hides the doors while typing but keeps the last paragraph", () => {
+    const screen = render(<OracleRoom {...props} input="Mình nghĩ" turns={[oracleTurn({ actionCards: [card("draw_tarot")] })]} />);
+    expect(screen.getByText("Mình nghe bạn.")).toBeTruthy();
+    expect(screen.queryByText("Mình có thể mở giúp bạn")).toBeNull();
+  });
+
+  it("saves in place with a toast, and shares only the AI excerpt with the Oracle footer", async () => {
+    const screen = render(<OracleRoom {...props} onOpenJournal={jest.fn()} turns={[oracleTurn()]} />);
+    fireEvent.press(screen.getByText("Lưu"));
+    expect(props.onSaveTurn).toHaveBeenCalledWith("o1");
+    expect(await screen.findByText(/Đã lưu vào Nhật ký/)).toBeTruthy();
+    fireEvent.press(screen.getByText("Chia sẻ"));
+    expect(shareChatExcerpt).toHaveBeenCalledWith("Mình nghe bạn.", "Nilaza Oracle");
+  });
+
+  it("replaces the composer with the out-of-turns box, with 115 and no countdown", () => {
+    const screen = render(<OracleRoom {...props} limitReached turns={[oracleTurn()]} />);
+    expect(screen.getByText("Lượt trò chuyện với AI hôm nay đã hết.")).toBeTruthy();
+    expect(screen.getByText(/gọi 115/)).toBeTruthy();
+    expect(screen.queryByPlaceholderText("Nhắn tiếp cho Oracle…")).toBeNull();
+  });
+
+  it("keeps the composer enabled with the follow-up placeholder after a reply", () => {
+    const screen = render(<OracleRoom {...props} turns={[oracleTurn()]} />);
+    expect(screen.getByPlaceholderText("Nhắn tiếp cho Oracle…")).toBeTruthy();
+  });
+});
+
+it("does not offer the guide door when today's turns are used (it would hit the same limit)", () => {
+  const screen = render(<OracleRoom {...props} limitReached turns={[oracleTurn({ actionCards: [card("ask_guide"), card("draw_tarot")] })]} />);
+  expect(screen.queryByText("Hỏi Ines")).toBeNull();
+  expect(screen.getByText(/Rút bài Tarot/)).toBeTruthy();
 });

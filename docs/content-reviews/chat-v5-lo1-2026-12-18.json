@@ -1,0 +1,52 @@
+{
+ "schemaVersion": 1,
+ "batchId": "chat-v5-lo1-2026-12-18",
+ "feature": "Phòng chat v5, Lô 1: chữ mới của khung chung, phòng Hội đồng và Oracle",
+ "dataFiles": [
+  "apps/mobile/src/features/chat/chatV5Copy.ts"
+ ],
+ "reviewedAt": "2026-12-18",
+ "editor": "phiên dựng Lô 1 (Claude Code) làm người điều phối",
+ "drafter": "Chữ gốc lấy từ bản vẽ Owner đã duyệt 15/12/2026 (ghi là chữ mẫu, chưa rà nội dung); phần còn lại do người điều phối viết; ba người rà là sub-agent độc lập khác người soạn",
+ "panel": [
+  "language-translation",
+  "safety-ethics",
+  "code-fact-check"
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "scope": "Toàn bộ chatV5Copy.ts (vi và en)",
+   "verdict": "REVISE",
+   "note": "Không có BLOCK. Không số Nil, giảm giá, đếm ngược; «lượt» không bị đọc thành tiền. Sai thật: «Thư viện Hội đồng» không có màn nào (màn gần nhất không có đường vào); «dùng Tarot như bình thường» quá rộng vì Tarot AI có giới hạn riêng; «người dẫn đường» lệch thuật ngữ; câu giới thiệu chưa nói AI không phải người thật hay chuyên gia; câu ngày sinh lẫn ngôi; «1 lượt Hội đồng» chưa nói kèm vài câu hỏi tiếp.",
+   "fixedKeys": [
+    "info.limitShared",
+    "info.limitCouncil",
+    "info.notReal",
+    "council.limitBody",
+    "council.limitAction",
+    "oracle.intro",
+    "oracle.capabilities",
+    "oracle.limitTitle",
+    "oracle.limitBody",
+    "oracle.infoLimit",
+    "oracle.door.guide",
+    "oracle.door.council",
+    "oracle.door.astrology",
+    "oracle.door.councilLibrary",
+    "oracle.door.guideList"
+   ]
+  },
+  {
+   "round": 2,
+   "scope": "Đối chiếu từng chỗ sửa với báo cáo vòng 1 (người điều phối tự kiểm, không phải người rà độc lập mới)",
+   "verdict": "PASS",
+   "note": "Mọi chỗ REVISE đã sửa, trừ hai chỗ giữ có lý do: (1) tên «Giới thiệu AI & giới hạn» giữ vì Owner đã duyệt tên menu trong bản vẽ; (2) placeholder «Mình đang nghĩ về…» giữ vì đó là câu mở đầu để người dùng gõ tiếp (đúng thiết kế), không phải lời Oracle. Chưa có vòng rà độc lập thứ hai: nên chạy lại khi Owner muốn."
+  }
+ ],
+ "openForOwner": [
+  "Cửa «Mở phòng Hội đồng» thay cho «Xem các Hội đồng mẫu / Thư viện Hội đồng» vì màn thư viện hiện không có đường vào (màn Hội đồng cũ CouncilHub không được gọi ở đâu).",
+  "Cửa Hội đồng chưa có biến thể khi hôm nay đã hết lượt; người dùng vẫn mở được phòng và nhận thông báo hết lượt khi gửi.",
+  "Chữ «còn N lượt hôm nay» của bản vẽ không làm được: máy khách không biết số lượt còn; dùng «1 lượt mỗi ngày» (mặc định hiện tại, Admin có thể đổi) và «hết lượt hôm nay» sau khi máy chủ báo."
+ ]
+}

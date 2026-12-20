@@ -3,10 +3,12 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { ImageSourcePropType, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { NativeScrollEvent, NativeSyntheticEvent } from "react-native";
 
-import { ChatComposer, ChatContextNotice, ChatMessageBubble, ChatRoomHeader, ChatSessionSummary, ChatSurface, ChatThinkingIndicator, QuickReplyRail } from "../../a2ui";
+import { ChatActionRow, ChatComposer, ChatMessageBubble, ChatRoomHeader, ChatSessionSummary, ChatSurface, ChatThinkingIndicator, QuickReplyRail } from "../../a2ui";
 import { alpha, layout, radius, spacing, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
-import { CrisisSupportCard } from "../safety/CrisisSupportCard";
+import { CrisisSupportCard, crisisSupportCopy } from "../safety/CrisisSupportCard";
+import { chatV5Copy } from "../chat/chatV5Copy";
+import { shareChatExcerpt } from "../chat/chatShare";
 import { ChatHandoffContext, Language } from "../../types";
 import { GuideFitCarryLine, GuideFitCarryRow } from "../guideFit/GuideFitCarry";
 import { GuideFitChip } from "../guideFit/GuideFitChip";
@@ -98,6 +100,7 @@ export function PersonaChatRoom({
   onReport,
   onResumeSession,
   onRetry,
+  onSaveLastInsight,
   onRateMessage,
   onSaveMessage,
   onSend,
@@ -115,6 +118,8 @@ export function PersonaChatRoom({
 }: PersonaChatRoomProps) {
   const { colors } = useTheme();
   const styles = useThemedStyles(makeStyles);
+  const v5 = chatV5Copy(language);
+  const typing = input.trim().length > 0;
   const streamedText = streamingReply?.text ?? "";
   const streaming = streamingReply?.status === "streaming" && streamedText.length > 0;
   const thinking = chatGenerating && !streaming;
@@ -135,6 +140,7 @@ export function PersonaChatRoom({
     setFollowing(true);
     scrollRef.current?.scrollToEnd({ animated: true });
   };
+  const lastGuideMessage = [...messages].reverse().find((message) => message.role === "guide" && !message.uiMetadata?.safety);
   const lastMessageForScroll = messages[messages.length - 1];
   useEffect(() => {
     // Sending (a new user message) always brings the reader back to the conversation's end.
@@ -214,11 +220,16 @@ export function PersonaChatRoom({
           <ChatRoomHeader
             activeSessionId={activeSessionId}
             avatar={personaThumbnail}
-            backLabel={language === "vi" ? "Quay lại" : "Back"}
-            menuLabel={language === "vi" ? "Thêm tùy chọn" : "More options"}
+            backLabel={v5.menu.back}
+            menuLabel={v5.menu.open}
             emptyHistoryLabel={language === "vi" ? "Chưa có cuộc trò chuyện cũ với người dẫn đường này." : "No previous chat with this guide yet."}
-            historyLabel={language === "vi" ? "Lịch sử" : "History"}
-            historyTitle={language === "vi" ? "Tiếp tục cuộc trò chuyện" : "Continue a chat"}
+            historyLabel={v5.menu.history}
+            historyTitle={v5.menu.historyTitle}
+            info={{
+              closeLabel: v5.info.close,
+              paragraphs: [transparencyBrief, personaTransparency, v5.info.limitShared, v5.info.notReal, crisisSupportCopy(language).body].filter((line) => line.trim().length > 0),
+              title: v5.info.title
+            }}
             menuActions={[
               {
                 cancelLabel: language === "vi" ? "Tiếp tục trò chuyện" : "Keep chatting",
@@ -233,10 +244,18 @@ export function PersonaChatRoom({
                 onPress: onNewChat
               },
               {
+                disabled: !lastGuideMessage,
+                icon: "bookmark-outline",
+                id: "save-to-journal",
+                label: v5.menu.saveToJournal,
+                onPress: onSaveLastInsight
+              },
+              {
                 icon: "flag-outline",
                 id: "report",
-                label: copy.report,
-                onPress: onReport
+                label: v5.menu.report,
+                onPress: onReport,
+                tone: "danger"
               }
             ]}
             onBack={onBack}
@@ -264,7 +283,7 @@ export function PersonaChatRoom({
               <GuideFitCarryRow language={language} ticked={guideFit.carry.ticked} onToggle={guideFit.carry.onToggle} onBack={guideFit.carry.onBack} />
             ) : null}
             {prefilledNote && input.trim() ? <Text testID="persona-prefilled-note" style={styles.prefilledNote}>{prefilledNote}</Text> : null}
-            {showThreadReplies ? <QuickReplyRail wrap prompts={quickReplies.slice(0, 2)} onSelect={(prompt) => onSend(prompt.label)} /> : null}
+            {showThreadReplies && !typing ? <QuickReplyRail wrap prompts={quickReplies.slice(0, 2)} onSelect={(prompt) => onSend(prompt.label)} /> : null}
             <ChatComposer
               sendLabel={language === "vi" ? "Gửi" : "Send"}
               disabled={chatGenerating}
@@ -277,12 +296,6 @@ export function PersonaChatRoom({
         }
         style={styles.surface}
       >
-        <ChatContextNotice
-          brief={transparencyBrief}
-          detail={personaTransparency}
-          detailLabel={language === "vi" ? "Chi tiết" : "Details"}
-        />
-
         {guideFit?.carry?.summaryText ? (
           <GuideFitCarryLine language={language} onView={() => setGuideFitSummaryOpen(true)} onRemove={guideFit.carry.onRemoveSummary} />
         ) : null}
@@ -317,7 +330,7 @@ export function PersonaChatRoom({
                 ? "Mình đang ở đây. Hãy chọn một gợi ý hoặc viết điều bạn muốn nhìn rõ hơn."
                 : "I am here. Choose a prompt or write what you want to see more clearly.")}
             </ChatMessageBubble>
-            <QuickReplyRail wrap prompts={quickReplies} onSelect={(prompt) => onSend(prompt.label)} />
+            {!typing ? <QuickReplyRail wrap prompts={quickReplies} onSelect={(prompt) => onSend(prompt.label)} /> : null}
           </View>
         ) : null}
 
@@ -327,21 +340,19 @@ export function PersonaChatRoom({
           <ChatMessageBubble
             action={
               message.role === "guide" ? (
-                <View style={styles.bubbleActions}>
+                <ChatActionRow
+                  saveLabel={copy.save}
+                  shareLabel={v5.actions.share}
+                  onSave={() => onSaveMessage(message)}
+                  onShare={() => { void shareChatExcerpt(message.text, v5.share.footerGuide); }}
+                >
                   <Pressable accessibilityLabel={language === "vi" ? "Phản hồi hữu ích" : "Mark as useful"} accessibilityRole="button" onPress={() => onRateMessage?.(message, "useful")} style={styles.bubbleAction}>
                     <Ionicons name="thumbs-up-outline" size={18} color={colors.gold} />
                   </Pressable>
                   <Pressable accessibilityLabel={language === "vi" ? "Phản hồi chưa hữu ích" : "Mark as not useful"} accessibilityRole="button" onPress={() => onRateMessage?.(message, "not_useful")} style={styles.bubbleAction}>
                     <Ionicons name="thumbs-down-outline" size={18} color={colors.gold} />
                   </Pressable>
-                  <Pressable accessibilityRole="button" onPress={() => onSaveMessage(message)} style={styles.bubbleAction}>
-                    <Ionicons name="bookmark-outline" size={18} color={colors.gold} />
-                    <Text style={styles.bubbleActionText}>{copy.save}</Text>
-                  </Pressable>
-                  <Pressable accessibilityLabel={copy.report} accessibilityRole="button" onPress={onReport} style={styles.bubbleAction}>
-                    <Ionicons name="flag-outline" size={18} color={colors.gold} />
-                  </Pressable>
-                </View>
+                </ChatActionRow>
               ) : undefined
             }
             author={message.role === "guide" ? personaName : language === "vi" ? "Bạn" : "You"}
