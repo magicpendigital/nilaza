@@ -175,6 +175,43 @@ Làm riêng, **sau** bước 1–3 hoặc song song nhưng không gộp chung l�
 - Khác biệt giữa mã đang chạy và mã nguồn ngoài so sánh theo ngày; mã băm của Supabase (`ezbr_sha256`) không so trực tiếp được với tệp trong repo.
 - Máy thật, app thật; Play Console, EAS, Vercel.
 
+## 9b. Kết quả thử quyền deploy (20/12/2026) và lệnh để Owner tự chạy
+
+- Kết nối Supabase của phiên cho dự án Nilaza (`etfajmrwyywokgafzxsb`) **chỉ có công cụ đọc** (liệt kê, chạy SQL, đọc nhật ký); **không có** công cụ deploy hay áp migration.
+- Phiên còn thấy một kết nối Supabase khác, trỏ tới dự án `mcy-staging` (không phải Nilaza). Agent **không dùng** nó và **không** deploy gì ở đó.
+- Vì vậy bước 1 chạy theo **cách (b)**: Owner tự chạy lệnh trên máy của mình. Agent không nhận, không nhập mật khẩu hay khóa thay Owner.
+
+**Chuẩn bị (một lần, trên máy Owner, trong thư mục repo `nilaza`):**
+
+```bash
+git fetch origin
+git switch --detach c97785b
+npx supabase login
+```
+
+(`supabase login` mở trình duyệt để Owner tự đăng nhập. Agent không thấy phần này.)
+
+**Deploy từng hàm, đúng thứ tự mục 3; dừng ngay và báo agent nếu một lệnh báo lỗi:**
+
+```bash
+npx supabase functions deploy admin-ai-council-config --project-ref etfajmrwyywokgafzxsb
+npx supabase functions deploy ai-daily-zodiac-pulse --project-ref etfajmrwyywokgafzxsb
+npx supabase functions deploy ai-daily-insight --project-ref etfajmrwyywokgafzxsb
+npx supabase functions deploy ai-astrology-insight --project-ref etfajmrwyywokgafzxsb
+npx supabase functions deploy ai-numerology-message --project-ref etfajmrwyywokgafzxsb
+npx supabase functions deploy ai-numerology-report --project-ref etfajmrwyywokgafzxsb
+npx supabase functions deploy ai-tarot-reading --project-ref etfajmrwyywokgafzxsb
+npx supabase functions deploy ai-oracle-turn --project-ref etfajmrwyywokgafzxsb
+npx supabase functions deploy ai-council --project-ref etfajmrwyywokgafzxsb
+npx supabase functions deploy ai-persona-chat --project-ref etfajmrwyywokgafzxsb
+```
+
+Ghi chú:
+- Nếu CLI báo cần Docker, thêm `--use-api` vào cuối lệnh (đóng gói trên máy chủ, không cần Docker).
+- Nếu CLI của bạn là bản mới và báo không biết `--project-ref`, thay bằng `--remote=etfajmrwyywokgafzxsb`. Nếu CLI hỏi xác nhận, đọc tên hàm và dự án rồi xác nhận; không thêm `--prune` và không thêm `--no-verify-jwt` (cả 10 hàm đang chạy với `verify_jwt` bật, giữ nguyên).
+- Không deploy `account-delete` ở lần này (bước 4, duyệt riêng).
+- Sau khi xong, báo agent. Agent đọc lại danh sách hàm (chỉ-đọc) để kiểm số phiên bản đã tăng, rồi hướng dẫn mục 6.
+
 ## 10. Câu duyệt mẫu (sao chép nếu đồng ý)
 
 - **Duyệt 0:** «Duyệt chạy 3 câu SQL chỉ-đọc ở mục 5 gói deploy 19/12.»
