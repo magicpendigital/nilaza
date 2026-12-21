@@ -60,6 +60,12 @@ export type NumerologyReportDeps = {
   resolveRoute: (userId: string, language: NumerologyLanguage) => Promise<{ route: ModelRoute; experiment: { campaignId: string; variant: string } | null }>;
   generate: (input: ReportGenerateInput) => Promise<ReportGeneration>;
   recordUsage: (row: Record<string, unknown>) => Promise<boolean>;
+  /**
+   * Optional, shadow mode only (lot J1): the independent AI judge looks at the already-checked report and returns a
+   * content-free summary that is stored in the usage row's metadata. It never changes or blocks the answer; an error or an
+   * exception is recorded as {mode:"shadow", error} and the report is delivered as before.
+   */
+  judgeShadow?: (report: { sections: Array<{ id: string; body: string }>; questions: string[] }) => Promise<Record<string, unknown>>;
   recordSafetyEvent: (row: Record<string, unknown>) => Promise<void>;
 };
 export type NumerologyReportHandlerOptions = {
@@ -151,10 +157,17 @@ export function createNumerologyReportHandler(configure: (req: Request) => Numer
         finalize = undefined;
         return json({ error: "report_unavailable", attemptCounted: true, retryable: true, nextReportAt }, 503);
       }
+      // Shadow judge (off unless REPORT_JUDGE_MODE=shadow): counts only, never affects the answer.
+      let judgeShadow: Record<string, unknown> | undefined;
+      if (deps.judgeShadow) {
+        try { judgeShadow = await deps.judgeShadow({ sections: check.output.sections, questions: check.output.questions }); }
+        catch { judgeShadow = { mode: "shadow", error: "judge_exception" }; }
+      }
       // Counts and model data only: no report text, no numbers, no block ids are stored on the server.
       const usageRecorded = await deps.recordUsage({
         user_id: userId, event_name: DELIVERED_EVENT, feature: FEATURE,
         metadata: { promptVersion: NUMEROLOGY_REPORT_PROMPT_VERSION, language: request.language, sectionCount: check.output.sections.length, model,
+          ...(judgeShadow ? { judgeShadow } : {}),
           ...(experiment ? { campaignId: experiment.campaignId, variant: experiment.variant } : {}) }
       });
       await finalize?.({ status: "ok", output: { stage: "response", validationStatus: "validated", persistenceStatus: usageRecorded ? "stored" : "usage_error", usageRecorded } });

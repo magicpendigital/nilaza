@@ -661,11 +661,11 @@
   },
   {
     "path": "supabase/functions/ai-numerology-report/index.ts",
-    "sha256": "1189660211871f2d3e80bb3bf4f048e7a557eadb86816b0e20dc8b62a763b584"
+    "sha256": "c57fd05c540cde96dd619fef0bf508a1b7b569e4947d992d461d3a28dd8df22b"
   },
   {
     "path": "supabase/functions/ai-numerology-report/handler.ts",
-    "sha256": "17151ec2636f15b0bf383c7e535887858f08cdc8c4d9e53402c9f2f1a72318a8"
+    "sha256": "f19c4f0ba551f56acc6186c59c564908497fa4b8c6cf3a70d8e61e0cd5b33b23"
   },
   {
     "path": "supabase/functions/_shared/numerology-payload.ts",
