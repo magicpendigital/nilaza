@@ -120,6 +120,8 @@ export function OracleRoom({
         : language === "vi"
           ? "Oracle đọc câu bạn kể ngay trên máy rồi gợi ý nên đi tiếp đâu. Không có AI trả lời và không gửi đi đâu."
           : "Oracle reads what you share on your device and suggests where to go next. No AI answers and nothing is sent.",
+      // S30: say plainly that the AI reads the message, but only when it really goes to AI (same condition as the line above).
+      ...(aiEnabled ? [v5.info.aiReadsA, v5.info.aiReadsB] : []),
       copy.infoLimit,
       v5.info.notReal,
       crisisSupportCopy(language).body,

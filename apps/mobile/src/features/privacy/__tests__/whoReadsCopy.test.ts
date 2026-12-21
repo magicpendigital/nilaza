@@ -68,10 +68,10 @@ describe("who-reads copy matches the copy file", () => {
   );
 
   it("fills the provider list from the public disclosure file", () => {
-    expect(disclosedProviderNames).toEqual(["DeepSeek", "Xiaomi", "Anthropic", "Google (Gemini)", "OpenAI"]);
+    expect(disclosedProviderNames).toEqual(["DeepSeek", "Anthropic", "Google (Gemini)", "OpenAI"]);
     const ai = buildWhoReadsModel("vi").sections.find((section) => section.name === "ai")!;
     const body = ai.blocks[0];
-    expect(body.kind === "text" && body.line.text).toContain("hiện gồm DeepSeek, Xiaomi, Anthropic, Google (Gemini), OpenAI;");
+    expect(body.kind === "text" && body.line.text).toContain("hiện gồm DeepSeek, Anthropic, Google (Gemini), OpenAI;");
     const custom = buildWhoReadsModel("en", { providerNames: ["A", "B"] }).sections.find((section) => section.name === "ai")!;
     const customBody = custom.blocks[0];
     expect(customBody.kind === "text" && customBody.line.text).toContain("currently including A, B;");

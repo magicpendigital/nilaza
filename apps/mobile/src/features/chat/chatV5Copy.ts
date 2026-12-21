@@ -26,6 +26,15 @@ export type ChatV5Copy = {
     limitShared: string;
     limitCouncil: string;
     notReal: string;
+    /**
+     * S30 (Owner 21/12/2026): two short paragraphs for the ⓘ sheet of every AI room, shown only when the message really
+     * goes to AI. Wording chosen by the Owner and reviewed in docs/content-reviews/s30-info-sheet-2026-12-21.json; the
+     * provider names are fixed text on purpose (not {providerList}). Do not add claims about storage, deletion or privacy.
+     */
+    aiReadsA: string;
+    aiReadsB: string;
+    /** Label of the link row to the privacy page, shared by the Council and the guide chat (Oracle keeps oracle.infoPrivacyLink). */
+    privacyLink: string;
   };
   actions: { save: string; saved: string; share: string };
   toast: { saved: string; view: string };
@@ -98,7 +107,10 @@ const vi: ChatV5Copy = {
     close: "Đã hiểu",
     limitShared: "Mỗi ngày có một số lượt trò chuyện với AI; người dẫn và Oracle dùng chung số lượt này. Lượt mới mở lại vào ngày mai.",
     limitCouncil: "Hội đồng mở 1 lần mỗi ngày, kèm vài câu hỏi tiếp trong cùng cuộc. Lượt mới mở lại vào ngày mai.",
-    notReal: "Người dẫn, Hội đồng và Oracle là AI, không phải người thật hay chuyên gia. AI có thể trả lời chưa đúng hoặc chưa phù hợp, và không thể biết chắc điều sẽ xảy ra. Câu trả lời không thay thế bác sĩ, luật sư hay chuyên gia."
+    notReal: "Người dẫn, Hội đồng và Oracle là AI, không phải người thật hay chuyên gia. AI có thể trả lời chưa đúng hoặc chưa phù hợp, và không thể biết chắc điều sẽ xảy ra. Câu trả lời không thay thế bác sĩ, luật sư hay chuyên gia.",
+    aiReadsA: "AI có đọc không? Có, để trả lời bạn. Tin nhắn của bạn đi qua máy chủ Nilaza tới một nhà cung cấp AI rồi tới mô hình viết câu trả lời.",
+    aiReadsB: "Nilaza dùng nhiều nhà cung cấp, hiện có Anthropic, Google (Gemini), OpenAI và một số bên khác; danh sách có thể thay đổi.",
+    privacyLink: "Ai đọc được chuyện bạn kể"
   },
   actions: { save: "Lưu", saved: "Đã lưu", share: "Chia sẻ" },
   toast: { saved: "Đã lưu vào Nhật ký", view: "Xem" },
@@ -187,7 +199,10 @@ const en: ChatV5Copy = {
     close: "Got it",
     limitShared: "Each day there is a set number of AI chat turns; guides and Oracle share them. New turns open tomorrow.",
     limitCouncil: "The Council opens once a day, with a few follow-up questions in the same session. A new one opens tomorrow.",
-    notReal: "Guides, the Council and Oracle are AI, not real people or experts. The AI can be wrong or unsuitable, and cannot know what will happen. Its answers do not replace a doctor, lawyer or other professional."
+    notReal: "Guides, the Council and Oracle are AI, not real people or experts. The AI can be wrong or unsuitable, and cannot know what will happen. Its answers do not replace a doctor, lawyer or other professional.",
+    aiReadsA: "Does the AI read it? Yes, to reply to you. Your message goes through the Nilaza server to an AI provider, then to the model that writes the reply.",
+    aiReadsB: "Nilaza uses several providers, currently including Anthropic, Google (Gemini), OpenAI and others; the list can change.",
+    privacyLink: "Who can read what you tell Nilaza"
   },
   actions: { save: "Save", saved: "Saved", share: "Share" },
   toast: { saved: "Saved to Journal", view: "View" },

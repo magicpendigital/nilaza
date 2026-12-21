@@ -1,0 +1,230 @@
+{
+ "schemaVersion": 1,
+ "taskId": "s30-info-sheet-2026-12-21",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane mobile: thêm hai đoạn «AI có đọc không?» vào bảng ⓘ của Oracle, Hội đồng và phòng người dẫn, và dòng liên kết «Ai đọc được chuyện bạn kể ›» ở Hội đồng và phòng người dẫn (S30 theo quyết định của Owner 21/12/2026). Chỉ phía app, không máy chủ.",
+ "goal": "Bảng ⓘ của ba phòng chat nói thẳng rằng AI có đọc tin nhắn để trả lời, đi qua máy chủ Nilaza tới một nhà cung cấp AI rồi tới mô hình, nêu nhà cung cấp theo chữ Owner chốt, và Hội đồng cùng phòng người dẫn có đường tới trang riêng tư như Oracle. Không làm thẻ riêng.",
+ "successCriteria": [
+  "Oracle (đã đăng nhập và AI bật): bảng ⓘ có hai đoạn mới ngay sau câu «Oracle là AI…» đúng chữ vi/en trong hồ sơ rà chữ (băm trong docs/content-reviews/s30-info-sheet-2026-12-21.json); khi AI tắt (không có máy chủ hoặc chưa đăng nhập) hai đoạn không hiện và bảng giữ nguyên như hôm nay.",
+  "Hội đồng và phòng người dẫn: hai đoạn mới và dòng liên kết «Ai đọc được chuyện bạn kể ›» chỉ hiện khi đã đăng nhập (có đường tới trang); khi chưa đăng nhập bảng giữ nguyên như hôm nay.",
+  "Bấm liên kết đóng bảng, mở trang riêng tư trong Hồ sơ và Back trả về đúng phòng chat đang mở (cơ chế setProfileReturnsToChat sẵn có của Oracle).",
+  "Không câu nào hứa về việc lưu, xóa hay riêng tư của nhà cung cấp; không «bạn có thể tắt AI»; 115 vẫn là nguồn khẩn duy nhất.",
+  "Kiểm thử mới: hai đoạn đúng chữ khi và chỉ khi đủ điều kiện, liên kết gọi đúng hàm, chuỗi vi/en cùng tồn tại; typecheck, bộ kiểm thử mobile, validate:data, validate:governance, design:contract-check, admin:check đạt."
+ ],
+ "writeScope": [
+  "apps/mobile/App.tsx",
+  "apps/mobile/src/features/chat/chatV5Copy.ts",
+  "apps/mobile/src/features/chat/__tests__/chatV5Copy.test.ts",
+  "apps/mobile/src/features/oracle/OracleRoom.tsx",
+  "apps/mobile/src/features/oracle/__tests__/OracleRoom.test.tsx",
+  "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+  "apps/mobile/src/features/council/__tests__/AiCouncilRoom.test.tsx",
+  "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+  "apps/mobile/src/features/persona/__tests__/PersonaChatRoom.test.tsx",
+  "apps/admin/workflow-catalog.js",
+  "PLAN.md",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/OWNER_QUEUE.md",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "docs/content-reviews/s30-info-sheet-2026-12-21.json",
+  "docs/customer-reviews/s30-info-sheet-2026-12-21.md",
+  "docs/design/ux-analysis/s30-info-sheet-2026-12-21.md",
+  "packages/agent-config/ai-provider-disclosure.json",
+  "apps/mobile/src/features/privacy/__tests__/whoReadsCopy.test.ts"
+ ],
+ "untouchedSurfaces": [
+  "Trang «Ai đọc được chuyện bạn kể» (whoReadsCopy.ts, WhoReadsScreen) và model-router.ts: giữ nguyên; danh sách nhà cung cấp ở trang riêng tư chỉ đổi dữ liệu (bỏ Xiaomi theo Owner 21/12); mặc định dự phòng Xiaomi trong model-router.ts là bước riêng.",
+  "Bảng ⓘ trong màn chi tiết người dẫn (GuideDetail) và dòng «privacy» của persona-roster-v4.json: giữ nguyên, ghi là việc sau.",
+  "Edge Function, SQL, bí mật, cài đặt Supabase/Vercel/GitHub/EAS/Play, .env, bản dựng AAB.",
+  "Nút «Đã hiểu» dùng chung, dòng «Đăng nhập để xem trang…» của khách và việc làm rõ lưu trữ cho bộ nhớ trả phí: lô sau."
+ ],
+ "impact": {
+  "entryPoint": "Chat › Oracle, Hội đồng hoặc phòng người dẫn › biểu tượng ⓘ hoặc ⋮ › Giới thiệu AI & giới hạn; liên kết dẫn tới Hồ sơ › Ai đọc được chuyện bạn kể, Back về đúng phòng.",
+  "dataWrite": "Không ghi dữ liệu; chỉ thêm chữ vào bảng.",
+  "backendContract": "Không đổi API, Edge Function hay SQL.",
+  "adminVisibility": "Không đổi Admin ngoài băm của workflow-catalog (App.tsx đổi nên phải ghim lại băm).",
+  "privacySafety": "Chữ nói đúng đường đi của tin nhắn đã đối chiếu với mã (agent độc lập) và không hứa về lưu trữ; trang riêng tư vẫn giữ phần OpenRouter và «chưa xác nhận». Điều kiện phát hành: Admin bật các nhà cung cấp được nêu và danh sách ở trang riêng tư được chỉnh cùng đợt.",
+  "observability": "Không thêm sự kiện.",
+  "rollback": "Revert commit; bảng ⓘ về như cũ.",
+  "surfacesUntouched": "Trang riêng tư, GuideDetail, Admin, backend."
+ },
+ "canonicalContracts": [
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "docs/content-reviews/s30-info-sheet-2026-12-21.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "reason": "Quy tắc repo và lệnh kiểm cho thay đổi ứng dụng.",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "reason": "Giao thức kế hoạch và QC yêu cầu hồ sơ và preflight.",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "reason": "Bảng định tuyến lệnh kiểm theo loại việc.",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+  },
+  {
+   "path": "apps/mobile/src/features/oracle/OracleRoom.tsx",
+   "reason": "Bảng ⓘ của Oracle (mảng paragraphs và link).",
+   "sha256": "a5fc3e84e2633fff8e86f560a02ce13060d543a834ca45f6f1bef55e513c634b"
+  },
+  {
+   "path": "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+   "reason": "Bảng ⓘ của Hội đồng, chưa có liên kết.",
+   "sha256": "c1b96f4cb0a3707e0ec9f65e514b3c7d01751b07771ee25c0440060c83c7eefe"
+  },
+  {
+   "path": "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+   "reason": "Bảng ⓘ của phòng người dẫn, chưa có liên kết.",
+   "sha256": "0c670fe4efd13f8142150964ac4f738e30d2c1d5d120db9952fc99b4cc6b4a01"
+  },
+  {
+   "path": "apps/mobile/src/a2ui/chat.tsx",
+   "reason": "ChatInfoSheetBody hiển thị paragraphs và link; không đổi.",
+   "sha256": "24d812406f1654a58a1296e89c455c498397d9a68e6ca3a4dcbc485a064768b8"
+  },
+  {
+   "path": "apps/mobile/src/features/chat/chatV5Copy.ts",
+   "reason": "Chuỗi dùng chung của phòng chat v5.",
+   "sha256": "37dc09dd8727cd68f0170543fd85ce3351176306d0cdf859ffa2de8fd8b63ae1"
+  },
+  {
+   "path": "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+   "reason": "Trang riêng tư giữ nguyên các câu về OpenRouter và giữ dữ liệu; bảng ⓘ không lặp lại.",
+   "sha256": "5c9bd712951e8db943c58433678aa18009e813e6eea2bb1b8a92cb8b93efde1b"
+  },
+  {
+   "path": "docs/design/ARTIFACT_REGISTRY.json",
+   "reason": "Mục chat-s30-info-sheet-2026-12-21 ghi duyệt thiết kế của Owner 21/12.",
+   "sha256": "4bc3017852b6abb312cc393fa312dd3efbb69bdf92c37705bde30500967880c7"
+  },
+  {
+   "path": "docs/content-reviews/s30-info-sheet-2026-12-21.json",
+   "reason": "Kết quả rà chữ 5 vòng và điều kiện phát hành.",
+   "sha256": "79c4e986018c8b17e9c80b84e2d98e2505e4bbef75ffc6b4f079259963a38bde"
+  },
+  {
+   "path": "PLAN.md",
+   "reason": "Cần ghi quyết định S30 và S32.",
+   "sha256": "805848e7da466b0af3b89775eebfb2aecdcce960408a229ec2438649f4ef422f"
+  },
+  {
+   "path": "docs/design/SCREEN_CONTRACTS.json",
+   "reason": "Thêm bảng chat5-S30 và sửa gaps cust-priv-Privacy.",
+   "sha256": "6b2c489ff4804603d036868a7a5b4666868e429892add986debafaa9a0246f27"
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Hồ sơ viết và preflight chạy trước khi sửa mã."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Phân tích UX, bản vẽ trên canvas, bảng khách hàng và Owner duyệt 21/12/2026 đã ghi trong registry trước khi viết mã."
+  },
+  {
+   "name": "nilaza-content-review",
+   "decision": "verified-current",
+   "evidence": "Ba người rà độc lập, năm vòng; kết quả và điều kiện phát hành trong hồ sơ rà chữ."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Năm chân dung giả định đã phản biện bản vẽ; vòng trả lời lại và rà trên bản dựng sẽ chạy sau khi dựng."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "Chỉ chữ và props trong repo; không thêm gói."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Không chạm đối tượng cơ sở dữ liệu hay quyền.",
+  "sensitiveData": "Không dữ liệu người dùng; không ghi email hỗ trợ.",
+  "secretsLogging": "Không đọc hay ghi bí mật; không đọc .env.",
+  "externalInput": "Không thêm đầu vào ngoài.",
+  "dependencies": "Không thêm gói.",
+  "migrationRelease": "Không migration hay deploy; đẩy lên main dựng lại Admin staging.",
+  "stopCondition": "Dừng nếu chữ cần khác chữ đã rà hoặc nếu một câu hứa điều chưa kiểm chứng.",
+  "unresolvedHighRisks": []
+ },
+ "designReview": {
+  "status": "owner-approved",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-chat-s30-2026-12-21",
+  "screens": [
+   "A1 Oracle đã đăng nhập, AI bật",
+   "A2 chữ 150%",
+   "A3 Oracle khách hoặc AI tắt",
+   "B1 Hội đồng",
+   "B2 phòng người dẫn (Runa)"
+  ],
+  "ownerApprovalReference": "docs/design/ARTIFACT_REGISTRY.json entry chat-s30-info-sheet-2026-12-21: Owner 21/12/2026 «Đồng ý duyệt thiết kế S30 bản 2 với phạm vi Oracle, Hội đồng và người dẫn», chữ đoạn 1 và đoạn 2 do Owner chỉnh và chốt cùng ngày, «Bắt đầu viết mã».",
+  "contractScreens": [
+   "chat5-S30"
+  ]
+ },
+ "customerReview": {
+  "personas": [
+   "gen_z_discovery_customer_qa_agent",
+   "emotional_reflection_customer_qa_agent",
+   "wisdom_mentor_customer_qa_agent",
+   "social_sharer_customer_qa_agent",
+   "premium_buyer_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/s30-info-sheet-2026-12-21.md",
+  "purchasePsychology": "Không mời mua, không đếm ngược hay giảm giá giả; giá trị là nói rõ AI có đọc trước khi người dùng kể thêm.",
+  "shareMotivation": "Không có chia sẻ ngoài; sự rõ ràng về riêng tư là giá trị chính."
+ },
+ "validationCommands": [
+  "npm run feature:preflight -- --record docs/feature-plans/s30-info-sheet-2026-12-21.json",
+  "node scripts/feature-preflight.mjs --ci --base origin/main",
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "npm run validate:data",
+  "npm run validate:governance",
+  "npm run design:contract-check",
+  "npm run admin:check",
+  "node scripts/check-plan-size.mjs"
+ ],
+ "managerTestPath": "Đăng nhập › Chat › Oracle › ⓘ: thấy hai đoạn «AI có đọc không?»; bấm «Ai đọc được chuyện bạn kể» mở trang, Back về Oracle. Lặp lại ở Hội đồng và ở một phòng người dẫn. Chưa đăng nhập hoặc AI tắt: không thấy hai đoạn.",
+ "residualRisk": "Chưa thử trên máy thật (chữ 150% và 200%, TalkBack, bảng dài cuộn). Cấu hình Admin thật chưa đọc: cần Owner xác nhận ba nhà cung cấp được nêu đang bật và chỉnh ai-provider-disclosure.json cùng đợt. AI rà chữ, chưa có chuyên gia người. Vòng trả lời lại của chân dung chưa chạy trên bản dựng.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false,
+  "databaseRead": "None."
+ },
+ "workingTreeReview": {
+  "paths": [
+   "PLAN.md",
+   "apps/admin/workflow-catalog.js",
+   "apps/mobile/App.tsx",
+   "apps/mobile/src/features/chat/__tests__/chatV5Copy.test.ts",
+   "apps/mobile/src/features/chat/chatV5Copy.ts",
+   "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+   "apps/mobile/src/features/council/__tests__/AiCouncilRoom.test.tsx",
+   "apps/mobile/src/features/oracle/OracleRoom.tsx",
+   "apps/mobile/src/features/oracle/__tests__/OracleRoom.test.tsx",
+   "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+   "apps/mobile/src/features/persona/__tests__/PersonaChatRoom.test.tsx",
+   "docs/OWNER_QUEUE.md",
+   "docs/content-reviews/s30-info-sheet-2026-12-21.json",
+   "docs/customer-reviews/s30-info-sheet-2026-12-21.md",
+   "docs/design/ARTIFACT_REGISTRY.json",
+   "docs/design/SCREEN_CONTRACTS.json",
+   "docs/design/ux-analysis/s30-info-sheet-2026-12-21.md"
+  ],
+  "note": "Tài liệu thiết kế/rà chữ tạo trước hồ sơ (bước thiết kế do Owner yêu cầu); mã, kiểm thử, PLAN, hàng chờ và băm Admin viết sau preflight lần đầu. Tất cả chưa commit."
+ },
+ "note": "Lô mã S30 sau «Bắt đầu viết mã» của Owner 21/12/2026. Hồ sơ lập TRƯỚC khi sửa mã. Mỗi lần đẩy lên main là deploy Admin staging."
+}

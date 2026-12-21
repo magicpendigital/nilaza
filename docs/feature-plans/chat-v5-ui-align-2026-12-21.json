@@ -63,12 +63,12 @@
     },
     {
       "path": "docs/design/ARTIFACT_REGISTRY.json",
-      "sha256": "2ff8afbe1121a9a6c50bd20cfe3ed1b72431545c260d9dda993f764f1de46119",
+      "sha256": "4bc3017852b6abb312cc393fa312dd3efbb69bdf92c37705bde30500967880c7",
       "reason": "Entry chat-room-v5-2026-12-15 đã thêm ghi nhận Owner duyệt Bản 4 và CV1–CV5 ngày 20/12/2026."
     },
     {
       "path": "docs/design/SCREEN_CONTRACTS.json",
-      "sha256": "3d4231ad70dae3d8bb552bd23728b5d4edf0ef7443fb99a89ea43d16e8fe8b1e",
+      "sha256": "af02b0825bfb0f79997bbb7198b9c202415a43211e7f0a585859f79871421dda",
       "reason": "Hàng chat5-Oracle và chat5-Overlays thêm ghi chú Lô 1.2."
     }
   ],

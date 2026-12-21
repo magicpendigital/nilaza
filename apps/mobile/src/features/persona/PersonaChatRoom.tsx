@@ -47,6 +47,11 @@ export type PersonaChatRoomProps = {
   onBack: () => void;
   onChangeInput: (text: string) => void;
   onNewChat: () => void;
+  /**
+   * Opens the privacy page «Ai đọc được chuyện bạn kể» from the ⓘ sheet (S30). Pass it only for a signed-in person: with it the
+   * sheet also says that the AI reads the message; without it the sheet stays as it was.
+   */
+  onOpenWhoReads?: () => void;
   onReport: () => void;
   onResumeSession: (sessionId: string) => void;
   onRetry?: () => void;
@@ -97,6 +102,7 @@ export function PersonaChatRoom({
   onBack,
   onChangeInput,
   onNewChat,
+  onOpenWhoReads,
   onReport,
   onResumeSession,
   onRetry,
@@ -227,7 +233,8 @@ export function PersonaChatRoom({
             historyTitle={v5.menu.historyTitle}
             info={{
               closeLabel: v5.info.close,
-              paragraphs: [transparencyBrief, personaTransparency, v5.info.limitShared, v5.info.notReal, crisisSupportCopy(language).body].filter((line) => line.trim().length > 0),
+              link: onOpenWhoReads ? { label: v5.info.privacyLink, onPress: onOpenWhoReads } : undefined,
+              paragraphs: [transparencyBrief, personaTransparency, v5.info.limitShared, ...(onOpenWhoReads ? [v5.info.aiReadsA, v5.info.aiReadsB] : []), v5.info.notReal, crisisSupportCopy(language).body].filter((line) => line.trim().length > 0),
               title: v5.info.title
             }}
             menuActions={[

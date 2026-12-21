@@ -116,6 +116,11 @@ export type AiCouncilRoomProps = {
   limitReached?: boolean;
   /** Leaves the council for the guide list, offered when no turn is left today. */
   onChatWithGuide?: () => void;
+  /**
+   * Opens the privacy page «Ai đọc được chuyện bạn kể» from the ⓘ sheet (S30). Pass it only for a signed-in person: with it the
+   * sheet also says that the AI reads the message; without it the sheet stays as it was.
+   */
+  onOpenWhoReads?: () => void;
 };
 
 export function AiCouncilRoom({
@@ -159,6 +164,7 @@ export function AiCouncilRoom({
   onReportTurn,
   limitReached,
   onChatWithGuide,
+  onOpenWhoReads,
   sessionSummaries,
   setupExpanded,
   template,
@@ -224,8 +230,10 @@ export function AiCouncilRoom({
         historyTitle={language === "vi" ? "Tiếp tục hội đồng" : "Continue a council"}
         info={{
           closeLabel: v5.info.close,
+          link: onOpenWhoReads ? { label: v5.info.privacyLink, onPress: onOpenWhoReads } : undefined,
           paragraphs: [
             councilNotice,
+            ...(onOpenWhoReads ? [v5.info.aiReadsA, v5.info.aiReadsB] : []),
             vi
               ? "Mỗi người dẫn là AI được thiết kế theo một góc nhìn riêng, không phải người thật hay đại diện chính thức cho bất kỳ nhân vật, tác giả hoặc tổ chức nào."
               : "Each guide is a designed AI persona with a distinct lens, not a real person or an official representative of any figure, author, or organization.",
