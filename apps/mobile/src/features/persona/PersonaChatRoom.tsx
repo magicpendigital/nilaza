@@ -282,15 +282,14 @@ export function PersonaChatRoom({
                 onPress={jumpToLatest}
                 style={styles.jumpChip}
               >
-                <Ionicons name="arrow-down-outline" size={16} color={colors.gold} />
-                <Text style={styles.jumpText}>{language === "vi" ? "Xem phần mới nhất" : "Show newest"}</Text>
+                <Text style={styles.jumpText}>{language === "vi" ? "Xuống cuối ↓" : "Jump to latest ↓"}</Text>
               </Pressable>
             ) : null}
             {guideFit?.carry?.showRow ? (
               <GuideFitCarryRow language={language} ticked={guideFit.carry.ticked} onToggle={guideFit.carry.onToggle} onBack={guideFit.carry.onBack} />
             ) : null}
             {prefilledNote && input.trim() ? <Text testID="persona-prefilled-note" style={styles.prefilledNote}>{prefilledNote}</Text> : null}
-            {showThreadReplies && !typing ? <QuickReplyRail wrap prompts={quickReplies.slice(0, 2)} onSelect={(prompt) => onSend(prompt.label)} /> : null}
+            {showThreadReplies && !typing ? <QuickReplyRail wrap prompts={quickReplies.slice(0, 1)} onSelect={(prompt) => onSend(prompt.label)} /> : null}
             <ChatComposer
               sendLabel={language === "vi" ? "Gửi" : "Send"}
               disabled={chatGenerating}
@@ -351,7 +350,7 @@ export function PersonaChatRoom({
                   saveLabel={copy.save}
                   shareLabel={v5.actions.share}
                   onSave={() => onSaveMessage(message)}
-                  onShare={() => { void shareChatExcerpt(message.text, v5.share.footerGuide); }}
+                  onShare={() => { void shareChatExcerpt(message.text, `${personaName} · ${v5.share.footerGuide}`); }}
                 >
                   <Pressable accessibilityLabel={language === "vi" ? "Phản hồi hữu ích" : "Mark as useful"} accessibilityRole="button" onPress={() => onRateMessage?.(message, "useful")} style={styles.bubbleAction}>
                     <Ionicons name="thumbs-up-outline" size={18} color={colors.gold} />

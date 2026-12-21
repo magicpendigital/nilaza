@@ -113,7 +113,7 @@ describe("AiCouncilRoom (Phòng chat v5)", () => {
     expect(screen.getByText("Hôm nay bạn đã dùng 1 lượt Hội đồng.")).toBeTruthy();
     expect(screen.getByText("AI mô phỏng · hết lượt hôm nay")).toBeTruthy();
     expect(screen.queryByPlaceholderText("Hỏi tiếp hội đồng…")).toBeNull();
-    fireEvent.press(screen.getByText("Mở danh sách người dẫn"));
+    fireEvent.press(screen.getByText("Trò chuyện với một người dẫn"));
     expect(onChatWithGuide).toHaveBeenCalled();
   });
 });

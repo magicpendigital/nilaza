@@ -6213,6 +6213,10 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             recordEvent("oracle_session_started");
           })
         })}
+        onRateTurn={(turnId, rating) => {
+          recordEvent("oracle_reply_feedback", { turnId, rating });
+          showToast(language === "vi" ? "Cảm ơn bạn đã phản hồi." : "Thanks for the feedback.");
+        }}
         onReport={reportLatestOracleReply}
         onSaveTurn={saveOracleTurn}
         onSend={sendOracleMessage}
