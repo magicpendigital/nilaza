@@ -16,10 +16,11 @@
     "supabase/functions/ai-numerology-report/",
     "docs/release/judge-shadow-2026-12-21/",
     "docs/proposals/",
-    "PLAN.md"
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js"
   ],
   "untouchedSurfaces": [
-    "No migration or SQL, no Admin or mobile code, no other Edge Function, no secret or setting, no deploy."
+    "No migration or SQL, no mobile code, no other Edge Function, no secret or setting, no deploy. apps/admin/workflow-catalog.js changes only 3 source digests (App.tsx stale since main; handler.ts, index.ts changed here); no Admin behaviour change."
   ],
   "impact": {
     "entryPoint": "ai-numerology-report Edge Function (report generation); active only after the Owner deploys and sets REPORT_JUDGE_MODE=shadow.",
@@ -117,7 +118,8 @@
       "supabase/functions/_shared/report-judge_test.ts",
       "supabase/functions/ai-numerology-report/handler.ts",
       "supabase/functions/ai-numerology-report/handler_test.ts",
-      "supabase/functions/ai-numerology-report/index.ts"
+      "supabase/functions/ai-numerology-report/index.ts",
+      "apps/admin/workflow-catalog.js"
     ],
     "note": "Branch from origin/main 5e565fc."
   },

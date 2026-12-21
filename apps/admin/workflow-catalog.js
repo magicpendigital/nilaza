@@ -445,7 +445,7 @@
   },
   {
     "path": "apps/mobile/App.tsx",
-    "sha256": "d3cbc2b74eacd325d8d37f89fae00beaa063f7221fcafc06f06b1140ed5e8623"
+    "sha256": "2badc93c78e892f4f5118a48e36094a76e9162c3426dca7e53d9c6596314d1d5"
   },
   {
     "path": "docs/FEATURE_PRD.md",
@@ -661,11 +661,11 @@
   },
   {
     "path": "supabase/functions/ai-numerology-report/index.ts",
-    "sha256": "1189660211871f2d3e80bb3bf4f048e7a557eadb86816b0e20dc8b62a763b584"
+    "sha256": "c57fd05c540cde96dd619fef0bf508a1b7b569e4947d992d461d3a28dd8df22b"
   },
   {
     "path": "supabase/functions/ai-numerology-report/handler.ts",
-    "sha256": "17151ec2636f15b0bf383c7e535887858f08cdc8c4d9e53402c9f2f1a72318a8"
+    "sha256": "f19c4f0ba551f56acc6186c59c564908497fa4b8c6cf3a70d8e61e0cd5b33b23"
   },
   {
     "path": "supabase/functions/_shared/numerology-payload.ts",
