@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "taskId": "judge-p0d-results-2026-12-21",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane AI runtime docs: record the P0d measurement results and the Owner decisions J1, J2, J5 in the judge dossier; documentation only.",
+  "goal": "Owner ran the P0d bench on 21/12/2026 and chose J1, J2 and J5 as proposed. This lot records the measured results (with what is and is not verified), the decisions, and the next step in the dossier and PLAN.md. No code, Edge Function, SQL, secret or setting is changed or deployed.",
+  "successCriteria": [
+    "A results document states the measured numbers, the 429 incident, the v1 vs v2 comparison limit and what is unverified.",
+    "The dossier marks J1, J2, J3 (in principle), J4 and J5 as decided and says J5 is per chapter.",
+    "PLAN.md records the lot."
+  ],
+  "writeScope": [
+    "docs/proposals/",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "No code, Edge Function, SQL, secret, setting or app screen."
+  ],
+  "impact": {
+    "entryPoint": "Owner and developers read the dossier; no user-facing change.",
+    "dataWrite": "None: documentation drafts only, no database or file store is written.",
+    "backendContract": "None changed.",
+    "canonicalContract": "docs/proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md; Owner message 21/12/2026 (results and \"Theo đề xuất\").",
+    "adminVisibility": "None in this lot: drafts only, no Admin screen or setting is touched.",
+    "privacySafety": "Only synthetic test results are recorded; no key, no real user data.",
+    "observability": "None: no logs, traces or metrics are added or changed by this documentation lot.",
+    "rollback": "Revert the PR; drafts only.",
+    "surfacesIntentionallyUntouched": "All code, Edge Functions, Admin, mobile app, Play Console.",
+    "agentHandoff": "Agent writes documentation only; the next lots (shadow code, deploy) need separate approval."
+  },
+  "canonicalContracts": [
+    "docs/proposals/ADVISOR_REPORT_PIPELINE_2026-12-05.vi.md, section 10 (lot P0)",
+    "supabase/functions/ai-numerology-report/handler.ts and _shared/numerology-report-prompt.ts (current production check, read only)",
+    "scripts/report-bench/judge.ts (judge client and questions, unchanged)",
+    "https://aistudio.google.com/docs/decisions-api (not re-read in this lot; price and retention not verified verbatim)"
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Developer measurement tool. No screen, flow or user-visible copy is added or changed; the Vietnamese texts are test data that never reach users."
+  },
+  "allowedDataClasses": [
+    "sanitized_project_context",
+    "synthetic_numerology_test_scenarios"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Guardrails and approval boundaries.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "AI runtime route and owners.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Impact brief and validation matrix.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/proposals/REPORT_BENCH_P0D_2026-12-21.vi.md",
+      "reason": "The guide the Owner followed to run the measurement whose results this lot records.",
+      "sha256": "43e4d0813aa237b86c0af9f698302f8817789d7f87ca195ad2fac437766aeb63"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, approval boundary and validation matrix applied."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "The judge exists only inside the bench with synthetic data; production sensitive-data routing (OpenRouter with ZDR) is untouched; the agent reads no key."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Checked: no user-visible change, recorded as an exemption with a reason."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "The judge client of lot P0b is reused; only the question wording and an option are added. The Decisions API documentation was not re-read; price and data-use terms remain unverified verbatim."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://aistudio.google.com/docs/decisions-api",
+      "reason": "Request and response shape of gemini-decision-1 used by the reused judge client; no new API feature is used in this lot.",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No authorization or RLS change.",
+    "sensitiveData": "Synthetic texts only.",
+    "secretsLogging": "GEMINI_API_KEY is read from the process environment only in a real run, sent only in the x-goog-api-key header by the reused client, never printed or written; the agent never reads it.",
+    "externalInput": "Command-line options validated; the tool has no option to read a file or a name; judge responses are parsed defensively and an invalid answer is a failure, not a pass.",
+    "dependencies": "No dependency change.",
+    "migrationRelease": "No migration, deploy or release.",
+    "stopCondition": "Stop if the lot would need SQL, an Edge deploy, a setting, reading or setting a key, production data, or a paid call made by the agent.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/feature-plans/judge-p0d-results-2026-12-21.json",
+      "docs/proposals/AI_JUDGE_PRODUCTION_2026-12-20.vi.md",
+      "docs/proposals/REPORT_BENCH_P0D_RESULTS_2026-12-21.vi.md"
+    ],
+    "note": "Branch from origin/main 1d28f38."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --record docs/feature-plans/judge-p0d-fresh-set-2026-12-21.json",
+    "npm run report-bench:test",
+    "npm run report-bench:judge-eval:dry-run"
+  ],
+  "managerTestPath": "Run npm run report-bench:judge-eval:dry-run -- --set fresh to see the counts; follow the P0d guide to run v1 and v2 once each with your own key.",
+  "residualRisk": "Fresh texts are written by AI sub-agents (blind to the questions) and cross-checked by another AI, not by a human; the Owner should read the disputed list. About 100 texts give wide confidence intervals. v2 is measured once and must not be tuned on this set. Price and data terms of the Decisions API are unverified verbatim.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}
