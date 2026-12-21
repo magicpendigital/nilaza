@@ -8,6 +8,7 @@ import { featureEnabledStrict } from "../_shared/feature-switch.ts";
 import { resolveGlobalPrompt } from "../_shared/global-prompt.ts";
 import { numerologyReportDailyLimits } from "../_shared/account-tier-policy.ts";
 import { PREMIUM_ENTITLEMENTS, resolveServerTier } from "../_shared/premium-entitlement.ts";
+import { judgeReportShadow, reportJudgeMode } from "../_shared/report-judge.ts";
 import { ATTEMPT_EVENT, createNumerologyReportHandler, DELIVERED_EVENT, FEATURE } from "./handler.ts";
 
 // Bản đồ số "Báo cáo tổng hợp" (Owner decisions 2026-11-28). Reads run with the caller's own client (user JWT) under
@@ -48,6 +49,8 @@ const handler = createNumerologyReportHandler(req => {
     // Active route only: no campaign client is passed, so no model campaign is read for this feature.
     resolveRoute: (userId, language) => resolveFeatureRoute(supabase, FEATURE, userId, { locale: language }),
     generate: input => generateWithModelRoute({ ...input, supabase }),
+    // Shadow AI judge: only when the secret REPORT_JUDGE_MODE is exactly "shadow"; otherwise undefined and nothing is sent to Google.
+    judgeShadow: reportJudgeMode(name => Deno.env.get(name)) === "shadow" ? report => judgeReportShadow(report) : undefined,
     recordUsage: async row => {
       // Lô 2.3 (18/12/2026): usage_events and safety_events are written only by the server (migration 20261218120000),
       // through insertServerEvent; the rows carry the user id the handler verified from the JWT.
