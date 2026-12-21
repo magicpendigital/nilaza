@@ -114,12 +114,12 @@
   {
    "path": "PLAN.md",
    "reason": "Cần ghi quyết định S30 và S32.",
-   "sha256": "5043157062eccb7beaa45ffce8abc06bb096a4a0e29fa5e17a507b10139a54c8"
+   "sha256": "7667e1900f43c9724eea5905dca8046c67befe18c936aa0814131e034c63a039"
   },
   {
    "path": "docs/design/SCREEN_CONTRACTS.json",
    "reason": "Thêm bảng chat5-S30 và sửa gaps cust-priv-Privacy.",
-   "sha256": "b68cb84f89442bef4f67960056baa92ef1f46850663d724a6bb9e8f78fe1cc79"
+   "sha256": "b1f37afeff673290a5dc1a809b093129644cb6e43666ba5aa27417094f7a2674"
   }
  ],
  "skillReview": [
