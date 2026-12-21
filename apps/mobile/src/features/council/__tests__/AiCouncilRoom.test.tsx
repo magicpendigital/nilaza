@@ -92,6 +92,21 @@ describe("AiCouncilRoom (Phòng chat v5)", () => {
     expect(screen.queryByText("Điều gì làm mình nhẹ hơn?")).toBeNull();
   });
 
+  it("adds the «AI có đọc không?» paragraphs and the privacy link to the ⓘ sheet only for a signed-in person (S30)", () => {
+    const onOpenWhoReads = jest.fn();
+    const signedIn = render(<AiCouncilRoom {...props({ onOpenWhoReads })} />);
+    fireEvent.press(signedIn.getByLabelText("Giới thiệu AI & giới hạn"));
+    expect(signedIn.getByText(/^AI có đọc không\? Có, để trả lời bạn\./)).toBeTruthy();
+    expect(signedIn.getByText("Nilaza dùng nhiều nhà cung cấp, hiện có Anthropic, Google (Gemini), OpenAI và một số bên khác; danh sách có thể thay đổi.")).toBeTruthy();
+    fireEvent.press(signedIn.getByLabelText("Ai đọc được chuyện bạn kể"));
+    expect(onOpenWhoReads).toHaveBeenCalledTimes(1);
+
+    const guest = render(<AiCouncilRoom {...props()} />);
+    fireEvent.press(guest.getByLabelText("Giới thiệu AI & giới hạn"));
+    expect(guest.queryByText(/AI có đọc không\?/)).toBeNull();
+    expect(guest.queryByLabelText("Ai đọc được chuyện bạn kể")).toBeNull();
+  });
+
   it("swaps the composer for the out-of-turns box and shows «hết lượt hôm nay» in the header", () => {
     const onChatWithGuide = jest.fn();
     const screen = render(<AiCouncilRoom {...props({ limitReached: true, onChatWithGuide })} />);

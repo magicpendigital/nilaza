@@ -4241,8 +4241,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setScreen(next);
     recordEvent("screen_opened", { screen: next });
   };
-  /** Oracle ⓘ → «Ai đọc được chuyện bạn kể» (CV5). chatMode and the Oracle draft live in App state, so Back finds the room as it was. */
-  const openWhoReadsFromOracle = () => {
+  /** Chat room ⓘ (Oracle, Council, guide) → «Ai đọc được chuyện bạn kể» (CV5, S30). chatMode, the Oracle draft and the guide chat live in App state, so Back finds the room as it was. */
+  const openWhoReadsFromChat = () => {
     navigate("profile");
     setProfileEntrySection("whoReads");
     setProfileReturnsToChat(true);
@@ -6199,7 +6199,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         onBack={() => setChatMode("list")}
         onChangeInput={setOracleInput}
         onOpenJournal={() => navigate("journal")}
-        onOpenWhoReads={authState.status === "signed_in" ? openWhoReadsFromOracle : undefined}
+        onOpenWhoReads={authState.status === "signed_in" ? openWhoReadsFromChat : undefined}
         onNew={() => requestConfirmation({
           // Oracle mới asks first, like a new guide chat (analysis OR-03).
           title: language === "vi" ? "Bắt đầu lượt Oracle mới?" : "Start a new Oracle chat?",
@@ -6254,6 +6254,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       onFeedback={showToast}
       onClearHandoff={() => setChatHandoffContext(undefined)}
       onNewChat={startFreshPersonaChat}
+      onOpenWhoReads={authState.status === "signed_in" ? openWhoReadsFromChat : undefined}
       onOpenRecentConversation={openRecentConversation}
       onResumePersonaSession={resumePersonaSession}
       onStartPersonaSession={startPersonaSession}
@@ -7459,6 +7460,7 @@ function ChatScreen({
   onFeedback,
   onClearHandoff,
   onNewChat,
+  onOpenWhoReads,
   onOpenRecentConversation,
   onResumePersonaSession,
   onStartPersonaSession,
@@ -7497,6 +7499,8 @@ function ChatScreen({
   onFeedback: (text: string) => void;
   onClearHandoff: () => void;
   onNewChat: () => void;
+  /** S30: opens the privacy page from the ⓘ sheet of the Council and the guide chat; absent for a guest (the sheet then stays as it was). */
+  onOpenWhoReads?: () => void;
   onOpenRecentConversation: (conversation: RecentConversation) => void;
   onResumePersonaSession: (sessionId: string) => void;
   onStartPersonaSession: (personaId?: string) => void;
@@ -7636,6 +7640,7 @@ function ChatScreen({
     return (
       <AiCouncilRoom
         {...councilRoomProps}
+        onOpenWhoReads={onOpenWhoReads}
         onBack={() => setMode("list")}
         onChatWithGuide={() => setMode("list")}
         onOpenGuideChat={(turn) => {
@@ -7952,6 +7957,7 @@ function ChatScreen({
       onBack={() => { setPrefilledFromDetail(false); setMode("detail"); }}
       onChangeInput={(text) => { setPrefilledFromDetail(false); setChatInput(text); }}
       onNewChat={onNewChat}
+      onOpenWhoReads={onOpenWhoReads}
       onReport={reportConversation}
       onResumeSession={onResumePersonaSession}
       onRetry={onRetry}
