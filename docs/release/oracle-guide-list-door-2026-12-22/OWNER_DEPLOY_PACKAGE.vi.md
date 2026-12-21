@@ -1,6 +1,6 @@
 # Gói xin duyệt deploy: thẻ «Xem danh sách người dẫn» của Oracle (22/12/2026)
 
-**Chưa deploy.** Gói này chỉ xin duyệt; việc deploy cần Owner duyệt riêng sau khi PR được gộp vào `main`.
+**Đã deploy 22/12/2026 (v24)**, Owner duyệt. Xem mục 7.
 
 ## 1. Đổi gì
 - Máy chủ `ai-oracle-turn` biết thêm loại thẻ `browse_guides` («Xem danh sách người dẫn»): mô hình chỉ được mời khi người dùng hỏi có những người dẫn nào hoặc chọn thế nào. Không tham số, không gửi gì cho người dẫn, không tốn lượt. Tối đa vẫn 3 thẻ mỗi lượt.
@@ -25,3 +25,9 @@ Deploy lại bản trước của `ai-oracle-turn` (v23 từ `0d8917f`) theo m�
 
 ## 6. Chưa kiểm chứng
 Chưa thử mô hình thật: chưa biết mô hình có mời thẻ này đúng lúc hay không.
+
+## 7. Kết quả deploy (Owner duyệt 22/12/2026)
+- Nguồn: `main` tại `176ede1` (PR #257). Ba mã băm ở mục 3 khớp tệp trên `main` trước khi deploy.
+- Lệnh: `npx supabase functions deploy ai-oracle-turn --project-ref etfajmrwyywokgafzxsb` → «Deployed Functions.»
+- Kiểm sau deploy: `ai-oracle-turn` ACTIVE, phiên bản **v24**, `verify_jwt` bật, cập nhật 2026-12-21T17:34Z.
+- Chưa thử mô hình thật. Hoàn tác: mục 5.
