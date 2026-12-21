@@ -1,4 +1,4 @@
-// Oracle tool contract (oracle-ai-tools-2026-11-11). The model writes a short reply and may pick up to two
+// Oracle tool contract (oracle-ai-tools-2026-11-11). The model writes a short reply and may pick up to three
 // tools from the enabled catalog; the server validates every tool and parameter before the app sees it.
 import catalog from "../../../packages/agent-config/oracle-actions.json" with { type: "json" };
 import appGuide from "../../../packages/content/data/oracle-app-guide.json" with { type: "json" };
@@ -36,7 +36,7 @@ type CatalogAction = {
   label: { vi: string; en: string }; detail: { vi: string; en: string };
 };
 
-export const ORACLE_MAX_TOOLS = 2;
+export const ORACLE_MAX_TOOLS = 3;
 export const ORACLE_MAX_REPLY_CHARS = 700;
 export const ORACLE_TOOL_CONTRACT_VERSION = "oracle-tools-2026-11-11";
 
@@ -89,7 +89,7 @@ export function oracleToolInstructions(locale: OracleLocale): string {
     `[tools: ${ORACLE_TOOL_CONTRACT_VERSION}]`,
     "This section overrides any later line saying that the application classifies intent or chooses action cards: in this version you choose which next steps to offer, and the application only validates and displays them.",
     "There is no \"reflect here\" step: when the user wants to say more, they just keep typing, so never offer it or tell them to look for it.",
-    "Offer a tool only when it clearly helps with the current message; many replies need none. Never offer more than two.",
+    "Offer a tool only when it clearly helps with the current message; many replies need none. Never offer more than three.",
     "Available tools:",
     tools,
     "Optional parameters: draw_tarot may carry \"question\" (the user's question rephrased in at most 140 characters) and \"topic\" (one of love, career, self, decision); ask_guide carries \"guide\" (one of the slugs below); open_council may carry \"template\" (one of love_confusion, career_fog, overthinking, big_decision); cast_astrology may carry \"focus\" (one of love, career, soul).",
@@ -104,7 +104,7 @@ export function oracleToolInstructions(locale: OracleLocale): string {
 
 /** Repeated after the pinned bundle so the output format is the last instruction the model reads. */
 export function oracleToolReminder(locale: OracleLocale): string {
-  return `[format: ${ORACLE_TOOL_CONTRACT_VERSION}] Output exactly one JSON object and nothing else: {"reply": "<2-4 short sentences in ${locale === "vi" ? "Vietnamese" : "English"}, Latin letters only>", "tools": []} with 0-2 tool objects such as {"tool": "draw_tarot", "topic": "love"}. If the reply names a guide, add the matching ask_guide tool.`;
+  return `[format: ${ORACLE_TOOL_CONTRACT_VERSION}] Output exactly one JSON object and nothing else: {"reply": "<2-4 short sentences in ${locale === "vi" ? "Vietnamese" : "English"}, Latin letters only>", "tools": []} with 0-3 tool objects such as {"tool": "draw_tarot", "topic": "love"}. If the reply names a guide, add the matching ask_guide tool.`;
 }
 
 const REPLY_KEYS = ["reply", "response", "answer", "message", "text"];

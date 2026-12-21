@@ -94,7 +94,7 @@ export function buildOracleDoors(
     }
     if (card.kind === "draw_tarot") return { id: card.id, card, icon: "albums-outline", ...copy.tarot(topic) };
     if (card.kind === "open_council") {
-      const name = context.councilTemplateName((card.handoffContext ?? turnContext)?.suggestedCouncilTemplateId) ?? (context.language === "vi" ? "3 góc nhìn" : "Three views");
+      const name = context.councilTemplateName((card.handoffContext ?? turnContext)?.suggestedCouncilTemplateId) ?? (context.language === "vi" ? "Nhiều góc nhìn" : "Several views");
       return { id: card.id, card, icon: "people-outline", ...copy.council(name) };
     }
     return { id: card.id, card, icon: "planet-outline", ...copy.astrology(context.hasBirthDate) };
