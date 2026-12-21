@@ -114,7 +114,7 @@
   {
    "path": "PLAN.md",
    "reason": "Cần ghi quyết định S30 và S32.",
-   "sha256": "6a423e37671b3620365dec4d995afe6e1a236298758791ef052590d325453262"
+   "sha256": "805848e7da466b0af3b89775eebfb2aecdcce960408a229ec2438649f4ef422f"
   },
   {
    "path": "docs/design/SCREEN_CONTRACTS.json",
