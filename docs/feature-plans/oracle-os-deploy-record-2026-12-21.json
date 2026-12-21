@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "taskId": "oracle-os-deploy-record-2026-12-21",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Tài liệu: ghi kết quả deploy ai-oracle-turn v23 (Owner duyệt 21/12/2026) vào gói deploy, PLAN và hàng chờ. Không đổi mã.",
+  "goal": "Ghi lại deploy đã được Owner duyệt: nguồn main 0d8917f, 8 mã băm khớp, ai-oracle-turn v23 ACTIVE, chưa thử mô hình thật.",
+  "successCriteria": [
+    "Gói deploy có mục 9 kết quả; PLAN.md và OWNER_QUEUE.md khớp; validate:governance xanh."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md",
+    "docs/release/oracle-server-os-2026-12-21/OWNER_DEPLOY_PACKAGE.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "Mọi mã nguồn, SQL, bí mật, cài đặt: không đổi."
+  ],
+  "impact": {
+    "entryPoint": "Phòng Oracle trong app (lối vào không đổi); hàm ai-oracle-turn nhận cùng yêu cầu như trước.",
+    "dataWrite": "Không ghi dữ liệu mới; usage_events ghi như cũ (thêm không có trường mới nhạy cảm); không migration.",
+    "backendContract": "JSON trả về giữ nguyên khóa (reply, intent, confidence, actionCards, handoffContext, promptVersionId, moderationStatus, generationStatus, model…). Thay đổi: danh sách thẻ không còn reflect_here; handoffContext.suggestedPersonaSlug khớp guide của thẻ; câu trả lời mô hình được kiểm chữ lạ và tên người dẫn trong router.",
+    "adminVisibility": "Admin không có trường nào sửa sổ tay hay danh sách người dẫn; sổ tay nằm trong dữ liệu repo (đổi qua nilaza-content-review và deploy). Gói lời nhắc ghim hiện trong Admin giữ nguyên; phần chèn thêm nằm trong oracleToolInstructions (đặt trước gói, ghi đè dòng «reflect here» của gói).",
+    "privacySafety": "Sổ tay chỉ là sự kiện về app, không chứa dữ liệu người dùng; nhật ký, dữ liệu sinh, tên thật không gửi thêm. Khủng hoảng vẫn trả câu tĩnh 115 không qua mô hình. Bộ kiểm chữ lạ và kiểm tên chỉ trả mã lỗi không chứa nội dung.",
+    "observability": "attempts của router ghi «output_check:script_han» hay «output_check:guide_mismatch» (mã cố định, không nội dung); usage_events ghi toolKinds như cũ. Chưa có bảng đếm riêng số lần bị từ chối: đề xuất sau.",
+    "rollback": "Hoàn tác bằng revert PR; app cũ vẫn chạy vì khóa JSON không đổi. Deploy ai-oracle-turn vẫn cần Owner duyệt riêng theo gói."
+  },
+  "canonicalContracts": [
+    "packages/agent-config/oracle-actions.json (nguồn duy nhất danh mục hành động Oracle)",
+    "packages/content/data/personas-*.json và persona-roster-v4-classics.json (nguồn tên người dẫn) qua scripts/generate-oracle-guides.mjs",
+    "packages/content/data/oracle-app-guide.json (sổ tay Nilaza)",
+    "docs/design/SCREEN_CONTRACTS.json hàng chat5-Oracle"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc làm việc chung."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Bảng định tuyến tác vụ (máy chủ AI và dữ liệu)."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Giao thức kế hoạch và kiểm."
+    },
+    {
+      "path": "docs/OWNER_QUEUE.md",
+      "sha256": "fd4825465280da98dee0a2b65fedc90fbb0c128692740a854ce08d309b05a67f",
+      "reason": "Tài liệu được ghi kết quả deploy."
+    },
+    {
+      "path": "docs/release/oracle-server-os-2026-12-21/OWNER_DEPLOY_PACKAGE.vi.md",
+      "sha256": "001b6720208b7b2fee75b7d76b38cd90e773c06cf6323e5bbeb2557d8abe42d7",
+      "reason": "Tài liệu được ghi kết quả deploy."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, hồ sơ lập trước khi sửa, quy tắc giao việc về main; không merge, không deploy khi Owner chưa duyệt riêng."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Làm theo quy tắc: kiểm đầu ra trong router để thử mô hình dự phòng; câu khủng hoảng không qua mô hình; trường Admin sửa được phải có nơi dùng (sổ tay không tạo trường Admin); chữ dự phòng ghi rõ không phải AI."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Sổ tay Nilaza (vi + en) rà bằng sub-agent độc lập (ngôn ngữ, an toàn, đối chiếu dữ kiện với mã) trước khi vào mã; bản ghi docs/content-reviews/oracle-app-guide-2026-12-21.json."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API; chỉ dùng Deno, JSON và mã sẵn có trong repo. Bảng chữ dùng thuộc tính Unicode Script của JavaScript (có sẵn trong Deno)."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi xác thực, RLS hay khóa ghi; hàm vẫn cần JWT người dùng, hạn mức và công tắc như cũ.",
+    "sensitiveData": "Sổ tay không chứa dữ liệu người dùng; không gửi thêm nhật ký, dữ liệu sinh hay tên thật; mã lỗi từ chối không chứa nội dung câu trả lời.",
+    "secretsLogging": "Không đọc bí mật hay .env; không in nội dung câu hỏi hay câu trả lời vào log (mã lỗi cố định, tối đa 40 ký tự).",
+    "externalInput": "Câu trả lời của mô hình là dữ liệu không tin cậy: kiểm bảng chữ, kiểm tên và allowlist công cụ trước khi app thấy; thẻ do mô hình đề xuất chỉ lấy từ danh mục cố định.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration. Deploy ai-oracle-turn là việc Owner duyệt riêng; mỗi lần đẩy lên main còn deploy Admin staging.",
+    "stopCondition": "Dừng nếu cần bí mật, đọc dấu vết sản xuất, chạy SQL, deploy, đổi luật lượt hoặc đổi chữ hiển thị trái bản vẽ v5.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md",
+      "docs/release/oracle-server-os-2026-12-21/OWNER_DEPLOY_PACKAGE.vi.md"
+    ],
+    "note": "Chỉ tài liệu ghi kết quả deploy."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/oracle-server-os-2026-12-21.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npx --yes deno@2 test --allow-env --allow-read supabase/functions/ai-oracle-turn supabase/functions/_shared/oracle-tools_test.ts supabase/functions/_shared/oracle-guide-names_test.ts supabase/functions/_shared/oracle-output-check_test.ts supabase/functions/_shared/output-script-guard_test.ts supabase/functions/_shared/oracle-router_test.ts supabase/functions/_shared/guide-fit_test.ts",
+    "npm run validate:backend",
+    "npm run ai-operations:test",
+    "npm run oracle:guides:check",
+    "npm run prompt:consumers:check",
+    "npm run validate:data",
+    "npm run council:contract:check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Chưa có gì để thử trong app cho đến khi Owner duyệt deploy ai-oracle-turn. Sau deploy (vòng thử có Owner duyệt): trong Oracle hỏi «Nilaza làm được gì?», «Người dẫn nào hợp với mình?» (xem câu nêu đúng tên và thẻ «Hỏi …» cùng tên), một câu về chuyện tình cảm (thẻ Hỏi Ines), một câu có nguy cơ chữ lạ (nhắc Lão Tử, Khổng Tử, Kinh Dịch); đọc dấu vết chỉ khi Owner cho phép.",
+  "residualRisk": "Chưa chạy trên mô hình thật: chưa biết tỉ lệ câu bị từ chối vì nêu hai tên người dẫn hay vì chữ lạ, nên có thể tốn một lượt gọi mô hình dự phòng hoặc 503 hơn trước. Sổ tay do sub-agent AI rà, chưa có chuyên gia thật. Chữ thẻ do máy chủ gửi vẫn khác chữ trong app (client tự dựng); chờ Owner quyết dọn. Số công cụ giữ 2 trong khi bản vẽ v5 cho tối đa 3 thẻ cửa (chờ Owner).",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Hồ sơ lập TRƯỚC khi sửa mã. Không deploy, không SQL, không bí mật. Mỗi push lên main tự deploy Admin staging; chưa merge khi Owner chưa duyệt riêng cho việc này.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ tài liệu, không đổi giao diện."
+  },
+  "customerReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ đổi chữ Owner nêu; không đổi trải nghiệm."
+  }
+}
