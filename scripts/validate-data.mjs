@@ -886,7 +886,7 @@ assert(councilRoute?.contractRef === councilContract.id, "AI Council model route
 assert(councilRoute?.responseSchemaRef === `${councilContract.id}.responseSchema`, "AI Council model route must resolve its response schema from the Council contract");
 for (const action of oracleActions.actions || []) {
   assert(hasText(action.id), "Oracle action missing id");
-  assert(["draw_tarot", "ask_guide", "open_council", "cast_astrology", "save_journal"].includes(action.kind), `${action.id}.kind is invalid (reflect_here is gone: staying in the chat is just typing)`);
+  assert(["draw_tarot", "ask_guide", "open_council", "cast_astrology", "save_journal", "browse_guides"].includes(action.kind), `${action.id}.kind is invalid (reflect_here is gone: staying in the chat is just typing)`);
   assert(["oracle", "tarot", "persona", "council", "astrology", "journal"].includes(action.target), `${action.id}.target is invalid`);
   assert(typeof action.enabled === "boolean", `${action.id}.enabled must be boolean`);
   assertLocalized(action.label, `${action.id}.label`);

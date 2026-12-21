@@ -10,7 +10,6 @@ import {
   ChatMessageBubble,
   ChatPortrait,
   ChatParticipant,
-  ChatParticipantStrip,
   ChatRoomHeader,
   ChatThinkingIndicator,
   QuickReplyRail
@@ -285,17 +284,8 @@ export function AiCouncilRoom({
         title={customCouncilName.trim() || (thread.length > 0 ? localizedText(template.name, language) : councilTitle)}
       />
 
-      {thread.length > 0 ? (
-        <>
-          <ChatParticipantStrip
-            addLabel={language === "vi" ? "Tự chọn" : "Choose"}
-            density="compact"
-            onAdd={onAddGuide}
-            participants={participants}
-            selectedIds={participants.map((participant) => participant.id)}
-          />
-        </>
-      ) : (
+      {/* Owner 21/12/2026 (Bản 4): once the council talks, no participant strip; each voice card names its guide, and «Tự chọn người dẫn» lives in the ⋮ menu. */}
+      {thread.length > 0 ? null : (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.templateScroller} accessibilityRole="radiogroup">
           <View style={styles.templateRail}>
             {activeTemplates.map((item) => {

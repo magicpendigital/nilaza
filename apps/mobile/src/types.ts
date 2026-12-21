@@ -348,6 +348,7 @@ export type OracleActionKind =
   | "ask_guide"
   | "open_council"
   | "cast_astrology"
+  | "browse_guides"
   | "save_journal";
 
 export type OracleHandoffContext = {

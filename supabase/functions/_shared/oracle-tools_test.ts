@@ -178,3 +178,13 @@ Deno.test("never keeps more than three tools, even when the model lists four val
   }));
   equal(output!.tools.map(tool => tool.tool), ["draw_tarot", "ask_guide", "open_council"]);
 });
+
+Deno.test("browse_guides is a known tool with no parameter and becomes a card that only opens the guide list", () => {
+  const { output } = parseOracleToolOutput(JSON.stringify({ reply: "Ok.", tools: [{ tool: "browse_guides", guide: "the-mystic" }] }));
+  equal(output!.tools, [{ tool: "browse_guides" }]);
+  const { actionCards } = oracleActionsFromTools(output!.tools, {
+    sourceType: "oracle", sourceId: "s", userMessage: "q", safeSummary: "q", suggestedPersonaSlug: "the-mystic",
+    suggestedCouncilTemplateId: "overthinking", suggestedTarotTopic: "self", suggestedTarotSpread: "past-present-future", suggestedAstrologyFocus: "soul"
+  });
+  equal(actionCards.map((card: { kind: string }) => card.kind), ["browse_guides"]);
+});
