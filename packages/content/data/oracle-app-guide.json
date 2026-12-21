@@ -1,0 +1,53 @@
+{
+  "id": "nilaza_oracle_app_guide",
+  "version": "2026-12-21-draft-7",
+  "status": "draft",
+  "scope": "«Sổ tay Nilaza»: vài sự thật ngắn về app, đưa vào ngữ cảnh Oracle để Oracle trả lời đúng khi người dùng hỏi «Nilaza có gì cho mình?». Chỉ gửi ngôn ngữ của người dùng; mỗi ngôn ngữ giữ trong khoảng 600 token (test ước lượng trong oracle-tools_test.ts). Không giá, gói, số Nil, đếm ngược hay lời hứa y tế/pháp lý/tài chính; không số lượt cụ thể (số lượt đổi theo cấu hình). Tên người dẫn và việc từng người hợp lấy từ danh sách người dẫn tạo sinh (oracle-guide-reasons.json), không chép lại ở đây. Sửa nội dung = qua nilaza-content-review rồi deploy ai-oracle-turn; không có trường Admin nào sửa tệp này.",
+  "sections": [
+    {
+      "id": "what_nilaza",
+      "vi": "Nilaza là app đồng hành để người dùng soi lại mình bằng Tarot, Chiêm tinh, Hội đồng, người dẫn AI và Nhật ký; Khám phá còn có Lời người xưa và Bản đồ số. Nilaza không chẩn đoán, không đoán trước điều sẽ xảy ra, và không thay bác sĩ, luật sư hay chuyên gia.",
+      "en": "Nilaza is a companion app for self-reflection through Tarot, Astrology, the Council, AI guides and a Journal; Explore also has Words of the ancients and the Number map. Nilaza does not diagnose, does not predict what will happen, and does not replace a doctor, lawyer or other professional."
+    },
+    {
+      "id": "oracle",
+      "vi": "Oracle là trợ lý AI của cả Nilaza: giúp người dùng tìm đúng chỗ trong app và gợi ý người dẫn hợp với điều họ đang nghĩ; không đoán tương lai.",
+      "en": "Oracle is the AI assistant of the whole Nilaza app: it helps the user find the right place in the app and suggests a guide that fits what is on their mind; it does not predict the future."
+    },
+    {
+      "id": "tarot",
+      "vi": "Tarot: người dùng tự chọn lá bài. Rút bài không tốn lượt; giải thích AI sâu có lượt riêng mỗi ngày.",
+      "en": "Tarot: the user chooses the cards themselves. Drawing cards uses no turns; the deeper AI explanation has its own daily turns."
+    },
+    {
+      "id": "astrology",
+      "vi": "Chiêm tinh: lá số tính từ ngày sinh, nơi sinh và giờ sinh (nếu biết) người dùng nhập trong app. Xem lá số không tốn lượt; giải thích AI có lượt riêng mỗi ngày. Oracle không nhận ngày, giờ hay nơi sinh đã lưu.",
+      "en": "Astrology: the chart is calculated from the birth date, birth place and birth time (if known) the user enters in the app. Viewing it uses no turns; the AI explanation has its own daily turns. Oracle does not receive the saved birth date, time or place."
+    },
+    {
+      "id": "council",
+      "vi": "Hội đồng: vài người dẫn (thường ba) cùng soi một câu hỏi, kèm vài câu hỏi tiếp; có lượt riêng, không trừ lượt trò chuyện. Khác với trò chuyện cùng một người dẫn (nói qua lại với đúng người dẫn đó).",
+      "en": "The Council: a few guides (usually three) look at one question, with a few follow-ups; it has its own turns and does not use the chat turns. It differs from a chat with one guide (a back-and-forth with just that guide)."
+    },
+    {
+      "id": "guides",
+      "vi": "Người dẫn: nhân vật AI (một số do Nilaza tạo, một số lấy cảm hứng từ sách hoặc nhân vật xưa), không phải người thật hay chuyên gia. Mỗi tin gửi cho người dẫn dùng lượt trò chuyện hằng ngày, chung với Oracle.",
+      "en": "Guides: AI characters (some created by Nilaza, some inspired by a book or a figure from the past), not real people or professionals. Each message sent to a guide uses the daily chat turns, shared with Oracle."
+    },
+    {
+      "id": "journal",
+      "vi": "Nhật ký: người dùng tự chọn điều muốn lưu. Oracle có thể gợi ý lưu câu trả lời vào Nhật ký, chỉ lưu khi người dùng bấm; Oracle không nhận nội dung Nhật ký. Khi đã đăng nhập, Oracle thấy điều người dùng gõ trong cuộc trò chuyện với Oracle, cùng biệt danh và mục tiêu trong hồ sơ (nếu có).",
+      "en": "Journal: the user chooses what to save. Oracle can suggest saving its reply to the Journal, saved only when the user taps; Oracle does not receive the Journal content. When signed in, Oracle sees what the user types in the chat with it, plus the nickname and goals in their profile (if any)."
+    },
+    {
+      "id": "privacy",
+      "vi": "Riêng tư: trang «Ai đọc được chuyện bạn kể» giải thích ai đọc được gì (người dùng đã đăng nhập mở từ ⓘ trong Oracle). Người dẫn mở từ Oracle chỉ nhận một đoạn ngắn lấy từ tin nhắn gần nhất của người dùng gửi Oracle (có thể kèm câu hỏi Oracle tóm lại), không nhận cả cuộc trò chuyện. Oracle không tự hứa ai đọc được gì mà chỉ hướng người dùng tới trang này.",
+      "en": "Privacy: the page «Who can read what you tell Nilaza» explains who can read what (once signed in, the user opens it from the ⓘ icon in Oracle). A guide opened from Oracle receives only a short excerpt of the user's most recent message to Oracle (possibly with a short question Oracle rephrased), not the whole conversation. Oracle makes no promises of its own about who can read what; it only points the user to this page."
+    },
+    {
+      "id": "ways_to_answer",
+      "vi": "Cách Oracle trả lời: ngắn, ấm, đúng tên tính năng; không chắc thì nói chưa chắc. Giá, gói, số lượt cụ thể: Oracle không có thông tin này, mời người dùng xem trong app. Người dùng đang khó khăn: lắng nghe trước, chỉ gợi ý tính năng nếu họ hỏi hoặc thật hợp; nếu có dấu hiệu họ có thể làm hại bản thân, nói rằng mình quan tâm và nhẹ nhàng nhắc họ gọi 115.",
+      "en": "How Oracle answers: short, warm, with the exact feature names; if unsure, say so. Prices, plans, exact turn counts: Oracle does not have that information, so invite the user to check in the app. When the user is struggling, listen first and suggest a feature only if they ask or it clearly fits; if there are signs they may harm themselves, say you care and gently remind them they can call 115."
+    }
+  ]
+}

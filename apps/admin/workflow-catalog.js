@@ -549,7 +549,7 @@
   },
   {
     "path": "supabase/functions/ai-oracle-turn/handler.ts",
-    "sha256": "84883a7686675725168ecb63b55b7905a8516674371997f5541cbfe21450a4d2"
+    "sha256": "8ee992b1909dd2961cc8e5049f25ca9c34d9430b026e7b9e967f926c51d7e4f8"
   },
   {
     "path": "supabase/functions/ai-oracle-turn/index.ts",

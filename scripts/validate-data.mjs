@@ -886,7 +886,7 @@ assert(councilRoute?.contractRef === councilContract.id, "AI Council model route
 assert(councilRoute?.responseSchemaRef === `${councilContract.id}.responseSchema`, "AI Council model route must resolve its response schema from the Council contract");
 for (const action of oracleActions.actions || []) {
   assert(hasText(action.id), "Oracle action missing id");
-  assert(["reflect_here", "draw_tarot", "ask_guide", "open_council", "cast_astrology", "save_journal"].includes(action.kind), `${action.id}.kind is invalid`);
+  assert(["draw_tarot", "ask_guide", "open_council", "cast_astrology", "save_journal"].includes(action.kind), `${action.id}.kind is invalid (reflect_here is gone: staying in the chat is just typing)`);
   assert(["oracle", "tarot", "persona", "council", "astrology", "journal"].includes(action.target), `${action.id}.target is invalid`);
   assert(typeof action.enabled === "boolean", `${action.id}.enabled must be boolean`);
   assertLocalized(action.label, `${action.id}.label`);
@@ -894,6 +894,26 @@ for (const action of oracleActions.actions || []) {
   assert(hasText(action.icon), `${action.id}.icon is missing`);
   assert(hasText(action.safetyRule), `${action.id}.safetyRule is missing`);
   if (action.requiresConsent) assert(["journal_memory", "birth_profile"].includes(action.requiresConsent), `${action.id}.requiresConsent is invalid`);
+}
+// «Sổ tay Nilaza» (Oracle app facts): short, bilingual, static, no money or promises. Runtime: _shared/oracle-tools.ts oracleAppGuideBlock.
+{
+  const appGuide = readJson("packages/content/data/oracle-app-guide.json");
+  assert(appGuide.id === "nilaza_oracle_app_guide", "oracle-app-guide id must be nilaza_oracle_app_guide");
+  assert(Array.isArray(appGuide.sections) && appGuide.sections.length >= 6, "oracle-app-guide needs its sections");
+  const seen = new Set();
+  const forbidden = /\d[\d.,]*\s*(?:₫|đ\b|vnd|usd|\$|%|nil\b|lượt|turns?)|giảm giá|khuyến mãi|đếm ngược|discount|countdown|\bNil\b|\bpremium\b|gói\s+\w*\s*\d/i;
+  for (const section of appGuide.sections) {
+    assert(hasText(section.id) && !seen.has(section.id), `oracle-app-guide section id missing or duplicate: ${section.id}`);
+    seen.add(section.id);
+    for (const language of ["vi", "en"]) {
+      assert(hasText(section[language]), `oracle-app-guide.${section.id}.${language} is missing`);
+      assert(!forbidden.test(section[language]), `oracle-app-guide.${section.id}.${language} must not carry a price, a number of turns, a discount or a countdown`);
+    }
+  }
+  for (const language of ["vi", "en"]) {
+    const chars = appGuide.sections.reduce((sum, section) => sum + section[language].length, 0);
+    assert(chars <= (language === "vi" ? 2150 : 2450), `oracle-app-guide ${language} is ${chars} characters: keep it near 600 tokens`);
+  }
 }
 for (const personaId of personaIds) {
   const sections = personaDetailContent.filter((section) => section.ownerType === "persona" && section.ownerId === personaId);
