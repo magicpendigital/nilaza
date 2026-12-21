@@ -2209,8 +2209,8 @@ function buildOracleFallbackResult(text: string, language: Language): OracleTurn
       ? "Có vẻ bạn cần một người dẫn để trò chuyện tiếp. Bạn có thể mở một người dẫn phù hợp; chỉ phần tóm tắt câu hỏi được mang theo."
       : "It sounds like you would like a guide to talk this through. You can open a fitting guide; only a summary of your question goes with you.",
     council_handoff: language === "vi"
-      ? "Chuyện này đáng được nhìn từ nhiều góc. Hội đồng 3 góc nhìn có thể giúp bạn cân nhắc trước khi quyết định."
-      : "This is worth seeing from several angles. The three-view council can help you weigh it before you decide.",
+      ? "Chuyện này đáng được nhìn từ nhiều góc. Hội đồng, nơi nhiều người dẫn cùng góp góc nhìn, có thể giúp bạn cân nhắc trước khi quyết định."
+      : "This is worth seeing from several angles. The Council, where several guides share their views, can help you weigh it before you decide.",
     astrology_handoff: language === "vi"
       ? "Nếu bạn muốn nhìn qua lá số, mình sẽ mở phần Chiêm tinh. Lá số cần ngày, giờ và nơi sinh của bạn."
       : "If you would like to look through your chart, I will open Astrology. A chart needs your birth date, time and place.",
@@ -6579,8 +6579,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                   })),
                   {
                     key: "council",
-                    title: language === "vi" ? "Hội đồng 3 góc nhìn" : "Three-view council",
-                    detail: language === "vi" ? "Ba người dẫn cùng soi một quyết định" : "Three guides look at one decision",
+                    title: language === "vi" ? "Hội đồng" : "Council",
+                    detail: language === "vi" ? "Nhiều người dẫn cùng soi một quyết định" : "Several guides look at one decision",
                     thumbnails: councilRoomProps.personas.slice(0, 3).map((persona) => getPersonaThumbnail(persona)),
                     onPress: openAiCouncilRoom
                   }

@@ -192,7 +192,7 @@ export function AiCouncilRoom({
     return () => clearTimeout(timer);
   }, [thread.length, generating, safetyNotice, roomNotice]);
   const selectedPersonaIds = new Set(personas.map((persona) => persona.id));
-  const councilTitle = customCouncilName.trim() || (vi ? "Hội đồng 3 góc nhìn" : "Three-view council");
+  const councilTitle = customCouncilName.trim() || (vi ? "Hội đồng" : "Council");
   const guideCountWord = vi ? ["Hai", "Ba", "Bốn"][personas.length - 2] ?? String(personas.length) : String(personas.length);
   const councilHistory = sessionSummaries.map((session) => ({
     id: session.id,

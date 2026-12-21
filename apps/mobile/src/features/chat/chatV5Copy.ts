@@ -170,7 +170,7 @@ const vi: ChatV5Copy = {
       }),
       council: (templateName) => ({
         title: `Hội đồng «${templateName}»`,
-        text: "Ba góc nhìn. Mình điền sẵn câu hỏi; chỉ tính lượt khi bạn bấm gửi.",
+        text: "Nhiều góc nhìn. Mình điền sẵn câu hỏi; chỉ tính lượt khi bạn bấm gửi.",
         price: "Khi bạn gửi · 1 lượt Hội đồng, không trừ lượt trò chuyện"
       }),
       astrology: (hasBirthDate) => ({
@@ -262,7 +262,7 @@ const en: ChatV5Copy = {
       }),
       council: (templateName) => ({
         title: `Council «${templateName}»`,
-        text: "Three perspectives. Your question is filled in; a turn is only used when you press send.",
+        text: "Several perspectives. Your question is filled in; a turn is only used when you press send.",
         price: "When you send · 1 Council turn, not taken from your chat turns"
       }),
       astrology: (hasBirthDate) => ({

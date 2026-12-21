@@ -12,14 +12,14 @@ test("Explore follows the design and keeps face reading as coming soon", () => {
   const screen = render(
     <ExploreHome language="vi" deckCount={8} {...handlers}
       decks={[{ mood: "Tình yêu", deckName: "Rose Mirror", image, onPress: onDeck }]}
-      guides={[{ key: "council", title: "Hội đồng 3 góc nhìn", detail: "Ba người dẫn cùng soi một quyết định", thumbnails: [image], onPress: onCouncil }]} />
+      guides={[{ key: "council", title: "Hội đồng", detail: "Nhiều người dẫn cùng soi một quyết định", thumbnails: [image], onPress: onCouncil }]} />
   );
   expect(screen.getByText("78 lá · 8 bộ bài · có giải nghĩa theo câu hỏi của bạn")).toBeTruthy();
   fireEvent.press(screen.getByText("Trải bài"));
   fireEvent.press(screen.getByText("Học 78 lá"));
   fireEvent.press(screen.getByText("Xem 8 bộ"));
   fireEvent.press(screen.getByLabelText("Tình yêu: Rose Mirror"));
-  fireEvent.press(screen.getByText("Hội đồng 3 góc nhìn"));
+  fireEvent.press(screen.getByText("Hội đồng"));
   fireEvent.press(screen.getByText("Những con số của bạn"));
   expect(handlers.onNumerology).toHaveBeenCalled();
   expect(handlers.onTarot).toHaveBeenCalled();

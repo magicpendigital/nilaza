@@ -79,7 +79,7 @@
   {
    "path": "apps/mobile/src/features/council/AiCouncilRoom.tsx",
    "reason": "Bảng ⓘ của Hội đồng, chưa có liên kết.",
-   "sha256": "30dcabc5b86962331be0f080af4a52bf0b36f9225e28342af317d0cb28d9bd91"
+   "sha256": "c1b96f4cb0a3707e0ec9f65e514b3c7d01751b07771ee25c0440060c83c7eefe"
   },
   {
    "path": "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
@@ -94,7 +94,7 @@
   {
    "path": "apps/mobile/src/features/chat/chatV5Copy.ts",
    "reason": "Chuỗi dùng chung của phòng chat v5.",
-   "sha256": "0c36e44e982cc47c86a8a40ce2e06cf52c88f75a29a1621fdfe0570315e9e936"
+   "sha256": "37dc09dd8727cd68f0170543fd85ce3351176306d0cdf859ffa2de8fd8b63ae1"
   },
   {
    "path": "apps/mobile/src/features/privacy/whoReadsCopy.ts",
@@ -104,7 +104,7 @@
   {
    "path": "docs/design/ARTIFACT_REGISTRY.json",
    "reason": "Mục chat-s30-info-sheet-2026-12-21 ghi duyệt thiết kế của Owner 21/12.",
-   "sha256": "597bb96833e138a630aff387761dd66191f85f08f1e4ed6ff740a9ce36af51f4"
+   "sha256": "4bc3017852b6abb312cc393fa312dd3efbb69bdf92c37705bde30500967880c7"
   },
   {
    "path": "docs/content-reviews/s30-info-sheet-2026-12-21.json",
@@ -114,12 +114,12 @@
   {
    "path": "PLAN.md",
    "reason": "Cần ghi quyết định S30 và S32.",
-   "sha256": "7667e1900f43c9724eea5905dca8046c67befe18c936aa0814131e034c63a039"
+   "sha256": "6a423e37671b3620365dec4d995afe6e1a236298758791ef052590d325453262"
   },
   {
    "path": "docs/design/SCREEN_CONTRACTS.json",
    "reason": "Thêm bảng chat5-S30 và sửa gaps cust-priv-Privacy.",
-   "sha256": "b1f37afeff673290a5dc1a809b093129644cb6e43666ba5aa27417094f7a2674"
+   "sha256": "6b2c489ff4804603d036868a7a5b4666868e429892add986debafaa9a0246f27"
   }
  ],
  "skillReview": [

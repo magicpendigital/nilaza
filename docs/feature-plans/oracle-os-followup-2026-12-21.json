@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "taskId": "oracle-os-followup-2026-12-21",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane mobile + backend AI (chữ và hằng số): theo sau PR #248 — Owner 21/12/2026 chốt (1) nâng ORACLE_MAX_TOOLS lên 3, (2) dọn chữ thẻ do máy chủ gửi cho khớp app, (3) cho phép đổi «Hội đồng 3 góc nhìn» thành «Hội đồng». Chỉ mã, chữ và tài liệu; KHÔNG deploy, KHÔNG SQL, KHÔNG bí mật.",
+  "goal": "Thực hiện ba quyết định của Owner 21/12/2026 sau khi PR #248 gộp: máy chủ Oracle cho phép tối đa 3 thẻ mỗi lượt (khớp app đã tối đa 3 thẻ cửa); oracle-actions.json dùng chữ đúng sự thật và khớp app (Hội đồng không còn «3 góc nhìn»/«Ba người dẫn», Nhật ký không còn «chỉ lưu trên thiết bị»); tên «Hội đồng 3 góc nhìn» trong app đổi thành «Hội đồng» ở mọi chỗ hiển thị (thẻ cửa Oracle «Nhiều góc nhìn»); ghi kết quả rà so UI chat/Hội đồng với bản vẽ đã duyệt vào hợp đồng màn hình.",
+  "successCriteria": [
+    "ORACLE_MAX_TOOLS = 3; chữ chỉ dẫn gửi mô hình («up to three», «0-3 tool objects»); test: bốn công cụ hợp lệ bị cắt còn ba.",
+    "oracle-actions.json: nhãn Hội đồng «Hội đồng»/«Council», chi tiết «Nhiều người dẫn…»; Nhật ký «Viết vài dòng vào Nhật ký riêng của bạn.»; version 2026-12-21-oracle-os-v3; validate:data xanh.",
+    "App: không còn chuỗi hiển thị «Hội đồng 3 góc nhìn»/«Three-view council»/«Ba người dẫn cùng soi»/«Ba góc nhìn» (App.tsx, ChatHub, GuideDetail, AiCouncilRoom, useAiCouncilRoom, oracleDoors, chatV5Copy và test); không đổi bố cục hay luồng.",
+    "SCREEN_CONTRACTS ghi các điểm LỆCH bản vẽ do rà so (đọc mã); ARTIFACT_REGISTRY ghi quyết định đổi tên của Owner; OWNER_QUEUE OS4/OS5 đóng; gói deploy cập nhật 3 thẻ và mã băm mới; PLAN.md cập nhật.",
+    "Deno (oracle-tools, ai-oracle-turn, toàn supabase/functions), validate:data, validate:governance, admin:check, feature:preflight xanh; mobile tsc/jest chỉ chạy được ở CI (máy cục bộ thiếu jest-expo) — ghi chưa kiểm chứng cục bộ."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js",
+    "apps/mobile/App.tsx",
+    "apps/mobile/src/features/chat/ChatHub.tsx",
+    "apps/mobile/src/features/chat/chatV5Copy.ts",
+    "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+    "apps/mobile/src/features/council/useAiCouncilRoom.ts",
+    "apps/mobile/src/features/explore/__tests__/ExploreLibrary.test.tsx",
+    "apps/mobile/src/features/oracle/__tests__/oracleDoors.test.ts",
+    "apps/mobile/src/features/oracle/oracleDoors.ts",
+    "apps/mobile/src/features/persona/GuideDetail.tsx",
+    "docs/OWNER_QUEUE.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/release/oracle-server-os-2026-12-21/OWNER_DEPLOY_PACKAGE.vi.md",
+    "packages/agent-config/oracle-actions.json",
+    "supabase/functions/_shared/oracle-tools.ts",
+    "supabase/functions/_shared/oracle-tools_test.ts",
+    "supabase/functions/ai-oracle-turn/handler.ts"
+  ],
+  "untouchedSurfaces": [
+    "Bố cục, luồng và màu của app: không đổi (chỉ chữ); các điểm lệch bản vẽ UI chỉ ghi lại, chưa sửa.",
+    "Không deploy, không SQL, không bí mật, không cài đặt nền tảng."
+  ],
+  "impact": {
+    "entryPoint": "Phòng Oracle trong app (lối vào không đổi); hàm ai-oracle-turn nhận cùng yêu cầu như trước.",
+    "dataWrite": "Không ghi dữ liệu mới; usage_events ghi như cũ (thêm không có trường mới nhạy cảm); không migration.",
+    "backendContract": "JSON trả về giữ nguyên khóa (reply, intent, confidence, actionCards, handoffContext, promptVersionId, moderationStatus, generationStatus, model…). Thay đổi: danh sách thẻ không còn reflect_here; handoffContext.suggestedPersonaSlug khớp guide của thẻ; câu trả lời mô hình được kiểm chữ lạ và tên người dẫn trong router.",
+    "adminVisibility": "Admin không có trường nào sửa sổ tay hay danh sách người dẫn; sổ tay nằm trong dữ liệu repo (đổi qua nilaza-content-review và deploy). Gói lời nhắc ghim hiện trong Admin giữ nguyên; phần chèn thêm nằm trong oracleToolInstructions (đặt trước gói, ghi đè dòng «reflect here» của gói).",
+    "privacySafety": "Sổ tay chỉ là sự kiện về app, không chứa dữ liệu người dùng; nhật ký, dữ liệu sinh, tên thật không gửi thêm. Khủng hoảng vẫn trả câu tĩnh 115 không qua mô hình. Bộ kiểm chữ lạ và kiểm tên chỉ trả mã lỗi không chứa nội dung.",
+    "observability": "attempts của router ghi «output_check:script_han» hay «output_check:guide_mismatch» (mã cố định, không nội dung); usage_events ghi toolKinds như cũ. Chưa có bảng đếm riêng số lần bị từ chối: đề xuất sau.",
+    "rollback": "Hoàn tác bằng revert PR; app cũ vẫn chạy vì khóa JSON không đổi. Deploy ai-oracle-turn vẫn cần Owner duyệt riêng theo gói."
+  },
+  "canonicalContracts": [
+    "packages/agent-config/oracle-actions.json (nguồn duy nhất danh mục hành động Oracle)",
+    "packages/content/data/personas-*.json và persona-roster-v4-classics.json (nguồn tên người dẫn) qua scripts/generate-oracle-guides.mjs",
+    "packages/content/data/oracle-app-guide.json (sổ tay Nilaza)",
+    "docs/design/SCREEN_CONTRACTS.json hàng chat5-Oracle"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc làm việc chung."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Bảng định tuyến tác vụ (máy chủ AI và dữ liệu)."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Giao thức kế hoạch và kiểm."
+    },
+    {
+      "path": "supabase/functions/ai-oracle-turn/handler.ts",
+      "sha256": "63c5d12222d183219209a12260dbf54c01d4dd11e31f6cd7ade10c1a0f96a05d",
+      "reason": "Nơi chọn người dẫn bằng từ khóa, actionCatalog, actions(intent), acceptOutput."
+    },
+    {
+      "path": "supabase/functions/_shared/oracle-tools.ts",
+      "sha256": "056faa70429d12256fa544a96a60ad706a199502993a30995d3f46a3fb12d4f2",
+      "reason": "Hợp đồng công cụ gửi cho mô hình, danh sách người dẫn, parse đầu ra."
+    },
+    {
+      "path": "packages/agent-config/oracle-actions.json",
+      "sha256": "b72842cecb2d022c9ce41495e10b234102c72a6115937b527ed353d3b391fd8d",
+      "reason": "Danh mục hành động đường mô hình; có reflect_here."
+    },
+    {
+      "path": "scripts/generate-oracle-guides.mjs",
+      "sha256": "fb3ad7a3e7ab8688df54557a60f3620b1b896a5261c81e1070be903c841bee1c",
+      "reason": "Bước tạo sinh danh sách người dẫn (có --check)."
+    },
+    {
+      "path": "supabase/functions/_shared/model-router.ts",
+      "sha256": "e91eee46a3888a08fe198d18abc63068cb15c5a613d694b12cd68aafc0543b42",
+      "reason": "acceptOutput chạy trong router, chỉ khi còn ứng viên kế tiếp (hasNext)."
+    },
+    {
+      "path": "packages/content/data/persona-roster-v4-classics.json",
+      "sha256": "2de8f71a4f269f78840711ce7bc3d430c7a93b7ca5571a0c7b1fa21573f3eac0",
+      "reason": "Tên hiển thị của 13 người dẫn đang hiện và người dẫn bị ẩn."
+    },
+    {
+      "path": "docs/design/SCREEN_CONTRACTS.json",
+      "sha256": "c0c554a9b02a3a70b69dc12b88e21f1e2c9a591b3d9137c410eea1c832497f7e",
+      "reason": "Hàng chat5-Oracle nhắc phần máy chủ chưa làm."
+    },
+    {
+      "path": "docs/release/deploy-package-2026-12-19/OWNER_DEPLOY_PACKAGE.vi.md",
+      "sha256": "8a07c2996771494648d1c9d94565d68f43f68ccd4dc74c1c8918d83e7c410c24",
+      "reason": "Biên nhận deploy 20/12: ai-oracle-turn v20 từ commit c97785b."
+    },
+    {
+      "path": "apps/mobile/src/features/oracle/oracleDoors.ts",
+      "sha256": "6abbb526efe91f95c6796f0246d00a5961cbdfe8c76b4916603ddff018742309",
+      "reason": "Client đã lọc reflect_here và dựng chữ thẻ cửa từ loại thẻ."
+    },
+    {
+      "path": "scripts/validate-data.mjs",
+      "sha256": "6344fe63699bfcb0e2b87d46a636c192a5306fe95298ca9166b92b1c17f171ab",
+      "reason": "Kiểm oracle-actions.json và dữ liệu người dẫn."
+    },
+    {
+      "path": "apps/mobile/src/features/chat/chatV5Copy.ts",
+      "sha256": "0eb78bdf6abdf753c29defcfd8ddae660166a9a5f78ce78bd69c759b5e998cc0",
+      "reason": "Nguồn chữ/hằng số được đổi."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, hồ sơ lập trước khi sửa, quy tắc giao việc về main; không merge, không deploy khi Owner chưa duyệt riêng."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Làm theo quy tắc: kiểm đầu ra trong router để thử mô hình dự phòng; câu khủng hoảng không qua mô hình; trường Admin sửa được phải có nơi dùng (sổ tay không tạo trường Admin); chữ dự phòng ghi rõ không phải AI."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Sổ tay Nilaza (vi + en) rà bằng sub-agent độc lập (ngôn ngữ, an toàn, đối chiếu dữ kiện với mã) trước khi vào mã; bản ghi docs/content-reviews/oracle-app-guide-2026-12-21.json."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API; chỉ dùng Deno, JSON và mã sẵn có trong repo. Bảng chữ dùng thuộc tính Unicode Script của JavaScript (có sẵn trong Deno)."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi xác thực, RLS hay khóa ghi; hàm vẫn cần JWT người dùng, hạn mức và công tắc như cũ.",
+    "sensitiveData": "Sổ tay không chứa dữ liệu người dùng; không gửi thêm nhật ký, dữ liệu sinh hay tên thật; mã lỗi từ chối không chứa nội dung câu trả lời.",
+    "secretsLogging": "Không đọc bí mật hay .env; không in nội dung câu hỏi hay câu trả lời vào log (mã lỗi cố định, tối đa 40 ký tự).",
+    "externalInput": "Câu trả lời của mô hình là dữ liệu không tin cậy: kiểm bảng chữ, kiểm tên và allowlist công cụ trước khi app thấy; thẻ do mô hình đề xuất chỉ lấy từ danh mục cố định.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration. Deploy ai-oracle-turn là việc Owner duyệt riêng; mỗi lần đẩy lên main còn deploy Admin staging.",
+    "stopCondition": "Dừng nếu cần bí mật, đọc dấu vết sản xuất, chạy SQL, deploy, đổi luật lượt hoặc đổi chữ hiển thị trái bản vẽ v5.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "apps/admin/workflow-catalog.js",
+      "apps/mobile/App.tsx",
+      "apps/mobile/src/features/chat/ChatHub.tsx",
+      "apps/mobile/src/features/chat/chatV5Copy.ts",
+      "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+      "apps/mobile/src/features/council/useAiCouncilRoom.ts",
+      "apps/mobile/src/features/explore/__tests__/ExploreLibrary.test.tsx",
+      "apps/mobile/src/features/oracle/__tests__/oracleDoors.test.ts",
+      "apps/mobile/src/features/oracle/oracleDoors.ts",
+      "apps/mobile/src/features/persona/GuideDetail.tsx",
+      "docs/OWNER_QUEUE.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/release/oracle-server-os-2026-12-21/OWNER_DEPLOY_PACKAGE.vi.md",
+      "packages/agent-config/oracle-actions.json",
+      "supabase/functions/_shared/oracle-tools.ts",
+      "supabase/functions/_shared/oracle-tools_test.ts",
+      "supabase/functions/ai-oracle-turn/handler.ts"
+    ],
+    "note": "Sửa trên nhánh mới cắt từ origin/main sau khi PR #248 gộp; nhiều tệp đang sửa nên khai trong workingTreeReview."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/oracle-server-os-2026-12-21.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npx --yes deno@2 test --allow-env --allow-read supabase/functions/ai-oracle-turn supabase/functions/_shared/oracle-tools_test.ts supabase/functions/_shared/oracle-guide-names_test.ts supabase/functions/_shared/oracle-output-check_test.ts supabase/functions/_shared/output-script-guard_test.ts supabase/functions/_shared/oracle-router_test.ts supabase/functions/_shared/guide-fit_test.ts",
+    "npm run validate:backend",
+    "npm run ai-operations:test",
+    "npm run oracle:guides:check",
+    "npm run prompt:consumers:check",
+    "npm run validate:data",
+    "npm run council:contract:check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Chưa có gì để thử trong app cho đến khi Owner duyệt deploy ai-oracle-turn. Sau deploy (vòng thử có Owner duyệt): trong Oracle hỏi «Nilaza làm được gì?», «Người dẫn nào hợp với mình?» (xem câu nêu đúng tên và thẻ «Hỏi …» cùng tên), một câu về chuyện tình cảm (thẻ Hỏi Ines), một câu có nguy cơ chữ lạ (nhắc Lão Tử, Khổng Tử, Kinh Dịch); đọc dấu vết chỉ khi Owner cho phép.",
+  "residualRisk": "Chưa chạy trên mô hình thật: chưa biết tỉ lệ câu bị từ chối vì nêu hai tên người dẫn hay vì chữ lạ, nên có thể tốn một lượt gọi mô hình dự phòng hoặc 503 hơn trước. Sổ tay do sub-agent AI rà, chưa có chuyên gia thật. Chữ thẻ do máy chủ gửi vẫn khác chữ trong app (client tự dựng); chờ Owner quyết dọn. Số công cụ giữ 2 trong khi bản vẽ v5 cho tối đa 3 thẻ cửa (chờ Owner).",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Hồ sơ lập TRƯỚC khi sửa mã. Không deploy, không SQL, không bí mật. Mỗi push lên main tự deploy Admin staging; chưa merge khi Owner chưa duyệt riêng cho việc này.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ đổi chữ do Owner nêu trực tiếp (21/12/2026: «Hội đồng 3 góc nhìn có thể đổi tên thành Hội đồng nhiều góc nhìn hoặc Hội đồng»); không đổi bố cục hay luồng."
+  },
+  "customerReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ đổi chữ Owner nêu; không đổi trải nghiệm."
+  }
+}

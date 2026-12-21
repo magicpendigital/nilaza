@@ -19,13 +19,13 @@ Không có SQL, không có bí mật mới, không đổi cài đặt Supabase/V
 - Bỏ thẻ «Ở lại đây» (`reflect_here`) ở máy chủ (app cũ vẫn chạy: khóa JSON trả về không đổi). Chuyển tiếp: `reflect` → [Rút bài, Mở Hội đồng]; `journal_handoff` → [Lưu Nhật ký].
 - Bộ kiểm chữ lạ: câu trả lời có chữ Hán/Hàn/Thái/Nga… (ngoài tiếng Việt/Anh) bị từ chối; cả hai mô hình hỏng → `503 oracle_unavailable` (app hiện thông báo thân thiện, không trừ lượt thêm).
 - «Sổ tay Nilaza» (vi+en, ≈850 token vi / ≈650 token en ước lượng) thêm vào chỉ dẫn mỗi lượt Oracle — **thêm chi phí khoảng 650–850 token đầu vào mỗi lượt Oracle** (ước lượng; đo thật khi thử). Chỉ nhúng đúng ngôn ngữ người dùng; không chứa giá, Nil, số lượt, đếm ngược, lời hứa.
-- **Không đổi:** nhánh khủng hoảng tĩnh 115 (không qua mô hình), bộ đếm lượt chung Chat+Oracle, công tắc `persona_chat` + `oracle_router`, tối đa 2 thẻ mỗi lượt (OS4 hỏi bạn), bundle prompt ghim và `prompt-library.json` (khóa hash).
+- **Không đổi:** nhánh khủng hoảng tĩnh 115 (không qua mô hình), bộ đếm lượt chung Chat+Oracle, công tắc `persona_chat` + `oracle_router`, tối đa 3 thẻ mỗi lượt (Owner chốt 21/12: nâng từ 2 lên 3; `ORACLE_MAX_TOOLS = 3`), bundle prompt ghim và `prompt-library.json` (khóa hash).
 - Oracle **không** nhận thêm dữ liệu người dùng nào (vẫn: ngôn ngữ, giờ địa phương, biệt danh+mục tiêu khi cho phép hồ sơ, màn hiện tại, tối đa 8 lượt trước). Không gửi Nhật ký hay ngày/giờ/nơi sinh.
 
 ## 3. Việc deploy
 
 **Hàm:** `ai-oracle-turn`, dự án `etfajmrwyywokgafzxsb` (Singapore).
-**Nguồn:** `main` tại commit sau khi PR được gộp (agent ghi mã commit vào đây khi gộp; nếu `main` đổi thêm trước khi bạn duyệt, agent đối chiếu lại).
+**Nguồn:** `main` sau khi PR #248 gộp (commit `65496bc`) cộng PR theo sau «Oracle OS: 3 thẻ, dọn chữ thẻ, đổi tên Hội đồng»; agent ghi mã commit `main` cuối cùng vào đây khi PR đó gộp. Nếu `main` đổi thêm trước khi bạn duyệt, agent đối chiếu lại.
 **Bản đang chạy:** v20 (deploy 20/12 từ commit `c97785b`, theo [gói 19/12, mục 9c](../deploy-package-2026-12-19/OWNER_DEPLOY_PACKAGE.vi.md)). *Lưu ý lệch:* đề bài giao việc ghi v19; v19 là bản trước ngày 20/12.
 
 ```powershell
@@ -38,13 +38,13 @@ Ghi chú: nếu CLI cần Docker thêm `--use-api`; nếu CLI mới không biế
 
 | Tệp | sha256 |
 |---|---|
-| `supabase/functions/ai-oracle-turn/handler.ts` | `8ee992b1909dd2961cc8e5049f25ca9c34d9430b026e7b9e967f926c51d7e4f8` |
-| `supabase/functions/_shared/oracle-tools.ts` | `366551634606ac0e2d304af4d2038fb2a3bd22479f20032c5e27c0b5fcd19585` |
+| `supabase/functions/ai-oracle-turn/handler.ts` | `63c5d12222d183219209a12260dbf54c01d4dd11e31f6cd7ade10c1a0f96a05d` |
+| `supabase/functions/_shared/oracle-tools.ts` | `056faa70429d12256fa544a96a60ad706a199502993a30995d3f46a3fb12d4f2` |
 | `supabase/functions/_shared/oracle-guides.generated.ts` | `72464b1208a506260eb6a6ab647468664fe25668a1c1492c87de287145c4727d` |
 | `supabase/functions/_shared/oracle-guide-names.ts` | `ceb8e4aff8574b723dd7f42d011bc9566203dc9927f18a248156001915a74f17` |
 | `supabase/functions/_shared/oracle-output-check.ts` | `785394e59f89f6d869c3be7d50996e95218b8a0a3adf5bf2b80bb1308a027d23` |
 | `supabase/functions/_shared/output-script-guard.ts` | `84b8234bb8225f03f82b5ba3e7e9aec368263cdb2ea64719ef1bd6a8b8e08794` |
-| `packages/agent-config/oracle-actions.json` | `433b87723ae7107eab231ff51f79d6cfe26d909689557e0e8c7ac73c90ded8c0` |
+| `packages/agent-config/oracle-actions.json` | `b72842cecb2d022c9ce41495e10b234102c72a6115937b527ed353d3b391fd8d` |
 | `packages/content/data/oracle-app-guide.json` | `365714a751bd763f0e1d50fdafd85fbfebaebaf4028aaa07ea025baad68c8fca` |
 
 Duyệt này gắn với đúng các mã băm trên. Nếu tệp đổi trước khi deploy, lần duyệt hết hiệu lực và agent hỏi lại.
