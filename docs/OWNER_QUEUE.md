@@ -35,7 +35,7 @@ Mã đã xong trên nhánh `claude/oracle-server-os` (chưa deploy, chưa thử 
 |---|---|---|---|
 | OS1 | Duyệt gộp `main` cho Máy chủ Oracle (commit → PR → merge; push `main` tự deploy Admin staging) | Có, khi CI xanh | Không |
 | OS2 | Duyệt chữ «Sổ tay Nilaza» (vi+en, bản nháp; AI đã rà, chưa có chuyên gia người thật) | Đọc nhanh 9 mục rồi duyệt hoặc sửa | Không (dữ liệu) |
-| OS3 | Deploy hàm `ai-oracle-turn` lên Singapore (`etfajmrwyywokgafzxsb`), sau OS1 | Có, theo gói; kèm vòng thử mô hình thật do Owner duyệt | Có: deploy Edge Function |
+| OS3 | ✅ Đã deploy 21/12 (v23, từ `main` `0d8917f`). Còn: vòng thử mô hình thật (cần Owner duyệt riêng) | Có | Có: dùng hạn mức mô hình |
 | OS4 | ✅ Owner 21/12: nâng lên 3 thẻ mỗi lượt Oracle (`ORACLE_MAX_TOOLS = 3`, đã làm trong mã; chờ deploy cùng OS3) | — | — |
 | OS5 | ✅ Owner 21/12: dọn chữ thẻ máy chủ cho khớp app, và đổi «Hội đồng 3 góc nhìn» thành «Hội đồng» (đã làm trong mã; chờ duyệt gộp) | — | — |
 
