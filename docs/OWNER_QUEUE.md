@@ -51,6 +51,18 @@ Mã đã xong trên nhánh `claude/oracle-server-os` (chưa deploy, chưa thử 
 | O6 | Cho tài khoản thử Play và email liên hệ (còn chờ từ 07/12) | Hoàn tất thiết lập Play Console | Cài đặt Play |
 | O7 | Chọn nhà cung cấp crash reporting (Sentry/Crashlytics) | App chưa có; cần cập nhật Data safety | Cài đặt + bí mật |
 
+## B2. Điều kiện phát hành S30 — bảng ⓘ «AI có đọc không?» (Owner 21/12/2026)
+
+Chữ và thiết kế đã duyệt; mã chờ duyệt gộp. Ba điều kiện từ rà chữ ([hồ sơ](content-reviews/s30-info-sheet-2026-12-21.json)) phải đạt **trước khi bản dựng có chữ này tới người dùng**:
+
+| # | Việc | Ai làm | Loại duyệt |
+|---|---|---|---|
+| S30-a ✅ | Owner báo 21/12 đã bật Anthropic, Google, OpenAI trên Admin (agent chưa đọc cấu hình để kiểm). Gốc: xác nhận Admin đã bật Anthropic, Google (Gemini), OpenAI (trực tiếp hoặc qua OpenRouter) trên ít nhất một tuyến chat đang chạy; nếu chưa, đổi chữ thành «hiện gồm DeepSeek và một số bên khác» | Owner xem Admin, báo lại | Cài đặt Admin |
+| S30-b ✅ | Owner báo đã bỏ Xiaomi trên Admin; đã bỏ ở trang riêng tư trong cùng PR S30. Gốc: bỏ Xiaomi khỏi `packages/agent-config/ai-provider-disclosure.json` cùng đợt để trang riêng tư và bảng ⓘ không lệch; mặc định dự phòng Xiaomi trong `supabase/functions/_shared/model-router.ts` là việc riêng | Agent soạn, Owner duyệt | Có nếu đụng SQL hoặc deploy hàm |
+| S30-c | Dòng liên kết tới trang riêng tư luôn nằm ở mọi bảng có hai đoạn này (đã làm trong mã, giữ khi sửa sau) | Agent | Không |
+
+Việc sau: bảng ⓘ trong màn chi tiết người dẫn (GuideDetail) còn dòng «privacy» cũ từ `persona-roster-v4.json`, chưa đổi theo S30.
+
 ## C. Chờ duyệt gộp `main`
 
 | # | Mục | Ghi chú |

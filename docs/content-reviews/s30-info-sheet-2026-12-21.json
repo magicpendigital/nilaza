@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "batchId": "s30-info-sheet-2026-12-21",
+  "feature": "S30: dòng «AI có đọc không?» trong bảng ⓘ của phòng chat (vi + en)",
+  "dataFiles": [
+    "apps/mobile/src/features/chat/chatV5Copy.ts"
+  ],
+  "reviewedAt": "2026-12-21",
+  "status": "draft",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (Claude Code session; English translated by the agent)",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "claude-subagent"
+    }
+  ],
+  "items": [
+    {
+      "id": "chatV5Copy#info.aiReadsA (S30-01 v4, paragraph 1, Owner-edited)",
+      "verdict": "PASS",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 4,
+          "result": "PASS",
+          "note": "True; vi/en equivalent and natural. Note: without the OpenRouter clause «một nhà cung cấp AI» no longer says that a go-between also receives the text; still not false."
+        },
+        {
+          "role": "safety-ethics",
+          "round": 4,
+          "result": "PASS",
+          "note": "True; dropping the OpenRouter clause is loss of detail, acceptable only while the privacy-page link line stays on every sheet that shows this paragraph."
+        },
+        {
+          "role": "sources-rights",
+          "round": 4,
+          "result": "PASS",
+          "note": "True; default middle party is OpenRouter (hidden hop), covered by the privacy page link."
+        }
+      ],
+      "appliedFix": "vi: «AI có đọc không? Có, để trả lời bạn. Tin nhắn của bạn đi qua máy chủ Nilaza tới một nhà cung cấp AI rồi tới mô hình viết câu trả lời.» en: «Does the AI read it? Yes, to reply to you. Your message goes through the Nilaza server to an AI provider, then to the model that writes the reply.»",
+      "ownerSpotCheck": true,
+      "ownerSpotCheckReason": "Owner-edited privacy wording about who receives users' messages.",
+      "contentSha256": "c173eaf05b4409a7affc02ee0947d2993fa6f0d91a46d010eb8dcb63849673fa"
+    },
+    {
+      "id": "chatV5Copy#info.aiReadsB (S30-02 v5, paragraph 2, Owner final)",
+      "verdict": "PASS",
+      "round": 5,
+      "findings": [
+        {
+          "role": "language-translation",
+          "round": 5,
+          "result": "PASS",
+          "note": "vi/en equivalent, natural, calm."
+        },
+        {
+          "role": "safety-ethics",
+          "round": 5,
+          "result": "PASS",
+          "note": "True and not misleading once the Owner's Admin change is made. If Xiaomi stays live it falls under «một số bên khác» (still true, vaguer). Residual precision gap: names Anthropic, Google, OpenAI as in use while code defaults route to DeepSeek via OpenRouter; confirm at least Gemini is live."
+        },
+        {
+          "role": "sources-rights",
+          "round": 5,
+          "result": "REVISE",
+          "note": "Note-level, not a block. Code defaults route chat to DeepSeek (primary) and Xiaomi (fallback) via OpenRouter; direct Anthropic/Gemini/OpenAI seeded off. The sentence is accurate only if Admin has enabled those routes. Fix = two release conditions, not new wording."
+        }
+      ],
+      "appliedFix": "vi: «Nilaza dùng nhiều nhà cung cấp, hiện có Anthropic, Google (Gemini), OpenAI và một số bên khác; danh sách có thể thay đổi.» en: «Nilaza uses several providers, currently including Anthropic, Google (Gemini), OpenAI and others; the list can change.»",
+      "releaseConditions": [
+        "Owner confirms Admin has enabled Anthropic, Google (Gemini) and OpenAI (directly or via OpenRouter) on at least one live chat route; otherwise use the sources reviewer's fallback «hiện gồm DeepSeek và một số bên khác» or «có thể gồm».",
+        "packages/agent-config/ai-provider-disclosure.json is updated in the same release (Xiaomi removed) so the privacy page and this sheet do not name different providers.",
+        "The privacy-page link line stays on every sheet that shows these paragraphs (it carries the OpenRouter and retention statements the Owner removed from the sheet)."
+      ],
+      "ownerSpotCheck": true,
+      "ownerSpotCheckReason": "Owner-authored privacy wording about who receives users' messages; sources reviewer cannot verify live Admin state.",
+      "contentSha256": "5a52b302fe581a92a485a3c17841a5835f56fa118181fe112e51afe19a8450c7"
+    }
+  ],
+  "notReviewed": [
+    "No human specialist reviewed this wording.",
+    "Live Admin model routes and enabled providers were not read.",
+    "Owner removed the sentence «Nilaza chưa xác nhận…» that all five synthetic customer personas had asked for; reviewers accept this only while the privacy-page link line stays.",
+    "Whether Xiaomi has been removed from Admin config is the Owner's own action, not verified."
+  ]
+}

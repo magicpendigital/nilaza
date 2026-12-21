@@ -79,4 +79,20 @@ describe("chatV5Copy", () => {
     expect(copy.oracle.starters).toHaveLength(3);
     expect(copy.oracle.capabilities).toHaveLength(4);
   });
+
+  it("keeps the S30 «AI có đọc không?» wording as the Owner chose it, in both languages, with no promise about storage or privacy", () => {
+    const vi = chatV5Copy("vi").info;
+    const en = chatV5Copy("en").info;
+    expect(vi.aiReadsA).toBe("AI có đọc không? Có, để trả lời bạn. Tin nhắn của bạn đi qua máy chủ Nilaza tới một nhà cung cấp AI rồi tới mô hình viết câu trả lời.");
+    expect(vi.aiReadsB).toBe("Nilaza dùng nhiều nhà cung cấp, hiện có Anthropic, Google (Gemini), OpenAI và một số bên khác; danh sách có thể thay đổi.");
+    expect(en.aiReadsA).toBe("Does the AI read it? Yes, to reply to you. Your message goes through the Nilaza server to an AI provider, then to the model that writes the reply.");
+    expect(en.aiReadsB).toBe("Nilaza uses several providers, currently including Anthropic, Google (Gemini), OpenAI and others; the list can change.");
+    expect(vi.privacyLink).toBe(chatV5Copy("vi").oracle.infoPrivacyLink);
+    expect(en.privacyLink).toBe(chatV5Copy("en").oracle.infoPrivacyLink);
+    for (const line of [vi.aiReadsA, vi.aiReadsB, en.aiReadsA, en.aiReadsB]) {
+      expect(line).not.toMatch(/không lưu|riêng tư|an toàn|tắt AI|do not store|private|safe|turn off/i);
+    }
+    // Xiaomi is out of the plan (Owner 21/12/2026); the sheet names no provider the Owner removed.
+    expect(`${vi.aiReadsB} ${en.aiReadsB}`).not.toMatch(/Xiaomi|OpenRouter/);
+  });
 });

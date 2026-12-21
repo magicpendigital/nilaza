@@ -149,6 +149,24 @@ describe("OracleRoom (Phòng chat v5)", () => {
     expect(guest.queryByLabelText("Ai đọc được chuyện bạn kể")).toBeNull();
   });
 
+  it("says the AI reads the message in the ⓘ sheet only when the message really goes to AI (S30)", () => {
+    const aiOn = render(<OracleRoom {...props} aiEnabled onOpenWhoReads={jest.fn()} turns={[]} />);
+    fireEvent.press(aiOn.getByLabelText("Giới thiệu AI & giới hạn"));
+    expect(aiOn.getByText("AI có đọc không? Có, để trả lời bạn. Tin nhắn của bạn đi qua máy chủ Nilaza tới một nhà cung cấp AI rồi tới mô hình viết câu trả lời.")).toBeTruthy();
+    expect(aiOn.getByText("Nilaza dùng nhiều nhà cung cấp, hiện có Anthropic, Google (Gemini), OpenAI và một số bên khác; danh sách có thể thay đổi.")).toBeTruthy();
+
+    // AI on but no link (signed-out edge): the paragraphs still say what happens to the message.
+    const noLink = render(<OracleRoom {...props} aiEnabled turns={[]} />);
+    fireEvent.press(noLink.getByLabelText("Giới thiệu AI & giới hạn"));
+    expect(noLink.getByText(/AI có đọc không\?/)).toBeTruthy();
+
+    // AI off: Oracle runs on the device, so the sheet must not claim a message goes to a provider.
+    const aiOff = render(<OracleRoom {...props} turns={[]} />);
+    fireEvent.press(aiOff.getByLabelText("Giới thiệu AI & giới hạn"));
+    expect(aiOff.queryByText(/AI có đọc không\?/)).toBeNull();
+    expect(aiOff.queryByText(/Nilaza dùng nhiều nhà cung cấp/)).toBeNull();
+  });
+
   it("replaces the composer with the out-of-turns box, with 115 and no countdown", () => {
     const screen = render(<OracleRoom {...props} limitReached turns={[oracleTurn()]} />);
     expect(screen.getByText("Lượt trò chuyện với AI hôm nay đã hết.")).toBeTruthy();

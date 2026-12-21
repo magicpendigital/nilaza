@@ -112,6 +112,23 @@ describe("PersonaChatRoom", () => {
     expect(props.onSend).toHaveBeenCalledWith("I need perspective");
   });
 
+  it("adds the «does the AI read it?» paragraphs and the privacy link to the ⓘ sheet only for a signed-in person (S30)", () => {
+    const onOpenWhoReads = jest.fn();
+    const signedIn = renderTree(<PersonaChatRoom {...baseProps()} onOpenWhoReads={onOpenWhoReads} />);
+    const paragraphs = infoParagraphs(signedIn);
+    expect(paragraphs).toContain("Does the AI read it? Yes, to reply to you. Your message goes through the Nilaza server to an AI provider, then to the model that writes the reply.");
+    expect(paragraphs).toContain("Nilaza uses several providers, currently including Anthropic, Google (Gemini), OpenAI and others; the list can change.");
+    const holder = signedIn.root.findAll((node) => Boolean(node.props.info && Array.isArray(node.props.info.paragraphs)))[0];
+    expect(holder.props.info.link.label).toBe("Who can read what you tell Nilaza");
+    holder.props.info.link.onPress();
+    expect(onOpenWhoReads).toHaveBeenCalledTimes(1);
+
+    const guest = renderTree(<PersonaChatRoom {...baseProps()} />);
+    expect(infoParagraphs(guest).join(" ")).not.toContain("Does the AI read it?");
+    const guestHolder = guest.root.findAll((node) => Boolean(node.props.info && Array.isArray(node.props.info.paragraphs)))[0];
+    expect(guestHolder.props.info.link).toBeUndefined();
+  });
+
   it("drops a suggestion once it was sent and hides suggestions while the guide answers (device test 28/11)", () => {
     const sent = [
       { id: "u1", personaId: "p", role: "user" as const, text: "I need perspective", createdAt: "2026-11-28" },
