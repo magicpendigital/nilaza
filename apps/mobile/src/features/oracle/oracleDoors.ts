@@ -8,7 +8,7 @@ import { chatV5Copy, type ChatV5Topic } from "../chat/chatV5Copy";
  */
 export const MAX_ORACLE_DOORS = 3;
 
-const DOOR_KINDS: ReadonlySet<OracleActionKind> = new Set<OracleActionKind>(["ask_guide", "draw_tarot", "open_council", "cast_astrology"]);
+const DOOR_KINDS: ReadonlySet<OracleActionKind> = new Set<OracleActionKind>(["ask_guide", "draw_tarot", "open_council", "cast_astrology", "browse_guides"]);
 
 /** The server and the on-device router may still send reflect_here or save_journal; the client never shows or runs them as doors. */
 export function isOracleDoorKind(kind: OracleActionKind): boolean {
@@ -97,6 +97,7 @@ export function buildOracleDoors(
       const name = context.councilTemplateName((card.handoffContext ?? turnContext)?.suggestedCouncilTemplateId) ?? (context.language === "vi" ? "Nhiều góc nhìn" : "Several views");
       return { id: card.id, card, icon: "people-outline", ...copy.council(name) };
     }
+    if (card.kind === "browse_guides") return { id: card.id, card, icon: "people-circle-outline", ...copy.guideList };
     return { id: card.id, card, icon: "planet-outline", ...copy.astrology(context.hasBirthDate) };
   });
 }

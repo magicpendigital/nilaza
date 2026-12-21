@@ -4643,6 +4643,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       recordEvent("oracle_handoff_completed", { target: "persona", personaId: persona.id });
       return;
     }
+    if (action.kind === "browse_guides") {
+      openChat("list");
+      recordEvent("oracle_handoff_completed", { target: "guide_list" });
+      return;
+    }
     if (action.kind === "open_council") {
       const template = councilRoomProps.activeTemplates.find((item) => item.id === context.suggestedCouncilTemplateId);
       if (template) councilRoomProps.onSelectTemplate(template);

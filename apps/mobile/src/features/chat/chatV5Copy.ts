@@ -83,6 +83,8 @@ export type ChatV5Copy = {
       tarot: (topic: ChatV5Topic) => { title: string; text: string; price: string };
       council: (templateName: string) => { title: string; text: string; price: string };
       astrology: (hasBirthDate: boolean) => { title: string; text: string; price: string };
+      /** «Xem danh sách người dẫn»: opens the Guides page, nothing is sent and no turn is used (Bản 4). */
+      guideList: { title: string; text: string; price: string };
     };
   };
 };
@@ -180,6 +182,11 @@ const vi: ChatV5Copy = {
           : "Cần ngày sinh của bạn. Bạn nhập ở màn Chiêm tinh; ngày sinh không được gửi vào cuộc trò chuyện với Oracle.",
         price: "Xem lá số không tốn lượt · giải thích AI có lượt riêng mỗi ngày"
       }),
+      guideList: {
+        title: "Xem danh sách người dẫn",
+        text: "Mở trang Người dẫn để chọn người hợp với bạn.",
+        price: "Chỉ xem · không tốn lượt"
+      },
     }
   }
 };
@@ -272,6 +279,11 @@ const en: ChatV5Copy = {
           : "Needs your birth date. You enter it on the Astrology screen; it is not sent into your chat with Oracle.",
         price: "Viewing your chart uses no turns · the AI explanation has its own daily turn"
       }),
+      guideList: {
+        title: "See the guide list",
+        text: "Opens the Guides page so you can pick the one that suits you.",
+        price: "View only · uses no turns"
+      },
     }
   }
 };

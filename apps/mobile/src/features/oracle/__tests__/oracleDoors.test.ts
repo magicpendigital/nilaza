@@ -25,6 +25,15 @@ describe("Oracle door cards", () => {
     expect(doors.map((door) => door.kind)).toEqual(["ask_guide", "draw_tarot", "open_council"]);
   });
 
+  it("«Xem danh sách người dẫn» is a view-only door that costs no turn and carries no AI chip", () => {
+    const [door] = buildOracleDoors([card("browse_guides")], context);
+    expect(door.title).toBe("Xem danh sách người dẫn");
+    expect(door.text).toBe("Mở trang Người dẫn để chọn người hợp với bạn.");
+    expect(door.price).toBe("Chỉ xem · không tốn lượt");
+    expect(door.aiBadge).toBeUndefined();
+    expect(door.reason).toBeUndefined();
+  });
+
   it("drops doors that cannot open now", () => {
     expect(filterOracleActions([card("draw_tarot", { enabled: false })])).toEqual([]);
   });

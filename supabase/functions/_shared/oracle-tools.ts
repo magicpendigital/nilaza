@@ -8,7 +8,7 @@ import { replacementSlug } from "./guide-replacements.ts";
 
 // «Ở lại đây» (reflect_here) is gone from the product: staying in the chat is just typing. It is not a tool kind any more;
 // a model that still answers with it is treated like any unknown tool and the card is dropped.
-export type OracleToolKind = "draw_tarot" | "ask_guide" | "open_council" | "cast_astrology" | "save_journal";
+export type OracleToolKind = "draw_tarot" | "ask_guide" | "open_council" | "cast_astrology" | "save_journal" | "browse_guides";
 export type OracleLocale = "vi" | "en";
 export type OracleTool = {
   tool: OracleToolKind;
@@ -47,7 +47,7 @@ export const ORACLE_TAROT_TOPICS = ["love", "career", "self", "decision"] as con
 export const ORACLE_ASTROLOGY_FOCUS = ["love", "career", "soul"] as const;
 
 const actions = (catalog as { actions: CatalogAction[] }).actions;
-const KINDS = new Set<OracleToolKind>(["draw_tarot", "ask_guide", "open_council", "cast_astrology", "save_journal"]);
+const KINDS = new Set<OracleToolKind>(["draw_tarot", "ask_guide", "open_council", "cast_astrology", "save_journal", "browse_guides"]);
 
 export function enabledOracleTools(): CatalogAction[] {
   return actions.filter(action => action.enabled && KINDS.has(action.kind as OracleToolKind));
@@ -92,7 +92,7 @@ export function oracleToolInstructions(locale: OracleLocale): string {
     "Offer a tool only when it clearly helps with the current message; many replies need none. Never offer more than three.",
     "Available tools:",
     tools,
-    "Optional parameters: draw_tarot may carry \"question\" (the user's question rephrased in at most 140 characters) and \"topic\" (one of love, career, self, decision); ask_guide carries \"guide\" (one of the slugs below); open_council may carry \"template\" (one of love_confusion, career_fog, overthinking, big_decision); cast_astrology may carry \"focus\" (one of love, career, soul).",
+    "Optional parameters: draw_tarot may carry \"question\" (the user's question rephrased in at most 140 characters) and \"topic\" (one of love, career, self, decision); ask_guide carries \"guide\" (one of the slugs below); open_council may carry \"template\" (one of love_confusion, career_fog, overthinking, big_decision); cast_astrology may carry \"focus\" (one of love, career, soul); browse_guides carries no parameter (only offer it when the user asks what guides exist or how to choose one, never together with ask_guide).",
     "Guides, as slug = name shown in the app (what the guide suits): " + guides + ".",
     oracleAppGuideBlock(locale),
     "Guide names: when the reply names a guide, use exactly the name listed here, never invent, shorten or translate a name, and never name anyone who is not on this list. Name at most one guide per reply. If the reply names a guide, add an ask_guide tool with that guide's slug; if you add ask_guide, the reply must not name a different guide.",
@@ -198,6 +198,7 @@ export function parseOracleToolOutput(text: string): { output?: OracleToolOutput
 const INTENT_BY_TOOL: Record<OracleToolKind, string> = {
   draw_tarot: "tarot_handoff",
   ask_guide: "persona_handoff",
+  browse_guides: "persona_handoff",
   open_council: "council_handoff",
   cast_astrology: "astrology_handoff",
   save_journal: "journal_handoff"
