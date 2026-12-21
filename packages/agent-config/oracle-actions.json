@@ -1,28 +1,12 @@
 {
   "id": "nilaza_oracle_actions",
-  "version": "2026-07-06-oracle-router-v1",
+  "version": "2026-12-21-oracle-os-v2",
   "status": "active",
   "description": {
     "vi": "Danh mục hành động mà Nilaza Oracle có thể đề xuất sau khi lắng nghe người dùng.",
     "en": "The action catalog Nilaza Oracle can suggest after listening to the user."
   },
   "actions": [
-    {
-      "id": "reflect_here",
-      "kind": "reflect_here",
-      "target": "oracle",
-      "icon": "sparkles-outline",
-      "enabled": true,
-      "label": {
-        "vi": "Soi tiếp ở đây",
-        "en": "Reflect here"
-      },
-      "detail": {
-        "vi": "Kể thêm vài dòng để tự nhìn rõ hơn.",
-        "en": "Write a few more lines to see it more clearly."
-      },
-      "safetyRule": "Do not present reflection as diagnosis, certainty, or professional advice."
-    },
     {
       "id": "draw_tarot",
       "kind": "draw_tarot",

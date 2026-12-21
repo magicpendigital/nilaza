@@ -1,10 +1,14 @@
 // Oracle tool contract (oracle-ai-tools-2026-11-11). The model writes a short reply and may pick up to two
 // tools from the enabled catalog; the server validates every tool and parameter before the app sees it.
 import catalog from "../../../packages/agent-config/oracle-actions.json" with { type: "json" };
+import appGuide from "../../../packages/content/data/oracle-app-guide.json" with { type: "json" };
 import { ORACLE_GUIDES } from "./oracle-guides.generated.ts";
+import { oracleGuideName } from "./oracle-guide-names.ts";
 import { replacementSlug } from "./guide-replacements.ts";
 
-export type OracleToolKind = "reflect_here" | "draw_tarot" | "ask_guide" | "open_council" | "cast_astrology" | "save_journal";
+// «Ở lại đây» (reflect_here) is gone from the product: staying in the chat is just typing. It is not a tool kind any more;
+// a model that still answers with it is treated like any unknown tool and the card is dropped.
+export type OracleToolKind = "draw_tarot" | "ask_guide" | "open_council" | "cast_astrology" | "save_journal";
 export type OracleLocale = "vi" | "en";
 export type OracleTool = {
   tool: OracleToolKind;
@@ -43,34 +47,64 @@ export const ORACLE_TAROT_TOPICS = ["love", "career", "self", "decision"] as con
 export const ORACLE_ASTROLOGY_FOCUS = ["love", "career", "soul"] as const;
 
 const actions = (catalog as { actions: CatalogAction[] }).actions;
-const KINDS = new Set<OracleToolKind>(["reflect_here", "draw_tarot", "ask_guide", "open_council", "cast_astrology", "save_journal"]);
+const KINDS = new Set<OracleToolKind>(["draw_tarot", "ask_guide", "open_council", "cast_astrology", "save_journal"]);
 
 export function enabledOracleTools(): CatalogAction[] {
   return actions.filter(action => action.enabled && KINDS.has(action.kind as OracleToolKind));
 }
 
 /**
+ * The one catalog of action cards (packages/agent-config/oracle-actions.json): the model path and the local fallback
+ * build their cards from it. Returns undefined for a kind that is unknown or disabled.
+ */
+export function oracleActionCard(kind: OracleToolKind, handoffContext: OracleHandoff) {
+  const action = enabledOracleTools().find(item => item.kind === kind);
+  return action ? {
+    id: action.id, kind: action.kind, target: action.target, icon: action.icon, enabled: true,
+    label: action.label, detail: action.detail, handoffContext
+  } : undefined;
+}
+
+/**
+ * «Sổ tay Nilaza» (packages/content/data/oracle-app-guide.json, content review docs/content-reviews/oracle-app-guide-2026-12-21.json):
+ * short facts about the app in the user's language only, so Oracle can answer «Nilaza có gì cho mình?» correctly.
+ * Static text: no user data, no journal, no birth data, no names. Sent as a labelled data block inside the instructions.
+ */
+export function oracleAppGuideBlock(locale: OracleLocale): string {
+  const facts = (appGuide.sections as Array<{ id: string; vi: string; en: string }>).map(section => `- ${section[locale]}`).join("\n");
+  return `Nilaza app facts (reference data for answering questions about the app; do not read it out, paraphrase briefly, and never add prices, plans, numbers of turns or promises that are not here):\n${facts}`;
+}
+
+/**
  * Placed before the pinned Oracle bundle. It overrides the bundle line saying the application handles
  * action cards: in this version Oracle picks them. oracleToolReminder repeats the format after the bundle.
+ * It also overrides the bundle line that offers "reflect here": that card no longer exists (the user just keeps typing).
  */
 export function oracleToolInstructions(locale: OracleLocale): string {
   const tools = enabledOracleTools().map(action => `- ${action.kind}: ${action.detail.en}`).join("\n");
-  const guides = Object.entries(ORACLE_GUIDES).map(([slug, about]) => `${slug} (${about})`).join(", ");
+  // slug = the name the app shows (one source: the persona data) plus what the guide is good for.
+  const guides = Object.entries(ORACLE_GUIDES).map(([slug, about]) => `${slug} = ${oracleGuideName(slug, locale)} (${about})`).join("; ");
+  const language = locale === "vi" ? "Vietnamese" : "English";
   return [
     `[tools: ${ORACLE_TOOL_CONTRACT_VERSION}]`,
     "This section overrides any later line saying that the application classifies intent or chooses action cards: in this version you choose which next steps to offer, and the application only validates and displays them.",
+    "There is no \"reflect here\" step: when the user wants to say more, they just keep typing, so never offer it or tell them to look for it.",
     "Offer a tool only when it clearly helps with the current message; many replies need none. Never offer more than two.",
     "Available tools:",
     tools,
-    "Optional parameters: draw_tarot may carry \"question\" (the user's question rephrased in at most 140 characters) and \"topic\" (one of love, career, self, decision); ask_guide carries \"guide\" (one of: " + guides + "); open_council may carry \"template\" (one of love_confusion, career_fog, overthinking, big_decision); cast_astrology may carry \"focus\" (one of love, career, soul).",
-    "Answer with JSON only, no other text: {\"reply\": \"<2-4 short sentences in " + (locale === "vi" ? "Vietnamese" : "English") + ">\", \"tools\": [{\"tool\": \"<tool>\", ...}]}.",
+    "Optional parameters: draw_tarot may carry \"question\" (the user's question rephrased in at most 140 characters) and \"topic\" (one of love, career, self, decision); ask_guide carries \"guide\" (one of the slugs below); open_council may carry \"template\" (one of love_confusion, career_fog, overthinking, big_decision); cast_astrology may carry \"focus\" (one of love, career, soul).",
+    "Guides, as slug = name shown in the app (what the guide suits): " + guides + ".",
+    oracleAppGuideBlock(locale),
+    "Guide names: when the reply names a guide, use exactly the name listed here, never invent, shorten or translate a name, and never name anyone who is not on this list. Name at most one guide per reply. If the reply names a guide, add an ask_guide tool with that guide's slug; if you add ask_guide, the reply must not name a different guide.",
+    `Script rule: write the reply only in ${language}, in Latin letters. Never use Chinese characters or any other script, not even for names: write names such as Lão Tử, Khổng Tử, Tôn Tử, Laozi, Confucius and Sun Tzu in Latin letters.`,
+    "Answer with JSON only, no other text: {\"reply\": \"<2-4 short sentences in " + language + ">\", \"tools\": [{\"tool\": \"<tool>\", ...}]}.",
     "The reply must not list the tools or say that you opened anything; the app shows the tools as buttons under your reply."
   ].join("\n");
 }
 
 /** Repeated after the pinned bundle so the output format is the last instruction the model reads. */
 export function oracleToolReminder(locale: OracleLocale): string {
-  return `[format: ${ORACLE_TOOL_CONTRACT_VERSION}] Output exactly one JSON object and nothing else: {"reply": "<2-4 short sentences in ${locale === "vi" ? "Vietnamese" : "English"}>", "tools": []} with 0-2 tool objects such as {"tool": "draw_tarot", "topic": "love"}.`;
+  return `[format: ${ORACLE_TOOL_CONTRACT_VERSION}] Output exactly one JSON object and nothing else: {"reply": "<2-4 short sentences in ${locale === "vi" ? "Vietnamese" : "English"}, Latin letters only>", "tools": []} with 0-2 tool objects such as {"tool": "draw_tarot", "topic": "love"}. If the reply names a guide, add the matching ask_guide tool.`;
 }
 
 const REPLY_KEYS = ["reply", "response", "answer", "message", "text"];
@@ -162,7 +196,6 @@ export function parseOracleToolOutput(text: string): { output?: OracleToolOutput
 }
 
 const INTENT_BY_TOOL: Record<OracleToolKind, string> = {
-  reflect_here: "reflect",
   draw_tarot: "tarot_handoff",
   ask_guide: "persona_handoff",
   open_council: "council_handoff",
@@ -183,13 +216,9 @@ export function oracleActionsFromTools(tools: OracleTool[], heuristic: OracleHan
     if (tool.template) handoffContext.suggestedCouncilTemplateId = tool.template;
     if (tool.focus) handoffContext.suggestedAstrologyFocus = tool.focus;
   }
-  const byKind = new Map(enabledOracleTools().map(action => [action.kind, action]));
   const actionCards = tools.flatMap(tool => {
-    const action = byKind.get(tool.tool);
-    return action ? [{
-      id: action.id, kind: action.kind, target: action.target, icon: action.icon, enabled: true,
-      label: action.label, detail: action.detail, handoffContext
-    }] : [];
+    const card = oracleActionCard(tool.tool, handoffContext);
+    return card ? [card] : [];
   });
   const intent = tools[0] ? INTENT_BY_TOOL[tools[0].tool] : "reflect";
   return { actionCards, handoffContext, intent };

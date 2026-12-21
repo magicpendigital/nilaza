@@ -2,7 +2,7 @@ import figures from "../../../packages/content/data/personas-figures.json" with 
 import books from "../../../packages/content/data/personas-books.json" with { type: "json" };
 import archetypes from "../../../packages/content/data/personas-archetypes.json" with { type: "json" };
 import classics from "../../../packages/content/data/persona-roster-v4-classics.json" with { type: "json" };
-import { ORACLE_GUIDES, ORACLE_MAX_REPLY_CHARS, oracleActionsFromTools, oracleToolInstructions, oracleToolReminder, parseOracleToolOutput, type OracleHandoff } from "./oracle-tools.ts";
+import { ORACLE_GUIDES, ORACLE_MAX_REPLY_CHARS, enabledOracleTools, oracleActionCard, oracleAppGuideBlock, oracleActionsFromTools, oracleToolInstructions, oracleToolReminder, parseOracleToolOutput, type OracleHandoff } from "./oracle-tools.ts";
 
 function equal(a: unknown, b: unknown) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`mismatch: ${JSON.stringify(a)} != ${JSON.stringify(b)}`); }
 function assert(value: unknown, reason: string) { if (!value) throw new Error(reason); }
@@ -106,4 +106,67 @@ Deno.test("Oracle never offers a hidden old guide and maps an old slug to its re
     const { output } = parseOracleToolOutput(JSON.stringify({ reply: "Ok.", tools: [{ tool: "ask_guide", guide: entry.slug }] }));
     equal(output!.tools, [{ tool: "ask_guide", guide: entry.replacedBy.slug }]);
   }
+});
+
+Deno.test("the guide list sent to the model is slug = the name the app shows (what it suits), in the user's language", () => {
+  const vi = oracleToolInstructions("vi"), en = oracleToolInstructions("en");
+  assert(vi.includes("the-love-oracle = Ines (love, needs, boundaries"), "Ines missing in vi");
+  assert(vi.includes("laozi = Lão Tử (") && vi.includes("sun-tzu = Tôn Tử (") && vi.includes("i-ching = Kinh Dịch ("), "vi names");
+  assert(en.includes("laozi = Laozi (") && en.includes("sun-tzu = Sun Tzu (") && en.includes("i-ching = I Ching ("), "en names");
+  for (const entry of classics.hiddenGuides as Array<{ slug: string }>) {
+    assert(!vi.includes(entry.slug) && !en.includes(entry.slug), `${entry.slug} must not be in the instructions`);
+  }
+  for (const hiddenName of ["Shadow Mirror", "Communication Mentor", "Calm Living Mentor", "Harmony Guide", "Stoic Journal", "Strategic Thinker"]) {
+    assert(!en.includes(hiddenName), `${hiddenName} must not be in the instructions`);
+  }
+  assert(en.includes("Name at most one guide") && en.includes("add an ask_guide tool"), "name and card must agree");
+  assert(vi.includes("Never use Chinese characters") && vi.includes("Lão Tử"), "script rule missing");
+  assert(oracleToolReminder("en").includes("Latin letters only") && oracleToolReminder("en").includes("matching ask_guide"), "reminder");
+});
+
+Deno.test("«Ở lại đây» is gone: no reflect_here tool in the catalog or the instructions, and a model that still sends it is dropped", () => {
+  assert(!oracleToolInstructions("vi").includes("- reflect_here"), "reflect_here must not be offered");
+  assert(oracleToolInstructions("vi").includes("There is no \"reflect here\" step"), "the override of the bundle line is missing");
+  assert(!enabledOracleTools().some(action => action.kind === "reflect_here"), "catalog still has reflect_here");
+  equal(parseOracleToolOutput(JSON.stringify({ reply: "Ok.", tools: [{ tool: "reflect_here" }, { tool: "draw_tarot" }] })).output!.tools, [{ tool: "draw_tarot" }]);
+  equal(parseOracleToolOutput(JSON.stringify({ reply: "Ok.", actions: ["reflect_here"] })).output!.tools, []);
+  equal(oracleActionsFromTools([], heuristic).intent, "reflect");
+});
+
+Deno.test("action cards come from one catalog and keep the shape the app reads", () => {
+  const card = oracleActionCard("draw_tarot", heuristic)!;
+  equal(Object.keys(card).sort(), ["detail", "enabled", "handoffContext", "icon", "id", "kind", "label", "target"]);
+  equal(card.id, "draw_tarot");
+  assert(oracleActionCard("reflect_here" as never, heuristic) === undefined, "unknown kind has no card");
+});
+
+Deno.test("«Sổ tay Nilaza» is in the instructions in the user's language only, as static text inside the token budget", () => {
+  const vi = oracleToolInstructions("vi"), en = oracleToolInstructions("en");
+  for (const [text, own, other] of [[vi, "Nilaza là app đồng hành", "Nilaza is a companion app"], [en, "Nilaza is a companion app", "Nilaza là app đồng hành"]] as const) {
+    assert(text.includes("Nilaza app facts"), "facts header missing");
+    assert(text.includes(own) && !text.includes(other), "one language only");
+    assert(text.includes("Ai đọc được chuyện bạn kể") || text.includes("Who can read what you tell Nilaza"), "privacy page pointer missing");
+  }
+  // Rough estimate (Vietnamese ~2.5 characters per token, English ~4): the brief asked for about 600 tokens; the facts need about 850 (vi) and 650 (en) with headers. Hard cap 950 for the whole block so the prompt cannot grow unnoticed.
+  const guideChars = (locale: "vi" | "en") => oracleAppGuideBlock(locale).length;
+  assert(guideChars("vi") / 2.5 <= 950, `vi facts too long: ${guideChars("vi")} characters`);
+  assert(guideChars("en") / 4 <= 900, `en facts too long: ${guideChars("en")} characters`);
+});
+
+Deno.test("«Sổ tay Nilaza» carries no price, discount, Nil amount, countdown or exact turn count, and no user data", () => {
+  for (const locale of ["vi", "en"] as const) {
+    const block = oracleAppGuideBlock(locale);
+    assert(!/\d/.test(block.replace(/115/g, "")), `a digit other than the 115 pointer in the ${locale} facts`);
+    assert(!/giảm giá|khuyến mãi|đếm ngược|discount|countdown|\bNil\b|premium|₫|\$|USD|VND/i.test(block), `money or pressure wording in ${locale} facts`);
+    assert(!/chẩn đoán chắc|guarantee|cure|chữa khỏi/i.test(block), "promise wording");
+  }
+  assert(oracleAppGuideBlock("vi").includes("không chẩn đoán") && oracleAppGuideBlock("en").includes("does not diagnose"), "the not-a-diagnosis line is missing");
+  assert(oracleAppGuideBlock("vi").includes("không nhận nội dung Nhật ký"), "journal line missing");
+});
+
+Deno.test("the facts text matches the Oracle copy the app shows (tab names and privacy page title)", async () => {
+  const copy = await Deno.readTextFile(new URL("../../../apps/mobile/src/features/chat/chatV5Copy.ts", import.meta.url));
+  for (const name of ["Tarot", "Chiêm tinh", "Hội đồng", "Nhật ký"]) assert(copy.includes(name) && oracleAppGuideBlock("vi").includes(name), `${name} is not in both`);
+  assert(copy.includes("Ai đọc được chuyện bạn kể") && oracleAppGuideBlock("vi").includes("«Ai đọc được chuyện bạn kể»"), "privacy page title differs from the app");
+  assert(copy.includes("Who can read what you tell Nilaza") && oracleAppGuideBlock("en").includes("«Who can read what you tell Nilaza»"), "en privacy page title differs from the app");
 });

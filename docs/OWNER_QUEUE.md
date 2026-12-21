@@ -27,6 +27,18 @@ Owner chốt 19/12 theo đề xuất và duyệt bản vẽ Bản 4 + chữ 20/1
 | CV4 | «Thử hỏi» điền sẵn vào ô nhập thay vì gửi ngay? | Điền sẵn cho câu chạm cảm xúc | Không (mã app) |
 | CV5 | Từ tờ ⓘ chỉ tới trang riêng tư «Ai đọc được chuyện bạn kể»? | Có | Không (mã app) |
 
+### Máy chủ Oracle (OS, 21/12/2026) — chờ Owner
+
+Mã đã xong trên nhánh `claude/oracle-server-os` (chưa deploy, chưa thử mô hình thật): [hồ sơ](feature-plans/oracle-server-os-2026-12-21.json), [gói xin duyệt deploy](release/oracle-server-os-2026-12-21/OWNER_DEPLOY_PACKAGE.vi.md), [rà nội dung sổ tay](content-reviews/oracle-app-guide-2026-12-21.json).
+
+| # | Mục | Đề xuất | Cần duyệt riêng sau đó |
+|---|---|---|---|
+| OS1 | Duyệt gộp `main` cho Máy chủ Oracle (commit → PR → merge; push `main` tự deploy Admin staging) | Có, khi CI xanh | Không |
+| OS2 | Duyệt chữ «Sổ tay Nilaza» (vi+en, bản nháp; AI đã rà, chưa có chuyên gia người thật) | Đọc nhanh 9 mục rồi duyệt hoặc sửa | Không (dữ liệu) |
+| OS3 | Deploy hàm `ai-oracle-turn` lên Singapore (`etfajmrwyywokgafzxsb`), sau OS1 | Có, theo gói; kèm vòng thử mô hình thật do Owner duyệt | Có: deploy Edge Function |
+| OS4 | Giữ tối đa 2 thẻ cho mỗi lượt Oracle hay nâng lên 3? | Giữ 2 đến khi có dấu vết thật | Không (một hằng số) |
+| OS5 | Dọn chữ nhãn/mô tả thẻ do máy chủ gửi về mức tối thiểu để app là nguồn chữ duy nhất? | Có (việc sau, cần duyệt chữ) | Không (mã app + máy chủ) |
+
 ## B. Việc chỉ Owner làm được (agent không làm thay)
 
 | # | Việc | Vì sao | Loại duyệt |

@@ -256,3 +256,36 @@ Deno.test("claimDeliveredAttempt with the report events: one delivered report, t
   rows.push({ event_name: DELIVERED_EVENT, created_at: "2026-11-28T01:00:00.000Z" });
   assertEquals(await claimDeliveredAttempt(null, input, store), { result: "limit_reached", reason: "delivered" });
 });
+
+Deno.test("shadow judge: absent means no judge key in the usage row; present adds a content-free summary and never changes the answer", async () => {
+  const off = harness();
+  const offResponse = await createNumerologyReportHandler(() => off.deps, approved)(post());
+  assertEquals(offResponse.status, 200);
+  assertEquals("judgeShadow" in (off.usage[0].metadata as Record<string, unknown>), false);
+
+  const seen: Array<{ sections: Array<{ id: string; body: string }>; questions: string[] }> = [];
+  const on = harness({ judgeShadow: async (report) => { seen.push(report); return { mode: "shadow", wouldBlock: true, flaggedSections: ["you"] }; } });
+  const onResponse = await createNumerologyReportHandler(() => on.deps, approved)(post());
+  const body = await onResponse.json();
+  assertEquals(onResponse.status, 200);
+  assertEquals(body.sections.length, 6, "a flagged shadow verdict does not remove or change a chapter");
+  assertEquals(seen.length, 1);
+  assertEquals(seen[0].sections.length, 6);
+  assertEquals((on.usage[0].metadata as Record<string, unknown>).judgeShadow, { mode: "shadow", wouldBlock: true, flaggedSections: ["you"] });
+  assert(!JSON.stringify(on.usage[0]).includes("nhẹ"), "the report text is not stored");
+});
+
+Deno.test("shadow judge: an exception is recorded as an error and the report is still delivered", async () => {
+  const h = harness({ judgeShadow: async () => { throw new Error("google down with text"); } });
+  const response = await createNumerologyReportHandler(() => h.deps, approved)(post());
+  assertEquals(response.status, 200);
+  assertEquals((h.usage[0].metadata as Record<string, unknown>).judgeShadow, { mode: "shadow", error: "judge_exception" });
+});
+
+Deno.test("shadow judge: it is not called when the report is refused", async () => {
+  let called = 0;
+  const h = harness({ judgeShadow: async () => { called++; return {}; } }, generation("not json"));
+  const response = await createNumerologyReportHandler(() => h.deps, approved)(post());
+  assertEquals(response.status, 503);
+  assertEquals(called, 0);
+});
