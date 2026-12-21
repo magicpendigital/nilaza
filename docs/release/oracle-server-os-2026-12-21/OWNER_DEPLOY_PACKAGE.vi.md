@@ -25,7 +25,7 @@ Không có SQL, không có bí mật mới, không đổi cài đặt Supabase/V
 ## 3. Việc deploy
 
 **Hàm:** `ai-oracle-turn`, dự án `etfajmrwyywokgafzxsb` (Singapore).
-**Nguồn:** `main` sau khi PR #248 gộp (commit `65496bc`) cộng PR theo sau «Oracle OS: 3 thẻ, dọn chữ thẻ, đổi tên Hội đồng»; agent ghi mã commit `main` cuối cùng vào đây khi PR đó gộp. Nếu `main` đổi thêm trước khi bạn duyệt, agent đối chiếu lại.
+**Nguồn:** `main` tại commit `0d8917f` (sau PR #248 và PR #251).
 **Bản đang chạy:** v20 (deploy 20/12 từ commit `c97785b`, theo [gói 19/12, mục 9c](../deploy-package-2026-12-19/OWNER_DEPLOY_PACKAGE.vi.md)). *Lưu ý lệch:* đề bài giao việc ghi v19; v19 là bản trước ngày 20/12.
 
 ```powershell
@@ -70,3 +70,8 @@ Deploy lại **nguồn bản trước** cho đúng hàm này: lấy `main` tại
 - Bộ nhận diện «tên lạ» có thể dương tính giả với từ viết hoa thông thường (đã có danh sách bỏ qua).
 - Thêm ≈650–850 token mỗi lượt Oracle; chi phí thật chưa đo.
 - Chữ nhãn/mô tả thẻ máy chủ gửi vẫn khác chữ trong app (OS5); câu «Hội đồng 3 góc nhìn» và «chỉ lưu trên thiết bị của bạn» trong `oracle-actions.json` chưa chính xác hoàn toàn — chuỗi đã duyệt trước đây, không tự đổi.
+
+
+## 9. Kết quả deploy (21/12/2026)
+
+Owner duyệt deploy 21/12/2026 sau khi PR #251 gộp. Agent đã đối chiếu 8 mã băm ở mục 4 với `main` tại `0d8917f` (khớp cả 8), rồi chạy đúng lệnh ở mục 3. Kết quả: `Deployed Functions.`; `ai-oracle-turn` **v23**, `ACTIVE`, `verify_jwt` bật, cập nhật 10:31 UTC. *Lệch so với gói:* gói dự kiến v21; số phiên bản nhảy thêm vì có lần deploy khác ở giữa (không do agent này). Chưa có yêu cầu nào tới hàm sau deploy nên log chưa có gì; **chưa thử trên mô hình thật** (vòng thử cần Owner duyệt riêng). Hoàn tác: mục 5.
