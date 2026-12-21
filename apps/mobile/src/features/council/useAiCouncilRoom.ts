@@ -762,7 +762,7 @@ export function useAiCouncilRoom({
         const message = error.code === "feature_paused"
           ? (language === "vi" ? "Hội đồng đang tạm nghỉ một chút. Lượt của bạn vẫn còn, hãy thử lại sau." : "The council is resting for a while. Your turn is kept; please try again later.")
           : error.status === 401
-            ? (language === "vi" ? "Đăng nhập để dùng Hội đồng 3 góc nhìn." : "Sign in to use the council.")
+            ? (language === "vi" ? "Đăng nhập để dùng Hội đồng." : "Sign in to use the Council.")
             : (language === "vi" ? "Hôm nay bạn đã dùng lượt hội đồng. Hẹn bạn ngày mai." : "You have used today's council. See you tomorrow.");
         setRoomNotice(message);
         onFeedback(message);
@@ -797,7 +797,7 @@ export function useAiCouncilRoom({
     }
     onSave({
       sourceType: "chat",
-      title: language === "vi" ? "Hội đồng 3 góc nhìn" : "Three-view council",
+      title: language === "vi" ? "Hội đồng" : "Council",
       summary: thread
         .map((item) => item.role === "user" ? `${language === "vi" ? "Bạn" : "You"}: ${item.text}` : `${localizedText(item.persona?.name, language, "Guide")}: ${item.text}`)
         .join("\n\n"),
