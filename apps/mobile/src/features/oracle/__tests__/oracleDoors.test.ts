@@ -68,7 +68,7 @@ describe("Oracle door cards", () => {
     expect(doors[1].price).toBe("Rút bài không tốn lượt · giải thích AI sâu có lượt riêng mỗi ngày");
     expect(doors[2].price).toBe("Khi bạn gửi · 1 lượt Hội đồng, không trừ lượt trò chuyện");
     expect(astrology.price).toBe("Xem lá số không tốn lượt · giải thích AI có lượt riêng mỗi ngày");
-    expect(doors[2].text).toBe("Ba góc nhìn. Mình điền sẵn câu hỏi; chỉ tính lượt khi bạn bấm gửi.");
+    expect(doors[2].text).toBe("Nhiều góc nhìn. Mình điền sẵn câu hỏi; chỉ tính lượt khi bạn bấm gửi.");
   });
 
   it("marks only the guide door as an AI and gives it a reason line (CV2)", () => {

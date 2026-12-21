@@ -13,7 +13,7 @@ const heuristic: OracleHandoff = {
   suggestedTarotSpread: "past-present-future", suggestedAstrologyFocus: "soul"
 };
 
-Deno.test("parses a fenced JSON answer and keeps at most two known tools", () => {
+Deno.test("parses a fenced JSON answer and keeps at most three known tools", () => {
   const text = "```json\n" + JSON.stringify({
     reply: "Mình nghe thấy bạn đang rối.",
     tools: [
@@ -26,9 +26,10 @@ Deno.test("parses a fenced JSON answer and keeps at most two known tools", () =>
   }) + "\n```";
   const { output, reason } = parseOracleToolOutput(text);
   equal(reason, undefined);
-  equal(output!.tools.map(tool => tool.tool), ["draw_tarot", "ask_guide"]);
+  equal(output!.tools.map(tool => tool.tool), ["draw_tarot", "ask_guide", "open_council"]);
   equal(output!.tools[0].topic, "love");
   equal(output!.tools[1].guide, "the-love-oracle");
+  equal(output!.tools[2].template, "love_confusion");
 });
 
 Deno.test("drops parameters outside the allowlists", () => {
@@ -169,4 +170,11 @@ Deno.test("the facts text matches the Oracle copy the app shows (tab names and p
   for (const name of ["Tarot", "Chiêm tinh", "Hội đồng", "Nhật ký"]) assert(copy.includes(name) && oracleAppGuideBlock("vi").includes(name), `${name} is not in both`);
   assert(copy.includes("Ai đọc được chuyện bạn kể") && oracleAppGuideBlock("vi").includes("«Ai đọc được chuyện bạn kể»"), "privacy page title differs from the app");
   assert(copy.includes("Who can read what you tell Nilaza") && oracleAppGuideBlock("en").includes("«Who can read what you tell Nilaza»"), "en privacy page title differs from the app");
+});
+
+Deno.test("never keeps more than three tools, even when the model lists four valid ones", () => {
+  const { output } = parseOracleToolOutput(JSON.stringify({
+    reply: "Ok.", tools: [{ tool: "draw_tarot" }, { tool: "ask_guide" }, { tool: "open_council" }, { tool: "cast_astrology" }]
+  }));
+  equal(output!.tools.map(tool => tool.tool), ["draw_tarot", "ask_guide", "open_council"]);
 });

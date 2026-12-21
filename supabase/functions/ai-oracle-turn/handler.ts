@@ -163,7 +163,7 @@ export function oracleModelMessages(messages: Array<{ role: string; content: str
 }
 
 /**
- * The model answers and picks up to two tools (oracle-ai-tools-2026-11-11). The switch and one shared
+ * The model answers and picks up to three tools (oracle-ai-tools-2026-11-11). The switch and one shared
  * Chat+Oracle attempt are checked before any model call; an unusable answer from both models is 503.
  */
 async function modelTurn(deps: OracleHandlerDependencies, turn: {

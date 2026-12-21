@@ -145,7 +145,7 @@ export function GuideDetail({ language, name, profile, cover, coverTint, locked,
               <Ionicons name="people-outline" size={26} color={colors.gold} />
               <View style={s.flex}>
                 <Text style={s.relatedName}>{vi ? "Hội đồng" : "Council"}</Text>
-                <Text style={s.meta}>{vi ? "Ba người dẫn cùng soi một quyết định của bạn" : "Three guides look at one decision with you"}</Text>
+                <Text style={s.meta}>{vi ? "Nhiều người dẫn cùng soi một quyết định của bạn" : "Several guides look at one decision with you"}</Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
             </Pressable>
