@@ -281,7 +281,7 @@ describe("PersonaChatRoom", () => {
     const tree = renderTree(<PersonaChatRoom {...props} streamingReply={reply("First part")} />);
     const scroll = () => tree.root.find((node) => node.props.testID === "chat-message-scroll");
     const awayFromBottom = { nativeEvent: { contentOffset: { y: 0 }, contentSize: { height: 2000 }, layoutMeasurement: { height: 600 } } };
-    expect(textContent(tree.toJSON())).not.toContain("Show newest");
+    expect(textContent(tree.toJSON())).not.toContain("Jump to latest ↓");
     act(() => {
       scroll().props.onScrollBeginDrag(awayFromBottom);
       scroll().props.onScroll(awayFromBottom);
@@ -289,10 +289,10 @@ describe("PersonaChatRoom", () => {
     });
     act(() => { tree.update(<PersonaChatRoom {...props} streamingReply={reply("First part and more")} />); });
     act(() => { scroll().props.onContentSizeChange(400, 2200); });
-    expectText(tree, "Show newest");
+    expectText(tree, "Jump to latest ↓");
     const chip = tree.root.find((node) => typeof node.type === "string" && node.props.accessibilityLabel === "Show the newest part of the chat");
     act(() => { chip.props.onPress(); });
-    expect(textContent(tree.toJSON())).not.toContain("Show newest");
+    expect(textContent(tree.toJSON())).not.toContain("Jump to latest ↓");
   });
 
   it("names the book a book guide is inspired by in the header and the honesty note", () => {

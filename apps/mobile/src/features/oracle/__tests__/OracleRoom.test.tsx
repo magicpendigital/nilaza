@@ -156,6 +156,20 @@ describe("OracleRoom (Phòng chat v5)", () => {
     expect(screen.queryByPlaceholderText("Nhắn tiếp cho Oracle…")).toBeNull();
   });
 
+  it("offers 👍 and 👎 under a reply and reports the rating (Bản 4)", () => {
+    const onRateTurn = jest.fn();
+    const screen = render(<OracleRoom {...props} onRateTurn={onRateTurn} turns={[oracleTurn()]} />);
+    fireEvent.press(screen.getByLabelText("Phản hồi hữu ích"));
+    fireEvent.press(screen.getByLabelText("Phản hồi chưa hữu ích"));
+    expect(onRateTurn).toHaveBeenNthCalledWith(1, "o1", "useful");
+    expect(onRateTurn).toHaveBeenNthCalledWith(2, "o1", "not_useful");
+  });
+
+  it("shows no rating buttons when the app gives no handler", () => {
+    const screen = render(<OracleRoom {...props} turns={[oracleTurn()]} />);
+    expect(screen.queryByLabelText("Phản hồi hữu ích")).toBeNull();
+  });
+
   it("keeps the composer enabled with the follow-up placeholder after a reply", () => {
     const screen = render(<OracleRoom {...props} turns={[oracleTurn()]} />);
     expect(screen.getByPlaceholderText("Nhắn tiếp cho Oracle…")).toBeTruthy();

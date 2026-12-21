@@ -49,6 +49,8 @@ type OracleRoomProps = {
    */
   onOpenWhoReads?: () => void;
   onReport: () => void;
+  /** 👍/👎 under a reply (Bản 4): one tap per rating, the app records it and thanks the person. */
+  onRateTurn?: (turnId: string, rating: "useful" | "not_useful") => void;
   /** Saves one reply to the Journal; resolves true when it was saved (the room then shows its own toast). */
   onSaveTurn: (turnId: string) => boolean | Promise<boolean>;
   onSend: (preset?: string) => void;
@@ -69,6 +71,7 @@ export function OracleRoom({
   onNew,
   onOpenJournal,
   onOpenWhoReads,
+  onRateTurn,
   onReport,
   onSaveTurn,
   onSend,
@@ -252,7 +255,18 @@ export function OracleRoom({
                   onSave={() => saveTurn(turn.id)}
                   saved={savedTurnIds.has(turn.id)}
                   saveLabel={savedTurnIds.has(turn.id) ? v5.actions.saved : v5.actions.save}
-                />
+                >
+                  {onRateTurn ? (
+                    <>
+                      <Pressable accessibilityLabel={language === "vi" ? "Phản hồi hữu ích" : "Mark as useful"} accessibilityRole="button" onPress={() => onRateTurn(turn.id, "useful")} style={styles.rateButton}>
+                        <Ionicons name="thumbs-up-outline" size={18} color={colors.gold} />
+                      </Pressable>
+                      <Pressable accessibilityLabel={language === "vi" ? "Phản hồi chưa hữu ích" : "Mark as not useful"} accessibilityRole="button" onPress={() => onRateTurn(turn.id, "not_useful")} style={styles.rateButton}>
+                        <Ionicons name="thumbs-down-outline" size={18} color={colors.gold} />
+                      </Pressable>
+                    </>
+                  ) : null}
+                </ChatActionRow>
               ) : null}
               {/* Doors hide while the person types and keep the last paragraph; old turns fade but stay pressable. */}
               {doors.length > 0 && !(typing && isLastOracle) ? (
@@ -308,6 +322,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     gap: spacing.xs,
     marginHorizontal: spacing.md
   },
+  rateButton: { alignItems: "center", justifyContent: "center", minHeight: 44, minWidth: 44 },
   capability: {
     alignItems: "flex-start",
     flexDirection: "row",

@@ -437,13 +437,13 @@ export function ChatContextNotice({
 export function ChatMessageBubble({
   action,
   author,
-  avatar,
   children,
   meta,
   tone = "guide"
 }: {
   action?: ReactNode;
   author?: string;
+  /** Kept for callers; the AI's reply is flat text now, so no small portrait is drawn beside it. */
   avatar?: ImageSourcePropType;
   children: ReactNode;
   meta?: string;
@@ -463,8 +463,8 @@ export function ChatMessageBubble({
 
   return (
     <View style={[chatStyles.messageRow, isUser && chatStyles.userMessageRow]}>
-      {!isUser ? <BubbleAvatar avatar={avatar} author={author} /> : null}
-      <View style={[chatStyles.bubble, isUser ? chatStyles.userBubble : chatStyles.guideBubble]}>
+      {/* Owner-approved Bản 4 (20/12/2026): the AI's words are flat text under a gold name label, no bubble and no small portrait (the portrait lives in the header); only the person's words sit in a bubble. */}
+      <View style={[isUser ? chatStyles.bubble : chatStyles.flatMessage, isUser && chatStyles.userBubble]}>
         {author ? (
           <Text numberOfLines={1} style={[chatStyles.bubbleAuthor, isUser && chatStyles.userBubbleAuthor]}>
             {author}
@@ -741,19 +741,6 @@ function Avatar({ participant, size }: { participant: ChatParticipant; size: num
   return (
     <View style={[chatStyles.avatarFallback, { height: size, width: size }]}>
       <Text style={chatStyles.avatarFallbackText}>{participant.name.slice(0, 1)}</Text>
-    </View>
-  );
-}
-
-function BubbleAvatar({ avatar, author }: { avatar?: ImageSourcePropType; author?: string }) {
-  const chatStyles = useThemedStyles(makeChatStyles);
-  if (avatar) {
-    return <Image source={avatar} style={chatStyles.bubbleAvatar} />;
-  }
-
-  return (
-    <View style={chatStyles.bubbleAvatarFallback}>
-      <Text style={chatStyles.avatarFallbackText}>{author?.slice(0, 1) ?? "N"}</Text>
     </View>
   );
 }
@@ -1105,29 +1092,14 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm
   },
-  guideBubble: {
-    backgroundColor: colors.panel,
-    borderColor: colors.border
+  flatMessage: {
+    maxWidth: "100%",
+    flex: 1
   },
   // Owner 16/12/2026: the person's bubble is dimmed (surface-hi, ivory text, gold label, soft gold border).
   userBubble: {
     backgroundColor: colors.surfaceHigh,
     borderColor: colors.accentBorder
-  },
-  bubbleAvatar: {
-    borderRadius: radius.control,
-    height: 34,
-    width: 34
-  },
-  bubbleAvatarFallback: {
-    alignItems: "center",
-    backgroundColor: colors.ink,
-    borderColor: colors.border,
-    borderRadius: radius.control,
-    borderWidth: 1,
-    height: 34,
-    justifyContent: "center",
-    width: 34
   },
   bubbleAuthor: {
     color: colors.gold,

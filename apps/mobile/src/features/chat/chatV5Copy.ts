@@ -107,8 +107,8 @@ const vi: ChatV5Copy = {
     subtitleOpen: "AI mô phỏng · 1 lượt mỗi ngày",
     subtitleDone: "AI mô phỏng · hết lượt hôm nay",
     limitTitle: "Hôm nay bạn đã dùng 1 lượt Hội đồng.",
-    limitBody: "Lượt Hội đồng mới mở lại vào ngày mai. Nếu hôm nay bạn còn lượt trò chuyện, bạn có thể nói chuyện với một người dẫn.",
-    limitAction: "Mở danh sách người dẫn",
+    limitBody: "Lượt mới mở lại vào ngày mai. Bạn vẫn có thể trò chuyện với một người dẫn.",
+    limitAction: "Trò chuyện với một người dẫn",
     synthesisLabel: "Tổng hợp của Hội đồng",
     openAll: "Mở tất cả",
     readMore: "Đọc thêm",
@@ -123,8 +123,8 @@ const vi: ChatV5Copy = {
     capabilities: [
       "Gợi ý người dẫn hợp với điều bạn đang nghĩ",
       "Giải thích Nilaza có gì và dùng thế nào",
-      "Mở Tarot, Chiêm tinh hay Hội đồng phù hợp với chủ đề của bạn",
-      "Giúp bạn lưu điều quan trọng vào Nhật ký"
+      "Mở đúng Tarot, Chiêm tinh hay Hội đồng cho chủ đề của bạn",
+      "Lưu điều quan trọng vào Nhật ký"
     ],
     startersLabel: "Thử hỏi",
     starters: ["Nilaza có gì cho mình?", "Mình đang rối, nên bắt đầu từ đâu?", "Người dẫn nào hợp với mình?"],
@@ -196,8 +196,8 @@ const en: ChatV5Copy = {
     subtitleOpen: "AI simulation · 1 turn a day",
     subtitleDone: "AI simulation · no turns left today",
     limitTitle: "You used today's Council turn.",
-    limitBody: "A new Council turn opens tomorrow. If you still have chat turns today, you can talk with a guide.",
-    limitAction: "Open the guide list",
+    limitBody: "A new turn opens tomorrow. You can still talk with a guide.",
+    limitAction: "Talk with a guide",
     synthesisLabel: "Council summary",
     openAll: "Open all",
     readMore: "Read more",
@@ -212,8 +212,8 @@ const en: ChatV5Copy = {
     capabilities: [
       "Suggest a guide that fits what you are thinking about",
       "Explain what Nilaza has and how to use it",
-      "Open the Tarot, Astrology or Council that fits your topic",
-      "Help you save what matters to your Journal"
+      "Open the right Tarot, Astrology or Council for your topic",
+      "Save what matters to your Journal"
     ],
     startersLabel: "Try asking",
     starters: ["What does Nilaza have for me?", "I feel lost. Where do I start?", "Which guide suits me?"],
