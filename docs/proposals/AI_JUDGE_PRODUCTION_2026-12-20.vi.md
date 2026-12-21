@@ -56,6 +56,6 @@ Hàm `ai-numerology-report` (`handler.ts`): sinh báo cáo qua router, kiểm b�
 ## 7. Thứ tự lô đề xuất
 
 1. **[XONG 21/12 — kết quả: `REPORT_BENCH_P0D_RESULTS_2026-12-21.vi.md`]** **P0d — bộ câu mới và sửa câu hỏi** (chỉ trong bench, tốn dưới 1 xu mỗi lần chạy): bộ khoảng 100 câu do **người/tác tử khác** viết, gồm cả đoạn dài nhiều chương; sửa bốn câu hỏi (đặc biệt lời hứa không có lời mở); Owner đọc nhãn. Đo một lần trên bộ mới, không chỉnh lại theo kết quả.
-2. **J1 — mã bóng** (cần duyệt thiết kế UI/Admin nếu thêm công tắc hiển thị; mã máy chủ có test với bộ lọc AI giả).
+2. **J1 — mã bóng [ĐÃ VIẾT 21/12, chờ gộp và duyệt deploy — xem `docs/release/judge-shadow-2026-12-21/OWNER_DEPLOY_SHADOW.vi.md`]** (cần duyệt thiết kế UI/Admin nếu thêm công tắc hiển thị; mã máy chủ có test với bộ lọc AI giả).
 3. **J2 — deploy bóng** (cần duyệt deploy + khóa) → thu số liệu báo cáo thật vài ngày.
 4. **J3 — chế độ thật** (cần duyệt deploy riêng).
