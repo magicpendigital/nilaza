@@ -68,9 +68,11 @@ beforeEach(() => jest.clearAllMocks());
 describe("AiCouncilRoom (Phòng chat v5)", () => {
   it("shows one sentence per guide with «Đọc thêm», expanding on press", () => {
     const screen = render(<AiCouncilRoom {...props()} />);
-    expect(screen.getByText("Đây là câu đầu tiên của người dẫn.")).toBeTruthy();
-    fireEvent.press(screen.getByText("Đọc thêm"));
-    expect(screen.getByText(longText)).toBeTruthy();
+    // «Đọc thêm» sits at the end of the same paragraph (Bản 4), so the excerpt and the link share one Text.
+    expect(screen.getByText(/Đây là câu đầu tiên của người dẫn\./)).toBeTruthy();
+    fireEvent.press(screen.getByText(/Đọc thêm/));
+    expect(screen.getByText(new RegExp(longText.slice(0, 30)))).toBeTruthy();
+    expect(screen.getByText(/Thu gọn/)).toBeTruthy();
   });
 
   it("keeps the synthesis visible with the bold lead and Lưu / Chia sẻ", () => {

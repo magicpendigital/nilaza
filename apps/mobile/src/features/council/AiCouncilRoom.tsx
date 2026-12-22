@@ -454,7 +454,6 @@ export function AiCouncilRoom({
 
         {thread.length === 0 ? null : (
           <View style={styles.transcript}>
-            <Text style={styles.sectionKicker}>{language === "vi" ? "Biên bản hội đồng" : "Council transcript"}</Text>
             {thread.map((turn) => turn.role === "user" ? (
               <ChatMessageBubble key={turn.id} author={v5.council.you} tone="user">
                 {turn.text}
@@ -483,12 +482,14 @@ export function AiCouncilRoom({
                     ) : null}
                   </View>
                   {interactionMeta ? <Text style={styles.guideCardMeta}>{turn.fallback ? (vi ? "Câu trả lời dự phòng — AI chưa kết nối được." : "Fallback reply — AI is not connected.") : interactionMeta}</Text> : null}
-                  <Text style={styles.guideCardText}>{expanded || !hasMore ? turn.text : excerpt}</Text>
-                  {hasMore ? (
-                    <Pressable accessibilityRole="button" accessibilityState={{ expanded }} onPress={() => toggleTurn(turn.id)} style={styles.readMore}>
-                      <Text style={styles.readMoreText}>{expanded ? (vi ? "Thu gọn" : "Show less") : v5.council.readMore}</Text>
-                    </Pressable>
-                  ) : null}
+                  <Text style={styles.guideCardText}>
+                    {expanded || !hasMore ? turn.text : excerpt}
+                    {hasMore ? (
+                      <Text accessibilityRole="button" accessibilityState={{ expanded }} onPress={() => toggleTurn(turn.id)} style={styles.readMoreText}>
+                        {` ${expanded ? (vi ? "Thu gọn" : "Show less") : v5.council.readMore}`}
+                      </Text>
+                    ) : null}
+                  </Text>
                 </View>
               );
             })())}

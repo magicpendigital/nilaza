@@ -27,7 +27,7 @@ describe("chatV5Copy", () => {
   it("states the Oracle limit and the Council limit with shared-turn words, not prices", () => {
     const copy = chatV5Copy("vi");
     expect(copy.oracle.limitTitle).toMatch(/Lượt/);
-    expect(copy.council.subtitleOpen).toBe("AI mô phỏng · 1 lượt mỗi ngày");
+    expect(copy.council.subtitleOpen).toBe("AI mô phỏng · còn 1 lượt hôm nay");
     expect(copy.council.subtitleDone).toBe("AI mô phỏng · hết lượt hôm nay");
   });
 

@@ -118,7 +118,7 @@ const vi: ChatV5Copy = {
   toast: { saved: "Đã lưu vào Nhật ký", view: "Xem" },
   share: { footerGuide: "Nilaza", footerCouncil: "Hội đồng Nilaza" },
   council: {
-    subtitleOpen: "AI mô phỏng · 1 lượt mỗi ngày",
+    subtitleOpen: "AI mô phỏng · còn 1 lượt hôm nay",
     subtitleDone: "AI mô phỏng · hết lượt hôm nay",
     limitTitle: "Hôm nay bạn đã dùng 1 lượt Hội đồng.",
     limitBody: "Lượt mới mở lại vào ngày mai. Bạn vẫn có thể trò chuyện với một người dẫn.",
@@ -215,7 +215,7 @@ const en: ChatV5Copy = {
   toast: { saved: "Saved to Journal", view: "View" },
   share: { footerGuide: "Nilaza", footerCouncil: "Nilaza Council" },
   council: {
-    subtitleOpen: "AI simulation · 1 turn a day",
+    subtitleOpen: "AI simulation · 1 turn left today",
     subtitleDone: "AI simulation · no turns left today",
     limitTitle: "You used today's Council turn.",
     limitBody: "A new turn opens tomorrow. You can still talk with a guide.",
