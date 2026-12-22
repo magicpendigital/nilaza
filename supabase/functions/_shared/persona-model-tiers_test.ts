@@ -60,7 +60,7 @@ Deno.test("tiers: the deep_knowledge route is a step chain with reasoning, raise
   assert(route.totalDeadlineMs === 135_000 && route.steps!.length === 2, "two steps, total deadline");
   equal(route.steps!.map((s) => s.timeoutMs), [Math.floor(135_000 * 0.65), 135_000], "first step share, last step the rest");
   assert(route.steps!.every((s) => s.maxTokens === 8000 && s.reasoning.mode === "medium" && !s.jsonMode), "per-step limits");
-  assert(route.primaryProvider === "openrouter" && route.fallbackModel === route.steps![1].model, "legacy fields mirror the steps");
+  assert(route.primaryProvider === "anthropic" && route.fallbackModel === route.steps![1].model, "legacy fields mirror the steps");
   equal(tierMetadata(deep, 135_000), {
     modelTier: "deep_knowledge", modelTierSource: "code_default", modelTierConfigVersion: null, modelTierMatchedBy: "persona_id", modelTierDeadlineMs: 135_000
   }, "metadata");

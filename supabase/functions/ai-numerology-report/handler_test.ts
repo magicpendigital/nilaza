@@ -76,8 +76,8 @@ Deno.test("CORS preflight and method guard", async () => {
   assertEquals((await handler(new Request("https://example.test", { method: "GET" }))).status, 405);
 });
 
-Deno.test("the route is the cheap pair with reasoning off, 4000 tokens and a total wait under the Edge limit", () => {
-  assertEquals([route.primaryModel, route.fallbackModel], ["deepseek/deepseek-v4.1-flash", "xiaomi/mimo-v2.6-flash"]);
+Deno.test("the route is the Sonnet 5.5 + DeepSeek pair with reasoning off, 4000 tokens and a total wait under the Edge limit", () => {
+  assertEquals([route.primaryModel, route.fallbackModel], ["claude-sonnet-5-5", "deepseek/deepseek-v4.1-flash"]);
   assertEquals(route.maxOutputTokens, 4000);
   assertEquals(route.responseSchema, "numerology_report_v1");
   assertEquals(route.safetyPolicy.approvedBlocksOnly, true);

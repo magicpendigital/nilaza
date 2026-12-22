@@ -138,7 +138,7 @@ Deno.test("route: one cheap chat step, JSON mode, no fallback model, decision-on
   assertEquals(route.steps?.[0].jsonMode, true);
   assertEquals(route.fallbackModel, undefined);
   assert(route.steps![0].timeoutMs <= 3500 && route.steps![0].maxTokens! <= 220);
-  assertEquals(route.primaryProvider, defaultModelRoutes.persona_chat.primaryProvider);
+  assertEquals([route.primaryProvider, route.primaryModel], ["openrouter", "deepseek/deepseek-v4.1-flash"]);
 });
 
 const run = (deps: GuideFitDeps, over: { messages?: string[]; options?: GuideFitOptions; budgetMs?: number } = {}) =>

@@ -74,8 +74,9 @@ export function checkHandoffSummary(text: string): { summary?: string; reason?: 
   return summary ? { summary } : { reason: "unusable_summary" };
 }
 
+/** One cheap JSON step on OpenRouter DeepSeek v4.1 Flash whatever the chat route uses (Owner 22/12/2026). */
 export function handoffSummaryRoute(base: ModelRoute): ModelRoute {
-  const step: ChatRouteStep = { provider: base.primaryProvider, model: base.primaryModel, timeoutMs: 3_500, maxTokens: 320, temperature: 0.3, jsonMode: true, reasoning: { mode: "off" } };
+  const step: ChatRouteStep = { provider: "openrouter", model: "deepseek/deepseek-v4.1-flash", timeoutMs: 3_500, maxTokens: 320, temperature: 0.3, jsonMode: true, reasoning: { mode: "off" } };
   return {
     ...base, version: `handoff-summary-v1:${base.version}`, primaryProvider: step.provider, primaryModel: step.model, fallbackProvider: undefined, fallbackModel: undefined,
     temperature: step.temperature, maxOutputTokens: step.maxTokens, responseSchema: handoffSummaryOutputSchema, steps: [step], totalDeadlineMs: undefined,

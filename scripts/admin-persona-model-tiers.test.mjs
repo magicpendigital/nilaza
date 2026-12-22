@@ -141,8 +141,8 @@ test("model tiers: no published version shows the code defaults, every tier fiel
   assert.equal($(h, '[data-pmt-tier="deep_knowledge"][data-pmt-path="timeoutMs"]').value, "300");
   assert.equal($(h, '[data-pmt-tier="deep_knowledge"][data-pmt-path="costCapMicro"]').value, "0.03");
   assert.equal($(h, '[data-pmt-tier="deep_knowledge"][data-pmt-path="primaryShare"]').value, "65");
-  assert.equal($(h, '[data-pmt-step="deep_knowledge:0:model"]').value, "deepseek/deepseek-v4.1-flash");
-  assert.equal($(h, '[data-pmt-step="deep_knowledge:1:model"]').value, "xiaomi/mimo-v2.6-flash");
+  assert.equal($(h, '[data-pmt-step="deep_knowledge:0:model"]').value, "claude-sonnet-5-5");
+  assert.equal($(h, '[data-pmt-step="deep_knowledge:1:model"]').value, "deepseek/deepseek-v4.1-flash");
   assert.equal($(h, "#pmt-deep_knowledge-reasoning-mode").value, "medium");
   assert.equal($(h, "#pmt-deep_knowledge-style").value, "knowledge");
   const wait = $(h, '[data-pmt-wait="deep_knowledge"]').textContent;
