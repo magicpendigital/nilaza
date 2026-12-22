@@ -186,9 +186,9 @@ function withBudget<T>(promise: Promise<T>, ms: number): Promise<T> {
   ]).finally(() => clearTimeout(timer));
 }
 
-/** One cheap chat-JSON step: same provider and model as the persona chat default route, no fallback model, no reasoning. */
+/** One cheap chat-JSON step on OpenRouter DeepSeek v4.1 Flash whatever the chat route uses (Owner 22/12/2026: chat default is Sonnet 5.5); no fallback model, no reasoning. */
 export function guideFitRoute(base: ModelRoute): ModelRoute {
-  const step: ChatRouteStep = { provider: base.primaryProvider, model: base.primaryModel, timeoutMs: 3_500, maxTokens: 220, temperature: 0.2, jsonMode: true, reasoning: { mode: "off" } };
+  const step: ChatRouteStep = { provider: "openrouter", model: "deepseek/deepseek-v4.1-flash", timeoutMs: 3_500, maxTokens: 220, temperature: 0.2, jsonMode: true, reasoning: { mode: "off" } };
   return {
     ...base, version: `guide-fit-v1:${base.version}`, primaryProvider: step.provider, primaryModel: step.model, fallbackProvider: undefined, fallbackModel: undefined,
     temperature: step.temperature, maxOutputTokens: step.maxTokens, responseSchema: guideFitOutputSchema, steps: [step], totalDeadlineMs: undefined,

@@ -174,20 +174,21 @@ test("Astrology Admin can publish the new schema over a stale active route", asy
   dom.window.close();
 });
 
-test("every default route uses DeepSeek v4.1 Flash with the Xiaomi MiMo fallback on OpenRouter", () => {
-  // Owner decision 2026-11-02.
+test("every default route uses Anthropic Sonnet 5.5 with the DeepSeek v4.1 Flash fallback on OpenRouter", () => {
+  // Owner decision 2026-12-22 (replaces 2026-11-02: DeepSeek primary, Xiaomi fallback).
   // Batch C (2026-11-24): reader_router has one chat step (the decision step is not a primary/fallback pair).
   const routes = JSON.parse(read("packages/agent-config/model-routing.json"));
   for (const route of routes) {
     assert.deepEqual([route.primaryProvider, route.primaryModel, route.fallbackProvider, route.fallbackModel],
       route.feature === "reader_router"
         ? ["openrouter", "deepseek/deepseek-v4.1-flash", undefined, undefined]
-        : ["openrouter", "deepseek/deepseek-v4.1-flash", "openrouter", "xiaomi/mimo-v2.6-flash"], route.feature);
+        : ["anthropic", "claude-sonnet-5-5", "openrouter", "deepseek/deepseek-v4.1-flash"], route.feature);
   }
   const runtime = read("supabase/functions/_shared/model-router.ts");
-  assert.doesNotMatch(runtime, /primaryProvider: "(openai|anthropic|gemini)"/);
-  assert.equal(runtime.split('primaryModel: "deepseek/deepseek-v4.1-flash"').length - 1, routes.length);
-  assert.equal(runtime.split('fallbackModel: "xiaomi/mimo-v2.6-flash"').length - 1, routes.filter(route => route.fallbackModel).length);
+  assert.doesNotMatch(runtime, /primaryProvider: "(openai|gemini)"/);
+  assert.doesNotMatch(runtime, /xiaomi/);
+  assert.equal(runtime.split('primaryModel: "claude-sonnet-5-5"').length - 1, routes.filter(route => route.feature !== "reader_router").length);
+  assert.equal(runtime.split('fallbackModel: "deepseek/deepseek-v4.1-flash"').length - 1, routes.filter(route => route.fallbackModel).length);
 });
 
 test("Trace Explorer uses the guarded read-only RPC and renders redacted trace fields", async () => {
@@ -367,7 +368,7 @@ test("Publish review clearly identifies the Model Call route and target project"
   doc.querySelector("#publish-button").click();
   await new Promise(resolve => dom.window.setTimeout(resolve, 0));
 
-  assert.match(doc.querySelector("#publish-summary").textContent, /persona_chat · openrouter\//);
+  assert.match(doc.querySelector("#publish-summary").textContent, /persona_chat · anthropic\/claude-sonnet-5-5/);
   assert.match(doc.querySelector("#publish-summary").textContent, /staging\.supabase\.co/);
   assert.equal(doc.querySelector("#publish-button").textContent, "Xem lại & phát hành");
   assert.match(doc.querySelector("#confirm-publish").textContent, /Phát hành route/);
@@ -384,7 +385,7 @@ test("Model Router publish sends the canonical provider contract with a unique v
     requests.push(captured);
     return options.method === "POST"
       ? routeReceipt(captured.body)
-      : { ok: true, json: async () => ({ status: "connected", contractVersion: "model_route_publish_v2", checkedAt: "2026-09-26T00:00:00.000Z", providers: [], routes: [], history: [] }) };
+      : { ok: true, json: async () => ({ status: "connected", contractVersion: "model_route_publish_v2", checkedAt: "2026-09-26T00:00:00.000Z", providers: [{ provider: "openrouter", secretName: "OPENROUTER_API_KEY", configured: true }], routes: [], history: [] }) };
   }, {}, { SUPABASE_URL: "https://qa.supabase.co" });
   const doc = dom.window.document;
   await new Promise(resolve => dom.window.setTimeout(resolve, 0));
@@ -421,7 +422,7 @@ test("Model Router publish sends the canonical provider contract with a unique v
   assert.equal(captured.body.primary.provider, "openrouter");
   // Owner decision 2026-11-01: every default route, fallback included, goes through OpenRouter.
   assert.equal(captured.body.fallback.provider, "openrouter");
-  assert.equal(captured.body.fallback.model, "xiaomi/mimo-v2.6-flash");
+  assert.equal(captured.body.fallback.model, "deepseek/deepseek-v4.1-flash");
   assert.equal(captured.body.temperature, 0);
   assert.equal(captured.body.maxTokens, 1300);
   assert.match(captured.body.version, /^v1\.2\.0-admin-\d+$/);
@@ -1484,13 +1485,15 @@ test("Model Router offers only the providers the backend reports as configured",
   doc.querySelector('[data-feature="ai_council"]').click();
   doc.querySelector('[data-detail="modelRouter"]').click();
   const before = [...doc.querySelector("#provider-select").options].map(option => option.value);
-  assert.deepEqual(before, ["openrouter"]);
+  // ai_council now defaults to Anthropic, so its current provider stays listed (marked as having no backend key) next to OpenRouter.
+  assert.deepEqual([...before].sort(), ["anthropic", "openrouter"]);
   await new Promise(resolve => dom.window.setTimeout(resolve, 0));
   await new Promise(resolve => dom.window.setTimeout(resolve, 0));
   doc.querySelector('[data-detail="modelRouter"]').click();
   const after = [...doc.querySelector("#provider-select").options].map(option => option.value);
   assert.ok(after.includes("openrouter") && after.includes("gemini"));
-  assert.ok(!after.includes("openai") && !after.includes("anthropic"));
+  assert.ok(!after.includes("openai"));
+  assert.match(doc.querySelector("#provider-select option[value=anthropic]").textContent, /chưa có khóa ở backend/);
   dom.window.close();
 });
 

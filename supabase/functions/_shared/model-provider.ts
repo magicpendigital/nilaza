@@ -133,7 +133,7 @@ export type ModelProviderRequest = {
   temperature: number;
   maxOutputTokens: number;
   responseSchema?: string;
-  /** Used by OpenRouter and Gemini (thinkingConfig, 30/11/2026); Anthropic, OpenAI and DeepSeek still ignore it. */
+  /** Used by OpenRouter, Gemini (thinkingConfig, 30/11/2026) and Anthropic (output_config.effort, thinking omitted when off); OpenAI and DeepSeek still ignore it. */
   reasoning?: ReasoningSetting;
   /** Abort this attempt after this many ms instead of the feature default (set by the router under a total deadline). */
   timeoutMs?: number;

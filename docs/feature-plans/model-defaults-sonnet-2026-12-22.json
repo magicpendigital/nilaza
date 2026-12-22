@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "taskId": "model-defaults-sonnet-2026-12-22",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "backend_ai_model_routes",
+  "goal": "Owner decision 22/12/2026: every default model route uses Anthropic claude-sonnet-5-5 called directly (effort low) as primary and OpenRouter deepseek/deepseek-v4.1-flash as fallback; Xiaomi MiMo leaves the code defaults, canonical config, seed and Admin catalogue. Live database routes are not touched here: they change only through Owner-approved Admin publish or SQL.",
+  "successCriteria": [
+    "Every chat default route in model-router.ts is anthropic claude-sonnet-5-5 with fallback openrouter deepseek/deepseek-v4.1-flash and reasoning off (effort low on Anthropic).",
+    "model-routing.json, persona-model-tiers.json, the generated seed and the Admin mirrors match the code defaults and no longer name Xiaomi.",
+    "reader_router keeps its decision step and DeepSeek chat step (a classifier, not a conversation).",
+    "The persona-chat side calls (guide fit, handoff summary) stay on OpenRouter DeepSeek v4.1 Flash instead of following the chat route.",
+    "Deno, Admin, data and governance checks pass."
+  ],
+  "writeScope": [
+    "supabase/functions/_shared/model-router.ts",
+    "supabase/functions/_shared/model-provider.ts",
+    "packages/agent-config/model-routing.json",
+    "packages/agent-config/persona-model-tiers.json",
+    "supabase/seed.generated.sql",
+    "apps/admin/app.js",
+    "apps/admin/model-providers.js",
+    "apps/admin/persona-model-tiers.js",
+    "apps/admin/workflow-catalog.js",
+    "scripts/admin-ai-studio-render.test.mjs",
+    "scripts/admin-persona-model-tiers.test.mjs",
+    "supabase/functions/ai-numerology-report/handler_test.ts",
+    "supabase/functions/_shared/guide-fit.ts",
+    "supabase/functions/_shared/guide-fit-summary.ts",
+    "supabase/functions/_shared/guide-fit_test.ts",
+    "supabase/functions/_shared/persona-model-tiers_test.ts",
+    "scripts/numerology-message-sql.test.mjs",
+    "scripts/numerology-report-sql.test.mjs",
+    "scripts/report-bench/bench_test.ts",
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md"
+  ],
+  "untouchedSurfaces": [
+    "No database route, provider setting or secret is changed; publishing the new routes and raising the Anthropic data class are Owner actions.",
+    "No Edge Function is deployed; applied migrations are not edited.",
+    "No mobile screen, Admin layout or flow changes."
+  ],
+  "impact": {
+    "entryPoint": "Every AI Edge Function that falls back to the code default route; Admin AI Studio and Model Router default values.",
+    "dataWrite": "None: code defaults, canonical JSON, generated seed text and Admin defaults only.",
+    "backendContract": "Default primary becomes anthropic claude-sonnet-5-5 (no temperature sent on 5.x, output_config.effort low); fallback openrouter deepseek/deepseek-v4.1-flash. Anthropic is skipped at runtime for sensitive features while its stored allowed data class is personal, so the fallback answers until the Owner raises it.",
+    "adminVisibility": "Admin default routes and model lists show Sonnet 5.5 primary and DeepSeek fallback; Xiaomi disappears.",
+    "privacySafety": "Sonnet 5.5 would receive sensitive prompts only if the Owner sets the Anthropic data class to sensitive; this change does not do that. The ai-provider disclosure already lists Anthropic.",
+    "observability": "No new logging; traces already record provider and model per attempt.",
+    "rollback": "Revert the commit; database routes are unaffected until published.",
+    "surfacesUntouched": "Database routes, secrets, provider registry policy, mobile and Admin layout."
+  },
+  "canonicalContracts": [
+    "Owner decision 22/12/2026: Anthropic Sonnet 5.5 default (effort low), OpenRouter DeepSeek v4.1 Flash fallback, Xiaomi removed."
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Guardrails and approval boundaries."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "AI operations route owners."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Impact brief and validation matrix."
+    },
+    {
+      "path": "supabase/functions/_shared/model-router.ts",
+      "sha256": "1bea01d7755622a64d420ab59967caf95f810784fb8d84dcf460080d18c5d227",
+      "reason": "Default routes, step chain, data-class gate."
+    },
+    {
+      "path": "supabase/functions/_shared/providers/anthropic.ts",
+      "sha256": "9622da3c363ce4c59d3f29399351b2b8e04f4e8cfab8b0cdefca145748e79c5a",
+      "reason": "Anthropic adapter: effort and sampling for Sonnet 5.5."
+    },
+    {
+      "path": "supabase/functions/_shared/provider-registry.ts",
+      "sha256": "1f7aa57ef7feb34355939719d91a117a3ead8b4ba69e60b4df78c5df8570367d",
+      "reason": "Provider policy, data classes, price book."
+    },
+    {
+      "path": "packages/agent-config/model-routing.json",
+      "sha256": "e657c0e80efd5c0d9ffb09007021c3482a9092029a2e56d4dba50a3ff69d2ed2",
+      "reason": "Canonical default routes."
+    },
+    {
+      "path": "apps/admin/model-providers.js",
+      "sha256": "f594fed1183e70518f32d495ad1ede09886b871974fa8d41a2a2be6c48321180",
+      "reason": "Admin chain editor catalogue."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, approval boundary and validation matrix applied; no workflow rule change."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Route, data-class gate and Anthropic adapter read; model contracts unchanged apart from default values."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Only model ids already present in the repository (the Anthropic adapter handles claude-sonnet-5-5; the price book entry was checked 29/11/2026). No new external claim is added."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No authorization or RLS change.",
+    "sensitiveData": "No personal data handled; the sensitive-data gate for Anthropic stays as stored.",
+    "secretsLogging": "No secret read or set; no new logging.",
+    "externalInput": "Model ids are fixed strings in code.",
+    "dependencies": "No dependency change.",
+    "migrationRelease": "No migration; function deploy and route publish wait for separate Owner approval.",
+    "stopCondition": "Stop before any deploy, SQL or publish without Owner approval, or if tests fail.",
+    "unresolvedHighRisks": []
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/model-defaults-sonnet-2026-12-22.json",
+    "npx --yes deno@2 test --allow-read --allow-env --no-lock supabase/functions/_shared/",
+    "npm run admin:check",
+    "npm run admin:test",
+    "npm run validate:data",
+    "npm run validate:backend",
+    "npm run supabase:check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "After the Owner publishes the new routes and sets the Anthropic data class, send one chat turn and check in Admin traces that provider anthropic claude-sonnet-5-5 answered.",
+  "residualRisk": "Active database routes still win over the code defaults; Sonnet costs about 40 times DeepSeek per token (Owner accepted 22/12/2026).",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "Two read-only SELECTs on 22/12/2026 (model_route_versions, ai_providers) with Owner approval; no key values."
+  },
+  "workingTreeReview": {
+    "paths": [
+      "scripts/numerology-message-sql.test.mjs",
+      "scripts/numerology-report-sql.test.mjs",
+      "scripts/report-bench/bench_test.ts"
+    ],
+    "note": "Worktree cut from origin/main 176ede1f; the record was written and preflighted before any code edit, then origin/main (PR 258) was merged in."
+  }
+}

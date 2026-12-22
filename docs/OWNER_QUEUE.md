@@ -63,6 +63,17 @@ Chữ và thiết kế đã duyệt; mã chờ duyệt gộp. Ba điều kiện 
 
 Việc sau: bảng ⓘ trong màn chi tiết người dẫn (GuideDetail) còn dòng «privacy» cũ từ `persona-roster-v4.json`, chưa đổi theo S30.
 
+### Mặc định AI Sonnet 5.5 (Owner quyết 22/12/2026) — chờ Owner
+
+Owner chốt: mặc định Anthropic `claude-sonnet-5-5` gọi thẳng (effort thấp), dự phòng OpenRouter `deepseek/deepseek-v4.1-flash`, chấp nhận mức phí cao hơn (~40 lần DeepSeek) và tự chỉnh trong Admin nếu không hợp. Mã xong ([hồ sơ](feature-plans/model-defaults-sonnet-2026-12-22.json)); hàng trong DB **chưa đổi** (đọc 22/12: chỉ Tarot đã phát hành Sonnet; Oracle, chat, Chiêm tinh mới ở bản nháp, chưa phát hành).
+
+| # | Việc | Ai làm | Loại duyệt |
+|---|---|---|---|
+| M1 | Đặt mức dữ liệu của Anthropic trong Admin từ «personal» lên «sensitive»; không đổi thì tính năng nhạy cảm (chat, Oracle, Hội đồng, Chiêm tinh, Thần số học) bỏ qua Sonnet và dùng dự phòng DeepSeek. Cần khớp điều khoản dữ liệu của Anthropic và trang «Ai đọc được chuyện bạn kể» | Owner | Cài đặt Admin (riêng) |
+| M2 | Phát hành các route Sonnet cho Oracle, chat, Chiêm tinh (đang nháp) và đổi các route còn DeepSeek/Xiaomi (Hội đồng, Hằng ngày, Ghi chú Tarot, Thần số học): bấm «Phát hành» trong Admin hoặc agent soạn gói SQL kèm mã băm | Owner hoặc agent soạn, Owner duyệt | SQL/Admin (riêng, theo mã băm) |
+| M3 | Triển khai lại các hàm Edge dùng route mặc định và gợi ý người dẫn (ghim DeepSeek) | Agent soạn danh sách, Owner duyệt | Deploy (riêng) |
+| M4 | Owner báo đã bật Gemini và OpenAI, nhưng đọc DB 22/12 chỉ thấy Anthropic và OpenRouter bật; Owner xem lại trong Admin | Owner | Cài đặt Admin |
+
 ## C. Chờ duyệt gộp `main`
 
 | # | Mục | Ghi chú |
