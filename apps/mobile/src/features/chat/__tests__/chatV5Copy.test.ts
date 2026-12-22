@@ -27,7 +27,13 @@ describe("chatV5Copy", () => {
   it("states the Oracle limit and the Council limit with shared-turn words, not prices", () => {
     const copy = chatV5Copy("vi");
     expect(copy.oracle.limitTitle).toMatch(/Lượt/);
-    expect(copy.council.subtitleOpen).toBe("AI mô phỏng · còn 1 lượt hôm nay");
+    // Owner 22/12/2026: the number comes from the server, so the copy holds no fixed count.
+    expect(copy.council.subtitleOpen).toBe("AI mô phỏng");
+    expect(copy.council.subtitleLeft(4)).toBe("AI mô phỏng · còn 4 lượt hỏi tiếp hôm nay");
+    expect(chatV5Copy("en").council.subtitleLeft(1)).toBe("AI simulation · 1 follow-up turn left today");
+    expect(chatV5Copy("en").council.subtitleLeft(2)).toBe("AI simulation · 2 follow-up turns left today");
+    expect(chatV5Copy("vi").oracle.intro).not.toMatch(/đoán tương lai/);
+    expect(chatV5Copy("en").oracle.intro).not.toMatch(/predict the future/);
     expect(copy.council.subtitleDone).toBe("AI mô phỏng · hết lượt hôm nay");
   });
 
