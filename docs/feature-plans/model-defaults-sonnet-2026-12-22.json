@@ -28,6 +28,9 @@
     "supabase/functions/_shared/guide-fit-summary.ts",
     "supabase/functions/_shared/guide-fit_test.ts",
     "supabase/functions/_shared/persona-model-tiers_test.ts",
+    "scripts/numerology-message-sql.test.mjs",
+    "scripts/numerology-report-sql.test.mjs",
+    "scripts/report-bench/bench_test.ts",
     "PLAN.md",
     "docs/OWNER_QUEUE.md"
   ],
@@ -140,24 +143,9 @@
   },
   "workingTreeReview": {
     "paths": [
-      "PLAN.md",
-      "apps/admin/app.js",
-      "apps/admin/model-providers.js",
-      "apps/admin/persona-model-tiers.js",
-      "apps/admin/workflow-catalog.js",
-      "docs/OWNER_QUEUE.md",
-      "packages/agent-config/model-routing.json",
-      "packages/agent-config/persona-model-tiers.json",
-      "scripts/admin-ai-studio-render.test.mjs",
-      "scripts/admin-persona-model-tiers.test.mjs",
-      "supabase/functions/_shared/guide-fit-summary.ts",
-      "supabase/functions/_shared/guide-fit.ts",
-      "supabase/functions/_shared/guide-fit_test.ts",
-      "supabase/functions/_shared/model-provider.ts",
-      "supabase/functions/_shared/model-router.ts",
-      "supabase/functions/_shared/persona-model-tiers_test.ts",
-      "supabase/functions/ai-numerology-report/handler_test.ts",
-      "supabase/seed.generated.sql"
+      "scripts/numerology-message-sql.test.mjs",
+      "scripts/numerology-report-sql.test.mjs",
+      "scripts/report-bench/bench_test.ts"
     ],
     "note": "Worktree cut from origin/main 176ede1f; the record was written and preflighted before any code edit, then origin/main (PR 258) was merged in."
   }

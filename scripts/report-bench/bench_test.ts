@@ -132,8 +132,9 @@ Deno.test("options: defaults are a dry run with the approved budget; unsafe valu
 
 Deno.test("options: the keys a run needs follow the chosen models", () => {
   equal(neededKeys(parseArgs([])).sort(), ["ANTHROPIC_API_KEY", "OPENROUTER_API_KEY"], "default");
-  equal(neededKeys(parseArgs(["--strategies", "v1_cheap"])), ["OPENROUTER_API_KEY"], "v1 only");
-  equal(neededKeys(parseArgs(["--strong", "openrouter:anthropic/claude-sonnet-4.6"])), ["OPENROUTER_API_KEY"], "all through OpenRouter");
+  // The v1_cheap baseline is read from production (since 2026-12-22: Anthropic Sonnet 5.5, then OpenRouter DeepSeek), so it needs both keys.
+  equal(neededKeys(parseArgs(["--strategies", "v1_cheap"])).sort(), ["ANTHROPIC_API_KEY", "OPENROUTER_API_KEY"], "v1 only");
+  equal(neededKeys(parseArgs(["--strong", "openrouter:anthropic/claude-sonnet-4.6", "--strategies", "A_strong"])), ["OPENROUTER_API_KEY"], "all through OpenRouter");
   assert(neededKeys(parseArgs(["--judge", "--strategies", "v1_cheap"])).includes("GEMINI_API_KEY"), "judge needs the Gemini key");
   assert(parseArgs(["--banned", "strict"]).banned === "strict" && parseArgs([]).banned === "lenient", "banned mode");
   try { parseArgs(["--banned", "off"]); throw new Error("accepted"); } catch (error) { assert(String(error).includes("strict or lenient"), "bad banned mode refused"); }
@@ -145,7 +146,7 @@ Deno.test("dry run: worst case fits the approved budget and no model is called",
   assert(text.includes("Số bộ chắc chắn chạy hết"), "says how many fixtures are certain to fit");
   const ctx: Context = { generate: () => { throw new Error("called"); }, models };
   const perFixture = STRATEGY_IDS.reduce((inner, id) => inner + worstCaseMicro(id, fixtures[0], ctx), 0);
-  assert(perFixture > 0 && perFixture < 200_000, `worst case per fixture ${perFixture}`);
+  assert(perFixture > 0 && perFixture < 400_000, `worst case per fixture ${perFixture}`);
   assert(dryRunText(parseArgs(["--cases", "10"]), fixtures.slice(0, 10)).includes("fits") === false, "text is Vietnamese");
   assert(!dryRunText(parseArgs(["--cases", "10"]), fixtures.slice(0, 10)).includes("LỚN HƠN ngân sách"), "ten cases fit 3 USD in the worst case");
 });
@@ -374,16 +375,16 @@ Deno.test("router path: strategy A_strong through the Anthropic adapter, cost es
   } finally { restore(); }
 });
 
-Deno.test("router path: v1_cheap through OpenRouter; a rejected answer tries the second model of the production chain", async () => {
+Deno.test("router path: v1_cheap follows the production chain; a rejected answer tries its second model (OpenRouter DeepSeek)", async () => {
   const seen: string[] = [];
-  const restore = fakeFetch({ "openrouter.ai": [openrouterOk("not json", "deepseek/deepseek-v4.1-flash"), openrouterOk(reportText(fixtures[1]), "xiaomi/mimo-v2.6-flash")] }, seen);
+  const restore = fakeFetch({ "api.anthropic.com": [anthropicOk("not json")], "openrouter.ai": [openrouterOk(reportText(fixtures[1]), "deepseek/deepseek-v4.1-flash")] }, seen);
   try {
     const guard = new BudgetGuard(3_000_000);
     const run = await runStrategy("v1_cheap", fixtures[1], { generate: createGenerate(guard, { env }), models });
     assert(run.ok, `ok (${run.failure})`);
     equal(seen.length, 2, "two attempts, like production");
     equal(run.calls[0].attempts, 2, "attempts recorded");
-    assert(run.costMicro > 0 && run.costMicro < 5_000, `cheap cost ${run.costMicro}`);
+    assert(run.costMicro > 0 && run.costMicro < 100_000, `production-chain cost ${run.costMicro}`);
   } finally { restore(); }
 });
 

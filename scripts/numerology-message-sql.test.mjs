@@ -47,7 +47,9 @@ test("migration text: the seeded route matches the code default and the routing 
   const route = routes.find((item) => item.feature === FEATURE);
   assert.ok(route, "model-routing.json route");
   assert.ok(migration.includes(`'${route.version}'`));
-  assert.ok(migration.includes(`'${route.primaryModel ?? route.primary?.model}'`));
+  // The migration is history (applied on 2026-11-25) and seeded the then-default DeepSeek route. Since 2026-12-22 the code default is
+  // Anthropic Sonnet 5.5 with DeepSeek as the fallback, so the seeded model must equal today's fallback model; the live row changes only through Admin.
+  assert.ok(migration.includes(`'${route.fallbackModel}'`));
   assert.ok(migration.includes("'numerology_private_message_v1'"));
   const source = read("supabase/functions/_shared/model-router.ts");
   assert.ok(source.includes(`version: "${route.version}"`), "model-router.ts default uses the same version");
