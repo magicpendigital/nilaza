@@ -17,6 +17,7 @@
     "apps/mobile/src/features/chat/chatV5Copy.ts",
     "apps/mobile/src/features/council/AiCouncilRoom.tsx",
     "apps/mobile/src/features/council/__tests__/AiCouncilRoom.test.tsx",
+    "apps/mobile/src/features/council/__tests__/useAiCouncilRoom.test.tsx",
     "apps/mobile/src/features/council/useAiCouncilRoom.ts",
     "docs/design/SCREEN_CONTRACTS.json",
     "docs/release/council-remaining-turns-2026-12-22/OWNER_DEPLOY_PACKAGE.vi.md",
@@ -71,17 +72,17 @@
     },
     {
       "path": "docs/design/SCREEN_CONTRACTS.json",
-      "sha256": "a43115e6884390833746367dd0432fd4b77d0afbf1b3f2f07717c0a8a2f4930a",
+      "sha256": "f94002c17cc6d19a37a711e2a9f500b5799ba18a30cc40a86db269548ec39ade",
       "reason": "Hàng chat5-Council và chat5-Oracle."
     },
     {
       "path": "supabase/functions/ai-council/quota.ts",
-      "sha256": "d27432f96913f311e74041d0edd672404212e2175bdf00e4d05ef5d38045d4e2",
+      "sha256": "3e670acdfb3c6d023850cab9926b4514c311d38f15570b96ab3c9e2568973897",
       "reason": "Luật lượt Hội đồng và sự kiện claim."
     },
     {
       "path": "supabase/functions/_shared/daily-attempts.ts",
-      "sha256": "e6528b0f86db2401b8ae2c3515453285b0c861c0b0987e38acc9c896171c5971",
+      "sha256": "74339656af2e73eb1a3bed8ecdbcb3b2345fe3b510c6b09ec9be72a2057da12f",
       "reason": "Kết quả claim, trường remaining."
     },
     {
@@ -136,6 +137,7 @@
       "apps/mobile/src/features/chat/chatV5Copy.ts",
       "apps/mobile/src/features/council/AiCouncilRoom.tsx",
       "apps/mobile/src/features/council/__tests__/AiCouncilRoom.test.tsx",
+      "apps/mobile/src/features/council/__tests__/useAiCouncilRoom.test.tsx",
       "apps/mobile/src/features/council/useAiCouncilRoom.ts",
       "docs/design/SCREEN_CONTRACTS.json",
       "supabase/functions/_shared/daily-attempts.ts",
