@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ux-review-2026-12-23",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Docs only: lưu kết quả rà soát UI/UX toàn app và lộ trình đề xuất.",
+  "goal": "Owner yêu cầu rà soát từng màn hình, đánh giá UI/UX và lập kế hoạch. Lưu bản tóm tắt kèm vị trí mã vào repo và ghi một dòng vào PLAN.md. Không đổi mã app, không chạm dịch vụ nào.",
+  "successCriteria": [
+    "Tệp rà soát ghi rõ cái đã kiểm chứng, cái chưa kiểm và vị trí mã của từng lỗi ưu tiên.",
+    "PLAN.md trỏ tới tệp rà soát và sửa dòng đã cũ về accountDeleteLive; check-plan-size, governance, preflight đạt."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/design/ux-analysis/ux-review-2026-12-23.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "Toàn bộ mã app, Admin, web, Edge Function, migration SQL",
+    "Mọi cài đặt Supabase, Vercel, EAS, Play, GitHub",
+    "Bí mật và tệp .env"
+  ],
+  "impact": {
+    "entryPoint": "Không có lối vào nào trong app: chỉ là tài liệu trong repo.",
+    "dataWrite": "Không ghi dữ liệu nào: chỉ thêm một tệp tài liệu.",
+    "backendContract": "Không đổi hợp đồng backend, không Edge Function, không SQL.",
+    "adminVisibility": "Không đổi trường hay màn nào của Admin.",
+    "privacySafety": "Tài liệu không chứa dữ liệu người dùng, email hay bí mật; ảnh chụp dùng tài khoản thử tạo trên máy.",
+    "observability": "Không thêm sự kiện hay số đo nào.",
+    "rollback": "Revert PR là đủ; không có thay đổi cần hoàn tác ở máy chủ.",
+    "surfacesUntouched": "App, Admin, web, backend, SQL, cài đặt dịch vụ."
+  },
+  "canonicalContracts": [
+    "PLAN.md — bảng tiến độ sống (nguồn đối chiếu)",
+    "docs/HANDOFF_CURRENT_STATE.vi.md — quyết định và việc cấm tự làm"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "PLAN.md",
+      "reason": "Đối chiếu trạng thái; PR này thêm một mục rà soát và sửa dòng cũ.",
+      "sha256": "cb87a917b7117c69f091a44d1cf83ac7028ec509547f73bf5f460b2c5828d2c3"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Lộ trình dùng cổng thiết kế, hội đồng khách hàng và quy tắc duyệt gộp một lần."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Chỉ tài liệu, không đổi quyền hay RLS.",
+    "sensitiveData": "Không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không đọc .env hay khóa.",
+    "externalInput": "Không nhận đầu vào ngoài; nội dung do agent đọc mã và chạy bản web cục bộ.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy trong PR này; gộp vào main chỉ deploy lại Admin staging.",
+    "stopCondition": "Dừng nếu cần đọc giá trị bí mật, chạy SQL hoặc ghi lên dịch vụ thật.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Chỉ hai tệp tài liệu.",
+    "paths": [
+      "PLAN.md",
+      "docs/design/ux-analysis/ux-review-2026-12-23.vi.md"
+    ]
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở tài liệu rà soát Owner đã nhận link, rồi mở tệp trong docs/design/ux-analysis và dòng cập nhật trong PLAN.md.",
+  "residualRisk": "Chỉ là tài liệu. Rà soát dựa trên bản web không có máy chủ AI và đọc mã; chưa thử trên điện thoại thật, lỗi Back và tin trùng chưa tái hiện.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
