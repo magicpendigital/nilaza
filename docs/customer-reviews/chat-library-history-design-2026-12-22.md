@@ -1,6 +1,6 @@
 # Customer review: chat-library-history-design-2026-12-22 - Thư viện Hội đồng và Lịch sử trò chuyện Oracle
 
-- Phase: pre-design
+- Phase: pre-design (bản nháp 3 sau 11 quyết định của Owner; bản vẽ chờ Owner duyệt)
 - Date: 2026-12-22
 - Orchestrator: phiên con (Claude Sonnet 5.5) của phiên «sửa UI chat/Hội đồng theo Bản 4»
 - Feature plan: **chưa tạo**. `npm run feature:preflight` đòi `designReview.status = owner-approved`; Owner chưa duyệt nên tệp `docs/feature-plans/chat-library-history-design-2026-12-22.json` sẽ do người làm mã tạo sau khi Owner duyệt (trường cần điền ở mục cuối).
@@ -115,6 +115,25 @@ Vòng 1 (nhà thiết kế ảo) và vòng 2 (mỗi nhân vật trả lời mộ
 - Cần Owner chọn: trần 20 cuộc; mở lại để tiếp tục hay chỉ đọc; hoàn tác 5 giây có hay không; «Xóa chat» ở Hồ sơ có xóa cả lịch sử Oracle; mặc định của «Ẩn tiêu đề» và có khóa riêng không; có nút Lịch sử ngoài ⋮ và điểm vào thứ hai ở phòng Hội đồng không; hiện hay ẩn 2 mẫu «đang soạn»; mẫu nào miễn phí; Premium cho gì (giá, số lượt).
 - Still hypotheses to test with real users: cả bảng này (nhân vật tổng hợp). Cụ thể H1–H5 trong `docs/design/ux-analysis/chat-library-history-design-2026-12-22.md`.
 - Hạn chế: vòng 2 chấm trên mô tả chữ; chưa có ảnh chụp trong tay nhân vật; chưa thử trên máy thật, TalkBack, chữ 150% của hệ điều hành; giao diện sáng là ước lượng; ảnh người dẫn là ô chữ cái.
+
+## Vòng 3 (24/12/2026): Owner chốt 11 quyết định, bản nháp 3
+
+**Hội đồng khách hàng ảo CHƯA chạy lại trên bản nháp 3.** Lý do: Owner đã trả lời phần lớn các câu hỏi mà vòng 2 chuyển lên (đây là bằng chứng quyết định thật, không phải giả lập); phần chữ mới đã qua `nilaza-content-review` (6 người rà độc lập, hồ sơ `docs/content-reviews/chat-library-history-sample-results-2026-12-24.json`). Nếu Owner muốn kiểm khách hàng ảo lần nữa, chạy trên bản vẽ đã duyệt, trước khi viết mã.
+
+| Mục vòng 2 | Quyết định của Owner (24/12) | Áp vào bản vẽ |
+|---|---|---|
+| F8 (công tắc mặc định) | Mặc định Tắt, nhắc lần đầu mở Lịch sử, không khóa riêng (6) | Trạng thái «Lần đầu mở» |
+| F11 (cảnh báo trước khi dọn) | Tối đa 20 cuộc, cảnh báo khi còn 2 chỗ, không hết hạn (2) | Khối «Còn 2 chỗ», hộp «Oracle mới» khi đủ 20 (giả định xóa cuộc cũ nhất, chờ Owner xác nhận) |
+| F12 (hoàn tác) | Bỏ «Hoàn tác 5 giây», giữ hộp xác nhận (4) | Ba hộp xóa nói «không thể khôi phục»; thông báo không có nút Hoàn tác |
+| F7 (Hội đồng có đọc Oracle) | Hội đồng chỉ nhận câu tóm tắt điền sẵn, sửa được (thông tin mã từ phiên cha) (11) | Đoạn trong bảng ⓘ của Thư viện; **chưa tự kiểm lại câu tóm tắt do ai tạo** |
+| Riêng tư | Câu của Owner; không dùng «chỉ nằm trên máy bạn» (11) | Đầu danh sách Lịch sử và bảng «Lịch sử này lưu ở đâu?» |
+| F10 (nút ngoài ⋮) | Lịch sử chỉ ở ⋮ Oracle; thêm «Hội đồng mẫu» vào ⋮ phòng Hội đồng (7) | Menu ⋮ phòng Hội đồng vẽ chi tiết |
+| F3/F14 (Premium, nhãn vai) | Không nhãn/khóa/lời mời gói (9); nhãn vai đã sửa qua content-review | Bỏ mọi nhãn gói; sáu nhãn vai mới |
+| F13 (chia sẻ), «Premium cho gì» | Hoãn (9) | Không vẽ |
+
+Các phản biện vòng 2 về Premium và về câu «chỉ nằm trên máy bạn» được giải quyết bằng cách **bỏ hẳn** khỏi hai màn (quyết định 9 và 11), không phải bằng chữ mềm hơn.
+
+**Chưa kiểm chứng sau vòng 3:** hành vi ở trạng thái đủ 20 cuộc; Hồ sơ «Xóa chat» có xóa được tin đã đồng bộ từ trong app không; các kiểm tra phía máy chủ (tracing, sự kiện an toàn, thời gian nhà cung cấp AI giữ dữ liệu, sao lưu Android, khách/đăng xuất); văn bản hai ví dụ chờ Owner duyệt (không duyệt thì khối ẩn và màn tên «Cách Hội đồng làm việc»); chữ 150% của hệ điều hành, TalkBack, máy thật.
 
 ## Feature plan fields
 Điền khi Owner duyệt (không tự đánh dấu «owner-approved» trong registry):

@@ -20,7 +20,7 @@
 |---|---|---|---|
 | Lô 0.1 dọn PLAN | `claude/plan-cleanup-2026-12-18` | PLAN.md, OWNER_QUEUE, kho lưu, backlog JSON, kiểm tra kích thước | xong, chờ Owner duyệt gộp |
 | Các lô 0.2, 0.3 và chặng 1–2 của kế hoạch hoàn thiện | tên nhánh `claude/<lô>-2026-12-18` | theo brief từng lô; mỗi lô tự thêm một dòng vào bảng này | do điều phối viên giao; chưa xác nhận từng lô |
-| Thiết kế Thư viện Hội đồng + Lịch sử Oracle | `claude/chat-library-history-design` (chỉ tài liệu, chưa đẩy) | `docs/customer-reviews/` và `docs/design/ux-analysis/` (`chat-library-history-design-2026-12-22`) | 🟡 nháp 2 qua hội đồng ảo, **chờ Owner duyệt**; chưa vào registry, chưa mã. Chặn: «Oracle mới» xóa→cất, máy chủ có lưu Oracle?, ví dụ qua content-review |
+| Thiết kế Thư viện Hội đồng + Lịch sử Oracle | `claude/chat-library-history-design` (chỉ tài liệu, chưa đẩy) | `docs/design/ux-analysis/` + `docs/content-reviews/` (`chat-library-history-*`) | 🟡 nháp 3, đã áp 11 quyết định (24/12); **chờ Owner duyệt bản vẽ + 2 ví dụ**; chưa registry, chưa mã. Mở: đủ 20 cuộc xóa cũ nhất hay chặn; kiểm máy chủ/sao lưu Android |
 | Phiên cũ ghi 11/12 (Sự kiện mở quyền/Người dẫn; Hội đồng và Admin; Data safety Play `claude/zen-poincare-a685b1`) | — | — | không còn xác nhận được; chi tiết cũ ở kho lưu; kiểm `git branch -r` trước khi tin |
 
 Ký hiệu: ✅ xong · 🟡 làm một phần · ⬜ chưa làm · ⛔ bị chặn (chờ Owner/cloud) · 🔍 chờ kiểm trên máy thật

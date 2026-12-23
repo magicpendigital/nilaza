@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "batchId": "chat-library-history-sample-results-2026-12-24",
+  "feature": "Thư viện Hội đồng + Lịch sử Oracle · ví dụ kết quả (love_confusion, career_fog), nhãn vai người dẫn, chữ riêng tư/xóa — chữ trong bản vẽ, chưa vào app",
+  "dataFiles": [
+    "docs/content-reviews/chat-library-history-sample-results-2026-12-24.items.json"
+  ],
+  "reviewedAt": "2026-12-24",
+  "editor": "phiên thiết kế (Claude Code, Sonnet 5.5) chỉ điều phối và ghi hồ sơ",
+  "drafter": "AI (cùng phiên thiết kế); các người rà bên dưới là sub-agent mới, độc lập, không thấy lập luận của nhà soạn",
+  "panel": [
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "persona-fidelity",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "east-asian-classics",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "western-philosophy",
+      "engine": "claude-subagent"
+    }
+  ],
+  "items": [
+    {
+      "id": "love_confusion.example",
+      "contentSha256": "7ee4957027d019c3429650b2c40987e78dc81fc3b7d62c9e0aa42d2b8135d577",
+      "verdict": "PASS",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "V1 REVISE; V2 REVISE (calque «rất con người»); V3 REVISE («chưa có thể» dính nhau); V4 PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "V1 REVISE (đổ lỗi, đọc ý người kia); V2 và V3 PASS; V5 PASS sau sửa dấu phẩy"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "PASS từ vòng 1; không trích dẫn ai"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "PASS; V4 PASS"
+        },
+        {
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "V1 REVISE (hình ảnh nước lẫn); V2 PASS; V5 PASS"
+        },
+        {
+          "role": "western-philosophy",
+          "result": "PASS",
+          "note": "PASS; V5 PASS"
+        }
+      ],
+      "ownerSpotCheck": true,
+      "note": "Câu Aristotle số 2 chỉ đổi dấu phẩy sau lần rà an toàn/nguồn/Đông/Tây vòng 2–3; Safety, Đông, Tây đã đọc lại bản cuối (vòng 5). Nguồn chưa đọc lại bản cuối (chỉ đổi dấu phẩy)."
+    },
+    {
+      "id": "career_fog.example",
+      "contentSha256": "3c96724039595f61556f1f356621c3649e6617f92e705bf29b32ba12df765e42",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "V1 và V2 REVISE (tò mò, English «asks less forcing», «Thử hỏi:»); V3 và V4 PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "V1 REVISE (Aristotle thiếu mục đích; Lão Tử «nhanh hơn»); V2, V3, V4 PASS"
+        },
+        {
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "PASS; V5 PASS"
+        },
+        {
+          "role": "western-philosophy",
+          "result": "PASS",
+          "note": "V1 PASS; không đổi từ đó"
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "ui.guide_role_labels",
+      "contentSha256": "96c80653cb801362c7772a502d20ccd94b6dfcc8513674aff55f6b0ad56d417a",
+      "verdict": "PASS",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "V1–V3 REVISE (không đồng đều, «cơn vội», «Mirrors…let go»); V4 PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "V1 REVISE («Nói thật»); từ V2 PASS; V5 PASS"
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "PASS"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "V1, V2 REVISE (nhãn không nói đúng vai); V3, V4 PASS"
+        },
+        {
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "V1 REVISE; V2 và V5 PASS"
+        },
+        {
+          "role": "western-philosophy",
+          "result": "PASS",
+          "note": "V5 PASS"
+        }
+      ],
+      "ownerSpotCheck": true
+    },
+    {
+      "id": "ui.history_privacy_and_deletion",
+      "contentSha256": "abdc4ce194b397c4ef624a0b83b8a24fbd03efe5dc0b18f14f1be25563d7228e",
+      "verdict": "PASS",
+      "round": 4,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "V1–V3 REVISE (xóa/hoàn tác, «Đừng», tham chiếu «câu tóm tắt», câu Hồ sơ mơ hồ); V4 PASS"
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "V1 REVISE (nói tuyệt đối «chỉ ghi số liệu»); V2 REVISE (khẳng định chưa kiểm chứng: sao lưu Android, «không giữ bản sao», nguồn câu tóm tắt); V3 và V5 PASS sau khi viết thận trọng. Điều kiện phát hành: bốn kiểm tra kỹ thuật phải xong."
+        },
+        {
+          "role": "sources-rights",
+          "result": "PASS",
+          "note": "V1 UNSURE; V2 UNSURE; V3 PASS dưới dạng NHÁP chờ tám kiểm tra kỹ thuật"
+        },
+        {
+          "role": "persona-fidelity",
+          "result": "PASS",
+          "note": "ngoài phạm vi"
+        },
+        {
+          "role": "east-asian-classics",
+          "result": "PASS",
+          "note": "ngoài phạm vi"
+        },
+        {
+          "role": "western-philosophy",
+          "result": "PASS",
+          "note": "ngoài phạm vi"
+        }
+      ],
+      "ownerSpotCheck": true,
+      "note": "PASS ở mức chữ nháp. KHÔNG được phát hành nếu các kiểm tra kỹ thuật ở mục notVerified chưa xong; nếu một kiểm tra sai thì phải làm mềm đúng câu liên quan."
+    }
+  ],
+  "summary": {
+    "PASS": 4,
+    "REVISE": 0,
+    "BLOCK": 0,
+    "rounds": "Vòng 1: 4 REVISE. Vòng 2: 3 REVISE. Vòng 3: 3 REVISE (ngôn ngữ). Vòng 4: PASS cả bốn (ngôn ngữ + bám nhân vật). Vòng 5: PASS (an toàn, Đông, Tây) sau chỉnh chữ."
+  },
+  "notVerified": [
+    "Không có chuyên gia người thật nào đọc; tất cả người rà là AI (sub-agent Sonnet 5.5, effort high).",
+    "Phía máy chủ: tracing có bật không; sự kiện an toàn có chứa chữ người dùng không; thời gian nhà cung cấp AI giữ dữ liệu (cả mô hình dự phòng).",
+    "Sao lưu tự động của Android có khôi phục Lịch sử Oracle trên máy mới không (ảnh hưởng «không thể khôi phục» và «có thể làm mất lịch sử»).",
+    "Câu tóm tắt điền sẵn cho Hội đồng do ai tạo (AI từ lịch sử hay app lắp), và Hội đồng không nhận ngữ cảnh nào khác (hồ sơ, bộ nhớ).",
+    "Tin nhắn với người dẫn đã đồng bộ: có xóa được từ trong app không (hộp Hồ sơ chỉ nói «có thể được tải lại»).",
+    "Nhật ký lưu từ cuộc đã xóa giữ độc lập với cuộc trò chuyện (hộp xóa nói Nhật ký vẫn giữ).",
+    "Khi đủ 20 cuộc thì xóa cuộc cũ nhất: là GIẢ ĐỊNH của nhà thiết kế, Owner chưa chốt (đã ghi trong bản vẽ).",
+    "Quy ước dấu ngoặc («» hay “”) và cách viết «Lão Tử» ở bản tiếng Anh chưa đối chiếu với kho chữ hiện có.",
+    "Chưa đo trên máy thật: chữ 150%, TalkBack, độ dài chữ trên thẻ nhãn người dẫn."
+  ],
+  "ownerDecision": {
+    "status": "pending",
+    "note": "Owner chưa duyệt. Hai ví dụ kết quả: nếu không duyệt thì khối ví dụ bị ẩn và màn tên «Cách Hội đồng làm việc» (quyết định 10). Chữ riêng tư/xóa duyệt ở mức NHÁP; phát hành chờ kỹ sư kiểm các mục notVerified."
+  }
+}

@@ -1,0 +1,178 @@
+[
+ {
+  "id": "love_confusion.example",
+  "kind": "sample council result (shown on the Council preview screen as an illustration for an imagined user)",
+  "framing": {
+   "vi": "Ví dụ (người dùng giả định) · Minh họa, không phải kết quả của bạn. Các người dẫn là AI mô phỏng, lấy cảm hứng từ phong cách của các nhân vật, không phải người thật.",
+   "en": "Example (an imagined person) · An illustration, not your result. The guides are AI simulations inspired by the style of figures, not the real people."
+  },
+  "userQuestion": {
+   "vi": "Người ấy lúc nhắn lúc không, mình nên làm gì?",
+   "en": "They text sometimes and not others. What should I do?"
+  },
+  "guides": [
+   {
+    "slug": "the-love-oracle",
+    "name": "Ines",
+    "role": "moderator",
+    "vi": "Mình nghe như đây là một nỗi chờ đợi không yên. Việc họ lúc nhắn lúc không chưa cho mình biết họ nghĩ gì về bạn, nhưng cảm giác của bạn khi chờ là có thật. Thử gọi tên nó nhé: bạn đang cần được yên tâm, hay cần được lắng nghe?",
+    "en": "It sounds like an unsettled kind of waiting. That they text sometimes and not others does not tell me what they think of you, but how you feel while waiting is real. Try naming it: do you need reassurance, or do you need to be heard?"
+   },
+   {
+    "slug": "laozi",
+    "name": "Lão Tử",
+    "role": "mirror",
+    "vi": "Khi chờ tin, lòng người dễ cuống lên, như muốn kéo dòng nước chảy nhanh hơn, và điều đó rất đỗi bình thường. Nếu bạn thử bớt dõi theo từng tin nhắn một chút, điều gì trong bạn dịu lại? Có thể nhịp gấp gáp cần được nới ra; còn chuyện giữa hai người, khi sẵn sàng bạn vẫn có thể nói thẳng với họ.",
+    "en": "When we wait for news, the heart easily rushes, as if trying to pull the stream along faster, and that is very human. If you try following each message a little less closely, what in you softens? Perhaps the hurried pace needs loosening; and when you feel ready, you can still speak with them directly about what is between you."
+   },
+   {
+    "slug": "aristotle",
+    "name": "Aristotle",
+    "role": "practical_reasoner",
+    "vi": "Thử tách ba thứ: bạn muốn gì, bạn quen làm gì, và bạn coi trọng điều gì. Nếu bạn quý sự rõ ràng, việc cứ mở điện thoại xem đã có tin hay chưa, có thể chỉ là thói quen, chưa chắc là điều bạn trân trọng. Từ đó, hãy chọn một việc nhỏ nằm trong tầm tay bạn.",
+    "en": "Try separating three things: what you want, what you are used to doing, and what you value. If you value clarity, checking your phone again and again may be habit, not necessarily something you cherish. From there, pick one small step within your own reach."
+   }
+  ],
+  "nextStep": {
+   "vi": "Hôm nay, viết ra một câu bạn thật sự muốn nói với người ấy, rồi để đến sáng mai đọc lại trước khi quyết định có gửi hay không.",
+   "en": "Today, write one sentence you truly want to say to them, then reread it tomorrow morning before deciding whether to send it."
+  },
+  "contentSha256": "7ee4957027d019c3429650b2c40987e78dc81fc3b7d62c9e0aa42d2b8135d577"
+ },
+ {
+  "id": "career_fog.example",
+  "kind": "sample council result (shown on the Council preview screen as an illustration for an imagined user)",
+  "framing": {
+   "vi": "Ví dụ (người dùng giả định) · Minh họa, không phải kết quả của bạn. Các người dẫn là AI mô phỏng, lấy cảm hứng từ phong cách của các nhân vật, không phải người thật.",
+   "en": "Example (an imagined person) · An illustration, not your result. The guides are AI simulations inspired by the style of figures, not the real people."
+  },
+  "userQuestion": {
+   "vi": "Mình có nên đổi việc khi chưa chắc chắn?",
+   "en": "Should I change jobs when I am not sure?"
+  },
+  "guides": [
+   {
+    "slug": "aristotle",
+    "name": "Aristotle",
+    "role": "chair",
+    "vi": "Trước hết, thử nói rõ bạn đang chọn giữa những gì: ở lại với điều đã quen hay đi tìm điều mới. Mỗi lựa chọn đưa bạn đến gần điều bạn thật sự hướng tới trong công việc và cuộc sống đến đâu, lấy đi của bạn điều gì, và bạn còn thiếu thông tin nào? Một quyết định tốt thường bắt đầu từ việc gọi đúng tên mục đích và những đánh đổi.",
+    "en": "First, try to say plainly what you are choosing between: staying with what is familiar or looking for something new. How far does each bring you toward what you are truly aiming at in your work and life, what does each cost you, and what information is still missing? A good decision often starts by naming the aim and the tradeoffs correctly."
+   },
+   {
+    "slug": "the-love-oracle",
+    "name": "Ines",
+    "role": "translator",
+    "vi": "Có thể trong bạn đang có hai tiếng nói: một tiếng muốn an toàn, một tiếng muốn thử. Bạn thử nói mỗi tiếng bằng một câu: «Mình sợ…» và «Mình muốn…». Khi hai câu ấy rõ ra, bạn đã có sẵn một câu hỏi để tự hỏi, hoặc để hỏi một người mà bạn tin tưởng.",
+    "en": "There may be two voices in you: one wants safety, one wants to try. Try saying each in one sentence: “I am afraid…” and “I want…”. Once both are clear, you already have a question to ask yourself, or someone you trust."
+   },
+   {
+    "slug": "laozi",
+    "name": "Lão Tử",
+    "role": "pace_keeper",
+    "vi": "Không phải điều gì chưa rõ cũng cần quyết ngay. Bạn thử hỏi mình: con đường nào ít gượng ép với bạn lúc này? Nước đục để yên thì tự lắng; vội khuấy lên chỉ càng đục thêm.",
+    "en": "Not everything unclear has to be decided right away. Ask yourself: which path feels less forced right now? Muddy water settles when left still; stirred in a hurry, it only clouds more."
+   }
+  ],
+  "nextStep": {
+   "vi": "Trong tuần này, nói chuyện khoảng 20 phút với một người đang làm công việc khiến bạn tò mò, và hỏi họ một điều bạn chưa biết về công việc ấy.",
+   "en": "This week, talk for about 20 minutes with someone doing the work you are curious about, and ask them one thing you do not yet know about it."
+  },
+  "contentSha256": "3c96724039595f61556f1f356621c3649e6617f92e705bf29b32ba12df765e42"
+ },
+ {
+  "id": "ui.guide_role_labels",
+  "kind": "short UI labels under each guide's name on Council cards",
+  "labels": [
+   {
+    "slug": "the-love-oracle",
+    "role": "moderator (love_confusion)",
+    "vi": "Làm rõ điều bạn đang cần",
+    "en": "Clarifies what you need"
+   },
+   {
+    "slug": "laozi",
+    "role": "mirror (love_confusion)",
+    "vi": "Soi điều có thể buông bớt",
+    "en": "Reflects what you can let go of"
+   },
+   {
+    "slug": "aristotle",
+    "role": "practical_reasoner (love_confusion)",
+    "vi": "Tách điều muốn, thói quen và giá trị",
+    "en": "Separates wants, habits and values"
+   },
+   {
+    "slug": "aristotle",
+    "role": "chair (career_fog)",
+    "vi": "Gọi tên mục đích và điều đánh đổi",
+    "en": "Names the aim and the tradeoffs"
+   },
+   {
+    "slug": "the-love-oracle",
+    "role": "translator (career_fog)",
+    "vi": "Biến giằng co trong lòng thành câu hỏi",
+    "en": "Turns inner conflict into a question"
+   },
+   {
+    "slug": "laozi",
+    "role": "pace_keeper (career_fog)",
+    "vi": "Làm dịu sự vội vàng",
+    "en": "Eases the rush"
+   }
+  ],
+  "contentSha256": "96c80653cb801362c7772a502d20ccd94b6dfcc8513674aff55f6b0ad56d417a"
+ },
+ {
+  "id": "ui.history_privacy_and_deletion",
+  "kind": "short UI texts on the Oracle chat-history screen: privacy sheet, deletion dialogs, profile clear-chats dialog, archive/limit messages",
+  "texts": {
+   "privacyLine": {
+    "vi": "Lịch sử lưu trên máy này. Khi bạn gửi, nội dung đi qua máy chủ Nilaza tới nhà cung cấp AI.",
+    "en": "History is stored on this device. When you send, the content goes through the Nilaza server to the AI provider."
+   },
+   "privacySheet": {
+    "vi": [
+     "Lịch sử lưu trên máy này. Khi bạn gửi, nội dung đi qua máy chủ Nilaza tới nhà cung cấp AI.",
+     "Lịch sử Oracle bạn xem ở đây lưu trên máy này; Nilaza không đồng bộ sang máy khác và không có chức năng khôi phục lại cho bạn. Máy chủ ghi số liệu sử dụng và các sự kiện về an toàn.",
+     "Nhà cung cấp AI có thể giữ nội dung bạn gửi theo chính sách riêng của họ. Xóa trong ứng dụng không xóa phần đó.",
+     "Xóa ở đây là xóa khỏi máy này và không thể khôi phục.",
+     "Nilaza không đồng bộ lịch sử này sang máy khác. Gỡ ứng dụng hoặc đổi máy có thể làm mất lịch sử.",
+     "Xin đừng nhập số giấy tờ tùy thân, mật khẩu hay thông tin tài chính vào cuộc trò chuyện."
+    ],
+    "en": [
+     "History is stored on this device. When you send, the content goes through the Nilaza server to the AI provider.",
+     "The Oracle history you see here is stored on this device; Nilaza does not sync it to other devices and has no way to restore it for you. The server records usage numbers and safety events.",
+     "The AI provider may keep what you send under its own policy. Deleting in the app does not delete that.",
+     "Deleting here removes it from this device and cannot be undone.",
+     "Nilaza does not sync this history to other devices. Uninstalling the app or switching devices may lose the history.",
+     "Please do not enter ID numbers, passwords or financial details in a chat."
+    ]
+   },
+   "deleteOne": {
+    "vi": "Xóa cuộc trò chuyện này? Cuộc trò chuyện sẽ bị xóa khỏi máy này và không thể khôi phục. Những gì bạn đã lưu vào Nhật ký vẫn được giữ trong Nhật ký.",
+    "en": "Delete this chat? It will be removed from this device and cannot be undone. Anything you saved to your Journal stays in the Journal."
+   },
+   "newOracleConfirm": {
+    "vi": "Bắt đầu cuộc trò chuyện Oracle mới? Cuộc trò chuyện này sẽ được giữ trong Lịch sử.",
+    "en": "Start a new Oracle chat? This chat will be kept in History."
+   },
+   "slotsWarning": {
+    "vi": "Còn 2 chỗ trống. Khi đủ 20 cuộc, bắt đầu cuộc mới sẽ xóa cuộc cũ nhất khỏi máy này và không thể khôi phục. Bạn có thể lưu điều quan trọng vào Nhật ký trước.",
+    "en": "2 slots left. Once 20 chats are saved, starting a new one deletes the oldest from this device and cannot be undone. You can save anything important to your Journal first."
+   },
+   "profileClearChats": {
+    "vi": "Xóa lịch sử trò chuyện? Tin nhắn với các người dẫn trên máy này, cùng toàn bộ Lịch sử Oracle, sẽ bị xóa. Tin nhắn với người dẫn đã đồng bộ với tài khoản có thể được tải lại ở lần đồng bộ sau. Lịch sử Oracle chỉ có trên máy này nên không thể khôi phục.",
+    "en": "Clear chat history? Messages with guides stored on this device, and all Oracle history, will be removed. Messages with guides already synced to your account may load again on the next sync. Oracle history exists only on this device, so clearing it cannot be undone."
+   },
+   "hideTitlesReminder": {
+    "vi": "Màn hình này hiển thị tiêu đề các cuộc trò chuyện của bạn. Nếu hay dùng máy ở nơi đông người, bạn có thể ẩn tiêu đề.",
+    "en": "This screen shows the titles of your chats. If you often use your device around other people, you can hide the titles."
+   },
+   "councilGetsOnlySummary": {
+    "vi": "Hội đồng không tự đọc Lịch sử Oracle của bạn. Chỉ nội dung trong ô nhập khi bạn bấm gửi mới được gửi đi; bạn có thể sửa phần tóm tắt được điền sẵn trong ô nhập trước khi gửi.",
+    "en": "The Council does not read your Oracle history on its own. Only what is in the input box when you press send is sent; you can edit the pre-filled summary in the input box before sending."
+   }
+  },
+  "contentSha256": "abdc4ce194b397c4ef624a0b83b8a24fbd03efe5dc0b18f14f1be25563d7228e"
+ }
+]

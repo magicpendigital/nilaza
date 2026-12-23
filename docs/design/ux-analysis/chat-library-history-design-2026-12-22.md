@@ -1,6 +1,31 @@
-# Phân tích UX: Thư viện Hội đồng và Lịch sử trò chuyện Oracle (bản nháp 2, sau hội đồng khách hàng ảo)
+# Phân tích UX: Thư viện Hội đồng và Lịch sử trò chuyện Oracle (bản nháp 3, đã áp 11 quyết định của Owner)
 
-Trạng thái: **bản nháp thiết kế đã qua 2 vòng hội đồng khách hàng ảo (xem `docs/customer-reviews/chat-library-history-design-2026-12-22.md`), chưa Owner duyệt**. Không có mã app nào được viết. Prototype: https://claude.ai/artifact/8pUpKbPNqUEGcv4DSb6Fzh (Artifact riêng tư, slug `3f5111e8-3e5f-4155-8290-8786c7234212`). Phong cách bám bản 4 đã duyệt (Artifact `4092d519-59a6-458e-a281-95e178b79b83`).
+Trạng thái: **bản nháp 3. Owner đã duyệt 11 QUYẾT ĐỊNH (24/12/2026) nhưng CHƯA duyệt bản vẽ**; bản vẽ và hai văn bản ví dụ kết quả đang chờ Owner. Hội đồng khách hàng ảo chạy 2 vòng ở bản nháp 2 (xem `docs/customer-reviews/chat-library-history-design-2026-12-22.md`), **chưa chạy lại** trên bản nháp 3. Không có mã app nào được viết. Prototype: https://claude.ai/artifact/8pUpKbPNqUEGcv4DSb6Fzh (Artifact riêng tư, slug `3f5111e8-3e5f-4155-8290-8786c7234212`). Phong cách bám bản 4 đã duyệt (Artifact `4092d519-59a6-458e-a281-95e178b79b83`).
+
+## 0b. Bản nháp 3: 11 quyết định đã áp (24/12/2026)
+
+Các mục 5, 6, 8, 9 và 10 bên dưới là chữ của bản nháp 2; **chỗ nào mâu thuẫn với bảng này thì bảng này đúng**.
+
+| # | Quyết định của Owner | Thay đổi trong bản vẽ |
+|---|---|---|
+| 1 | «Oracle mới» chuyển từ xóa sang CẤT vào Lịch sử | Hộp xác nhận mới («Cuộc trò chuyện này sẽ được giữ trong Lịch sử»), dòng nhỏ trong menu ⋮, thông báo «Cuộc trước được giữ trong Lịch sử · Xem» |
+| 2 | Tối đa 20 cuộc, không tự hết hạn, cảnh báo khi còn 2 chỗ, không gắn gói | Bộ đếm «Đang giữ n/20 · Không tự hết hạn», khối cảnh báo «Còn 2 chỗ trống», hộp «Oracle mới» khi đủ 20 |
+| 3 | Mở lại cuộc cũ để nhắn tiếp; cuộc dở được cất | Trạng thái «Đã mở lại» |
+| 4 | BỎ «Hoàn tác 5 giây»; giữ hộp xác nhận | Ba hộp xóa nói rõ «không thể khôi phục»; thông báo sau xóa không có nút Hoàn tác |
+| 5 | Hồ sơ «Xóa chat» xóa cả Lịch sử Oracle | Hộp «Xóa lịch sử trò chuyện?» ba ý: tin lưu trên máy, tin đã đồng bộ có thể tải lại, Oracle chỉ có trên máy |
+| 6 | «Ẩn tiêu đề» mặc định Tắt, nhắc ở lần đầu mở Lịch sử, không khóa riêng | Trạng thái «Lần đầu mở» với nút «Bật ẩn tiêu đề» / «Để sau» |
+| 7 | Lịch sử chỉ ở ⋮ của Oracle; thêm «Hội đồng mẫu» vào ⋮ của phòng Hội đồng | Vẽ chi tiết menu ⋮ Hội đồng (mục thứ ba, chấm MỚI, dòng «Xem miễn phí · không tính lượt»), nút ← quay lại đúng phòng Hội đồng |
+| 8 | Ẩn hai mẫu «đang soạn» | Công tắc «Đang soạn» bị bỏ, danh sách chỉ còn 2 thẻ |
+| 9 | Không nhãn Miễn phí/Premium, khóa hay lời mời gói | Bỏ nhãn, nút «Xem gói Premium», dòng nhắc Premium khi hết lượt; «Premium cho gì» và thẻ chia sẻ: hoãn |
+| 10 | 2 ví dụ kết quả qua content-review; chưa duyệt thì ẩn khối và đặt tên «Cách Hội đồng làm việc» | Hai ví dụ thật (`love_confusion`, `career_fog`; vi+en), nút bật/tắt «Ví dụ kết quả» để xem cả hai phương án |
+| 11 | Câu riêng tư của Owner; không dùng «chỉ nằm trên máy bạn» | Câu của Owner ở đầu danh sách và đầu bảng «Lịch sử này lưu ở đâu?» |
+
+**Content-review** (`docs/content-reviews/chat-library-history-sample-results-2026-12-24.json`): 6 người rà độc lập (ngôn ngữ, an toàn, nguồn, giữ đúng giọng nhân vật, kinh điển Đông Á, triết học phương Tây), 5 vòng sửa; bản cuối PASS cả 4 mục (2 ví dụ, nhãn vai, chữ riêng tư/xóa). Chữ riêng tư/xóa PASS ở mức NHÁP: phải qua các kiểm tra kỹ thuật chưa làm (mục «Chưa kiểm chứng») trước khi phát hành. Trạng thái Owner: **chờ duyệt**.
+
+**Phát hiện mới khi áp quyết định (đã ghi vào bản vẽ):**
+- Khi đủ 20 cuộc, Owner chưa nói chặn hay xóa cuộc cũ nhất; bản vẽ giả định xóa cuộc cũ nhất và nói rõ trong hộp. **Cần Owner xác nhận.**
+- Người rà an toàn chỉ ra hộp Hồ sơ không có lối xóa tin đã đồng bộ; chưa kiểm chứng trong mã có xóa được từ trong app không.
+- Câu «Hội đồng không tự đọc Lịch sử Oracle» dựa trên thông tin do phiên cha cung cấp; chưa tự kiểm lại câu tóm tắt điền sẵn do ai tạo.
 
 ## 0. Header
 
@@ -63,10 +88,12 @@ Quy tắc đã giữ: mỗi trạng thái có lối đi tiếp (không cụt đ�
 | Mở phòng Hội đồng | Chuyển màn, ô soạn điền sẵn | Không | Phòng Hội đồng | Ô soạn | Theo phòng Hội đồng hiện có; **không trừ lượt** cho đến khi bấm gửi |
 | Mở Lịch sử | Chuyển màn | Khung xám 4 dòng (đọc từ máy, rất ngắn) | Danh sách | Đầu danh sách | «Chưa đọc được lịch sử trên máy này…» + Thử lại |
 | Mở lại một cuộc | Về phòng Oracle | Không | Phòng Oracle với tin cũ + dải «Oracle nhớ những gì bạn đã kể trong cuộc này; cuộc trước được cất trong Lịch sử» | Cuối cuộc | Nếu cuộc hỏng: báo và giữ nguyên danh sách |
-| Xóa một cuộc / các cuộc cũ | Hộp xác nhận («khỏi máy bạn») | Không | Danh sách cập nhật + toast «Đã xóa khỏi máy bạn. Hoàn tác trong 5 giây, sau đó không khôi phục được» (Owner quyết có hoàn tác); hoặc trạng thái rỗng | Về dòng kế tiếp / nút | Nếu xóa lỗi: báo «chưa xóa được», cuộc vẫn còn |
+| Xóa một cuộc / các cuộc cũ | Hộp xác nhận («khỏi máy bạn») | Không | Danh sách cập nhật + thông báo «Đã xóa khỏi máy này.» (KHÔNG có Hoàn tác, quyết định 4); hoặc trạng thái rỗng | Về dòng kế tiếp / nút | Nếu xóa lỗi: báo «chưa xóa được», cuộc vẫn còn |
 | «Oracle mới» (đề xuất đổi hành vi) | Hộp xác nhận «cuộc này sẽ được giữ trong Lịch sử» | Không | Phòng Oracle trống + toast «Cuộc trước được cất trong Lịch sử · Xem» | Ô soạn | Nếu cất lỗi: báo và không xóa cuộc hiện tại |
 
 ## 6. Tâm lý mua
+
+> **Đã thay bởi quyết định 9:** hai màn này KHÔNG có nhãn Miễn phí/Premium, khóa, nút «Xem gói Premium» hay dòng nhắc gói (mã hiện là `all_premium`, `premiumOnSale=false`, không có khóa mẫu theo gói). Các gạch đầu dòng dưới đây là chữ bản nháp 2, giữ để đối chiếu.
 
 - Premium xuất hiện ở đâu: trên thẻ mẫu công việc (nhãn «Premium», nút «Xem gói Premium», dòng «Có trong Premium») và đúng một dòng chữ thường ở trạng thái hết lượt (không nút nổi). Không nêu giá hay số lượt vì Owner chưa chốt; giá, chu kỳ và cách hủy qua Google Play nằm ở màn gói. Thẻ gợi ý Hội đồng trong Oracle chỉ gợi ý mẫu mở được cho gói của người dùng. Giá trị đã nhận trước đó: xem trước đầy đủ cách Hội đồng làm việc, người dẫn nào, ví dụ kết quả mẫu.
 - Một điều cá nhân mà Premium mang lại và web miễn phí không có: các Hội đồng nhớ chuyện của chính bạn theo tài khoản (theo quyết định Hội đồng bản 3), không phải bài viết chung.
@@ -100,6 +127,8 @@ Quy tắc đã giữ: mỗi trạng thái có lối đi tiếp (không cụt đ�
 
 ## 9. Câu hỏi cho Owner
 
+> **Đóng ở bản nháp 3** (Owner trả lời ngày 24/12): câu 1–4 (quyết định 1–4 và 5), 6 (ví dụ qua content-review, quyết định 10), 7 (ẩn, quyết định 8), 8 (bỏ, quyết định 9), 9 (quyết định 7), 11 (quyết định 6), 14 (hoãn). **Còn mở:** câu 5 (kiểm tra phía máy chủ: tracing, sự kiện an toàn, thời gian nhà cung cấp AI giữ dữ liệu, sao lưu Android, khách/đăng xuất), câu 12 (câu tóm tắt điền sẵn do ai tạo), 13 (Owner duyệt hai ví dụ, nhãn vai; «Premium cho gì» hoãn), và câu MỚI: khi đủ 20 cuộc thì **xóa cuộc cũ nhất** (đang vẽ) hay **chặn** cuộc mới?
+
 1. **Hành vi «Oracle mới» (chặn)**: hôm nay «Oracle mới» **xóa hẳn** cuộc hiện tại. Màn Lịch sử chỉ có nghĩa nếu đổi thành **cất vào lịch sử** (kèm kho lưu mới trên máy, trần số cuộc). Đây là đề xuất đổi hành vi, cần Owner duyệt; chữ hộp xác nhận đề xuất: «Bắt đầu Oracle mới? Cuộc trò chuyện này sẽ được giữ trong Lịch sử.»
 2. **Trần số cuộc (không chặn)**: bản vẽ dùng 20 cuộc gần nhất (bộ đếm «5/20», cảnh báo khi còn ≤2 chỗ), mỗi cuộc giữ 40 lượt như hôm nay; có hết hạn tự động (Hội đồng dùng 30/90 ngày) hay chỉ theo trần?
 3. **Mở lại cuộc cũ**: tiếp tục được (bản vẽ chọn thế, cuộc dở được cất) hay chỉ đọc?
@@ -116,6 +145,8 @@ Quy tắc đã giữ: mỗi trạng thái có lối đi tiếp (không cụt đ�
 10. Từ «biên bản» (P3 của hội đồng ảo bản v3): không dùng trong hai màn này.
 
 ## 10. Giả thuyết để hội đồng khách hàng ảo tấn công
+
+> Giả thuyết 3 và 5 là của bản nháp 2 (nhãn Premium; câu «chỉ nằm trên máy này») và đã bị thay bởi quyết định 9 và 11. Hội đồng ảo chưa chạy lại trên bản nháp 3.
 
 1. Người dùng hiểu Hội đồng là gì chỉ từ thẻ danh sách, không cần mở ⓘ.
 2. «Xem trước» đủ làm họ yên tâm rằng chưa mất lượt.
