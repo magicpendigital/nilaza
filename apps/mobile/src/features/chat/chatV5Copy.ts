@@ -37,6 +37,7 @@ export type ChatV5Copy = {
     privacyLink: string;
   };
   actions: { save: string; saved: string; share: string };
+  smallStepTitle: string;
   toast: { saved: string; view: string };
   share: { footerGuide: string; footerCouncil: string };
   council: {
@@ -115,6 +116,7 @@ const vi: ChatV5Copy = {
     privacyLink: "Ai đọc được chuyện bạn kể"
   },
   actions: { save: "Lưu", saved: "Đã lưu", share: "Chia sẻ" },
+  smallStepTitle: "Một bước nhỏ, nếu bạn muốn",
   toast: { saved: "Đã lưu vào Nhật ký", view: "Xem" },
   share: { footerGuide: "Nilaza", footerCouncil: "Hội đồng Nilaza" },
   council: {
@@ -212,6 +214,7 @@ const en: ChatV5Copy = {
     privacyLink: "Who can read what you tell Nilaza"
   },
   actions: { save: "Save", saved: "Saved", share: "Share" },
+  smallStepTitle: "One small step, if you like",
   toast: { saved: "Saved to Journal", view: "View" },
   share: { footerGuide: "Nilaza", footerCouncil: "Nilaza Council" },
   council: {
