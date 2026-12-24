@@ -62,22 +62,22 @@
     },
     {
       "path": "apps/mobile/App.tsx",
-      "sha256": "e26fe8ba0a37518c00e70e308aacdf17bd8b26139fe4c9214f2d60877b669b91",
+      "sha256": "13d1ff2a49824f451b770ef93f0e11046c60c6e71169fb79b3b80e95a2aaf393",
       "reason": "Holds every screen change and the Android Back handler."
     },
     {
       "path": "apps/mobile/src/navigation/backTargets.ts",
-      "sha256": "8d1b95ca4724856c54472d51fd415eb07b732947a5877f91aa8ca7520417ec21",
+      "sha256": "665c0429667c7343d0ab4b3b3e91390126cca5ce8de395251506dcfaf007bdca",
       "reason": "Back rules shared by the arrows and Android Back."
     },
     {
       "path": "apps/mobile/src/__tests__/appShell.test.tsx",
-      "sha256": "fa3601187718cdc1817a758b6c920dedd0cc221b7cf48bc8a07cc2cd813fd68e",
+      "sha256": "b5300db003cd01fd91707cfb3c761de9cc84ce8daa22e79a59b389e9639f73d8",
       "reason": "App mount test that records what Back does."
     },
     {
       "path": "apps/admin/workflow-catalog.js",
-      "sha256": "0a3cb5bee36a2ddd5d08a737bbd603d138ad6d3f608fbfd61a6d6ceb7f05b15b",
+      "sha256": "a3c59e65a18a3829d7d0419ac80222fd91dbc8dc151d986a2e16f5f7619ffd25",
       "reason": "Holds the App.tsx digest."
     }
   ],
@@ -109,7 +109,7 @@
     "unresolvedHighRisks": []
   },
   "workingTreeReview": {
-    "note": "Separate worktree; source files unchanged when this record was written.",
+    "note": "The record passed preflight before the first source edit; the hashes were refreshed after the change.",
     "paths": []
   },
   "designReview": {
@@ -126,7 +126,7 @@
     "node scripts/feature-preflight.mjs --ci --base origin/main"
   ],
   "managerTestPath": "Trên điện thoại Android với bản build mới, bấm Back sau mỗi đường: Hôm nay > Bầu trời của bạn; Hôm nay > Hỏi về một người; Nhật ký > nút Oracle; Khám phá > một người dẫn > phòng chat; Khám phá > Hội đồng; Tôi > Tôi là ai > Lập lá số; Tôi > Thông báo khác > Mở Thông báo. Mỗi lần phải về đúng nơi vừa mở, và mũi tên trên màn phải về cùng chỗ.",
-  "residualRisk": "Not tried on a real phone: gesture Back and a push tapped while the app is closed. Scroll position is still lost on return. Leaving Astrology for Premium returns to the Astrology hub, not to the open chart.",
+  "residualRisk": "Not tried on a real phone: gesture Back and a push tapped while the app is closed. Checked by reading the code only: the generation bubble, Premium opened from a locked feature (off in the test build), an archived Oracle chat opened from a Journal entry. Scroll position is still lost on return. Leaving Astrology for Premium returns to the Astrology hub, not to the open chart.",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false
