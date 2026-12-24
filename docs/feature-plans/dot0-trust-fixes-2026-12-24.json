@@ -62,7 +62,7 @@
     {
       "path": "docs/design/ux-analysis/ux-review-2026-12-23.vi.md",
       "reason": "Danh sách Đợt 0 đã được Owner duyệt (phương án B).",
-      "sha256": "03a06f4434230e6d3193b201e377a41da85dda338ba65961eb459da34bc3d3da"
+      "sha256": "6bac83aee963523976b00e0f61c537eabdbdfa11b9db61d0f0ef673712acff04"
     },
     {
       "path": "apps/mobile/App.tsx",
