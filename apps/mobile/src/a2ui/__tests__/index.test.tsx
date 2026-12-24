@@ -44,9 +44,6 @@ jest.mock("react-native", () => {
   };
 });
 
-// The narrow react-native mock above cannot load expo-font.
-jest.mock("expo-font", () => ({ isLoaded: () => true }));
-
 import {
   ActionTile,
   ChatComposer,
