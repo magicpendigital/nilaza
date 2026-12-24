@@ -57,7 +57,6 @@ import oracleActionsData from "../../packages/agent-config/oracle-actions.json";
 import safetyRules from "../../packages/agent-config/safety-rules.json";
 import aiUsagePolicy from "../../packages/agent-config/ai-usage-policy.json";
 import {
-  BackendOptions,
   OracleTurnResult,
   deleteAstrologyAiReportForChart,
   deleteAstrologyAiReports,
@@ -322,7 +321,6 @@ declare const require: ImageRequire;
 
 type Tab = "home" | "explore" | "chat" | "journal" | "profile";
 type Screen = Tab | "tarot" | "astrology" | "numerology" | "bookQuote" | "inbox";
-type AdminView = "dashboard" | "prompts" | "content" | "localization" | "jobs" | "notifications" | "safety";
 type ChatMode = "oracle" | "list" | "detail" | "room" | "council" | "councilHub" | "councilLibrary" | "oracleHistory" | "oracleArchive";
 type PersonalSyncArea = "chat" | "journal";
 type TarotStage = "intro" | "learn" | "topic" | "spread" | "deck" | "deckDetail" | "library" | "cardMeaning" | "draw" | "result" | "share";
@@ -1882,7 +1880,7 @@ function oracleIntentForText(text: string): OracleIntent {
   return /\b(?:quyet dinh|nen chon|lua chon|decide|decision)\b/.test(normalizeOracleText(text)) ? "council_handoff" : "reflect";
 }
 
-function buildOracleHandoffContext(text: string, intent: OracleIntent): OracleHandoffContext {
+function buildOracleHandoffContext(text: string): OracleHandoffContext {
   const loveSignal = /love|tình|tinh|crush|relationship|nhắn|nhan|text/i.test(text);
   const careerSignal = /career|công việc|cong viec|nghề|nghe|job/i.test(text);
   const decisionSignal = /decision|quyết|quyet|chọn|chon/i.test(text);
@@ -1914,7 +1912,7 @@ function oracleActionsForIntent(intent: OracleIntent, handoffContext: OracleHand
 
 function buildOracleFallbackResult(text: string, language: Language): OracleTurnResult {
   const intent = oracleIntentForText(text);
-  const handoffContext = buildOracleHandoffContext(text, intent);
+  const handoffContext = buildOracleHandoffContext(text);
   const actionCards = oracleActionsForIntent(intent, handoffContext);
   const replyByIntent: Record<OracleIntent, string> = {
     reflect: language === "vi"
@@ -2511,68 +2509,6 @@ function buildDailyZodiacPulse(
   };
 }
 
-function buildJournalMemory(entries: JournalEntry[], language: Language) {
-  const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
-  const recentEntries = entries.filter((entry) => new Date(entry.createdAt).getTime() >= sevenDaysAgo);
-  const moodCounts = recentEntries.reduce<Record<string, number>>((acc, entry) => {
-    if (entry.mood) acc[entry.mood] = (acc[entry.mood] ?? 0) + 1;
-    return acc;
-  }, {});
-  const sourceCounts = recentEntries.reduce<Record<string, number>>((acc, entry) => {
-    acc[entry.sourceType] = (acc[entry.sourceType] ?? 0) + 1;
-    return acc;
-  }, {});
-  const topMood = Object.entries(moodCounts).sort((a, b) => b[1] - a[1])[0]?.[0];
-  const topSource = Object.entries(sourceCounts).sort((a, b) => b[1] - a[1])[0]?.[0] as JournalEntry["sourceType"] | undefined;
-  const noteCount = recentEntries.filter((entry) => entry.sourceType === "manual" || entry.userNote?.trim()).length;
-  const fallbackPrompt = language === "vi"
-    ? "Tuần này, điều gì cứ quay lại xin bạn chú ý?"
-    : "This week, what keeps returning for your attention?";
-  const prompt = topMood
-    ? language === "vi"
-      ? `Cảm xúc “${moodLabel(topMood, language)}” xuất hiện nhiều nhất. Điều gì đang cần được chăm sóc thay vì chỉ được giải thích?`
-      : `"${moodLabel(topMood, language)}" is showing up most. What needs care rather than more explanation?`
-    : fallbackPrompt;
-
-  return {
-    recentCount: recentEntries.length,
-    noteCount,
-    topMood,
-    topSource,
-    prompt,
-    summary: language === "vi"
-      ? `${recentEntries.length} insight trong 7 ngày, ${noteCount} ghi chú riêng${topSource ? `, nguồn nổi bật: ${journalSourceLabel(topSource, language)}` : ""}.`
-      : `${recentEntries.length} insights in 7 days, ${noteCount} private notes${topSource ? `, strongest source: ${journalSourceLabel(topSource, language)}` : ""}.`
-  };
-}
-
-function buildLocalAudit(language: Language) {
-  const passed = [
-    "No backend keys in mobile client",
-    "Prompt library has versions",
-    "Persona transparency copy exists",
-    "Tarot uses app-selected cards",
-    "Seed data validation exists",
-    "Canonical slugs are ASCII lowercase and unique"
-  ];
-  const pending = [
-    "Replace keyword moderation with backend moderation",
-    "Move sensitive chat and journal storage behind auth",
-    "Add real account deletion and export",
-    "Add backend proxy and RLS policies",
-    "Run dependency audit before store release",
-    "Add zh-Hans, ja, and ko translations before launching those locales"
-  ];
-  return {
-    passed,
-    pending,
-    summary:
-      language === "vi"
-        ? `${passed.length} mục local đã đạt, ${pending.length} mục cần xử lý trước publish.`
-        : `${passed.length} local checks passed, ${pending.length} items remain before publishing.`
-  };
-}
-
 // StartupGate asks the server once before anything else (startup-gate-2026-11-28): minimum app version, the
 // Free / Premium switch and the 24-hour offline window, for guests and accounts alike.
 export default function App() {
@@ -2587,7 +2523,6 @@ function PageText({ style, ...props }: React.ComponentProps<typeof Text>) {
 
 /** Guest preview before sign-in: the default deck's 78 cards with meanings and the 12 sign guides. */
 function GuestPreviewScreen({ language, onCreateAccount, onSignIn, onExit, onDrawGuestCard }: { language: Language; onCreateAccount: () => void; onSignIn: () => void; onExit: () => void; onDrawGuestCard?: () => Promise<{ cardId: string; reversed: boolean } | null> }) {
-  const { colors } = useTheme();
   const deck = decks[0];
   const renderCard = (cardId: string, open: (id: string) => void) => {
     const index = Math.max(0, cards.findIndex((item) => item.id === cardId));
@@ -2805,14 +2740,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const [selectedTarotCardId, setSelectedTarotCardId] = useState<string | null>(null);
   const [usageEvents, setUsageEvents] = useState<UsageEvent[]>([]);
   const [promptDrafts, setPromptDrafts] = useState<PromptDraft[]>(initialPromptDrafts);
-  const [auditResult, setAuditResult] = useState<ReturnType<typeof buildLocalAudit> | null>(null);
-  const [adminView, setAdminView] = useState<AdminView>("dashboard");
   const [showAdmin, setShowAdmin] = useState(false);
   const [birthDate, setBirthDate] = useState("");
   const [birthTime, setBirthTime] = useState("");
   const [birthTimeUnknown, setBirthTimeUnknown] = useState(false);
   const [birthPlace, setBirthPlace] = useState("");
-  const [searchText, setSearchText] = useState("");
   const [toast, setToast] = useState("");
   const [onboardingError, setOnboardingError] = useState("");
   const [creatingProfile, setCreatingProfile] = useState(false);
@@ -2853,10 +2785,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   // Back from the Number Map goes to where it was opened from; Khám phá unless said otherwise.
   const [numerologyReturn, setNumerologyReturn] = useState<"explore" | "home" | "profile">("explore");
   useEffect(() => { if (screen !== "numerology") { setNumerologyOpenReport(false); setNumerologyReturn("explore"); } }, [screen]);
-  const [astrologyFocus, setAstrologyFocus] = useState<AstrologyFocus>("soul");
   const [astrologyReport, setAstrologyReport] = useState<AstrologyReport | null>(null);
-  const [astrologyGenerating, setAstrologyGenerating] = useState(false);
-  const [astrologyError, setAstrologyError] = useState("");
   const [remoteZodiacPulse, setRemoteZodiacPulse] = useState<{ requestKey: string; pulse: ZodiacPulse } | null>(null);
   const [revealedTodayPulseKey, setRevealedTodayPulseKey] = useState<string | null>(null);
   const [notificationPreferences, setNotificationPreferences] = useState<NotificationPreference[]>(defaultNotificationPreferences);
@@ -2946,7 +2875,6 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     [birthDate, birthPlace, birthTime, birthTimeUnknown, localZodiacPulse.dateKey, profile.goals, profile.tone]
   );
   const zodiacPulse = remoteZodiacPulse?.requestKey === zodiacPulseRequestKey ? remoteZodiacPulse.pulse : localZodiacPulse;
-  const journalMemory = useMemo(() => buildJournalMemory(journalEntries, language), [journalEntries, language]);
   const todayPulseRevealed = revealedTodayPulseKey === effectiveDailyInsight.dateKey;
   const unreadNotificationCount = inAppNotifications.filter((notification) => notification.status === "unread").length;
   // A working request needs a visible return path. Once it is ready, the
@@ -3937,7 +3865,6 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setScreen("astrology");
     setAstrologyStage(stage);
     setAstrologyChartToOpen(undefined);
-    setAstrologyError("");
     recordEvent("astrology_opened", { stage });
   };
   useEffect(() => {
@@ -4315,7 +4242,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const handleOracleAction = (action: OracleActionCard, turn?: OracleTurn) => {
     // «Ở lại đây» (reflect_here) is gone from the product: staying is just typing. A server that still sends it is ignored (Phòng chat v5, Lô 1).
     if (action.kind === "reflect_here") return;
-    const context = action.handoffContext ?? turn?.handoffContext ?? latestOracleReply?.handoffContext ?? buildOracleHandoffContext(oracleInput, "reflect");
+    const context = action.handoffContext ?? turn?.handoffContext ?? latestOracleReply?.handoffContext ?? buildOracleHandoffContext(oracleInput);
     recordEvent("oracle_action_selected", { kind: action.kind, target: action.target });
     if (action.kind === "draw_tarot") {
       const preset = tarotHandoffPreset(context, topics, spreads);
@@ -4342,11 +4269,6 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       return;
     }
     if (action.kind === "cast_astrology") {
-      if (context.suggestedAstrologyFocus === "career" || context.suggestedAstrologyFocus === "love") {
-        setAstrologyFocus(context.suggestedAstrologyFocus);
-      } else {
-        setAstrologyFocus("soul");
-      }
       startAstrology(birthDate.trim() ? "hub" : "birth");
       recordEvent("oracle_handoff_completed", { target: "astrology", hasBirthDate: Boolean(birthDate.trim()) });
       return;
@@ -5978,14 +5900,12 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       favoritePersonaIds={favoritePersonaIds}
       handoffContext={chatHandoffContext}
       guideFit={guideFitRoom}
-      backendOptions={backendOptions}
       mode={chatMode}
       currentMessages={currentMessages}
       activePersonaSessionId={activePersonaSessionId}
       language={language}
       recentConversations={recentConversations}
       personaSessionSummaries={personaSessionSummaries}
-      profile={profile}
       selectedPersona={selectedPersona}
       selectedPersonaId={selectedPersonaId}
       displayedTier={displayedTier}
@@ -6365,7 +6285,6 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 onComposeDone={() => setJournalPrompt(null)}
                 entries={hiddenJournalId ? journalEntries.filter((entry) => entry.id !== hiddenJournalId) : journalEntries}
                 initialSelectedEntryId={journalEntryToOpen}
-                journalMemory={journalMemory}
                 draftStore={journalDraftStore}
                 language={language}
                 onChat={() => openChat("oracle")}
@@ -7218,7 +7137,6 @@ function ChatScreen({
   onSend,
   onTrack
 }: {
-  backendOptions: BackendOptions;
   c: Copy;
   chatError: string;
   chatGenerating: boolean;
@@ -7234,7 +7152,6 @@ function ChatScreen({
   language: Language;
   recentConversations: RecentConversation[];
   personaSessionSummaries: ChatSessionSummary[];
-  profile: Profile;
   selectedPersona: Persona;
   selectedPersonaId: string;
   displayedTier: AccountTier;
@@ -9151,7 +9068,6 @@ function JournalScreen({
   draftStore: JournalDraftStore;
   entries: JournalEntry[];
   initialSelectedEntryId?: string | null;
-  journalMemory: ReturnType<typeof buildJournalMemory>;
   language: Language;
   onChat: () => void;
   onCreateNote: (draft: Pick<JournalEntry, "title" | "summary" | "mood">) => Promise<boolean>;
