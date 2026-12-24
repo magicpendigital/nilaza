@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "taskId": "persona-chat-dot0-deploy-receipt-2026-12-24",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane A documentation: receipt for the ai-persona-chat deploy the Owner ran on 24/12/2026 after PR #264. No code, no data change.",
+  "goal": "Record the deployed version (v30 to v31), what was read back, what is not verified and how to roll back; update the status lines.",
+  "successCriteria": [
+    "The receipt states approval, command, source commit, versions, read-back, unverified items and rollback.",
+    "PLAN.md and OWNER_QUEUE item M3 show ai-persona-chat as deployed."
+  ],
+  "writeScope": [
+    "docs/release/persona-chat-dot0-2026-12-24/RECEIPT.vi.md",
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md"
+  ],
+  "untouchedSurfaces": [
+    "All code, prompt data, tests, SQL, functions and Admin files."
+  ],
+  "impact": {
+    "entryPoint": "Guide chat, already deployed; this PR only records it.",
+    "dataWrite": "None: documents only.",
+    "backendContract": "None: documents only.",
+    "adminVisibility": "No Admin screen or metric changes.",
+    "privacySafety": "No privacy or safety behaviour changes.",
+    "observability": "No new event.",
+    "rollback": "Revert this documentation PR; the deployed function is unaffected.",
+    "surfacesUntouched": "Mobile, Admin, SQL and every Edge Function."
+  },
+  "canonicalContracts": [
+    "docs/release/persona-chat-dot0-2026-12-24/RECEIPT.vi.md"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "4e6c2b7d86e4ea7ada2e78f6bcd317280826c5fe9b87d47e34ec9a9735e2fa57",
+      "reason": "Current plan state."
+    },
+    {
+      "path": "docs/OWNER_QUEUE.md",
+      "sha256": "9bc1743f827ed19504249068659e2e48661054e5e8003d6af93d8f5d67be007d",
+      "reason": "Item M3, partly done by this deploy."
+    },
+    {
+      "path": "docs/feature-plans/dot0-trust-fixes-2026-12-24.json",
+      "sha256": "5b81f4431936babee0a75a9fba80c1bf23542a55afc677434ef93cc9440f9030",
+      "reason": "Record of the deployed change."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Deploy approved and run by the Owner; record and preflight before merge; ask before merge."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package and no external claim."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No access rule or policy changes.",
+    "sensitiveData": "No user data read or written.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Function source read back through the connector and compared with git; treated as data.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration or deploy in this PR. Merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop before any SQL, deploy or secret.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "The receipt and status lines were written before this record (process miss: CI on PR #269 asked for it).",
+    "paths": []
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Documents only; no screen, layout or flow changes."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Chỉ tài liệu: mở docs/release/persona-chat-dot0-2026-12-24/RECEIPT.vi.md để xem biên nhận.",
+  "residualRisk": "Chưa gửi tin chat thật sau deploy; chưa biết model nào đang trả lời.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
