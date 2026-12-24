@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "taskId": "chat-small-step-2026-12-24",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Mobile UI: khối «Một bước nhỏ» trong câu trả lời người dẫn (phương án B, Owner 24/12/2026).",
+  "goal": "Khi lời người dẫn đã có nhãn «Một bước nhỏ:» (hoặc «One small step:»), app tách phần đó thành khối riêng theo Bản 4. Chỉ đổi cách hiển thị; không đổi prompt, máy chủ hay nội dung đã lưu.",
+  "successCriteria": [
+    "Có nhãn kèm dấu hai chấm: hiện khối «Một bước nhỏ, nếu bạn muốn», câu hỏi cuối đoạn vẫn nằm ngoài khối.",
+    "Không có nhãn, tin của người dùng, tin an toàn khủng hoảng: hiển thị như cũ.",
+    "Lưu, Chia sẻ, báo cáo và nội dung lưu dùng nguyên văn câu trả lời; tsc và jest xanh."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js",
+    "apps/mobile/src/a2ui/chat.tsx",
+    "apps/mobile/src/features/chat/__tests__/smallStep.test.ts",
+    "apps/mobile/src/features/chat/chatV5Copy.ts",
+    "apps/mobile/src/features/chat/smallStep.ts",
+    "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+    "apps/mobile/src/features/persona/__tests__/PersonaChatRoom.test.tsx",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "untouchedSurfaces": [
+    "Prompt và Edge Function: không đổi, không deploy.",
+    "Oracle, Hội đồng, Tarot, Chiêm tinh, Admin: không đổi cách hiển thị."
+  ],
+  "impact": {
+    "entryPoint": "Phòng chat người dẫn; lối vào không đổi.",
+    "dataWrite": "Không ghi dữ liệu mới; chỉ đọc chữ đã có để hiển thị.",
+    "backendContract": "Không đổi API hay Edge Function; app đọc đúng chuỗi trả về.",
+    "adminVisibility": "Không có cấu hình Admin mới hay đổi.",
+    "privacySafety": "Không thêm dữ liệu; tin khủng hoảng không bị tách.",
+    "observability": "Không thêm sự kiện.",
+    "rollback": "Revert commit: câu trả lời hiện lại dạng chữ liền.",
+    "surfacesUntouched": "Oracle, Hội đồng, lịch sử lưu, máy chủ."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc làm việc chung."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Bảng định tuyến tác vụ."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Giao thức kế hoạch và kiểm."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "4bc3017852b6abb312cc393fa312dd3efbb69bdf92c37705bde30500967880c7",
+      "reason": "Entry chat-room-v5 owner-approved Bản 4."
+    },
+    {
+      "path": "docs/design/SCREEN_CONTRACTS.json",
+      "sha256": "e6edc672e6daccf4406ba964939fc85e5df246adca72c79b40c1ded19628b93c",
+      "reason": "Hàng chat5-Persona."
+    },
+    {
+      "path": "apps/mobile/src/a2ui/chat.tsx",
+      "sha256": "6fea439fb16d6b6b067fd62118594980abd9a31036eb290b9344f8adcb9fe065",
+      "reason": "Bong bóng chat dùng chung."
+    },
+    {
+      "path": "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+      "sha256": "1e074fa7496b824d4a453bc90f3d379d908e2710887210a76c2d656aef8b5c74",
+      "reason": "Nơi hiển thị lời người dẫn."
+    },
+    {
+      "path": "supabase/functions/_shared/persona-prompt-assembler.ts",
+      "sha256": "456bf262dd30f3e06382ba1973492d2eae477931f297ae3b1f20a2a30dcbdf62",
+      "reason": "Prompt yêu cầu kết bằng một bước nhỏ hoặc câu hỏi; không sửa."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, record trước khi sửa mã, quy tắc giao việc về main; không merge khi Owner chưa duyệt riêng."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Entry chat-room-v5-2026-12-15 owner-approved; Owner 20/12/2026 «Duyệt bản vẽ Bản 4 và chữ CV1–CV5»; không thêm màn ngoài bản vẽ."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Năm chân dung chạy trên Bản 4 (19/12/2026), không có P0/P1; hồ sơ docs/customer-reviews/chat-v5-lo12-cv1-5-2026-12-19.md."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Ba người rà độc lập (ngôn ngữ, an toàn, đối chiếu mã); hồ sơ docs/content-reviews/chat-v5-lo12-cv1-5-2026-12-19.json."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API; chỉ dùng React Native và Expo đã có trong repo."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi quyền hay truy vấn.",
+    "sensitiveData": "Không đọc hay ghi dữ liệu mới.",
+    "secretsLogging": "Không đọc bí mật hay .env.",
+    "externalInput": "Chữ của AI được cắt theo chuỗi, không diễn giải thành giao diện chạy được.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration, không deploy; mỗi lần đẩy lên main là deploy Admin staging.",
+    "stopCondition": "Dừng nếu cần SQL, bí mật, deploy khi chưa có duyệt.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "apps/mobile/src/a2ui/chat.tsx",
+      "apps/mobile/src/features/chat/__tests__/smallStep.test.ts",
+      "apps/mobile/src/features/chat/chatV5Copy.ts",
+      "apps/mobile/src/features/chat/smallStep.ts",
+      "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+      "apps/mobile/src/features/persona/__tests__/PersonaChatRoom.test.tsx",
+      "docs/design/SCREEN_CONTRACTS.json"
+    ],
+    "note": "Nhánh cắt từ origin/main mới nhất."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/chat-small-step-2026-12-24.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run design:contract-check",
+    "npm run validate:governance",
+    "npm run admin:check"
+  ],
+  "managerTestPath": "Mở chat một người dẫn, nhắn chuyện đang vướng; khi câu trả lời có «Một bước nhỏ:» thì phần đó hiện thành khối viền vàng. Bấm Lưu và Chia sẻ: chữ vẫn đầy đủ.",
+  "residualRisk": "Chỉ tách khi mô hình ghi đúng nhãn kèm dấu hai chấm; chưa thử trên điện thoại thật; bảng khách hàng là giả định.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Record lập TRƯỚC khi sửa mã.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-chat-v5-2026-12-15",
+    "screens": [
+      "Chat người dẫn: khối «Một bước nhỏ» (Bản 4), phương án B"
+    ],
+    "ownerApprovalReference": "Owner 20/12/2026 duyệt Bản 4; Owner 24/12/2026: «Khối «Một bước nhỏ»: đồng ý chọn phương án B».",
+    "contractScreens": [
+      "chat5-Persona"
+    ]
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/chat-v5-lo12-cv1-5-2026-12-19.md",
+    "purchasePsychology": "Không màn nào mời mua gói; dòng giá chỉ nói kích hoạt và mức dùng, không số Nil, đếm ngược, giảm giá; không in «còn X lượt» cạnh lời kể.",
+    "shareMotivation": "Không đổi: Chia sẻ gửi nguyên văn câu trả lời của người dẫn."
+  }
+}
