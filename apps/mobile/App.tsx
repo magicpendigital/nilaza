@@ -291,7 +291,10 @@ import {
   type OwnerTierPreview,
 } from "./src/features/owner/tierPreview";
 import { accountTierPolicy, premiumOnSale, resolveAccountTier } from "./src/features/owner/accountTierPolicy";
-import { chatBackMode, journalBackStep, profileBackTarget, signedOutBackStep, trackInFlight, type ProfileSection } from "./src/navigation/backTargets";
+import {
+  chatBackMode, journalBackStep, popReturn, profileBackTarget, pushReturn, signedOutBackStep, trackInFlight,
+  type ChatMode, type ProfileReturnSection, type ProfileSection, type ReturnPlace, type ReturnStep, type Screen, type Tab
+} from "./src/navigation/backTargets";
 import { tarotHandoffPreset } from "./src/navigation/tarotHandoff";
 import { PaywallPanel } from "./src/features/billing/PaywallPanel";
 import { paywallEnabled } from "./src/features/billing/paywallAccess";
@@ -317,10 +320,9 @@ type ImageRequire = {
 
 declare const require: ImageRequire;
 
-type Tab = "home" | "explore" | "chat" | "journal" | "profile";
-type Screen = Tab | "tarot" | "astrology" | "numerology" | "bookQuote" | "inbox";
-type ChatMode = "oracle" | "list" | "detail" | "room" | "council" | "councilLibrary" | "oracleHistory" | "oracleArchive";
 type PersonalSyncArea = "chat" | "journal";
+/** openedSection: the section another screen opened; Back on it returns to that screen instead of the Tôi overview. */
+type ProfileEntry = { section: ProfileSection; returnSection?: ProfileReturnSection; openedSection?: ProfileSection };
 type TarotStage = "intro" | "learn" | "topic" | "spread" | "deck" | "deckDetail" | "library" | "cardMeaning" | "draw" | "result" | "share";
 const tarotStages: TarotStage[] = ["intro", "learn", "topic", "spread", "deck", "deckDetail", "library", "cardMeaning", "draw", "result", "share"];
 const isTarotStage = (value: unknown): value is TarotStage => typeof value === "string" && tarotStages.includes(value as TarotStage);
@@ -2630,7 +2632,6 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const [safetyEvents, setSafetyEvents] = useState<SafetyEvent[]>([]);
   const [tarotStage, setTarotStage] = useState<TarotStage>("topic");
   const [tarotStageHistory, setTarotStageHistory] = useState<TarotStage[]>([]);
-  const [tarotReturnScreen, setTarotReturnScreen] = useState<Tab>("home");
   const [tarotTopic, setTarotTopic] = useState<TarotTopic>("self");
   const [tarotSpread, setTarotSpread] = useState<TarotSpread>("daily-one");
   const [tarotQuestion, setTarotQuestion] = useState("");
@@ -2675,18 +2676,14 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const [astrologyChartToOpen, setAstrologyChartToOpen] = useState<string | undefined>(undefined);
   // Bumped after a saved chart changes outside Chiêm tinh so Tôi là ai reads the store again.
   const [savedChartsRevision, setSavedChartsRevision] = useState(0);
-  const [astrologyReturnScreen, setAstrologyReturnScreen] = useState<Tab>("home");
-  // "Lời người xưa" (book_quote): the book to open on (none = the library-wide line of the day), and where Back returns (Home, Explore or a persona page).
+  // "Lời người xưa" (book_quote): the book to open on (none = the library-wide line of the day).
   const [bookQuoteBook, setBookQuoteBook] = useState<BookQuoteBookId | undefined>(undefined);
-  const [bookQuoteReturnScreen, setBookQuoteReturnScreen] = useState<Tab>("home");
   // TG2a: Bản đồ số opened from the Tarot far-span card returns to the Tarot ask step and opens on Nhịp.
   const [numerologyFromTarot, setNumerologyFromTarot] = useState(false);
   useEffect(() => { if (screen !== "numerology") setNumerologyFromTarot(false); }, [screen]);
   // "Đọc báo cáo" (Home) and "Xem lại" (Tôi là ai) open the Number Map scrolled to the saved report.
   const [numerologyOpenReport, setNumerologyOpenReport] = useState(false);
-  // Back from the Number Map goes to where it was opened from; Khám phá unless said otherwise.
-  const [numerologyReturn, setNumerologyReturn] = useState<"explore" | "home" | "profile">("explore");
-  useEffect(() => { if (screen !== "numerology") { setNumerologyOpenReport(false); setNumerologyReturn("explore"); } }, [screen]);
+  useEffect(() => { if (screen !== "numerology") setNumerologyOpenReport(false); }, [screen]);
   const [astrologyReport, setAstrologyReport] = useState<AstrologyReport | null>(null);
   const [remoteZodiacPulse, setRemoteZodiacPulse] = useState<{ requestKey: string; pulse: ZodiacPulse } | null>(null);
   const [revealedTodayPulseKey, setRevealedTodayPulseKey] = useState<string | null>(null);
@@ -2712,10 +2709,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const selectedDeck = findTarotDeckById(decksById, selectedDeckId) ?? decks[0];
   // Premium comes from the account's own subscription row (or an active store purchase on this
   // device while the row catches up). Server endpoints keep their own entitlement checks.
-  // Section the Profile screen opens on (set when a locked feature sends the user to Premium).
-  const [profileEntrySection, setProfileEntrySection] = useState<"premium" | "appearance" | "whoReads" | undefined>(undefined);
-  // True while the privacy page «Ai đọc được chuyện bạn kể» was opened from the Oracle ⓘ sheet: Back returns to the room, draft kept.
-  const [profileReturnsToChat, setProfileReturnsToChat] = useState(false);
+  // Section the Profile screen opens on: set when another screen opens one (e.g. Premium from a locked feature) and when Back returns to one.
+  const [profileEntry, setProfileEntry] = useState<ProfileEntry | undefined>(undefined);
   const { noticePending: themeNoticePending, dismissNotice: dismissThemeNotice } = useTheme();
   const premium = usePremium({
     userId: authState.status === "signed_in" ? scope.userId : undefined,
@@ -3298,13 +3293,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   useEffect(() => {
     if (!loaded) return;
     return subscribeToNotificationResponses((targetRoute) => {
-      if (targetRoute === "tarot") {
-        // A "your reading is ready" tap must show that reading, not wipe it by starting a new session.
-        if (readingRef.current) { setScreen("tarot"); setTarotStage("result"); } else startTarot("intro");
-      }
+      // A "your reading is ready" tap must show that reading, not wipe it by starting a new session.
+      if (targetRoute === "tarot") openReadyTarotReading();
       else if (targetRoute === "astrology") startAstrology("hub");
-      else if (targetRoute === "journal") navigate("journal");
-      else if (targetRoute === "profile") navigate("profile");
+      else if (targetRoute === "journal") openScreen("journal");
+      else if (targetRoute === "profile") openScreen("profile");
       else if (targetRoute === "chat") openChat("oracle");
       else navigate("home");
       recordEvent("notification_response_opened", { targetRoute: targetRoute ?? "home" });
@@ -3466,23 +3459,21 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
 
   const openGenerationActivity = (activity: GenerationActivity) => {
     if (activity.feature === "persona_chat") {
+      rememberPlace({ screen: "chat", chatMode: "room", personaId: activity.personaId ?? selectedPersonaId });
       if (activity.personaId) setSelectedPersonaId(activity.personaId);
       setChatHandoffContext(undefined);
       setChatMode("room");
       navigate("chat");
-    } else if (activity.feature === "oracle") {
-      setChatMode("oracle");
-      navigate("chat");
-    } else if (activity.feature === "ai_council") {
-      setChatMode("council");
+    } else if (activity.feature === "oracle" || activity.feature === "ai_council") {
+      const mode = activity.feature === "oracle" ? "oracle" : "council";
+      rememberPlace({ screen: "chat", chatMode: mode });
+      setChatMode(mode);
       navigate("chat");
     } else if (activity.feature === "tarot_reading") {
       if (activity.status === "ready") openReadyTarotReading();
-      else {
-        setScreen("tarot");
-        setTarotStage("draw");
-      }
+      else openTarotStage("draw");
     } else {
+      rememberPlace({ screen: "astrology" });
       setScreen("astrology");
       setAstrologyStage(activity.status === "ready" ? "report" : "casting");
     }
@@ -3572,19 +3563,22 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const openNotification = (notification: InAppNotification) => {
     markNotificationRead(notification.id);
     if (notification.targetRoute === "chat") {
+      const mode = notification.targetMode ?? "oracle";
+      rememberPlace({ screen: "chat", chatMode: mode, personaId: notification.personaId ?? selectedPersonaId });
       if (notification.personaId) setSelectedPersonaId(notification.personaId);
       setChatHandoffContext(undefined);
-      setChatMode(notification.targetMode ?? "oracle");
+      setChatMode(mode);
       navigate("chat");
     } else if (notification.targetRoute === "tarot") {
       openReadyTarotReading();
     } else if (notification.targetRoute === "astrology") {
+      rememberPlace({ screen: "astrology" });
       setScreen("astrology");
       setAstrologyStage("report");
     } else if (notification.targetRoute === "journal") {
-      navigate("journal");
+      openScreen("journal");
     } else if (notification.targetRoute === "profile") {
-      navigate("profile");
+      openScreen("profile");
     } else {
       navigate("home");
     }
@@ -3658,39 +3652,89 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     return () => clearTimeout(timer);
   }, [birthDate, birthPlace, birthTime, birthTimeUnknown, loaded, profile]);
 
-  const navigate = (next: Screen, journalEntryId?: string) => {
+  // The way back: one step per jump between places, in memory only. Refs, because the notification handler below keeps
+  // the functions of the first render. A tab press empties it; an account change remounts the whole shell.
+  const returnsRef = useRef<ReturnStep[]>([]);
+  const journalEntryOpenRef = useRef<string | null>(null);
+  const profilePlaceRef = useRef<{ section: ProfileSection; returnSection: ProfileReturnSection }>({ section: "overview", returnSection: null });
+  const currentPlaceRef = useRef<() => ReturnPlace>(() => ({ screen: "home" }));
+  currentPlaceRef.current = () => {
+    if (screen === "chat") return {
+      screen, chatMode, personaId: selectedPersonaId, personaSessionId: activePersonaSessionIds[selectedPersonaId],
+      handoff: chatHandoffContext, archivedChatId: viewingArchivedId, libraryOrigin, libraryPreview
+    };
+    if (screen === "journal") return { screen, journalEntryId: journalEntryOpenRef.current };
+    if (screen === "profile") return { screen, profileSection: profilePlaceRef.current.section, profileReturnSection: profilePlaceRef.current.returnSection };
+    // Every way out of the Number Map starts from its result.
+    if (screen === "numerology") return { screen, numerologyOpen: numerologyFromTarot ? "time" : "report" };
+    if (screen === "bookQuote") return { screen, bookQuoteBook };
+    return { screen };
+  };
+  /** Call before opening `to` from any place but a tab press. `here` adds what only the page itself knows. */
+  const rememberPlace = (to: ReturnPlace, here?: Partial<ReturnPlace>) => {
+    returnsRef.current = pushReturn(returnsRef.current, { ...currentPlaceRef.current(), ...here }, to);
+  };
+
+  const navigate = (next: Screen, journalEntryId?: string | null) => {
+    if (next === "home") returnsRef.current = [];
     setShowAdmin(false);
     if (next === "journal") setJournalEntryToOpen(journalEntryId ?? null);
-    setProfileEntrySection(undefined);
-    setProfileReturnsToChat(false);
+    setProfileEntry(undefined);
     setScreen(next);
     recordEvent("screen_opened", { screen: next });
   };
-  /** Chat room ⓘ (Oracle, Council, guide) → «Ai đọc được chuyện bạn kể» (CV5, S30). chatMode, the Oracle draft and the guide chat live in App state, so Back finds the room as it was. */
-  const openWhoReadsFromChat = () => {
+  const openScreen = (next: Screen, journalEntryId?: string) => {
+    rememberPlace({ screen: next });
+    navigate(next, journalEntryId);
+  };
+  /** Back on a page that has no earlier step of its own: the place it was opened from, as it was, else Hôm nay. */
+  const leaveScreen = () => {
+    const { place, rest } = popReturn(returnsRef.current);
+    returnsRef.current = rest;
+    navigate(place?.screen ?? "home", place?.journalEntryId);
+    if (place?.screen === "chat") {
+      const { chatMode: mode = "list", personaId, personaSessionId } = place;
+      if (personaId) setSelectedPersonaId(personaId);
+      if (personaId && personaSessionId) setActivePersonaSessionIds((current) => ({ ...current, [personaId]: personaSessionId }));
+      setChatHandoffContext(place.handoff);
+      setViewingArchivedId(place.archivedChatId ?? null);
+      setLibraryOrigin(place.libraryOrigin ?? "council");
+      setLibraryPreview(place.libraryPreview ?? null);
+      setChatMode(mode);
+    } else if (place?.screen === "profile" && place.profileSection) {
+      setProfileEntry({ section: place.profileSection, returnSection: place.profileReturnSection, openedSection: rest[rest.length - 1]?.to.profileSection });
+    } else if (place?.screen === "astrology") {
+      setAstrologyStage(place.astrologySky ? "sky" : "hub");
+      setAstrologyChartToOpen(place.astrologyChartId);
+    } else if (place?.screen === "numerology") {
+      setNumerologyFromTarot(place.numerologyOpen === "time");
+      setNumerologyOpenReport(place.numerologyOpen === "report");
+    } else if (place?.screen === "bookQuote") {
+      setBookQuoteBook(place.bookQuoteBook);
+    }
+  };
+
+  const openProfileSection = (section: "premium" | "appearance" | "whoReads") => {
+    rememberPlace({ screen: "profile", profileSection: section });
     navigate("profile");
-    setProfileEntrySection("whoReads");
-    setProfileReturnsToChat(true);
+    setProfileEntry({ section, openedSection: section });
   };
-  const openPremium = () => {
-    navigate("profile");
-    setProfileEntrySection("premium");
-  };
-  const openNumerologyReport = (from: "home" | "profile") => {
-    setNumerologyOpenReport(true);
-    setNumerologyReturn(from);
-    navigate("numerology");
-  };
-  const openWhoReads = () => {
-    navigate("profile");
-    setProfileEntrySection("whoReads");
-  };
+  const openPremium = () => openProfileSection("premium");
+  const openWhoReads = () => openProfileSection("whoReads");
   const openAppearance = () => {
     dismissThemeNotice();
-    navigate("profile");
-    setProfileEntrySection("appearance");
+    openProfileSection("appearance");
   };
-  const currentTabOrHome = (): Tab => tabs.includes(screen as Tab) ? screen as Tab : "home";
+  const openNumerologyReport = () => {
+    setNumerologyOpenReport(true);
+    openScreen("numerology");
+  };
+  /** Opens the Journal composer with this prompt; null opens the list. */
+  const writeInJournal = (prompt: string | null, here?: Partial<ReturnPlace>) => {
+    rememberPlace({ screen: "journal" }, here);
+    setJournalPrompt(prompt);
+    navigate("journal");
+  };
 
   const resetTarotSession = () => {
     setReading(null);
@@ -3738,7 +3782,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
 
   // A preset (Oracle handoff) is applied after the reset, so the person's question is kept; cancelling the guard changes nothing.
   const startTarot = (stage: TarotStage = "intro", preset?: { topic: TarotTopic; spread: TarotSpread; question: string }, onStarted?: () => void) => guardUnsavedTarotReading(() => {
-    setTarotReturnScreen(currentTabOrHome());
+    rememberPlace({ screen: "tarot" });
     resetTarotSession();
     if (preset) {
       setTarotTopic(preset.topic);
@@ -3758,15 +3802,22 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       startTarot("intro");
       return;
     }
-    setScreen("tarot");
-    setTarotStage("result");
+    openTarotStage("result");
   };
 
-  const startAstrology = (stage: AstrologyStage = "hub") => {
-    setAstrologyReturnScreen(currentTabOrHome());
+  /** Shows the current Tarot session at a step. From another screen Back returns there, not to an old Tarot step. */
+  const openTarotStage = (stage: TarotStage) => {
+    if (screenRef.current !== "tarot") setTarotStageHistory([]);
+    rememberPlace({ screen: "tarot" });
+    setScreen("tarot");
+    setTarotStage(stage);
+  };
+
+  const startAstrology = (stage: AstrologyStage = "hub", chartId?: string) => {
+    rememberPlace({ screen: "astrology" });
     setScreen("astrology");
     setAstrologyStage(stage);
-    setAstrologyChartToOpen(undefined);
+    setAstrologyChartToOpen(chartId);
     recordEvent("astrology_opened", { stage });
   };
   useEffect(() => {
@@ -3787,7 +3838,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setTarotStage(nextStage);
   };
 
-  // Android Back: close a dialog, then do what the screen's own back arrow does, else return to Hôm nay.
+  // Android Back: close a dialog, then do what the screen's own back arrow does, else leave the screen.
   // Astrology handles its own stages; on Hôm nay the system default (leave the app) applies.
   const numerologyBackRef = useRef<(() => boolean) | null>(null);
   const profileBackRef = useRef<(() => boolean) | null>(null);
@@ -3809,16 +3860,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     }
     if (!profile.onboarded) return false; // The goals step follows account creation; there is no earlier step.
     if (screen === "astrology") return false;
-    if (screen === "numerology") {
-      // TG1.1: back from the input opened by "Sửa" returns to the result; otherwise Khám phá.
-      if (numerologyBackRef.current?.()) return true;
-      navigate(numerologyFromTarot ? "tarot" : numerologyReturn);
-      return true;
-    }
-    if (screen === "bookQuote") {
-      navigate(bookQuoteReturnScreen);
-      return true;
-    }
+    // TG1.1: back from the input opened by "Sửa" returns to the result.
+    if (screen === "numerology" && numerologyBackRef.current?.()) return true;
     if (screen === "tarot") {
       handleTarotBack();
       return true;
@@ -3828,17 +3871,14 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       return true;
     }
     if (screen === "profile" && profileBackRef.current?.()) return true;
-    if (screen === "profile" && profileReturnsToChat) {
-      navigate("chat");
-      return true;
-    }
     if (screen === "journal" && journalBackRef.current?.()) return true;
-    if (screen === "chat" && goBackInChat()) return true;
-    if (screen !== "home") {
-      navigate("home");
+    if (screen === "chat") {
+      goBackInChat();
       return true;
     }
-    return false;
+    if (screen === "home") return false;
+    leaveScreen();
+    return true;
   };
   useEffect(() => {
     if (Platform.OS !== "android") return;
@@ -3849,20 +3889,25 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const handleTarotBack = () => {
     const previousStage = tarotStageHistory[tarotStageHistory.length - 1];
     if (!previousStage) {
-      navigate(tarotReturnScreen);
+      leaveScreen();
       return;
     }
     setTarotStageHistory((currentHistory) => currentHistory.slice(0, -1));
     setTarotStage(previousStage);
   };
 
-  // The header arrow and Android Back share these rules. false: already at the chat list.
+  // The header arrows and Android Back share these rules.
   const goBackInChat = () => {
-    const previous = chatBackMode(chatMode, { libraryOrigin, libraryPreview: Boolean(libraryPreview), readingArchived: Boolean(viewedConversation) });
-    if (!previous) return false;
-    if (chatMode === "councilLibrary" && libraryPreview) setLibraryPreview(null);
+    const opened = returnsRef.current[returnsRef.current.length - 1]?.to;
+    const previous = chatBackMode(chatMode, { opened, libraryOrigin, libraryPreview: Boolean(libraryPreview), readingArchived: Boolean(viewedConversation) });
+    if (!previous) leaveScreen();
+    else if (chatMode === "councilLibrary" && libraryPreview) setLibraryPreview(null);
     else setChatMode(previous);
-    return true;
+  };
+  /** A jump across Chat, e.g. from the Council to a guide's room: Back returns here, not to the parent of the new view. */
+  const jumpInChat = (mode: ChatMode, personaId = selectedPersonaId) => {
+    rememberPlace({ screen: "chat", chatMode: mode, personaId });
+    setChatMode(mode);
   };
 
   const openCouncilLibrary = (origin: "oracle" | "council") => {
@@ -3872,6 +3917,9 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     recordEvent("council_library_opened", { source: origin === "oracle" ? "oracle_door" : "council_menu" });
     if (!oracleHistory.history.settings.librarySeen) void oracleHistory.updateSettings({ librarySeen: true });
   };
+
+  // The library is a page of the Council, unless Oracle opened it: then the room is a jump and Back returns to the library.
+  const openCouncilFromLibrary = () => (libraryOrigin === "oracle" ? jumpInChat("council") : setChatMode("council"));
 
   const openOracleHistory = () => setChatMode("oracleHistory");
 
@@ -3941,7 +3989,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setOracleNotice({ text: copy.kept(formatHistoryDate(dueDate({ ...viewedConversation, keptAt: new Date().toISOString() }), language)) });
   };
 
-  const openChat = (mode: ChatMode = "oracle", personaId?: string, handoffContext?: ChatHandoffContext) => {
+  const openChat = (mode: ChatMode = "oracle", personaId?: string, handoffContext?: ChatHandoffContext, here?: Partial<ReturnPlace>) => {
+    rememberPlace({ screen: "chat", chatMode: mode, personaId: personaId ?? selectedPersonaId }, here);
     setViewingArchivedId(null);
     if (personaId) setSelectedPersonaId(personaId);
     setChatHandoffContext(handoffContext);
@@ -3951,12 +4000,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   };
 
   // Opens "Lời người xưa": a book guide's page passes its book; Home and Explore pass nothing and get the one line
-  // of the day from the whole library (Owner 28/11/2026). Back returns to the tab it came from.
+  // of the day from the whole library (Owner 28/11/2026).
   const openBookQuote = (book?: BookQuoteBookId) => {
-    setBookQuoteReturnScreen(currentTabOrHome());
     // Null-safe: with nothing visible the screen shows its calm empty state and Back still works.
     setBookQuoteBook(book);
-    navigate("bookQuote");
+    openScreen("bookQuote");
   };
   const askBookQuoteGuide = (quote: BookQuoteOfDay) => {
     recordEvent("book_quote_chat_opened", { book: quote.book, feature: BOOK_QUOTE_FEATURE_ID });
@@ -3965,9 +4013,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   };
   const writeBookQuoteJournal = (quote: BookQuoteOfDay) => {
     recordEvent("book_quote_journal_opened", { book: quote.book, feature: BOOK_QUOTE_FEATURE_ID });
-    setJournalPrompt(bookQuoteText(quote.item, "question", language));
-    setJournalEntryToOpen(null);
-    navigate("journal");
+    writeInJournal(bookQuoteText(quote.item, "question", language));
   };
 
   const toggleFavoritePersona = (personaId: string) => {
@@ -4547,6 +4593,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       }
       const saved = oracleHistory.history.conversations.find(item => item.turns.some(turn => turn.id === entry.sourceId));
       if (saved) {
+        rememberPlace({ screen: "chat", chatMode: "oracle", archivedChatId: saved.archivedAt ? saved.id : null });
         navigate("chat");
         void openHistoryConversation(saved.id, Boolean(saved.archivedAt));
         return;
@@ -4651,7 +4698,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         vi: snapshot.reflectionPrompt?.vi || fallbackReflection
       }
     };
-    setTarotReturnScreen("journal");
+    rememberPlace({ screen: "tarot" });
     setTarotStageHistory([]);
     setTarotTopic(topic);
     setTarotSpread(spread);
@@ -5431,7 +5478,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const openGuestCarry = () => {
     if (!guestCarry || guestCarryBusy || !tarotServerMode) return;
     guardUnsavedTarotReading(() => {
-      setTarotReturnScreen(currentTabOrHome());
+      rememberPlace({ screen: "tarot" });
       resetTarotSession();
       setScreen("tarot");
       setTarotTopic(guestCarry.topic as TarotTopic);
@@ -5688,7 +5735,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         onOpenArchive={() => setChatMode("oracleArchive")}
         onOpenConversation={(id, archived) => { void openHistoryConversation(id, archived); }}
         onOpenCurrent={() => setChatMode("oracle")}
-        onOpenWhoReads={authState.status === "signed_in" ? openWhoReadsFromChat : undefined}
+        onOpenWhoReads={authState.status === "signed_in" ? openWhoReads : undefined}
         onTrack={recordEvent}
         turns={oracleTurns}
         view={chatMode === "oracleArchive" ? "archive" : "history"}
@@ -5702,18 +5749,18 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         language={language}
         noneLeft={Boolean(councilRoomProps.limitReached) || councilRoom.councilsLeftToday === 0}
         onBack={goBackInChat}
-        onChatWithGuide={() => setChatMode("list")}
-        onOpenEmptyRoom={() => setChatMode("council")}
+        onChatWithGuide={() => jumpInChat("list")}
+        onOpenEmptyRoom={openCouncilFromLibrary}
         onOpenPreview={(templateId) => {
           setLibraryPreview(templateId);
           recordEvent("council_template_previewed", { templateId });
         }}
         onOpenRoom={(templateId, question) => {
           councilRoom.openTemplate(templateId, question);
-          setChatMode("council");
+          openCouncilFromLibrary();
           recordEvent("council_template_opened", { templateId, example: question !== undefined });
         }}
-        onOpenWhoReads={authState.status === "signed_in" ? openWhoReadsFromChat : undefined}
+        onOpenWhoReads={authState.status === "signed_in" ? openWhoReads : undefined}
         previewId={libraryPreview}
         templates={councilRoomProps.activeTemplates}
       />
@@ -5745,8 +5792,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
           onAction={handleOracleAction}
           onBack={goBackInChat}
           onChangeInput={setOracleInput}
-          onOpenJournal={() => navigate("journal")}
-          onOpenWhoReads={authState.status === "signed_in" ? openWhoReadsFromChat : undefined}
+          onOpenJournal={() => openScreen("journal")}
+          onOpenWhoReads={authState.status === "signed_in" ? openWhoReads : undefined}
           onNew={askNewOracle}
           onOpenHistory={openOracleHistory}
           onOpenLibrary={() => openCouncilLibrary("oracle")}
@@ -5812,13 +5859,15 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       selectedPersonaId={selectedPersonaId}
       displayedTier={displayedTier}
       setMode={setChatMode}
+      onBack={goBackInChat}
+      onJump={jumpInChat}
       setChatInput={setChatInput}
       setSelectedPersonaId={setSelectedPersonaId}
       showCompactTitle={scrollBand === 2}
       onFeedback={showToast}
       onClearHandoff={() => setChatHandoffContext(undefined)}
       onNewChat={startFreshPersonaChat}
-      onOpenWhoReads={authState.status === "signed_in" ? openWhoReadsFromChat : undefined}
+      onOpenWhoReads={authState.status === "signed_in" ? openWhoReads : undefined}
       onOpenRecentConversation={openRecentConversation}
       onResumePersonaSession={resumePersonaSession}
       onStartPersonaSession={startPersonaSession}
@@ -5860,6 +5909,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       mode={adaptiveLayout.navMode}
       chrome={navigationChrome}
       onSelect={item => {
+        returnsRef.current = [];
         if (item === "chat") {
           setChatMode("list");
           setChatHandoffContext(undefined);
@@ -5984,7 +6034,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
               );
             } : undefined}
             onQuestionChange={(text) => setTarotQuestion(text)}
-            onOpenRhythm={() => { setNumerologyFromTarot(true); navigate("numerology"); }}
+            onOpenRhythm={() => { setNumerologyFromTarot(true); openScreen("numerology"); }}
             onNudgeEvent={(name, metadata) => recordEvent(name, metadata)}
             keepSelectedDeck={tarotKeepSelectedDeck}
             intentionReviewed={tarotIntentionReviewed}
@@ -5998,7 +6048,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
               });
             }}
             onSave={saveJournal}
-            onWriteJournal={(prompt) => { setJournalPrompt(prompt); setJournalEntryToOpen(null); navigate("journal"); }}
+            onWriteJournal={writeInJournal}
             onSpreadChange={(spread) => setTarotSpread(spread)}
             onTopicChange={(topic) => setTarotTopic(topic)}
           />
@@ -6008,7 +6058,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             initialChartId={astrologyChartToOpen}
             awayAi={astrologyAiAway}
             onAiAway={handleAstrologyAiAway}
-            onWriteJournal={(prompt) => { setJournalPrompt(prompt); setJournalEntryToOpen(null); navigate("journal"); }}
+            // Only the sky page offers this.
+            onWriteJournal={(prompt) => writeInJournal(prompt, { astrologySky: true })}
             onReportAnswer={setFeedbackTarget}
             onOpenShare={openShareSheet}
             ownerPremiumPreview={isOwnerPreviewActive && displayedTier === "premium"}
@@ -6020,14 +6071,14 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             onDeleteAiReport={backendOptions.authToken ? (chartId) => deleteAstrologyAiReportForChart(backendOptions, chartId) : undefined}
             onDiscuss={(report) => {
               const guide = personas.find(persona => persona.slug === "the-astrologer") ?? selectedPersona;
-              openChat("room", guide.id, buildSafeAstrologyContext(report, language));
+              openChat("room", guide.id, buildSafeAstrologyContext(report, language), { astrologyChartId: report.id });
             }}
             onSaveToJournal={(entry) => {
               if (!scope.active) return;
               void saveJournal({ ...entry, sourceType: "astrology", syncStatus: "local" });
             }}
             initialBirth={{date:birthDate,time:birthTime,place:birthPlace,unknown:birthTimeUnknown}}
-            onBack={() => navigate("explore")} />
+            onBack={leaveScreen} />
         ) : screen === "numerology" ? (
           <View style={{ flex: 1, minHeight: 0 }}>
             <NumerologyScreen key={scope.key} backHandlerRef={numerologyBackRef} language={language} storage={scope.userId ? storage : undefined}
@@ -6035,14 +6086,14 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
               onEvent={(name, metadata) => recordEvent(name, metadata)}
               onRequestPrivateMessage={tarotServerMode ? (payload) => requestNumerologyMessage(payload, backendOptions) : undefined}
               onRequestReport={tarotServerMode ? (payload) => requestNumerologyReport(payload, backendOptions) : undefined}
-              onWriteJournal={(prompt) => { setJournalPrompt(prompt); setJournalEntryToOpen(null); navigate("journal"); }}
-              onOpenJournal={() => { setJournalPrompt(null); setJournalEntryToOpen(null); navigate("journal"); }}
+              onWriteJournal={writeInJournal}
+              onOpenJournal={() => writeInJournal(null)}
               openOnTime={numerologyFromTarot}
               openReport={numerologyOpenReport}
               premiumLocked={premiumOnSale && displayedTier === "free"}
               onOpenPremium={paywallEnabled ? openPremium : undefined}
               onOpenPrivacy={authState.status === "signed_in" ? openWhoReads : undefined}
-              onBack={() => navigate(numerologyFromTarot ? "tarot" : numerologyReturn)} />
+              onBack={leaveScreen} />
           </View>
         ) : screen === "bookQuote" ? (
           <BookQuoteScreen key={`${scope.key}:${bookQuoteBook ?? ""}`} language={language} book={bookQuoteBook}
@@ -6054,7 +6105,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             onWriteJournal={writeBookQuoteJournal}
             onOpenShare={openShareSheet}
             onEvent={(name, metadata) => recordEvent(name, { ...metadata, feature: BOOK_QUOTE_FEATURE_ID })}
-            onBack={() => navigate(bookQuoteReturnScreen)}
+            onBack={leaveScreen}
             contentContainerStyle={[styles.screen, { paddingHorizontal: adaptiveLayout.gutter }, showOracleLauncher && styles.screenWithOracleLauncher]} />
         ) : (
           <ScrollView
@@ -6072,11 +6123,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 c={c}
                 numberMap={<NumberMapHomeCard key={scope.key} language={language} now={currentTime} birthDate={birthDate}
                   storage={scope.userId ? storage : undefined} locked={premiumOnSale && displayedTier === "free"}
-                  onOpen={birthDate ? () => openNumerologyReport("home") : () => { setNumerologyReturn("home"); navigate("numerology"); }}
-                  onReadReport={() => openNumerologyReport("home")}
-                  onWrite={(prompt) => { setJournalPrompt(prompt); setJournalEntryToOpen(null); navigate("journal"); }} />}
+                  onOpen={birthDate ? openNumerologyReport : () => openScreen("numerology")}
+                  onReadReport={openNumerologyReport}
+                  onWrite={writeInJournal} />}
                 dailyReminderOn={dailyReminder.enabled}
-                onOpenReminder={() => setScreen("profile")}
+                onOpenReminder={() => openScreen("profile")}
                 dailyInsight={effectiveDailyInsight}
                 journalEntries={journalEntries}
                 language={language}
@@ -6097,9 +6148,9 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 onAsk={openOracleWithQuestion}
                 onAskDeeperToday={() => startTarotCardChat(todayPulse.card, selectedDeck)}
                 onGoalSuggestion={startTarotForTopic}
-                onJournal={() => { setJournalEntryToOpen(null); navigate("journal"); }}
-                onOpenRecent={(id) => navigate("journal", id)}
-                onNotifications={() => navigate("inbox")}
+                onJournal={() => openScreen("journal")}
+                onOpenRecent={(id) => openScreen("journal", id)}
+                onNotifications={() => openScreen("inbox")}
                 onMoodCheck={saveMoodCheck}
                 onRevealTodayCard={revealTodayPulseCard}
                 onRerollDaily={previewDailyReroll}
@@ -6107,7 +6158,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 todayNote={todayNote}
                 onTodayNoteChange={setTodayNote}
                 onShareTodayCard={shareTodayPulseCard}
-                onWritePrompt={(prompt) => { setJournalPrompt(prompt); setJournalEntryToOpen(null); navigate("journal"); }}
+                onWritePrompt={writeInJournal}
                 onAstrology={() => startAstrology("hub")}
                 onSky={() => startAstrology("sky")}
                 onBookQuote={openBookQuote}
@@ -6123,7 +6174,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 onLibrary={() => startTarot("library")}
                 onAstrology={() => startAstrology("hub")}
                 onSky={() => startAstrology("sky")}
-                onNumerology={() => navigate("numerology")}
+                onNumerology={() => openScreen("numerology")}
                 onBookQuote={availableBookQuoteBooks().length > 0 ? () => openBookQuote() : undefined}
                 onAllDecks={() => startTarot("deck")}
                 decks={[
@@ -6167,7 +6218,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
               <InboxScreen
                 language={language}
                 notifications={inAppNotifications}
-                onBack={() => navigate("home")}
+                onBack={leaveScreen}
                 onDismiss={dismissNotification}
                 onRestore={restoreNotification}
                 onMarkAllRead={markAllNotificationsRead}
@@ -6181,6 +6232,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             {screen === "journal" && (
               <JournalScreen
                 backHandlerRef={journalBackRef}
+                openEntryRef={journalEntryOpenRef}
                 c={c}
                 onComposingChange={setJournalComposing}
                 composePrompt={journalPrompt}
@@ -6206,10 +6258,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
 
             {screen === "profile" && !(showAdmin && isAdmin) && (
               <ProfileScreen
-                key={profileEntrySection ?? "profile"}
+                key={profileEntry?.section ?? "profile"}
                 backHandlerRef={profileBackRef}
-                initialSection={profileEntrySection}
-                onBackToChat={profileReturnsToChat ? () => navigate("chat") : undefined}
+                placeRef={profilePlaceRef}
+                entry={profileEntry}
+                onLeave={leaveScreen}
                 premium={premium}
                 premiumUserId={authState.status === "signed_in" ? scope.userId : undefined}
                 onSignIn={isSupabaseAuthConfigured ? () => { setAuthView("sign-in"); signOutLocally(); } : undefined}
@@ -6225,12 +6278,12 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 storage={storage}
                 journalEntries={journalEntries}
                 savedChartsRevision={savedChartsRevision}
-                onOpenSavedChart={(chart) => { startAstrology("hub"); setAstrologyChartToOpen(chart.id); }}
+                onOpenSavedChart={(chart) => startAstrology("hub", chart.id)}
                 onMakeChart={() => startAstrology("hub")}
-                onOpenNumerology={() => navigate("numerology")}
-                onOpenNumerologyReport={() => openNumerologyReport("profile")}
-                onWriteJournal={() => { setJournalEntryToOpen(null); navigate("journal"); }}
-                onWriteJournalPrompt={(prompt) => { setJournalPrompt(prompt); setJournalEntryToOpen(null); navigate("journal"); }}
+                onOpenNumerology={() => openScreen("numerology")}
+                onOpenNumerologyReport={openNumerologyReport}
+                onWriteJournal={() => openScreen("journal")}
+                onWriteJournalPrompt={writeInJournal}
                 twoSystemsPremium={displayedTier === "premium"}
                 // The birth name saved for the Number Map (account storage only); never the display name.
                 loadNumerologyName={scope.userId ? () => loadSavedName(storage) : undefined}
@@ -6343,7 +6396,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                   onConfirm: () => { setConfirmationDialog(null); void exportLocalData(); }
                 })}
                 onDismissNotification={dismissNotification}
-                onOpenInbox={() => navigate("inbox")}
+                onOpenInbox={() => openScreen("inbox")}
                 onOpenNotification={openNotification}
                 onEnablePush={enablePushNotifications}
                 onMarkBirthTimeUnknown={markBirthTimeUnknown}
@@ -6906,6 +6959,8 @@ function ChatScreen({
   selectedPersonaId,
   displayedTier,
   setMode,
+  onBack,
+  onJump,
   setChatInput,
   setSelectedPersonaId,
   showCompactTitle,
@@ -6942,7 +6997,11 @@ function ChatScreen({
   selectedPersona: Persona;
   selectedPersonaId: string;
   displayedTier: AccountTier;
+  /** Opens a view below the current one; its back arrow returns here. */
   setMode: (mode: ChatMode) => void;
+  onBack: () => void;
+  /** Opens a view that belongs elsewhere in Chat: Back still returns here. */
+  onJump: (mode: ChatMode, personaId?: string) => void;
   setChatInput: (text: string) => void;
   setSelectedPersonaId: (id: string) => void;
   showCompactTitle: boolean;
@@ -7079,16 +7138,16 @@ function ChatScreen({
       <AiCouncilRoom
         {...councilRoomProps}
         onOpenWhoReads={onOpenWhoReads}
-        onBack={() => setMode("list")}
-        onChatWithGuide={() => setMode("list")}
+        onBack={onBack}
+        onChatWithGuide={() => onJump("list")}
         onOpenGuideChat={(turn) => {
           if (!turn.persona) return;
           onClearHandoff();
           setSelectedPersonaId(turn.persona.id);
+          onJump("room", turn.persona.id);
           onStartPersonaSession(turn.persona.id);
           // Suggest a short follow-up instead of pasting the guide's own words into the person's box (analysis CH-08).
           setChatInput(language === "vi" ? "Mình muốn đi sâu hơn vào ý bạn vừa nói trong hội đồng." : "I'd like to go deeper into what you said in the council.");
-          setMode("room");
         }}
       />
     );
@@ -7130,8 +7189,8 @@ function ChatScreen({
         locked={detailLocked}
         related={related}
         showCouncil={!!guideDetailProfile.detail?.alsoFits.council}
-        onOpenCouncil={() => setMode("council")}
-        onBack={() => setMode("list")}
+        onOpenCouncil={() => onJump("council")}
+        onBack={onBack}
         onAsk={(prompt) => {
           // The sentence is placed in the box only; nothing is sent until the reader presses Send.
           onClearHandoff();
@@ -7233,7 +7292,7 @@ function ChatScreen({
     return (
       <View style={styles.editorialPersonaScreen}>
         <View style={styles.editorialPersonaTopBar}>
-          <Pressable accessibilityLabel={language === "vi" ? "Quay lại" : "Back"} accessibilityRole="button" style={styles.editorialRoundIcon} onPress={() => setMode("list")}>
+          <Pressable accessibilityLabel={language === "vi" ? "Quay lại" : "Back"} accessibilityRole="button" style={styles.editorialRoundIcon} onPress={onBack}>
             <Ionicons name="arrow-back-outline" size={22} color={colors.gold} />
           </Pressable>
           <View style={[styles.editorialPersonaHeaderTitleWrap, showCompactTitle && styles.editorialPersonaHeaderTitleWrapVisible]}>
@@ -7392,7 +7451,7 @@ function ChatScreen({
       language={language}
       messages={currentMessages}
       activeSessionId={activePersonaSessionId}
-      onBack={() => { setPrefilledFromDetail(false); setMode("detail"); }}
+      onBack={() => { setPrefilledFromDetail(false); onBack(); }}
       onChangeInput={(text) => { setPrefilledFromDetail(false); setChatInput(text); }}
       onNewChat={onNewChat}
       onOpenWhoReads={onOpenWhoReads}
@@ -8822,6 +8881,7 @@ function moodLabel(moodId: string | undefined, language: Language) {
 
 function JournalScreen({
   backHandlerRef,
+  openEntryRef,
   c,
   draftStore,
   entries,
@@ -8840,6 +8900,8 @@ function JournalScreen({
 }: {
   /** Android Back asks the Journal first: composer or entry back to the list. */
   backHandlerRef: MutableRefObject<(() => boolean) | null>;
+  /** The entry on screen, so Back can reopen it after its source or a chat was visited. */
+  openEntryRef: MutableRefObject<string | null>;
   c: Copy;
   draftStore: JournalDraftStore;
   entries: JournalEntry[];
@@ -8870,6 +8932,7 @@ function JournalScreen({
     return () => onComposingChange?.(false);
   }, [composing, onComposingChange]);
   const selectedEntry = entries.find((entry) => entry.id === selectedEntryId) ?? null;
+  openEntryRef.current = selectedEntry?.id ?? null;
   // A changed note is saved when the person leaves the entry by the arrow, Android Back or a tab change.
   const pendingNote = useSaveNoteOnLeave(
     selectedEntry && draftNote.trim() !== journalDraftNoteFor(selectedEntry).trim() ? { id: selectedEntry.id, note: draftNote.trim() } : null,
@@ -9077,8 +9140,9 @@ function ProfileScreen({
   onSignOut,
   guideFit,
   onToggleNotificationPreference,
-  initialSection,
-  onBackToChat,
+  entry,
+  onLeave,
+  placeRef,
   backHandlerRef,
   premium,
   premiumUserId,
@@ -9137,9 +9201,11 @@ function ProfileScreen({
   onDailyReminderChange: (next: DailyReminder) => void;
   onDeleteAccount: () => Promise<string | null>;
   /** Opens a section directly, e.g. Premium from a locked feature. */
-  initialSection?: "premium" | "appearance" | "whoReads";
-  /** Set when the page was opened from a chat room: Back from that page returns there instead of the overview. */
-  onBackToChat?: () => void;
+  entry?: ProfileEntry;
+  /** Back from the section another screen opened: returns to that screen. */
+  onLeave: () => void;
+  /** The section on screen, so Back can reopen it after another screen was visited. */
+  placeRef: MutableRefObject<{ section: ProfileSection; returnSection: ProfileReturnSection }>;
   /** Android Back asks this page first: a subpage goes where its back arrow goes. */
   backHandlerRef: MutableRefObject<(() => boolean) | null>;
   /** Tôi là ai (Lô 4): saved charts are read from this account's device store. */
@@ -9170,20 +9236,21 @@ function ProfileScreen({
   const annualPriceMath = getAnnualPriceHypothesisMath();
   // While the paywall is off, «Gói của bạn» shows the plan frame from the live tier policy (C3).
   const planState = paywallEnabled ? null : resolvePlanScreenState({ policy: accountTierPolicy, signedIn: planSignedIn, accountCreatedAt });
-  const [profileSection, setProfileSection] = useState<ProfileSection>(initialSection ?? "overview");
+  const [profileSection, setProfileSection] = useState<ProfileSection>(entry?.section ?? "overview");
   const theme = useTheme();
   // Only the overview and Appearance have a light version in phase 1; the other sections keep the app dark.
   const savedCharts = useSavedCharts(storage, profileSection === "whoAmI" || profileSection === "twoSystems", savedChartsRevision);
   // Sections opened from Tôi là ai (or from Hai hệ inside it) go back there; Hai hệ goes back to Tôi là ai;
   // everything else goes back to the Tôi overview.
-  const [returnSection, setReturnSection] = useState<"whoAmI" | "twoSystems" | null>(null);
+  const [returnSection, setReturnSection] = useState<ProfileReturnSection>(entry?.returnSection ?? null);
+  placeRef.current = { section: profileSection, returnSection };
   const openFrom = (from: "whoAmI" | "twoSystems", section: "birth" | "identity" | "premium") => { setReturnSection(from); setProfileSection(section); };
   // The back arrow and Android Back share this; false on the overview.
   const goBack = () => {
-    const back = profileBackTarget({ section: profileSection, returnSection, canReturnToChat: Boolean(onBackToChat) });
-    if (!back) return false;
-    if (back === "chat") {
-      onBackToChat?.();
+    if (profileSection === "overview") return false;
+    const back = profileBackTarget({ section: profileSection, returnSection, openedSection: entry?.openedSection });
+    if (!back) {
+      onLeave();
       return true;
     }
     if (profileSection !== "appearance") setReturnSection(null);
@@ -9340,7 +9407,7 @@ function ProfileScreen({
         />
       ) : profileSection === "appearance" ? (
         <AppearanceScreen language={language} value={theme.preference} shownScheme={theme.appScheme}
-          onChange={theme.setPreference} onBack={() => setProfileSection("overview")} />
+          onChange={theme.setPreference} onBack={goBack} />
       ) : (
         <SubflowTopBar title={detailTitles[profileSection]} onLeft={goBack} />
       )}
