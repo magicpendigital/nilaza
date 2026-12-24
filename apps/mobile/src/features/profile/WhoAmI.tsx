@@ -29,6 +29,8 @@ export type WhoAmIProps = {
   onMakeChart: () => void;
   /** Opens the Number Map. It is worked out from the profile birth date (and the saved birth name), so it has no separate copy to delete. */
   onOpenNumerology?: () => void;
+  /** Opens the Number Map page at the saved report; without it "Xem lại" shows the text below the row. */
+  onOpenNumerologyReport?: () => void;
   /** 2026-11-28: account storage holding the saved Number Map report (device only); a guest passes nothing. */
   reportStorage?: ReportStorage;
   onWriteJournal: () => void;
@@ -212,7 +214,8 @@ export function WhoAmI(props: WhoAmIProps) {
           </View>
         ) : null}
         {props.savedCharts.status === "ready" && numerologyReport.report ? (
-          <SavedNumerologyReportRow report={numerologyReport.report} language={language} onDelete={numerologyReport.remove} />
+          <SavedNumerologyReportRow report={numerologyReport.report} language={language} onDelete={numerologyReport.remove}
+            onOpen={props.birthDate ? props.onOpenNumerologyReport : undefined} />
         ) : null}
       </Section>
 

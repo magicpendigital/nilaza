@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "batchId": "numerology-page-2026-12-24",
+  "feature": "Number Map page + Home shortcut strings (vi + en), Lot 1",
+  "dataFiles": [
+    "packages/content/data/numerology-page.json"
+  ],
+  "reviewedAt": "2026-12-24",
+  "editor": "coordinator (Claude Code)",
+  "drafter": "AI (Claude Code)",
+  "method": "One independent AI reviewer (language, safety frame, truthfulness against the code), one round. Not a multi-specialist panel; the applied fixes were not re-reviewed; no human editor yet.",
+  "panel": [
+    {
+      "role": "language-safety-truth",
+      "engine": "claude-subagent"
+    }
+  ],
+  "items": [
+    {
+      "id": "headlines.chartAsk",
+      "verdict": "BLOCK",
+      "note": "Promised a link between birth digits and life path that the paid part never writes.",
+      "outcome": "replaced"
+    },
+    {
+      "id": "home.body,home.bodyPremium,home.daily,page.intro,page.sameNumbers,page.laterParts,page.lockedCta,page.headlineSource,page.fullSource,page.replaceNote,chips.year,chips.pinnacle,chips.relationship,headlines.chart,headlines.pinnacle,writtenFrom.line,writtenFrom.pinnacle",
+      "verdict": "REVISE",
+      "note": "Over-promise, staleness, truth of the AI/non-AI claim, ambiguous or awkward words.",
+      "outcome": "applied"
+    }
+  ],
+  "otherFindings": [
+    "An older saved report was described with today's month: writtenFrom.year no longer prints the month number.",
+    "The delete confirmation now says one report can be created per day."
+  ],
+  "status": "approved by the Owner 24/12/2026 («Duyệt chữ và gộp»); numerology-page.json review.status = approved"
+}

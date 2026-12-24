@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { alpha, radius, typography, type Palette } from "../../theme";
@@ -13,8 +13,10 @@ import { NumerologyCompat, PrivateMessageSoon } from "./NumerologyCompat";
 import { NumerologyTime } from "./NumerologyTime";
 import { buildPrivateMessagePayload, type PrivateMessagePayload, type ReportPayload } from "./aiPayload";
 import type { NumerologyMessageOutcome, NumerologyReportOutcome } from "../../backendClient";
-import { NumerologyReport } from "./NumerologyReport";
-import type { ReportStorage } from "./reportStore";
+import { NumerologyReport, ReportToc, type ReportTocState } from "./NumerologyReport";
+import { pageCopy } from "./reportContent";
+import type { ReportSectionId } from "./aiPayload";
+import { loadSavedReport, type ReportStorage } from "./reportStore";
 
 type Props = {
   language: Language;
@@ -37,6 +39,13 @@ type Props = {
   backHandlerRef?: { current: (() => boolean) | null };
   /** TG2a: opened from the Tarot far-span card: compute from the profile date and open on Nhịp at the year card. */
   openOnTime?: boolean;
+  /** Opened from "Đọc báo cáo" (Home, Tôi là ai): compute from the profile date and scroll to the saved report. */
+  openReport?: boolean;
+  /** Premium is on sale and this account is free: parts 2-7 are shown locked. */
+  premiumLocked?: boolean;
+  onOpenPremium?: () => void;
+  /** "Ai đọc được chuyện bạn kể" from the consent box. */
+  onOpenPrivacy?: () => void;
   onBack: () => void;
 };
 
@@ -47,7 +56,7 @@ type ResultSection = "you" | "chart" | "time" | "compat";
 // Characters that are neither letters nor spaces: digits and symbols are skipped by the calculation, so say so.
 const oddNameChars = /[0-9_@#$%^&*()+=<>/\\|~`!?;:,"[\]{}]/;
 
-export function NumerologyScreen({ language, storage, initialBirthDate, onBirthDateChange, onOpenShare, onEvent, onRequestPrivateMessage, onRequestReport, onWriteJournal, onOpenJournal, backHandlerRef, openOnTime = false, onBack }: Props) {
+export function NumerologyScreen({ language, storage, initialBirthDate, onBirthDateChange, onOpenShare, onEvent, onRequestPrivateMessage, onRequestReport, onWriteJournal, onOpenJournal, backHandlerRef, openOnTime = false, openReport = false, premiumLocked = false, onOpenPremium, onOpenPrivacy, onBack }: Props) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
@@ -63,6 +72,11 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
   const scrollY = useRef(0);
   // TG2a: the scroll to the year card happens once per visit, not each time the Nhịp tab remounts.
   const [yearFocusDone, setYearFocusDone] = useState(false);
+  // The saved report's contents chips are pinned here once the page has scrolled past their place.
+  const [toc, setToc] = useState<ReportTocState | null>(null);
+  const [pinToc, setPinToc] = useState(false);
+  const tocProbeRef = useRef<((done: (windowY: number) => void) => void) | null>(null);
+  const jumpRef = useRef<((id: ReportSectionId) => void) | null>(null);
   const nameTouched = useRef(false);
   const showResult = Boolean(map) && !editing;
 
@@ -87,10 +101,11 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
   useEffect(() => {
     if (!storage) return;
     let live = true;
-    void loadSavedName(storage).then((saved) => {
+    void Promise.all([loadSavedName(storage), loadSavedReport(storage as ReportStorage)]).then(([saved, report]) => {
       // Never overwrite what the person already typed while the saved name was loading.
       if (live && saved && !nameTouched.current) setName(saved);
-      if (live && openOnTime) computeFrom(saved ?? "", false);
+      // A saved report is the content of this page: show the result without asking to compute again.
+      if (live && (openOnTime || openReport || (report && !nameTouched.current))) computeFrom(saved ?? "", false);
     });
     return () => { live = false; };
   }, [storage]);
@@ -114,26 +129,34 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
   const compute = (withName: boolean) => computeFrom(withName ? name : "", withName);
   // TG2a: a guest from Tarot with a profile date goes straight to Nhịp; with storage this waits for the saved name.
   useEffect(() => {
-    if (openOnTime && !storage) computeFrom("", false);
+    if ((openOnTime || openReport) && !storage) computeFrom("", false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  const withScrollTop = (done: (top: number) => void) => {
+    const view = scrollRef.current as unknown as { measureInWindow?: (cb: (x: number, y: number) => void) => void } | null;
+    view?.measureInWindow?.((_x, top) => done(top));
+  };
+  const scrollToWindowY = (windowY: number) => withScrollTop((top) => {
+    scrollRef.current?.scrollTo({ y: Math.max(0, scrollY.current + windowY - top - 12), animated: false });
+  });
   const focusYear = (windowY: number) => {
     setYearFocusDone(true);
-    const view = scrollRef.current as unknown as { measureInWindow?: (cb: (x: number, y: number) => void) => void } | null;
-    view?.measureInWindow?.((_x, top) => {
-      scrollRef.current?.scrollTo({ y: Math.max(0, scrollY.current + windowY - top - 12), animated: false });
-    });
+    scrollToWindowY(windowY);
   };
+  // Measured while scrolling, so blocks that change height above the report cannot leave a stale position behind.
+  const checkPin = () => tocProbeRef.current?.((chipsY) => withScrollTop((top) => setPinToc(chipsY < top - 4)));
 
   const share = map && showResult && onOpenShare ? () => onOpenShare(shareRequest(map, language)) : undefined;
   const changeSection = (next: ResultSection) => {
     setSection(next);
+    setPinToc(false);
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     scrollY.current = event.nativeEvent.contentOffset.y;
     const next = event.nativeEvent.contentOffset.y > 8;
     if (next !== scrolled) setScrolled(next);
+    checkPin();
   };
   const dateText = map ? `${String(map.birth.day).padStart(2, "0")}/${String(map.birth.month).padStart(2, "0")}/${map.birth.year}` : "";
 
@@ -154,6 +177,9 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
           )}
         </View>
         {showResult ? <View style={s.tabsWrap}><SectionBar value={section} onChange={changeSection} language={language} /></View> : null}
+        {showResult && section === "you" && toc && pinToc ? (
+          <View style={s.pinnedToc}><ReportToc idPrefix="pinned-" language={language} selected={toc.selected} onPick={(id) => jumpRef.current?.(id)} /></View>
+        ) : null}
       </View>
       <ScrollView ref={scrollRef} style={s.scroll} contentContainerStyle={s.screen} keyboardShouldPersistTaps="handled"
         onScroll={onScroll} scrollEventThrottle={32}>
@@ -173,8 +199,14 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
           <Result map={map} language={language} section={section} onShare={share} onAddName={() => setEditing(true)}
             // No metadata: the other person's date, name and numbers never reach an event.
             onCompared={() => onEvent?.("numerology_compat_compared")} onRequestPrivateMessage={onRequestPrivateMessage}
-            reportStorage={storage as ReportStorage | undefined} onRequestReport={onRequestReport} onOpenJournal={onOpenJournal}
+            reportStorage={storage as ReportStorage | undefined} onOpenJournal={onOpenJournal}
             arrivedFromTarot={openOnTime} focusYear={openOnTime && !yearFocusDone} onFocusYear={focusYear}
+            hasReport={toc !== null} onCompare={() => changeSection("compat")}
+            report={<NumerologyReport map={map} language={language} storage={storage as ReportStorage | undefined} onRequestReport={onRequestReport}
+              onWriteJournal={onWriteJournal ? (prompt) => { onEvent?.("numerology_journal_opened"); onWriteJournal(prompt); } : undefined}
+              onOpenPrivacy={onOpenPrivacy} locked={premiumLocked} onOpenPremium={onOpenPremium}
+              how={<HowTo title={pageCopy(language).page.calcLink} open={vi ? "Mở ra để xem" : "Open to see"} lines={howLines(map, vi)} />}
+              focus={openReport} onScrollTo={scrollToWindowY} onToc={setToc} tocProbeRef={tocProbeRef} jumpRef={jumpRef} />}
             onWriteJournal={onWriteJournal ? (prompt) => { onEvent?.("numerology_journal_opened"); onWriteJournal(prompt); } : undefined} />
         </>) : (
           <Input
@@ -332,8 +364,8 @@ function SectionBar({ value, onChange, language }: { value: ResultSection; onCha
   );
 }
 
-function Result({ map, language, section, onShare, onAddName, onCompared, onRequestPrivateMessage, reportStorage, onRequestReport, onWriteJournal, onOpenJournal, arrivedFromTarot, focusYear, onFocusYear }: { map: NumerologyMap; language: Language; section: ResultSection; onShare?: () => void; onAddName: () => void; onCompared?: () => void;
-  onRequestPrivateMessage?: Props["onRequestPrivateMessage"]; reportStorage?: ReportStorage; onRequestReport?: Props["onRequestReport"]; onWriteJournal?: (prompt: string) => void; onOpenJournal?: () => void;
+function Result({ map, language, section, onShare, onAddName, onCompared, onRequestPrivateMessage, reportStorage, report, hasReport, onCompare, onWriteJournal, onOpenJournal, arrivedFromTarot, focusYear, onFocusYear }: { map: NumerologyMap; language: Language; section: ResultSection; onShare?: () => void; onAddName: () => void; onCompared?: () => void;
+  onRequestPrivateMessage?: Props["onRequestPrivateMessage"]; reportStorage?: ReportStorage; report: ReactNode; hasReport: boolean; onCompare: () => void; onWriteJournal?: (prompt: string) => void; onOpenJournal?: () => void;
   arrivedFromTarot?: boolean; focusYear?: boolean; onFocusYear?: (windowY: number) => void }) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
@@ -370,12 +402,25 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
             <View style={s.flex}>
               <Text style={s.heroLabel}>{kindTitle("lifePath", language)}</Text>
               <Text style={s.heroTitle}>{lifeBlock.title}</Text>
+              {onShare ? (
+                <Pressable testID="numerology-hero-share" accessibilityRole="button" onPress={onShare} style={s.heroShare}>
+                  <Ionicons name="share-outline" size={16} color={colors.ivory} />
+                  <Text style={s.heroShareText}>{pageCopy(language).page.share}</Text>
+                </Pressable>
+              ) : null}
             </View>
           </View>
-          <Text style={s.heroBody}>{lifeBlock.leans}</Text>
+          {hasReport ? (
+            <Pressable testID="numerology-hero-compare" accessibilityRole="button" onPress={onCompare} style={s.compareRow}>
+              <Text style={[s.heroBody, s.flex]}>{pageCopy(language).page.compare}</Text>
+              <Text style={s.compareText}>{`${pageCopy(language).page.compareOpen} ›`}</Text>
+            </Pressable>
+          ) : <Text style={s.heroBody}>{lifeBlock.leans}</Text>}
           {lifeBlock.masterNote ? <Text style={[s.hint, s.gapTop]}>{lifeBlock.masterNote}</Text> : null}
         </View>
       </View>
+
+      {report}
 
       <HowTo title={vi ? "Cách tính" : "How it is worked out"} open={vi ? "Mở ra để xem từng bước" : "Open to see each step"} lines={howLines(map, vi)} />
 
@@ -415,7 +460,6 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
       </View>
       <PrivateMessageSoon language={language} onRequestMessage={onRequestPrivateMessage
         ? () => onRequestPrivateMessage(buildPrivateMessagePayload(map, localToday(), language)) : undefined} />
-      <NumerologyReport map={map} language={language} storage={reportStorage} onRequestReport={onRequestReport} />
       </>) : null}
 
       {section === "chart" ? (<>
@@ -633,6 +677,11 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   heroTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 22, lineHeight: 26, marginTop: 2 },
   heroBody: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 24 },
   how: { borderRadius: radius.card, backgroundColor: colors.cardDark, paddingHorizontal: 16 },
+  pinnedToc: { paddingHorizontal: 16, paddingBottom: 6 },
+  heroShare: { minHeight: 40, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, marginTop: 8, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline },
+  heroShareText: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
+  compareRow: { minHeight: 44, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: alpha(colors.ivory, 0.16), paddingTop: 8 },
+  compareText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
   howHead: { minHeight: 48, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
   howTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14 },
   howBody: { paddingBottom: 14, gap: 2 },

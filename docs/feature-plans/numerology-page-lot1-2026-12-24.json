@@ -1,0 +1,229 @@
+{
+ "schemaVersion": 1,
+ "taskId": "numerology-page-lot1-2026-12-24",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Mobile (giao diện + chữ tất định). Không đổi Edge Function, prompt, SQL, payload gửi AI hay bí mật.",
+ "goal": "Lô 1 của bản vẽ num-shortcut-2026-12-22 đã duyệt: lối tắt Bản đồ số ở Hôm nay; báo cáo là nội dung chính của trang Bản đồ số (bỏ thẻ đóng mở và nút Quay lại); dòng nổi bật tất định cho từng phần (E); đọc, tạo lại, xóa ngay trên trang.",
+ "successCriteria": [
+  "Thẻ Bản đồ số đứng đầu hàng Dành cho bạn: chưa có báo cáo hiện số chủ đạo (khi có ngày sinh); có báo cáo hiện một câu hỏi của báo cáo, đổi theo ngày, kèm Ghi vào Nhật ký và Đọc báo cáo.",
+  "Mở trang khi đã có báo cáo thấy thẳng kết quả và báo cáo, không phải bấm tính lại; không còn nút Quay lại Bản đồ số.",
+  "Chữ đồng ý trước khi gửi nói đúng: chỉ con số và mã khối được gửi, họ tên và ngày sinh ở lại máy; nói một báo cáo mỗi ngày, không nói 24 giờ.",
+  "Chữ Premium chỉ hiện khi Premium đang bán; payload gửi AI không đổi.",
+  "Typecheck và test mobile qua; validate:data qua."
+ ],
+ "writeScope": [
+  "apps/mobile/App.tsx",
+  "apps/mobile/src/a2ui/FlexRail.tsx",
+  "apps/mobile/src/features/home/HomeExperience.tsx",
+  "apps/mobile/src/features/home/__tests__/HomeExperience.test.tsx",
+  "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+  "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+  "apps/mobile/src/features/numerology/NumberMapHomeCard.tsx",
+  "apps/mobile/src/features/numerology/reportHeadlines.ts",
+  "apps/mobile/src/features/numerology/reportContent.ts",
+  "apps/mobile/src/features/numerology/reportStore.ts",
+  "apps/mobile/src/features/numerology/NumerologyTimePreview.tsx",
+  "apps/mobile/src/features/numerology/__tests__/NumerologyReport.test.tsx",
+  "apps/mobile/src/features/numerology/__tests__/NumerologyScreen.test.tsx",
+  "apps/mobile/src/features/numerology/__tests__/NumberMapHomeCard.test.tsx",
+  "apps/mobile/src/features/numerology/__tests__/reportHeadlines.test.ts",
+  "apps/mobile/src/features/numerology/SavedReportRow.tsx",
+  "apps/mobile/src/features/profile/WhoAmI.tsx",
+  "apps/mobile/src/features/profile/__tests__/WhoAmI.test.tsx",
+  "packages/content/data/numerology-page.json",
+  "docs/content-reviews/numerology-page-2026-12-24.json",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "PLAN.md",
+  "apps/admin/workflow-catalog.js",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "apps/mobile/src/features/home/FlexCardPreview.tsx"
+ ],
+ "untouchedSurfaces": [
+  "supabase/** (không đổi hàm, prompt, SQL).",
+  "aiPayload.ts và hợp đồng payload.",
+  "Paywall, mua hàng, giá.",
+  "numerology-blocks.json và numerology-report.json (đã duyệt, giữ nguyên)."
+ ],
+ "impact": {
+  "entryPoint": "Hôm nay › thẻ Bản đồ số; Khám phá; Tôi › Tôi là ai › Xem báo cáo; trang Bản đồ số.",
+  "dataWrite": "Chỉ lưu/xóa báo cáo đã có trên máy (reportStore); thẻ Hôm nay đọc báo cáo và họ tên đã lưu.",
+  "backendContract": "Không đổi API, Edge Function hay payload; thêm khả năng người dùng chủ động Tạo lại, máy chủ vẫn giới hạn một báo cáo mỗi ngày.",
+  "adminVisibility": "Không đổi màn hình hay số liệu Admin trong lô này.",
+  "privacySafety": "Họ tên, ngày sinh không rời máy; thẻ Home chỉ hiện câu hỏi, không hiện tên hay ngày sinh; thẻ chia sẻ không đổi.",
+  "observability": "Không thêm sự kiện mới ngoài sự kiện mở Bản đồ số đã có.",
+  "rollback": "Revert PR; dữ liệu lưu trên máy không đổi định dạng.",
+  "surfacesUntouched": "Tab Biểu đồ, Nhịp, Hợp số; chat; Tarot; chiêm tinh."
+ },
+ "canonicalContracts": [
+  "docs/design/ARTIFACT_REGISTRY.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+   "reason": "Thẻ báo cáo hiện tại, luồng đồng ý và lưu.",
+   "sha256": "d46befec678ba5f56ee377d8c74e450e04d0ad27c160a1c9fca939dffeb4822c"
+  },
+  {
+   "path": "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+   "reason": "Trang Bản đồ số, thứ tự khối, Back.",
+   "sha256": "d7cdc802913eb4285ebeab105f9aabe75143402cf98ada6e84f32a4f534b0cd7"
+  },
+  {
+   "path": "apps/mobile/src/features/numerology/reportStore.ts",
+   "reason": "Lưu, xóa, băm con số.",
+   "sha256": "684c3233998aebbddea84b5bf3853d9cf988504c876d85d1c270054b048e8022"
+  },
+  {
+   "path": "apps/mobile/src/features/numerology/aiPayload.ts",
+   "reason": "Xác nhận payload không có họ tên, ngày sinh.",
+   "sha256": "fdb8d938b3132da27f9f10bbc14d94df0fcaebf2d1eaa99189b1920ab6f3008b"
+  },
+  {
+   "path": "apps/mobile/src/features/home/HomeExperience.tsx",
+   "reason": "Hàng Dành cho bạn.",
+   "sha256": "e69d3ff5eca0f76d850c05370a372e73591c74c2b2b0b64ccdc6847055c4d088"
+  },
+  {
+   "path": "apps/mobile/src/a2ui/FlexRail.tsx",
+   "reason": "Rail chỉ nhận FlexCard.",
+   "sha256": "aabcbc2cdd3b48fdfdd51aada7425de6dc7f3bd9d5e9c6ac19e3174608ee105e"
+  },
+  {
+   "path": "packages/content/data/numerology-report.json",
+   "reason": "Chữ đã duyệt dùng lại.",
+   "sha256": "9fc06c745f69a8904f40f017b42c2aacab00ca05c7685e572cc3c225d610dd7e"
+  },
+  {
+   "path": "docs/customer-reviews/numerology-shortcut-report-page-2026-12-22.md",
+   "reason": "Phản biện năm chân dung.",
+   "sha256": "dd3d5c8435b434c9e65f0525bf0b994746a515b93d7ee9107771dbd10d763c66"
+  },
+  {
+   "path": "AGENTS.md",
+   "reason": "Ngữ cảnh chung và biên giới phê duyệt.",
+   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "reason": "Luồng mobile UI và lệnh kiểm.",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "reason": "Cổng thiết kế và preflight.",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Hồ sơ lập và preflight chạy trước khi sửa mã."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Bản vẽ num-shortcut-2026-12-22 được Owner duyệt 24/12/2026, ghi trong registry."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Năm chân dung giả định phản biện bản vẽ; hồ sơ docs/customer-reviews/."
+  },
+  {
+   "name": "nilaza-content-review",
+   "decision": "verified-current",
+   "evidence": "Chữ mới nằm ở numerology-page.json trạng thái draft cho tới khi rà soát và Owner duyệt."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "Chỉ mã và nội dung trong repo; không thêm gói."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Không chạm cơ sở dữ liệu hay quyền.",
+  "sensitiveData": "Ngày sinh và họ tên chỉ dùng trên máy; không ghi log.",
+  "secretsLogging": "Không đọc hay ghi bí mật; không đọc .env.",
+  "externalInput": "Văn bản AI đã qua validator máy chủ, hiển thị như chữ thuần.",
+  "dependencies": "Không thêm gói.",
+  "migrationRelease": "Không migration hay deploy; đẩy lên main dựng lại Admin staging.",
+  "stopCondition": "Dừng nếu cần đổi Edge Function, payload hoặc hứa điều chưa kiểm chứng.",
+  "unresolvedHighRisks": []
+ },
+ "designReview": {
+  "status": "owner-approved",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-num-shortcut-2026-12-22",
+  "screens": [
+   "Main A/B",
+   "NumBefore A/B",
+   "NumAfter",
+   "Sheets (xóa)"
+  ],
+  "ownerApprovalReference": "docs/design/ARTIFACT_REGISTRY.json num-shortcut-2026-12-22: Owner 24/12/2026 «Duyệt bản vẽ» cho Lô 1. Sửa so với bản vẽ, báo Owner: chữ đồng ý gửi dữ liệu và câu 24 giờ trong bản vẽ sai so với mã, dùng chữ đúng.",
+  "contractScreens": [
+   "nummap2-Main",
+   "nummap2-NumBefore",
+   "nummap2-NumAfter",
+   "nummap2-Sheets"
+  ]
+ },
+ "customerReview": {
+  "personas": [
+   "gen_z_discovery_customer_qa_agent",
+   "emotional_reflection_customer_qa_agent",
+   "wisdom_mentor_customer_qa_agent",
+   "social_sharer_customer_qa_agent",
+   "premium_buyer_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/numerology-shortcut-report-page-2026-12-22.md",
+  "purchasePsychology": "Giá trị hiện trước lời mời; không đếm ngược hay giảm giá giả; lời Premium chỉ khi đang bán.",
+  "shareMotivation": "Dùng thẻ chia sẻ số chủ đạo đã có, không họ tên và ngày sinh."
+ },
+ "validationCommands": [
+  "node scripts/feature-preflight.mjs --record docs/feature-plans/numerology-page-lot1-2026-12-24.json",
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "npm run validate:data",
+  "npm run validate:governance",
+  "npm run design:contract-check",
+  "npm run admin:check",
+  "node scripts/check-plan-size.mjs"
+ ],
+ "managerTestPath": "Đăng nhập › Hôm nay › thẻ Bản đồ số › Tạo báo cáo › đọc, chạm chip mục lục, Xóa báo cáo, quay lại Hôm nay.",
+ "residualRisk": "Chưa thử trên máy thật (Back Android, chữ 150%, máy 360 dp, TalkBack). Phần dài vẫn là chữ AI hiện tại, chưa sâu hơn (Lô 2). Hoãn: đoạn ví dụ, biệt danh trên thẻ, thẻ Hợp số, chia sẻ ba số.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false,
+  "databaseRead": "None."
+ },
+ "workingTreeReview": {
+  "paths": [
+   "PLAN.md",
+   "docs/design/ARTIFACT_REGISTRY.json",
+   "docs/design/SCREEN_CONTRACTS.json",
+   "apps/mobile/App.tsx",
+   "apps/mobile/src/a2ui/FlexRail.tsx",
+   "apps/mobile/src/features/home/FlexCardPreview.tsx",
+   "apps/mobile/src/features/home/HomeExperience.tsx",
+   "apps/mobile/src/features/numerology/NumberMapHomeCard.tsx",
+   "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+   "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+   "apps/mobile/src/features/numerology/NumerologyTimePreview.tsx",
+   "apps/mobile/src/features/numerology/SavedReportRow.tsx",
+   "apps/mobile/src/features/numerology/__tests__/NumberMapHomeCard.test.tsx",
+   "apps/mobile/src/features/numerology/__tests__/NumerologyReport.test.tsx",
+   "apps/mobile/src/features/numerology/reportContent.ts",
+   "apps/mobile/src/features/numerology/reportHeadlines.ts",
+   "apps/mobile/src/features/profile/WhoAmI.tsx",
+   "packages/content/data/numerology-page.json",
+   "apps/admin/workflow-catalog.js",
+   "docs/content-reviews/numerology-page-2026-12-24.json"
+  ],
+  "note": "Rerun 24/12 after implementation: the listed files were edited by this session after the first preflight of this record passed; hashes and paths refreshed to the reviewed working tree. Tài liệu của lô thiết kế 22/12 đang chờ commit cùng lô này; chưa có mã nào sửa trước hồ sơ."
+ },
+ "note": "Lô mã 1 sau «Duyệt bản vẽ» 24/12/2026. Chưa commit, merge khi Owner chưa duyệt riêng."
+}
