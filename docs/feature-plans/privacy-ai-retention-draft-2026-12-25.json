@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "taskId": "privacy-ai-retention-draft-2026-12-25",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane legal/privacy drafts: draft wording only (no publication) for how long AI providers keep Oracle content.",
+  "goal": "Owner asked on 25/12/2026 to look up the AI providers' content retention periods and fill the placeholder in section 9 of the privacy draft. Nothing is published.",
+  "successCriteria": [
+    "Section 9 (vi, en) states retention per provider from official pages read on 25/12/2026, with conditions and gaps marked.",
+    "Internal notes list the sources and what still depends on the live Admin configuration.",
+    "PLAN.md records it."
+  ],
+  "writeScope": [
+    "docs/legal/",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/web public privacy and account deletion pages.",
+    "App, Admin, Edge Functions, SQL, secrets, settings.",
+    "Google Play Console (Owner task)."
+  ],
+  "impact": {
+    "entryPoint": "Owner and lawyer read the draft; no user-facing change.",
+    "dataWrite": "None: documentation only.",
+    "backendContract": "None changed.",
+    "canonicalContract": "packages/agent-config/model-routing.json; docs/legal/PRIVACY_DRAFT_2026-12.vi.md.",
+    "adminVisibility": "None: no Admin screen or setting is touched.",
+    "privacySafety": "The draft states each provider's retention from its own pages and marks what depends on the live configuration.",
+    "observability": "None: no logs, traces or metrics change.",
+    "rollback": "Revert the PR.",
+    "surfacesIntentionallyUntouched": "Public privacy page, app, Edge Functions, Play Console.",
+    "agentHandoff": "Agent edits drafts only; publishing and Data safety filing stay Owner actions after the lawyer."
+  },
+  "canonicalContracts": [
+    "packages/agent-config/model-routing.json (Oracle providers, read only)",
+    "supabase/functions/_shared/providers/openrouter.ts (privacy flags, read only)"
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Documentation draft only. No screen, flow or app copy is added or changed."
+  },
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Guardrails and approval boundaries.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Legal draft route.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Impact brief and validation matrix.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "packages/agent-config/model-routing.json",
+      "reason": "Oracle primary and fallback providers.",
+      "sha256": "e657c0e80efd5c0d9ffb09007021c3482a9092029a2e56d4dba50a3ff69d2ed2"
+    },
+    {
+      "path": "packages/agent-config/ai-provider-disclosure.json",
+      "reason": "Provider names shown to users.",
+      "sha256": "d6be40ed57fd036db94a2a0adff5eb4ba8586ec4a27d57643fd8676deda13fb7"
+    },
+    {
+      "path": "supabase/functions/_shared/providers/openrouter.ts",
+      "reason": "zdr and data_collection flags.",
+      "sha256": "fb4d2fc5887eb0f22fd0e3339774513be5f7417026956e6cead4e3cce0a5eb74"
+    },
+    {
+      "path": "docs/OWNER_QUEUE.md",
+      "reason": "Notes on the Admin provider state (M1-M4).",
+      "sha256": "a5cc503569c73dd33bb8ba4e8cae50d2a80c906c92722fbd17d4ba2e7f51865c"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief and approval boundary applied."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Provider routing and privacy flags read only; no route, key or setting is touched."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Provider retention terms read on official pages on 25/12/2026 through a web reading tool; quotes need checking verbatim before publication."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+      "reason": "Anthropic API retention.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training",
+      "reason": "Anthropic training default.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+      "reason": "Covered Models list.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "url": "https://openrouter.ai/privacy",
+      "reason": "OpenRouter retention and training.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "url": "https://openrouter.ai/docs/guides/features/zdr",
+      "reason": "zdr meaning and exceptions.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/your-data",
+      "reason": "OpenAI API retention.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "url": "https://ai.google.dev/gemini-api/terms",
+      "reason": "Gemini paid and unpaid data use.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/usage-policies",
+      "reason": "Gemini abuse monitoring period.",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "reason": "DeepSeek direct retention.",
+      "checkedAt": "2026-12-25"
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No authorization or RLS change.",
+    "sensitiveData": "No user data read or written.",
+    "secretsLogging": "No secret or environment value read.",
+    "externalInput": "No new input is accepted by any code.",
+    "dependencies": "No dependency change.",
+    "migrationRelease": "No migration, deploy or release.",
+    "stopCondition": "Stop if it would need publishing, SQL, a deploy, a setting or a secret.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/feature-plans/privacy-ai-retention-draft-2026-12-25.json",
+      "docs/legal/PRIVACY_DRAFT_2026-12.en.md",
+      "docs/legal/PRIVACY_DRAFT_2026-12.vi.md"
+    ],
+    "note": "Branch from origin/main 67218dbc. Record written before the edits."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --record docs/feature-plans/privacy-ai-retention-draft-2026-12-25.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Read section 9 of docs/legal/PRIVACY_DRAFT_2026-12.vi.md.",
+  "residualRisk": "Not reviewed by a lawyer. The live Admin AI configuration for Oracle was not read, so the providers in use may differ from the code default. OpenRouter states no fixed period for its own logs.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}
