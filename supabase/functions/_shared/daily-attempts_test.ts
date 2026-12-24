@@ -1,5 +1,5 @@
 import { assert, assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
-import { claimDailyAttempt, claimDeliveredAttempt, type DailyAttemptClaimArgs } from "./daily-attempts.ts";
+import { claimDailyAttempt, claimDailyAttemptDetailed, claimDeliveredAttempt, type DailyAttemptClaimArgs } from "./daily-attempts.ts";
 
 // In-memory stand-in for public.nilaza_claim_daily_attempt. With `lock` (the default) claims for the same
 // (user, event) run one after another, like pg_advisory_xact_lock; without it they interleave. Every claim yields a
@@ -201,4 +201,14 @@ Deno.test("claimDeliveredAttempt: a delivered message today refuses first; yeste
   assertEquals(results.filter((r) => r.result === "allowed").length, 3);
   assertEquals(burst.rows.length, 3);
   assertEquals(await claimDeliveredAttempt(null, deliveredInput, { rpc: () => Promise.resolve({ status: "nope" }) }), { result: "unavailable" });
+});
+
+Deno.test("claimDailyAttemptDetailed passes on the remaining count the RPC reports", async () => {
+  const db = fakeClaimDb(NOW);
+  const first = await claimDailyAttemptDetailed(null, { ...input, limit: 3 }, { rpc: db.rpc });
+  assertEquals(first, { result: "allowed", remaining: 2, limit: 3 });
+  await claimDailyAttemptDetailed(null, { ...input, limit: 3 }, { rpc: db.rpc });
+  const third = await claimDailyAttemptDetailed(null, { ...input, limit: 3 }, { rpc: db.rpc });
+  assertEquals(third, { result: "allowed", remaining: 0, limit: 3 });
+  assertEquals(await claimDailyAttemptDetailed(null, { ...input, limit: 3 }, { rpc: db.rpc }), { result: "limit_reached" });
 });
