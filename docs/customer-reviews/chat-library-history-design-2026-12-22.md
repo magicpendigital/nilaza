@@ -1,6 +1,6 @@
 # Customer review: chat-library-history-design-2026-12-22 - Thư viện Hội đồng và Lịch sử trò chuyện Oracle
 
-- Phase: pre-design (bản nháp 3 sau 11 quyết định của Owner; bản vẽ chờ Owner duyệt)
+- Phase: pre-design (Owner duyệt bản vẽ 24/12/2026)
 - Date: 2026-12-22
 - Orchestrator: phiên con (Claude Sonnet 5.5) của phiên «sửa UI chat/Hội đồng theo Bản 4»
 - Feature plan: **chưa tạo**. `npm run feature:preflight` đòi `designReview.status = owner-approved`; Owner chưa duyệt nên tệp `docs/feature-plans/chat-library-history-design-2026-12-22.json` sẽ do người làm mã tạo sau khi Owner duyệt (trường cần điền ở mục cuối).
@@ -134,6 +134,10 @@ Vòng 1 (nhà thiết kế ảo) và vòng 2 (mỗi nhân vật trả lời mộ
 Các phản biện vòng 2 về Premium và về câu «chỉ nằm trên máy bạn» được giải quyết bằng cách **bỏ hẳn** khỏi hai màn (quyết định 9 và 11), không phải bằng chữ mềm hơn.
 
 **Chưa kiểm chứng sau vòng 3:** hành vi ở trạng thái đủ 20 cuộc; Hồ sơ «Xóa chat» có xóa được tin đã đồng bộ từ trong app không; các kiểm tra phía máy chủ (tracing, sự kiện an toàn, thời gian nhà cung cấp AI giữ dữ liệu, sao lưu Android, khách/đăng xuất); văn bản hai ví dụ chờ Owner duyệt (không duyệt thì khối ẩn và màn tên «Cách Hội đồng làm việc»); chữ 150% của hệ điều hành, TalkBack, máy thật.
+
+## Sau vòng 3: Owner duyệt (24/12/2026)
+
+Owner duyệt bản vẽ và hai ví dụ kết quả; «Premium cho gì» và thẻ chia sẻ vẫn hoãn. Khi quá 20 cuộc: cuộc cũ nhất vào «Đã lưu trữ», đến hạn thì xóa (chi tiết ở mục 0c của phân tích UX). Phần này chưa qua hội đồng khách hàng ảo.
 
 ## Feature plan fields
 Điền khi Owner duyệt (không tự đánh dấu «owner-approved» trong registry):

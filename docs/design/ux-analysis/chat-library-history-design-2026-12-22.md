@@ -1,6 +1,6 @@
 # Phân tích UX: Thư viện Hội đồng và Lịch sử trò chuyện Oracle (bản nháp 3, đã áp 11 quyết định của Owner)
 
-Trạng thái: **bản nháp 3. Owner đã duyệt 11 QUYẾT ĐỊNH (24/12/2026) nhưng CHƯA duyệt bản vẽ**; bản vẽ và hai văn bản ví dụ kết quả đang chờ Owner. Hội đồng khách hàng ảo chạy 2 vòng ở bản nháp 2 (xem `docs/customer-reviews/chat-library-history-design-2026-12-22.md`), **chưa chạy lại** trên bản nháp 3. Không có mã app nào được viết. Prototype: https://claude.ai/artifact/8pUpKbPNqUEGcv4DSb6Fzh (Artifact riêng tư, slug `3f5111e8-3e5f-4155-8290-8786c7234212`). Phong cách bám bản 4 đã duyệt (Artifact `4092d519-59a6-458e-a281-95e178b79b83`).
+Trạng thái: **Owner đã duyệt bản vẽ và hai văn bản ví dụ kết quả (24/12/2026, xem mục 0c)**; chưa có mã. Hội đồng khách hàng ảo chạy 2 vòng ở bản nháp 2 (xem `docs/customer-reviews/chat-library-history-design-2026-12-22.md`), **chưa chạy lại** trên bản nháp 3. Không có mã app nào được viết. Prototype: https://claude.ai/artifact/8pUpKbPNqUEGcv4DSb6Fzh (Artifact riêng tư, slug `3f5111e8-3e5f-4155-8290-8786c7234212`). Phong cách bám bản 4 đã duyệt (Artifact `4092d519-59a6-458e-a281-95e178b79b83`).
 
 ## 0b. Bản nháp 3: 11 quyết định đã áp (24/12/2026)
 
@@ -26,6 +26,21 @@ Các mục 5, 6, 8, 9 và 10 bên dưới là chữ của bản nháp 2; **chỗ
 - Khi đủ 20 cuộc, Owner chưa nói chặn hay xóa cuộc cũ nhất; bản vẽ giả định xóa cuộc cũ nhất và nói rõ trong hộp. **Cần Owner xác nhận.**
 - Người rà an toàn chỉ ra hộp Hồ sơ không có lối xóa tin đã đồng bộ; chưa kiểm chứng trong mã có xóa được từ trong app không.
 - Câu «Hội đồng không tự đọc Lịch sử Oracle» dựa trên thông tin do phiên cha cung cấp; chưa tự kiểm lại câu tóm tắt điền sẵn do ai tạo.
+
+## 0c. Owner duyệt bản vẽ (24/12/2026)
+
+Lời Owner: «Duyệt bản vẽ, hai văn bản ví dụ kết quả, màn premium cho gì và thẻ chia sẻ vẫn hoãn. Khi đủ 20 cuộc: Đưa các cuộc trò chuyện cũ nhất vào archived, sau đó các cuộc hội thoại trong archived sẽ lên lịch xóa theo quy tắc đã có.» Đã ghi registry: `chat-library-history-2026-12-24` = `owner-approved`. Chỗ nào ở các mục khác nói «xóa cuộc cũ nhất» hay «chờ duyệt» thì mục này đúng.
+
+**Quy tắc khi quá 20 cuộc (đã vẽ thêm sau khi duyệt, Owner chưa xem phần vẽ này):**
+
+- Cuộc có tin cuối cũ nhất chuyển vào «Đã lưu trữ»; không xóa ngay.
+- Đến hạn xóa = tin cuối + 90 ngày, hoặc 90 ngày sau khi bấm «Giữ thêm 90 ngày» (theo quy tắc 30/90 ngày và bản vẽ C1 đã duyệt 14/12, `customer-privacy-plan-2026-12-14`). Mốc 30 ngày tự chuyển lưu trữ KHÔNG áp cho Lịch sử Oracle: quyết định 2 giữ 20 cuộc không tự hết hạn; chỉ cuộc bị đẩy vào lưu trữ mới có hạn.
+- Nhắc trong Lịch sử trước hạn (ngày 60 và 85 của quy tắc cũ); chưa có thông báo đẩy vì dữ liệu chỉ ở trên máy.
+- Nhắn tiếp thì cuộc trở lại Lịch sử và tính lại từ đầu; chỉ đọc không kéo dài.
+- **Đề xuất của nhà thiết kế:** cuộc nào vào lưu trữ cũng còn ít nhất 14 ngày trước khi bị xóa (mức 14 ngày theo ân hạn đã vẽ ở C1); sau khi xóa hiện một thông báo (có số cuộc nếu hơn một).
+- Nút ghi «Giữ 90 ngày từ hôm nay» thay «Giữ thêm 90 ngày» của bản vẽ C1, vì người rà chỉ ra nhãn cũ dễ hiểu là cộng thêm 90 ngày. Bản C1 nên đổi theo khi làm mã.
+- Không có «Tải về» (chưa có chức năng xuất cho Oracle trên máy).
+- **Kỹ sư cần xác nhận:** việc xóa đến hạn chỉ chạy khi mở app; kho lưu trên máy không giới hạn số cuộc lưu trữ ngoài hạn 90 ngày.
 
 ## 0. Header
 

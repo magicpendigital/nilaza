@@ -527,6 +527,20 @@
       "approvedOn": "2026-12-21",
       "approvalNote": "Owner 21/12/2026: «Đồng ý duyệt thiết kế S30 bản 2 với phạm vi Oracle, Hội đồng và người dẫn (có thêm dòng liên kết)», kèm chỉnh chữ của Owner: đoạn 1 bỏ «thường qua OpenRouter (một dịch vụ trung gian)»; đoạn 2 ban đầu bốn tên rồi chốt lại như dưới đây (bỏ Xiaomi và câu «Nilaza chưa xác nhận…»). Chỉ duyệt thiết kế, KHÔNG duyệt mã, SQL hay deploy; merge vẫn cần Owner duyệt riêng. Chữ đoạn 2 chốt sau khi Owner trả lời tiếp 21/12: «Nilaza dùng nhiều nhà cung cấp, hiện có Anthropic, Google (Gemini), OpenAI và một số bên khác; danh sách có thể thay đổi.» (thay cho bản bốn tên), Owner tự bỏ Xiaomi khỏi cấu hình Admin. Điều kiện trước khi phát hành: Admin thực sự bật Anthropic, Google, OpenAI; sửa packages/agent-config/ai-provider-disclosure.json cùng đợt; dòng liên kết trang riêng tư phải có ở mọi phòng hiện hai đoạn này. Phân tích UX: docs/design/ux-analysis/s30-info-sheet-2026-12-21.md. Bảng khách hàng giả định: docs/customer-reviews/s30-info-sheet-2026-12-21.md (năm chân dung đã xin câu «chưa xác nhận…», Owner bỏ). Rà chữ: docs/content-reviews/s30-info-sheet-2026-12-21.json. Chưa thử trên máy thật (chữ 150% và 200%, TalkBack).",
       "featurePlans": ["docs/feature-plans/s30-info-sheet-2026-12-21.json"]
+    },
+    {
+      "id": "chat-library-history-2026-12-24",
+      "title": "Phòng chat: Thư viện Hội đồng và Lịch sử trò chuyện Oracle",
+      "url": "https://claude.ai/artifact/8pUpKbPNqUEGcv4DSb6Fzh",
+      "screens": [
+        "Thư viện Hội đồng: hai điểm vào (thẻ cửa Oracle; menu ⋮ phòng Hội đồng), danh sách hai mẫu, xem trước có ví dụ kết quả, hết lượt, đang tải, lỗi, rỗng, ⓘ",
+        "Lịch sử trò chuyện Oracle: menu ⋮ Oracle, nhắc ẩn tiêu đề lần đầu, danh sách tối đa 20, xóa (một, cuộc đang mở, các cuộc cũ), mở lại, «Oracle mới», Hồ sơ «Xóa chat», rỗng, đang tải, lỗi, ngoại tuyến, hết lượt, bảng riêng tư",
+        "Đã lưu trữ (vẽ thêm sau khi duyệt): danh sách, mở cuộc đã lưu trữ, thẻ nhắc sắp đến hạn xóa"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-24",
+      "approvalNote": "Owner 24/12/2026 trong chat: «Duyệt bản vẽ, hai văn bản ví dụ kết quả, màn premium cho gì và thẻ chia sẻ vẫn hoãn. Khi đủ 20 cuộc: Đưa các cuộc trò chuyện cũ nhất vào archived, sau đó các cuộc hội thoại trong archived sẽ lên lịch xóa theo quy tắc đã có.» Duyệt bản vẽ nháp 3 (version 1798048422-7e5c). Phần «Đã lưu trữ» vẽ SAU lời duyệt theo câu thứ hai, Owner chưa xem bản vẽ của riêng phần này; đề xuất của nhà thiết kế: cuộc vào lưu trữ luôn còn ít nhất 14 ngày trước khi xóa; nút ghi «Giữ 90 ngày từ hôm nay». Chỉ duyệt thiết kế và chữ, KHÔNG duyệt mã, merge, SQL hay deploy. Chưa thử trên máy thật; hội đồng khách hàng ảo không chạy lại trên nháp 3. Phân tích UX: docs/design/ux-analysis/chat-library-history-design-2026-12-22.md. Bảng khách hàng: docs/customer-reviews/chat-library-history-design-2026-12-22.md.",
+      "featurePlans": []
     }
   ]
 }

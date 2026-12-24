@@ -192,13 +192,33 @@
       ],
       "ownerSpotCheck": true,
       "note": "PASS ở mức chữ nháp. KHÔNG được phát hành nếu các kiểm tra kỹ thuật ở mục notVerified chưa xong; nếu một kiểm tra sai thì phải làm mềm đúng câu liên quan."
+    },
+    {
+      "id": "ui.history_archive",
+      "contentSha256": "7736161a0758502e7f340f90c58b55489bcdeba67d14784b5c7c6ab777fbf181",
+      "verdict": "PASS",
+      "round": 3,
+      "findings": [
+        {
+          "role": "language-translation",
+          "result": "PASS",
+          "note": "Vòng 1 REVISE (nhãn «Giữ thêm 90 ngày» dễ hiểu là cộng thêm; thiếu trường hợp bấm giữ lại); vòng 2 REVISE ba câu nhỏ; vòng 3 PASS trên đúng bản chữ có trong items.json."
+        },
+        {
+          "role": "safety-ethics",
+          "result": "PASS",
+          "note": "Vòng 1 REVISE (thiếu cảnh báo mất hẳn, có thể bị bất ngờ khi xóa, ân hạn không đều); vòng 2 REVISE ba câu; vòng 3 PASS."
+        }
+      ],
+      "ownerSpotCheck": true,
+      "note": "Chữ thêm SAU lời duyệt của Owner; Owner chưa xem."
     }
   ],
   "summary": {
-    "PASS": 4,
+    "PASS": 5,
     "REVISE": 0,
     "BLOCK": 0,
-    "rounds": "Vòng 1: 4 REVISE. Vòng 2: 3 REVISE. Vòng 3: 3 REVISE (ngôn ngữ). Vòng 4: PASS cả bốn (ngôn ngữ + bám nhân vật). Vòng 5: PASS (an toàn, Đông, Tây) sau chỉnh chữ."
+    "rounds": "Vòng 1: 4 REVISE. Vòng 2: 3 REVISE. Vòng 3: 3 REVISE (ngôn ngữ). Vòng 4: PASS cả bốn (ngôn ngữ + bám nhân vật). Vòng 5: PASS (an toàn, Đông, Tây) sau chỉnh chữ. Chữ «Đã lưu trữ» (ui.history_archive): 2 vòng REVISE, vòng 3 PASS (ngôn ngữ + an toàn)."
   },
   "notVerified": [
     "Không có chuyên gia người thật nào đọc; tất cả người rà là AI (sub-agent Sonnet 5.5, effort high).",
@@ -207,12 +227,13 @@
     "Câu tóm tắt điền sẵn cho Hội đồng do ai tạo (AI từ lịch sử hay app lắp), và Hội đồng không nhận ngữ cảnh nào khác (hồ sơ, bộ nhớ).",
     "Tin nhắn với người dẫn đã đồng bộ: có xóa được từ trong app không (hộp Hồ sơ chỉ nói «có thể được tải lại»).",
     "Nhật ký lưu từ cuộc đã xóa giữ độc lập với cuộc trò chuyện (hộp xóa nói Nhật ký vẫn giữ).",
-    "Khi đủ 20 cuộc thì xóa cuộc cũ nhất: là GIẢ ĐỊNH của nhà thiết kế, Owner chưa chốt (đã ghi trong bản vẽ).",
     "Quy ước dấu ngoặc («» hay “”) và cách viết «Lão Tử» ở bản tiếng Anh chưa đối chiếu với kho chữ hiện có.",
-    "Chưa đo trên máy thật: chữ 150%, TalkBack, độ dài chữ trên thẻ nhãn người dẫn."
+    "Chưa đo trên máy thật: chữ 150%, TalkBack, độ dài chữ trên thẻ nhãn người dẫn.",
+    "Phần chữ «Đã lưu trữ» (thêm sau lời duyệt) được rà riêng ở mục ui.history_archive."
   ],
   "ownerDecision": {
-    "status": "pending",
-    "note": "Owner chưa duyệt. Hai ví dụ kết quả: nếu không duyệt thì khối ví dụ bị ẩn và màn tên «Cách Hội đồng làm việc» (quyết định 10). Chữ riêng tư/xóa duyệt ở mức NHÁP; phát hành chờ kỹ sư kiểm các mục notVerified."
+    "status": "approved",
+    "date": "2026-12-24",
+    "note": "Owner trong chat: «Duyệt bản vẽ, hai văn bản ví dụ kết quả…». Duyệt hai ví dụ kết quả (love_confusion, career_fog) và bản vẽ chứa nhãn vai, chữ riêng tư/xóa. Chữ riêng tư/xóa vẫn chờ kỹ sư kiểm các mục notVerified trước khi phát hành. Mục ui.history_archive được thêm sau quyết định này và KHÔNG nằm trong lời duyệt."
   }
 }

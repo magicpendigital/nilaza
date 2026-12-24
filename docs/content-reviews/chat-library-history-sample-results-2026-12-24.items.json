@@ -174,5 +174,60 @@
    }
   },
   "contentSha256": "abdc4ce194b397c4ef624a0b83b8a24fbd03efe5dc0b18f14f1be25563d7228e"
+ },
+ {
+  "id": "ui.history_archive",
+  "context": "Oracle chat history is stored only on the device. Max 20 chats in History. Over 20, the oldest moves to Archived. An archived chat is due for deletion 90 days after its last message (or 90 days after tapping Keep), and never sooner than 14 days after it is archived; it is deleted by the app when next opened, with a one-time notice afterwards. Writing in an archived chat returns it to History and restarts the period; reading does not. If History already has 20, the oldest there moves to Archived.",
+  "texts": {
+   "warn": {
+    "vi": "Còn 2 chỗ trống. Khi đủ 20 cuộc, bắt đầu cuộc mới sẽ chuyển cuộc cũ nhất vào «Đã lưu trữ». Ở đó, cuộc đó có ngày đến hạn xóa; đã xóa thì không thể khôi phục. Bạn có thể lưu điều quan trọng vào Nhật ký.",
+    "en": "2 slots left. Once History has 20 chats, starting a new one moves the oldest to “Archived”. There it has a deletion date, and once deleted it cannot be recovered. You can save anything important to your Journal."
+   },
+   "fullDialog": {
+    "vi": "Lịch sử đã đủ 20 cuộc. Bắt đầu Oracle mới sẽ giữ cuộc này trong Lịch sử và chuyển cuộc cũ nhất, “…”, vào «Đã lưu trữ». Cuộc đó đến hạn xóa ngày 19/03/2027; đã xóa thì không thể khôi phục. Trước hạn, bạn có thể bấm «Giữ 90 ngày từ hôm nay» trong «Đã lưu trữ». / Xem Lịch sử để tự chọn cuộc xóa ngay",
+    "en": "History is full (20 chats). Starting a new Oracle keeps this chat in History and moves the oldest one, “…”, to “Archived”. It is due for deletion on 19 Mar 2027, and once deleted it cannot be recovered. Before then, you can choose “Keep for 90 days from today” in “Archived”. / Open History to choose a chat to delete now"
+   },
+   "counter": {
+    "vi": "Lịch sử đang có 18/20 cuộc. Khi quá 20, cuộc cũ nhất chuyển vào «Đã lưu trữ» và sẽ bị xóa khi đến hạn.",
+    "en": "History has 18/20 chats. Over 20, the oldest moves to “Archived” and is deleted when it reaches its deletion date."
+   },
+   "archivedIntro": {
+    "vi": "Khi Lịch sử quá 20 cuộc, cuộc cũ nhất được chuyển vào đây và bạn vẫn đọc lại được. Hạn xóa là 90 ngày sau tin cuối của bạn, hoặc 90 ngày sau khi bạn bấm giữ lại, và không sớm hơn 14 ngày kể từ lúc chuyển vào đây. Từ ngày đến hạn, cuộc đó bị xóa khi bạn mở ứng dụng và không thể khôi phục.",
+    "en": "When History goes over 20 chats, the oldest one moves here, and you can still read it. It is due for deletion 90 days after your last message, or 90 days after you choose to keep it, and never sooner than 14 days after it moves here. From that date, it is deleted when you open the app and cannot be recovered."
+   },
+   "archivedRow": {
+    "vi": "Tin cuối 02/10/2026 · đến hạn xóa ngày 31/12/2026 · [Giữ 90 ngày từ hôm nay]",
+    "en": "Last message 2 Oct 2026 · due for deletion on 31 Dec 2026 · [Keep for 90 days from today]"
+   },
+   "archivedFoot": {
+    "vi": "Nhắn tiếp thì cuộc trò chuyện trở lại Lịch sử và thời hạn được tính lại từ đầu; chỉ đọc thì không kéo dài thời hạn. Nếu Lịch sử đã đủ 20 cuộc, cuộc cũ nhất ở đó sẽ chuyển vào đây.",
+    "en": "If you write again, the chat returns to History and the period starts over; reading alone does not extend it. If History already has 20 chats, the oldest one there moves here."
+   },
+   "openBand": {
+    "vi": "Cuộc trò chuyện đã lưu trữ, đến hạn xóa ngày 31/12/2026. Nhắn tiếp để mở lại, hoặc giữ lại mà không cần nhắn. [Giữ 90 ngày từ hôm nay]",
+    "en": "Archived chat, due for deletion on 31 Dec 2026. Write again to reopen it, or keep it without writing. [Keep for 90 days from today]"
+   },
+   "dueCard": {
+    "vi": "Một cuộc trò chuyện sắp đến hạn xóa. Cuộc đã lưu trữ này đến hạn xóa ngày 31/12/2026. Trước ngày đó, nó vẫn còn nguyên; từ ngày đó, nó bị xóa khi bạn mở ứng dụng và không thể khôi phục. [Xem và chọn]",
+    "en": "A chat is nearing its deletion date. This archived chat is due for deletion on 31 Dec 2026. Before that date it stays as it is; from that date on, it is deleted when you open the app and cannot be recovered. [View and choose]"
+   },
+   "deleteAll": {
+    "vi": "Tất cả cuộc cũ, kể cả trong «Đã lưu trữ», sẽ bị xóa khỏi máy này và không thể khôi phục. Cuộc đang mở và Nhật ký không bị ảnh hưởng.",
+    "en": "All earlier chats, including archived ones, will be removed from this device and cannot be recovered. Your open chat and your Journal are not affected."
+   },
+   "privacyLine": {
+    "vi": "Khi quá 20 cuộc, cuộc cũ nhất chuyển vào «Đã lưu trữ» và bị xóa khỏi máy này khi đến hạn: 90 ngày sau tin cuối của bạn hoặc sau khi bạn bấm giữ lại, và không sớm hơn 14 ngày kể từ lúc lưu trữ.",
+    "en": "Over 20 chats, the oldest moves to “Archived” and is deleted from this device when due: 90 days after your last message or after you choose to keep it, and never sooner than 14 days after it is archived."
+   },
+   "purged": {
+    "vi": "Một cuộc trò chuyện trong «Đã lưu trữ» đã đến hạn xóa và đã được xóa khỏi máy này.",
+    "en": "An archived chat reached its deletion date and was deleted from this device."
+   },
+   "purgedMany": {
+    "vi": "{n} cuộc trò chuyện trong «Đã lưu trữ» đã đến hạn xóa và đã được xóa khỏi máy này.",
+    "en": "{n} archived chats reached their deletion dates and were deleted from this device."
+   }
+  },
+  "contentSha256": "7736161a0758502e7f340f90c58b55489bcdeba67d14784b5c7c6ab777fbf181"
  }
 ]
