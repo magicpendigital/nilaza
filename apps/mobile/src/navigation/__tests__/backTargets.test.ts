@@ -1,7 +1,51 @@
-import { chatBackMode, journalBackStep, profileBackTarget, signedOutBackStep, trackInFlight } from "../backTargets";
+import { chatBackMode, journalBackStep, popReturn, profileBackTarget, pushReturn, signedOutBackStep, trackInFlight, type ReturnPlace, type ReturnStep } from "../backTargets";
+
+describe("return places", () => {
+  const home: ReturnPlace = { screen: "home" };
+  const explore: ReturnPlace = { screen: "explore" };
+  const tarot: ReturnPlace = { screen: "tarot" };
+  const oracle: ReturnPlace = { screen: "chat", chatMode: "oracle", personaId: "ines" };
+  const room = (personaId: string): ReturnPlace => ({ screen: "chat", chatMode: "room", personaId });
+  const open = (...jumps: Array<[ReturnPlace, ReturnPlace]>) => jumps.reduce<ReturnStep[]>((steps, [from, to]) => pushReturn(steps, from, to), []);
+
+  it("returns one place at a time, newest first, then to nothing", () => {
+    const entry: ReturnPlace = { screen: "journal", journalEntryId: "entry-1" };
+    const first = popReturn(open([explore, entry], [entry, room("ines")]));
+    expect(first.place).toEqual(entry);
+    const second = popReturn(first.rest);
+    expect(second.place).toEqual(explore);
+    expect(popReturn(second.rest)).toEqual({ place: undefined, rest: [] });
+  });
+
+  it("adds nothing for the page already shown or a double tap", () => {
+    expect(open([oracle, { ...oracle, personaId: "other" }])).toEqual([]);
+    expect(open([room("ines"), room("ines")])).toEqual([]);
+    expect(open([home, oracle], [home, oracle])).toHaveLength(1);
+    expect(open([room("ines"), room("noah")])).toHaveLength(1);
+  });
+
+  it("forgets an older Tarot page when another reading opens, and keeps the way out around it", () => {
+    const journal: ReturnPlace = { screen: "journal" };
+    expect(open([explore, tarot], [tarot, oracle], [oracle, tarot])).toEqual([{ from: explore, to: oracle }, { from: oracle, to: tarot }]);
+    expect(open([explore, tarot], [tarot, journal]).map((step) => step.from)).toEqual([explore, tarot]);
+  });
+
+  it("leaves no step from a page to itself when a second reading opens from the same page", () => {
+    const entry: ReturnPlace = { screen: "journal", journalEntryId: "entry-1" };
+    expect(open([entry, tarot], [tarot, { screen: "journal" }], [entry, tarot])).toEqual([{ from: entry, to: tarot }]);
+    expect(open([home, oracle], [oracle, tarot], [tarot, oracle], [oracle, tarot])).toEqual([{ from: home, to: oracle }, { from: oracle, to: tarot }]);
+  });
+
+  it("keeps a bounded number of places", () => {
+    const jumps = Array.from({ length: 20 }, (_, index): [ReturnPlace, ReturnPlace] => [room(`g${index}`), room(`g${index + 1}`)]);
+    const steps = open(...jumps);
+    expect(steps).toHaveLength(8);
+    expect(popReturn(steps).place).toEqual(room("g19"));
+  });
+});
 
 describe("profileBackTarget", () => {
-  const base = { returnSection: null, canReturnToChat: false } as const;
+  const base = { returnSection: null } as const;
 
   it("leaves the overview to the app and returns subpages to it", () => {
     expect(profileBackTarget({ ...base, section: "overview" })).toBeNull();
@@ -17,8 +61,11 @@ describe("profileBackTarget", () => {
     expect(profileBackTarget({ ...base, section: "whoAmI", returnSection: "twoSystems" })).toBe("overview");
   });
 
-  it("returns «Ai đọc được» to the chat room that opened it", () => {
-    expect(profileBackTarget({ ...base, section: "whoReads", canReturnToChat: true })).toBe("chat");
+  it("leaves Tôi from the section another screen opened", () => {
+    for (const section of ["whoReads", "premium", "appearance"] as const) {
+      expect(profileBackTarget({ ...base, section, openedSection: section })).toBeNull();
+    }
+    expect(profileBackTarget({ ...base, section: "birth", openedSection: "premium" })).toBe("overview");
   });
 });
 
@@ -39,6 +86,24 @@ describe("chatBackMode", () => {
     expect(chatBackMode("room")).toBe("detail");
     for (const mode of ["detail", "oracle", "council"] as const) expect(chatBackMode(mode)).toBe("list");
     expect(chatBackMode("list")).toBeNull();
+  });
+
+  it("leaves Chat from the view another place opened, but not from the views under it", () => {
+    for (const chatMode of ["room", "detail", "oracle", "council"] as const) {
+      expect(chatBackMode(chatMode, { opened: { screen: "chat", chatMode } })).toBeNull();
+    }
+    expect(chatBackMode("room", { opened: { screen: "chat", chatMode: "detail" } })).toBe("detail");
+    expect(chatBackMode("oracleHistory", { opened: { screen: "chat", chatMode: "oracle" } })).toBe("oracle");
+    expect(chatBackMode("councilLibrary", { libraryOrigin: "council", opened: { screen: "chat", chatMode: "council" } })).toBe("council");
+  });
+
+  it("returns an archived chat to History, unless it was opened from another place", () => {
+    const opened = { screen: "chat", chatMode: "oracle" } as const;
+    expect(chatBackMode("oracle", { archivedChatId: "chat-1", opened })).toBe("oracleArchive");
+    expect(chatBackMode("oracle", { archivedChatId: "chat-1", opened: { ...opened, archivedChatId: "chat-1" } })).toBeNull();
+    // Another archived chat was picked from the list since; or a message was sent, so the chat is the open one again.
+    expect(chatBackMode("oracle", { archivedChatId: "chat-2", opened: { ...opened, archivedChatId: "chat-1" } })).toBe("oracleArchive");
+    expect(chatBackMode("oracle", { opened: { ...opened, archivedChatId: "chat-1" } })).toBeNull();
   });
 });
 

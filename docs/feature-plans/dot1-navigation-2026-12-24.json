@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "taskId": "dot1-navigation-2026-12-24",
+  "ownerAgent": "dot1_navigation_agent",
+  "lane": "Lane B mobile: phase 1 item 1.3 of UI/UX plan B (Owner approved the plan and its phases on 24/12). Bug fix: Back returns to the place a screen was opened from.",
+  "goal": "Back, from the on-screen arrow and from Android, returns to the place the person came from instead of a fixed tab or Today.",
+  "successCriteria": [
+    "Each wrong journey in section B of the inventory that can be mounted in a test has a test that failed before the fix and passes after it.",
+    "The on-screen back arrow and Android Back use one shared function and land on the same place.",
+    "Pressing a tab, arriving at Today and changing account clear the return places, so an old one is never used.",
+    "Android Back on Today with nothing open still closes the app.",
+    "No visible text, layout, style or new screen changes."
+  ],
+  "writeScope": [
+    "apps/mobile/App.tsx",
+    "apps/mobile/src/navigation/backTargets.ts",
+    "apps/mobile/src/navigation/__tests__/backTargets.test.ts",
+    "apps/mobile/src/__tests__/appShell.test.tsx",
+    "apps/admin/workflow-catalog.js"
+  ],
+  "untouchedSurfaces": [
+    "Shared UI components in apps/mobile/src/a2ui and theme.ts (another agent is working there).",
+    "Feature folders: Astrology keeps its own stages and Back handler; Numerology, Book quote, Oracle, Council and Inbox components are not edited.",
+    "Edge Functions, SQL, Admin screens, web app, content data, billing and release settings."
+  ],
+  "impact": {
+    "entryPoint": "No entry point is added or removed. Tabs, cards, the Oracle button, the inbox, push taps and the generation bubble open the same screens as before; only the way back changes.",
+    "dataWrite": "None. Return places live in memory only and are never stored or sent.",
+    "backendContract": "No request or response changes.",
+    "adminVisibility": "Only the App.tsx digest in the workflow catalog is refreshed. No event name is added.",
+    "privacySafety": "A return place holds ids and the hand-off context already in memory for that chat; it is dropped on tab change and when the account changes. No journal text or birth data is copied.",
+    "observability": "The existing screen_opened event is still recorded when Back opens a screen; its target now follows the real path.",
+    "rollback": "Revert the commits; there is no stored data or server state.",
+    "surfacesUntouched": "Tarot drawing, readings, journal storage, Oracle history rules, Premium and server."
+  },
+  "canonicalContracts": [
+    "apps/mobile/src/navigation/backTargets.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/design/ux-analysis/dot1-inventory-2026-12-24.md",
+      "sha256": "bbec102c8e85c28e84acf01079a8afe4380da7f71c776955e09ce1560b26437b",
+      "reason": "Section B: the wrong Back journeys and the smallest design."
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "sha256": "27fb4e4176511427b0237bc1221e0331e729ec96422992ab42674d3cc083b2f4",
+      "reason": "Holds every screen change and the Android Back handler."
+    },
+    {
+      "path": "apps/mobile/src/navigation/backTargets.ts",
+      "sha256": "dd3cef8b0442aa6c91b08c9c1f1344e525d85b455bf740bb20aaa9d426ae0a98",
+      "reason": "Back rules shared by the arrows and Android Back."
+    },
+    {
+      "path": "apps/mobile/src/__tests__/appShell.test.tsx",
+      "sha256": "706c96b6a4000ff071718026c484a2c9676b159f49ad470a69af75e85177361a",
+      "reason": "App mount test that records what Back does."
+    },
+    {
+      "path": "apps/admin/workflow-catalog.js",
+      "sha256": "8f9181f047673c05a63f21794fd3dafd68d05332271ed65e1aa107307046bbbe",
+      "reason": "Holds the App.tsx digest."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief and preflight before the first source edit; checks listed below."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Exempt under its rule for a bug fix that changes neither layout nor flow; the one case that needs an Owner decision is left out."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package added or upgraded; only React Native APIs the app already uses."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No access rule or policy changes.",
+    "sensitiveData": "Return places are in memory only; tests use invented values.",
+    "secretsLogging": "No secret read; .env not read; nothing new is logged.",
+    "externalInput": "Push and inbox targets keep their existing fixed list of routes.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration, deploy or release. Merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop if a fix needs a new layout, new text, or a flow the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "The record passed preflight before the first source edit; the hashes were refreshed after the change.",
+    "paths": []
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Bug fix of where Back lands: every screen, text, layout and way in stays the same, and Back returns to a screen the person was already on. The writing-prompt journey from Today needs an Owner decision and is not changed."
+  },
+  "validationCommands": [
+    "npm run mobile:check",
+    "npm --prefix apps/mobile test -- --runInBand",
+    "npm run validate:data",
+    "npm run validate:backend",
+    "npm run admin:check",
+    "npm run admin:test",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Trên điện thoại Android với bản build mới, bấm Back sau mỗi đường: Hôm nay > Bầu trời của bạn; Hôm nay > Hỏi về một người; Nhật ký > nút Oracle; Khám phá > một người dẫn > phòng chat; Khám phá > Hội đồng; Tôi > Tôi là ai > Lập lá số; Tôi > Thông báo khác > Mở Thông báo. Mỗi lần phải về đúng nơi vừa mở, và mũi tên trên màn phải về cùng chỗ.",
+  "residualRisk": "Not tried on a real phone: gesture Back and a push tapped while the app is closed. Checked by reading the code only: the generation bubble and Premium opened from a locked feature. Scroll position is still lost on return. Leaving Astrology for Premium returns to the Astrology hub, not to the open chart.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
