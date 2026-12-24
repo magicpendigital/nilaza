@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { Image, ImageSourcePropType, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, ImageSourcePropType, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { LARGE_FONT_SCALE } from "../../a2ui/cardSpec";
 import { ReadingDetails } from "../../a2ui/ReadingDetails";
 import { layout, radius, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
@@ -199,6 +200,15 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
   );
 }
 
+/** Height the second row adds to the dock; the screen below leaves this much more room. */
+export const TAROT_DOCK_SECOND_ROW = 62;
+
+/** Large text or a narrow phone: Save takes its own row, as on the approved board. */
+export function useTarotDockWraps(): boolean {
+  const { fontScale, width } = useWindowDimensions();
+  return fontScale >= LARGE_FONT_SCALE || width < 350;
+}
+
 export type TarotResultDockProps = {
   language: Language;
   onSave: () => void;
@@ -211,6 +221,7 @@ export function TarotResultDock({ language, onSave, onAskFurther, onShare, onRep
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
+  const wraps = useTarotDockWraps();
   const [menu, setMenu] = useState(false);
   return (
     <View style={s.dock}>
@@ -226,8 +237,8 @@ export function TarotResultDock({ language, onSave, onAskFurther, onShare, onRep
           </Pressable>
         </View>
       ) : null}
-      <View style={s.dockRow}>
-        <Pressable accessibilityRole="button" onPress={onSave} style={[s.dockButton, s.dockPrimary]}>
+      <View style={[s.dockRow, wraps && s.dockRowWraps]}>
+        <Pressable accessibilityRole="button" onPress={onSave} style={[s.dockButton, wraps && s.dockButtonWhole, s.dockPrimary]}>
           <Text style={s.dockPrimaryText}>{vi ? "Lưu trải bài" : "Save reading"}</Text>
         </Pressable>
         <Pressable accessibilityRole="button" onPress={onAskFurther} style={[s.dockButton, s.dockSecondary]}>
@@ -252,11 +263,11 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   cardArt: { width: "100%", aspectRatio: 100 / 172, borderRadius: 10, overflow: "hidden", backgroundColor: colors.artWell },
   cardImage: { width: "100%", height: "100%" },
   reversed: { transform: [{ rotate: "180deg" }] },
-  position: { color: colors.textSmall, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.1, textTransform: "uppercase", textAlign: "center" },
+  position: { color: colors.textSmall, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.1, textTransform: "uppercase", textAlign: "center" },
   cardName: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 17, lineHeight: 19, textAlign: "center" },
-  cardSubName: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 11.5, textAlign: "center" },
+  cardSubName: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, textAlign: "center" },
   summary: { marginTop: 22, padding: 20, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.accentBorder },
-  kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
+  kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.5, textTransform: "uppercase" },
   summaryTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 24, lineHeight: 29, marginTop: 10 },
   summaryBody: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 24, marginTop: 12 },
   source: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17, marginTop: 12 },
@@ -264,7 +275,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   accordion: { borderRadius: radius.card, backgroundColor: colors.cardDark, overflow: "hidden" },
   accordionHead: { minHeight: 60, paddingHorizontal: 18, paddingVertical: 14, flexDirection: "row", alignItems: "center", gap: 12 },
   thumb: { width: 30, height: 50, borderRadius: 4 },
-  accordionKicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" },
+  accordionKicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.3, textTransform: "uppercase" },
   accordionTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 16, marginTop: 2 },
   accordionSubtitle: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 1 },
   accordionBody: { paddingHorizontal: 18, paddingBottom: 18 },
@@ -281,12 +292,14 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   blockText: { marginTop: 10 },
   rules: { marginTop: 12, gap: 10 },
   rule: { gap: 3, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.hairline },
-  ruleLabel: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" },
+  ruleLabel: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.3, textTransform: "uppercase" },
   reflectionText: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontStyle: "italic", fontSize: 20, lineHeight: 28, marginTop: 10 },
   writeButton: { minHeight: layout.minimumTouchTarget, marginTop: 12, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.gold, alignItems: "center", justifyContent: "center" },
   dock: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 24, backgroundColor: colors.charcoal, borderTopWidth: 1, borderTopColor: colors.hairline },
   dockRow: { flexDirection: "row", gap: 10, alignItems: "center" },
-  dockButton: { flex: 1, height: 52, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },
+  dockButton: { flex: 1, minHeight: 52, paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },
+  dockRowWraps: { flexWrap: "wrap" },
+  dockButtonWhole: { flexBasis: "100%" },
   dockPrimary: { backgroundColor: colors.ivory },
   dockPrimaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
   dockSecondary: { borderWidth: 1, borderColor: colors.gold },

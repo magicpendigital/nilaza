@@ -15,6 +15,11 @@ export type NavigationItem<T extends string> = {
 
 export type NavigationChrome = "expanded" | "compact" | "hidden";
 
+// Approved boards (24/12/2026): a 12 label that grows to 13 at most, on one line. The screen reader has the full name.
+// On phones narrower than 350 the longest label (Trò chuyện) shrinks a little instead of being cut.
+const LABEL_MAX_SCALE = 13 / 12;
+const LABEL_BOX_HEIGHT = 18;
+
 export function AdaptiveNavigation<T extends string>({ items, selected, mode, onSelect, chrome = "expanded" }: {
   items: NavigationItem<T>[];
   selected: string;
@@ -57,8 +62,8 @@ export function AdaptiveNavigation<T extends string>({ items, selected, mode, on
       {rail ? (
         <Text style={[styles.label, item.id === selected && styles.selectedLabel, item.id === selected && scheme === "light" && styles.selectedLabelOnPaper]}>{item.label}</Text>
       ) : (
-        <Animated.View style={[styles.labelWrap, { height: labelVisibility.interpolate({ inputRange: [0, 1], outputRange: [0, 14] }), opacity: labelVisibility }]}>
-          <Text numberOfLines={1} style={[styles.label, item.id === selected && styles.selectedLabel, item.id === selected && scheme === "light" && styles.selectedLabelOnPaper]}>{item.label}</Text>
+        <Animated.View style={[styles.labelWrap, { height: labelVisibility.interpolate({ inputRange: [0, 1], outputRange: [0, LABEL_BOX_HEIGHT] }), opacity: labelVisibility }]}>
+          <Text adjustsFontSizeToFit maxFontSizeMultiplier={LABEL_MAX_SCALE} minimumFontScale={0.85} numberOfLines={1} style={[styles.label, item.id === selected && styles.selectedLabel, item.id === selected && scheme === "light" && styles.selectedLabelOnPaper]}>{item.label}</Text>
         </Animated.View>
       )}
     </Pressable>
@@ -81,9 +86,9 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   item: { flex: 1, minWidth: layout.minimumTouchTarget, minHeight: layout.minimumTouchTarget, alignItems: "center", justifyContent: "center", paddingVertical: spacing.xs, paddingHorizontal: 2, borderRadius: 14 },
   railItem: { flex: 0, minHeight: 72 },
   selected: { backgroundColor: colors.accentSoft },
-  label: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, color: colors.textSmall, textAlign: "center", flexShrink: 1 },
+  label: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, color: colors.textSmall, textAlign: "center", flexShrink: 1 },
   labelWrap: { alignItems: "center", justifyContent: "flex-end", overflow: "hidden", width: "100%" },
   selectedLabel: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, textDecorationLine: "underline" },
-  // 11px label on the tinted selected pill: teal reaches only 6.1:1 on paper, ink keeps it above 7:1.
+  // 12px label on the tinted selected pill: teal reaches only 6.1:1 on paper, ink keeps it above 7:1.
   selectedLabelOnPaper: { color: colors.ivory }
 });

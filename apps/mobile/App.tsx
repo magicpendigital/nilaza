@@ -38,6 +38,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  useWindowDimensions,
   View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -113,6 +114,7 @@ import { appearanceOptionLabel, detectDeviceLanguage, formatLocalDate, formatLoc
 import { guestEntryEnabled, isSupabaseAuthConfigured, nilazaAdminUrl, nilazaBackendBaseUrl, nilazaHelpUrlFor, nilazaLegalUrlFor, onlineModeRequired, onlineRuntimeReady, responsiveShellEnabled, supabaseAnonKey, supabaseUrl } from "./src/runtimeConfig";
 import { useAdaptiveLayout } from "./src/responsive";
 import { AdaptiveScaffold, ResponsiveGrid } from "./src/a2ui/layout";
+import { LARGE_FONT_SCALE } from "./src/a2ui/cardSpec";
 import { AdaptiveNavigation, type NavigationChrome } from "./src/a2ui/AdaptiveNavigation";
 import { playTarotRevealHaptic } from "./src/features/tarot/interactions";
 import { ReadingDetails } from "./src/a2ui/ReadingDetails";
@@ -126,7 +128,7 @@ import { getTarotCardGuide } from "./src/features/tarot/cardGuide";
 import { TarotCardGuide } from "./src/features/tarot/TarotCardGuide";
 import { TarotAskStep } from "./src/features/tarot/TarotAskStep";
 import { TarotDrawStep } from "./src/features/tarot/TarotDrawStep";
-import { TarotResultDock, TarotResultView } from "./src/features/tarot/TarotResultView";
+import { TAROT_DOCK_SECOND_ROW, TarotResultDock, TarotResultView, useTarotDockWraps } from "./src/features/tarot/TarotResultView";
 import type { AskTopic } from "./src/features/tarot/askHelpers";
 import { astrologySignIds, localizeAstrologySign, type AstrologyRawChart, type AstrologySignId } from "./src/features/astrology/contracts";
 import { AstrologySignGuide } from "./src/features/astrology/AstrologySignGuide";
@@ -7292,7 +7294,7 @@ function ChatScreen({
     return (
       <View style={styles.editorialPersonaScreen}>
         <View style={styles.editorialPersonaTopBar}>
-          <Pressable accessibilityLabel={language === "vi" ? "Quay lại" : "Back"} accessibilityRole="button" style={styles.editorialRoundIcon} onPress={onBack}>
+          <Pressable hitSlop={4} accessibilityLabel={language === "vi" ? "Quay lại" : "Back"} accessibilityRole="button" style={styles.editorialRoundIcon} onPress={onBack}>
             <Ionicons name="arrow-back-outline" size={22} color={colors.gold} />
           </Pressable>
           <View style={[styles.editorialPersonaHeaderTitleWrap, showCompactTitle && styles.editorialPersonaHeaderTitleWrapVisible]}>
@@ -7300,6 +7302,7 @@ function ChatScreen({
           </View>
           <View style={styles.editorialPersonaActionRow}>
             <Pressable
+              hitSlop={4}
               accessibilityLabel={language === "vi"
                 ? personaFavorite ? "Bỏ lưu người dẫn yêu thích" : "Lưu người dẫn yêu thích"
                 : personaFavorite ? "Remove favorite guide" : "Save favorite guide"}
@@ -7339,13 +7342,13 @@ function ChatScreen({
         ) : null}
 
         <View accessibilityRole="tablist" style={styles.editorialPersonaTabs}>
-          <Pressable accessibilityRole="tab" accessibilityState={{ selected: detailTab === "reflections" }} hitSlop={8} style={styles.editorialPersonaTab} onPress={() => setDetailTab("reflections")}>
+          <Pressable accessibilityRole="tab" accessibilityState={{ selected: detailTab === "reflections" }} hitSlop={10} style={styles.editorialPersonaTab} onPress={() => setDetailTab("reflections")}>
             <Text style={[styles.editorialPersonaTabText, detailTab === "reflections" && styles.editorialPersonaTabTextActive]}>
               {language === "vi" ? "Suy niệm" : "Reflections"}
             </Text>
             <View style={[styles.editorialPersonaTabLine, detailTab === "reflections" && styles.editorialPersonaTabLineActive]} />
           </Pressable>
-          <Pressable accessibilityRole="tab" accessibilityState={{ selected: detailTab === "chronicle" }} hitSlop={8} style={styles.editorialPersonaTab} onPress={() => setDetailTab("chronicle")}>
+          <Pressable accessibilityRole="tab" accessibilityState={{ selected: detailTab === "chronicle" }} hitSlop={10} style={styles.editorialPersonaTab} onPress={() => setDetailTab("chronicle")}>
             <Text style={[styles.editorialPersonaTabText, detailTab === "chronicle" && styles.editorialPersonaTabTextActive]}>
               {language === "vi" ? "Biên niên" : "Chronicle"}
             </Text>
@@ -7604,6 +7607,8 @@ export function TarotFlow({
 }) {
   const { colors } = useTheme();
   const styles = useThemedStyles(makeStyles);
+  const largeText = useWindowDimensions().fontScale >= LARGE_FONT_SCALE;
+  const dockWraps = useTarotDockWraps();
   const deckThemes = selectedDeck.theme
     .map((theme) => localizedText(tarotThemeLabels[theme], language, theme))
     .join(", ");
@@ -8083,7 +8088,7 @@ export function TarotFlow({
           {stage === "topic" || stage === "draw" ? (
             <Text style={styles.tarotStepKicker}>{language === "vi" ? "Trải bài" : "Reading"} · {language === "vi" ? "Bước" : "Step"} {stage === "topic" ? 1 : 2}/2</Text>
           ) : stage === "result" && reading ? (
-            <Text style={styles.tarotStepKicker} numberOfLines={1}>{localizedText(topics.find((topic) => topic.id === reading.topic), language, selectedTopicLabel)} · {reading.selected.length} {language === "vi" ? "lá" : reading.selected.length === 1 ? "card" : "cards"} · {localizedText(reading.deck.name, language)}</Text>
+            <Text style={[styles.tarotStepKicker, styles.tarotResultKicker]} numberOfLines={largeText ? undefined : 1}>{localizedText(topics.find((topic) => topic.id === reading.topic), language, selectedTopicLabel)} · {reading.selected.length} {language === "vi" ? "lá" : reading.selected.length === 1 ? "card" : "cards"} · {localizedText(reading.deck.name, language)}</Text>
           ) : isEditorialStage ? (
             <Brand variant="horizontal" width={104} />
           ) : (
@@ -8099,7 +8104,7 @@ export function TarotFlow({
         </View>
       ) : stage === "cardMeaning" && activeMeaningCard ? (
         <View style={[styles.cardMeaningTopBar, styles.cardMeaningStickyTopBar]}>
-          <Pressable accessibilityRole="button" style={styles.cardMeaningHeaderButton} onPress={() => setStage(resolvedCardMeaningReturnStage)}>
+          <Pressable hitSlop={4} accessibilityRole="button" style={styles.cardMeaningHeaderButton} onPress={() => setStage(resolvedCardMeaningReturnStage)}>
             <Ionicons name="chevron-back-outline" size={18} color={colors.ivory} />
             <Text style={styles.cardMeaningHeaderButtonText}>{cardMeaningBackLabel}</Text>
           </Pressable>
@@ -8121,7 +8126,7 @@ export function TarotFlow({
       <ScrollView
         ref={tarotScrollRef}
         style={{ flex: 1 }}
-        contentContainerStyle={[styles.tarotContent, (hasFloatingTarotPrimary || (stage === "result" && reading)) && styles.tarotContentDocked]}
+        contentContainerStyle={[styles.tarotContent, (hasFloatingTarotPrimary || (stage === "result" && reading)) && styles.tarotContentDocked, dockWraps && stage === "result" && reading && styles.tarotContentDockedTall]}
         onScroll={handleTarotScroll}
         scrollEventThrottle={16}
       >
@@ -8752,10 +8757,11 @@ export function TarotFlow({
       </ScrollView>
       {showTarotBackToTop ? (
         <Pressable
+          hitSlop={2}
           accessibilityLabel={language === "vi" ? "Quay lại đầu trang" : "Back to top"}
           accessibilityRole="button"
           onPress={scrollTarotToTop}
-          style={[styles.tarotBackToTopButton, (hasFloatingTarotPrimary || stage === "deckDetail") && styles.tarotBackToTopButtonRaised, stage === "result" && reading && styles.tarotBackToTopButtonAboveDock]}
+          style={[styles.tarotBackToTopButton, (hasFloatingTarotPrimary || stage === "deckDetail") && styles.tarotBackToTopButtonRaised, stage === "result" && reading && styles.tarotBackToTopButtonAboveDock, dockWraps && stage === "result" && reading && styles.tarotBackToTopButtonAboveTallDock]}
         >
           <Ionicons name="arrow-up-outline" size={18} color={colors.ink} />
         </Pressable>
@@ -8962,9 +8968,10 @@ function JournalScreen({
     return (
       <View>
         <View style={styles.subTopBarInline}>
-          <IconButton name="arrow-back-outline" onPress={closeEntry} />
+          <IconButton accessibilityLabel={language === "vi" ? "Quay lại" : "Back"} name="arrow-back-outline" onPress={closeEntry} />
           <Text style={styles.subTopTitle}>{language === "vi" ? "Nhật ký" : "Journal"}</Text>
           <IconButton
+            accessibilityLabel={language === "vi" ? "Xóa mục này" : "Delete this entry"}
             name="trash-outline"
             onPress={() => {
               pendingNote.drop();
@@ -9034,6 +9041,7 @@ function JournalScreen({
 
         <Text style={styles.sectionKicker}>{language === "vi" ? "Ghi chú riêng" : "Private note"}</Text>
         <TextInput
+          accessibilityLabel={language === "vi" ? "Ghi chú riêng" : "Private note"}
           value={draftNote}
           onChangeText={setDraftNote}
           placeholder={language === "vi" ? "Bạn muốn nhớ điều gì từ mục này?" : "What do you want to remember from this insight?"}
@@ -9077,6 +9085,9 @@ function JournalScreen({
     />
   );
 }
+
+// 34 wide buttons 4 apart: 48 high, and as wide as the gap between them allows.
+const notificationActionSlop = { bottom: 7, left: 2, right: 2, top: 7 };
 
 function ProfileScreen({
   c,
@@ -9474,6 +9485,7 @@ function ProfileScreen({
           <ProfileInfoTile icon="sparkles-outline" title={c.tone} detail={currentTone ? localizedText(currentTone, language) : profile.tone} />
         </View>
         <TextInput
+          accessibilityLabel={profileLabels.displayName}
           value={profile.nickname}
           onChangeText={(nickname) => setProfile((current) => ({ ...current, nickname }))}
           placeholder={profileLabels.displayName}
@@ -9506,13 +9518,13 @@ function ProfileScreen({
         <Text style={styles.profileSectionBody}>{profileLabels.birthBody}</Text>
         <BirthDateFields language={language} value={birthDate} onChange={setBirthDate} label={c.birthDate} />
         <View style={styles.profileTwoColumn}>
-          <TextInput value={birthTime} onChangeText={setBirthTime} placeholder={c.birthTime} placeholderTextColor={colors.moon} style={[styles.input, styles.profileHalfInput]} />
+          <TextInput accessibilityLabel={c.birthTime} value={birthTime} onChangeText={setBirthTime} placeholder={c.birthTime} placeholderTextColor={colors.moon} style={[styles.input, styles.profileHalfInput]} />
           <Pressable accessibilityRole="button" style={[styles.profileOptionButton, birthTimeUnknown && styles.profileOptionButtonActive]} onPress={onMarkBirthTimeUnknown}>
             <Ionicons name="time-outline" size={18} color={birthTimeUnknown ? colors.charcoal : colors.gold} />
             <Text style={[styles.profileOptionText, birthTimeUnknown && styles.profileOptionTextActive]}>{c.unknownBirthTime}</Text>
           </Pressable>
         </View>
-        <TextInput value={birthPlace} onChangeText={setBirthPlace} placeholder={c.birthPlace} placeholderTextColor={colors.moon} style={styles.input} />
+        <TextInput accessibilityLabel={c.birthPlace} value={birthPlace} onChangeText={setBirthPlace} placeholder={c.birthPlace} placeholderTextColor={colors.moon} style={styles.input} />
         <Text style={styles.disclaimer}>{c.birthPrivacyNote}</Text>
       </View>
 
@@ -9647,15 +9659,15 @@ function ProfileScreen({
                 <Text style={styles.sourcePath}>{formatLocalDateTime(notification.createdAt, language)}</Text>
               </Pressable>
               <View style={styles.notificationInboxActions}>
-                <Pressable accessibilityLabel={language === "vi" ? "Mở nội dung" : "Open content"} accessibilityRole="button" style={styles.notificationIconAction} onPress={() => onOpenNotification(notification)}>
+                <Pressable hitSlop={notificationActionSlop} accessibilityLabel={language === "vi" ? "Mở nội dung" : "Open content"} accessibilityRole="button" style={styles.notificationIconAction} onPress={() => onOpenNotification(notification)}>
                   <Ionicons name="arrow-forward-outline" size={16} color={colors.gold} />
                 </Pressable>
                 {notification.status === "unread" ? (
-                  <Pressable accessibilityRole="button" style={styles.notificationIconAction} onPress={() => onMarkNotificationRead(notification.id)}>
+                  <Pressable hitSlop={notificationActionSlop} accessibilityLabel={language === "vi" ? "Đánh dấu đã đọc" : "Mark as read"} accessibilityRole="button" style={styles.notificationIconAction} onPress={() => onMarkNotificationRead(notification.id)}>
                     <Ionicons name="checkmark-outline" size={16} color={colors.gold} />
                   </Pressable>
                 ) : null}
-                <Pressable accessibilityRole="button" style={styles.notificationIconAction} onPress={() => onDismissNotification(notification.id)}>
+                <Pressable hitSlop={notificationActionSlop} accessibilityLabel={language === "vi" ? "Ẩn thông báo này" : "Dismiss this notification"} accessibilityRole="button" style={styles.notificationIconAction} onPress={() => onDismissNotification(notification.id)}>
                   <Ionicons name="close-outline" size={16} color={colors.rose} />
                 </Pressable>
               </View>
@@ -9892,7 +9904,7 @@ function SpreadOptionCard({
   const { colors } = useTheme();
   const styles = useThemedStyles(makeStyles);
   return (
-    <Pressable style={[styles.spreadOptionCard, active && styles.spreadOptionCardActive]} onPress={onPress}>
+    <Pressable accessibilityRole="button" accessibilityState={{ selected: active }} style={[styles.spreadOptionCard, active && styles.spreadOptionCardActive]} onPress={onPress}>
       <View style={styles.spreadMarkerRail}>
         {Array.from({ length: cards }, (_, index) => (
           <View key={`${label}-${index}`} style={[styles.spreadMarker, active && styles.spreadMarkerActive]}>
@@ -10115,6 +10127,9 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   tarotContentDocked: {
     paddingBottom: 128
   },
+  tarotContentDockedTall: {
+    paddingBottom: 128 + TAROT_DOCK_SECOND_ROW
+  },
   tarotBackToTopButton: {
     alignItems: "center",
     backgroundColor: colors.gold,
@@ -10141,13 +10156,16 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     bottom: 96,
     zIndex: 0
   },
+  tarotBackToTopButtonAboveTallDock: {
+    bottom: 96 + TAROT_DOCK_SECOND_ROW
+  },
   subTopBar: {
     alignItems: "center",
     borderBottomColor: colors.border,
     borderBottomWidth: 1,
     flexDirection: "row",
-    height: 56,
     justifyContent: "space-between",
+    minHeight: 56,
     paddingHorizontal: 16
   },
   subTopBarInline: {
@@ -10171,10 +10189,12 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     borderBottomWidth: 0,
     paddingHorizontal: 20
   },
+  // Shares the row with two buttons; at large text it wraps instead of being cut.
+  tarotResultKicker: { flexShrink: 1, textAlign: "center" },
   tarotStepKicker: {
     color: colors.gold,
     fontFamily: typography.bodySemiBoldFontFamily,
-    fontSize: 11,
+    fontSize: 12,
     letterSpacing: 1.5,
     textTransform: "uppercase"
   },

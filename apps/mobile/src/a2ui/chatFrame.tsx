@@ -52,13 +52,13 @@ export function ChatActionRow({
   return (
     <View style={s.actionRow}>
       {onSave ? (
-        <Pressable accessibilityRole="button" accessibilityState={{ selected: Boolean(saved) }} onPress={onSave} style={s.actionButton}>
+        <Pressable hitSlop={{ bottom: 4, top: 4 }} accessibilityRole="button" accessibilityState={{ selected: Boolean(saved) }} onPress={onSave} style={s.actionButton}>
           <Ionicons name={saved ? "bookmark" : "bookmark-outline"} size={16} color={colors.gold} />
           <Text style={s.actionText}>{saveLabel}</Text>
         </Pressable>
       ) : null}
       {onShare ? (
-        <Pressable accessibilityRole="button" onPress={onShare} style={s.actionButton}>
+        <Pressable hitSlop={{ bottom: 4, top: 4 }} accessibilityRole="button" onPress={onShare} style={s.actionButton}>
           <Ionicons name="share-outline" size={16} color={colors.gold} />
           <Text style={s.actionText}>{shareLabel}</Text>
         </Pressable>
@@ -151,7 +151,7 @@ export function ChatToast({ actionLabel, onAction, text }: { actionLabel?: strin
     <View accessibilityLiveRegion="polite" accessibilityRole="alert" style={s.toast}>
       <Text style={s.toastText}>{text}</Text>
       {actionLabel && onAction ? (
-        <Pressable accessibilityRole="button" hitSlop={8} onPress={onAction}>
+        <Pressable accessibilityRole="button" hitSlop={11} onPress={onAction}>
           <Text style={s.toastLink}>{actionLabel}</Text>
         </Pressable>
       ) : null}
@@ -177,7 +177,7 @@ export function ChatLimitBox({
       <Text style={s.limitTitle}>{title}</Text>
       <Text style={s.limitBody}>{body}</Text>
       {actionLabel && onAction ? (
-        <Pressable accessibilityRole="button" onPress={onAction} style={s.limitButton}>
+        <Pressable hitSlop={{ bottom: 4, top: 4 }} accessibilityRole="button" onPress={onAction} style={s.limitButton}>
           <Text style={s.limitButtonText}>{actionLabel}</Text>
         </Pressable>
       ) : null}

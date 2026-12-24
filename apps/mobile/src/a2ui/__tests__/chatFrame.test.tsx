@@ -1,7 +1,7 @@
 import React from "react";
-import { fireEvent, render } from "@testing-library/react-native";
+import { fireEvent, render, within } from "@testing-library/react-native";
 import { ChatActionRow, ChatDoorCard, ChatLimitBox, ChatPortrait, ChatToast } from "../chatFrame";
-import { ChatRoomHeader } from "../chat";
+import { ChatDialog, ChatRoomHeader } from "../chat";
 
 describe("shared chat frame", () => {
   it("labels Lưu and Chia sẻ with words and fires them", () => {
@@ -74,6 +74,7 @@ describe("shared chat frame", () => {
       <ChatRoomHeader
         info={{ title: "Giới thiệu AI & giới hạn", paragraphs: ["Đoạn một."], closeLabel: "Đóng" }}
         menuActions={[{ id: "r", label: "Báo cáo nội dung", icon: "flag-outline", tone: "danger", onPress: onReport }]}
+        backLabel="Quay lại"
         menuLabel="Thêm tùy chọn"
         onBack={jest.fn()}
         title="Phòng"
@@ -92,6 +93,8 @@ describe("shared chat frame", () => {
     const screen = render(
       <ChatRoomHeader
         info={{ title: "Giới thiệu AI & giới hạn", paragraphs: ["Đoạn một."], closeLabel: "Đóng", link: { label: "Ai đọc được chuyện bạn kể", onPress: onLink } }}
+        backLabel="Quay lại"
+        menuLabel="Thêm tùy chọn"
         onBack={jest.fn()}
         title="Phòng"
       />
@@ -101,5 +104,36 @@ describe("shared chat frame", () => {
     fireEvent.press(screen.getByLabelText("Ai đọc được chuyện bạn kể"));
     expect(onLink).toHaveBeenCalledTimes(1);
     expect(screen.queryByText("Đoạn một.")).toBeNull();
+  });
+
+  it("closes a sheet from a named area beside the panel, so a screen reader still reaches the panel's buttons", () => {
+    const onNew = jest.fn();
+    const screen = render(
+      <ChatRoomHeader
+        backLabel="Back"
+        menuActions={[{ id: "new", label: "New chat", icon: "add-circle-outline", confirmTitle: "Start a new chat?", confirmLabel: "Start", cancelLabel: "Keep chatting", onPress: onNew }]}
+        menuLabel="More options"
+        onBack={jest.fn()}
+        title="Room"
+      />
+    );
+    const scrim = () => screen.getByTestId("chat-sheet-scrim");
+    fireEvent.press(screen.getByLabelText("More options"));
+    expect(within(scrim()).queryByText("New chat")).toBeNull();
+    fireEvent.press(screen.getByText("New chat"));
+    expect(scrim().props.accessibilityRole).toBe("button");
+    expect(scrim().props.accessibilityLabel).toBe("Keep chatting");
+    expect(within(scrim()).queryByText("Start")).toBeNull();
+    fireEvent.press(scrim());
+    expect(screen.queryByText("Start a new chat?")).toBeNull();
+    expect(onNew).not.toHaveBeenCalled();
+  });
+
+  it("does the same for a dialog", () => {
+    const onClose = jest.fn();
+    const screen = render(<ChatDialog actions={[{ label: "Ở lại", onPress: jest.fn(), tone: "primary" }]} closeLabel="Đóng" onClose={onClose} title="Đổi người dẫn?" />);
+    expect(within(screen.getByTestId("chat-sheet-scrim")).queryByText("Ở lại")).toBeNull();
+    fireEvent.press(screen.getByLabelText("Đóng"));
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
