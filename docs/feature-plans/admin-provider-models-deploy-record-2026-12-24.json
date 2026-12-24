@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "taskId": "admin-provider-models-deploy-record-2026-12-24",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Tài liệu: ghi kết quả deploy admin-ai-provider-models (Owner duyệt 24/12/2026). Không đổi mã.",
+  "goal": "Ghi lại deploy hàm admin-ai-provider-models: nguồn main 8f2b362e, v1 ACTIVE, gọi không token trả 401, chưa thử bằng tài khoản Admin.",
+  "successCriteria": [
+    "PLAN.md và docs/OWNER_QUEUE.md khớp kết quả deploy; validate:governance xanh."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md"
+  ],
+  "untouchedSurfaces": [
+    "Mọi mã nguồn, SQL, bí mật, cài đặt: không đổi."
+  ],
+  "impact": {
+    "entryPoint": "Admin → AI Studio → Nhà cung cấp (lối vào không đổi).",
+    "dataWrite": "Không ghi dữ liệu; hàm chỉ đọc danh sách model từ nhà cung cấp.",
+    "backendContract": "provider_models_v1, GET, quyền ai.read; không đổi hợp đồng nào khác.",
+    "adminVisibility": "Bộ chọn model dùng danh sách này; nhà cung cấp chưa có khóa hiện «Chưa cấu hình».",
+    "privacySafety": "Không gửi dữ liệu người dùng; khóa chỉ gửi tới đúng nhà cung cấp của nó; không trả khóa hay lỗi thô.",
+    "observability": "Trạng thái từng nhà cung cấp hiện trong Admin.",
+    "rollback": "Xóa hoặc deploy lại hàm; Admin tự về trạng thái «không có danh sách»."
+  },
+  "canonicalContracts": [
+    "supabase/functions/admin-ai-provider-models/index.ts",
+    "docs/OWNER_QUEUE.md mục B3"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc làm việc chung."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Bảng định tuyến tác vụ."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Giao thức kế hoạch và kiểm."
+    },
+    {
+      "path": "supabase/functions/admin-ai-provider-models/index.ts",
+      "sha256": "394d60e380bd5e8a6e4e5c1eaf60e0b5ecc0ef120ac1bda881c4606b1d334714",
+      "reason": "Mã hàm đã deploy; chỉ đọc, không sửa."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, hồ sơ lập trước khi sửa, quy tắc giao việc về main; không merge, không deploy khi Owner chưa duyệt riêng."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Làm theo quy tắc: kiểm đầu ra trong router để thử mô hình dự phòng; câu khủng hoảng không qua mô hình; trường Admin sửa được phải có nơi dùng (sổ tay không tạo trường Admin); chữ dự phòng ghi rõ không phải AI."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Sổ tay Nilaza (vi + en) rà bằng sub-agent độc lập (ngôn ngữ, an toàn, đối chiếu dữ kiện với mã) trước khi vào mã; bản ghi docs/content-reviews/oracle-app-guide-2026-12-21.json."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API; chỉ dùng Deno, JSON và mã sẵn có trong repo. Bảng chữ dùng thuộc tính Unicode Script của JavaScript (có sẵn trong Deno)."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi xác thực, RLS hay khóa ghi; hàm vẫn cần JWT người dùng, hạn mức và công tắc như cũ.",
+    "sensitiveData": "Sổ tay không chứa dữ liệu người dùng; không gửi thêm nhật ký, dữ liệu sinh hay tên thật; mã lỗi từ chối không chứa nội dung câu trả lời.",
+    "secretsLogging": "Không đọc bí mật hay .env.",
+    "externalInput": "Câu trả lời của mô hình là dữ liệu không tin cậy: kiểm bảng chữ, kiểm tên và allowlist công cụ trước khi app thấy; thẻ do mô hình đề xuất chỉ lấy từ danh mục cố định.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration. Deploy admin-model-router-config (P3) vẫn chờ Owner duyệt riêng.",
+    "stopCondition": "Dừng nếu cần bí mật, đọc dấu vết sản xuất, chạy SQL, deploy, đổi luật lượt hoặc đổi chữ hiển thị trái bản vẽ v5.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md"
+    ],
+    "note": "Chỉ tài liệu, nhánh cắt từ origin/main sau PR #265; deploy đã làm trước khi mở hồ sơ này, theo duyệt riêng của Owner."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/admin-provider-models-deploy-record-2026-12-24.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "node scripts/check-plan-size.mjs",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở Admin → AI Studio → Nhà cung cấp, làm mới danh sách; xem Anthropic có các mã claude-sonnet-5-5, claude-opus-5-5, claude-haiku-5-5 và nhà cung cấp nào hiện «Chưa cấu hình».",
+  "residualRisk": "Chưa gọi bằng tài khoản Admin thật nên chưa kiểm danh sách thật; chưa biết khóa nhà cung cấp nào đã đặt trong bí mật Supabase.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Chỉ tài liệu. Không deploy thêm, không SQL, không bí mật. Mỗi push lên main tự deploy Admin staging.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ tài liệu, không đổi giao diện."
+  },
+  "customerReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ đổi chữ Owner nêu; không đổi trải nghiệm."
+  }
+}
