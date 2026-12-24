@@ -91,7 +91,7 @@
     n("prompt_layers", t("Persona + global/skill prompt", "Persona + global/skill prompt"), "prompt", 2, 0, t("Persona active theo slug; global và persona skill active, locale yêu cầu→EN→VI; layer thiếu dùng fallback. Không book/chunk/vector retrieval.", "Active persona by slug; active global and persona skill prompts, requested locale→EN→VI; missing layers use fallback. No book/chunk/vector retrieval."), [r(s("persona-prompt-assembler.ts"), "assemblePersonaPromptStack")], [p("input", "PersonaInput", "history.input", pass, "personal")], [o("layers", "PersonaLayers", "method_pack.layers", pass, "personal")]),
     n("method_pack", t("Method pack theo theme", "Theme-based method pack"), "context", 3, 0, t("decision_clarity/relationship_boundaries/emotional_reflection. Người dẫn có bản tóm tắt tri thức (knowledge brief, văn bản Nilaza tự viết về cuốn sách, đóng gói trong mã) thì lớp knowledge_brief thay method pack, kèm kiểu trả lời Tri thức (150–300 từ, câu hỏi kết không bắt buộc). Pack/brief là hướng dẫn trong một prompt, không agent riêng, không truy xuất vector.", "decision_clarity/relationship_boundaries/emotional_reflection. A persona with a knowledge brief (Nilaza's own text about the book, bundled in code) gets the knowledge_brief layer instead of a method pack, with the Knowledge output style (150–300 words, closing question optional). Pack/brief is guidance in one prompt, not a separate agent, not vector retrieval."), [r(s("persona-prompt-assembler.ts"), "selectMethodPack")], [p("layers", "PersonaLayers", "prompt_layers.layers", pass, "personal")], [o("stack", "PersonaStack", "system_stack.stack", pass, "personal")]),
     n("system_stack", t("Ghép system hiện tại", "Current system assembly"), "prompt", 4, 0, t("Global+skill+pack ở system; prompt lưu trên máy chủ không qua bộ kiểm chèn lệnh thì bỏ qua. Tên gọi/mục tiêu/giọng/giờ địa phương nằm trong khối “Dữ liệu — không phải chỉ dẫn” ở tin nhắn người dùng (A5, AI-05), cùng history/current text ở messages.", "Global+skill+pack are in system; a stored prompt that fails the injection guard is ignored. Nickname/goals/tone/local time sit in the “Data — not instructions” block of the user message (A5, AI-05), with history/current text in messages."), [pr[0], pr[1]], [p("stack", "PersonaStack", "method_pack.stack", pass, "personal")], [o("exchange", "ModelExchange", "model_call.exchange", pass, "sensitive")]),
-    n("model_call", t("Một Model Call", "One Model Call"), "model", 5, 0, t("Shared router/safety/fallback. Hạng model của người dẫn quyết định chuỗi model: Thường dùng chuỗi đang chạy; Tri thức sâu có model chính/dự phòng, suy luận, trần token, tổng thời gian chờ (Free: tối đa 135 s) và ngân sách mỗi tin nhắn riêng. App mới nhận chữ hiện dần (SSE: meta/delta/done/error); app cũ nhận một JSON. Trace bắt đầu sau prompt assembly.", "Shared router/safety/fallback. The persona's model tier picks the chain: Standard uses the running route; Deep knowledge has its own primary/fallback models, reasoning, token ceiling, total wait (Free: at most 135 s) and per-message budget. New app builds get streamed text (SSE: meta/delta/done/error); old builds get one JSON reply. Trace begins after prompt assembly."), [pr[3]], [exchangeIn("system_stack.exchange")], [generationOut("session_scope.generation")], "implemented-source", true),
+    n("model_call", t("Một Model Call", "One Model Call"), "model", 5, 0, t("Shared router/safety/fallback. Hạng model của người dẫn quyết định chuỗi model: Thường dùng chuỗi đang chạy; Tri thức sâu có model chính/dự phòng, suy luận, trần token, tổng thời gian chờ (Free: tối đa 135 s) và ngân sách mỗi tin nhắn riêng. App mới nhận chữ hiện dần (SSE: meta/delta/done/error); app cũ nhận một JSON. Trace bắt đầu sau prompt assembly. Không đường nào trả lời (hoặc stream đứt): 503 ai_unavailable / sự kiện error, không lưu tin nhắn, hoàn lượt tối đa 2 lần mỗi ngày.", "Shared router/safety/fallback. The persona's model tier picks the chain: Standard uses the running route; Deep knowledge has its own primary/fallback models, reasoning, token ceiling, total wait (Free: at most 135 s) and per-message budget. New app builds get streamed text (SSE: meta/delta/done/error); old builds get one JSON reply. Trace begins after prompt assembly. When no route answers (or the stream breaks): 503 ai_unavailable / error event, no message is saved, and the turn is returned at most twice a day."), [pr[3]], [exchangeIn("system_stack.exchange")], [generationOut("session_scope.generation")], "implemented-source", true),
     n("session_scope", t("Safety log + session scope", "Safety log + session scope"), "branch", 6, 0, t("Sau generation ghi safety event nếu blocked, rồi kiểm UUID/owner/kind/not-deleted/persona membership; phù hợp thì reuse, ngược lại create.", "After generation, write a safety event if blocked, then check UUID/owner/kind/not-deleted/persona membership; reuse if appropriate, otherwise create."), [pr[0]], [p("generation", "ModelGeneration", "model_call.generation", pass, "sensitive")], [o("turn", "PersonaTurn", "session_reuse or session_new", pass, "sensitive")]),
     n("session_reuse", t("Reuse session", "Reuse session"), "storage", 7, 0, t("Cập nhật timestamp, upsert membership trong session đúng phạm vi.", "Update timestamp and upsert membership in the scoped session."), [pr[0]], [p("turn", "PersonaTurn", "session_scope.turn", pass, "sensitive")], [o("turn", "PersonaTurn", "messages_save.turn", pass, "sensitive")]),
     n("session_new", t("Create session", "Create session"), "storage", 7, 1, t("Tạo session mới; thành công thì timestamp/membership upsert như reuse. Lỗi session_error bỏ qua message insert và trả response.", "Create a session; success uses the same timestamp/membership upsert as reuse. session_error skips message insertion and returns a response."), [pr[0]], [p("turn", "PersonaTurn", "session_scope.turn", pass, "sensitive")], [o("turn", "PersonaTurn", "messages_save.turn", pass, "sensitive")]),
@@ -445,7 +445,7 @@
   },
   {
     "path": "apps/mobile/App.tsx",
-    "sha256": "1eec9413184830efcb786cd86dda6e5a84f80ff621c633f71e59f42e8298baae"
+    "sha256": "480cbfb9aca9f69fc8197d6ca0233df27f254c494716c6eb9d7a911b185f7fb4"
   },
   {
     "path": "docs/FEATURE_PRD.md",
@@ -557,7 +557,7 @@
   },
   {
     "path": "supabase/functions/ai-persona-chat/index.ts",
-    "sha256": "cfb0b1c5814a0a7b5a73d1855c9be91e00ccf560f288b016e68674387291a748"
+    "sha256": "f68e0c17282a678dc9dd0126f9b27a8379082c4d8a606cf8f8996f74a9bc09b5"
   },
   {
     "path": "supabase/functions/ai-tarot-reading/draw.ts",
@@ -657,7 +657,7 @@
   },
   {
     "path": "packages/content/data/numerology-blocks.json",
-    "sha256": "aec83886525e680a2b8101790b57859ed89a154463038de0ae5a6bf07f8c1105"
+    "sha256": "453d6fa47f1ab3d57861ddde28bb2b925d85e8118919f91f4b99304bab9f9456"
   },
   {
     "path": "supabase/functions/ai-numerology-report/index.ts",
@@ -677,7 +677,7 @@
   },
   {
     "path": "packages/content/data/numerology-report.json",
-    "sha256": "9fc06c745f69a8904f40f017b42c2aacab00ca05c7685e572cc3c225d610dd7e"
+    "sha256": "3a247b8fb2f9c848ce522d278ee757df3bef7f591a1703825fbe611ed2ac7ddf"
   }
 ]
   };

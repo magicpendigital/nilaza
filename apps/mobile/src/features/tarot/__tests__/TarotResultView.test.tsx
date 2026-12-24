@@ -156,3 +156,14 @@ test("dock saves, asks further and keeps share and report behind the menu", () =
   expect(props.onReport).toHaveBeenCalled();
   expect(props.onShare).not.toHaveBeenCalled();
 });
+
+test("a Premium account sees the same blocks without any Miễn phí / Free tag", () => {
+  for (const language of ["vi", "en"] as const) {
+    const screen = render(
+      <TarotResultView language={language} question="" cards={[card("The Lovers", "Bạn", "Tình Nhân", "Đoạn AI"), card("Two of Cups", "Mối quan hệ", "Hai Cốc", "Nghĩa có sẵn")]}
+        summary="Một câu ngắn." sourceLabel="" extraSections={[]} reflection="" freeBlocks={freeBlocks} hideFreeLabels />
+    );
+    expect(screen.getByText("Viết nháp một tin nhắn, chưa gửi.")).toBeTruthy();
+    expect(screen.queryByText(/Miễn phí|^Free$/i)).toBeNull();
+  }
+});

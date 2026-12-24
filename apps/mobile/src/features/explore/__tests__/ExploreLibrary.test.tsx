@@ -5,7 +5,7 @@ import { CardLibrary, type LibraryCard } from "../../tarot/CardLibrary";
 
 const image = { uri: "https://example.com/card.png" };
 
-test("Explore follows the design and keeps face reading as coming soon", () => {
+test("Explore follows the design and lists no tool that does not work yet", () => {
   const handlers = { onTarot: jest.fn(), onLibrary: jest.fn(), onAstrology: jest.fn(), onNumerology: jest.fn(), onAllDecks: jest.fn(), onAllGuides: jest.fn() };
   const onDeck = jest.fn();
   const onCouncil = jest.fn();
@@ -27,7 +27,8 @@ test("Explore follows the design and keeps face reading as coming soon", () => {
   expect(handlers.onAllDecks).toHaveBeenCalled();
   expect(onDeck).toHaveBeenCalled();
   expect(onCouncil).toHaveBeenCalled();
-  expect(screen.getByLabelText("Xem tướng mặt, sắp có")).toBeTruthy();
+  expect(screen.queryByText("Xem tướng mặt")).toBeNull();
+  expect(screen.queryByText("Sắp có")).toBeNull();
   // The approved synastry wording never promises whether two people "match".
   expect(screen.queryByText(/hợp nhau/)).toBeNull();
 });

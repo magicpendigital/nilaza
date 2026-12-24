@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import type { ImageSourcePropType } from "react-native";
 
 import {
@@ -15,6 +15,7 @@ import {
   ChatThinkingIndicator,
   ChatToast
 } from "../../a2ui";
+import { ChatKeyboardView } from "../../a2ui/keyboard";
 import { chatV5Copy } from "../chat/chatV5Copy";
 import { radius, spacing, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
@@ -131,7 +132,7 @@ export function OracleRoom({
   };
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.shell}>
+    <ChatKeyboardView style={styles.shell}>
       <ChatSurface
         scrollRef={scrollRef}
         contentContainerStyle={turns.length === 0 ? styles.emptyMessages : undefined}
@@ -315,7 +316,7 @@ export function OracleRoom({
           </View>
         ) : null}
       </ChatSurface>
-    </KeyboardAvoidingView>
+    </ChatKeyboardView>
   );
 }
 

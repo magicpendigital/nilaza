@@ -37,22 +37,22 @@ export function buildAstrologyGuidePrompts(selected: AstrologyChartSelection, la
     const label = localizeAstrologyBody(selected.bodyId, language);
     const sign = localizeAstrologySign(selected.sign, language);
     const theme = themes[selected.bodyId]?.[vi ? 0 : 1] ?? label;
-    return vi ? [`${label} ở ${sign} gợi tôi quan sát ${theme} như thế nào?`,
-      `Với ${label} ở ${sign}, tôi có thể thử một bước nhỏ nào về ${theme}?`]
+    return vi ? [`${label} ở ${sign} gợi mình quan sát ${theme} như thế nào?`,
+      `Với ${label} ở ${sign}, mình có thể thử một bước nhỏ nào về ${theme}?`]
       : [`What might my ${label} in ${sign} invite me to notice about ${theme}?`,
         `With ${label} in ${sign}, what small step could I try around ${theme}?`];
   }
   if (selected.kind === "aspect") {
     const pair = `${localizeAstrologyBody(selected.bodyA, language)} ${vi ? "và" : "and"} ${localizeAstrologyBody(selected.bodyB, language)}`;
     const name = aspectName(selected.aspectType, language);
-    return vi ? [`Góc ${name} giữa ${pair} gợi tôi phối hợp hai nhu cầu ra sao?`, `Với góc ${name} giữa ${pair}, một thử nghiệm nhỏ nào giúp tôi lắng nghe cả hai?`]
+    return vi ? [`Góc ${name} giữa ${pair} gợi mình phối hợp hai nhu cầu ra sao?`, `Với góc ${name} giữa ${pair}, một thử nghiệm nhỏ nào giúp mình lắng nghe cả hai?`]
       : [`How could I work with both themes in the ${name} between ${pair}?`, `What small experiment could help me listen to both themes in the ${name} between ${pair}?`];
   }
   const sign = localizeAstrologySign(selected.sign, language);
   return selected.kind === "house"
-    ? vi ? [`Nhà ${selected.house} ở ${sign} gợi tôi chú ý điều gì?`, `Tôi có thể thử bước nhỏ nào trong chủ đề Nhà ${selected.house} ở ${sign}?`]
+    ? vi ? [`Nhà ${selected.house} ở ${sign} gợi mình chú ý điều gì?`, `Mình có thể thử bước nhỏ nào trong chủ đề Nhà ${selected.house} ở ${sign}?`]
       : [`What might House ${selected.house} in ${sign} invite me to notice?`, `What small step could I try around House ${selected.house} in ${sign}?`]
-    : vi ? [`Biểu tượng ${sign} gợi tôi suy ngẫm điều gì?`, `Tôi có thể dùng lăng kính ${sign} để quan sát một tình huống cụ thể ra sao?`]
+    : vi ? [`Biểu tượng ${sign} gợi mình suy ngẫm điều gì?`, `Mình có thể dùng lăng kính ${sign} để quan sát một tình huống cụ thể ra sao?`]
       : [`What could the symbol of ${sign} invite me to reflect on?`, `How could I use the ${sign} lens to reflect on a specific situation?`];
 }
 

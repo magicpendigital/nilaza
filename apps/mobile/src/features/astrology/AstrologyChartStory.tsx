@@ -981,7 +981,7 @@ function AstrologyChartStoryStage({
                 {onReflection ? (
                   <SheetAction
                     icon="create-outline"
-                    label={vi ? "Viết điều tôi nhận ra" : "Write what I notice"}
+                    label={vi ? "Viết điều mình nhận ra" : "Write what I notice"}
                     onPress={() =>
                       onReflection(
                         local(chapter.title, language),

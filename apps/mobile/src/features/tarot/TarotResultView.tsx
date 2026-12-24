@@ -45,6 +45,8 @@ export type TarotResultViewProps = {
   /** The personal note ("Lời nhắn riêng"); sits before the three free blocks. */
   freeNote?: ReactNode;
   onWriteJournal?: (prompt: string) => void;
+  /** Premium account (Owner 10/12): the «Miễn phí» tags are not shown. Free accounts keep them. */
+  hideFreeLabels?: boolean;
   /** Rendered after the free blocks: the place where the paid parts hook in (full report, clarifying card). */
   children?: ReactNode;
 };
@@ -60,7 +62,7 @@ function FreeBadge({ vi }: { vi: boolean }) {
   return <Text style={s.badge}>{vi ? "Miễn phí" : "Free"}</Text>;
 }
 
-export function TarotResultView({ language, question, cards, summary, sourceLabel, extraSections, reflection, reflectionIsAi, reflectionSourceUnknown, freeBlocks, hideFreeBlocks, freeNote, onWriteJournal, children }: TarotResultViewProps) {
+export function TarotResultView({ language, question, cards, summary, sourceLabel, extraSections, reflection, reflectionIsAi, reflectionSourceUnknown, freeBlocks, hideFreeBlocks, freeNote, onWriteJournal, hideFreeLabels = false, children }: TarotResultViewProps) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
@@ -100,7 +102,7 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
         <View style={s.block} accessibilityLabel={vi ? "Các lá nói gì với nhau" : "What the cards say to each other"}>
           <View style={s.blockHead}>
             <Text style={s.kicker}>{vi ? "Các lá nói gì với nhau" : "What the cards say to each other"}</Text>
-            <FreeBadge vi={vi} />
+            {hideFreeLabels ? null : <FreeBadge vi={vi} />}
           </View>
           <Text style={s.blockTitle} accessibilityRole="header">{freeBlocks.pairing.headline}</Text>
           <View style={s.rules}>
@@ -119,7 +121,7 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
         <View style={s.block} accessibilityLabel={vi ? "Một bước nhỏ, nếu bạn muốn" : "One small step, if you like"}>
           <View style={s.blockHead}>
             <Text style={s.kicker}>{vi ? "Một bước nhỏ, nếu bạn muốn" : "One small step, if you like"}</Text>
-            <FreeBadge vi={vi} />
+            {hideFreeLabels ? null : <FreeBadge vi={vi} />}
           </View>
           <Text style={[s.body, s.blockText]}>{freeBlocks.step.trim()}</Text>
           <Text style={s.source}>{freeBlocks.stepByFirstCard
@@ -132,7 +134,7 @@ export function TarotResultView({ language, question, cards, summary, sourceLabe
         <View style={s.block} accessibilityLabel={vi ? "Câu hỏi để viết" : "A question to write about"}>
           <View style={s.blockHead}>
             <Text style={s.kicker}>{vi ? "Câu hỏi để viết" : "A question to write about"}</Text>
-            <FreeBadge vi={vi} />
+            {hideFreeLabels ? null : <FreeBadge vi={vi} />}
           </View>
           <Text style={s.reflectionText}>“{writePrompt}”</Text>
           {onWriteJournal ? (

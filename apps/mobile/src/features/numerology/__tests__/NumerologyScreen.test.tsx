@@ -262,16 +262,16 @@ describe("Lô 5: Nhịp thời gian, Hợp số, Lời nhắn riêng", () => {
     expect(screen.getByLabelText("Năm").props.value).toBe("");
   });
 
-  test("Lời nhắn riêng is a 'Sắp có' card and makes no request", async () => {
+  test("Lời nhắn riêng is hidden when it cannot work, and makes no request", async () => {
     const fetchMock = jest.fn(() => { throw new Error("network"); });
     const original = globalThis.fetch;
     (globalThis as { fetch: unknown }).fetch = fetchMock;
     const screen = render(<NumerologyScreen language="vi" initialBirthDate="2000-03-15" onBack={jest.fn()} />);
     await act(async () => { fireEvent.press(screen.getByText("Xem bản đồ số của mình")); });
-    expect(within(screen.getByTestId("private-message-card")).getByText("Lời nhắn riêng")).toBeTruthy();
-    expect(screen.getByTestId("private-message-soon").props.children).toBe("Sắp có");
+    expect(screen.queryByTestId("private-message-card")).toBeNull();
+    expect(screen.queryByText("Lời nhắn riêng")).toBeNull();
+    expect(screen.queryByTestId("private-message-soon")).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
-    expect(screen.queryByTestId("private-message-action")).toBeNull();
     (globalThis as { fetch: unknown }).fetch = original;
   });
 
@@ -282,7 +282,7 @@ describe("Lô 5: Nhịp thời gian, Hợp số, Lời nhắn riêng", () => {
     await act(async () => { fireEvent.press(screen.getByText("Xem bản đồ số của mình")); });
     expect(screen.queryByTestId("private-message-soon")).toBeNull();
     fireEvent.press(screen.getByTestId("private-message-action"));
-    expect(within(screen.getByTestId("private-message-consent")).getByText(/ở lại trên điện thoại này/)).toBeTruthy();
+    expect(within(screen.getByTestId("private-message-consent")).getByText(/họ tên và ngày sinh không đi kèm/)).toBeTruthy();
     expect(request).not.toHaveBeenCalled();
     fireEvent.press(screen.getByTestId("private-message-cancel"));
     expect(screen.queryByTestId("private-message-consent")).toBeNull();

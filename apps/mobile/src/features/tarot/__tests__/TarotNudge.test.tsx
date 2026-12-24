@@ -132,3 +132,14 @@ test("the older prediction card's own keep button reads Giữ câu của mình",
   expect(screen.getByText("Gợi ý cách hỏi để thấy rõ hơn")).toBeTruthy();
   expect(screen.getByText("Giữ câu của mình")).toBeTruthy();
 });
+
+test("a Premium account gets the same card without the Miễn phí label or hint", () => {
+  const screen = render(
+    <TarotAskStep language="vi" question={far} onQuestionChange={jest.fn()} topic="career" topics={topics} onTopicChange={jest.fn()}
+      examples={[]} spreads={spreads} spreadId="daily-one" onSpreadChange={jest.fn()}
+      deck={{ name: "Rose Mirror", detail: "Gợi ý", cover: { uri: "cover" } }} onChangeDeck={jest.fn()} onOpenRhythm={jest.fn()} hideFreeLabels />
+  );
+  wait(NUDGE_DELAY_MS);
+  expect(screen.getByTestId("tarot-nudge-rhythm").props.accessibilityHint).toBeUndefined();
+  expect(screen.queryByText("Miễn phí", { includeHiddenElements: true })).toBeNull();
+});

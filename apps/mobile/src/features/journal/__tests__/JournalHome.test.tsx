@@ -65,3 +65,9 @@ test("an empty journal shows the empty state and a weekly invitation", () => {
   expect(screen.getByText("Trống")).toBeTruthy();
   expect(screen.getByText("Khi viết, bạn có thể chọn một cảm xúc để nhìn lại tuần của mình.")).toBeTruthy();
 });
+
+test("the privacy line says the journal is synced to the account, not only kept on the phone", () => {
+  const { screen } = renderJournal();
+  expect(screen.getByText("Lưu trên máy này · đồng bộ với tài khoản của bạn khi có mạng")).toBeTruthy();
+  expect(screen.queryByText(/Chỉ bạn thấy/)).toBeNull();
+});

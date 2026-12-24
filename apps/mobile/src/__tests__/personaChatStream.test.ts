@@ -186,6 +186,30 @@ describe("streamPersonaReply", () => {
     expect(mockFetch).not.toHaveBeenCalled();
   });
 
+  it("never shows canned text as the guide's reply, whichever server version answers", async () => {
+    const canned = { text: "… safe response while the AI connection is restored …", moderationStatus: "fallback" };
+    const streamFetch = jest.fn()
+      // Deployed today: 200 with the canned text, as a stream or as JSON.
+      .mockResolvedValueOnce(sseResponse([event("meta", { deadlineMs: 135000 }), event("done", canned)]))
+      .mockResolvedValueOnce(jsonResponse(200, canned))
+      // New server: the turn is given back and nothing is sent as a reply.
+      .mockResolvedValueOnce(sseResponse([event("meta", { deadlineMs: 135000 }), event("error", { code: "ai_unavailable", retryable: true, turnReturned: true })]))
+      .mockResolvedValueOnce(jsonResponse(503, { error: "ai_unavailable", turnReturned: true }));
+    for (let server = 0; server < 4; server += 1) {
+      await expect(run(streamFetch)).rejects.toMatchObject({ name: "BackendUnavailableError", reason: "busy" });
+    }
+    mockFetch.mockResolvedValueOnce({ ok: true, status: 200, json: async () => canned });
+    await expect(run(null)).rejects.toMatchObject({ reason: "busy" });
+    mockFetch.mockResolvedValueOnce({ ok: false, status: 503, json: async () => ({ error: "ai_unavailable" }) });
+    await expect(run(null)).rejects.toMatchObject({ reason: "busy", status: 503 });
+  });
+
+  it("still answers a crisis message on the device when the server has no answer", async () => {
+    fallback.mockReturnValue({ text: "Gọi 115.", moderationStatus: "blocked", safety: "crisis" });
+    const streamFetch = jest.fn().mockResolvedValue(jsonResponse(200, { text: "canned", moderationStatus: "fallback" }));
+    await expect(run(streamFetch)).resolves.toMatchObject({ text: "Gọi 115.", safety: "crisis" });
+  });
+
   it("keeps the partial text when the stream is interrupted after text was shown", async () => {
     const streamFetch = jest.fn().mockResolvedValue(sseResponse([
       event("meta", { deadlineMs: 135000 }),

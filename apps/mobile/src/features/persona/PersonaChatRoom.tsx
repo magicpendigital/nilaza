@@ -1,9 +1,10 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { ImageSourcePropType, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ImageSourcePropType, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { NativeScrollEvent, NativeSyntheticEvent } from "react-native";
 
 import { ChatActionRow, ChatComposer, ChatMessageBubble, ChatRoomHeader, ChatSessionSummary, ChatSurface, ChatThinkingIndicator, QuickReplyRail } from "../../a2ui";
+import { ChatKeyboardView } from "../../a2ui/keyboard";
 import { alpha, layout, radius, spacing, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import { CrisisSupportCard, crisisSupportCopy } from "../safety/CrisisSupportCard";
@@ -200,7 +201,7 @@ export function PersonaChatRoom({
     : undefined;
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.shell}>
+    <ChatKeyboardView style={styles.shell}>
       <ChatSurface
         scrollRef={scrollRef}
         onContentSizeChange={onContentSizeChange}
@@ -465,7 +466,7 @@ export function PersonaChatRoom({
           onClose={() => setGuideFitSummaryOpen(false)}
         />
       ) : null}
-    </KeyboardAvoidingView>
+    </ChatKeyboardView>
   );
 }
 

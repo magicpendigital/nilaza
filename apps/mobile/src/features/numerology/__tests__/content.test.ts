@@ -83,7 +83,7 @@ test("Lô 5 keys: personal cycles, pinnacles, challenges, relationship and the p
       expect(texts).toContain(value);
     }
   }
-  expect(content.privateMessageCard("vi").consentBody).toContain("Họ tên và ngày sinh của bạn ở lại trên điện thoại này");
+  expect(content.privateMessageCard("vi").consentBody).toContain("họ tên và ngày sinh không đi kèm");
   expect(content.privateMessageCard("vi").soon).toBe("Sắp có");
   // The walk used by the banned-word test reaches the new keys.
   expect(texts).toContain(content.relationshipPair("same", "vi").common);

@@ -95,6 +95,10 @@ export function mapDailyInsight(value: unknown): DailyInsight | null {
   };
 }
 
+// chat_messages has no column for it: a canned reply stored by ai-persona-chat (before 2026-12-24, or a safety block at
+// the provider) is recognised by its fixed wording, so it stays labelled after a history sync.
+const cannedReply = /đang tạm phản hồi theo hướng an toàn trong khi kết nối AI được khôi phục|is temporarily using a safe response while the AI connection is restored/;
+
 export function mapPersonaMessages(rows: unknown[], personas: Persona[]): ChatMessage[] {
   return rows.flatMap(value => {
     const row = record(value);
@@ -107,11 +111,12 @@ export function mapPersonaMessages(rows: unknown[], personas: Persona[]): ChatMe
     // Old rows can legitimately reference a retired guide. Do not let one
     // legacy row prevent the rest of this person's history from syncing.
     if (!persona) return [];
+    const content = text(row, "content");
     return [{
       id: text(row, "id"), personaId: persona.id, role: row.role,
-      text: text(row, "content"), createdAt: text(row, "created_at"),
+      text: content, createdAt: text(row, "created_at"),
       promptVersionId: typeof row.prompt_version_id === "string" ? row.prompt_version_id : undefined,
-      uiMetadata: { sessionId: text(row, "session_id"), remote: true }
+      uiMetadata: { sessionId: text(row, "session_id"), remote: true, ...(row.role === "guide" && cannedReply.test(content) ? { fallback: true } : {}) }
     }];
   });
 }
@@ -119,4 +124,86 @@ export function mapPersonaMessages(rows: unknown[], personas: Persona[]): ChatMe
 export function mergeById<T extends { id: string }>(local: T[], remote: T[]): T[] {
   const ids = new Set(local.map(item => item.id));
   return [...local, ...remote.filter(item => !ids.has(item.id))];
+}
+
+// ai-persona-chat stores neither the device id nor the request id, so a message written on this device can only be
+// recognised by what it says. Every pairing is one device message to one server row: the same text sent twice stays two.
+/** Same server chat: wide enough for a message retried later ("Thử lại" keeps its first time) or a wrong device clock. */
+const SAME_CHAT_WINDOW_MS = 48 * 60 * 60 * 1000;
+/** Chat ids differ (the app was left before the reply named the server chat): only a near-simultaneous send matches. */
+const OTHER_CHAT_WINDOW_MS = 5 * 60 * 1000;
+const serverId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const chatOf = (message: ChatMessage) => String(message.uiMetadata?.sessionId ?? "");
+// Database times carry microseconds; keep milliseconds so every JS engine can read them.
+const timeOf = (message: ChatMessage) => Date.parse(message.createdAt.replace(/(\.\d{3})\d+/, "$1"));
+const withMetadata = (message: ChatMessage, patch: Record<string, string>): ChatMessage =>
+  ({ ...message, uiMetadata: { ...message.uiMetadata, ...patch } });
+
+/**
+ * Device messages plus server history without showing a turn twice. The device copy wins (stable id) and remembers
+ * its server row in `uiMetadata.remoteId`; server copies an earlier sync already stored are folded back the same way.
+ */
+export function mergePersonaMessages(local: ChatMessage[], remote: ChatMessage[]): ChatMessage[] {
+  const own = local.filter(message => message.uiMetadata?.remote !== true);
+  const claimed = new Set(own.flatMap(message => [message.id, String(message.uiMetadata?.remoteId ?? "")]));
+  const rows = new Map<string, ChatMessage>();
+  for (const row of [...local.filter(message => message.uiMetadata?.remote === true), ...remote]) {
+    if (!claimed.has(row.id) && !rows.has(row.id)) rows.set(row.id, row);
+  }
+
+  const candidates = own.filter(message => !message.uiMetadata?.remoteId).flatMap(message => [...rows.values()].flatMap(row => {
+    if (row.personaId !== message.personaId || row.role !== message.role || row.text !== message.text) return [];
+    const sameChat = chatOf(row) === chatOf(message);
+    const apart = Math.abs(timeOf(row) - timeOf(message));
+    return apart <= (sameChat ? SAME_CHAT_WINDOW_MS : OTHER_CHAT_WINDOW_MS) ? [{ message, row, sameChat, apart }] : [];
+  })).sort((a, b) => Number(b.sameChat) - Number(a.sameChat) || a.apart - b.apart);
+  const pairs = new Map<ChatMessage, ChatMessage>();
+  const taken = new Set<string>();
+  for (const { message, row } of candidates) {
+    if (pairs.has(message) || taken.has(row.id)) continue;
+    pairs.set(message, row);
+    taken.add(row.id);
+  }
+
+  // A device chat that never learned its server id takes the newest server chat its messages were found in.
+  const chatKey = (message: ChatMessage) => `${message.personaId}:${chatOf(message)}`;
+  const adopted = new Map<string, string>();
+  [...pairs].filter(([message]) => !serverId.test(chatOf(message)))
+    .sort(([, a], [, b]) => timeOf(a) - timeOf(b))
+    .forEach(([message, row]) => adopted.set(chatKey(message), chatOf(row)));
+  const chatNow = (message: ChatMessage) => adopted.get(chatKey(message)) ?? chatOf(message);
+  // Other rows of a paired server chat (a reply the device never received) belong to the same conversation.
+  const alias = new Map<string, string>();
+  for (const [message, row] of pairs) if (!alias.has(chatOf(row))) alias.set(chatOf(row), chatNow(message));
+  const placed = (row: ChatMessage) => {
+    const chat = alias.get(chatOf(row));
+    return chat && chat !== chatOf(row) ? withMetadata(row, { sessionId: chat }) : row;
+  };
+
+  // The server writes a question and its reply in one insert, so they share a chat and a time.
+  const turnOf = (row: ChatMessage) => `${chatOf(row)}|${row.createdAt}`;
+  const stored = new Set(local.map(message => message.id));
+  const fresh = [...rows.values()].filter(row => !taken.has(row.id) && !stored.has(row.id))
+    .sort((a, b) => (timeOf(a) - timeOf(b)) || Number(a.role === "guide") - Number(b.role === "guide"));
+  const questions = new Set([...pairs].filter(([message]) => message.role === "user").map(([, row]) => turnOf(row)));
+  const replies = new Map(fresh.filter(row => row.role === "guide" && questions.has(turnOf(row))).map(row => [turnOf(row), row]));
+
+  const merged = local.flatMap(message => {
+    if (message.uiMetadata?.remote === true) return rows.has(message.id) && !taken.has(message.id) ? [placed(message)] : [];
+    const row = pairs.get(message);
+    const chat = chatNow(message);
+    const moved = chat === chatOf(message) ? message : withMetadata(message, { sessionId: chat });
+    if (!row) return [moved];
+    const kept = withMetadata(moved, { remoteId: row.id });
+    const reply = message.role === "user" ? replies.get(turnOf(row)) : undefined;
+    return reply ? [kept, placed(reply)] : [kept];
+  });
+  // Rows new to this device go by time inside their chat, so a chat does not end on an older question.
+  const shown = new Set(merged.map(message => message.id));
+  for (const row of fresh.filter(item => !shown.has(item.id)).map(placed)) {
+    const later = merged.findIndex(message => chatKey(message) === chatKey(row) && timeOf(message) > timeOf(row));
+    merged.splice(later < 0 ? merged.length : later, 0, row);
+  }
+  return merged;
 }

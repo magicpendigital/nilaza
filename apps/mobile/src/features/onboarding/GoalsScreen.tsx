@@ -47,7 +47,7 @@ export function GoalsScreen({ language, choices, selected, saving, error, onTogg
             </Text>
           </View>
         ) : null}
-        <Text style={styles.privacy}>{vi ? "Lưu trên máy bạn; xóa bất cứ lúc nào trong mục Tôi." : "Saved on your device; delete it anytime in Me."}</Text>
+        <Text style={styles.privacy}>{vi ? "Lưu trên máy này và đồng bộ với tài khoản của bạn khi có mạng." : "Saved on this device and synced to your account when you are online."}</Text>
       </View>
 
       {error ? <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.error}>{error}</Text> : null}

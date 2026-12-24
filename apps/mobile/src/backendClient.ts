@@ -602,6 +602,16 @@ export async function deleteAllAiFeedback(options: BackendOptions): Promise<void
   if (!result || result.schemaVersion !== AI_FEEDBACK_SCHEMA || result.operation !== "delete_all" || !Number.isSafeInteger(result.deletedCount) || Number(result.deletedCount) < 0) throw new FeedbackRequestError("invalid_feedback_receipt", 502);
 }
 
+/**
+ * A server answer marked "fallback" is canned text, not the guide's reply (ai-persona-chat before 2026-12-24 sends it
+ * with 200; newer ones answer 503 ai_unavailable or a stream `error`). All of them mean: no answer, say so and offer
+ * Retry. The device's own offline stand-in (`fallback()`) is not affected.
+ */
+function personaAnswer(result: PersonaReplyResult): PersonaReplyResult {
+  if (result.moderationStatus === "fallback") throw new BackendUnavailableError("busy");
+  return result;
+}
+
 export async function generatePersonaReply(
   input: PersonaReplyInput,
   fallback: () => PersonaReplyResult,
@@ -609,7 +619,7 @@ export async function generatePersonaReply(
 ): Promise<PersonaReplyResult> {
   try {
     const backendResult = await postJson<PersonaReplyInput, PersonaReplyResult>("/ai/persona-chat", input, generationOptions(options, generationTimeoutMs.persona), undefined, "limits", true);
-    return backendResult ?? fallback();
+    return backendResult ? personaAnswer(backendResult) : fallback();
   } catch (error) {
     return localSafetyReplyOrThrow(error, fallback);
   }
@@ -871,7 +881,7 @@ export async function streamPersonaReply(
       if (!response.ok) throw new BackendUnavailableError("busy", response.status);
       const result = await response.json().catch(() => null) as PersonaReplyResult | null;
       if (!result || typeof result.text !== "string") throw new BackendUnavailableError("busy", 502);
-      return result;
+      return personaAnswer(result);
     }
 
     const reader = response.body?.getReader?.();
@@ -938,7 +948,7 @@ export async function streamPersonaReply(
     const finalOutcome = outcome as PersonaStreamOutcome | null;
     if (finalOutcome?.kind === "done") {
       try { Promise.resolve(reader.cancel?.()).catch(() => undefined); } catch { /* closed */ }
-      return finalOutcome.result;
+      return personaAnswer(finalOutcome.result);
     }
     if (finalOutcome?.kind === "error") {
       if (!sawDelta) throw new BackendUnavailableError("busy", 502);
@@ -1460,6 +1470,17 @@ export async function deleteAstrologyAiReports(input: BackendOptions) {
   await readPersonal(sb.rpc("astrology_soft_delete_reports", { p_client_chart_id: null }), scopedOptions);
 }
 // --- end Astrology -----------------------------------------------------------------------------------
+
+/**
+ * The account's saved birth details (RLS: own rows only). Without this, "clear birth profile" only emptied the phone and
+ * the old row came back on a new device: profile-upsert does not overwrite it with empty values.
+ */
+export async function deleteBirthProfile(input: BackendOptions) {
+  const options = currentOptions(input);
+  if (!options.authToken || !options.userId) return;
+  const { sb, options: scopedOptions } = personalClient(options);
+  await readPersonal(sb.from("birth_profiles").delete().eq("user_id", options.userId), scopedOptions);
+}
 
 export async function syncUserProfile(
   input: ProfileSyncInput,

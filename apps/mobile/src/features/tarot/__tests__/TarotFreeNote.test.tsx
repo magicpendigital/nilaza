@@ -19,6 +19,14 @@ describe("TarotFreeNote box", () => {
     expect(screen.getByText(/không phải lời phán/)).toBeTruthy();
   });
 
+  it("shows no MIỄN PHÍ tag to a Premium account", () => {
+    const screen = render(<TarotFreeNote language="vi" state={note} onRetry={jest.fn()} hideFreeLabels />);
+    expect(screen.getByText("LỜI NHẮN RIÊNG CHO BẠN")).toBeTruthy();
+    expect(screen.queryByText(/MIỄN PHÍ/)).toBeNull();
+    const writing = render(<TarotFreeNote language="en" state={{ kind: "writing" }} reduceMotion onRetry={jest.fn()} hideFreeLabels />);
+    expect(writing.queryByText(/FREE/)).toBeNull();
+  });
+
   it("takes one feedback tap, then thanks", () => {
     const onFeedback = jest.fn();
     const screen = render(<TarotFreeNote language="vi" state={note} onRetry={jest.fn()} onFeedback={onFeedback} />);

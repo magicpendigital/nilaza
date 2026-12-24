@@ -69,7 +69,7 @@ test("Premium flow: consent, one request with numbers only, the report is saved 
   const screen = render(<NumerologyReport map={map} language="vi" storage={storage} onRequestReport={onRequestReport} onWriteJournal={onWriteJournal} />);
   await waitFor(() => expect(screen.getByTestId("numerology-report-consent")).toBeTruthy());
   const consent = within(screen.getByTestId("numerology-report-consent"));
-  expect(consent.getByText(/Họ tên và ngày sinh của bạn ở lại trên điện thoại này/)).toBeTruthy();
+  expect(consent.getByText(/họ tên và ngày sinh không đi kèm/)).toBeTruthy();
   expect(consent.getByText(/nhiều nhà cung cấp/)).toBeTruthy();
   fireEvent.press(screen.getByTestId("numerology-report-cancel"));
   expect(onRequestReport).not.toHaveBeenCalled();

@@ -366,7 +366,7 @@ export function MythologyWorld({
             <Text style={s.question}>{local(chapter.question, language)}</Text>
             {!!onReflection && (
               <Control
-                label={vi ? "Viết suy ngẫm của tôi" : "Write my reflection"}
+                label={vi ? "Viết suy ngẫm của mình" : "Write my reflection"}
                 onPress={() =>
                   onReflection(
                     local(chapter.title, language),

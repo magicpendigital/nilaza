@@ -55,6 +55,15 @@ class MainActivity : ReactActivity() {
           return
       }
 
+      // Android 16 (targetSdk 36): ReactActivity sends Back to JS through an OnBackPressedCallback,
+      // and super.invokeDefaultOnBackPressed() disables that callback and never enables it again.
+      // A root activity is only moved to the background and reused, so Back would stop reaching JS.
+      // Move the task ourselves. A non-root activity falls through and is finished.
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA && isTaskRoot) {
+          moveTaskToBack(false)
+          return
+      }
+
       // Use the default back button implementation on Android S
       // because it's doing more than [Activity.moveTaskToBack] in fact.
       super.invokeDefaultOnBackPressed()

@@ -1,7 +1,7 @@
 import { FeedbackPanel, type FeedbackPanelTarget } from "./src/features/feedback/FeedbackPanel";
 import { submitAiFeedback, exportAiFeedback, deleteAllAiFeedback, BackendLimitError, BackendUnavailableError } from "./src/backendClient";
 import { createAnswerAttempt, parseAnswerProvenance, type AnswerProvenance } from "../../packages/ai-contracts/answer-provenance";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { OwnerHub } from "./src/features/owner/OwnerHub";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { EBGaramond_400Regular } from "@expo-google-fonts/eb-garamond/400Regular";
@@ -65,6 +65,7 @@ import {
   OracleTurnResult,
   deleteAstrologyAiReportForChart,
   deleteAstrologyAiReports,
+  deleteBirthProfile,
   generateDailyInsight,
   requestAccountDeletion,
   generateDailyZodiacPulse,
@@ -286,7 +287,8 @@ import { AstrologyExperience } from "./src/features/astrology/AstrologyExperienc
 import { reduceAstrologyAiAway, type AstrologyAiAway, type AstrologyAiAwayEvent } from "./src/features/astrology/astrologyAiAway";
 import { clearAstrologyBirthData, removeSavedChart, type AstrologyPersistence, type SavedChart } from "./src/features/astrology/persistence";
 import { buildSafeAstrologyContext } from "./src/features/astrology/handoff";
-import { mapDailyInsight, mapJournalRows, mapPersonaMessages, mapProfileSnapshot, mergeById, resolveRestoredProfile, shouldReadRemoteProfile } from "./src/auth/personalData";
+import { BIRTH_SYNCED_KEY, birthSignature } from "./src/auth/birthSync";
+import { mapDailyInsight, mapJournalRows, mapPersonaMessages, mapProfileSnapshot, mergeById, mergePersonaMessages, resolveRestoredProfile, shouldReadRemoteProfile } from "./src/auth/personalData";
 import { buildDevicePushRegistration, requestNotificationPermission, subscribeToNotificationResponses } from "./src/notifications";
 import {
   canViewContentTier,
@@ -298,6 +300,8 @@ import {
   type OwnerTierPreview,
 } from "./src/features/owner/tierPreview";
 import { accountTierPolicy, premiumOnSale, resolveAccountTier } from "./src/features/owner/accountTierPolicy";
+import { chatBackMode, journalBackStep, profileBackTarget, signedOutBackStep, trackInFlight, type ProfileSection } from "./src/navigation/backTargets";
+import { tarotHandoffPreset } from "./src/navigation/tarotHandoff";
 import { PaywallPanel } from "./src/features/billing/PaywallPanel";
 import { paywallEnabled } from "./src/features/billing/paywallAccess";
 import { PlanScreen } from "./src/features/billing/PlanScreen";
@@ -1362,7 +1366,6 @@ const copy = {
     generatingReading: "Đang mở trải bài...",
     tarotError: "Chưa tạo được lời diễn giải. Các lá bạn đã rút vẫn được giữ nguyên.",
     retry: "Thử lại",
-    freePlan: "Gói miễn phí",
     credits: "Lượt dùng",
     premiumPreview: "Xem trước gói Premium",
     restorePreview: "Khôi phục giao dịch sẽ có khi gói Premium ra mắt.",
@@ -1465,7 +1468,6 @@ const copy = {
     generatingReading: "Opening your spread...",
     tarotError: "The reading could not be created yet. The cards were still selected safely in app.",
     retry: "Retry",
-    freePlan: "Free plan",
     credits: "Credits",
     premiumPreview: "Premium preview",
     restorePreview: "Restoring purchases will be available when Premium launches.",
@@ -2216,8 +2218,8 @@ function buildOracleFallbackResult(text: string, language: Language): OracleTurn
       ? "Nếu bạn muốn nhìn qua lá số, mình sẽ mở phần Chiêm tinh. Lá số cần ngày, giờ và nơi sinh của bạn."
       : "If you would like to look through your chart, I will open Astrology. A chart needs your birth date, time and place.",
     journal_handoff: language === "vi"
-      ? "Điều này có vẻ đáng được giữ lại. Bạn có thể viết vài dòng vào Nhật ký, chỉ lưu trên thiết bị của bạn."
-      : "This seems worth keeping. You can write a few lines in your Journal, saved only on your device.",
+      ? "Điều này có vẻ đáng được giữ lại. Bạn có thể viết vài dòng vào Nhật ký."
+      : "This seems worth keeping. You can write a few lines in your Journal.",
     safety_redirect: localizedText(safetyRules.safeFallbacks, language)
   };
   return {
@@ -3086,6 +3088,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   });
   const [syncAttempt, setSyncAttempt] = useState(0);
   const storage = useMemo(() => createAccountStorage(scope, () => setStorageError(true)), [scope]);
+  const birthSyncRef = useRef({ synced: "", clearing: false, pending: Promise.resolve() as Promise<unknown> });
   const { loadJson, saveJson } = storage;
   const journalDraftStore = useMemo(() => createJournalDraftStore({
     read: () => storage.loadJson(journalDraftStorageKey, null),
@@ -3479,7 +3482,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         const [savedProfile, savedBirthProfile, savedOracleMemoryConsent, savedArtifacts, savedPrompts,
           savedSelectedDeckId, savedRevealedTodayPulseKey, savedFavoritePersonaIds, savedNotificationPreferences,
           savedDevicePushRegistration, savedInAppNotifications, savedGenerationActivities, savedMessages, savedOracle, savedJournal,
-          savedInsight, savedUsage, savedSafety, savedHiddenIds, savedJournalState, savedDeviceLanguage] = await Promise.all([
+          savedInsight, savedUsage, savedSafety, savedHiddenIds, savedJournalState, savedDeviceLanguage, savedBirthSynced] = await Promise.all([
           loadJson<Profile | null>("nilaza.profile", null),
           loadJson<BirthProfileDraft | null>(birthProfileStorageKey, null),
           loadJson<OracleMemoryConsent>("nilaza.oracleMemoryConsent", { journalMemory: false, birthProfile: false }),
@@ -3500,7 +3503,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
           loadJson<SafetyEvent[]>("nilaza.safetyEvents", []),
           loadJson<string[]>("nilaza.hiddenJournalIds", []),
           loadJson<unknown>(journalStateKey, null),
-          loadDeviceLanguagePreference()
+          loadDeviceLanguagePreference(),
+          loadJson<string>(BIRTH_SYNCED_KEY, "")
         ]);
         if (active && scope.active) setLocalHydrated(true);
         // Recover an existing cloud profile by its verified owner, not by guessing
@@ -3522,6 +3526,10 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         if (!active || !scope.active) return;
         const restoredProfile = resolveRestoredProfile(savedProfile, remoteProfile?.profile, fallbackProfile);
         const restoredBirth = savedBirthProfile ?? remoteProfile?.birth ?? defaultBirthProfile;
+        // Details that came from the account are already there.
+        birthSyncRef.current.synced = !savedBirthProfile && remoteProfile?.birth
+          ? birthSignature({ ...remoteProfile.birth, birthTimeKnown: !remoteProfile.birth.birthTimeUnknown })
+          : savedBirthSynced;
         setProfile({ ...restoredProfile, goals: migrateGoals(restoredProfile.goals ?? []), language: normalizeLanguage(restoredProfile.language) });
         setBirthDate(restoredBirth.birthDate ?? "");
         setBirthTime(restoredBirth.birthTime ?? "");
@@ -3585,7 +3593,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     void Promise.all([
       apply(() => getAllPersonaChatMessages(backendOptions), rows => {
         const mapped = mapPersonaMessages(rows, personas);
-        setMessages(current => mergeById(current, mapped));
+        setMessages(current => mergePersonaMessages(current, mapped));
       }, "chat"),
       // Oracle endpoint currently writes usage/safety only. Keep its account-local turns.
       apply(() => getJournalEntries(backendOptions), async rows => {
@@ -3990,8 +3998,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       setChatMode("council");
       navigate("chat");
     } else if (activity.feature === "tarot_reading") {
-      setScreen("tarot");
-      setTarotStage(activity.status === "ready" ? "result" : "draw");
+      if (activity.status === "ready") openReadyTarotReading();
+      else {
+        setScreen("tarot");
+        setTarotStage("draw");
+      }
     } else {
       setScreen("astrology");
       setAstrologyStage(activity.status === "ready" ? "report" : "casting");
@@ -4087,8 +4098,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       setChatMode(notification.targetMode ?? "oracle");
       navigate("chat");
     } else if (notification.targetRoute === "tarot") {
-      setScreen("tarot");
-      setTarotStage("result");
+      openReadyTarotReading();
     } else if (notification.targetRoute === "astrology") {
       setScreen("astrology");
       setAstrologyStage("report");
@@ -4209,26 +4219,35 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
 
   const syncProfileSnapshot = (nextProfile: Profile) => {
     const hasBirthTime = !birthTimeUnknown && Boolean(birthTime.trim());
-    void syncUserProfile(
-      {
-        profile: nextProfile,
-        birthProfile: {
-          birthDate: birthDate.trim() || undefined,
-          birthTime: hasBirthTime ? birthTime.trim() : undefined,
-          birthTimeKnown: hasBirthTime,
-          birthPlace: birthPlace.trim() || undefined,
-          consentVersion: birthConsentVersion,
-          timezone: getDeviceTimezone()
-        }
-      },
+    const birth = {
+      birthDate: birthDate.trim() || undefined,
+      birthTime: hasBirthTime ? birthTime.trim() : undefined,
+      birthTimeKnown: hasBirthTime,
+      birthPlace: birthPlace.trim() || undefined,
+      consentVersion: birthConsentVersion,
+      timezone: getDeviceTimezone()
+    };
+    const signature = birthSignature(birth);
+    // Unchanged or being cleared: send the profile without birth details, so the server row is left as it is.
+    const sendBirth = !birthSyncRef.current.clearing && signature !== "" && signature !== birthSyncRef.current.synced;
+    const upload = syncUserProfile(
+      { profile: nextProfile, birthProfile: sendBirth ? birth : { birthTimeKnown: false } },
       () => ({ status: "local_fallback" }),
       backendOptions
     ).then((result) => {
+      if (sendBirth && result.status === "synced") rememberSyncedBirth(signature);
       recordEvent("profile_sync_completed", {
         status: result.status,
         backend: Boolean(nilazaBackendBaseUrl)
       });
     });
+    birthSyncRef.current.pending = upload.catch(() => undefined);
+    void upload;
+  };
+
+  const rememberSyncedBirth = (signature: string) => {
+    birthSyncRef.current.synced = signature;
+    void storage.saveJson(BIRTH_SYNCED_KEY, signature);
   };
 
   useEffect(() => {
@@ -4317,14 +4336,31 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     });
   };
 
-  const startTarot = (stage: TarotStage = "intro") => guardUnsavedTarotReading(() => {
+  // A preset (Oracle handoff) is applied after the reset, so the person's question is kept; cancelling the guard changes nothing.
+  const startTarot = (stage: TarotStage = "intro", preset?: { topic: TarotTopic; spread: TarotSpread; question: string }, onStarted?: () => void) => guardUnsavedTarotReading(() => {
     setTarotReturnScreen(currentTabOrHome());
     resetTarotSession();
+    if (preset) {
+      setTarotTopic(preset.topic);
+      setTarotSpread(preset.spread);
+      setTarotQuestion(preset.question);
+    }
     setScreen("tarot");
     const safeStage = isTarotStage(stage) ? stage : "intro";
     setTarotStage(safeStage);
     recordEvent("tarot_opened", { stage: safeStage });
+    onStarted?.();
   });
+
+  // The reading lives in memory only: after a restart a «reading ready» notice has nothing to show, so open a new reading instead of an empty screen.
+  const openReadyTarotReading = () => {
+    if (!readingRef.current) {
+      startTarot("intro");
+      return;
+    }
+    setScreen("tarot");
+    setTarotStage("result");
+  };
 
   const startAstrology = (stage: AstrologyStage = "hub") => {
     setAstrologyReturnScreen(currentTabOrHome());
@@ -4364,15 +4400,27 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setTarotStage(nextStage);
   };
 
-  // Android Back: close a dialog, step back inside Tarot or a chat room, else return to Hôm nay.
+  // Android Back: close a dialog, then do what the screen's own back arrow does, else return to Hôm nay.
   // Astrology handles its own stages; on Hôm nay the system default (leave the app) applies.
   const numerologyBackRef = useRef<(() => boolean) | null>(null);
+  const profileBackRef = useRef<(() => boolean) | null>(null);
+  const journalBackRef = useRef<(() => boolean) | null>(null);
+  // AuthFlow keeps its form while a request is running; Android Back does the same.
+  const authRequestsRef = useRef(0);
   const backRef = useRef<() => boolean>(() => false);
   backRef.current = () => {
     if (confirmationDialog) {
       setConfirmationDialog(null);
       return true;
     }
+    if (authState.status === "signed_out") {
+      if (guestPreview) return false; // GuestPreview handles its own steps.
+      const step = signedOutBackStep({ view: authView, requestInFlight: authRequestsRef.current > 0 });
+      if (step === "exit") return false;
+      if (step !== "wait") setAuthView(step);
+      return true;
+    }
+    if (!profile.onboarded) return false; // The goals step follows account creation; there is no earlier step.
     if (screen === "astrology") return false;
     if (screen === "numerology") {
       // TG1.1: back from the input opened by "Sửa" returns to the result; otherwise Khám phá.
@@ -4388,12 +4436,19 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       handleTarotBack();
       return true;
     }
+    if (screen === "profile" && showAdmin && isAdmin) {
+      setShowAdmin(false);
+      return true;
+    }
+    if (screen === "profile" && profileBackRef.current?.()) return true;
     if (screen === "profile" && profileReturnsToChat) {
       navigate("chat");
       return true;
     }
-    if (screen === "chat" && chatMode !== "list") {
-      setChatMode("list");
+    if (screen === "journal" && journalBackRef.current?.()) return true;
+    const previousChatMode = screen === "chat" ? chatBackMode(chatMode) : null;
+    if (previousChatMode) {
+      setChatMode(previousChatMode);
       return true;
     }
     if (screen !== "home") {
@@ -4643,13 +4698,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     const context = action.handoffContext ?? turn?.handoffContext ?? latestOracleReply?.handoffContext ?? buildOracleHandoffContext(oracleInput, "reflect");
     recordEvent("oracle_action_selected", { kind: action.kind, target: action.target });
     if (action.kind === "draw_tarot") {
-      const nextTopic = topics.some((topic) => topic.id === context.suggestedTarotTopic) ? context.suggestedTarotTopic as TarotTopic : "self";
-      const nextSpread = spreads.some((spread) => spread.id === context.suggestedTarotSpread) ? context.suggestedTarotSpread as TarotSpread : "past-present-future";
-      setTarotTopic(nextTopic);
-      setTarotSpread(nextSpread);
-      setTarotQuestion(context.userMessage);
-      startTarot("spread");
-      recordEvent("oracle_handoff_completed", { target: "tarot", topic: nextTopic, spread: nextSpread });
+      const preset = tarotHandoffPreset(context, topics, spreads);
+      startTarot("spread", preset, () => recordEvent("oracle_handoff_completed", { target: "tarot", topic: preset.topic, spread: preset.spread }));
       return;
     }
     if (action.kind === "ask_guide") {
@@ -5269,14 +5319,22 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   };
 
   const clearBirthProfile = async () => {
+    birthSyncRef.current.clearing = true;
     try {
-      if (backendOptions.authToken) await deleteAstrologyAiReports(backendOptions);
+      // An upload already on its way would re-create the row after the delete below.
+      await birthSyncRef.current.pending;
+      if (backendOptions.authToken) {
+        await deleteAstrologyAiReports(backendOptions);
+        await deleteBirthProfile(backendOptions);
+      }
       await clearAstrologyBirthData(storage);
+      rememberSyncedBirth("");
     } catch {
+      birthSyncRef.current.clearing = false;
       setStorageError(true);
       showToast(language === "vi"
-        ? "Chưa xóa được dữ liệu chiêm tinh đã đồng bộ. Hãy thử lại khi có kết nối."
-        : "Synced Astrology data could not be deleted. Try again when connected.");
+        ? "Chưa xóa được thông tin ngày sinh. Hãy thử lại khi có kết nối."
+        : "Birth details could not be deleted. Try again when connected.");
       return;
     }
     setAstrologyReport(null);
@@ -5285,11 +5343,12 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setBirthTimeUnknown(false);
     setBirthPlace("");
     setSavedChartsRevision((value) => value + 1);
+    birthSyncRef.current.clearing = false;
     recordEvent("birth_profile_cleared");
     showToast(backendOptions.authToken
       ? language === "vi"
-        ? "Đã xóa hồ sơ ngày sinh trên máy và ẩn các bài đọc AI Chiêm tinh đã đồng bộ"
-        : "Birth profile deleted on this device and synced Astrology AI reports hidden"
+        ? "Đã xóa hồ sơ ngày sinh và lá số đã lưu trên máy, cùng hồ sơ ngày sinh trong tài khoản; bài đọc AI Chiêm tinh đã đồng bộ được ẩn"
+        : "Birth profile and saved charts deleted from this device, and birth profile from your account; synced Astrology AI readings hidden"
       : c.birthProfileCleared);
   };
 
@@ -6170,13 +6229,13 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         <AuthFlow
           language={language}
           onLanguageChange={(nextLanguage) => setProfile((current) => ({ ...current, language: nextLanguage }))}
-          onSignIn={signInLocally}
-          onSignUp={signUpLocally}
-          onResendConfirmation={resendSignupConfirmation}
-          onForgotPassword={resetPasswordLocally}
+          onSignIn={trackInFlight(authRequestsRef, signInLocally)}
+          onSignUp={trackInFlight(authRequestsRef, signUpLocally)}
+          onResendConfirmation={trackInFlight(authRequestsRef, resendSignupConfirmation)}
+          onForgotPassword={trackInFlight(authRequestsRef, resetPasswordLocally)}
           onViewChange={setAuthView}
           onPreview={guestEntryEnabled ? () => setGuestPreview(true) : undefined}
-          onGoogleSignIn={googleSignInEnabled ? signInWithGoogle : undefined}
+          onGoogleSignIn={googleSignInEnabled ? trackInFlight(authRequestsRef, signInWithGoogle) : undefined}
           view={authView}
         />
       </>
@@ -6514,7 +6573,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             onOpenShare={openShareSheet}
             onEvent={(name, metadata) => recordEvent(name, { ...metadata, feature: BOOK_QUOTE_FEATURE_ID })}
             onBack={() => navigate(bookQuoteReturnScreen)}
-            contentContainerStyle={[styles.screen, { paddingHorizontal: adaptiveLayout.gutter }]} />
+            contentContainerStyle={[styles.screen, { paddingHorizontal: adaptiveLayout.gutter }, showOracleLauncher && styles.screenWithOracleLauncher]} />
         ) : (
           <ScrollView
             testID="main-screen-scroll"
@@ -6639,6 +6698,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
 
             {screen === "journal" && (
               <JournalScreen
+                backHandlerRef={journalBackRef}
                 c={c}
                 onComposingChange={setJournalComposing}
                 composePrompt={journalPrompt}
@@ -6665,6 +6725,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             {screen === "profile" && !(showAdmin && isAdmin) && (
               <ProfileScreen
                 key={profileEntrySection ?? "profile"}
+                backHandlerRef={profileBackRef}
                 initialSection={profileEntrySection}
                 onBackToChat={profileReturnsToChat ? () => navigate("chat") : undefined}
                 premium={premium}
@@ -6764,7 +6825,9 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 }}
                 onClearBirthProfile={() => requestConfirmation({
                   title: language === "vi" ? "Xóa thông tin ngày sinh?" : "Clear birth details?",
-                  body: language === "vi" ? "Ngày, giờ và nơi sinh sẽ bị xóa khỏi thiết bị này. Bạn vẫn có thể nhập lại sau." : "Birth date, time, and place will be removed from this device. You can add them again later.",
+                  body: backendOptions.authToken
+                    ? language === "vi" ? "Ngày, giờ và nơi sinh sẽ bị xóa khỏi thiết bị này và khỏi tài khoản của bạn; máy khác đang đăng nhập vẫn giữ bản lưu trên máy đó. Các lá số đã lưu trên máy này, kể cả của người khác, cũng bị xóa; bài đọc AI Chiêm tinh đã đồng bộ sẽ được ẩn. Bạn vẫn có thể nhập lại ngày sinh sau." : "Birth date, time, and place will be removed from this device and from your account; other signed-in devices keep their own copy. Charts saved on this device, including other people's, are deleted too, and synced Astrology AI readings are hidden. You can add your birth details again later."
+                    : language === "vi" ? "Ngày, giờ, nơi sinh và các lá số đã lưu trên máy này, kể cả của người khác, sẽ bị xóa. Bạn vẫn có thể nhập lại ngày sinh sau." : "Birth date, time, place, and the charts saved on this device, including other people's, will be deleted. You can add your birth details again later.",
                   confirmLabel: c.clearBirthProfile,
                   tone: "danger",
                   onConfirm: () => confirmDestructiveAction(clearBirthProfile)
@@ -8031,7 +8094,7 @@ function ChatScreen({
       headerSubtitle={roomProfile?.chatHeaderSubtitle}
       prefilledNote={prefilledFromDetail ? (language === "vi" ? "Câu đã sẵn, bấm Gửi khi bạn muốn." : "Sentence ready, press Send when you like.") : undefined}
       personaName={personaName}
-      personaPrompts={personaPrompts}
+      personaPrompts={roomProfile?.detail?.tryAsking.length ? roomProfile.detail.tryAsking : personaPrompts}
       personaThumbnail={personaThumbnail}
       personaTransparency={personaTransparency}
       sessionSummaries={personaSessionSummaries}
@@ -8791,6 +8854,7 @@ export function TarotFlow({
 
         {stage === "topic" && (
           <TarotAskStep
+            hideFreeLabels={displayedTier === "premium"}
             language={language}
             question={tarotQuestion}
             onQuestionChange={onQuestionChange}
@@ -9124,6 +9188,7 @@ export function TarotFlow({
 
         {stage === "result" && reading && (
           <TarotResultView
+            hideFreeLabels={displayedTier === "premium"}
             key={reading.id}
             language={language}
             question={reading.question ?? ""}
@@ -9162,6 +9227,7 @@ export function TarotFlow({
               <CrisisSupportCard language={language} />
             ) : tarotNote.state ? (
               <TarotFreeNote
+                hideFreeLabels={displayedTier === "premium"}
                 language={language}
                 state={tarotNote.state}
                 reduceMotion={reduceRitualMotion}
@@ -9292,7 +9358,7 @@ export function TarotFlow({
           accessibilityLabel={language === "vi" ? "Quay lại đầu trang" : "Back to top"}
           accessibilityRole="button"
           onPress={scrollTarotToTop}
-          style={[styles.tarotBackToTopButton, (hasFloatingTarotPrimary || stage === "deckDetail") && styles.tarotBackToTopButtonRaised]}
+          style={[styles.tarotBackToTopButton, (hasFloatingTarotPrimary || stage === "deckDetail") && styles.tarotBackToTopButtonRaised, stage === "result" && reading && styles.tarotBackToTopButtonAboveDock]}
         >
           <Ionicons name="arrow-up-outline" size={18} color={colors.ink} />
         </Pressable>
@@ -9417,6 +9483,7 @@ function moodLabel(moodId: string | undefined, language: Language) {
 }
 
 function JournalScreen({
+  backHandlerRef,
   c,
   draftStore,
   entries,
@@ -9434,6 +9501,8 @@ function JournalScreen({
   composePrompt,
   onComposeDone
 }: {
+  /** Android Back asks the Journal first: composer or entry back to the list. */
+  backHandlerRef: MutableRefObject<(() => boolean) | null>;
   c: Copy;
   draftStore: JournalDraftStore;
   entries: JournalEntry[];
@@ -9470,6 +9539,20 @@ function JournalScreen({
     selectedEntry && draftNote.trim() !== journalDraftNoteFor(selectedEntry).trim() ? { id: selectedEntry.id, note: draftNote.trim() } : null,
     (id, note) => onUpdate(id, { userNote: note })
   );
+  const closeEntry = () => {
+    pendingNote.flush();
+    setSelectedEntryId(null);
+  };
+  useEffect(() => {
+    backHandlerRef.current = () => {
+      const submission = draftStore.getSnapshot().submission;
+      const step = journalBackStep({ composing, saving: submission === "saving" || submission === "clearing", entryOpen: Boolean(selectedEntry) });
+      if (step === "closeComposer") setComposing(false);
+      else if (step === "closeEntry") closeEntry();
+      return step !== null;
+    };
+    return () => { backHandlerRef.current = null; };
+  });
   // The entry detail below has no light version yet (phase 2).
   const { colors: palette } = useTheme();
   if (composing) return <JournalComposer language={language} draftStore={draftStore} prompt={prompt} onSave={onCreateNote}
@@ -9480,10 +9563,7 @@ function JournalScreen({
     return (
       <View>
         <View style={styles.subTopBarInline}>
-          <IconButton name="arrow-back-outline" onPress={() => {
-            pendingNote.flush();
-            setSelectedEntryId(null);
-          }} />
+          <IconButton name="arrow-back-outline" onPress={closeEntry} />
           <Text style={styles.subTopTitle}>{language === "vi" ? "Nhật ký" : "Journal"}</Text>
           <IconButton
             name="trash-outline"
@@ -9663,6 +9743,7 @@ function ProfileScreen({
   onToggleNotificationPreference,
   initialSection,
   onBackToChat,
+  backHandlerRef,
   premium,
   premiumUserId,
   onSignIn,
@@ -9723,6 +9804,8 @@ function ProfileScreen({
   initialSection?: "premium" | "appearance" | "whoReads";
   /** Set when the page was opened from a chat room: Back from that page returns there instead of the overview. */
   onBackToChat?: () => void;
+  /** Android Back asks this page first: a subpage goes where its back arrow goes. */
+  backHandlerRef: MutableRefObject<(() => boolean) | null>;
   /** Tôi là ai (Lô 4): saved charts are read from this account's device store. */
   storage: AstrologyPersistence & ReportStorage;
   journalEntries: JournalEntry[];
@@ -9751,7 +9834,7 @@ function ProfileScreen({
   const annualPriceMath = getAnnualPriceHypothesisMath();
   // While the paywall is off, «Gói của bạn» shows the plan frame from the live tier policy (C3).
   const planState = paywallEnabled ? null : resolvePlanScreenState({ policy: accountTierPolicy, signedIn: planSignedIn, accountCreatedAt });
-  const [profileSection, setProfileSection] = useState<"overview" | "appearance" | "whoAmI" | "twoSystems" | "identity" | "birth" | "preferences" | "privacy" | "whoReads" | "notifications" | "premium" | "account" | "deleteAccount">(initialSection ?? "overview");
+  const [profileSection, setProfileSection] = useState<ProfileSection>(initialSection ?? "overview");
   const theme = useTheme();
   // Only the overview and Appearance have a light version in phase 1; the other sections keep the app dark.
   const savedCharts = useSavedCharts(storage, profileSection === "whoAmI" || profileSection === "twoSystems", savedChartsRevision);
@@ -9759,6 +9842,22 @@ function ProfileScreen({
   // everything else goes back to the Tôi overview.
   const [returnSection, setReturnSection] = useState<"whoAmI" | "twoSystems" | null>(null);
   const openFrom = (from: "whoAmI" | "twoSystems", section: "birth" | "identity" | "premium") => { setReturnSection(from); setProfileSection(section); };
+  // The back arrow and Android Back share this; false on the overview.
+  const goBack = () => {
+    const back = profileBackTarget({ section: profileSection, returnSection, canReturnToChat: Boolean(onBackToChat) });
+    if (!back) return false;
+    if (back === "chat") {
+      onBackToChat?.();
+      return true;
+    }
+    if (profileSection !== "appearance") setReturnSection(null);
+    setProfileSection(back);
+    return true;
+  };
+  useEffect(() => {
+    backHandlerRef.current = goBack;
+    return () => { backHandlerRef.current = null; };
+  });
   const openFromWhoAmI = (section: "birth" | "identity") => openFrom("whoAmI", section);
   const hasBirthProfile = Boolean(birthDate || birthTime || birthPlace || birthTimeUnknown);
   const birthTimeLabel = birthTimeUnknown || !birthTime ? c.unknownBirthTime : birthTime;
@@ -9893,7 +9992,8 @@ function ProfileScreen({
           onPrivacy={() => setProfileSection("privacy")}
           onWhoReads={() => setProfileSection("whoReads")}
           onUsage={() => setProfileSection("premium")}
-          plan={paywallEnabled ? (premium.entitled ? "Premium" : language === "vi" ? "Gói miễn phí" : "Free plan") : planState ? planRowDetail(planState, planCopyLanguage(language)) : undefined}
+          // A Premium account never reads a «Free» label (Owner rule): paid, or Premium through the tier policy.
+          plan={(premium.entitled || twoSystemsPremium) && (paywallEnabled || planState?.id === "free" || planState?.id === "afterTrial") ? "Premium" : paywallEnabled ? (language === "vi" ? "Gói miễn phí" : "Free plan") : planState ? planRowDetail(planState, planCopyLanguage(language)) : undefined}
           onAccount={() => setProfileSection("account")}
           onHelp={() => { void Linking.openURL(nilazaHelpUrlFor(language)).catch(() => undefined); }}
           onLegal={() => { void Linking.openURL(nilazaLegalUrlFor("terms", language)).catch(() => undefined); }}
@@ -9907,12 +10007,7 @@ function ProfileScreen({
         <AppearanceScreen language={language} value={theme.preference} shownScheme={theme.appScheme}
           onChange={theme.setPreference} onBack={() => setProfileSection("overview")} />
       ) : (
-        <SubflowTopBar title={detailTitles[profileSection]} onLeft={() => {
-          if (profileSection === "whoReads" && onBackToChat) { onBackToChat(); return; }
-          const back = profileSection === "twoSystems" ? "whoAmI" : returnSection && profileSection !== "whoAmI" ? returnSection : "overview";
-          setReturnSection(null);
-          setProfileSection(back);
-        }} />
+        <SubflowTopBar title={detailTitles[profileSection]} onLeft={goBack} />
       )}
 
       {profileSection === "whoAmI" ? (
@@ -10060,7 +10155,6 @@ function ProfileScreen({
             <Text style={styles.profileSectionEyebrow}>{profileLabels.privacySection}</Text>
             <Text style={styles.profileSectionTitle}>{c.privacy}</Text>
           </View>
-          <StatusChip label={c.freePlan} tone="good" />
         </View>
         <Text style={styles.cardDescription}>{profileLabels.privacyBody}</Text>
         <StatusLine label={language === "vi" ? "Nội dung ứng dụng" : "App content"} status={contentBundleVersion ? (language === "vi" ? "Đã nhận bản cập nhật nội dung" : "Content update received") : (language === "vi" ? "Nội dung có sẵn trên thiết bị" : "Content included on device")} tone={contentBundleVersion ? "good" : "neutral"} />
@@ -10680,6 +10774,11 @@ zodiacProfilePrompt: {
   },
   tarotBackToTopButtonRaised: {
     bottom: 96
+  },
+  // Above the result dock (Save / Ask further / «…»); zIndex 0 lets the dock's open menu draw over it.
+  tarotBackToTopButtonAboveDock: {
+    bottom: 96,
+    zIndex: 0
   },
   subTopBar: {
     alignItems: "center",

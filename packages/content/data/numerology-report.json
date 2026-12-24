@@ -58,8 +58,8 @@
     "action": { "vi": "Tạo báo cáo", "en": "Create report" },
     "consentTitle": { "vi": "Trước khi gửi", "en": "Before sending" },
     "consentBody": {
-      "vi": "Chỉ các con số đã tính và mã khối nội dung được gửi đi. Họ tên và ngày sinh của bạn ở lại trên điện thoại này. Báo cáo được lưu trên máy này; máy chủ không giữ nội dung. Lượt hôm nay chỉ được tính khi báo cáo đến tay bạn.",
-      "en": "Only the computed numbers and content block codes are sent. Your name and birth date stay on this phone. The report is saved on this phone; the server keeps no copy of its text. Today's turn counts only when the report reaches you."
+      "vi": "Chỉ các con số đã tính và mã khối nội dung được gửi đi để tạo báo cáo; họ tên và ngày sinh không đi kèm. Báo cáo được lưu trên máy này; máy chủ không giữ nội dung. Lượt hôm nay chỉ được tính khi báo cáo đến tay bạn.",
+      "en": "Only the computed numbers and content block codes are sent to create the report; your name and birth date are not sent with them. The report is saved on this phone; the server keeps no copy of its text. Today's turn counts only when the report reaches you."
     },
     "consentConfirm": { "vi": "Gửi", "en": "Send" },
     "consentCancel": { "vi": "Để sau", "en": "Not now" },

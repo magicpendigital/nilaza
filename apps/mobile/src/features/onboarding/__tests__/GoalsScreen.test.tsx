@@ -20,7 +20,9 @@ test("onboarding follows the design with optional birth date and sign", () => {
   fireEvent.press(screen.getByText("Ra quyết định"));
   expect(props.onToggle).toHaveBeenCalledWith("decision");
   expect(screen.getByText("Song Ngư")).toBeTruthy();
-  expect(screen.getByText("Lưu trên máy bạn; xóa bất cứ lúc nào trong mục Tôi.")).toBeTruthy();
+  expect(screen.getByText("Lưu trên máy này và đồng bộ với tài khoản của bạn khi có mạng.")).toBeTruthy();
+  // The profile is synced for a signed-in account, so the line never claims the date only stays on the phone.
+  expect(screen.queryByText(/Lưu trên máy bạn|chỉ .*máy|xóa bất cứ lúc nào/)).toBeNull();
   fireEvent.press(screen.getByText("Vào Nilaza"));
   expect(props.onContinue).toHaveBeenCalled();
   fireEvent.press(screen.getByText("Để sau"));

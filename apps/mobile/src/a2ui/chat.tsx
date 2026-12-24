@@ -180,6 +180,8 @@ export function ChatRoomHeader({
   avatar,
   avatarLetter,
   avatarTint,
+  hideAvatar,
+  subtitleBelow,
   backLabel = "Quay lại",
   menuLabel = "Thêm tùy chọn",
   emptyHistoryLabel,
@@ -190,6 +192,7 @@ export function ChatRoomHeader({
   onBack,
   onResumeSession,
   sessions = [],
+  style,
   subtitle,
   title
 }: {
@@ -198,6 +201,10 @@ export function ChatRoomHeader({
   /** Letter shown on a coloured tile when there is no portrait (Oracle uses «O»). */
   avatarLetter?: string;
   avatarTint?: string;
+  /** Long names (Council): no placeholder tile, so the title gets its width. */
+  hideAvatar?: boolean;
+  /** A long subtitle runs across the whole header under the buttons instead of being cut beside them. */
+  subtitleBelow?: boolean;
   /** Screen reader labels in the app language (analysis CH-10). */
   backLabel?: string;
   menuLabel?: string;
@@ -211,6 +218,7 @@ export function ChatRoomHeader({
   onBack: () => void;
   onResumeSession?: (sessionId: string) => void;
   sessions?: ChatSessionSummary[];
+  style?: StyleProp<ViewStyle>;
   subtitle?: string;
   title: string;
 }) {
@@ -240,13 +248,13 @@ export function ChatRoomHeader({
   if (info && insertAt >= menuActions.length) rows.push({ key: "info", label: info.title, icon: "information-circle-outline", onPress: () => setSheet("info") });
 
   return (
-    <View style={chatStyles.roomHeaderBlock}>
+    <View style={[chatStyles.roomHeaderBlock, style]}>
       <View style={chatStyles.roomHeader}>
         <Pressable accessibilityRole="button" accessibilityLabel={backLabel} hitSlop={6} onPress={onBack} style={chatStyles.roomHeaderButton}>
           <Ionicons name="arrow-back-outline" size={22} color={colors.ivory} />
         </Pressable>
 
-        {avatar ? (
+        {hideAvatar ? null : avatar ? (
           <Image accessibilityIgnoresInvertColors resizeMode="cover" source={avatar} style={chatStyles.roomHeaderAvatar} />
         ) : (
           <View style={[chatStyles.roomHeaderAvatarFallback, avatarTint ? { backgroundColor: avatarTint, borderColor: avatarTint } : null]}>
@@ -259,8 +267,8 @@ export function ChatRoomHeader({
         )}
 
         <View style={chatStyles.roomHeaderCopy}>
-          <Text numberOfLines={2} style={chatStyles.roomHeaderTitle}>{title}</Text>
-          {subtitle ? <Text numberOfLines={1} style={chatStyles.roomHeaderSubtitle}>{subtitle}</Text> : null}
+          <Text numberOfLines={hideAvatar ? 3 : 2} style={chatStyles.roomHeaderTitle}>{title}</Text>
+          {subtitle && !subtitleBelow ? <Text numberOfLines={1} style={chatStyles.roomHeaderSubtitle}>{subtitle}</Text> : null}
         </View>
 
         {info ? (
@@ -286,6 +294,8 @@ export function ChatRoomHeader({
           <Ionicons name="ellipsis-vertical" size={20} color={colors.ivory} />
         </Pressable>
       </View>
+
+      {subtitle && subtitleBelow ? <Text style={chatStyles.roomHeaderSubtitle}>{subtitle}</Text> : null}
 
       {sheet !== "none" ? (
         <Modal animationType="fade" transparent visible onRequestClose={() => setSheet("none")}>

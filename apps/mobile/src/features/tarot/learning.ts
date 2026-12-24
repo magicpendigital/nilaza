@@ -21,9 +21,9 @@ export function getTarotLearningSections(cardId: string, language: Language) {
 }
 
 export const tarotQuestionExamples = {
-  love: { vi: ["Tôi muốn hiểu nhu cầu nào của mình trong mối quan hệ này?", "Ranh giới nào tôi muốn nói rõ hơn?"], en: ["Which of my needs do I want to understand in this relationship?", "Which boundary would I like to express more clearly?"] },
-  career: { vi: ["Tôi muốn rèn kỹ năng nào cho bước tiếp theo?", "Điều gì giúp tôi chọn ưu tiên công việc vừa sức?"], en: ["Which skill do I want to develop for my next step?", "What could help me choose a manageable work priority?"] },
-  self: { vi: ["Điều gì trong mình đang cần được lắng nghe hôm nay?", "Một thói quen nào tôi muốn quan sát lại?"], en: ["What part of me needs attention today?", "Which habit would I like to look at again?"] },
-  decision: { vi: ["Tôi muốn làm rõ giá trị nào trước lựa chọn này?", "Điều gì cần được tìm hiểu thêm trước bước tiếp theo?"], en: ["Which value do I want to clarify before this choice?", "What would I like to learn before my next step?"] },
-  open: { vi: ["Tôi muốn nhìn tình huống này từ góc nào khác?", "Một bước nhỏ nào phù hợp với tôi hôm nay?"], en: ["What other perspective could I bring to this situation?", "Which small step could fit me today?"] },
+  love: { vi: ["Mình muốn hiểu rõ nhu cầu nào của bản thân trong mối quan hệ này?", "Ranh giới nào mình muốn nói rõ hơn?"], en: ["Which of my needs do I want to understand in this relationship?", "Which boundary would I like to express more clearly?"] },
+  career: { vi: ["Mình muốn rèn kỹ năng nào cho bước tiếp theo?", "Điều gì giúp mình chọn ưu tiên công việc vừa sức?"], en: ["Which skill do I want to develop for my next step?", "What could help me choose a manageable work priority?"] },
+  self: { vi: ["Điều gì trong mình đang cần được lắng nghe hôm nay?", "Một thói quen nào mình muốn quan sát lại?"], en: ["What part of me needs attention today?", "Which habit would I like to look at again?"] },
+  decision: { vi: ["Mình muốn làm rõ giá trị nào trước lựa chọn này?", "Điều gì cần được tìm hiểu thêm trước bước tiếp theo?"], en: ["Which value do I want to clarify before this choice?", "What would I like to learn before my next step?"] },
+  open: { vi: ["Mình muốn nhìn tình huống này từ góc nào khác?", "Một bước nhỏ nào phù hợp với mình hôm nay?"], en: ["What other perspective could I bring to this situation?", "Which small step could fit me today?"] },
 };

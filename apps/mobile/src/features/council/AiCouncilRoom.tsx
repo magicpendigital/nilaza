@@ -14,6 +14,7 @@ import {
   ChatThinkingIndicator,
   QuickReplyRail
 } from "../../a2ui";
+import { ChatKeyboardView } from "../../a2ui/keyboard";
 import { localizedText } from "../../i18n";
 import { alpha, layout, radius, spacing, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
@@ -222,9 +223,13 @@ export function AiCouncilRoom({
   ].slice(0, 8);
 
   return (
-    <View style={styles.screen}>
+    <ChatKeyboardView style={styles.screen}>
+      {/* The screen already has side padding; the header spans it as in the other rooms, so long names are not cut. */}
       <ChatRoomHeader
         activeSessionId={activeSessionId}
+        hideAvatar
+        style={styles.headerBleed}
+        subtitleBelow
         backLabel={v5.menu.back}
         menuLabel={v5.menu.open}
         emptyHistoryLabel={language === "vi" ? "Chưa có hội đồng nào trước đó." : "No previous council yet."}
@@ -581,7 +586,7 @@ export function AiCouncilRoom({
           />
         </View>
       )}
-    </View>
+    </ChatKeyboardView>
   );
 }
 
@@ -624,6 +629,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     paddingTop: spacing.sm,
     position: "relative"
   },
+  headerBleed: { marginHorizontal: -spacing.md },
   guideCard: { backgroundColor: colors.panel, borderColor: colors.border, borderRadius: radius.card, borderWidth: 1, gap: 6, marginTop: spacing.xs, padding: spacing.md },
   guideCardHead: { alignItems: "center", flexDirection: "row", gap: 8 },
   guideCardName: { color: colors.ivory, flex: 1, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5 },
