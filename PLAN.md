@@ -1,6 +1,7 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
 > **Cập nhật lần cuối: 25/12/2026** — Đợt 1: dọn mã xong, mẫu 5 màn đã duyệt. Hội đồng + Lịch sử Oracle gộp (#271); nháp xóa. Đợt 0 xong (#264). Bản đồ số Lô 1 gộp. AI mặc định Sonnet 5.5. Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Chính sách + Data safety ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> 24/12: đề xuất UI/UX cho Android và iOS đã soạn, chờ Owner quyết (mục UI-P trong hàng chờ).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -105,7 +106,7 @@ Các mục ⬜ ở AI/backend, Admin bảo mật và Phát hành lấy từ kế
 - ⛔ Sao lưu CSDL (D1a): workflow `db-backup` chưa từng chạy, thiếu 2 secret GitHub (việc Owner), chưa thử khôi phục — [hồ sơ](docs/feature-plans/d1a-db-backup-2026-12-01.json), [quy trình](docs/runbooks/DB_BACKUP_RESTORE.vi.md).
 - ⬜ Chính sách riêng tư công khai thiếu nhiều mục (đăng nhập Google, AI, nhà cung cấp, chuyển dữ liệu ra nước ngoài); khai lại Data safety (lô 1.2) — [nháp](docs/legal/PRIVACY_DRAFT_2026-12.vi.md), [gói luật sư](docs/legal/LAWYER_QUESTION_PACKET.vi.md).
 - ⬜ CI hẹp: Deno test, `ai-operations:test`, test SQL ngoài CI; `validate:brand`, `validate:launch`, `growth:validate` đang lỗi (lô 0.2).
-- ⬜ iOS 2–6 (Apple Developer, đăng nhập Apple, TestFlight, nộp duyệt): hoãn sau Play Production (Q2) — [cấu hình iOS lô 1](docs/feature-plans/ios-lo-1-config-2026-11-28.json).
+- ⬜ iOS 2–6 (TestFlight, nộp duyệt): PLAN cũ hoãn sau Play Production (Q2); 24/12 Owner báo đã đăng ký Apple Developer (chờ duyệt), [đề xuất làm song song](docs/design/ux-analysis/ux-platform-2026-12-24.vi.md) chờ quyết — [cấu hình iOS lô 1](docs/feature-plans/ios-lo-1-config-2026-11-28.json).
 - ⬜ Sổ phiên bản deploy theo hàm (`ai-tarot-reading` trong mã đi trước bản deploy 14/12); hợp nhất sổ migration (lô 0.3).
 
 ## 4. Đang chờ Owner

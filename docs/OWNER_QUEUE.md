@@ -39,6 +39,19 @@ Mã đã xong trên nhánh `claude/oracle-server-os` (chưa deploy, chưa thử 
 | OS4 | ✅ Owner 21/12: nâng lên 3 thẻ mỗi lượt Oracle (`ORACLE_MAX_TOOLS = 3`, đã làm trong mã; chờ deploy cùng OS3) | — | — |
 | OS5 | ✅ Owner 21/12: dọn chữ thẻ máy chủ cho khớp app, và đổi «Hội đồng 3 góc nhìn» thành «Hội đồng» (đã làm trong mã; chờ duyệt gộp) | — | — |
 
+### UI-P. UI/UX Android + iOS (đề xuất 24/12/2026) — chờ Owner
+
+[Tóm tắt](design/ux-analysis/ux-platform-2026-12-24.vi.md). Owner báo đã đăng ký Apple Developer (chờ duyệt), nên Q2 cần quyết lại.
+
+| # | Câu hỏi cho Owner | Đề xuất |
+|---|---|---|
+| UI-P1 | Bỏ «hoãn iOS sau Play Production», làm song song? | Có |
+| UI-P2 | Một thương hiệu chung, khung điều khiển theo từng hệ điều hành? | Có |
+| UI-P3 | Nâng Expo 58 và đổi điều hướng trước Đợt 2 (đổi thứ tự phương án B)? | Có |
+| UI-P4 | Bản iOS đầu chỉ đăng nhập email? | Có |
+| UI-P5 | Chưa phát hành iOS ở EU lúc đầu? | Có |
+| UI-P6 | Trên iOS dẫn bằng tự nhìn lại thay vì tarot (rủi ro quy tắc 4.3(b))? | Có |
+
 ## B. Việc chỉ Owner làm được (agent không làm thay)
 
 | # | Việc | Vì sao | Loại duyệt |
