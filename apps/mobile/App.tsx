@@ -25,7 +25,6 @@ import { scrollBandFor, type ScrollBand } from "./src/scrollThresholds";
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 import {
   Alert,
-  Animated,
   BackHandler,
   Image,
   ImageSourcePropType,
@@ -36,7 +35,6 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  StatusBar,
   StyleSheet,
   Text,
   TextInput,
@@ -52,9 +50,7 @@ import figureData from "../../packages/content/data/personas-figures.json";
 import bookData from "../../packages/content/data/personas-books.json";
 import archetypeData from "../../packages/content/data/personas-archetypes.json";
 import personaDetailContent from "../../packages/content/data/persona-detail-content.json";
-import adminMetricsData from "../../packages/agent-config/admin-metrics.json";
 import promptLibraryData from "../../packages/agent-config/prompt-library.json";
-import productAgents from "../../packages/agent-config/product-agents.json";
 import aiCouncilConfigData from "../../packages/agent-config/ai-council.json";
 import councilContractData from "../../packages/agent-config/council-contract.json";
 import oracleActionsData from "../../packages/agent-config/oracle-actions.json";
@@ -66,7 +62,6 @@ import {
   deleteAstrologyAiReportForChart,
   deleteAstrologyAiReports,
   deleteBirthProfile,
-  generateDailyInsight,
   requestAccountDeletion,
   generateDailyZodiacPulse,
   PersonaStreamError,
@@ -78,7 +73,6 @@ import {
   requestTarotDraw,
   TarotLimitError,
   registerNotificationDevice,
-  sendNotificationTest,
   syncJournalMutation,
   syncNotificationInbox,
   syncNotificationPreferences,
@@ -99,14 +93,11 @@ import {
   ActionTile,
   ChatSessionSummary,
   Chip,
-  ChoiceTile,
   FeatureWide,
   Header,
   IconButton,
-  IconText,
   LanguageSelector,
   MiniStat,
-  OnboardingProgress,
   PrimaryButton,
   SecondaryButton,
   StatusChip,
@@ -124,10 +115,9 @@ import {
 import { appearanceOptionLabel, detectDeviceLanguage, formatLocalDate, formatLocalDateTime, localizedList, localizedText, normalizeLanguage, relativeDayLabel } from "./src/i18n";
 import { guestEntryEnabled, isSupabaseAuthConfigured, nilazaAdminUrl, nilazaBackendBaseUrl, nilazaHelpUrlFor, nilazaLegalUrlFor, onlineModeRequired, onlineRuntimeReady, responsiveShellEnabled, supabaseAnonKey, supabaseUrl } from "./src/runtimeConfig";
 import { useAdaptiveLayout } from "./src/responsive";
-import { AdaptiveScaffold, ResponsiveGrid, OverflowChipRail } from "./src/a2ui/layout";
+import { AdaptiveScaffold, ResponsiveGrid } from "./src/a2ui/layout";
 import { AdaptiveNavigation, type NavigationChrome } from "./src/a2ui/AdaptiveNavigation";
 import { playTarotRevealHaptic } from "./src/features/tarot/interactions";
-import { TarotArtworkButton } from "./src/features/tarot/TarotArtworkButton";
 import { ReadingDetails } from "./src/a2ui/ReadingDetails";
 import { normalizeTarotSections, tarotSnapshotMeaning, tarotResultSource, tarotSourceLabel, shouldHideFreeBlocks, shouldShowOnDeviceCrisisCard } from "./src/features/tarot/readingPresentation";
 import { CrisisSupportCard } from "./src/features/safety/CrisisSupportCard";
@@ -141,16 +131,14 @@ import { TarotAskStep } from "./src/features/tarot/TarotAskStep";
 import { TarotDrawStep } from "./src/features/tarot/TarotDrawStep";
 import { TarotResultDock, TarotResultView } from "./src/features/tarot/TarotResultView";
 import type { AskTopic } from "./src/features/tarot/askHelpers";
-import { MythologyEntry, MythologyWorld } from "./src/features/astrology/MythologyWorld";
-import { AstrologyChartFoundation } from "./src/features/astrology/AstrologyChartFoundation";
-import { astrologySignIds, localizeAstrologySign, toAstrologyChartPresentation, type AstrologyRawChart, type AstrologySignId } from "./src/features/astrology/contracts";
+import { astrologySignIds, localizeAstrologySign, type AstrologyRawChart, type AstrologySignId } from "./src/features/astrology/contracts";
 import { AstrologySignGuide } from "./src/features/astrology/AstrologySignGuide";
 import { GuestPreview } from "./src/features/guest/GuestPreview";
 import { dailyRhythmFor } from "./src/features/home/dailyRhythm";
 import { localizePulseSign } from "./src/features/home/localizePulseSign";
 import { alpha, colors as darkColors, layout, radius, spacing, typography, type Palette } from "./src/theme";
 import { ThemeProvider, ThemedStatusBar, useTheme, useThemedStyles } from "./src/themeContext";
-import { getDeckVisual, getFeatureVisual, getPersonaVisual, personaPlaceholderArtTint } from "./src/visualAssets";
+import { getDeckVisual, getPersonaVisual, personaPlaceholderArtTint } from "./src/visualAssets";
 import { AuthFlow } from "./src/auth/AuthFlow";
 import { googleSignInEnabled, signInWithGoogleAccount } from "./src/auth/googleAuth";
 import type { GoogleSignInOutcome } from "./src/auth/googleSignIn";
@@ -337,8 +325,6 @@ type Screen = Tab | "tarot" | "astrology" | "numerology" | "bookQuote" | "inbox"
 type AdminView = "dashboard" | "prompts" | "content" | "localization" | "jobs" | "notifications" | "safety";
 type ChatMode = "oracle" | "list" | "detail" | "room" | "council" | "councilHub" | "councilLibrary" | "oracleHistory" | "oracleArchive";
 type PersonalSyncArea = "chat" | "journal";
-type ChatCategory = "all" | "favorites" | "sages" | "love" | "career" | "books" | "healing";
-type ExploreGuideCategory = "recommended" | ChatCategory;
 type TarotStage = "intro" | "learn" | "topic" | "spread" | "deck" | "deckDetail" | "library" | "cardMeaning" | "draw" | "result" | "share";
 const tarotStages: TarotStage[] = ["intro", "learn", "topic", "spread", "deck", "deckDetail", "library", "cardMeaning", "draw", "result", "share"];
 const isTarotStage = (value: unknown): value is TarotStage => typeof value === "string" && tarotStages.includes(value as TarotStage);
@@ -354,7 +340,6 @@ type FullscreenTarotCard = {
   meta: string;
   source: ImageSourcePropType;
 };
-type SituationId = "overthinking" | "text-someone" | "perspective" | "love-confusion" | "career-fog";
 
 type BirthProfileDraft = {
   birthDate: string;
@@ -408,21 +393,6 @@ type AstrologyReport = {
   createdAt: string;
 };
 
-type ExploreSearchResultKind = "experience" | "deck" | "guide";
-
-type ExploreSearchResult = {
-  id: string;
-  kind: ExploreSearchResultKind;
-  title: string;
-  meta: string;
-  detail: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  imageSource?: ImageSourcePropType;
-  searchText: string;
-  disabled?: boolean;
-  onPress?: () => void;
-};
-
 const decks = tarotDeckData as TarotDeck[];
 const cards = tarotCardData as TarotCard[];
 const personas = [...(figureData as Persona[]), ...(bookData as Persona[]), ...(archetypeData as Persona[])];
@@ -465,97 +435,8 @@ function applyPublishedContentBundle(bundle: Awaited<ReturnType<typeof getPublis
 }
 
 const promptLibrary = promptLibraryData as any[];
-const adminMetrics = adminMetricsData as any;
 const aiCouncilConfig = { ...aiCouncilConfigData, contract: councilContractData } as AiCouncilConfig;
 const oracleActionCatalog = (oracleActionsData as { actions: OracleActionCard[] }).actions;
-
-const managedLanguages: Language[] = ["vi", "en", "zh-Hans", "ja", "ko"];
-const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-type ContentSource = {
-  id: string;
-  label: { vi: string; en: string };
-  sourcePath: string;
-  records: any[];
-  keyStrategy: "slug" | "id";
-  owner: string;
-  action: { vi: string; en: string };
-};
-
-const contentSources: ContentSource[] = [
-  {
-    id: "tarot-decks",
-    label: { vi: "Bộ bài tarot", en: "Tarot decks" },
-    sourcePath: "packages/content/data/tarot-decks.json",
-    records: decks,
-    keyStrategy: "slug",
-    owner: "Content",
-    action: {
-      vi: "Sửa tên, vibe, tier, visual direction và trạng thái publish.",
-      en: "Edit names, vibe, tier, visual direction, and publish status."
-    }
-  },
-  {
-    id: "tarot-cards",
-    label: { vi: "78 lá tarot", en: "78 tarot cards" },
-    sourcePath: "packages/content/data/tarot-cards.json",
-    records: cards,
-    keyStrategy: "id",
-    owner: "Content",
-    action: {
-      vi: "Quản lý meaning, keyword, reflection prompt theo từng lá.",
-      en: "Manage meanings, keywords, and reflection prompts per card."
-    }
-  },
-  {
-    id: "personas",
-    label: { vi: "Persona guide", en: "Persona guides" },
-    sourcePath: "packages/content/data/personas-*.json",
-    records: personas,
-    keyStrategy: "slug",
-    owner: "Persona",
-    action: {
-      vi: "Quản lý vai trò, mô tả, prompt gợi ý, tier và transparency note.",
-      en: "Manage roles, descriptions, suggested prompts, tier, and transparency notes."
-    }
-  },
-  {
-    id: "prompts",
-    label: { vi: "Prompt versions", en: "Prompt versions" },
-    sourcePath: "packages/agent-config/prompt-library.json",
-    records: promptLibrary,
-    keyStrategy: "id",
-    owner: "AI Ops",
-    action: {
-      vi: "Sửa draft song ngữ, chạy audit safety, publish/rollback version.",
-      en: "Edit bilingual drafts, run safety audit, publish or roll back versions."
-    }
-  },
-  {
-    id: "ai-council",
-    label: { vi: "AI Council config", en: "AI Council config" },
-    sourcePath: "packages/agent-config/ai-council.json",
-    records: [aiCouncilConfig],
-    keyStrategy: "id",
-    owner: "AI Ops",
-    action: {
-      vi: "Quản lý roster guide, endpoint, schema, context policy và prompt version cho hội đồng.",
-      en: "Manage guide roster, endpoint, schema, context policy, and prompt version for the council."
-    }
-  },
-  {
-    id: "safety-rules",
-    label: { vi: "Safety rules", en: "Safety rules" },
-    sourcePath: "packages/agent-config/safety-rules.json",
-    records: [safetyRules],
-    keyStrategy: "id",
-    owner: "Trust",
-    action: {
-      vi: "Giữ disclaimer, fallback và rule chặn chủ đề nhạy cảm.",
-      en: "Maintain disclaimers, fallbacks, and sensitive-topic rules."
-    }
-  }
-];
 
 const moonGardenCardImages: Record<string, ImageSourcePropType> = {
   "major-00-fool": require("./assets/runtime/tarot/moon-garden/cards/major-00-fool.jpg"),
@@ -1781,38 +1662,6 @@ const tarotLearningModules: Array<{
   }
 ];
 
-const astrologyFocusOptions: Array<{
-  id: AstrologyFocus;
-  icon: keyof typeof Ionicons.glyphMap;
-  title: { vi: string; en: string };
-  subtitle: { vi: string; en: string };
-}> = [
-  {
-    id: "soul",
-    icon: "sparkles-outline",
-    title: { vi: "Linh hồn & bản chất", en: "Soul & Essence" },
-    subtitle: { vi: "Tổng quan tính cách", en: "General overview" }
-  },
-  {
-    id: "career",
-    icon: "compass-outline",
-    title: { vi: "Con đường & mục đích", en: "Path & Purpose" },
-    subtitle: { vi: "Sự nghiệp & tiếng gọi", en: "Career & vocation" }
-  },
-  {
-    id: "love",
-    icon: "heart-outline",
-    title: { vi: "Trái tim & kết nối", en: "Heart & Connection" },
-    subtitle: { vi: "Tình yêu & quan hệ", en: "Love & relationships" }
-  },
-  {
-    id: "shadow",
-    icon: "moon-outline",
-    title: { vi: "Tầng sâu ẩn giấu", en: "Hidden Depths" },
-    subtitle: { vi: "Bài học nội tâm", en: "Inner lesson" }
-  }
-];
-
 const tarotThemeLabels: Record<string, { vi: string; en: string }> = {
   self: { vi: "hiểu bản thân", en: "self-discovery" },
   healing: { vi: "tự chăm sóc", en: "self-care" },
@@ -1859,136 +1708,12 @@ const majorThemesVi: Record<number, string> = {
   21: "hoàn tất"
 };
 
-const rankGuidanceVi: Record<string, { upright: string; reversed: string }> = {
-  ace: {
-    upright: "hãy bảo vệ mầm ý định đầu tiên và cho nó một bước thử thật nhỏ",
-    reversed: "đừng ép một mầm mới thành kết quả ngay; hãy hỏi nó cần điều kiện gì để lớn lên"
-  },
-  two: {
-    upright: "hãy cân bằng hai nhu cầu đang kéo bạn theo hai hướng khác nhau",
-    reversed: "hãy giảm nhịp và chọn một ưu tiên đủ rõ thay vì ôm cả hai phía"
-  },
-  three: {
-    upright: "hãy để sự hợp tác, phản hồi hoặc góc nhìn bên ngoài giúp bạn thấy cấu trúc rõ hơn",
-    reversed: "hãy kiểm tra xem mình có đang xây quá nhanh mà thiếu nền tảng hay không"
-  },
-  four: {
-    upright: "hãy tạo một điểm tựa an toàn để bạn có thể thở và nhìn lại",
-    reversed: "hãy mở một khe cửa nhỏ nếu sự an toàn đang biến thành đóng băng"
-  },
-  five: {
-    upright: "hãy gọi tên va chạm thật sự, rồi chọn cách phản ứng ít làm tổn thương mình nhất",
-    reversed: "hãy rời khỏi cuộc đấu không còn nuôi dưỡng bạn"
-  },
-  six: {
-    upright: "hãy nhận ra phần hỗ trợ đang có và cho phép mình tiến thêm một bước",
-    reversed: "hãy kiểm tra xem việc tìm công nhận bên ngoài có đang làm bạn xa mình hơn không"
-  },
-  seven: {
-    upright: "hãy kiên nhẫn bảo vệ điều quan trọng mà không tự cô lập mình",
-    reversed: "hãy phân biệt giữa cảnh giác lành mạnh và việc đóng cửa vì mệt mỏi"
-  },
-  eight: {
-    upright: "hãy chú ý nhịp lặp lại; một điều nhỏ được làm đều có thể mở đường",
-    reversed: "hãy dừng vòng lặp tự động và nhớ lại vì sao mình bắt đầu"
-  },
-  nine: {
-    upright: "hãy tôn trọng giới hạn của mình và nhìn xem điều gì đã đủ chín",
-    reversed: "hãy nghỉ trước khi sự bền bỉ biến thành tự gồng"
-  },
-  ten: {
-    upright: "hãy nhận ra chu kỳ nào đã đầy và cần được sắp xếp lại",
-    reversed: "hãy đặt xuống phần trách nhiệm không còn thuộc về bạn"
-  },
-  page: {
-    upright: "hãy cho phần non trẻ trong bạn được tò mò, học hỏi và thử sai an toàn",
-    reversed: "hãy mềm với sự vụng về của mình, nhưng vẫn chọn thực hành thay vì mơ hồ"
-  },
-  knight: {
-    upright: "hãy để tốc độ đi cùng mục đích, không chỉ đi cùng cảm xúc nhất thời",
-    reversed: "hãy chậm lại trước khi động lực mạnh biến thành hấp tấp"
-  },
-  queen: {
-    upright: "hãy chăm sóc không gian bên trong trước khi chăm sóc mọi thứ xung quanh",
-    reversed: "hãy để lòng tốt có ranh giới, nhất là khi bạn đang quên mình"
-  },
-  king: {
-    upright: "hãy lãnh đạo bằng sự rõ ràng, điềm tĩnh và trách nhiệm",
-    reversed: "hãy kiểm tra nơi quyền lực đang thiếu mềm mại hoặc biến thành áp đặt"
-  }
-};
-
 const moodOptions = [
   { id: "calm", vi: "Bình an", en: "Calm" },
   { id: "curious", vi: "Tò mò", en: "Curious" },
   { id: "reflective", vi: "Suy ngẫm", en: "Reflective" },
   { id: "hopeful", vi: "Hy vọng", en: "Hopeful" },
   { id: "stuck", vi: "Mắc kẹt", en: "Stuck" }
-];
-
-const situationEntries: Array<{
-  id: SituationId;
-  icon: keyof typeof Ionicons.glyphMap;
-  personaSlug: string;
-  label: { vi: string; en: string };
-  detail: { vi: string; en: string };
-  prompt: { vi: string; en: string };
-}> = [
-  {
-    id: "overthinking",
-    icon: "cloudy-night-outline",
-    personaSlug: "inner-child-healer",
-    label: { vi: "Mình đang overthinking", en: "I'm overthinking" },
-    detail: { vi: "Gỡ rối thành một bước dễ thở.", en: "Untangle it into one breathable step." },
-    prompt: {
-      vi: "Mình đang overthinking. Hãy giúp mình gọi tên điều thật sự đang làm mình căng, rồi đề xuất một bước nhỏ an toàn trong hôm nay.",
-      en: "I am overthinking. Help me name what is actually creating tension, then suggest one safe small step for today."
-    }
-  },
-  {
-    id: "text-someone",
-    icon: "chatbubble-ellipses-outline",
-    personaSlug: "the-love-oracle",
-    label: { vi: "Giúp mình nhắn tin", en: "Help me text someone" },
-    detail: { vi: "Nói thật nhưng vẫn tinh tế.", en: "Be honest without sounding harsh." },
-    prompt: {
-      vi: "Mình cần nhắn một tin nhắn nhạy cảm. Hãy giúp mình viết theo cách thẳng thắn, tử tế, không gây áp lực cho người nhận.",
-      en: "I need to send a sensitive message. Help me write it clearly and kindly without pressuring the other person."
-    }
-  },
-  {
-    id: "perspective",
-    icon: "compass-outline",
-    personaSlug: "aristotle",
-    label: { vi: "Mình cần góc nhìn", en: "I need perspective" },
-    detail: { vi: "Nhìn vấn đề bằng tiêu chí rõ hơn.", en: "Clarify the criteria beneath the choice." },
-    prompt: {
-      vi: "Mình cần một góc nhìn sáng suốt. Hãy giúp mình phân tích tình huống này bằng các tiêu chí rõ ràng, rồi kết thúc bằng một câu hỏi phản chiếu.",
-      en: "I need a wiser perspective. Help me analyze this situation with clear criteria, then end with one reflection question."
-    }
-  },
-  {
-    id: "love-confusion",
-    icon: "heart-outline",
-    personaSlug: "confucius",
-    label: { vi: "Mối quan hệ đang rối", en: "Love confusion" },
-    detail: { vi: "Ranh giới, cảm xúc, và sự tôn trọng.", en: "Feelings, boundaries, and respect." },
-    prompt: {
-      vi: "Mình đang rối trong một mối quan hệ. Hãy giúp mình phân biệt cảm xúc, nhu cầu và ranh giới, không đưa ra dự đoán chắc chắn.",
-      en: "I feel confused in a relationship. Help me separate feelings, needs, and boundaries without making certain predictions."
-    }
-  },
-  {
-    id: "career-fog",
-    icon: "briefcase-outline",
-    personaSlug: "sun-tzu",
-    label: { vi: "Sự nghiệp mù mờ", en: "Career fog" },
-    detail: { vi: "Nhìn nguồn lực và thời điểm.", en: "Map resources, timing, and next action." },
-    prompt: {
-      vi: "Mình đang mù mờ về công việc/sự nghiệp. Hãy giúp mình nhìn lại nguồn lực, rủi ro, thời điểm và một hành động nhỏ nên thử.",
-      en: "I feel foggy about work or career. Help me map my resources, risks, timing, and one small action to try."
-    }
-  }
 ];
 
 const premiumBenefits = [
@@ -2000,22 +1725,6 @@ const premiumBenefits = [
 ];
 
 const tabs: Tab[] = ["home", "explore", "chat", "journal", "profile"];
-
-const adminViews: Array<{ id: AdminView; vi: string; en: string }> = [
-  { id: "dashboard", vi: "Dashboard", en: "Dashboard" },
-  { id: "prompts", vi: "Prompts", en: "Prompts" },
-  { id: "content", vi: "Nội dung", en: "Content" },
-  { id: "localization", vi: "Slug/i18n", en: "Slug/i18n" },
-  { id: "jobs", vi: "Jobs", en: "Jobs" },
-  { id: "notifications", vi: "Notifications", en: "Notifications" },
-  { id: "safety", vi: "Safety", en: "Safety" }
-];
-
-const mockJobs = [
-  { id: "#a8f9b2", feature: "Tarot reading", provider: "model-api", status: "completed", time: "2m ago", retry: 0 },
-  { id: "#c4d7e1", feature: "Astrology chart", provider: "astro-api", status: "queued", time: "5m ago", retry: 0 },
-  { id: "#f9a2b1", feature: "Tarot reading", provider: "model-api", status: "failed", time: "12m ago", retry: 1 }
-];
 
 const nowId = () => `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
@@ -2249,58 +1958,6 @@ function initialPromptDrafts(): PromptDraft[] {
   }));
 }
 
-const hasManagedLocale = (value: any) =>
-  value &&
-  typeof value === "object" &&
-  managedLanguages.some((language) => Object.prototype.hasOwnProperty.call(value, language));
-
-const hasFilledLocaleValue = (value: any) =>
-  (typeof value === "string" && value.trim().length > 0) || (Array.isArray(value) && value.length > 0);
-
-function inspectLocaleCoverage(value: any, result = { localized: 0, viEnReady: 0, missingFuture: 0 }) {
-  if (!value || typeof value !== "object") return result;
-
-  if (hasManagedLocale(value)) {
-    result.localized += 1;
-    if (hasFilledLocaleValue(value.vi) && hasFilledLocaleValue(value.en)) result.viEnReady += 1;
-    if (!hasFilledLocaleValue(value["zh-Hans"]) || !hasFilledLocaleValue(value.ja) || !hasFilledLocaleValue(value.ko)) {
-      result.missingFuture += 1;
-    }
-  }
-
-  for (const nested of Object.values(value)) {
-    if (nested && typeof nested === "object") inspectLocaleCoverage(nested, result);
-  }
-
-  return result;
-}
-
-function summarizeContentSource(source: ContentSource) {
-  const keys = source.records
-    .map((record) => (source.keyStrategy === "slug" ? record.slug : record.id))
-    .filter((value): value is string => typeof value === "string" && value.trim().length > 0);
-  const duplicateKeys = keys.length - new Set(keys).size;
-  const invalidSlugs = source.keyStrategy === "slug" ? keys.filter((key) => !slugPattern.test(key)) : [];
-  const locale = inspectLocaleCoverage(source.records);
-
-  return {
-    ...source,
-    duplicateKeys,
-    invalidSlugs,
-    locale,
-    recordsCount: source.records.length
-  };
-}
-
-const contentSourceSummaries = contentSources.map(summarizeContentSource);
-const totalLocalizedRecords = contentSourceSummaries.reduce((sum, source) => sum + source.locale.localized, 0);
-const totalViEnReady = contentSourceSummaries.reduce((sum, source) => sum + source.locale.viEnReady, 0);
-const invalidSlugCount = contentSourceSummaries.reduce((sum, source) => sum + source.invalidSlugs.length, 0);
-const duplicateKeyCount = contentSourceSummaries.reduce((sum, source) => sum + source.duplicateKeys, 0);
-const futureLocaleGaps = contentSourceSummaries.reduce((sum, source) => sum + source.locale.missingFuture, 0);
-
-const formatRatio = (ready: number, total: number) => (total > 0 ? `${Math.round((ready / total) * 100)}%` : "n/a");
-
 function buildOracleChatHandoffContext(context: OracleHandoffContext, language: Language): ChatHandoffContext {
   return {
     sourceType: "oracle_reflection",
@@ -2442,47 +2099,6 @@ function buildTarotCardHandoffContext(
       synthesis: reading?.summary ?? displayTarotMeaning(card, language),
       reflectionPrompt
     }
-  };
-}
-
-function buildAstrologyHandoffContext(report: AstrologyReport, language: Language): ChatHandoffContext {
-  const focusLabel = localizedText(astrologyFocusOptions.find((item) => item.id === report.focus)?.title, language, report.focus);
-  const redactBirthFields = (value: string) => {
-    let redacted = value;
-    if (report.birthDate) redacted = redacted.replaceAll(report.birthDate, "birth date");
-    if (report.birthPlace) redacted = redacted.replaceAll(report.birthPlace, "birth place");
-    return redacted;
-  };
-  const safeSections = report.sections.map((section) => ({
-    title: section.title,
-    body: redactBirthFields(section.body)
-  }));
-  return {
-    sourceType: "astrology_report",
-    sourceId: report.id,
-    sourceLabel: language === "vi" ? "bài đọc chiêm tinh" : "astrology reading",
-    safeSummary: summarizeForSafety(safeSections.map((section) => `${section.title}: ${section.body}`).join(" ")),
-    astrology: {
-      focus: focusLabel,
-      birthTimeKnown: report.birthTimeKnown,
-      calculationStatus: report.calculationStatus,
-      provider: report.provider,
-      sunSign: report.sunSign,
-      moonSign: report.moonSign,
-      risingSign: report.risingSign,
-      caveats: (report.caveats ?? []).map((item) => summarizeForSafety(JSON.stringify(item))),
-      sections: safeSections
-    }
-  };
-}
-
-function buildZodiacHandoffContext(pulse: ZodiacPulse, language: Language): ChatHandoffContext {
-  return {
-    sourceType: "daily_zodiac_pulse",
-    sourceId: pulse.id,
-    sourceLabel: language === "vi" ? "Zodiac Pulse hôm nay" : "today's Zodiac Pulse",
-    safeSummary: summarizeForSafety(`${pulse.title}. ${pulse.reflection}. ${pulse.microAction}`),
-    zodiacPulse: pulse
   };
 }
 
@@ -3340,7 +2956,6 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     ?? generationActivities.find((activity) => activity.status === "ready");
   const hasDedicatedGenerationSurface = screen === "chat" || screen === "tarot" || screen === "astrology";
   const showGenerationBubble = activeGenerationActivity?.status === "working" && !hasDedicatedGenerationSurface;
-  const pushEnabled = notificationPreferences.some((preference) => preference.channel === "push" && preference.enabled);
   const backendOptions = useMemo(
     () => ({
       apiKey: supabaseAnonKey,
@@ -4146,33 +3761,6 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     recordEvent("in_app_notification_opened", { notificationId: notification.id, targetRoute: notification.targetRoute ?? "home" });
   };
 
-  const createAdminTestNotification = async () => {
-    const fallbackNotification: InAppNotification = {
-      id: nowId(),
-      type: "admin_test",
-      title: { vi: "Thông báo thử của Nilaza", en: "Nilaza test notification" },
-      body: { vi: "Đây là thông báo thử an toàn, không chứa dữ liệu riêng tư.", en: "This is a safe test notification with no private content." },
-      channel: "in_app",
-      status: "unread",
-      sourceType: "admin",
-      targetRoute: "profile",
-      createdAt: new Date().toISOString()
-    };
-    const result = await sendNotificationTest(
-      { locale: language, targetRoute: "profile" },
-      () => ({ status: "local_fallback", notification: fallbackNotification }),
-      backendOptions
-    );
-    const notification = result.notification ?? fallbackNotification;
-    setInAppNotifications((current) => {
-      const next = [notification, ...current].slice(0, 50);
-      syncInboxSnapshot(next);
-      return next;
-    });
-    recordEvent("admin_test_notification_created", { status: result.status, backend: Boolean(nilazaBackendBaseUrl) });
-    showToast(language === "vi" ? "Đã tạo thông báo thử." : "Test notification created.");
-  };
-
   const completeDailyRitual = (reason: string) => {
     const dateKey = todayKey();
     const shouldAdvance = profile.lastActivityDate !== dateKey;
@@ -4192,58 +3780,6 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setSafetyEvents((current) => [nextEvent, ...current].slice(0, 80));
     recordEvent("safety_event_created", { feature: event.feature, reason: event.reason });
     if (notify) showToast(c.reported);
-  };
-
-  const markSafetyReviewed = (id: string) => {
-    setSafetyEvents((current) => current.map((event) => (event.id === id ? { ...event, status: "reviewed" } : event)));
-    recordEvent("safety_event_reviewed", { safetyEventId: id });
-  };
-
-  const refreshDailyInsight = async (premiumReroll = false) => {
-    if (isOwnerPreviewActive) {
-      showToast(language === "vi"
-        ? "Bạn đang xem thử giao diện bậc tài khoản. Nội dung AI chưa được tạo trong chế độ này."
-        : "You are previewing an account tier. AI content is not generated in this view.");
-      return;
-    }
-    const currentDateKey = todayKey();
-    const canRefresh = !dailyInsight || dailyInsight.dateKey !== currentDateKey || premiumReroll;
-    if (!canRefresh) {
-      showToast(language === "vi" ? "Mỗi ngày có một dẫn hướng hôm nay. Ngày mai sẽ có dẫn hướng mới." : "Free plan has one daily insight per day. Premium will unlock rerolls.");
-      recordEvent("daily_insight_reroll_preview", { dateKey: currentDateKey });
-      return;
-    }
-
-    const rerollCount = premiumReroll ? (dailyInsight?.rerollCount ?? 0) + 1 : 0;
-    const nextInsight = await generateDailyInsight(
-      {
-        language,
-        dateKey: currentDateKey,
-        rerollCount,
-        profile: {
-          nickname: profile.nickname,
-          goals: profile.goals,
-          tone: profile.tone
-        },
-        // Owner 2026-11-04: only a mood label written in the last 24 hours, never journal text.
-        ...(() => {
-          const latest = journalEntries.find((entry) => entry.mood && Date.now() - Date.parse(entry.createdAt) <= 24 * 60 * 60 * 1000);
-          return latest?.mood ? { recentMood: latest.mood.slice(0, 32) } : {};
-        })()
-      },
-      () => buildDailyInsight(profile, journalEntries, language, rerollCount),
-      backendOptions
-    );
-    setDailyInsight(nextInsight);
-    enqueueInAppNotification({
-      type: "daily_insight_ready",
-      title: { vi: "Thông điệp hôm nay đã sẵn sàng", en: "Today's insight is ready" },
-      body: { vi: "Mở Nilaza để đọc phần phản chiếu trong app.", en: "Open Nilaza to read the reflection inside the app." },
-      sourceType: "daily",
-      sourceId: nextInsight.id,
-      targetRoute: "home"
-    });
-    recordEvent("daily_insight_refreshed", { dateKey: nextInsight.dateKey, rerollCount: nextInsight.rerollCount });
   };
 
   const previewDailyReroll = () => {
@@ -4408,18 +3944,6 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     if (screen !== "astrology") setAstrologyChartToOpen(undefined);
   }, [screen]);
 
-  const startQuickTarot = () => guardUnsavedTarotReading(() => {
-    setTarotReturnScreen(currentTabOrHome());
-    resetTarotSession();
-    setScreen("tarot");
-    setTarotTopic("self");
-    setTarotSpread("daily-one");
-    setTarotQuestion("");
-    setTarotKeepSelectedDeck(true);
-    setTarotStage("topic");
-    recordEvent("tarot_quick_opened", { deckId: selectedDeck.id });
-  });
-
   const goToTarotStage = (nextStage: TarotStage) => {
     if (tarotStage === nextStage) return;
     if (tarotStage === "topic" && (nextStage === "spread" || nextStage === "draw")) setTarotIntentionReviewed(true);
@@ -4501,49 +4025,6 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     }
     setTarotStageHistory((currentHistory) => currentHistory.slice(0, -1));
     setTarotStage(previousStage);
-  };
-
-  const saveAstrologyPreview = () => {
-    if (!astrologyReport) return;
-    const focusLabel = localizedText(astrologyFocusOptions.find((item) => item.id === astrologyReport.focus)?.title, language, astrologyReport.focus);
-    saveJournal({
-      sourceType: "astrology",
-      sourceId: astrologyReport.id,
-      title: `Astrology preview - ${focusLabel}`,
-      summary: astrologyReport.sections.map((section) => `${section.title}: ${section.body}`).join("\n\n"),
-      sourceSnapshot: {
-        type: "astrology_report_preview",
-        calculationStatus: astrologyReport.calculationStatus,
-        focus: astrologyReport.focus,
-        birthDate: astrologyReport.birthDate,
-        birthTimeKnown: astrologyReport.birthTimeKnown,
-        birthPlace: astrologyReport.birthPlace,
-        sunSign: astrologyReport.sunSign,
-        moonSign: astrologyReport.moonSign,
-        risingSign: astrologyReport.risingSign,
-        provider: astrologyReport.provider,
-        calculationVersion: astrologyReport.calculationVersion,
-        caveats: astrologyReport.caveats
-      }
-    });
-  };
-
-  const saveZodiacPulse = () => {
-    saveJournal({
-      sourceType: "daily",
-      sourceId: zodiacPulse.id,
-      title: language === "vi" ? `Zodiac Pulse - ${zodiacPulse.title}` : `Zodiac Pulse - ${zodiacPulse.title}`,
-      summary: `${zodiacPulse.reflection}\n\n${zodiacPulse.microAction}`,
-      sourceSnapshot: {
-        type: "daily_zodiac_pulse",
-        zodiacPulse
-      }
-    });
-    recordEvent("zodiac_pulse_saved", {
-      dateKey: zodiacPulse.dateKey,
-      profileCompleteness: zodiacPulse.profileCompleteness,
-      source: zodiacPulse.source
-    });
   };
 
   // The header arrow and Android Back share these rules. false: already at the chat list.
@@ -4907,40 +4388,6 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       readingId: sourceReading?.id ?? "library",
       personaId: mystic.id
     });
-  };
-
-  const startAstrologyFollowup = () => {
-    if (!astrologyReport) return;
-    const astrologer = personas.find((persona) => persona.slug === "the-astrologer") ?? selectedPersona;
-    const context = buildAstrologyHandoffContext(astrologyReport, language);
-    openChat("room", astrologer.id, context);
-    recordEvent("astrology_followup_chat_opened", {
-      reportId: astrologyReport.id,
-      personaId: astrologer.id,
-      calculationStatus: astrologyReport.calculationStatus
-    });
-  };
-
-  const startZodiacFollowup = () => {
-    const astrologer = personas.find((persona) => persona.slug === "the-astrologer") ?? selectedPersona;
-    const context = buildZodiacHandoffContext(zodiacPulse, language);
-    openChat("room", astrologer.id, context);
-    recordEvent("zodiac_followup_chat_opened", {
-      dateKey: zodiacPulse.dateKey,
-      personaId: astrologer.id,
-      profileCompleteness: zodiacPulse.profileCompleteness
-    });
-  };
-
-  const startSituation = (situation: (typeof situationEntries)[number]) => {
-    const persona = personas.find((item) => item.slug === replacementSlug(situation.personaSlug)) ?? recommendedPersonasForProfile(profile)[0] ?? personas[0];
-    const prompt = localizedText(situation.prompt, language);
-    setChatHandoffContext(undefined);
-    setSelectedPersonaId(persona.id);
-    setChatInput(prompt);
-    setChatMode("room");
-    navigate("chat");
-    recordEvent("situation_entry_opened", { situationId: situation.id, personaId: persona.id });
   };
 
   const saveMoodCheck = (moodId: string) => {
@@ -6279,7 +5726,6 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     [councilRoomProps.sessionSummaries, language, messages, oracleTurns]
   );
   const openAiCouncilRoom = () => openChat("council");
-  const openAiCouncilHub = () => openChat("councilHub");
 
   const navigationScrollEligible = adaptiveLayout.navMode === "bottom" && ["home", "explore", "journal", "profile"].includes(screen);
   const updateNavigationChrome = (next: NavigationChrome) => {
@@ -7489,18 +6935,6 @@ function getPersonaCover(persona: Persona) {
   return getPersonaVisual(persona, "cover");
 }
 
-function personaMatchesChatCategory(persona: Persona, category: ChatCategory) {
-  if (category === "all") return true;
-  if (category === "sages") return persona.type === "historical_figure";
-  if (category === "books") return persona.type === "book_inspired_guide";
-
-  const searchable = [...persona.themes, ...persona.tone, persona.slug].join(" ").toLowerCase();
-  if (category === "love") return /love|relationship|empathy|communication/.test(searchable);
-  if (category === "career") return /career|strategy|decision|conflict|purpose|discipline/.test(searchable);
-  if (category === "healing") return /healing|calm|self_care|inner_peace|letting_go|daily|supportive|gentle/.test(searchable);
-  return false;
-}
-
 function personaRoleLabel(persona: Persona, language: Language) {
   if (persona.displayRole) return localizedText(persona.displayRole, language);
   if (persona.type === "book_inspired_guide") {
@@ -7747,7 +7181,6 @@ function CouncilHub({
 }
 
 function ChatScreen({
-  backendOptions,
   c,
   chatError,
   chatGenerating,
@@ -7763,7 +7196,6 @@ function ChatScreen({
   language,
   recentConversations,
   personaSessionSummaries,
-  profile,
   selectedPersona,
   selectedPersonaId,
   displayedTier,
@@ -7866,7 +7298,6 @@ function ChatScreen({
 
   if (mode === "list") {
     const latest = recentConversations[0];
-    const latestPersona = latest?.personaId ? personasById[latest.personaId] : undefined;
     const openGuide = (personaId: string) => {
       onClearHandoff();
       setSelectedPersonaId(personaId);
@@ -8429,7 +7860,6 @@ export function TarotFlow({
   const selectedDeckPreviewCards = [selectedDeckBackImage, ...deckPreviewCardIds.slice(0, 2).map((id) => getTarotCardImage(selectedDeck.id, id))];
   const [activeLearningLesson, setActiveLearningLesson] = useState(0);
   const selectedSpread = spreads.find((spread) => spread.id === tarotSpread) ?? spreads[1];
-  const selectedSpreadLabel = localizedText(selectedSpread, language, selectedSpread.id);
   const deckSections = getContentSections("tarot_deck", selectedDeck.id);
   const deckStory = getTarotDeckStory(selectedDeck.id);
   const deckPromptExamples = localizedList(deckStory.prompts, language);
@@ -9703,7 +9133,6 @@ function JournalScreen({
   draftStore,
   entries,
   initialSelectedEntryId,
-  journalMemory,
   language,
   onChat,
   onCreateNote,
@@ -10077,7 +9506,6 @@ function ProfileScreen({
   const hasBirthProfile = Boolean(birthDate || birthTime || birthPlace || birthTimeUnknown);
   const birthTimeLabel = birthTimeUnknown || !birthTime ? c.unknownBirthTime : birthTime;
   const selectedGoals = goals.filter((goal) => profile.goals.includes(goal.id));
-  const localDataCount = chatCount + journalCount + artifactCount + (hasBirthProfile ? 1 : 0);
   const profileLabels =
     language === "vi"
       ? {
