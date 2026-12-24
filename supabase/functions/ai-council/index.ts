@@ -6,7 +6,7 @@ import { councilContract } from "../_shared/council-contract.ts";
 import { replaceHiddenSlugs } from "../_shared/guide-replacements.ts";
 import { accountTierPolicy, localDayStart } from "../_shared/account-tier-policy.ts";
 import { AiRequestError, aiAuthUserOrUnavailable, guardAiJsonRequest } from "../_shared/ai-request-guard.ts";
-import { claimDailyAttempt } from "../_shared/daily-attempts.ts";
+import { claimDailyAttemptDetailed } from "../_shared/daily-attempts.ts";
 import { claimCouncilTurn, COUNCIL_EVENTS, councilTurnNeedsRefund, type CouncilReleaseReason } from "./quota.ts";
 import { assertCouncilInputBounds, COUNCIL_MAX_REQUEST_BYTES } from "./request.ts";
 import { configuredDailyLimit, readActiveFeatureConfig } from "../_shared/feature-config.ts";
@@ -432,7 +432,7 @@ serve(async (req) => {
           .limit(Math.max(200, councilLimits.dailyCouncils * (1 + councilLimits.followUpsPerCouncil) + 50));
         return error || !Array.isArray(data) ? null : data as Array<{ event_name?: unknown; metadata?: unknown }>;
       },
-      claim: (eventName, limit) => claimDailyAttempt(supabase as never, { userId, eventName, feature: "ai_council", limit, now: claimNow }),
+      claim: (eventName, limit) => claimDailyAttemptDetailed(supabase as never, { userId, eventName, feature: "ai_council", limit, now: claimNow }),
       release: async (scope, reason) => {
         // Lô 2.3: user-scoped inserts into usage_events are revoked; the refund row goes through the service role.
         if (!serverEvents) throw new Error("release_failed");
@@ -445,6 +445,8 @@ serve(async (req) => {
     if (claim.status === "unavailable") return jsonResponse({ error: "usage_check_unavailable", message: "Usage could not be checked. Try again shortly." }, 503);
     if (claim.status === "limit_reached") return jsonResponse({ error: claim.reason, message: "You have reached today's AI Council limit. Please return tomorrow." }, 429);
     releaseClaim = claim.release;
+    // Lượt còn lại hôm nay, đọc từ kết quả claim; bị bỏ nếu lượt này được hoàn (không có câu trả lời AI dùng được).
+    let quota = claim.quota;
 
     const runtimePersonas = await runtimePersonasFromTemplate(supabase, selectedPersonas, runtimeConfig.template.rosterSlugs);
     const maxGuides = Math.max(2, Math.min(runtimeConfig.template.maxGuidesPerTurn ?? runtimePersonas.length, 4));
@@ -524,6 +526,7 @@ serve(async (req) => {
     if (refunded) {
       const release = releaseClaim;
       releaseClaim = undefined;
+      quota = undefined;
       await release?.("model_unavailable");
     }
 
@@ -665,7 +668,8 @@ serve(async (req) => {
       moderationStatus: generation.moderationStatus,
       model: sanitizeProviderMetadata(generation),
       persistenceStatus,
-      remoteSessionId
+      remoteSessionId,
+      ...(quota ? { quota } : {})
     });
   } catch (error) {
     // Lô 2.1: an error after the claim means no answer reached the person; give the claim back.

@@ -1,6 +1,6 @@
 // Lô 2.1: AI Council claims its allowance atomically before any model work, and refunds a turn with no usable answer.
 // No remote imports, so it runs where deno.land is unreachable: npx --yes deno@2 test --no-lock supabase/functions/ai-council
-import { claimDailyAttempt, type DailyAttemptClaimArgs } from "../_shared/daily-attempts.ts";
+import { claimDailyAttemptDetailed, type DailyAttemptClaimArgs } from "../_shared/daily-attempts.ts";
 import {
   claimCouncilTurn,
   COUNCIL_DAILY_REFUND_CAP,
@@ -57,7 +57,7 @@ function fakeCouncilDb(seed: Row[] = []) {
       return rows.filter((row) => row.user_id === userId && row.created_at >= "2026-12-17T17:00:00.000Z"
         && (row.event_name === COUNCIL_EVENTS.generated || row.event_name === COUNCIL_EVENTS.released));
     },
-    claim: (eventName, limit) => claimDailyAttempt(null, { userId, eventName, feature: "ai_council", limit, now: NOW }, { rpc }),
+    claim: (eventName, limit) => claimDailyAttemptDetailed(null, { userId, eventName, feature: "ai_council", limit, now: NOW }, { rpc }),
     release: async (scope, reason) => {
       await tick();
       if (releaseDown) throw new Error("insert failed");
@@ -198,4 +198,32 @@ Deno.test("refund rule: canned fallback or unreadable output is refunded, a pars
   assertEquals(councilTurnNeedsRefund({ provider: "local_fallback" }, true), true);
   assertEquals(councilTurnNeedsRefund({ provider: "openrouter" }, false), true);
   assertEquals(councilTurnNeedsRefund({ provider: "openrouter" }, true), false);
+});
+
+Deno.test("an allowed claim reports what is left today (opening: turns and councils; follow-up: turns only)", async () => {
+  const db = fakeCouncilDb();
+  const opening = await claimCouncilTurn(true, LIMITS, db.deps());
+  if (opening.status !== "allowed") throw new Error("expected allowed");
+  assertEquals(opening.quota, { turnsLeftToday: 4, councilsLeftToday: 0 }, "after the opening");
+  const followUp = await claimCouncilTurn(false, LIMITS, db.deps());
+  if (followUp.status !== "allowed") throw new Error("expected allowed");
+  assertEquals(followUp.quota, { turnsLeftToday: 3 }, "after one follow-up");
+  assertEquals("councilsLeftToday" in (followUp.quota ?? {}), false, "no council count on a follow-up");
+});
+
+Deno.test("the last turn of the day reports zero left", async () => {
+  const db = fakeCouncilDb();
+  assertEquals(await request(db, true), "model");
+  for (let i = 0; i < 3; i += 1) assertEquals(await request(db, false), "model");
+  const last = await claimCouncilTurn(false, LIMITS, db.deps());
+  if (last.status !== "allowed") throw new Error("expected allowed");
+  assertEquals(last.quota, { turnsLeftToday: 0 });
+});
+
+Deno.test("a claim that reports no count gives no quota (the app then shows no number)", async () => {
+  const db = fakeCouncilDb();
+  const plain: CouncilQuotaDeps = { ...db.deps(), claim: async () => "allowed" };
+  const claim = await claimCouncilTurn(true, LIMITS, plain);
+  if (claim.status !== "allowed") throw new Error("expected allowed");
+  assertEquals("quota" in claim, false, "quota key absent");
 });
