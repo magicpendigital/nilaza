@@ -1,6 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react-native";
+import { Text, View } from "react-native";
 import { colors, lightColors } from "../../theme";
-import { Chip, StatusChip } from "../index";
+import { Chip, StatusChip, StatusLine } from "../index";
 import { inTheme, styleOf, textLimits } from "../testSupport";
 
 const chip = () => screen.getByRole("button");
@@ -37,4 +38,18 @@ it("draws the AI label in the accent colour, at 12 and not as a button", () => {
   inTheme("dark", <StatusChip label="AI" tone="accent" />);
   expect(styleOf(screen.getByText("AI"))).toMatchObject({ borderColor: colors.accentBorder, color: colors.gold, fontSize: 12 });
   expect(screen.queryByRole("button")).toBeNull();
+});
+
+it("keeps every letter of a long status at large text", () => {
+  const view = inTheme("dark", <StatusLine label="Nội dung ứng dụng" status="Đã nhận bản cập nhật nội dung" tone="good" />);
+  expect(textLimits(view.toJSON())).toEqual([]);
+  expect(styleOf(screen.getByText(/Đã nhận/))).toMatchObject({ flexShrink: 1, maxWidth: "100%" });
+  expect(styleOf(screen.getByText(/Đã nhận/)).overflow).toBeUndefined();
+});
+
+it("has a check that catches the pill that cut a wrapped status", () => {
+  const view = inTheme("dark", <Text style={{ borderRadius: 999, borderWidth: 1, paddingHorizontal: 8, paddingVertical: 1 }}>Đã nhận bản cập nhật nội dung</Text>);
+  expect(textLimits(view.toJSON())).toEqual(["radius 999"]);
+  view.unmount();
+  expect(textLimits(inTheme("dark", <View style={{ flexDirection: "row" }}><Text>Dài</Text></View>).toJSON())).toEqual(["row child cannot shrink"]);
 });

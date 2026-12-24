@@ -1036,13 +1036,15 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   statusChip: {
     alignSelf: "flex-start",
     borderColor: colors.border,
-    borderRadius: radius.pill,
+    // A pill on one line (20 high); on two lines the corners stay clear of the first and last letters.
+    borderRadius: 12,
     borderWidth: 1,
     color: colors.textSmall,
+    flexShrink: 1,
     fontFamily: textStyles.label.fontFamily,
     fontSize: 12,
     lineHeight: 18,
-    overflow: "hidden",
+    maxWidth: "100%",
     paddingHorizontal: 8,
     paddingVertical: 1
   },
@@ -1066,12 +1068,17 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     alignItems: "center",
     borderBottomColor: colors.border,
     borderBottomWidth: 1,
+    columnGap: 12,
     flexDirection: "row",
+    // A long status moves under its label instead of being cut at the edge.
+    flexWrap: "wrap",
     justifyContent: "space-between",
-    paddingVertical: spacing.sm
+    paddingVertical: spacing.sm,
+    rowGap: 4
   },
   statusLineLabel: {
     color: colors.ivory,
+    flexShrink: 1,
     fontSize: 14,
     fontWeight: "800"
   },

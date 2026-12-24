@@ -1,8 +1,9 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { isLoaded } from "expo-font";
 import { type ComponentProps, useRef } from "react";
-import { Pressable, type StyleProp, StyleSheet, Text, type ViewStyle } from "react-native";
+import { Pressable, type StyleProp, StyleSheet, Text, View, type ViewStyle } from "react-native";
 
-import { layout, radius, textStyles, type Palette } from "../theme";
+import { layout, textStyles, type Palette } from "../theme";
 import { useThemedStyles } from "../themeContext";
 
 export type ButtonKind = "primary" | "secondary" | "quiet" | "danger";
@@ -27,12 +28,19 @@ export type ButtonProps = {
   testID?: string;
 };
 
+/**
+ * A screen shown before the app loads its fonts (password link opened cold) would draw the label in the phone's regular
+ * weight: Android ignores fontWeight next to a family it does not know. There the label is the phone's own bold instead.
+ */
+const labelFallback = () => isLoaded(textStyles.label.fontFamily) ? null : { fontFamily: undefined, fontWeight: "700" as const };
+
 /** The one button of the app (board dot1-Components). It grows with the text: no fixed height, no line limit. */
 export function Button({ accessibilityHint, accessibilityLabel, busy = false, busyLabel, disabled = false, full = false, icon, kind = "primary", label, onPress, style, testID }: ButtonProps) {
   const styles = useThemedStyles(makeStyles);
   const restingWidth = useRef(0);
   const blocked = disabled || busy;
   const textStyle = styles[`${kind}Text`];
+  const text = <Text style={[styles.text, textStyle, labelFallback()]}>{busy && busyLabel ? busyLabel : label}</Text>;
   return (
     <Pressable
       accessibilityHint={accessibilityHint}
@@ -42,21 +50,29 @@ export function Button({ accessibilityHint, accessibilityLabel, busy = false, bu
       accessibilityRole="button"
       accessibilityState={{ disabled: blocked, busy: busy || undefined }}
       disabled={blocked}
-      onLayout={(event) => { if (!busy) restingWidth.current = event.nativeEvent.layout.width; }}
       onPress={onPress}
       style={({ pressed }) => [
         styles.base,
         styles[kind],
         full && styles.full,
-        busy && restingWidth.current > 0 && { minWidth: restingWidth.current },
         blocked && styles.blocked,
         pressed && styles.pressed,
         style
       ]}
       testID={testID}
     >
-      {icon && !busy ? <Ionicons name={icon} size={18} style={[styles.icon, textStyle]} /> : null}
-      <Text style={[styles.text, textStyle]}>{busy && busyLabel ? busyLabel : label}</Text>
+      {busy ? (
+        <View style={styles.busyContent}>
+          {/* Holds the resting width without forcing it: the button itself can still shrink when the phone turns. */}
+          <View style={[styles.widthHolder, { width: restingWidth.current }]} />
+          {text}
+        </View>
+      ) : (
+        <View onLayout={(event) => { restingWidth.current = event.nativeEvent.layout.width; }} style={styles.content}>
+          {icon ? <Ionicons name={icon} size={18} style={[styles.icon, textStyle]} /> : null}
+          {text}
+        </View>
+      )}
     </Pressable>
   );
 }
@@ -65,10 +81,10 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   base: {
     alignItems: "center",
     borderColor: "transparent",
-    borderRadius: radius.pill,
+    // Half of the 48 height: a pill on one line, and corners that stay clear of the words when large text wraps.
+    borderRadius: layout.minimumTouchTarget / 2,
     borderWidth: 1,
     flexDirection: "row",
-    gap: 8,
     justifyContent: "center",
     maxWidth: "100%",
     minHeight: layout.minimumTouchTarget,
@@ -83,6 +99,9 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   full: { alignSelf: "stretch" },
   blocked: { opacity: 0.5 },
   pressed: { opacity: 0.85 },
+  content: { alignItems: "center", flexDirection: "row", flexShrink: 1, gap: 8, justifyContent: "center" },
+  busyContent: { alignItems: "center", flexShrink: 1 },
+  widthHolder: { height: 0, maxWidth: "100%" },
   icon: { flexShrink: 0 },
   text: { ...textStyles.label, flexShrink: 1, textAlign: "center" },
   primaryText: { color: colors.charcoal },

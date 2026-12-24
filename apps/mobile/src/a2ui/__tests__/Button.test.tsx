@@ -1,7 +1,11 @@
+import * as Font from "expo-font";
 import { fireEvent, screen } from "@testing-library/react-native";
-import { colors, lightColors } from "../../theme";
+import { View } from "react-native";
+import { colors, lightColors, textStyles } from "../../theme";
 import { Button, type ButtonKind, PrimaryButton, RitualButton, SecondaryButton } from "../index";
 import { inTheme, styleOf, textLimits } from "../testSupport";
+
+jest.mock("expo-font", () => ({ ...jest.requireActual("expo-font"), isLoaded: jest.fn(() => true) }));
 
 const button = () => screen.getByRole("button");
 
@@ -13,7 +17,7 @@ describe.each([["dark", colors], ["light", lightColors]] as const)("Button in th
     ["danger", { borderColor: palette.errorText }, palette.errorText]
   ])("draws %s from the palette and keeps a 48 target", (kind, box, text) => {
     inTheme(theme, <Button kind={kind} label="Lưu trải bài" onPress={jest.fn()} />);
-    expect(styleOf(button())).toMatchObject({ ...box, borderRadius: 999, minHeight: 48, minWidth: 48 });
+    expect(styleOf(button())).toMatchObject({ ...box, borderRadius: 24, minHeight: 48, minWidth: 48 });
     expect(styleOf(screen.getByText("Lưu trải bài"))).toMatchObject({ color: text, fontSize: 14, lineHeight: 20 });
   });
 });
@@ -28,15 +32,29 @@ it("says what it is doing, keeps its width and ignores a second press while busy
   const onPress = jest.fn();
   const view = inTheme("dark", <Button accessibilityLabel="Lưu lá hôm nay" label="Lưu" onPress={onPress} />);
   expect(button().props.accessibilityLabel).toBe("Lưu lá hôm nay");
-  fireEvent(button(), "layout", { nativeEvent: { layout: { width: 180, height: 48 } } });
+  fireEvent(screen.getByText("Lưu"), "layout", { nativeEvent: { layout: { width: 180, height: 20 } } });
   view.rerender(<Button accessibilityLabel="Lưu lá hôm nay" busy busyLabel="Đang lưu…" label="Lưu" onPress={onPress} />);
   expect(screen.getByText("Đang lưu…")).toBeTruthy();
   expect(screen.queryByText("Lưu")).toBeNull();
   expect(button().props.accessibilityLabel).toBe("Đang lưu…");
   expect(button().props.accessibilityState).toMatchObject({ busy: true, disabled: true });
-  expect(styleOf(button())).toMatchObject({ minWidth: 180, opacity: 0.5 });
+  // The resting width is held inside the button, never as its own minimum, which would win over maxWidth after a turn.
+  expect(styleOf(button())).toMatchObject({ maxWidth: "100%", minWidth: 48, opacity: 0.5 });
+  const held = screen.UNSAFE_getAllByType(View).map(styleOf).filter((style) => style.width === 180);
+  expect(held).toEqual([{ height: 0, maxWidth: "100%", width: 180 }]);
+  expect(textLimits(view.toJSON())).toEqual([]);
   fireEvent.press(button());
   expect(onPress).not.toHaveBeenCalled();
+});
+
+it("uses the phone's own bold where the app fonts are not loaded, and only there", () => {
+  const view = inTheme("dark", <Button label="Lưu" onPress={jest.fn()} />);
+  expect(styleOf(screen.getByText("Lưu"))).toMatchObject({ fontFamily: textStyles.label.fontFamily });
+  expect(styleOf(screen.getByText("Lưu")).fontWeight).toBeUndefined();
+  view.unmount();
+  jest.mocked(Font.isLoaded).mockReturnValueOnce(false);
+  inTheme("dark", <Button label="Lưu" onPress={jest.fn()} />);
+  expect(styleOf(screen.getByText("Lưu"))).toMatchObject({ fontFamily: undefined, fontWeight: "700" });
 });
 
 it("does not act while disabled", () => {

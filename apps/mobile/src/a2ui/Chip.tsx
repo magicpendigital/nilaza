@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text } from "react-native";
 
-import { layout, radius, textStyles, type Palette } from "../theme";
+import { layout, textStyles, type Palette } from "../theme";
 import { useTheme, useThemedStyles } from "../themeContext";
 
 /**
@@ -30,7 +30,8 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   chip: {
     alignItems: "center",
     borderColor: colors.outline,
-    borderRadius: radius.pill,
+    // As on Button: a pill on one line, corners clear of the words when a long suggestion wraps.
+    borderRadius: layout.minimumTouchTarget / 2,
     borderWidth: 1,
     flexDirection: "row",
     gap: 6,
