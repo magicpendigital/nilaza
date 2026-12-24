@@ -26,7 +26,7 @@ const contracts = [
   { gatewayPath: "/notifications/send-test", functionName: "notification-send-test" }
 ];
 
-const adminFunctions = ["admin-ai-council-config", "admin-model-router-config", "admin-model-campaigns", "admin-ai-provider-probe", "admin-astrology-prompt-config", "admin-ai-trace-qa-payload", "admin-documentation", "admin-ai-eval-run", "admin-team-invite", "notification-send-test", "notification-dispatch", "notification-receipts"];
+const adminFunctions = ["admin-ai-council-config", "admin-model-router-config", "admin-model-campaigns", "admin-ai-provider-probe", "admin-ai-provider-models", "admin-astrology-prompt-config", "admin-ai-trace-qa-payload", "admin-documentation", "admin-ai-eval-run", "admin-team-invite", "notification-send-test", "notification-dispatch", "notification-receipts"];
 
 function assert(condition, message) {
   if (!condition) errors.push(message);
@@ -193,7 +193,9 @@ for (const functionName of adminFunctions) {
       ]
       : functionName === "admin-model-router-config" ? [
         "serve(async (req)", "Access-Control-Allow-Origin", "@supabase/supabase-js", "supabase.auth.getUser",
-        'supabase.rpc("has_admin_capability",', "Admin role required", "model_route_versions"
+        'supabase.rpc("has_admin_capability",', "Admin role required", "model_route_versions",
+        // Admin model picker (2026-12-24): changed codes are checked against the provider list before publishing.
+        "checkRouteModels", "model_not_listed"
       ] : functionName === "admin-model-campaigns" ? [
         // Model campaigns (2026-11-24): the signed-in admin's own session; the SQL RPCs re-check the capability.
         "serve(async (req)", "Access-Control-Allow-Origin", "@supabase/supabase-js", "supabase.auth.getUser",
@@ -202,6 +204,11 @@ for (const functionName of adminFunctions) {
       ] : functionName === "admin-ai-provider-probe" ? [
         "serve(async (req)", "Access-Control-Allow-Origin", "@supabase/supabase-js", "supabase.auth.getUser",
         'supabase.rpc("has_admin_capability",', 'capability: "ai.manage"', "Admin role required", 'service.rpc("record_ai_provider_probe",'
+      ] : functionName === "admin-ai-provider-models" ? [
+        // Admin model picker (2026-12-24): read-only provider lists for ai.read; errors carry no provider detail.
+        "serve(async (req)", "Access-Control-Allow-Origin", "@supabase/supabase-js", "supabase.auth.getUser",
+        'supabase.rpc("has_admin_capability",', 'capability: "ai.read"', "Admin role required",
+        "../_shared/provider-models.ts", '"Cache-Control": "no-store"', "Provider list failed"
       ] : functionName === "admin-team-invite" ? [
         "serve(async (req)", "Access-Control-Allow-Origin", "@supabase/supabase-js", "supabase.auth.getUser",
         'supabase.rpc("has_admin_capability",', 'capability: "roles.manage"', "Admin role required",

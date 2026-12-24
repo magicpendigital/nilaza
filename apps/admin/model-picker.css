@@ -1,0 +1,117 @@
+/* Bộ chọn model (admin-v5, Owner duyệt 24/12/2026): các lớp a5-* của bản vẽ, đổi sang biến màu của styles.css. */
+.a5-f { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; text-align: left; }
+.a5-lbl { font-size: 13px; line-height: 19px; font-weight: 600; color: var(--ivory); }
+.a5-help { margin: 0; font-size: 12px; line-height: 17px; color: var(--muted); }
+.a5-id { font-size: 12px; line-height: 17px; color: var(--muted); overflow-wrap: anywhere; }
+.a5-chip { display: inline-block; padding: 1px 8px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--ivory); }
+.a5-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.a5-trig { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 48px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--ink); color: var(--ivory); font: inherit; font-size: 14px; line-height: 20px; text-align: left; cursor: pointer; }
+.a5-trig__t { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
+.a5-trig__t b { font-weight: 600; overflow-wrap: anywhere; }
+.a5-trig[aria-expanded="true"] { border: 2px solid var(--gold); padding: 5px 11px; }
+.a5-trig[data-err] { border: 2px solid var(--rose); padding: 5px 11px; }
+.a5-trig:disabled { border-style: dashed; color: var(--muted); cursor: default; }
+.a5-caret { color: var(--muted); }
+.a5-f :focus-visible, .a5-vs :focus-visible, .a5-strip :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.a5-pop { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--panel-soft); box-shadow: 0 8px 24px var(--shadow); overflow: hidden; }
+.a5-pop__hd { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.a5-pop__ttl { font-size: 12px; line-height: 17px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--gold); overflow-wrap: anywhere; }
+.model-route-form .a5-in, .a5-in { width: 100%; min-height: 44px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--ink); color: var(--ivory); font: inherit; font-size: 14px; line-height: 20px; }
+.a5-in::placeholder { color: var(--muted); opacity: 1; }
+.a5-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.a5-seg > button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 14px; border: 1px solid var(--border-strong); border-radius: 999px; background: none; color: var(--ivory); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.a5-seg > button[aria-selected="true"] { border: 2px solid var(--gold); padding: 3px 13px; color: var(--gold); background: var(--ink); }
+.a5-seg .n { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.a5-body { max-height: min(420px, 60vh); overflow-y: auto; }
+.a5-list { display: flex; flex-direction: column; margin: 0; padding: 6px 8px; list-style: none; }
+.a5-list > li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 4px 10px; align-items: start; min-height: 44px; padding: 10px 8px; border-top: 1px solid var(--border); border-radius: 6px; font-size: 13px; line-height: 19px; cursor: pointer; }
+.a5-list > li:first-child { border-top: 0; }
+.a5-list > li:hover { background: var(--panel); }
+.a5-list > li[aria-selected="true"] { background: var(--ink); box-shadow: inset 4px 0 0 var(--gold); }
+.a5-list > li[data-active] { outline: 2px dashed var(--gold); outline-offset: -2px; }
+.a5-list > li[aria-disabled="true"] { cursor: default; }
+.a5-list .ck { padding-left: 4px; color: var(--gold); font-weight: 700; }
+.a5-list .m { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.a5-list .nm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.a5-list .nm b { font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.a5-list .x { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; line-height: 17px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.a5-list .x b { color: var(--ivory); font-weight: 600; }
+.a5-list .why { grid-column: 2; font-size: 12px; line-height: 17px; }
+
+.a5-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 8px 14px; border-top: 1px solid var(--border); font-size: 12px; line-height: 17px; color: var(--muted); }
+.a5-foot__l { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.a5-ref { min-height: 44px; padding: 2px 12px; border: 1px solid var(--border-strong); border-radius: 999px; background: none; color: var(--ivory); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.a5-ref[aria-disabled="true"] { border-style: dashed; color: var(--muted); cursor: default; }
+.a5-legend { margin: 0; padding: 10px 14px; border-top: 1px solid var(--border); font-size: 12px; line-height: 18px; color: var(--muted); }
+.a5-legend b { color: var(--ivory); }
+
+.a5-msg { display: grid; gap: 8px; padding: 14px; font-size: 13px; line-height: 19px; }
+.a5-pop__hd .a5-msg { padding: 4px 0 4px 12px; }
+.a5-msg b { font-size: 14px; line-height: 20px; }
+.a5-msg div > b { display: block; }
+.a5-msg div > span { color: var(--muted); }
+.a5-msg .act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.a5-msg[data-kind="err"] { border-left: 4px solid var(--rose); }
+.a5-msg[data-kind="old"] { border-left: 4px solid var(--gold); }
+.a5-load { padding: 6px 14px 12px; }
+.a5-sk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, .5fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); }
+.a5-sk:first-of-type { border-top: 0; }
+.a5-sk > i { display: block; height: 14px; border-radius: 4px; background: var(--ink); box-shadow: inset 0 0 0 1px var(--border); }
+
+.a5-warn { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid rgba(201, 164, 92, .45); border-left: 6px solid var(--gold); border-radius: 8px; background: var(--panel); font-size: 13px; line-height: 20px; color: var(--ivory); }
+.a5-warn p { margin: 0; }
+.a5-warn__act { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.a5-step { display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--panel); min-width: 0; }
+.model-route-form .a5-step { grid-column: 1 / -1; }
+.a5-step__hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.a5-step__hd h4 { margin: 0; font-family: "EB Garamond", Georgia, serif; font-weight: 500; font-size: 19px; line-height: 24px; }
+.a5-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px; align-items: start; }
+.a5-two > .a5-f > select { min-height: 48px; }
+.a5-notes { display: grid; gap: 8px; }
+.a5-notes:empty { display: none; }
+.a5-ok, .a5-err { margin: 0; font-size: 13px; line-height: 19px; font-weight: 600; color: var(--ivory); }
+.a5-err { padding-left: 10px; border-left: 4px solid var(--rose); }
+.a5-err .a5-chip { border-color: var(--rose); color: #f1aab4; }
+.a5-note { margin: 0; font-size: 13px; line-height: 19px; color: var(--muted); }
+.a5-note b { color: var(--ivory); }
+.a5-view { margin: 0; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13px; line-height: 19px; }
+
+.a5-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.a5-vs > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 12px 14px; border: 1px dashed var(--border-strong); border-radius: 8px; background: var(--panel); font-size: 13px; line-height: 19px; }
+.a5-vs > div[data-k="live"] { border: 2px solid var(--gold); padding: 11px 13px; }
+.a5-vs > div[data-k="none"] { color: var(--muted); }
+.a5-vs .hd { font-weight: 600; font-size: 14px; }
+.a5-vs .sub { margin: 0; color: var(--muted); }
+.a5-vs .ln { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 2px 8px; overflow-wrap: anywhere; }
+.a5-vs .ln i { font-style: normal; font-weight: 600; color: var(--muted); }
+.a5-vs .ln small { display: block; color: var(--muted); }
+.a5-vs .act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.a5-vs .button, .a5-f .button, .a5-warn .button, .a5-bar .button { min-height: 44px; }
+.a5-bar { display: grid; gap: 8px; margin-top: 14px; padding: 14px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--panel); }
+.a5-result { padding: 12px 14px; border: 2px solid var(--gold); border-radius: 8px; background: var(--panel); font-size: 14px; line-height: 20px; }
+.a5-result p { margin: 0; }
+
+.a5-dlg { display: grid; gap: 12px; padding: 14px 18px 0; }
+.a5-dlg .a5-msg { padding: 4px 0 4px 12px; }
+.a5-fix { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--gold); border-radius: 6px; font-size: 13px; line-height: 19px; }
+
+.a5-strip { margin-bottom: 14px; }
+.a5-fbk { list-style: none; margin: 6px 0 0; padding: 0; }
+.a5-fbk > li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--border); }
+.a5-fbk .nm { font-weight: 600; }
+.a5-fbk .button { margin-left: auto; min-height: 44px; }
+
+/* The chain table has narrow cells: the open list floats over the table instead of stretching its column. */
+.chain-table .a5-f { min-width: 200px; }
+.chain-table .a5-pop { position: absolute; z-index: 20; top: 54px; left: 0; width: min(460px, 84vw); }
+
+@media (max-width: 720px) {
+  .a5-two, .a5-vs, .a5-vs .ln { grid-template-columns: minmax(0, 1fr); }
+  .chain-table .a5-pop { position: static; width: auto; }
+}
+
+/* Nút tắt phải trông như đang tắt (cùng kiểu với các trang khác của Admin). */
+#publish-dialog .button:disabled, #detail-content .model-route-form .button:disabled, #model-route-bar .button:disabled { opacity: .45; cursor: not-allowed; }

@@ -39,6 +39,7 @@ const requiredFunctions = [
   "admin-model-router-config",
   "admin-model-campaigns",
   "admin-ai-provider-probe",
+  "admin-ai-provider-models",
   "admin-astrology-prompt-config",
   "admin-ai-trace-qa-payload",
   "admin-documentation",

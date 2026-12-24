@@ -131,13 +131,17 @@
       // Admin A6 eval runs (the function checks the same rule with the caller's session).
       "/functions/v1/admin-ai-eval-run": { POST: "ai.manage|ai.read+content.draft" },
       "/functions/v1/admin-ai-provider-probe": { POST: "ai.manage" },
+      "/functions/v1/admin-ai-provider-models": { GET: "ai.read" },
       // Thành viên & quyền (14/11): the function checks roles.manage with the caller's session before inviting.
       "/functions/v1/admin-team-invite": { POST: "roles.manage" }
     };
     const requiredCapability = endpoints[target.pathname]?.[method];
+    // Model lists (24/12) is the only endpoint with a query: known provider names and an optional refresh, nothing else.
+    const queryAllowed = target.search === "" || (target.pathname === "/functions/v1/admin-ai-provider-models"
+      && /^\?providers=(?:openrouter|anthropic|gemini|openai|deepseek)(?:,(?:openrouter|anthropic|gemini|openai|deepseek)){0,4}(?:&refresh=1)?$/.test(target.search));
     if ((!local && base.protocol !== "https:") || !["https:", "http:"].includes(base.protocol)
       || base.username || base.password || base.search || base.hash || base.pathname !== "/"
-      || target.origin !== base.origin || target.username || target.password || target.search || target.hash
+      || target.origin !== base.origin || target.username || target.password || !queryAllowed || target.hash
       || !requiredCapability || capability !== requiredCapability) {
       throw Error("Untrusted admin endpoint");
     }

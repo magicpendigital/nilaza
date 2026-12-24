@@ -529,6 +529,20 @@
       "featurePlans": ["docs/feature-plans/s30-info-sheet-2026-12-21.json"]
     },
     {
+      "id": "admin-v5-2026-12-22",
+      "title": "Admin vòng 5 (22/12): bộ chọn model thay ô gõ mã trong AI Studio › Model Router («Nhà cung cấp và model»), thẻ «Đang chạy thật» và «Bản nháp chưa phát hành», cảnh báo bị chặn bởi mức dữ liệu",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-v5-2026-12-22",
+      "screens": [
+        "Bộ chọn model: trình chỉnh đầy đủ với dải «đang chạy dự phòng vì mức dữ liệu», hai thẻ trạng thái và cảnh báo bị chặn, bộ chọn đang mở (ô tìm, tab Gợi ý của Nilaza / Tất cả, tên, mã, ngữ cảnh, giá, nhãn), bước dự phòng dùng cùng bộ chọn, hộp phát hành có lỗi mã nói bằng lời thường (board admin-v5-Picker)",
+        "Trạng thái S1–S16: đã tải, đang tải, tìm không thấy, chưa có khóa, sai khóa, hết tiền, danh sách cũ, không có danh sách, mã không còn, sắp ngừng, có nháp, bị chặn bởi mức dữ liệu, lỗi mã khi phát hành, vai chỉ xem, chữ dài và 150%, dải tính năng đang chạy dự phòng (S16); khung điện thoại 390px và một mẫu sáng (board admin-v5-States)",
+        "Ghi chú: quyết định thiết kế, ba câu hỏi mở, điều người vẽ phải đoán, chưa kiểm chứng; mọi số và tên model là số mẫu (board admin-v5-Notes)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-24",
+      "approvalNote": "Owner 24/12/2026: «Duyệt thiết kế» (bộ chọn model admin-v5, S1–S16). Điều kiện đi kèm: lô này không đổi giá hay hạn mức của khách; mọi thay đổi giá hoặc hạn mức sau này cần thiết kế riêng và báo trước, không đếm ngược. Phân tích UX: docs/design/ux-analysis/admin-model-picker-2026-12-22.md; bảng khách hàng: docs/customer-reviews/admin-model-picker-2026-12-22.md (hai chân dung, không thấy màn Admin; mọi phát hiện là giả thuyết). Mọi số và tên model trên bản vẽ là số mẫu; chưa thử bàn phím, đọc màn hình, chữ 150–200% thật hay thiết bị thật.",
+      "featurePlans": ["docs/feature-plans/admin-model-picker-2026-12-22.json"]
+    },
+    {
       "id": "num-shortcut-2026-12-22",
       "title": "Bản đồ số: lối tắt từ Hôm nay, báo cáo là nội dung chính của trang (không còn «Quay lại»), chia sẻ, ví dụ phần trả phí, xóa báo cáo",
       "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-num-shortcut-2026-12-22",
