@@ -3,7 +3,8 @@
 ## 0. Thông tin chung
 
 - Hồ sơ: `docs/feature-plans/dot1-design-2026-12-24.json`. Nguồn phát hiện: `ux-review-2026-12-23.vi.md`.
-- Bản vẽ (nháp, chưa duyệt): https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-dot1-main-2026-12-24, canvas version `1798132936-b818` (đã sửa sau phản biện khách hàng giả định).
+- Owner duyệt bản mẫu ngày 24/12/2026 cùng 10 đề xuất (xem `docs/customer-reviews/dot1-main-screens-2026-12-24.md`); các chỗ ghi «chờ quyết» bên dưới là trạng thái trước khi duyệt.
+- Bản vẽ (đã duyệt): https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-dot1-main-2026-12-24, canvas version `1798132936-b818` (đã sửa sau phản biện khách hàng giả định).
 - Bảng: `dot1-Notes`, `dot1-Components`, `dot1-Home`, `dot1-Chat`, `dot1-Tarot`, `dot1-Welcome`, `dot1-Me`, `dot1-Compare`.
 - Phản biện khách hàng giả định: `docs/customer-reviews/dot1-main-screens-2026-12-24.md` (làm trên bản trước khi sửa). Trả lời của thiết kế ở mục 10.
 - Sổ thiết kế: chưa mục nào đã duyệt phủ đủ phạm vi này. Các bảng đã duyệt có liên quan được giữ nguyên: `tarot-l1-2026-11-29`, `lo0-thumbnail-2026-12-03`, `theme-switch-2026-12-05`, `persona-roster-v4-2026-12-07`, `flex-s0-2026-12-17`, `num-shortcut-2026-12-22`, `chat-library-history-2026-12-24` (đã vào app qua PR 271, không vẽ lại). Không bảng nào bị đánh dấu thay thế hay lưu trữ.

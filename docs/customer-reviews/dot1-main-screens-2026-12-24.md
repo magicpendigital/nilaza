@@ -87,7 +87,7 @@ Status viết tắt: proto = observed_on_prototype; hyp = hypothesis. Persona: E
 - F4: quy tắc của Owner là ghi chú minh bạch nằm sau nút ⓘ, không chiếm trang nội dung; phương án phải theo quy tắc này.
 
 ## Debate
-Agent thiết kế trả lời (chi tiết và lý do: mục 10 của `docs/design/ux-analysis/dot1-main-screens-2026-12-24.md`), rồi mỗi persona xem lại ảnh bảng đã sửa và trả lời một lần. «Đề xuất 3B» nghĩa là điểm chỉ đóng khi Owner chọn 3B.
+Agent thiết kế trả lời (chi tiết và lý do: mục 10 của `docs/design/ux-analysis/dot1-main-screens-2026-12-24.md`), rồi mỗi persona xem lại ảnh bảng đã sửa và trả lời một lần. «Đề xuất 3B» nghĩa là điểm chỉ đóng khi Owner chọn 3B (đã chọn 24/12).
 
 | ID | Designer answer (accept/reject + reason) | Persona reply (satisfied / still_blocking / compromise) | Decision | Prototype change |
 |---|---|---|---|---|
@@ -107,7 +107,18 @@ Không persona nào còn `still_blocking`. Persona chưa xem lại bản vẽ sa
 ## Decisions for the Owner
 - Thay đổi sau phản biện: khách rút thử có ý nghĩa chung (đề xuất); chia sẻ và «Hỏi sâu hơn» trên lá; màn xem trước chia sẻ; bỏ câu gợi ý đoán ý người khác; lời viết riêng nằm ngay dưới «Tóm lại»; một lối riêng tư ở chỗ hỏi và đăng ký; bớt lối hỏi trùng.
 - P0/P1 bị từ chối: không có. Nhận một phần: F7.
-- Còn mở, chờ Owner: F1 (nếu giữ 3A thì P1 này vẫn còn) và F4 (một câu hiện sẵn hay chỉ ⓘ).
+- Owner quyết ngày 24/12/2026 («Duyệt bản mẫu 5 màn.», trả lời câu hỏi duyệt theo 10 đề xuất), canvas `1798132936-b818`:
+  1. Khách rút thử được đọc ý nghĩa chung và gửi lá; lời đọc riêng vẫn cần tài khoản (thay quyết định 16/11). F1 đóng.
+  2. Tab Trò chuyện: Hội đồng lên đầu, người dẫn thành hàng gọn (thay bản duyệt 10/12).
+  3. Trang Hôm nay: gộp hai thẻ bầu trời, bớt lối hỏi trùng.
+  4. Kết quả 3 lá: lời viết riêng ngay dưới «Tóm lại», phần đọc sâu thu gọn, dòng nguồn vào ⓘ.
+  5. Mục Tôi: thêm «Lá bạn gặp nhiều nhất».
+  6. Mục Tôi: gộp «Gói của bạn» với «Năng lượng hôm nay», bỏ «Cài đặt khác», đưa Riêng tư lên cao.
+  7. Mời bật nhắc hằng ngày một lần sau lá đầu tiên, có «Để sau».
+  8. Thống nhất 8 cỡ chữ.
+  9. Gợi ý người dẫn theo mục tiêu, ghi «Vì bạn chọn…»; bảng ghép mục tiêu với người dẫn duyệt riêng.
+  10. Lối «Ai đọc được chuyện bạn kể» lúc đăng ký và nút ⓘ cạnh ô hỏi, không có câu hiện sẵn. F4 đóng theo quyết định này.
+- Kèm theo bản mẫu: ba nút dưới lá đã lật xếp hai hàng.
 - Giả thuyết cần thử với người thật: toàn bộ bảng trên, nhất là rút thử (F1) và lối gửi lá (F2).
 
 ## Feature plan fields

@@ -59,7 +59,7 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "cbdc9e8790cc35ed55cb32c403a1abac655fc5b7b786cc774e9912bedf6b6871",
+      "sha256": "cd1b816b8cd9db87edd858e24a50ed06b2958cc55eb0ae079e7ae7aa056dce89",
       "reason": "Current state and parallel sessions."
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "path": "docs/design/ARTIFACT_REGISTRY.json",
-      "sha256": "b11ad0daa9f2f294e48603cf366b0f9a03cbf4d35a4b5ed79c03b59d27c2f969",
+      "sha256": "191ec97b9138ab3f59b20393159f14c4a02f578f51d80719a52d7d5734bcbe3b",
       "reason": "Existing approved prototypes."
     }
   ],
