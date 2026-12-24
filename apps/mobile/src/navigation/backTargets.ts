@@ -27,7 +27,7 @@ export function journalBackStep({ composing, saving, entryOpen }: {
   return entryOpen ? "closeEntry" : null;
 }
 
-type ChatBackSource = "oracle" | "list" | "detail" | "room" | "council" | "councilHub" | "councilLibrary" | "oracleHistory" | "oracleArchive";
+type ChatBackSource = "oracle" | "list" | "detail" | "room" | "council" | "councilLibrary" | "oracleHistory" | "oracleArchive";
 
 /** A guide room goes back to the guide's page, like its header arrow; other chat views go to the list. null: the list. */
 export function chatBackMode(

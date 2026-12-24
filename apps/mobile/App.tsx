@@ -92,7 +92,6 @@ import {
   ActionTile,
   ChatSessionSummary,
   Chip,
-  FeatureWide,
   Header,
   IconButton,
   LanguageSelector,
@@ -108,7 +107,6 @@ import {
   ScreenShell,
   SectionLabel,
   SubflowTopBar,
-  TopBar,
   FadeInView
 } from "./src/a2ui";
 import { appearanceOptionLabel, detectDeviceLanguage, formatLocalDate, formatLocalDateTime, localizedList, localizedText, normalizeLanguage, relativeDayLabel } from "./src/i18n";
@@ -321,7 +319,7 @@ declare const require: ImageRequire;
 
 type Tab = "home" | "explore" | "chat" | "journal" | "profile";
 type Screen = Tab | "tarot" | "astrology" | "numerology" | "bookQuote" | "inbox";
-type ChatMode = "oracle" | "list" | "detail" | "room" | "council" | "councilHub" | "councilLibrary" | "oracleHistory" | "oracleArchive";
+type ChatMode = "oracle" | "list" | "detail" | "room" | "council" | "councilLibrary" | "oracleHistory" | "oracleArchive";
 type PersonalSyncArea = "chat" | "journal";
 type TarotStage = "intro" | "learn" | "topic" | "spread" | "deck" | "deckDetail" | "library" | "cardMeaning" | "draw" | "result" | "share";
 const tarotStages: TarotStage[] = ["intro", "learn", "topic", "spread", "deck", "deckDetail", "library", "cardMeaning", "draw", "result", "share"];
@@ -6984,121 +6982,6 @@ function buildPersonaFallbackSections(persona: Persona, language: Language) {
   }));
 }
 
-function CouncilHub({
-  councilRoomProps,
-  language,
-  onOpenGuideList,
-  onOpenRoom
-}: {
-  councilRoomProps: Omit<AiCouncilRoomProps, "onBack" | "onOpenGuideChat">;
-  language: Language;
-  onOpenGuideList: () => void;
-  onOpenRoom: () => void;
-}) {
-  const { colors } = useTheme();
-  const styles = useThemedStyles(makeStyles);
-  const sessions = councilRoomProps.sessionSummaries;
-  const latestSession = sessions[0];
-  const currentGuides = councilRoomProps.personas;
-
-  return (
-    <View>
-      <TopBar title="AI Council" />
-      <Header
-        eyebrow={language === "vi" ? "Phản chiếu cùng nhiều góc nhìn" : "Group reflection"}
-        title={language === "vi" ? "Chọn Council bạn muốn mở" : "Choose a Council to open"}
-      />
-      <Text style={styles.leadLeft}>
-        {language === "vi"
-          ? "Council phù hợp khi bạn cần nhiều góc nhìn cho cùng một câu hỏi. Bạn có thể tiếp tục group cũ hoặc bắt đầu một group mới theo tình huống."
-          : "Council is best when one question needs several lenses. Continue a previous group or start a new one for the situation."}
-      </Text>
-
-      <View style={styles.councilHubHero}>
-        <View style={styles.rowBetween}>
-          <View style={styles.flex}>
-            <Text style={styles.kicker}>{language === "vi" ? "Council hiện tại" : "Current Council"}</Text>
-            <Text style={styles.councilHubTitle}>{councilRoomProps.customCouncilName}</Text>
-          </View>
-          <View style={styles.councilAvatarStack}>
-            {currentGuides.slice(0, 4).map((persona) => (
-              <Image key={persona.id} source={getPersonaThumbnail(persona)} style={styles.councilAvatar} resizeMode="cover" />
-            ))}
-          </View>
-        </View>
-        <Text style={styles.councilHubBody}>
-          {language === "vi"
-            ? `${currentGuides.length} guide đang sẵn sàng. Bạn có thể chỉnh guide trong phòng Council trước khi gửi câu hỏi.`
-            : `${currentGuides.length} guides are ready. You can adjust guides inside the council room before sending a question.`}
-        </Text>
-        <PrimaryButton
-          label={latestSession ? (language === "vi" ? "Tiếp tục Council gần nhất" : "Continue latest Council") : (language === "vi" ? "Mở Council mới" : "Open new Council")}
-          onPress={onOpenRoom}
-        />
-      </View>
-
-      {sessions.length > 0 ? (
-        <View>
-          <Text style={styles.sectionKicker}>{language === "vi" ? "Council đã lưu" : "Saved Councils"}</Text>
-          {sessions.map((session) => (
-            <Pressable
-              key={session.id}
-              accessibilityRole="button"
-              style={styles.councilHubSessionCard}
-              onPress={() => {
-                councilRoomProps.onResumeSession(session.id);
-                onOpenRoom();
-              }}
-            >
-              <View style={styles.flex}>
-                <Text style={styles.cardTitle}>{session.title}</Text>
-                <Text style={styles.cardDescription}>
-                  {language === "vi"
-                    ? `${session.templateName} / ${session.guideCount} guide / ${session.turnCount} lượt`
-                    : `${session.templateName} / ${session.guideCount} guides / ${session.turnCount} turns`}
-                </Text>
-                <Text style={styles.sourcePath}>{new Date(session.updatedAt).toLocaleString(language === "vi" ? "vi-VN" : "en-US")}</Text>
-              </View>
-              <Ionicons name="chevron-forward-outline" size={18} color={colors.gold} />
-            </Pressable>
-          ))}
-        </View>
-      ) : null}
-
-      <Text style={styles.sectionKicker}>{language === "vi" ? "Bắt đầu group mới" : "Start a new group"}</Text>
-      {councilRoomProps.activeTemplates.map((template) => (
-        <Pressable
-          key={template.id}
-          accessibilityRole="button"
-          style={styles.councilHubTemplateCard}
-          onPress={() => {
-            councilRoomProps.onSelectTemplate(template);
-            onOpenRoom();
-          }}
-        >
-          <View style={styles.flex}>
-            <Text style={styles.cardTitle}>{localizedText(template.name, language)}</Text>
-            <Text style={styles.cardDescription}>{localizedText(template.useCase, language)}</Text>
-            <View style={styles.traitRail}>
-              <Text style={styles.traitPill}>{councilRoomProps.getModeLabel(template.meetingMode, language)}</Text>
-              <Text style={styles.traitPill}>{councilRoomProps.getSynthesisLabel(template.synthesisMode, language)}</Text>
-            </View>
-          </View>
-          <Ionicons name="people-outline" size={20} color={colors.gold} />
-        </Pressable>
-      ))}
-
-      <FeatureWide
-        icon="person-add-outline"
-        label={language === "vi" ? "Muốn nói chuyện với một guide riêng?" : "Want one guide instead?"}
-        detail={language === "vi" ? "Mở danh sách guide/vĩ nhân nếu bạn không cần nhiều góc nhìn." : "Open the guide library if you do not need multiple lenses."}
-        onPress={onOpenGuideList}
-        muted
-      />
-    </View>
-  );
-}
-
 function ChatScreen({
   c,
   chatError,
@@ -7283,17 +7166,6 @@ function ChatScreen({
         onOracle={() => setMode("oracle")}
         onCouncil={() => setMode("council")}
         onOpenGuide={openGuide}
-      />
-    );
-  }
-
-  if (mode === "councilHub") {
-    return (
-      <CouncilHub
-        councilRoomProps={councilRoomProps}
-        language={language}
-        onOpenGuideList={() => setMode("list")}
-        onOpenRoom={() => setMode("council")}
       />
     );
   }
