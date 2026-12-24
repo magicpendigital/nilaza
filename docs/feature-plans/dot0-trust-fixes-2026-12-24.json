@@ -17,7 +17,8 @@
     "packages/content/data/numerology-blocks.json",
     "packages/content/data/numerology-report.json",
     "PLAN.md",
-    "docs/design/ux-analysis/ux-review-2026-12-23.vi.md"
+    "docs/design/ux-analysis/ux-review-2026-12-23.vi.md",
+    "apps/admin/workflow-catalog.js"
   ],
   "untouchedSurfaces": [
     "Admin, web, SQL và migration, Edge Function khác.",
