@@ -139,3 +139,33 @@ Internal notes (not for publication):
 - If the check later extends to other features (chat, Tarot, journal) the text will be far more sensitive: the relevant section must be changed and approved separately, not automatically.
 - Shadow vs real mode is the Owner's decision at lot J1; the wording above is right for both.
 - The English wording has not been checked word by word against the lawyer questions; re-check on publication.
+
+---
+
+## 9. New section: "Oracle conversations: where they are kept and when they are deleted" (drafted 25 Dec 2026)
+
+**Condition to publish (mandatory):** publish before, or together with, the app version that has "Chat history", because that version deletes user data on its own. The points in square brackets must be checked first.
+
+**Current text:** the section "Information you choose to provide" only says in general that local storage or syncing depends on the version; nothing is said about deletion dates.
+
+**Proposed text**
+
+> **Where it is kept.** Your Oracle chat history is kept on this device. Nilaza does not sync that history to your account and keeps no server copy to restore it from. Signing out does not delete it. "Export data on this device" includes it.
+>
+> **What is sent to get a reply.** Each time you send a message, the app sends Nilaza's server that message, up to the 8 most recent messages of the open conversation (each cut at 1,500 characters), and the nickname, goals and tone in your profile. The server asks an AI model, run by a provider that processes data on Nilaza's behalf, to write the reply. Nilaza's server does not store the text of Oracle conversations [publish only after checking that the AI tracing setting in use keeps no text]. The server records technical information linked to your account (time, language, request type, outcome) and, when the safety filter steps in, the type of warning, without your words. If you move from Oracle to a guide or the Council, what you send there is stored like any other conversation. AI providers may keep what you send under their own policies; deleting in the app does not delete that [name each provider and period once verified].
+>
+> **How many and for how long.**
+> - Each Oracle conversation keeps only the 40 most recent messages.
+> - History keeps 20 conversations, counting the open one. These are not deleted by age.
+> - Beyond 20, the conversation whose last message from you is oldest moves to "Archived".
+> - An archived conversation is due for deletion on the latest of three dates: 90 days after your last message; 90 days after you press "Keep for 90 days from today"; 14 days after it moved to "Archived".
+> - From its due date, it is deleted when you open the app and cannot be recovered. If you do not open the app, it stays on the device.
+> - Writing again in an archived conversation brings it back to History. Reading alone does not change the date.
+>
+> **Deleting it yourself.** You can delete one conversation (the open one too) or "Delete earlier chats". "Clear chats" in your profile also deletes Oracle history. "Delete data on this device" and deleting your account also delete the history on the phone you are using. What you saved to your Journal stays in your Journal.
+>
+> These dates apply to Oracle only. On the server, Nilaza does not currently delete conversations with guides or the Council automatically.
+
+Internal notes (not for publication):
+- **Google Play Data safety: this deletion rule changes no answer.** Sent messages are already declared as "Other in-app messages" ([27 Nov receipt](../release/PLAY_CONSOLE_SETUP_2026-11-27.vi.md)). History that stays on the device needs no declaration: Google says data "only processed locally on the user's device and not sent off device does not need to be disclosed" ([help page](https://support.google.com/googleplay/android-developer/answer/10787469), read 25 Dec 2026; the page was cut off, so that the form asks no retention period is not fully confirmed).
+- **Not verified:** the AI tracing setting in use on the server; how long the main and fallback AI providers keep content; Android device-to-device transfer (the app turns `allowBackup` off); deletion on the due date on a real phone.
