@@ -375,6 +375,8 @@ export function useAiCouncilRoom({
   const [roomNotice, setRoomNotice] = useState<string | null>(null);
   // Set when the server says today's council is used (not when it is paused or signed out); reset by a reload.
   const [limitReached, setLimitReached] = useState(false);
+  // Follow-up turns the server says are left today (owner 22/12/2026: from the server, not a fixed number); undefined until it says.
+  const [turnsLeftToday, setTurnsLeftToday] = useState<{ day: string; count: number } | null>(null);
   const previousThreadLengthRef = useRef(thread.length);
 
   useEffect(() => {
@@ -742,6 +744,11 @@ export function useAiCouncilRoom({
         setActiveSessionId(result.remoteSessionId);
       }
 
+      const quota = result.quota;
+      if (quota && Number.isInteger(quota.turnsLeftToday) && quota.turnsLeftToday >= 0) {
+        setTurnsLeftToday({ day: new Date().toDateString(), count: quota.turnsLeftToday });
+      }
+
       onTrack("ai_council_turn_created", {
         language,
         guideCount: guideTurns.length,
@@ -905,6 +912,7 @@ export function useAiCouncilRoom({
       safetyNotice,
       roomNotice,
       limitReached,
+      turnsLeftToday: turnsLeftToday && turnsLeftToday.day === new Date().toDateString() ? turnsLeftToday.count : undefined,
       setupExpanded,
       synthesis,
       template,

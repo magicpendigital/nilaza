@@ -71,7 +71,7 @@ async function restRpc(args: DailyAttemptClaimArgs, deps: DailyAttemptDeps): Pro
   }
 }
 
-type ClaimOutcome = { result: "allowed" } | { result: "limit_reached"; reason: "delivered" | "attempts" };
+type ClaimOutcome = { result: "allowed"; remaining: number; limit: number } | { result: "limit_reached"; reason: "delivered" | "attempts" };
 
 const isCount = (value: unknown) => typeof value === "number" && Number.isInteger(value) && value >= 0;
 
@@ -81,7 +81,7 @@ function parseClaim(body: unknown, deliveredExpected: boolean): ClaimOutcome | n
   const value = body as Record<string, unknown>;
   if (value.status === "allowed") {
     return isCount(value.attemptNumber) && (value.attemptNumber as number) >= 1 && isCount(value.limit) && isCount(value.remaining)
-      ? { result: "allowed" }
+      ? { result: "allowed", remaining: value.remaining as number, limit: value.limit as number }
       : null;
   }
   if (value.status === "limit_reached") {
@@ -117,12 +117,25 @@ export async function claimDailyAttempt(
   input: { userId: string; eventName: string; feature: string; limit: number; now?: Date },
   deps: DailyAttemptDeps = {}
 ): Promise<DailyAttemptResult> {
+  return (await claimDailyAttemptDetailed(_supabase, input, deps)).result;
+}
+
+/**
+ * Same claim as claimDailyAttempt, and an "allowed" answer also carries the count the RPC reports after this claim:
+ * `remaining` attempts left today under `limit` (public.nilaza_claim_daily_attempt returns both, no SQL change).
+ */
+export async function claimDailyAttemptDetailed(
+  _supabase: unknown,
+  input: { userId: string; eventName: string; feature: string; limit: number; now?: Date },
+  deps: DailyAttemptDeps = {}
+): Promise<{ result: DailyAttemptResult; remaining?: number; limit?: number }> {
   const now = input.now ?? new Date();
   const outcome = await claim({
     p_user_id: input.userId, p_event_name: input.eventName, p_feature: input.feature, p_limit: input.limit,
     p_day_start: localDayStart(now).toISOString()
   }, deps);
-  return outcome ? outcome.result : "unavailable";
+  if (!outcome) return { result: "unavailable" };
+  return outcome.result === "allowed" ? { result: "allowed", remaining: outcome.remaining, limit: outcome.limit } : { result: outcome.result };
 }
 
 /**

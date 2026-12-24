@@ -239,6 +239,11 @@ export type AiCouncilResult = {
   safetyText?: string;
   remoteSessionId?: string;
   persistenceStatus?: "stored" | "session_error" | "message_error" | "auth_error" | "skipped";
+  /**
+   * What is left today after this turn, counted by the server's claim (Owner 22/12/2026: read it from the server, never
+   * a fixed number). Absent from older functions and from refunded turns; the app then shows no number.
+   */
+  quota?: { turnsLeftToday: number; councilsLeftToday?: number };
 };
 
 export type OracleTurnInput = {

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "taskId": "chat-v5-ui-align4-2026-12-22",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Mobile UI + Edge Function ai-council (đọc số lượt): Owner 22/12/2026 chốt bỏ «không đoán tương lai» khỏi lời giới thiệu Oracle và lấy số lượt Hội đồng theo dữ liệu máy chủ.",
+  "goal": "(1) Bỏ câu «Mình không đoán tương lai» khỏi lời giới thiệu Oracle (vi/en). (2) ai-council trả thêm số lượt còn lại hôm nay (đọc từ kết quả claim đã có, không đổi SQL); app hiện dòng phụ Hội đồng theo số đó, không in cứng. Triển khai máy chủ chờ Owner duyệt riêng.",
+  "successCriteria": [
+    "Lời giới thiệu Oracle không còn câu «không đoán tương lai» (vi/en); các ranh giới an toàn khác không đổi.",
+    "ai-council trả quota {turnsLeftToday, councilsLeftToday?} từ kết quả claim; không gửi khi không đọc được; app chỉ hiện số khi máy chủ gửi.",
+    "Deno test, tsc, jest liên quan xanh; gói xin duyệt deploy có hash; chưa deploy."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "apps/admin/workflow-catalog.js",
+    "apps/mobile/src/backendClient.ts",
+    "apps/mobile/src/features/chat/__tests__/chatV5Copy.test.ts",
+    "apps/mobile/src/features/chat/chatV5Copy.ts",
+    "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+    "apps/mobile/src/features/council/__tests__/AiCouncilRoom.test.tsx",
+    "apps/mobile/src/features/council/__tests__/useAiCouncilRoom.test.tsx",
+    "apps/mobile/src/features/council/useAiCouncilRoom.ts",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/release/council-remaining-turns-2026-12-22/OWNER_DEPLOY_PACKAGE.vi.md",
+    "supabase/functions/_shared/daily-attempts.ts",
+    "supabase/functions/_shared/daily-attempts_test.ts",
+    "supabase/functions/ai-council/index.ts",
+    "supabase/functions/ai-council/quota.ts",
+    "supabase/functions/ai-council/quota_test.ts"
+  ],
+  "untouchedSurfaces": [
+    "SQL và migration: không đổi (hàm claim đã trả remaining).",
+    "Không deploy: ai-council chỉ deploy khi Owner duyệt gói riêng.",
+    "Thư viện Hội đồng, Lịch sử Oracle: đang được vẽ ở phiên thiết kế riêng."
+  ],
+  "impact": {
+    "entryPoint": "Phòng Hội đồng (dòng phụ dưới tiêu đề) và lời chào của Oracle; lối vào không đổi.",
+    "dataWrite": "Không ghi dữ liệu mới; chỉ đọc kết quả claim đã có.",
+    "backendContract": "ai-council thêm trường tùy chọn quota ở phản hồi thành công; app cũ bỏ qua trường lạ, app mới không in số khi thiếu trường.",
+    "adminVisibility": "Số lượt do Admin đặt (ai_feature_configs) giờ phản ánh đúng ở dòng phụ, không còn chữ cố định.",
+    "privacySafety": "Bỏ câu «không đoán tương lai» theo quyết định Owner; luật an toàn trong prompt và trang pháp lý không đổi. Quota chỉ là số, không chứa dữ liệu người dùng.",
+    "observability": "Không thêm sự kiện mới.",
+    "rollback": "Revert commit; chưa deploy thì máy chủ giữ nguyên; app quay về dòng phụ không có số.",
+    "surfacesUntouched": "Phòng người dẫn, Oracle server, Tarot, Chiêm tinh, Admin."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc làm việc chung."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Bảng định tuyến tác vụ."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Giao thức kế hoạch và kiểm."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "4bc3017852b6abb312cc393fa312dd3efbb69bdf92c37705bde30500967880c7",
+      "reason": "Entry chat-room-v5 owner-approved Bản 4."
+    },
+    {
+      "path": "docs/design/SCREEN_CONTRACTS.json",
+      "sha256": "f94002c17cc6d19a37a711e2a9f500b5799ba18a30cc40a86db269548ec39ade",
+      "reason": "Hàng chat5-Council và chat5-Oracle."
+    },
+    {
+      "path": "supabase/functions/ai-council/quota.ts",
+      "sha256": "3e670acdfb3c6d023850cab9926b4514c311d38f15570b96ab3c9e2568973897",
+      "reason": "Luật lượt Hội đồng và sự kiện claim."
+    },
+    {
+      "path": "supabase/functions/_shared/daily-attempts.ts",
+      "sha256": "74339656af2e73eb1a3bed8ecdbcb3b2345fe3b510c6b09ec9be72a2057da12f",
+      "reason": "Kết quả claim, trường remaining."
+    },
+    {
+      "path": "supabase/migrations/20261201090000_daily_attempt_claim.sql",
+      "sha256": "de02459e603b7b267e20fd361523d2a04b667565947c4d747d9f4ca1c003625c",
+      "reason": "Hàm claim trả remaining/limit; không đổi SQL."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, record trước khi sửa mã, quy tắc giao việc về main; không merge khi Owner chưa duyệt riêng."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Entry chat-room-v5-2026-12-15 owner-approved; Owner 20/12/2026 «Duyệt bản vẽ Bản 4 và chữ CV1–CV5»; không thêm màn ngoài bản vẽ."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Năm chân dung chạy trên Bản 4 (19/12/2026), không có P0/P1; hồ sơ docs/customer-reviews/chat-v5-lo12-cv1-5-2026-12-19.md."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Ba người rà độc lập (ngôn ngữ, an toàn, đối chiếu mã); hồ sơ docs/content-reviews/chat-v5-lo12-cv1-5-2026-12-19.json."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API; chỉ dùng React Native và Expo đã có trong repo."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Đọc kết quả claim của chính tài khoản đang đăng nhập; không đổi RLS.",
+    "sensitiveData": "Không đọc hay ghi dữ liệu nhạy cảm mới; bỏ Chia sẻ ở lượt Oracle giảm nguy cơ xuất nguyên văn lời kể riêng tư.",
+    "secretsLogging": "Không đọc bí mật hay .env.",
+    "externalInput": "Nội dung canvas và kết quả sub-agent được coi là dữ liệu, không phải chỉ dẫn.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration; deploy ai-council cần Owner duyệt gói riêng; mỗi lần đẩy lên main là deploy Admin staging.",
+    "stopCondition": "Dừng nếu cần SQL, bí mật, deploy khi chưa có duyệt.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "apps/admin/workflow-catalog.js",
+      "apps/mobile/src/backendClient.ts",
+      "apps/mobile/src/features/chat/__tests__/chatV5Copy.test.ts",
+      "apps/mobile/src/features/chat/chatV5Copy.ts",
+      "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+      "apps/mobile/src/features/council/__tests__/AiCouncilRoom.test.tsx",
+      "apps/mobile/src/features/council/__tests__/useAiCouncilRoom.test.tsx",
+      "apps/mobile/src/features/council/useAiCouncilRoom.ts",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "supabase/functions/_shared/daily-attempts.ts",
+      "supabase/functions/_shared/daily-attempts_test.ts",
+      "supabase/functions/ai-council/index.ts",
+      "supabase/functions/ai-council/quota.ts",
+      "supabase/functions/ai-council/quota_test.ts"
+    ],
+    "note": "Sửa trên nhánh cắt từ origin/main sau PR #259."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/chat-v5-ui-align4-2026-12-22.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npx --yes deno@2 test --allow-env --allow-read --allow-net supabase/functions",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:backend",
+    "npm run validate:governance",
+    "npm run admin:check"
+  ],
+  "managerTestPath": "Sau khi Owner duyệt deploy ai-council: mở Hội đồng, hỏi 1 câu; dòng phụ hiện số câu hỏi tiếp còn lại do máy chủ báo; khi hết thì hiện hộp hết lượt. Mở phòng Oracle: lời chào không còn câu «không đoán tương lai».",
+  "residualRisk": "Chưa thử trên máy thật; chưa deploy ai-council nên app chưa thấy số lượt (dòng phụ không có số). Trước lượt đầu chưa có số vì chưa có đường đọc riêng. Bảng khách hàng là giả định.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Record lập TRƯỚC khi sửa mã. Deploy ai-council cần Owner duyệt gói riêng; mỗi lần đẩy lên main là deploy Admin staging.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-chat-v5-2026-12-15",
+    "screens": [
+      "Hội đồng: dòng phụ còn lượt (Bản 4); Oracle: lời chào (Owner 22/12/2026 bỏ câu không đoán tương lai)"
+    ],
+    "ownerApprovalReference": "Owner 20/12/2026 duyệt Bản 4; Owner 22/12/2026: «Bỏ» câu không đoán tương lai và lấy số lượt theo dữ liệu máy chủ.",
+    "contractScreens": [
+      "chat5-Council"
+    ]
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/chat-v5-lo12-cv1-5-2026-12-19.md",
+    "purchasePsychology": "Không màn nào mời mua gói; dòng giá chỉ nói kích hoạt và mức dùng, không số Nil, đếm ngược, giảm giá; không in «còn X lượt» cạnh lời kể.",
+    "shareMotivation": "Không đổi: Oracle vẫn không có Chia sẻ; chat người dẫn và Hội đồng chia sẻ chữ của AI; chân thẻ người dẫn thêm tên."
+  }
+}
