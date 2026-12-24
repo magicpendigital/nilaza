@@ -34,6 +34,10 @@ type UseAiCouncilRoomOptions = {
 
 type UseAiCouncilRoomResult = {
   roomProps: Omit<AiCouncilRoomProps, "onBack" | "onOpenGuideChat">;
+  /** Thư viện Hội đồng: open the room on one template (never the saved custom council), optionally with a question filled in. */
+  openTemplate: (templateId: string, question?: string) => void;
+  /** New councils the server says are left today; undefined until it says. */
+  councilsLeftToday?: number;
 };
 
 const setupCollapsedStorageKey = "nilaza.aiCouncilSetupCollapsed";
@@ -377,6 +381,7 @@ export function useAiCouncilRoom({
   const [limitReached, setLimitReached] = useState(false);
   // Follow-up turns the server says are left today (owner 22/12/2026: from the server, not a fixed number); undefined until it says.
   const [turnsLeftToday, setTurnsLeftToday] = useState<{ day: string; count: number } | null>(null);
+  const [councilsLeft, setCouncilsLeft] = useState<{ day: string; count: number } | null>(null);
   const previousThreadLengthRef = useRef(thread.length);
 
   useEffect(() => {
@@ -629,6 +634,30 @@ export function useAiCouncilRoom({
     });
   };
 
+  const openTemplate = (nextTemplateId: string, nextQuestion?: string) => {
+    // A council that is still answering stays where it is.
+    if (generating) return;
+    const changed = thread.length > 0 || templateId !== nextTemplateId || guestPersonaIds.length > 0 || customPersonaIds !== null || customCouncilName !== "";
+    if (changed) {
+      requestVersion.current += 1;
+      setActiveSessionId(nowId());
+      setTemplateId(nextTemplateId);
+      setGuestPersonaIds([]);
+      setCustomCouncil(null);
+      setCustomPersonaIds(null);
+      setCustomCouncilName("");
+      setCustomCouncilTone(profile.tone || "gentle");
+      setThread([]);
+      setFollowUps([]);
+      setSynthesis(null);
+      setSafetyNotice(null);
+      setRoomNotice(null);
+      setSetupExpanded(false);
+    }
+    if (nextQuestion !== undefined) setQuestion(nextQuestion);
+    onTrack("ai_council_template_selected", { templateId: nextTemplateId, source: "library" });
+  };
+
   const selectQuickReply = (reply: AiCouncilQuickReply) => {
     setQuestion(reply.label);
     onTrack("ai_council_prompt_selected", {
@@ -747,6 +776,10 @@ export function useAiCouncilRoom({
       const quota = result.quota;
       if (quota && Number.isInteger(quota.turnsLeftToday) && quota.turnsLeftToday >= 0) {
         setTurnsLeftToday({ day: new Date().toDateString(), count: quota.turnsLeftToday });
+      }
+      const councils = quota?.councilsLeftToday;
+      if (typeof councils === "number" && Number.isInteger(councils) && councils >= 0) {
+        setCouncilsLeft({ day: new Date().toDateString(), count: councils });
       }
 
       onTrack("ai_council_turn_created", {
@@ -870,6 +903,8 @@ export function useAiCouncilRoom({
   };
 
   return {
+    openTemplate,
+    councilsLeftToday: councilsLeft && councilsLeft.day === new Date().toDateString() ? councilsLeft.count : undefined,
     roomProps: {
       activeTemplates,
       activeSessionId,

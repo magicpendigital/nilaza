@@ -66,7 +66,8 @@
     { "id": "flex-s0-2026-12-17", "registryEntryId": "flex-s0-2026-12-17" },
     { "id": "chat-s30-2026-12-21", "registryEntryId": "chat-s30-info-sheet-2026-12-21" },
     { "id": "admin-v5-2026-12-22", "registryEntryId": "admin-v5-2026-12-22" },
-    { "id": "num-shortcut-2026-12-22", "registryEntryId": "num-shortcut-2026-12-22" }
+    { "id": "num-shortcut-2026-12-22", "registryEntryId": "num-shortcut-2026-12-22" },
+    { "id": "chat-library-history-2026-12-24", "registryEntryId": "chat-library-history-2026-12-24" }
   ],
   "screens": [
     { "board": "Main", "page": "thiet-ke-lai", "title": "Hôm nay (Home)", "group": "Vòng lặp hằng ngày", "status": "partial", "verification": "code-read", "code": ["apps/mobile/src/features/home/HomeExperience.tsx", "apps/mobile/App.tsx"], "gaps": ["Nút Oracle nổi vẫn còn", "Mục tiêu onboarding chỉ cá nhân hóa 2/5", "\"Đổi chủ đề\" xoay vòng, không có bảng chọn, thiếu \"Quyết định\"", "Ô Bầu trời thiếu tên pha trăng và câu gợi ý", "Mất lối vào \"Hai bạn hợp nhau?\""], "plannedStep": "R3" },
@@ -313,6 +314,127 @@
         "Mới làm hộp xác nhận xóa. Chưa làm: bảng chia sẻ dọc/vuông và biệt danh, đoạn ví dụ, thẻ Hợp số."
       ],
       "plannedStep": "R4"
+    },
+    {
+      "board": "chl-council-entries",
+      "page": "chat-library-history-2026-12-24",
+      "title": "Thư viện Hội đồng · hai điểm vào (thẻ cửa Oracle, menu ⋮ Hội đồng)",
+      "group": "Phòng chat: Thư viện Hội đồng và Lịch sử Oracle (Owner duyệt 24/12)",
+      "status": "partial",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+        "apps/mobile/src/features/oracle/OracleRoom.tsx",
+        "apps/mobile/App.tsx"
+      ],
+      "gaps": [
+        "Chưa thử trên điện thoại Android (Back, TalkBack, bàn phím, chữ 200%)."
+      ],
+      "plannedStep": "R5"
+    },
+    {
+      "board": "chl-council-library",
+      "page": "chat-library-history-2026-12-24",
+      "title": "Thư viện Hội đồng · danh sách, hết lượt, rỗng, ⓘ",
+      "group": "Phòng chat: Thư viện Hội đồng và Lịch sử Oracle (Owner duyệt 24/12)",
+      "status": "partial",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/features/council/CouncilLibraryScreen.tsx",
+        "apps/mobile/src/features/council/libraryCopy.ts"
+      ],
+      "gaps": [
+        "Không có trạng thái đang tải và lỗi: cấu hình Hội đồng đi kèm trong app.",
+        "Bảng ⓘ giữ câu «vài câu hỏi tiếp» (không nêu số lượt như bản vẽ).",
+        "Chưa thử trên điện thoại Android (Back, TalkBack, bàn phím, chữ 200%)."
+      ],
+      "plannedStep": "R5"
+    },
+    {
+      "board": "chl-council-preview",
+      "page": "chat-library-history-2026-12-24",
+      "title": "Thư viện Hội đồng · xem trước có ví dụ kết quả",
+      "group": "Phòng chat: Thư viện Hội đồng và Lịch sử Oracle (Owner duyệt 24/12)",
+      "status": "partial",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/features/council/CouncilLibraryScreen.tsx",
+        "apps/mobile/src/features/council/councilLibrarySamples.json",
+        "apps/mobile/src/features/council/useAiCouncilRoom.ts"
+      ],
+      "gaps": [
+        "Chưa thử trên điện thoại Android (Back, TalkBack, bàn phím, chữ 200%)."
+      ],
+      "plannedStep": "R5"
+    },
+    {
+      "board": "chl-history-list",
+      "page": "chat-library-history-2026-12-24",
+      "title": "Lịch sử trò chuyện · danh sách, lần đầu mở, còn chỗ, xóa, mở lại, riêng tư",
+      "group": "Phòng chat: Thư viện Hội đồng và Lịch sử Oracle (Owner duyệt 24/12)",
+      "status": "partial",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/features/oracle/OracleHistoryScreen.tsx",
+        "apps/mobile/src/features/oracle/historyModel.ts",
+        "apps/mobile/src/features/oracle/useOracleHistory.ts",
+        "apps/mobile/src/features/oracle/historyCopy.ts"
+      ],
+      "gaps": [
+        "Không có ghi chú khi mất mạng: app chưa dò kết nối.",
+        "Chưa thử trên điện thoại Android (Back, TalkBack, bàn phím, chữ 200%)."
+      ],
+      "plannedStep": "R5"
+    },
+    {
+      "board": "chl-history-new",
+      "page": "chat-library-history-2026-12-24",
+      "title": "«Oracle mới» cất vào Lịch sử, hộp khi đủ 20",
+      "group": "Phòng chat: Thư viện Hội đồng và Lịch sử Oracle (Owner duyệt 24/12)",
+      "status": "partial",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/features/oracle/NewOracleDialog.tsx",
+        "apps/mobile/App.tsx"
+      ],
+      "gaps": [
+        "Chưa thử trên điện thoại Android (Back, TalkBack, bàn phím, chữ 200%)."
+      ],
+      "plannedStep": "R5"
+    },
+    {
+      "board": "chl-history-archive",
+      "page": "chat-library-history-2026-12-24",
+      "title": "Đã lưu trữ · danh sách, mở cuộc, sắp đến hạn, sau khi xóa",
+      "group": "Phòng chat: Thư viện Hội đồng và Lịch sử Oracle (Owner duyệt 24/12)",
+      "status": "partial",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/features/oracle/OracleHistoryScreen.tsx",
+        "apps/mobile/src/features/oracle/historyModel.ts",
+        "apps/mobile/App.tsx"
+      ],
+      "gaps": [
+        "Việc xóa chỉ chạy khi mở app.",
+        "Chưa thử trên điện thoại Android (Back, TalkBack, bàn phím, chữ 200%)."
+      ],
+      "plannedStep": "R5"
+    },
+    {
+      "board": "chl-history-profile",
+      "page": "chat-library-history-2026-12-24",
+      "title": "Hồ sơ «Xóa chat» xóa cả Lịch sử Oracle",
+      "group": "Phòng chat: Thư viện Hội đồng và Lịch sử Oracle (Owner duyệt 24/12)",
+      "status": "partial",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/App.tsx",
+        "apps/mobile/src/features/oracle/historyCopy.ts"
+      ],
+      "gaps": [
+        "Chưa thử trên điện thoại Android (Back, TalkBack, bàn phím, chữ 200%)."
+      ],
+      "plannedStep": "R5"
     }
   ]
 }

@@ -1,0 +1,194 @@
+{
+ "schemaVersion": 1,
+ "batchId": "chat-library-history-build-2026-12-24",
+ "feature": "Câu chữ phát sinh khi dựng Lịch sử trò chuyện và «Đã lưu trữ», và câu «Giữ bao lâu?» trên trang riêng tư",
+ "dataFiles": [
+  "docs/content-reviews/chat-library-history-build-2026-12-24.items.json",
+  "apps/mobile/src/features/oracle/historyCopy.ts",
+  "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+  "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json"
+ ],
+ "reviewedAt": "2026-12-24",
+ "editor": "Claude Code, phiên viết mã",
+ "drafter": "AI (phiên viết mã); người rà là một sub-agent độc lập khác người soạn",
+ "panel": [
+  {
+   "role": "language-safety-fact-check",
+   "engine": "claude-subagent (sonnet, high)"
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "verdict": "REVISE",
+   "note": "Một câu BLOCK (sai sự thật), hai câu REVISE."
+  },
+  {
+   "round": 2,
+   "verdict": "PASS",
+   "note": "Rà lại các bản sửa: đều PASS. Không chạy ứng dụng; không kiểm Supabase đang chạy."
+  }
+ ],
+ "items": [
+  {
+   "id": "c4.keep.nodelete.body",
+   "contentSha256": "cb72b137493b46ef88c89dc8d5f5bdbd15b7427f18e35e48da2ad923563f9cbf",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-safety-fact-check",
+     "round": 1,
+     "result": "BLOCK",
+     "note": "Bản đầu nói ngoài «Đã lưu trữ» không xóa gì: sai, máy chỉ giữ 40 tin mỗi cuộc Oracle và 20 phiên Hội đồng."
+    },
+    {
+     "role": "language-safety-fact-check",
+     "round": 2,
+     "result": "PASS",
+     "note": "Bản sửa khớp mã; vi và en khớp; bản copy thiết kế giống hệt."
+    }
+   ]
+  },
+  {
+   "id": "ui.history.saveFailed",
+   "contentSha256": "319f0304b23a268c878d128e6184aaf3753626c34a2fbdf9bc5e20b9c7756368",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-safety-fact-check",
+     "round": 1,
+     "result": "REVISE",
+     "note": "«Chưa cất được» sai khi mở lại hoặc giữ lại."
+    },
+    {
+     "role": "language-safety-fact-check",
+     "round": 2,
+     "result": "PASS",
+     "note": "Đúng ở mọi nơi gọi."
+    }
+   ]
+  },
+  {
+   "id": "ui.history.keepFailed",
+   "contentSha256": "569e23f46fee5a56786811c5a7eb24f147c884205682d663d1fd7d46e0cb25c5",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-safety-fact-check",
+     "round": 2,
+     "result": "PASS",
+     "note": "Câu mới theo đề xuất vòng 1."
+    }
+   ]
+  },
+  {
+   "id": "ui.history.deleteFailed",
+   "contentSha256": "c4d242c8e8297c98eb2971efb2846023116704ed960d9102cfa5a2c247645dd2",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-safety-fact-check",
+     "round": 1,
+     "result": "REVISE",
+     "note": "Hồ sơ «Xóa chat» đã xóa tin người dẫn trước khi báo lỗi."
+    },
+    {
+     "role": "language-safety-fact-check",
+     "round": 2,
+     "result": "PASS",
+     "note": "Mã nay chỉ xóa tin người dẫn sau khi xóa Lịch sử xong."
+    }
+   ]
+  },
+  {
+   "id": "ui.history.busy",
+   "contentSha256": "fc36118e3aea351b134d28fbd8220843f5af2c745aefee20d28b9d1498af8774",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [
+    {
+     "role": "language-safety-fact-check",
+     "round": 1,
+     "result": "PASS",
+     "note": "Đúng với mã, tiếng Việt tự nhiên, không hù dọa."
+    }
+   ]
+  },
+  {
+   "id": "ui.history.loading",
+   "contentSha256": "f1ff810f0ca652cc25714242dd99a9a0de7bc3ee71dedbf26b470596bb54534f",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [
+    {
+     "role": "language-safety-fact-check",
+     "round": 1,
+     "result": "PASS",
+     "note": "Đúng với mã, tiếng Việt tự nhiên, không hù dọa."
+    }
+   ]
+  },
+  {
+   "id": "ui.history.archiveEmpty",
+   "contentSha256": "96188813944cfec545136027f19e475914134fc01c2a4fa570961dc4cefd4391",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [
+    {
+     "role": "language-safety-fact-check",
+     "round": 1,
+     "result": "PASS",
+     "note": "Đúng với mã, tiếng Việt tự nhiên, không hù dọa."
+    }
+   ]
+  },
+  {
+   "id": "ui.history.kept",
+   "contentSha256": "3d51eb2ada8075729ee3a6be4aa5429078e5be365bcb15efc045b48ef481f59c",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [
+    {
+     "role": "language-safety-fact-check",
+     "round": 1,
+     "result": "PASS",
+     "note": "Đúng với mã, tiếng Việt tự nhiên, không hù dọa."
+    }
+   ]
+  },
+  {
+   "id": "ui.history.dueMore",
+   "contentSha256": "bd5270fc8ac6fbe6ffba667148628d9876dcf66d9d3c82659f88b5a55064e9c1",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [
+    {
+     "role": "language-safety-fact-check",
+     "round": 1,
+     "result": "PASS",
+     "note": "Đúng với mã, tiếng Việt tự nhiên, không hù dọa."
+    }
+   ]
+  }
+ ],
+ "ownerDecision": {
+  "status": "pending",
+  "date": null,
+  "note": "Chờ Owner xem cùng PR, nhất là câu «Giữ bao lâu?» trên trang riêng tư (thay câu đã duyệt 18/12 vì câu cũ không còn đúng)."
+ },
+ "summary": {
+  "pass": 9,
+  "revise": 0,
+  "block": 0,
+  "unsure": 0
+ },
+ "notVerified": [
+  "Không có chuyên gia người thật rà.",
+  "Người rà không chạy ứng dụng và không kiểm Supabase đang chạy.",
+  "Chỉ một sub-agent cho câu giao diện ngắn, không phải cả hội đồng."
+ ]
+}

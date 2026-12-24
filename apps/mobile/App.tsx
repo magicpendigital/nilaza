@@ -156,6 +156,12 @@ import { googleSignInEnabled, signInWithGoogleAccount } from "./src/auth/googleA
 import type { GoogleSignInOutcome } from "./src/auth/googleSignIn";
 import { AiCouncilRoom, type AiCouncilRoomProps, type AiCouncilSessionSummary, useAiCouncilRoom } from "./src/features/council";
 import { OracleRoom } from "./src/features/oracle";
+import { CouncilLibraryScreen } from "./src/features/council/CouncilLibraryScreen";
+import { OracleHistoryScreen } from "./src/features/oracle/OracleHistoryScreen";
+import { NewOracleDialog } from "./src/features/oracle/NewOracleDialog";
+import { formatHistoryDate, historyCopy } from "./src/features/oracle/historyCopy";
+import { dueDate, hasUserTurn } from "./src/features/oracle/historyModel";
+import { useOracleHistory } from "./src/features/oracle/useOracleHistory";
 import { ChatHub, relativeDayLabel as hubDayLabel, type HubForYou } from "./src/features/chat/ChatHub";
 import { forYouItems, guideAccent, guideProfile, isHiddenGuide, replacementFor, replacementSlug } from "./src/features/chat/guideRoster";
 import { GuideDetail, type GuideDetailRelated } from "./src/features/persona/GuideDetail";
@@ -329,7 +335,7 @@ declare const require: ImageRequire;
 type Tab = "home" | "explore" | "chat" | "journal" | "profile";
 type Screen = Tab | "tarot" | "astrology" | "numerology" | "bookQuote" | "inbox";
 type AdminView = "dashboard" | "prompts" | "content" | "localization" | "jobs" | "notifications" | "safety";
-type ChatMode = "oracle" | "list" | "detail" | "room" | "council" | "councilHub";
+type ChatMode = "oracle" | "list" | "detail" | "room" | "council" | "councilHub" | "councilLibrary" | "oracleHistory" | "oracleArchive";
 type PersonalSyncArea = "chat" | "journal";
 type ChatCategory = "all" | "favorites" | "sages" | "love" | "career" | "books" | "healing";
 type ExploreGuideCategory = "recommended" | ChatCategory;
@@ -3141,6 +3147,15 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const [oracleError, setOracleError] = useState("");
   // The local day on which Oracle reported "daily_limit_reached"; the room swaps its composer for the limit box that day only.
   const [oracleLimitDay, setOracleLimitDay] = useState("");
+  // Lịch sử trò chuyện: oracleTurns stays the open chat; an archived chat being read is shown in its place.
+  const [viewingArchivedId, setViewingArchivedId] = useState<string | null>(null);
+  const [oracleReopened, setOracleReopened] = useState(false);
+  const [oracleNotice, setOracleNotice] = useState<{ text: string; actionLabel?: string; onAction?: () => void } | null>(null);
+  const [newOracleAsked, setNewOracleAsked] = useState(false);
+  // Bumped when the open chat is deleted: a reply still on its way is then dropped instead of bringing it back.
+  const oracleEpochRef = useRef(0);
+  const [libraryOrigin, setLibraryOrigin] = useState<"oracle" | "council">("council");
+  const [libraryPreview, setLibraryPreview] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isOwner, setIsOwner] = useState(false);
   const [ownerTierPreview, setOwnerTierPreview] = useState<OwnerTierPreview>("account");
@@ -3726,6 +3741,25 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   useEffect(() => {
     if (loaded) void saveJson("nilaza.oracleTurns", oracleTurns);
   }, [loaded, oracleTurns]);
+
+  const oracleHistory = useOracleHistory({ loaded, setTurns: setOracleTurns, storage, turns: oracleTurns });
+  const viewedConversation = viewingArchivedId
+    ? oracleHistory.history.conversations.find((item) => item.id === viewingArchivedId && item.archivedAt)
+    : undefined;
+  const shownOracleTurns = viewedConversation?.turns ?? oracleTurns;
+
+  useEffect(() => {
+    oracleHistory.setViewing(viewedConversation?.id);
+  }, [viewedConversation?.id]);
+
+  // Leaving the Oracle room closes the archived chat and its one-off lines.
+  useEffect(() => {
+    if (chatMode === "oracle") return;
+    setViewingArchivedId(null);
+    setOracleReopened(false);
+    setOracleNotice(null);
+    setNewOracleAsked(false);
+  }, [chatMode]);
 
   useEffect(() => {
     if (!localHydrated) return;
@@ -4446,11 +4480,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       return true;
     }
     if (screen === "journal" && journalBackRef.current?.()) return true;
-    const previousChatMode = screen === "chat" ? chatBackMode(chatMode) : null;
-    if (previousChatMode) {
-      setChatMode(previousChatMode);
-      return true;
-    }
+    if (screen === "chat" && goBackInChat()) return true;
     if (screen !== "home") {
       navigate("home");
       return true;
@@ -4516,7 +4546,93 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     });
   };
 
+  // The header arrow and Android Back share these rules. false: already at the chat list.
+  const goBackInChat = () => {
+    const previous = chatBackMode(chatMode, { libraryOrigin, libraryPreview: Boolean(libraryPreview), readingArchived: Boolean(viewedConversation) });
+    if (!previous) return false;
+    if (chatMode === "councilLibrary" && libraryPreview) setLibraryPreview(null);
+    else setChatMode(previous);
+    return true;
+  };
+
+  const openCouncilLibrary = (origin: "oracle" | "council") => {
+    setLibraryOrigin(origin);
+    setLibraryPreview(null);
+    setChatMode("councilLibrary");
+    recordEvent("council_library_opened", { source: origin === "oracle" ? "oracle_door" : "council_menu" });
+    if (!oracleHistory.history.settings.librarySeen) void oracleHistory.updateSettings({ librarySeen: true });
+  };
+
+  const openOracleHistory = () => setChatMode("oracleHistory");
+
+  // A chat from History becomes the open one again; an archived chat is only read until a message is sent.
+  const openHistoryConversation = async (id: string, archived: boolean) => {
+    const copy = historyCopy(language);
+    if (oracleGenerating) {
+      showToast(copy.busy);
+      return;
+    }
+    if (!archived) {
+      const opened = await oracleHistory.reopen(id);
+      if (!opened) {
+        showToast(copy.saveFailed);
+        return;
+      }
+      recordEvent("oracle_history_reopened");
+      if (opened.moved) recordEvent("oracle_history_overflow_archived", { count: opened.moved });
+    }
+    setViewingArchivedId(archived ? id : null);
+    setOracleReopened(!archived);
+    setOracleInput("");
+    setOracleError("");
+    setChatMode("oracle");
+  };
+
+  const askNewOracle = () => {
+    setViewingArchivedId(null);
+    setOracleReopened(false);
+    if (hasUserTurn(oracleTurns)) {
+      setNewOracleAsked(true);
+      return;
+    }
+    // Nothing was written: there is nothing to keep, so the room is simply cleared.
+    setOracleTurns([]);
+    setOracleInput("");
+    setOracleError("");
+  };
+
+  const startNewOracle = async () => {
+    const copy = historyCopy(language);
+    setNewOracleAsked(false);
+    if (oracleGenerating) {
+      showToast(copy.busy);
+      return;
+    }
+    const { ok, moved } = await oracleHistory.startNew();
+    if (!ok) {
+      showToast(copy.saveFailed);
+      return;
+    }
+    setOracleInput("");
+    setOracleError("");
+    setOracleNotice({ text: copy.keptInHistory, actionLabel: copy.view, onAction: openOracleHistory });
+    recordEvent("oracle_session_started");
+    if (moved) recordEvent("oracle_history_overflow_archived", { count: moved });
+  };
+
+  const keepViewedConversation = async () => {
+    if (!viewedConversation) return;
+    const copy = historyCopy(language);
+    if (!(await oracleHistory.keep(viewedConversation.id))) {
+      showToast(copy.keepFailed);
+      return;
+    }
+    recordEvent("oracle_history_kept");
+    setOracleNotice({ text: copy.kept(formatHistoryDate(dueDate({ ...viewedConversation, keptAt: new Date().toISOString() }), language)) });
+  };
+
   const openChat = (mode: ChatMode = "oracle", personaId?: string, handoffContext?: ChatHandoffContext) => {
+    setViewingArchivedId(null);
     if (personaId) setSelectedPersonaId(personaId);
     setChatHandoffContext(handoffContext);
     if (handoffContext) setChatInput(buildHandoffPrompt(handoffContext, language));
@@ -4566,7 +4682,22 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       return;
     }
     const text = (preset ?? oracleInput).trim();
-    if (!text || oracleGenerating) return;
+    if (!text || oracleGenerating || oracleHistory.isBusy()) return;
+    // Writing in an archived chat brings it back to History as the open chat before anything is sent.
+    let openTurns = oracleTurns;
+    if (viewedConversation) {
+      const opened = await oracleHistory.reopen(viewedConversation.id);
+      if (!opened) {
+        showToast(historyCopy(language).saveFailed);
+        return;
+      }
+      openTurns = opened.turns;
+      setViewingArchivedId(null);
+      setOracleReopened(true);
+      recordEvent("oracle_history_reopened");
+      if (opened.moved) recordEvent("oracle_history_overflow_archived", { count: opened.moved });
+    }
+    const epoch = oracleEpochRef.current;
     const userTurn: OracleTurn = {
       id: nowId(),
       role: "user",
@@ -4583,7 +4714,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       targetRoute: "chat",
       targetMode: "oracle"
     });
-    const previousTurns = oracleTurns;
+    const previousTurns = openTurns;
     setOracleTurns((current) => [...current, userTurn].slice(-40));
     const useAi = Boolean(nilazaBackendBaseUrl && backendOptions.authToken);
     try {
@@ -4609,6 +4740,10 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
           .slice(-8)
           .map((turn) => ({ role: turn.role, text: turn.text.replace(/\s+/g, " ").trim().slice(0, 1500) }))
       }, localResult, backendOptions);
+      if (epoch !== oracleEpochRef.current) {
+        finishGenerationActivity(activity, "failed");
+        return;
+      }
       const oracleTurn: OracleTurn = {
         id: nowId(),
         role: "oracle",
@@ -4638,6 +4773,10 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       }
       finishGenerationActivity(activity, "ready");
     } catch (error) {
+      if (epoch !== oracleEpochRef.current) {
+        finishGenerationActivity(activity, "failed");
+        return;
+      }
       // Give the question back and say why, like guide chat (ai-unavailable-notice-2026-11-11).
       setOracleTurns((current) => current.filter((turn) => turn.id !== userTurn.id));
       setOracleInput(text);
@@ -4660,11 +4799,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     }
   };
 
-  const latestOracleReply = [...oracleTurns].reverse().find((turn) => turn.role === "oracle");
+  const latestOracleReply = [...shownOracleTurns].reverse().find((turn) => turn.role === "oracle");
 
   // Saves one Oracle reply (the one whose «Lưu» was pressed, or the latest from the ⋮ menu). The room shows the toast.
   const saveOracleTurn = async (turnId: string) => {
-    const turn = oracleTurns.find((item) => item.id === turnId && item.role === "oracle");
+    const turn = shownOracleTurns.find((item) => item.id === turnId && item.role === "oracle");
     if (!turn || turn.safety) return false;
     const saved = await saveJournal({
       sourceType: "chat",
@@ -5130,10 +5269,17 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         return;
       }
     }
-    if (entry.sourceType === "chat" && (snapshotType === "oracle_turn" || snapshotType === "oracle_handoff") &&
-      oracleTurns.some(turn => turn.id === entry.sourceId)) {
-      openChat("oracle");
-      return;
+    if (entry.sourceType === "chat" && (snapshotType === "oracle_turn" || snapshotType === "oracle_handoff")) {
+      if (oracleTurns.some(turn => turn.id === entry.sourceId)) {
+        openChat("oracle");
+        return;
+      }
+      const saved = oracleHistory.history.conversations.find(item => item.turns.some(turn => turn.id === entry.sourceId));
+      if (saved) {
+        navigate("chat");
+        void openHistoryConversation(saved.id, Boolean(saved.archivedAt));
+        return;
+      }
     }
     showToast(language === "vi"
       ? "Nguồn gốc chưa mở lại được trên thiết bị này. Nội dung đã lưu vẫn ở trong nhật ký."
@@ -5298,7 +5444,16 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setHiddenJournalId(null);
   };
 
-  const clearChatHistory = () => {
+  const clearChatHistory = async () => {
+    oracleEpochRef.current += 1;
+    setViewingArchivedId(null);
+    setOracleInput("");
+    setOracleError("");
+    if (!(await oracleHistory.clearAll())) {
+      showToast(historyCopy(language).deleteFailed);
+      return;
+    }
+    // Guide messages go only once the Oracle history is really gone, so «vẫn còn» stays true when it fails.
     setMessages([]);
     recordEvent("chat_history_cleared");
     showToast(language === "vi" ? "Đã xoá lịch sử chat local" : "Local chat history cleared");
@@ -6093,7 +6248,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     showToast(c.sharePreviewReady);
   };
 
-  const councilRoomProps = useAiCouncilRoom({
+  const councilRoom = useAiCouncilRoom({
     backendAvailable: Boolean(scope.accessToken && supabaseUrl),
     backendOptions,
     storage,
@@ -6116,7 +6271,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     personasById,
     profile,
     canUsePersona: (persona) => canViewContentTier(persona.accessTier, displayedTier)
-  }).roomProps;
+  });
+  const councilRoomProps = councilRoom.roomProps;
   const latestCouncilSession = councilRoomProps.sessionSummaries[0];
   const recentConversations = useMemo(
     () => buildRecentConversations(messages, oracleTurns, councilRoomProps.sessionSummaries, language),
@@ -6169,6 +6325,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   }, [chatMode, screen]);
 
   const openRecentConversation = (conversation: RecentConversation) => {
+    setViewingArchivedId(null);
     setChatHandoffContext(undefined);
     if (conversation.kind === "oracle") {
       setChatMode("oracle");
@@ -6250,57 +6407,109 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   }
 
   const chatScreen = screen === "chat" ? (
-    chatMode === "oracle" ? (
-      <OracleRoom
-        aiEnabled={Boolean(nilazaBackendBaseUrl && backendOptions.authToken)}
-        doorContext={{
-          hasBirthDate: Boolean(birthDate.trim()),
-          guideForCard: (card, turnContext) => {
-            const handoff = card.handoffContext ?? turnContext;
-            const persona = personas.find((item) => item.slug === replacementSlug(handoff?.suggestedPersonaSlug ?? "")) ?? personas.find((item) => item.slug === "the-mystic") ?? selectedPersona;
-            return { slug: persona.slug, name: personaShortName(persona, language) };
-          },
-          councilTemplateName: (templateId) => {
-            const template = councilRoomProps.activeTemplates.find((item) => item.id === templateId);
-            return template ? localizedText(template.name, language) : undefined;
-          },
-          portraitFor: (slug) => {
-            const persona = personas.find((item) => item.slug === slug);
-            return persona ? getPersonaVisual(persona, "thumbnail") : undefined;
-          }
-        }}
-        error={oracleError}
+    chatMode === "oracleHistory" || chatMode === "oracleArchive" ? (
+      <OracleHistoryScreen
+        controller={oracleHistory}
         generating={oracleGenerating}
-        input={oracleInput}
         language={language}
         limitReached={oracleLimitDay === todayKey()}
-        onAction={handleOracleAction}
-        onBack={() => setChatMode("list")}
-        onChangeInput={setOracleInput}
-        onOpenJournal={() => navigate("journal")}
+        onBack={goBackInChat}
+        onFeedback={showToast}
+        onOpenArchive={() => setChatMode("oracleArchive")}
+        onOpenConversation={(id, archived) => { void openHistoryConversation(id, archived); }}
+        onOpenCurrent={() => setChatMode("oracle")}
         onOpenWhoReads={authState.status === "signed_in" ? openWhoReadsFromChat : undefined}
-        onNew={() => requestConfirmation({
-          // Oracle mới asks first, like a new guide chat (analysis OR-03).
-          title: language === "vi" ? "Bắt đầu lượt Oracle mới?" : "Start a new Oracle chat?",
-          body: language === "vi" ? "Các gợi ý hiện tại sẽ được xóa khỏi màn hình này." : "The current suggestions will be cleared from this screen.",
-          confirmLabel: language === "vi" ? "Bắt đầu mới" : "Start new",
-          tone: "danger",
-          onConfirm: () => confirmDestructiveAction(() => {
-            setOracleTurns([]);
-            setOracleInput("");
-            setOracleError("");
-            recordEvent("oracle_session_started");
-          })
-        })}
-        onRateTurn={(turnId, rating) => {
-          recordEvent("oracle_reply_feedback", { turnId, rating });
-          showToast(language === "vi" ? "Cảm ơn bạn đã phản hồi." : "Thanks for the feedback.");
-        }}
-        onReport={reportLatestOracleReply}
-        onSaveTurn={saveOracleTurn}
-        onSend={sendOracleMessage}
+        onTrack={recordEvent}
         turns={oracleTurns}
+        view={chatMode === "oracleArchive" ? "archive" : "history"}
       />
+    ) : chatMode === "councilLibrary" ? (
+      <CouncilLibraryScreen
+        guideFor={(slug) => {
+          const persona = personas.find((item) => item.slug === slug);
+          return persona ? { name: personaShortName(persona, language), portrait: getPersonaVisual(persona, "thumbnail") } : { name: slug };
+        }}
+        language={language}
+        noneLeft={Boolean(councilRoomProps.limitReached) || councilRoom.councilsLeftToday === 0}
+        onBack={goBackInChat}
+        onChatWithGuide={() => setChatMode("list")}
+        onOpenEmptyRoom={() => setChatMode("council")}
+        onOpenPreview={(templateId) => {
+          setLibraryPreview(templateId);
+          recordEvent("council_template_previewed", { templateId });
+        }}
+        onOpenRoom={(templateId, question) => {
+          councilRoom.openTemplate(templateId, question);
+          setChatMode("council");
+          recordEvent("council_template_opened", { templateId, example: question !== undefined });
+        }}
+        onOpenWhoReads={authState.status === "signed_in" ? openWhoReadsFromChat : undefined}
+        previewId={libraryPreview}
+        templates={councilRoomProps.activeTemplates}
+      />
+    ) : chatMode === "oracle" ? (
+      <>
+        <OracleRoom
+          aiEnabled={Boolean(nilazaBackendBaseUrl && backendOptions.authToken)}
+          doorContext={{
+            hasBirthDate: Boolean(birthDate.trim()),
+            guideForCard: (card, turnContext) => {
+              const handoff = card.handoffContext ?? turnContext;
+              const persona = personas.find((item) => item.slug === replacementSlug(handoff?.suggestedPersonaSlug ?? "")) ?? personas.find((item) => item.slug === "the-mystic") ?? selectedPersona;
+              return { slug: persona.slug, name: personaShortName(persona, language) };
+            },
+            councilTemplateName: (templateId) => {
+              const template = councilRoomProps.activeTemplates.find((item) => item.id === templateId);
+              return template ? localizedText(template.name, language) : undefined;
+            },
+            portraitFor: (slug) => {
+              const persona = personas.find((item) => item.slug === slug);
+              return persona ? getPersonaVisual(persona, "thumbnail") : undefined;
+            }
+          }}
+          error={oracleError}
+          generating={oracleGenerating}
+          input={oracleInput}
+          language={language}
+          limitReached={oracleLimitDay === todayKey()}
+          onAction={handleOracleAction}
+          onBack={goBackInChat}
+          onChangeInput={setOracleInput}
+          onOpenJournal={() => navigate("journal")}
+          onOpenWhoReads={authState.status === "signed_in" ? openWhoReadsFromChat : undefined}
+          onNew={askNewOracle}
+          onOpenHistory={openOracleHistory}
+          onOpenLibrary={() => openCouncilLibrary("oracle")}
+          historyIsNew={oracleHistory.status === "ready" && !oracleHistory.history.settings.historySeen}
+          banner={viewedConversation
+            ? {
+                text: historyCopy(language).openBand(formatHistoryDate(dueDate(viewedConversation), language)),
+                actionLabel: historyCopy(language).keep,
+                onAction: () => { void keepViewedConversation(); }
+              }
+            : oracleReopened ? { text: historyCopy(language).reopenedBand } : undefined}
+          notice={oracleNotice ?? undefined}
+          onNoticeDone={() => setOracleNotice(null)}
+          onRateTurn={(turnId, rating) => {
+            recordEvent("oracle_reply_feedback", { turnId, rating });
+            showToast(language === "vi" ? "Cảm ơn bạn đã phản hồi." : "Thanks for the feedback.");
+          }}
+          onReport={reportLatestOracleReply}
+          onSaveTurn={saveOracleTurn}
+          onSend={sendOracleMessage}
+          turns={shownOracleTurns}
+        />
+        {newOracleAsked ? (
+          <NewOracleDialog
+            history={oracleHistory.history}
+            language={language}
+            onCancel={() => setNewOracleAsked(false)}
+            onConfirm={() => { void startNewOracle(); }}
+            onOpenHistory={openOracleHistory}
+            turns={oracleTurns}
+          />
+        ) : null}
+      </>
     ) : (
       <ChatScreen
       c={c}
@@ -6308,14 +6517,18 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       chatGenerating={chatGenerating}
       chatInput={chatInput}
       personaStreamingReply={personaStreamingReply?.personaId === selectedPersonaId ? personaStreamingReply : null}
-      councilRoomProps={isOwnerPreviewActive
+      councilRoomProps={{
+        onOpenLibrary: () => openCouncilLibrary("council"),
+        libraryIsNew: oracleHistory.status === "ready" && !oracleHistory.history.settings.librarySeen,
+        ...(isOwnerPreviewActive
         ? {
             ...councilRoomProps,
             onSend: () => showToast(language === "vi"
               ? "Bạn đang xem thử giao diện bậc tài khoản. Lượt gửi AI đang tạm dừng trong chế độ này."
               : "You are previewing an account tier. AI requests are paused in this view.")
           }
-        : { ...councilRoomProps, onReportTurn: (turnId: string) => setFeedbackTarget({ feature: "ai_council", localAnswerId: turnId, sectionIds: [], language: language === "vi" ? "vi" : "en" }) }}
+        : { ...councilRoomProps, onReportTurn: (turnId: string) => setFeedbackTarget({ feature: "ai_council", localAnswerId: turnId, sectionIds: [], language: language === "vi" ? "vi" : "en" }) })
+      }}
       favoritePersonaIds={favoritePersonaIds}
       handoffContext={chatHandoffContext}
       guideFit={guideFitRoom}
@@ -6369,7 +6582,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
           syncFailures.chat
         ? "chat"
         : null;
-  const showNavigation = screen !== "tarot" && !(screen === "chat" && (chatMode === "room" || chatMode === "council" || chatMode === "oracle"));
+  const fullChatMode = chatMode === "room" || chatMode === "council" || chatMode === "oracle" || chatMode === "councilLibrary" || chatMode === "oracleHistory" || chatMode === "oracleArchive";
+  const showNavigation = screen !== "tarot" && !(screen === "chat" && fullChatMode);
   const showOracleLauncher = showNavigation && !hasDedicatedGenerationSurface && screen !== "home" && screen !== "explore" && !(screen === "journal" && journalComposing);
   const navigation = (
     <AdaptiveNavigation
@@ -6446,7 +6660,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       ) : null}
       <View style={styles.appShell}>
         <FadeInView key={screen} style={[styles.surfaceShell, { maxWidth: screen === "profile" || screen === "journal" || screen === "numerology" || (screen === "chat" && chatMode === "detail") ? adaptiveLayout.focusedContentMaxWidth : adaptiveLayout.contentMaxWidth }]}>
-        {screen === "chat" && (chatMode === "oracle" || chatMode === "room" || chatMode === "council") ? (
+        {screen === "chat" && fullChatMode ? (
           chatScreen
         ) : screen === "tarot" ? (
           <TarotFlow
@@ -6715,7 +6929,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 canOpenSource={(entry) => {
                   const type = entry.sourceSnapshot?.type;
                   return type === "tarot_reading" || (type === "chat_message" && messages.some(item => item.id === entry.sourceId))
-                    || ((type === "oracle_turn" || type === "oracle_handoff") && oracleTurns.some(item => item.id === entry.sourceId));
+                    || ((type === "oracle_turn" || type === "oracle_handoff") && (oracleTurns.some(item => item.id === entry.sourceId)
+                      || oracleHistory.history.conversations.some(chat => chat.turns.some(item => item.id === entry.sourceId))));
                 }}
                 onCreateNote={(draft) => saveJournal({ ...draft, sourceType: "manual", sourceId: nowId(), sourceSnapshot: { type: "manual_note" } })}
                 onUpdate={updateJournalEntry}
@@ -6833,11 +7048,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                   onConfirm: () => confirmDestructiveAction(clearBirthProfile)
                 })}
                 onClearChats={() => requestConfirmation({
-                  title: language === "vi" ? "Xóa lịch sử chat?" : "Clear chat history?",
-                  body: language === "vi" ? "Tin nhắn lưu trên thiết bị này sẽ bị xóa. Tin nhắn đã đồng bộ với tài khoản có thể được tải lại ở lần đồng bộ sau." : "Messages stored on this device will be removed. Messages already synced to your account may load again on the next sync.",
+                  title: historyCopy(language).clearTitle,
+                  body: historyCopy(language).clearBody,
                   confirmLabel: language === "vi" ? "Xóa chat" : "Clear chats",
                   tone: "danger",
-                  onConfirm: () => confirmDestructiveAction(clearChatHistory)
+                  onConfirm: () => confirmDestructiveAction(() => { void clearChatHistory(); })
                 })}
                 onClearJournal={() => requestConfirmation({
                   title: language === "vi" ? "Xóa Nhật ký?" : "Clear Journal?",

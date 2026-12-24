@@ -49,6 +49,10 @@ export type ChatHeaderMenuAction = {
   disabled?: boolean;
   /** "danger" draws the row in the error colour and keeps it last in the ⋮ sheet (report). */
   tone?: "danger";
+  /** One short line under the label (what the row does, e.g. «Xem miễn phí · không tính lượt»). */
+  hint?: string;
+  /** A small gold tag beside the label until the person has opened it once («MỚI»). */
+  badge?: string;
 };
 
 type ChatScrollHandler = (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
@@ -181,6 +185,7 @@ export function ChatRoomHeader({
   avatarLetter,
   avatarTint,
   hideAvatar,
+  hideMenu,
   subtitleBelow,
   backLabel = "Quay lại",
   menuLabel = "Thêm tùy chọn",
@@ -203,6 +208,8 @@ export function ChatRoomHeader({
   avatarTint?: string;
   /** Long names (Council): no placeholder tile, so the title gets its width. */
   hideAvatar?: boolean;
+  /** Pages with no room actions (Thư viện, Lịch sử) show no ⋮ button. */
+  hideMenu?: boolean;
   /** A long subtitle runs across the whole header under the buttons instead of being cut beside them. */
   subtitleBelow?: boolean;
   /** Screen reader labels in the app language (analysis CH-10). */
@@ -239,11 +246,11 @@ export function ChatRoomHeader({
   // Danger rows (report) stay last; the info row sits just before them.
   const firstDanger = menuActions.findIndex((action) => action.tone === "danger");
   const insertAt = firstDanger === -1 ? menuActions.length : firstDanger;
-  const rows: { key: string; label: string; icon: IconName; tone?: "danger"; disabled?: boolean; onPress: () => void }[] = [];
+  const rows: { key: string; label: string; icon: IconName; tone?: "danger"; disabled?: boolean; hint?: string; badge?: string; onPress: () => void }[] = [];
   if (historyLabel) rows.push({ key: "history", label: historyLabel, icon: "time-outline", onPress: () => setSheet("history") });
   menuActions.forEach((action, index) => {
     if (info && index === insertAt) rows.push({ key: "info", label: info.title, icon: "information-circle-outline", onPress: () => setSheet("info") });
-    rows.push({ key: action.id, label: action.label, icon: action.icon, tone: action.tone, disabled: action.disabled, onPress: () => runAction(action) });
+    rows.push({ key: action.id, label: action.label, icon: action.icon, tone: action.tone, disabled: action.disabled, hint: action.hint, badge: action.badge, onPress: () => runAction(action) });
   });
   if (info && insertAt >= menuActions.length) rows.push({ key: "info", label: info.title, icon: "information-circle-outline", onPress: () => setSheet("info") });
 
@@ -283,16 +290,18 @@ export function ChatRoomHeader({
           </Pressable>
         ) : null}
 
-        <Pressable
-          accessibilityLabel={menuLabel}
-          accessibilityRole="button"
-          accessibilityState={{ expanded: sheet === "menu" }}
-          hitSlop={4}
-          onPress={() => setSheet("menu")}
-          style={chatStyles.roomHeaderButtonGhost}
-        >
-          <Ionicons name="ellipsis-vertical" size={20} color={colors.ivory} />
-        </Pressable>
+        {hideMenu ? null : (
+          <Pressable
+            accessibilityLabel={menuLabel}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: sheet === "menu" }}
+            hitSlop={4}
+            onPress={() => setSheet("menu")}
+            style={chatStyles.roomHeaderButtonGhost}
+          >
+            <Ionicons name="ellipsis-vertical" size={20} color={colors.ivory} />
+          </Pressable>
+        )}
       </View>
 
       {subtitle && subtitleBelow ? <Text style={chatStyles.roomHeaderSubtitle}>{subtitle}</Text> : null}
@@ -313,7 +322,11 @@ export function ChatRoomHeader({
                       style={[chatStyles.menuRow, row.disabled && chatStyles.disabled]}
                     >
                       <Ionicons name={row.icon} size={20} color={row.tone === "danger" ? colors.errorText : colors.gold} />
-                      <Text style={[chatStyles.menuRowText, row.tone === "danger" && { color: colors.errorText }]}>{row.label}</Text>
+                      <View style={chatStyles.menuRowCopy}>
+                        <Text style={[chatStyles.menuRowText, row.tone === "danger" && { color: colors.errorText }]}>{row.label}</Text>
+                        {row.hint ? <Text style={chatStyles.menuRowHint}>{row.hint}</Text> : null}
+                      </View>
+                      {row.badge ? <Text style={chatStyles.menuRowBadge}>{row.badge}</Text> : null}
                     </Pressable>
                   ))}
                 </View>
@@ -383,6 +396,68 @@ export function ChatRoomHeader({
         </Modal>
       ) : null}
     </View>
+  );
+}
+
+export type ChatDialogAction = {
+  label: string;
+  onPress: () => void;
+  /** "primary" is the gold button, "danger" the outlined destructive one; default is the plain outline. */
+  tone?: "primary" | "danger";
+};
+
+/** A question the person must answer before something happens to their data (delete, start new, hide titles). */
+export function ChatDialog({
+  actions,
+  body,
+  children,
+  closeLabel,
+  link,
+  onClose,
+  title
+}: {
+  actions: ChatDialogAction[];
+  body?: string[];
+  children?: ReactNode;
+  closeLabel: string;
+  link?: { label: string; onPress: () => void };
+  onClose: () => void;
+  title: string;
+}) {
+  const { colors } = useTheme();
+  const chatStyles = useThemedStyles(makeChatStyles);
+  return (
+    <Modal animationType="fade" transparent visible onRequestClose={onClose}>
+      <Pressable accessibilityLabel={closeLabel} style={chatStyles.sheetBackdrop} onPress={onClose}>
+        <Pressable accessibilityViewIsModal style={chatStyles.confirmSheet}>
+          <Text accessibilityRole="header" style={chatStyles.confirmTitle}>{title}</Text>
+          <ScrollView style={chatStyles.infoScroll}>
+            {(body ?? []).map((paragraph, index) => (
+              <Text key={index} style={[chatStyles.confirmBody, index > 0 && chatStyles.infoGap]}>{paragraph}</Text>
+            ))}
+            {children}
+          </ScrollView>
+          {link ? (
+            <Pressable accessibilityRole="link" accessibilityLabel={link.label} onPress={link.onPress} style={chatStyles.infoLink}>
+              <Text style={chatStyles.infoLinkText}>{link.label}</Text>
+              <Ionicons name="chevron-forward-outline" size={16} color={colors.tealOnDark} />
+            </Pressable>
+          ) : null}
+          <View style={chatStyles.confirmActions}>
+            {actions.map((action) => (
+              <Pressable
+                key={action.label}
+                accessibilityRole="button"
+                onPress={action.onPress}
+                style={action.tone === "primary" ? chatStyles.confirmPrimary : [chatStyles.confirmSecondary, action.tone === "danger" && { borderColor: colors.errorText }]}
+              >
+                <Text style={action.tone === "primary" ? chatStyles.confirmPrimaryText : [chatStyles.confirmSecondaryText, action.tone === "danger" && { color: colors.errorText }]}>{action.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </Pressable>
+      </Pressable>
+    </Modal>
   );
 }
 
@@ -836,12 +911,14 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     minHeight: 48,
     paddingHorizontal: spacing.xs
   },
+  menuRowCopy: { flex: 1, minWidth: 0, paddingVertical: 4 },
   menuRowText: {
     color: colors.ivory,
-    flex: 1,
     fontFamily: typography.bodySemiBoldFontFamily,
     fontSize: 15
   },
+  menuRowHint: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 17, marginTop: 2 },
+  menuRowBadge: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11 },
   infoScroll: { maxHeight: 320 },
   infoGap: { marginTop: spacing.sm },
   infoLink: {
@@ -928,6 +1005,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
   },
   confirmActions: {
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: spacing.sm,
     justifyContent: "flex-end",
     marginTop: spacing.xs

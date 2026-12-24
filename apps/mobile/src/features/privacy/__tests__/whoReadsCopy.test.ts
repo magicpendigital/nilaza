@@ -92,16 +92,19 @@ describe("who-reads copy matches the copy file", () => {
     expect(normalizeSupportEmail(null)).toBeUndefined();
   });
 
-  it("never contains an email address or the word «lưu trữ»", () => {
+  it("never contains an email address, and names no archive other than Oracle «Đã lưu trữ» on this device", () => {
+    // The only archive the app has is the Oracle history on the device; server-side archiving does not exist.
+    const withoutOracleArchive = (text: string) =>
+      text.toLowerCase().replace("cuộc trò chuyện oracle trong «đã lưu trữ»", "").replace("archived oracle chats", "");
     for (const language of languages) {
       for (const text of Object.values(whoReadsCopy[language])) {
         expect(text).not.toMatch(emailPattern);
-        expect(text.toLowerCase()).not.toContain("lưu trữ");
-        expect(text.toLowerCase()).not.toMatch(/\barchiv/);
+        expect(withoutOracleArchive(text)).not.toContain("lưu trữ");
+        expect(withoutOracleArchive(text)).not.toMatch(/\barchiv/);
       }
       for (const text of allText(buildWhoReadsModel(language))) {
         expect(text).not.toMatch(emailPattern);
-        expect(text.toLowerCase()).not.toContain("lưu trữ");
+        expect(withoutOracleArchive(text)).not.toContain("lưu trữ");
       }
     }
     for (const file of ["whoReadsCopy.ts", "WhoReadsScreen.tsx"]) {

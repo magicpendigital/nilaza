@@ -143,3 +143,35 @@ Owner duyệt bản vẽ và hai ví dụ kết quả; «Premium cho gì» và t
 Điền khi Owner duyệt (không tự đánh dấu «owner-approved» trong registry):
 
 customerReview: {personas: ["gen_z_discovery_customer_qa_agent", "emotional_reflection_customer_qa_agent", "wisdom_mentor_customer_qa_agent", "social_sharer_customer_qa_agent", "premium_buyer_customer_qa_agent"], recordPath: "docs/customer-reviews/chat-library-history-design-2026-12-22.md", purchasePsychology: "Xem thử mọi Hội đồng, không tốn lượt, trước khi có lời mời nào; hết lượt thì nói khi nào mở lại và chỉ một dòng chữ thường về Premium, không nút nổi, không đếm ngược; giá và cách hủy nằm ở màn gói.", shareMotivation: "Không chia sẻ ở hai màn riêng tư; thẻ Hội đồng chung chung (không kèm nội dung chat) là tính năng riêng, hoãn cho Owner."}
+
+## Sau khi viết mã — chạy lại trên bản dựng (24/12/2026)
+
+- Phase: post-coding
+- Người điều phối: Claude Code (phiên viết mã). Hồ sơ: `docs/feature-plans/chat-library-history-code-2026-12-24.json`
+- Vật liệu: 14 ảnh chụp bản web (375×812) của nhánh `claude/oracle-history-council-library`, dữ liệu giả nạp vào trình duyệt, không đăng nhập tài khoản thật. Kênh: `web_export`. `native_device`: chưa chạy.
+- Personas: cả năm, Sonnet 5.5, effort high, chạy song song, không thấy ý kiến của nhau. «Đã lưu trữ» lần này đã được xem (bản vẽ nháp 3 trước đó chưa qua hội đồng).
+- Vòng tranh luận (designer trả lời, persona phản hồi): **chưa chạy**. Mọi góp ý P1 đều đổi bản vẽ Owner đã duyệt, nên chuyển thẳng Owner quyết.
+- Tất cả là giả thuyết của nhân vật giả lập, chưa kiểm chứng với người thật. Không có P0.
+
+### Tóm tắt từng nhân vật
+- **Gen Z:** biết chat cũ ở đâu; quy tắc xóa hiểu một nửa; Hội đồng «chắc là đáng». Ba hộp thông báo đầu trang làm mất dạng danh sách; thẻ không có lối «Xem ví dụ».
+- **Suy ngẫm cảm xúc:** phần Hội đồng yên, không bị hối; Lịch sử mở đầu bằng nhiều chữ «xóa»; không thấy cách giữ lâu một cuộc quan trọng.
+- **Tìm người dẫn/tri thức:** xem mẫu yên tâm; chỉ gia hạn từng 90 ngày, không giữ vĩnh viễn được; muốn thấy phần gom kết luận sớm hơn.
+- **Thích chia sẻ:** tiêu đề riêng tư hiện rõ, nút ẩn trôi khi cuộn; muốn gửi ví dụ Hội đồng nhưng không có nút chia sẻ (thẻ chia sẻ đang hoãn).
+- **Cân nhắc trả phí:** tin app hơn, không thấy ép mua; thẻ chỉ có «Mở phòng»; «1 lượt» và «hỏi tiếp» chưa rõ.
+
+### Góp ý gộp và quyết định
+| ID | Mức | Ai nêu | Màn | Góp ý | Quyết định |
+|---|---|---|---|---|---|
+| B-1 | P1 | gen Z, cảm xúc (P2/P3: chia sẻ, trả phí, tri thức) | Lịch sử | Các khối nhắc đẩy danh sách khỏi màn đầu | Giữ đúng thứ tự bản vẽ; **chờ Owner** |
+| B-2 | P1 | gen Z, trả phí, tri thức | Thư viện, danh sách | Nút ghi «Mở phòng» nhưng mở trang xem trước; không thấy «Xem ví dụ» | Đúng bản vẽ; đề xuất đổi nhãn thành «Xem trước», **chờ Owner** |
+| B-3 | P1 | cảm xúc, tri thức | Lịch sử, Đã lưu trữ | Không có cách giữ lâu dài một cuộc | Trái quy tắc 20 cuộc / 90 ngày Owner đã chốt; **không làm**, ghi để Owner biết |
+| B-4 | P1 | chia sẻ | Lịch sử | Nút ẩn tiêu đề trôi mất khi cuộn | Bản vẽ đặt nút trong thẻ; **chờ Owner** |
+| B-5 | P2 | gen Z, cảm xúc, chia sẻ | Lưu trữ, riêng tư | Quy tắc 90/14 ngày khó nhớ | Giữ (chữ đã qua rà và Owner duyệt) |
+| B-6 | P2 | gen Z, chia sẻ, tri thức | Xem trước | Ví dụ nằm sâu, dài | Giữ theo bản vẽ; ghi để làm lại nội dung sau |
+| B-7 | P2 | gen Z, trả phí, tri thức | Thư viện và phòng | Phòng có hơn 2 chủ đề, thư viện chỉ có 2 | Theo quyết định ẩn mẫu nháp; phòng vẫn hiện thẻ nháp, **báo Owner** |
+| B-8 | P2 | trả phí, tri thức | Thư viện, phòng | «1 lượt» và «hỏi tiếp» chưa rõ | Bảng ⓘ đã nói; không đổi |
+| B-9 | P2 | gen Z, tri thức | Lịch sử | Không tìm kiếm, tiêu đề dễ trùng | Ngoài phạm vi (tiêu đề trùng một phần do dữ liệu giả) |
+| B-10 | P2 | trả phí | Đã lưu trữ, xóa | Chưa nhắc lưu vào Nhật ký ngay lúc sắp xóa; «Xóa các cuộc cũ» chưa nói phạm vi trên nút | Hộp xác nhận đã nói phạm vi; lối lưu Nhật ký: ghi làm việc sau |
+
+Đã kiểm lại trong mã vì ảnh không cho thấy: «Ẩn tiêu đề» áp dụng cả ở «Đã lưu trữ»; thư viện còn lối vào dưới thẻ Hội đồng trong phòng Oracle; cuộc lưu trữ chỉ có một tin là do dữ liệu giả; ví dụ có đủ «Một bước nhỏ» ở phía dưới.
