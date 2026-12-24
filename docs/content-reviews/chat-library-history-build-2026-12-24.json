@@ -176,9 +176,9 @@
   }
  ],
  "ownerDecision": {
-  "status": "pending",
-  "date": null,
-  "note": "Chờ Owner xem cùng PR, nhất là câu «Giữ bao lâu?» trên trang riêng tư (thay câu đã duyệt 18/12 vì câu cũ không còn đúng)."
+  "status": "approved",
+  "date": "2026-12-24",
+  "note": "Owner trả lời «Duyệt gộp» khi được hỏi gộp PR #271 vào main kèm câu riêng tư mới («Giữ bao lâu?», thay câu đã duyệt 18/12 vì câu cũ không còn đúng)."
  },
  "summary": {
   "pass": 9,
