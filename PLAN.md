@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 23/12/2026** — Mặc định AI → Sonnet 5.5 (chờ duyệt gộp). Oracle OS mã xong; `account-delete` + 10 hàm đã lên Singapore. Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Bộ lọc AI: đã deploy, chạy ngầm; chính sách + Data safety Google ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 24/12/2026** — Đợt 0 UI/UX (PR #264, chờ duyệt). Mặc định AI → Sonnet 5.5 (chờ duyệt gộp). `account-delete` + 10 hàm đã lên Singapore. Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Bộ lọc AI chạy ngầm; chính sách + Data safety ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -20,6 +20,7 @@
 |---|---|---|---|
 | Lô 0.1 dọn PLAN | `claude/plan-cleanup-2026-12-18` | PLAN.md, OWNER_QUEUE, kho lưu, backlog JSON, kiểm tra kích thước | xong, chờ Owner duyệt gộp |
 | Các lô 0.2, 0.3 và chặng 1–2 của kế hoạch hoàn thiện | tên nhánh `claude/<lô>-2026-12-18` | theo brief từng lô; mỗi lô tự thêm một dòng vào bảng này | do điều phối viên giao; chưa xác nhận từng lô |
+| UI/UX Đợt 0 (24/12) | `claude/ecstatic-galileo-0rcdp7`, `dot0-trust-fixes-2026-12-24.json` | App.tsx, MainActivity.kt, apps/mobile/src, ai-persona-chat | chờ Owner duyệt gộp |
 | Phiên cũ ghi 11/12 (Sự kiện mở quyền/Người dẫn; Hội đồng và Admin; Data safety Play `claude/zen-poincare-a685b1`) | — | — | không còn xác nhận được; chi tiết cũ ở kho lưu; kiểm `git branch -r` trước khi tin |
 
 Ký hiệu: ✅ xong · 🟡 làm một phần · ⬜ chưa làm · ⛔ bị chặn (chờ Owner/cloud) · 🔍 chờ kiểm trên máy thật

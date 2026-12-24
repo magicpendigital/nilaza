@@ -116,7 +116,7 @@ export function JournalHome({ language, now, entries, moodLabel, sourceLabel, bo
           <Ionicons name={searchOpen ? "close" : "search"} size={20} color={colors.ivory} />
         </Pressable>
       </View>
-      <Text style={s.privacy}>{vi ? "Chỉ bạn thấy · lưu trên máy này" : "Only you can see this · saved on this device"}</Text>
+      <Text style={s.privacy}>{vi ? "Lưu trên máy này · đồng bộ với tài khoản của bạn khi có mạng" : "Saved on this device · synced to your account when you are online"}</Text>
       {searchOpen ? (
         <TextInput autoFocus value={query} onChangeText={setQuery} accessibilityLabel={vi ? "Tìm trong Nhật ký" : "Search the journal"}
           placeholder={vi ? "Tìm theo chữ trong mục đã lưu…" : "Search your saved entries…"} placeholderTextColor={colors.textFaint} style={s.search} />

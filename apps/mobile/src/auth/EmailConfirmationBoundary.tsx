@@ -1,6 +1,6 @@
 import * as SplashScreen from "expo-splash-screen";
 import React, { ReactNode, useEffect, useRef, useState } from "react";
-import { Linking, Platform, ScrollView, StyleSheet, Text, View } from "react-native";
+import { BackHandler, Linking, Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { ScreenShell, SecondaryButton } from "../a2ui";
 import { typography, type Palette } from "../theme";
@@ -44,6 +44,13 @@ export function EmailConfirmationBoundary({ children }: { children: ReactNode })
       .finally(() => { if (mounted) setInitialized(true); });
     return () => { mounted = false; ++generation.current; subscription.remove(); };
   }, []);
+  const close = () => { ++generation.current; setActive(false); setInitialized(true); };
+  // This screen replaces the app, so App.tsx is not there to answer the Android Back button.
+  useEffect(() => {
+    if (Platform.OS !== "android" || !active) return;
+    const back = BackHandler.addEventListener("hardwareBackPress", () => { close(); return true; });
+    return () => back.remove();
+  });
   if (initialized && !active) return <>{children}</>;
   return <SafeAreaProvider><SafeAreaView style={styles.fill}><ScreenShell>
     <ScrollView contentContainerStyle={styles.content}>
@@ -51,7 +58,7 @@ export function EmailConfirmationBoundary({ children }: { children: ReactNode })
         <Text accessibilityRole="header" style={styles.title}>{t.title}</Text>
         <SecondaryButton label={locale === "vi" ? "English" : "Tiếng Việt"} onPress={() => setLocale(locale === "vi" ? "en" : "vi")} />
         <Text accessibilityLiveRegion="polite" style={styles.text}>{t[status]}</Text>
-        {initialized && <SecondaryButton label={t.back} onPress={() => { ++generation.current; setActive(false); }} />}
+        {initialized && <SecondaryButton label={t.back} onPress={close} />}
       </View>
     </ScrollView>
   </ScreenShell></SafeAreaView></SafeAreaProvider>;

@@ -195,7 +195,7 @@ describe("AstrologyChartStory", () => {
 
     fireEvent.changeText(
       screen.getByLabelText("Bạn muốn hiểu điều gì về mình?"),
-      "Vì sao tôi thường tự gây áp lực?",
+      "Vì sao mình thường tự gây áp lực?",
     );
     fireEvent.press(
       screen.getByRole("button", {
@@ -204,7 +204,7 @@ describe("AstrologyChartStory", () => {
     );
 
     expect(onRequestAiUnlock).toHaveBeenCalledWith(
-      "Vì sao tôi thường tự gây áp lực?",
+      "Vì sao mình thường tự gây áp lực?",
       ["placement.sun"],
     );
   });

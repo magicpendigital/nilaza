@@ -8,7 +8,7 @@ import { skyGlanceAt } from "../astrology/dailySky";
 import { MoonGlyph } from "../home/MoonGlyph";
 import { moonPhaseLabel } from "../home/moonPhase";
 
-// Khám phá (design canvas Explore, 2026-10-31): Tarot, Astrology, decks by mood, guides, face reading soon.
+// Khám phá (design canvas Explore, 2026-10-31): Tarot, Astrology, decks by mood, guides. Only tools that work are listed.
 export type ExploreDeckTile = { mood: string; deckName: string; image: ImageSourcePropType; onPress: () => void };
 export type ExploreGuideRow = { key: string; title: string; detail: string; thumbnails: ImageSourcePropType[]; onPress: () => void };
 // "Soi chiếu" group. Extension point: add a row here only when its screen is live (no "soon" tiles in this group).
@@ -169,12 +169,6 @@ export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrolo
           </Pressable>
         ))}
       </View>
-
-      <View style={[s.row, s.soon]} accessible accessibilityLabel={vi ? "Xem tướng mặt, sắp có" : "Face reading, coming soon"}>
-        <Ionicons name="happy-outline" size={22} color={colors.textFaint} />
-        <Text style={[s.rowTitle, s.flex, s.soonText]}>{vi ? "Xem tướng mặt" : "Face reading"}</Text>
-        <Text style={s.badge}>{vi ? "Sắp có" : "Soon"}</Text>
-      </View>
     </View>
   );
 }
@@ -208,8 +202,5 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   stack: { height: 44 },
   avatar: { position: "absolute", top: 0, width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderColor: colors.cardDark },
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15 },
-  rowDetail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 },
-  soon: { backgroundColor: "transparent", borderWidth: 1, borderStyle: "dashed", borderColor: alpha(colors.ivory, 0.16) },
-  soonText: { color: colors.textFaint },
-  badge: { color: colors.textSmall, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, borderWidth: 1, borderColor: alpha(colors.ivory, 0.16) }
+  rowDetail: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 12.5, marginTop: 2 }
 });

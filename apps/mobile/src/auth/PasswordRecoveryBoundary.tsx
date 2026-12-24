@@ -1,6 +1,6 @@
 import * as SplashScreen from "expo-splash-screen";
 import React, { ReactNode, useEffect, useRef, useState } from "react";
-import { KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { BackHandler, KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { ScreenShell, RitualButton, SecondaryButton } from "../a2ui";
 import { type Palette } from "../theme";
@@ -54,8 +54,14 @@ export function PasswordRecoveryBoundary({ children }: { children: ReactNode }) 
   const close = () => {
     if (submitting.current) return;
     ++generation.current; recovery.current = null;
-    setPassword(""); setConfirmation(""); setActive(false);
+    setPassword(""); setConfirmation(""); setActive(false); setInitialized(true);
   };
+  // This screen replaces the app, so App.tsx is not there to answer the Android Back button.
+  useEffect(() => {
+    if (Platform.OS !== "android" || !active) return;
+    const back = BackHandler.addEventListener("hardwareBackPress", () => { close(); return true; });
+    return () => back.remove();
+  });
   const submit = async () => {
     if (!ready || submitting.current || !recovery.current) return;
     const current = generation.current;

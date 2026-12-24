@@ -101,9 +101,11 @@ export type TarotFreeNoteProps = {
   onReveal?: () => void;
   onSignIn?: () => void;
   onFeedback?: (value: TarotNoteFeedback) => void;
+  /** Premium account (Owner 10/12): the «MIỄN PHÍ HÔM NAY» tag is not shown. */
+  hideFreeLabels?: boolean;
 };
 
-export function TarotFreeNote({ language, state, reduceMotion = false, onRetry, onReveal, onSignIn, onFeedback }: TarotFreeNoteProps) {
+export function TarotFreeNote({ language, state, reduceMotion = false, onRetry, onReveal, onSignIn, onFeedback, hideFreeLabels = false }: TarotFreeNoteProps) {
   const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
   const [feedback, setFeedback] = useState<TarotNoteFeedback | null>(null);
@@ -117,7 +119,7 @@ export function TarotFreeNote({ language, state, reduceMotion = false, onRetry, 
     <View style={s.box} accessibilityLabel={vi ? "Lời nhắn riêng cho bạn" : "A note just for you"}>
       <View style={s.head}>
         <Text style={s.label} accessibilityRole="header">{label}</Text>
-        {state.kind === "note" || state.kind === "writing" ? <Text style={s.badge}>{badge}</Text> : null}
+        {!hideFreeLabels && (state.kind === "note" || state.kind === "writing") ? <Text style={s.badge}>{badge}</Text> : null}
       </View>
 
       {state.kind === "writing" ? <NoteSkeleton language={language} reduceMotion={reduceMotion} /> : null}

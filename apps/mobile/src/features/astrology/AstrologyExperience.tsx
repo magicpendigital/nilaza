@@ -35,6 +35,7 @@ import { resolveBirthInput } from "../../../../../packages/astrology-core/time.m
 import { validateChart } from "../../../../../packages/astrology-core/validate.mjs";
 import placeData from "../../../../../packages/astrology-core/places.json";
 import chapterData from "../../../../../packages/content/data/astrology-mythology-chapters.json";
+import shortNames from "../../../../../packages/content/data/persona-short-names.json";
 import { alpha, radius, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import {
@@ -91,6 +92,8 @@ const placeSearch = placeData.places.map((p) => ({
   p,
   key: fold(`${p.name} ${p.ascii} ${p.country} ${p.region}`),
 }));
+// The guide the report hands off to (App.tsx opens the Astrologer archetype chat); the name comes from the roster data.
+const astrologerName = shortNames.personas["archetype-the-astrologer"].short;
 const signGlyphs: Record<string, string> = {
   aries: "♈",
   taurus: "♉",
@@ -1349,7 +1352,7 @@ export function AstrologyExperience({
                             ? "Đã xác nhận nơi sinh"
                             : "Birth place confirmed"
                           : vi
-                            ? "Đây đúng là nơi sinh của tôi"
+                            ? "Đây đúng là nơi sinh của mình"
                             : "This is my birth place"
                       }
                       active={confirmed}
@@ -1668,8 +1671,8 @@ export function AstrologyExperience({
                     <Control
                       label={
                         vi
-                          ? "Mở trò chuyện với Astrologer"
-                          : "Open Astrologer conversation"
+                          ? `Trò chuyện với ${astrologerName.vi}`
+                          : `Chat with ${astrologerName.en}`
                       }
                       onPress={() => onDiscuss(report)}
                     />

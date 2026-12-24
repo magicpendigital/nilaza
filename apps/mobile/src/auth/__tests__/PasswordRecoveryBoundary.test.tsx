@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, Linking } from "react-native";
+import { BackHandler, Platform, Text, Linking } from "react-native";
 import { act, render, screen, waitFor, fireEvent } from "@testing-library/react-native";
 import { PasswordRecoveryBoundary } from "../PasswordRecoveryBoundary";
 const mockAccept = jest.fn(async () => undefined);
@@ -47,4 +47,17 @@ it("normal startup mounts the account and invalid recovery shows no password for
   await screen.findByText(/Liên kết không hợp lệ/);
   expect(screen.queryByText("Private account")).toBeNull();
   expect(screen.queryByLabelText("Mật khẩu mới (ít nhất 12 ký tự)")).toBeNull();
+});
+it("Android Back returns to the app instead of leaving it", async () => {
+  jest.replaceProperty(Platform, "OS", "android");
+  let onBack!: () => boolean;
+  jest.spyOn(BackHandler, "addEventListener").mockImplementation((_type, handler) => { onBack = handler as () => boolean; return { remove: jest.fn() }; });
+  jest.spyOn(Linking, "getInitialURL").mockResolvedValue("nilaza://auth/recovery#synthetic");
+  render(<PasswordRecoveryBoundary><Text>Private account</Text></PasswordRecoveryBoundary>);
+  await screen.findByText("Đặt lại mật khẩu");
+  await screen.findByText("Quay lại ứng dụng");
+  let handled = false;
+  act(() => { handled = onBack(); });
+  expect(handled).toBe(true);
+  expect(screen.getByText("Private account")).toBeTruthy();
 });

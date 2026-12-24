@@ -26,7 +26,7 @@ test("locked state preserves question intent and exposes premium and free paths"
       onContinueFree={onContinueFree}
       onQuestionChange={onQuestionChange}
       onRequestUnlock={onRequestUnlock}
-      question="Điều gì đang mâu thuẫn trong tôi?"
+      question="Điều gì đang mâu thuẫn trong mình?"
       status="locked"
     />,
   );
@@ -35,13 +35,13 @@ test("locked state preserves question intent and exposes premium and free paths"
   expect(
     screen.getByText("Dựa trên dữ kiện đã tính · AI không tự tính lại bản đồ"),
   ).toBeTruthy();
-  fireEvent.press(screen.getByText("Vì sao tôi thường tự gây áp lực?"));
+  fireEvent.press(screen.getByText("Vì sao mình thường tự gây áp lực?"));
   expect(onQuestionChange).toHaveBeenCalledWith(
-    "Vì sao tôi thường tự gây áp lực?",
+    "Vì sao mình thường tự gây áp lực?",
   );
   fireEvent.press(screen.getByText("Mở khóa Người dẫn đường AI"));
   expect(onRequestUnlock).toHaveBeenCalledWith(
-    "Điều gì đang mâu thuẫn trong tôi?",
+    "Điều gì đang mâu thuẫn trong mình?",
   );
   fireEvent.press(screen.getByText("Tiếp tục đọc bản đồ miễn phí"));
   expect(onContinueFree).toHaveBeenCalledTimes(1);

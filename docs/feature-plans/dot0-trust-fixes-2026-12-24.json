@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "taskId": "dot0-trust-fixes-2026-12-24",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Mobile + một Edge Function (chỉ mã): sửa lỗi niềm tin, Đợt 0 của phương án B.",
+  "goal": "Owner 24/12 đồng ý phương án B và triển khai các đợt lần lượt. Đợt 0: sửa nút Back (gồm lỗi Android 16), giữ câu hỏi Oracle sang Tarot, tin nhắn trùng, câu dự phòng trừ lượt, câu riêng tư, nhãn thừa, nút đè, chữ bị cắt, bàn phím che ô nhập.",
+  "successCriteria": [
+    "Mỗi lỗi có bài kiểm tự động hoặc ảnh trước và sau; tsc và toàn bộ jest xanh.",
+    "Không deploy, không SQL, không gộp vào main khi chưa có Owner duyệt riêng.",
+    "Câu riêng tư mới khớp cách lưu dữ liệu trong mã và được Owner xem trước khi gộp."
+  ],
+  "writeScope": [
+    "apps/mobile/App.tsx",
+    "apps/mobile/android/app/src/main/java/app/nilaza/mobile/MainActivity.kt",
+    "apps/mobile/src/",
+    "supabase/functions/ai-persona-chat/",
+    "packages/content/data/numerology-blocks.json",
+    "packages/content/data/numerology-report.json",
+    "PLAN.md",
+    "docs/design/ux-analysis/ux-review-2026-12-23.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "Admin, web, SQL và migration, Edge Function khác.",
+    "Cài đặt Supabase, Vercel, EAS, Play, GitHub.",
+    "Bí mật và tệp .env."
+  ],
+  "impact": {
+    "entryPoint": "Không thêm màn hay lối vào; sửa đường quay lại và nội dung trên màn có sẵn.",
+    "dataWrite": "Gộp tin nhắn không nhân đôi; xóa hồ sơ ngày sinh xóa thêm dòng birth_profiles của chính người dùng; ngày sinh chỉ tải lên khi có thay đổi.",
+    "backendContract": "ai-persona-chat đổi cách báo lỗi khi AI không trả lời; app phải chạy đúng cả với bản máy chủ cũ.",
+    "adminVisibility": "Không đổi trường Admin.",
+    "privacySafety": "Sửa hai câu riêng tư nói sai; không gửi thêm dữ liệu.",
+    "observability": "Thêm sự kiện máy chủ persona_message_released khi hoàn lượt.",
+    "rollback": "Revert PR; hàm máy chủ chỉ đổi khi Owner duyệt deploy riêng.",
+    "surfacesUntouched": "Admin, web, SQL, cài đặt dịch vụ."
+  },
+  "canonicalContracts": [
+    "PLAN.md — bảng tiến độ sống",
+    "docs/design/SCREEN_CONTRACTS.json — hợp đồng màn hình",
+    "docs/design/ux-analysis/ux-review-2026-12-23.vi.md — phạm vi Đợt 0"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Quy tắc làm việc.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Định tuyến việc.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Cổng kiểm tra trước khi sửa.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/design/ux-analysis/ux-review-2026-12-23.vi.md",
+      "reason": "Danh sách Đợt 0 đã được Owner duyệt (phương án B).",
+      "sha256": "03a06f4434230e6d3193b201e377a41da85dda338ba65961eb459da34bc3d3da"
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "reason": "Bộ xử lý Back, chuyển Oracle sang Tarot, nhãn gói, nút nổi.",
+      "sha256": "cbdd84c31a42a3f0c0eff88e2d5ae62ee28e5f6067065da122006dd314dc38ad"
+    },
+    {
+      "path": "apps/mobile/android/app/src/main/java/app/nilaza/mobile/MainActivity.kt",
+      "reason": "Đường Back mặc định trên Android.",
+      "sha256": "a777435f7a1a75e8dc1799d62b96c0b402c546a88eec2cab709fae2f83539db0"
+    },
+    {
+      "path": "apps/mobile/src/auth/personalData.ts",
+      "reason": "Gộp dữ liệu máy và máy chủ (tin trùng).",
+      "sha256": "d06c496246d1c844cfbc17c575b843ffef60b41bd8d72e96ba04408c98f7ae7a"
+    },
+    {
+      "path": "supabase/functions/ai-persona-chat/index.ts",
+      "reason": "Câu dự phòng và trừ lượt khi AI lỗi.",
+      "sha256": "f68e0c17282a678dc9dd0126f9b27a8379082c4d8a606cf8f8996f74a9bc09b5"
+    }
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Đợt 0 là sửa lỗi và câu chữ, giữ nguyên bố cục và luồng; Owner duyệt ảnh trước và sau trước khi gộp. Thay đổi bố cục thuộc Đợt 2 và phải có bản vẽ."
+  },
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Đội sub-agent, model và effort theo yêu cầu Owner; kiểm tsc, jest, governance."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Sửa đường dự phòng của ai-persona-chat; không đổi prompt, model hay hạn mức."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói; hành vi Back đọc từ mã react-native 0.81.5 đã cài."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi quyền hay RLS.",
+    "sensitiveData": "Tin nhắn chỉ được gộp lại trên máy; không ghi log nội dung.",
+    "secretsLogging": "Không đọc .env hay khóa; không thêm log nội dung người dùng.",
+    "externalInput": "Không thêm đầu vào ngoài mới.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không SQL, không deploy, không phát hành trong phiên này khi chưa có duyệt riêng.",
+    "stopCondition": "Dừng nếu cần SQL, đổi cài đặt, đọc bí mật hoặc đổi hợp đồng dữ liệu máy chủ.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Bắt đầu từ nhánh sạch sau khi gộp origin/main (đã có PR #261, #262); mã do ba agent sửa theo phạm vi tệp riêng, điều phối ghép và một agent khác duyệt.",
+    "paths": [
+      "PLAN.md",
+      "apps/mobile/App.tsx",
+      "apps/mobile/android/app/src/main/java/app/nilaza/mobile/MainActivity.kt",
+      "apps/mobile/src/__tests__/accountQueries.test.ts",
+      "apps/mobile/src/__tests__/personaChatStream.test.ts",
+      "apps/mobile/src/a2ui/chat.tsx",
+      "apps/mobile/src/auth/EmailConfirmationBoundary.tsx",
+      "apps/mobile/src/auth/PasswordRecoveryBoundary.tsx",
+      "apps/mobile/src/auth/__tests__/EmailConfirmationBoundary.test.tsx",
+      "apps/mobile/src/auth/__tests__/PasswordRecoveryBoundary.test.tsx",
+      "apps/mobile/src/auth/personalData.ts",
+      "apps/mobile/src/backendClient.ts",
+      "apps/mobile/src/features/astrology/AstrologyAiGuidePanel.tsx",
+      "apps/mobile/src/features/astrology/AstrologyChartStory.tsx",
+      "apps/mobile/src/features/astrology/AstrologyExperience.tsx",
+      "apps/mobile/src/features/astrology/MythologyWorld.tsx",
+      "apps/mobile/src/features/astrology/__tests__/AstrologyAiGuidePanel.test.tsx",
+      "apps/mobile/src/features/astrology/__tests__/AstrologyChartStory.test.tsx",
+      "apps/mobile/src/features/astrology/__tests__/AstrologyExperience.test.tsx",
+      "apps/mobile/src/features/astrology/interpretation.ts",
+      "apps/mobile/src/features/chat/chatV5Copy.ts",
+      "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+      "apps/mobile/src/features/explore/ExploreHome.tsx",
+      "apps/mobile/src/features/explore/__tests__/ExploreLibrary.test.tsx",
+      "apps/mobile/src/features/journal/JournalHome.tsx",
+      "apps/mobile/src/features/journal/__tests__/JournalHome.test.tsx",
+      "apps/mobile/src/features/numerology/NumerologyCompat.tsx",
+      "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+      "apps/mobile/src/features/numerology/__tests__/NumerologyReport.test.tsx",
+      "apps/mobile/src/features/numerology/__tests__/NumerologyScreen.test.tsx",
+      "apps/mobile/src/features/numerology/__tests__/content.test.ts",
+      "apps/mobile/src/features/onboarding/GoalsScreen.tsx",
+      "apps/mobile/src/features/onboarding/__tests__/GoalsScreen.test.tsx",
+      "apps/mobile/src/features/oracle/OracleRoom.tsx",
+      "apps/mobile/src/features/persona/PersonaChatRoom.tsx",
+      "apps/mobile/src/features/profile/DeleteAccountPanel.tsx",
+      "apps/mobile/src/features/tarot/TarotAskStep.tsx",
+      "apps/mobile/src/features/tarot/TarotFreeNote.tsx",
+      "apps/mobile/src/features/tarot/TarotResultView.tsx",
+      "apps/mobile/src/features/tarot/__tests__/TarotFreeNote.test.tsx",
+      "apps/mobile/src/features/tarot/__tests__/TarotNudge.test.tsx",
+      "apps/mobile/src/features/tarot/__tests__/TarotResultView.test.tsx",
+      "apps/mobile/src/features/tarot/learning.ts",
+      "docs/design/ux-analysis/ux-review-2026-12-23.vi.md",
+      "packages/content/data/numerology-blocks.json",
+      "packages/content/data/numerology-report.json",
+      "supabase/functions/ai-persona-chat/index.ts",
+      "apps/mobile/src/a2ui/__tests__/keyboard.test.tsx",
+      "apps/mobile/src/a2ui/keyboard.tsx",
+      "apps/mobile/src/auth/__tests__/birthSync.test.ts",
+      "apps/mobile/src/auth/__tests__/personaMessageMerge.test.ts",
+      "apps/mobile/src/auth/birthSync.ts",
+      "apps/mobile/src/navigation/__tests__/backTargets.test.ts",
+      "apps/mobile/src/navigation/__tests__/tarotHandoff.test.ts",
+      "apps/mobile/src/navigation/backTargets.ts",
+      "apps/mobile/src/navigation/tarotHandoff.ts",
+      "supabase/functions/ai-persona-chat/turn-release.ts",
+      "supabase/functions/ai-persona-chat/turn-release_test.ts"
+    ]
+  },
+  "validationCommands": [
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Trên bản thử mới: Back ở từng tab và trang con của Tôi sau khi đã thoát rồi mở lại; Oracle sang Tarot giữ câu hỏi; mở lại app không thấy tin trùng.",
+  "residualRisk": "Back, TalkBack, bàn phím và chữ lớn chỉ kiểm được trên điện thoại thật sau khi có bản dựng mới.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}

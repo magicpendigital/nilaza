@@ -174,7 +174,7 @@ type MessageState =
   | { kind: "message"; message: string } | { kind: "soon" } | { kind: "premium" } | { kind: "limit" } | { kind: "blocked" } | { kind: "unavailable" };
 
 /**
- * "Lời nhắn riêng". Without onRequestMessage (a guest, or no backend) it is the "Sắp có" card and makes no request.
+ * "Lời nhắn riêng". Without onRequestMessage (a guest, or no backend) it cannot work, so nothing is drawn.
  * With it (a signed-in account), the button opens a consent box first; only after "Gửi" does the screen send the
  * computed numbers and block ids. While the server switch is off or the content is not approved the answer is "soon"
  * and the card goes back to "Sắp có". The message is shown once and kept nowhere.
@@ -203,6 +203,7 @@ export function PrivateMessageSoon({ language, onRequestMessage }: { language: L
   };
 
   const note = state.kind === "premium" ? text.premiumNote : state.kind === "limit" ? text.dailyLimit : state.kind === "blocked" ? text.blocked : null;
+  if (!onRequestMessage) return null;
   return (
     <View testID="private-message-card" style={s.soonCard}>
       <View style={s.soonHead} accessible accessibilityLabel={live ? text.title : `${text.title}, ${text.soon}`}>

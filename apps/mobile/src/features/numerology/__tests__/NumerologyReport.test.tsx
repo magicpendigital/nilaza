@@ -35,10 +35,11 @@ const result = {
   createdAt: "2026-11-28T03:00:00.000Z"
 };
 
-test("without a request function: Sắp có, a table of seven parts, Part 1 from local content and Parts 2-7 dimmed", () => {
+test("without a request function: no Sắp có on the card that opens; inside, a table of seven parts, Part 1 from local content and Parts 2-7 dimmed", () => {
   const screen = render(<NumerologyReport map={map} language="vi" />);
-  expect(screen.getByTestId("numerology-report-soon").props.children).toBe("Sắp có");
+  expect(screen.queryByTestId("numerology-report-soon")).toBeNull();
   fireEvent.press(screen.getByTestId("numerology-report-open"));
+  expect(screen.getByTestId("numerology-report-soon").props.children).toBe("Sắp có");
   const toc = screen.getByTestId("numerology-report-toc");
   for (const part of ["Phần 1 · Con người bạn", "Phần 2 · Họ tên của bạn", "Phần 7 · Ba câu hỏi để viết"]) expect(within(toc).getByText(part)).toBeTruthy();
   expect(within(screen.getByTestId("numerology-report-part-you")).getByText(/không dùng AI/)).toBeTruthy();

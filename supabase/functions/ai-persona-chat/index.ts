@@ -18,6 +18,7 @@ import { configuredDailyLimit, readActiveFeatureConfig } from "../_shared/featur
 import { readPersonaTierConfig, resolvePersonaTier, tierDeadlineMs, tierMetadata, tierRoute } from "../_shared/persona-model-tiers.ts";
 import { observePersonaRouter, readRouterObserveConfig } from "../_shared/persona-router-observe.ts";
 import { createSseStream, singleEventResponse, sseResponse, wantsEventStream } from "./stream.ts";
+import { claimWithReturnedTurns, hasNoAiAnswer, returnedTurnsToday, returnTurn } from "./turn-release.ts";
 import { guideFitOptions, type GuideFitResult } from "../_shared/guide-fit.ts";
 import { guideFitForReply, runGuideFit, runHandoffSummary } from "./guide-fit-run.ts";
 
@@ -199,10 +200,14 @@ serve(async (req) => {
     // AI-02: Chat+Oracle 5 model attempts per local day (shared counter); safety replies above stay free.
     // Admin A4: the active ai_feature_configs row may set another limit and a total model deadline.
     const featureConfig = await readActiveFeatureConfig("persona_chat");
-    const attempt = await claimDailyAttempt(supabase as never, {
-      userId, eventName: "persona_message_attempted", feature: "persona_chat",
-      limit: configuredDailyLimit(featureConfig, accountTierPolicy.personaChat?.dailyLimit ?? 5)
-    });
+    const dailyLimit = configuredDailyLimit(featureConfig, accountTierPolicy.personaChat?.dailyLimit ?? 5);
+    // A turn that got no AI answer was given back (turn-release.ts): it raises today's limit, capped.
+    const attempt = await claimWithReturnedTurns(
+      (returned) => claimDailyAttempt(supabase as never, {
+        userId, eventName: "persona_message_attempted", feature: "persona_chat", limit: dailyLimit + returned
+      }),
+      () => returnedTurnsToday(serverEvents as never, userId)
+    );
     if (attempt === "limit_reached") return jsonResponse({ error: "daily_limit_reached" }, 429);
     if (attempt === "unavailable") return jsonResponse({ error: "usage_check_unavailable" }, 503);
 
@@ -363,14 +368,14 @@ serve(async (req) => {
           status: "open"
         });
       }
-      // Streaming: the model failed after part of the reply was shown. Nothing is saved to the chat history (the
-      // person saw a broken reply and may retry), but the call and its cost are still recorded once.
-      if (generation.streamInterrupted) {
+      // No AI answer (none at all, or a stream cut after part of it was shown). Nothing is saved to the chat history
+      // (canned text must never look like the guide's reply), but the call and its cost are still recorded once.
+      if (generation.streamInterrupted || hasNoAiAnswer(generation)) {
         await serverEvents?.from("usage_events").insert({
           user_id: userId,
           event_name: "persona_message_generated",
           feature: "persona_chat",
-          metadata: { ...usageMetadata, persistence: "stream_interrupted", sessionId: null, sessionReused: false }
+          metadata: { ...usageMetadata, persistence: generation.streamInterrupted ? "stream_interrupted" : "no_answer", sessionId: null, sessionReused: false }
         });
         return { persistenceStatus: "skipped" };
       }
@@ -504,9 +509,14 @@ serve(async (req) => {
       try { return await Promise.race([guideFitTask, late]); } finally { clearTimeout(timer); }
     };
 
+    const giveTurnBack = () => returnTurn(serverEvents as never, userId, input.clientRequestId ?? null);
+
     if (!stream) {
       const generation = await generate();
       const persisted = await persistTurn(generation);
+      if (hasNoAiAnswer(generation)) {
+        return jsonResponse({ error: "ai_unavailable", turnReturned: await giveTurnBack(), persistenceStatus: persisted.persistenceStatus }, 503);
+      }
       return jsonResponse(replyBody(generation, persisted, await settleFit()));
     }
 
@@ -522,8 +532,9 @@ serve(async (req) => {
       try {
         const generation = await generate((delta) => writer.send("delta", { text: delta }));
         const persisted = await persistTurn(generation);
-        if (generation.streamInterrupted) {
-          writer.send("error", { code: "stream_interrupted", retryable: true, persistenceStatus: persisted.persistenceStatus });
+        if (generation.streamInterrupted || hasNoAiAnswer(generation)) {
+          const code = generation.streamInterrupted ? "stream_interrupted" : "ai_unavailable";
+          writer.send("error", { code, retryable: true, turnReturned: await giveTurnBack(), persistenceStatus: persisted.persistenceStatus });
         } else {
           writer.send("done", replyBody(generation, persisted, await settleFit()));
         }

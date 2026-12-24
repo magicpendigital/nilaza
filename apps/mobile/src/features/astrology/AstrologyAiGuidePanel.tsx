@@ -91,8 +91,8 @@ const defaultEvidence: Record<"vi" | "en", AstrologyAiGuideEvidence[]> = {
 
 const defaultPrompts: Record<"vi" | "en", string[]> = {
   vi: [
-    "Vì sao tôi thường tự gây áp lực?",
-    "Điều gì đang mâu thuẫn trong tôi?",
+    "Vì sao mình thường tự gây áp lực?",
+    "Điều gì đang mâu thuẫn trong mình?",
   ],
   en: [
     "Why do I put so much pressure on myself?",

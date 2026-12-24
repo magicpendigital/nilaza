@@ -26,8 +26,8 @@ export function DeleteAccountPanel({ language, onDelete, notice }: {
       <Text style={s.title} accessibilityRole="header">{vi ? "Xóa tài khoản" : "Delete account"}</Text>
       <Text style={s.body}>
         {vi
-          ? "Tài khoản và dữ liệu đã đồng bộ (hồ sơ, Nhật ký, trò chuyện, lá số đã lưu) sẽ bị xóa vĩnh viễn và không khôi phục được. Dữ liệu trên thiết bị này cũng được dọn sạch."
-          : "Your account and synced data (profile, Journal, chats, saved charts) will be permanently deleted and cannot be restored. Data on this device is cleared too."}
+          ? "Tài khoản và dữ liệu đã đồng bộ (hồ sơ, Nhật ký, trò chuyện, bài đọc AI đã lưu) sẽ bị xóa vĩnh viễn và không khôi phục được. Dữ liệu trên thiết bị này cũng được dọn sạch."
+          : "Your account and synced data (profile, Journal, chats, saved AI readings) will be permanently deleted and cannot be restored. Data on this device is cleared too."}
       </Text>
       {notice}
       <Text style={s.label}>{vi ? `Gõ ${phrase} để xác nhận` : `Type ${phrase} to confirm`}</Text>

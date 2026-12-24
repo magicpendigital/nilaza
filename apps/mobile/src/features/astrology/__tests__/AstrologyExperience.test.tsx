@@ -100,7 +100,7 @@ async function fillForm(
   fireEvent.press(screen.getByRole("radio", { name: hour >= 12 ? "Chiều" : "Sáng" }));
   fireEvent.changeText(screen.getByLabelText("Nơi sinh"), city);
   fireEvent.press(screen.getAllByText(new RegExp("^" + city + " ·"))[0]);
-  fireEvent.press(screen.getByText("Đây đúng là nơi sinh của tôi"));
+  fireEvent.press(screen.getByText("Đây đúng là nơi sinh của mình"));
   fireEvent.press(screen.getByText("Xem bầu trời của mình"));
 }
 test("Vietnam birth completes calculation, failed disk write is visible, retry saves and reload opens the same chart", async () => {
@@ -188,7 +188,7 @@ test("without a birth time the hub hides Rising and today's Moon and invites the
   fireEvent.press(screen.getByText("Không rõ"));
   fireEvent.changeText(screen.getByLabelText("Nơi sinh"), "Hanoi");
   fireEvent.press(screen.getAllByText(/^Hanoi ·/)[0]);
-  fireEvent.press(screen.getByText("Đây đúng là nơi sinh của tôi"));
+  fireEvent.press(screen.getByText("Đây đúng là nơi sinh của mình"));
   fireEvent.press(screen.getByText("Xem bầu trời của mình"));
   fireEvent.press(screen.getByText("Tạo bản đồ"));
   await waitFor(() => expect(screen.getByRole("tab", { name: "Công việc" })).toBeTruthy());
@@ -234,7 +234,7 @@ test("So với một người saves another person only after consent, compares 
     fireEvent.press(screen.getByText("Không rõ"));
     fireEvent.changeText(screen.getByLabelText("Nơi sinh"), "Hanoi");
     fireEvent.press(screen.getAllByText(/^Hanoi ·/)[0]);
-    fireEvent.press(screen.getByText("Đây đúng là nơi sinh của tôi"));
+    fireEvent.press(screen.getByText("Đây đúng là nơi sinh của mình"));
     fireEvent.press(screen.getByText("Tiếp tục"));
     fireEvent.press(screen.getByText("Tạo bản đồ"));
   };
@@ -444,7 +444,7 @@ test("Nil P1-B: a locked birth profile refuses a different own chart on save and
   fireEvent.press(again.getByRole("radio", { name: "Chiều" }));
   fireEvent.changeText(again.getByLabelText("Nơi sinh"), "Hanoi");
   fireEvent.press(again.getAllByText(/^Hanoi ·/)[0]);
-  fireEvent.press(again.getByText("Đây đúng là nơi sinh của tôi"));
+  fireEvent.press(again.getByText("Đây đúng là nơi sinh của mình"));
   fireEvent.press(again.getByText("Xem bầu trời của mình"));
   await waitFor(() => expect(again.getByText("Tạo bản đồ")).toBeTruthy());
   fireEvent.press(again.getByText("Tạo bản đồ"));

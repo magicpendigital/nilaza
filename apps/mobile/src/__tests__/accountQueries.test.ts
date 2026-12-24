@@ -2,7 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import {
   getJournalEntries, getChatSessions, getChatMessages, getAllPersonaChatMessages,
   getAllOracleTurns, getTarotReadings, getAstrologyReports, getUsageEvents, getSafetyEvents,
-  getDailyInsight, getProfileSnapshot, getAdminRole, generatePersonaReply, type BackendOptions, type PersonaReplyInput
+  deleteBirthProfile, getDailyInsight, getProfileSnapshot, getAdminRole, generatePersonaReply, type BackendOptions, type PersonaReplyInput
 } from "../backendClient";
 import { AccountScope } from "../auth/accountScope";
 import { createEmailAuthState } from "../auth/localAuth";
@@ -18,6 +18,7 @@ jest.mock("@supabase/supabase-js", () => ({
       const builder: any = {
         select: (...args: unknown[]) => { entry.selections.push(args); return builder; }, order: () => builder, limit: () => builder, maybeSingle: () => builder,
         abortSignal: () => builder,
+        delete: () => { entry.selections.push(["delete"]); return builder; },
         then: (resolve: (result: unknown) => void, reject: (error: unknown) => void) =>
           Promise.resolve(mockResults.shift() ?? { data: [], error: null }).then(resolve, reject)
       };
@@ -129,4 +130,14 @@ it("late delayed generation and signed-out/local preview never send to the backe
   await generatePersonaReply({} as PersonaReplyInput, fallback, { ...options(), session: scope });
   await generatePersonaReply({} as PersonaReplyInput, fallback, { ...options(), session: new AccountScope(createEmailAuthState("A", "a@example.test")) });
   expect(global.fetch).not.toHaveBeenCalled();
+});
+
+it("clearing the birth profile deletes only the signed-in account's server row, and reports a failure", async () => {
+  await deleteBirthProfile(options());
+  expect(mockQueries).toHaveLength(1);
+  expect(mockQueries[0].table).toBe("birth_profiles");
+  expect(mockQueries[0].selections).toEqual([["delete"]]);
+  expect(mockQueries[0].filters).toEqual([["eq", "user_id", "A"]]);
+  mockResults.push({ data: null, error: { message: "denied" } });
+  await expect(deleteBirthProfile(options())).rejects.toThrow("Personal data unavailable");
 });

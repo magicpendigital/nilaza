@@ -28,6 +28,8 @@ export type TarotAskStepProps = {
   onOpenRhythm?: () => void;
   /** Local usage events only: the choice id, never the question text. */
   onNudgeEvent?: (name: "time_span_nudge_shown" | "time_span_nudge_choice", metadata: Record<string, string>) => void;
+  /** Premium account (Owner 10/12): the «Miễn phí» label and hint are not shown. */
+  hideFreeLabels?: boolean;
 };
 
 export type NudgeChoice = "open_rhythm" | "ask_nearer" | "keep" | "undo";
@@ -38,7 +40,7 @@ export const UNDO_VISIBLE_MS = 5000;
 
 const askTopics: AskTopic[] = ["love", "career", "self", "decision"];
 
-export function TarotAskStep({ language, question, onQuestionChange, topic, topics, onTopicChange, examples, spreads, spreadId, onSpreadChange, deck, onChangeDeck, onOpenRhythm, onNudgeEvent }: TarotAskStepProps) {
+export function TarotAskStep({ language, question, onQuestionChange, topic, topics, onTopicChange, examples, spreads, spreadId, onSpreadChange, deck, onChangeDeck, onOpenRhythm, onNudgeEvent, hideFreeLabels = false }: TarotAskStepProps) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
@@ -165,11 +167,11 @@ export function TarotAskStep({ language, question, onQuestionChange, topic, topi
             : "A question about many years often holds a lot worth thinking about. Tarot works best for a situation close at hand, over a few days to a few weeks. Time rhythms in the Number map give you a longer frame to reflect on. No tool here can tell the future."}</Text>
           {onOpenRhythm ? (
             <View style={s.nudgeOption}>
-              <Pressable testID="tarot-nudge-rhythm" accessibilityRole="button" accessibilityHint={vi ? "Miễn phí" : "Free"} onPress={openRhythm} style={s.nudgeButton}>
+              <Pressable testID="tarot-nudge-rhythm" accessibilityRole="button" accessibilityHint={hideFreeLabels ? undefined : vi ? "Miễn phí" : "Free"} onPress={openRhythm} style={s.nudgeButton}>
                 <Text style={s.nudgeButtonText}>{vi ? "Xem Nhịp thời gian" : "See time rhythms"}</Text>
                 <Ionicons name="arrow-forward" size={18} color={colors.ivory} />
               </Pressable>
-              <Text style={s.nudgeFree} importantForAccessibility="no" accessibilityElementsHidden>{vi ? "Miễn phí" : "Free"}</Text>
+              {hideFreeLabels ? null : <Text style={s.nudgeFree} importantForAccessibility="no" accessibilityElementsHidden>{vi ? "Miễn phí" : "Free"}</Text>}
             </View>
           ) : null}
           <Pressable testID="tarot-nudge-keep" accessibilityRole="button" onPress={keepFar} style={s.nudgeButton}>

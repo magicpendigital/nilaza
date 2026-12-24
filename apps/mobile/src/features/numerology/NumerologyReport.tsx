@@ -6,7 +6,8 @@
 // - "Tạo báo cáo" → consent box → ai-numerology-report → the answer is saved on this device (reportStore.ts) and reused
 //   while the number set is unchanged. "Tạo lại" appears only when the personal year, birth date or name numbers changed.
 // - Without a request function (a guest, no backend) or while the server says feature_paused/content_not_approved, the
-//   card shows "Sắp có" and makes no request.
+//   opened report says "Sắp có" for Parts 2-7 and makes no request. The closed card carries no "Sắp có" tag because
+//   "Mở báo cáo" always works (Part 1).
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -27,7 +28,7 @@ type RequestState =
 type Props = {
   map: NumerologyMap;
   language: Language;
-  /** Account storage. Without it (a guest) nothing can be saved, so the card stays "Sắp có". */
+  /** Account storage. Without it (a guest) nothing can be saved, so only Part 1 is available. */
   storage?: ReportStorage;
   onRequestReport?: (payload: ReportPayload) => Promise<NumerologyReportOutcome>;
 };
@@ -101,7 +102,6 @@ export function NumerologyReport({ map, language, storage, onRequestReport }: Pr
       <View testID="numerology-report-card" style={s.card}>
         <View style={s.head}>
           <Text style={s.title}>{text.title}</Text>
-          {live ? null : <Text testID="numerology-report-soon" style={s.badge}>{text.soon}</Text>}
         </View>
         <Text style={s.body}>{text.teaser}</Text>
         {saved ? <Text style={s.hint}>{fill(text.savedAt, { date: formatReportDate(saved.createdAt, language) })}</Text> : null}

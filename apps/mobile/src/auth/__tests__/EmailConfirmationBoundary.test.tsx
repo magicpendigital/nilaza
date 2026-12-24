@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, Linking } from "react-native";
+import { BackHandler, Platform, Text, Linking } from "react-native";
 import { act, render, screen, waitFor, fireEvent } from "@testing-library/react-native";
 import { EmailConfirmationBoundary } from "../EmailConfirmationBoundary";
 const mockVerify = jest.fn(async (_url: string) => undefined);
@@ -53,4 +53,17 @@ it("a new callback supersedes an old in-flight result", async () => {
   await screen.findByText(/Liên kết không hợp lệ/);
   await act(async () => release());
   expect(screen.queryByText(/Email đã được xác nhận/)).toBeNull();
+});
+it("Android Back returns to the app instead of leaving it", async () => {
+  jest.replaceProperty(Platform, "OS", "android");
+  let onBack!: () => boolean;
+  jest.spyOn(BackHandler, "addEventListener").mockImplementation((_type, handler) => { onBack = handler as () => boolean; return { remove: jest.fn() }; });
+  jest.spyOn(Linking, "getInitialURL").mockResolvedValue("nilaza://auth/confirm#synthetic");
+  render(<EmailConfirmationBoundary><Text>Account data</Text></EmailConfirmationBoundary>);
+  await screen.findByText("Xác nhận email");
+  await screen.findByText("Quay lại ứng dụng");
+  let handled = false;
+  act(() => { handled = onBack(); });
+  expect(handled).toBe(true);
+  expect(screen.getByText("Account data")).toBeTruthy();
 });

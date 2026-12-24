@@ -183,7 +183,7 @@ const vi: ChatV5Copy = {
       astrology: (hasBirthDate) => ({
         title: "Mở Chiêm tinh",
         text: hasBirthDate
-          ? "Mở Chiêm tinh với chủ đề này. Ngày sinh chỉ dùng trong màn Chiêm tinh, không gửi cho Oracle."
+          ? "Mở Chiêm tinh với chủ đề này. Ngày sinh không gửi cho Oracle."
           : "Cần ngày sinh của bạn. Bạn nhập ở màn Chiêm tinh; ngày sinh không được gửi vào cuộc trò chuyện với Oracle.",
         price: "Xem lá số không tốn lượt · giải thích AI có lượt riêng mỗi ngày"
       }),
@@ -282,7 +282,7 @@ const en: ChatV5Copy = {
       astrology: (hasBirthDate) => ({
         title: "Open Astrology",
         text: hasBirthDate
-          ? "Opens Astrology with this topic. Your birth date is only used on the Astrology screen, not sent to Oracle."
+          ? "Opens Astrology with this topic. Your birth date is not sent to Oracle."
           : "Needs your birth date. You enter it on the Astrology screen; it is not sent into your chat with Oracle.",
         price: "Viewing your chart uses no turns · the AI explanation has its own daily turn"
       }),
