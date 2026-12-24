@@ -35,7 +35,7 @@ export function GuideFitChip({ language, variant, topicLabel, guideName, guideLi
     <View style={s.chip} testID="guide-fit-chip" accessibilityLabel={copy("GF-01")}>
       <View style={s.head}>
         <Text style={s.label} accessibilityRole="header">{copy("GF-01")}</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel={copy("GF-27")} onPress={onWhy} style={s.why} testID="guide-fit-why">
+        <Pressable hitSlop={2} accessibilityRole="button" accessibilityLabel={copy("GF-27")} onPress={onWhy} style={s.why} testID="guide-fit-why">
           <Text style={s.whyText}>{copy("GF-27")}</Text>
         </Pressable>
       </View>

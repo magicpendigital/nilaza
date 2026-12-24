@@ -615,6 +615,7 @@ export function ZodiacWheel({
       {mode === "immersive" ? (
         <View pointerEvents="box-none" style={s.immersiveControls}>
           <Pressable
+            hitSlop={2}
             accessibilityLabel={vi ? "Thu nhỏ bản đồ" : "Zoom out chart"}
             accessibilityRole="button"
             onPress={() => changeZoom(zoom - 0.25)}
@@ -623,6 +624,7 @@ export function ZodiacWheel({
             <Text style={s.immersiveControlText}>−</Text>
           </Pressable>
           <Pressable
+            hitSlop={2}
             accessibilityLabel={vi ? "Đặt lại bản đồ" : "Reset chart view"}
             accessibilityRole="button"
             onPress={() => changeZoom(1)}
@@ -633,6 +635,7 @@ export function ZodiacWheel({
             </Text>
           </Pressable>
           <Pressable
+            hitSlop={2}
             accessibilityLabel={vi ? "Phóng to bản đồ" : "Zoom in chart"}
             accessibilityRole="button"
             onPress={() => changeZoom(zoom + 0.25)}

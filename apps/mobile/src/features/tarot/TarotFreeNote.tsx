@@ -139,7 +139,7 @@ export function TarotFreeNote({ language, state, reduceMotion = false, onRetry, 
               <Text style={s.feedbackQuestion}>{vi ? "Có nói đúng điều bạn đang nghĩ?" : "Did it say what you were thinking?"}</Text>
               <View style={s.feedbackButtons}>
                 {(["yes", "no"] as const).map((value) => (
-                  <Pressable key={value} accessibilityRole="button" onPress={() => { setFeedback(value); onFeedback?.(value); }} style={s.feedbackButton}>
+                  <Pressable hitSlop={{ bottom: 2, top: 2 }} key={value} accessibilityRole="button" onPress={() => { setFeedback(value); onFeedback?.(value); }} style={s.feedbackButton}>
                     <Text style={s.feedbackText}>{value === "yes" ? (vi ? "Đúng" : "Yes") : (vi ? "Chưa" : "Not quite")}</Text>
                   </Pressable>
                 ))}
@@ -180,7 +180,7 @@ export function TarotFreeNote({ language, state, reduceMotion = false, onRetry, 
       ) : null}
 
       {state.kind === "saved" ? (
-        <Pressable accessibilityRole="button" onPress={onReveal} style={s.secondary}>
+        <Pressable hitSlop={{ bottom: 2, top: 2 }} accessibilityRole="button" onPress={onReveal} style={s.secondary}>
           <Text style={s.secondaryText}>{vi ? "Xem lời nhắn" : "Show note"}</Text>
         </Pressable>
       ) : null}
@@ -190,7 +190,7 @@ export function TarotFreeNote({ language, state, reduceMotion = false, onRetry, 
           <Text accessibilityLiveRegion="polite" style={s.paragraph}>{state.reason === "offline"
             ? (vi ? "Bạn đang ngoại tuyến nên chưa viết được lời nhắn. Lượt hôm nay vẫn còn nguyên." : "You are offline, so the note could not be written. Today's note is still yours.")
             : (vi ? "Chưa viết được lời nhắn lúc này. Lượt hôm nay vẫn còn nguyên." : "The note could not be written right now. Today's note is still yours.")}</Text>
-          <Pressable accessibilityRole="button" onPress={onRetry} style={s.secondary}>
+          <Pressable hitSlop={{ bottom: 2, top: 2 }} accessibilityRole="button" onPress={onRetry} style={s.secondary}>
             <Text style={s.secondaryText}>{vi ? "Thử lại" : "Try again"}</Text>
           </Pressable>
         </>
@@ -225,7 +225,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   box: { marginTop: 16, padding: 16, gap: 10, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: alpha(colors.gold, 0.35) },
   head: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 },
   label: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.2 },
-  badge: { color: colors.ink, backgroundColor: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 0.8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
+  badge: { color: colors.ink, backgroundColor: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 0.8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
   need: { color: colors.ivory, fontFamily: typography.headlineFontFamily, fontSize: 21, lineHeight: 28 },
   paragraph: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 23 },
   askThem: { color: colors.ivory, fontFamily: typography.bodyItalicFontFamily, fontSize: 15, lineHeight: 23 },

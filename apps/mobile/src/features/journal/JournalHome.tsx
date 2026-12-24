@@ -165,7 +165,7 @@ export function JournalHome({ language, now, entries, moodLabel, sourceLabel, bo
         {filters.map((item) => {
           const active = item.id === filter;
           return (
-            <Pressable key={item.id} accessibilityRole="button" accessibilityState={{ selected: active }} onPress={() => setFilter(item.id)} style={[s.chip, active && s.chipActive]}>
+            <Pressable hitSlop={{ bottom: 4, top: 4 }} key={item.id} accessibilityRole="button" accessibilityState={{ selected: active }} onPress={() => setFilter(item.id)} style={[s.chip, active && s.chipActive]}>
               {active ? <Ionicons name="checkmark" size={14} color={colors.charcoal} /> : null}
               <Text style={[s.chipText, active && s.chipTextActive]}>{item.label}</Text>
             </Pressable>
@@ -230,8 +230,9 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   primaryText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },
   secondary: { minHeight: 48, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   secondaryText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 14 },
-  chipScroll: { flexGrow: 0 },
-  chips: { gap: 8 },
+  // The row clips presses at its edge: this room, taken back by the margin, lets a chip be pressed 48 high without moving anything.
+  chipScroll: { flexGrow: 0, marginVertical: -4 },
+  chips: { gap: 8, paddingVertical: 4 },
   chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, flexDirection: "row", gap: 6, alignItems: "center", justifyContent: "center" },
   chipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },
