@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "taskId": "council-quota-deploy-record-2026-12-24",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Ghi nhận deploy ai-council; chỉ tài liệu.",
+  "goal": "Ghi kết quả Owner duyệt deploy ai-council từ main ngày 24/12/2026 (phiên bản 20) vào gói deploy, PLAN và hàng chờ Owner. Không sửa mã, SQL, bí mật hay cài đặt.",
+  "successCriteria": [
+    "Gói deploy ghi đúng phiên bản, commit, kết quả đối chiếu và phần chưa kiểm chứng.",
+    "PLAN và hàng chờ không còn nói ai-council chưa deploy.",
+    "PLAN còn trong giới hạn; feature:preflight --ci xanh."
+  ],
+  "writeScope": [
+    "docs/release/council-remaining-turns-2026-12-22/OWNER_DEPLOY_PACKAGE.vi.md",
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/, supabase/, packages/ (không sửa mã)",
+    "Cơ sở dữ liệu và cấu hình model đã phát hành",
+    "Bí mật và cài đặt Supabase/Vercel/GitHub/EAS/Play"
+  ],
+  "impact": {
+    "entryPoint": "Không đổi màn hình nào; chỉ tài liệu.",
+    "dataWrite": "Không ghi dữ liệu; chỉ ba tệp markdown.",
+    "backendContract": "Deploy đã làm trước hồ sơ này theo duyệt của Owner; lô này không đổi hợp đồng.",
+    "adminVisibility": "Không đổi Admin; merge vào main vẫn làm trang quản trị staging tự deploy lại.",
+    "privacySafety": "Không có dữ liệu người dùng; DB chỉ đọc một hàng cấu hình model.",
+    "observability": "Không đổi sự kiện hay nhật ký.",
+    "rollback": "Revert commit của PR này; hoàn tác hàm theo mục 5 của gói."
+  },
+  "canonicalContracts": [
+    "docs/release/council-remaining-turns-2026-12-22/OWNER_DEPLOY_PACKAGE.vi.md"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/release/council-remaining-turns-2026-12-22/OWNER_DEPLOY_PACKAGE.vi.md",
+      "sha256": "801595ad4787b7073a2e3536d0e3f1127358a8d085b52dd69b2d8f39039be0b3",
+      "reason": "Nguồn đọc trước khi ghi nhận."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Nguồn đọc trước khi ghi nhận."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Nguồn đọc trước khi ghi nhận."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Nguồn đọc trước khi ghi nhận."
+    },
+    {
+      "path": "supabase/functions/ai-council/index.ts",
+      "sha256": "8f3e43de445135a931ec4c35e431c8d9a225ae9b728d7aa8621cedb24c9de205",
+      "reason": "Nguồn đọc trước khi ghi nhận."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ lập trước khi sửa tài liệu; merge chỉ sau khi Owner duyệt và CI xanh."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Trước deploy đã đối chiếu tệp đang chạy với main và đọc route ai_council đang phát hành."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không tra gói, API hay giá trong lô này."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "One read-only query on model_route_versions, approved by the Owner.",
+    "sensitiveData": "No user data read or written.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Server output treated as data.",
+    "dependencies": "No package change.",
+    "migrationRelease": "ai-council deployed with Owner approval; no migration; push to main redeploys Admin staging.",
+    "stopCondition": "Stop if a step needs a secret, a write or a further deploy the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/release/council-remaining-turns-2026-12-22/OWNER_DEPLOY_PACKAGE.vi.md",
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md"
+    ],
+    "note": "Nhánh cắt từ origin/main 4ab1aeba, cây sạch khi lập hồ sơ."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "node scripts/check-plan-size.mjs",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Trên điện thoại (bản app có dòng phụ mới): mở Hội đồng, hỏi một lượt, xem «còn N lượt hỏi tiếp hôm nay».",
+  "residualRisk": "Chưa có lượt hỏi thật nào qua bản 20; chưa thử trên điện thoại.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "Một truy vấn chỉ đọc cấu hình route ai_council."
+  },
+  "note": "Owner chọn «Deploy từ main» ngày 24/12/2026.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ ghi tài liệu."
+  }
+}
