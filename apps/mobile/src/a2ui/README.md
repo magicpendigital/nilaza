@@ -47,11 +47,11 @@ Approved board `dot1-Components` (Owner 24/12/2026). New and migrated screens us
 - `ScreenHeader`: `kind` root (bottom-bar screen, title 32), stack (opened screen, back button, title 20) or sheet (close button). Icon buttons need a spoken label.
 - `Button`: `kind` primary (one per screen), secondary, quiet or danger; `busy` with `busyLabel` keeps the width and blocks a second press.
 - `Chip`: with `active` a choice (tick and ground), without it a suggestion. `StatusChip` is the label that cannot be pressed; tone `accent` is the «AI» label.
-- `Sheet` and `SheetText`: bottom sheet; Android Back, the area above and a named button close it. Title, content and buttons scroll together.
+- `Sheet` and `SheetText`: bottom sheet; only the first action is primary by default, the others are quiet; Android Back, the area above and a named button close it. Title, content and buttons scroll together.
 - `StateFrame`: loading, empty, error, offline, limit, safety. The screen passes the words; `boardStateCopyVi` holds the approved Vietnamese ones. The words for `safety` stay in `features/safety`.
 - `textStyles` in `theme.ts`: the eight text styles, nothing under 12.
 
-No fixed height on anything that holds text, no `numberOfLines` and no font-scale cap in this set. `testSupport.tsx` has the check (`textLimits`).
+No fixed height on anything that holds text, no `numberOfLines`, no font-scale cap and no corner radius that reaches wrapped words in this set. `testSupport.tsx` has the check (`textLimits`).
 
 ### Shell And Navigation
 

@@ -9,6 +9,9 @@ import { Button, type ButtonProps } from "./Button";
 
 type StateAction = Omit<ButtonProps, "kind" | "full" | "style">;
 
+/** The call for help can never be switched off, so it has no "disabled" and no "busy". */
+type SafetyAction = Omit<StateAction, "disabled" | "busy" | "busyLabel">;
+
 export type StateFrameProps = { testID?: string } & (
   | { kind: "loading"; label: string }
   | { kind: "empty"; title: string; body: string; icon?: ComponentProps<typeof Ionicons>["name"]; action?: StateAction }
@@ -19,7 +22,7 @@ export type StateFrameProps = { testID?: string } & (
   /** Out of turns for today. The 115 line is required: someone in danger may be stopped by the limit. */
   | { kind: "limit"; title: string; body: string; safetyLine: string; action?: StateAction }
   /** Crisis support. No lock, no offer, no countdown: there is no slot for them. Words come from features/safety. */
-  | { kind: "safety"; title: string; body: string; action: StateAction; note?: string }
+  | { kind: "safety"; title: string; body: string; action: SafetyAction; note?: string }
 );
 
 /** One look for the moments without normal content (board dot1-Components). The words always come from the screen. */
@@ -64,7 +67,7 @@ export function StateFrame(props: StateFrameProps) {
       <View accessibilityRole="summary" style={[styles.card, styles.safety]} testID={props.testID}>
         <Text accessibilityRole="header" style={styles.title}>{props.title}</Text>
         <Text style={styles.body}>{props.body}</Text>
-        <Button {...props.action} full kind="primary" />
+        <Button {...props.action} busy={false} disabled={false} full kind="primary" />
         {props.note ? <Text style={styles.caption}>{props.note}</Text> : null}
       </View>
     );

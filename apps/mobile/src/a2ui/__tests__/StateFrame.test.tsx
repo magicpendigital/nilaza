@@ -54,3 +54,12 @@ it("puts the call first on the safety frame, as its only and main button", () =>
   fireEvent.press(screen.getByRole("button"));
   expect(onPress).toHaveBeenCalledTimes(1);
 });
+
+it("never switches the call for help off, even if a caller passes the state of another button", () => {
+  const onPress = jest.fn();
+  const action = { label: "Gọi", onPress, disabled: true, busy: true, busyLabel: "Đang gọi…" };
+  inTheme("dark", <StateFrame kind="safety" title="Tiêu đề" body="Nội dung" action={action} />);
+  expect(screen.getByRole("button").props.accessibilityState.disabled).toBe(false);
+  fireEvent.press(screen.getByText("Gọi"));
+  expect(onPress).toHaveBeenCalledTimes(1);
+});

@@ -66,3 +66,14 @@ it.each([[true, "none"], [false, "fade"]] as const)("with reduced motion %s it o
   await settle();
   expect(screen.UNSAFE_getByType(Modal).props.animationType).toBe(animation);
 });
+
+it("makes only the first button the main one unless a kind is given", async () => {
+  const onPress = jest.fn();
+  inTheme("dark", <Sheet visible testID="sheet" title="Nhắc bạn" closeLabel="Đóng" onClose={jest.fn()} actions={[{ label: "A", onPress }, { label: "B", onPress }, { label: "C", kind: "danger", onPress }]} />);
+  await settle();
+  const [first, second, third] = within(screen.getByTestId("sheet")).getAllByRole("button").map(styleOf);
+  expect(first.backgroundColor).toBe(colors.ivory);
+  expect(second.backgroundColor).toBeUndefined();
+  expect(second.borderColor).toBe("transparent");
+  expect(third.borderColor).toBe(colors.errorText);
+});

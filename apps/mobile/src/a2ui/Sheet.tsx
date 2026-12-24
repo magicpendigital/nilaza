@@ -17,7 +17,7 @@ export type SheetProps = {
   /** Spoken name of the ways to close that have no words on screen («Đóng»). */
   closeLabel: string;
   children?: ReactNode;
-  /** Buttons under the content, the main one first. Without any, the sheet shows a close button beside the title. */
+  /** Buttons under the content, the main one first: it is primary and the others quiet unless "kind" says otherwise. Without any, the sheet shows a close button beside the title. */
   actions?: ButtonProps[];
   testID?: string;
 };
@@ -45,7 +45,7 @@ export function Sheet({ actions, children, closeLabel, onClose, testID, title, v
               ? <Text accessibilityRole="header" style={styles.title}>{title}</Text>
               : <ScreenHeader kind="sheet" title={title} closeLabel={closeLabel} onClose={onClose} style={styles.header} />}
             {children}
-            {actions?.map((action) => <Button key={action.label} full {...action} />)}
+            {actions?.map((action, index) => <Button key={action.label} full {...action} kind={action.kind ?? (index === 0 ? "primary" : "quiet")} />)}
           </ScrollView>
         </View>
       </View>
