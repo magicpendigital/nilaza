@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "taskId": "dot1-dead-code-2026-12-24",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane B mobile maintenance: phase 1 item 1.1 of UI/UX plan B (Owner said to start phase 1 on 24/12). Remove unused code from App.tsx and add a test that mounts App. No screen, copy or flow change.",
+  "goal": "Make App.tsx smaller and safer to change before the shared components and navigation work.",
+  "successCriteria": [
+    "A jest test mounts App and checks the main tabs and Android Back, and passes before and after the removal.",
+    "Only code with no reader is removed; typecheck and all mobile tests pass.",
+    "Android and web bundles build in CI."
+  ],
+  "writeScope": [
+    "apps/mobile/App.tsx",
+    "apps/mobile/src/navigation/backTargets.ts",
+    "apps/mobile/src/navigation/__tests__/backTargets.test.ts",
+    "apps/mobile/jest.config.js",
+    "apps/mobile/jest.app-transform.js",
+    "apps/mobile/src/__tests__/appShell.test.tsx",
+    "apps/admin/workflow-catalog.js",
+    "docs/design/ux-analysis/dot1-inventory-2026-12-24.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Edge Functions, SQL, Admin screens, web app, content data, a2ui components, feature folders other than the navigation rule."
+  ],
+  "impact": {
+    "entryPoint": "No entry point changes; removed code cannot be reached.",
+    "dataWrite": "No stored data or key changes.",
+    "backendContract": "No request or response changes.",
+    "adminVisibility": "Only the source digest in the workflow catalog is refreshed.",
+    "privacySafety": "No privacy or safety behaviour changes.",
+    "observability": "No event added or removed.",
+    "rollback": "Revert the commits; no data or server state is involved.",
+    "surfacesUntouched": "Tarot, Astrology, Journal, Council room, Oracle, Premium, billing and server."
+  },
+  "canonicalContracts": [
+    "apps/mobile/src/navigation/backTargets.ts"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "cdfd0dbd67babb0d6071a0afcb41f0a488ec0f21164370178ddfa86471c66492",
+      "reason": "Current state."
+    },
+    {
+      "path": "docs/design/ux-analysis/ux-review-2026-12-23.vi.md",
+      "sha256": "6bac83aee963523976b00e0f61c537eabdbdfa11b9db61d0f0ef673712acff04",
+      "reason": "Approved plan B, phase 1 item 1.1."
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "sha256": "e26fe8ba0a37518c00e70e308aacdf17bd8b26139fe4c9214f2d60877b669b91",
+      "reason": "File to clean."
+    },
+    {
+      "path": "apps/mobile/src/navigation/backTargets.ts",
+      "sha256": "8d1b95ca4724856c54472d51fd415eb07b732947a5877f91aa8ca7520417ec21",
+      "reason": "Back rules touched by the unreachable Council hub removal."
+    },
+    {
+      "path": "apps/mobile/jest.config.js",
+      "sha256": "d02ee98a1da8113a211271b24e2c1951ced1662d823e62a2479389b203811340",
+      "reason": "Jest setup the mount test extends."
+    },
+    {
+      "path": "apps/admin/workflow-catalog.js",
+      "sha256": "0a3cb5bee36a2ddd5d08a737bbd603d138ad6d3f608fbfd61a6d6ceb7f05b15b",
+      "reason": "Holds the App.tsx digest."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record before edits; one writer on App.tsx; independent review and checks before asking to merge."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Exempt: no layout or flow change."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package added or upgraded."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No access rule or policy changes.",
+    "sensitiveData": "No user data read or written; tests use invented values.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "No new external input is handled.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration or deploy. Merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop if a removal changes behaviour or needs a change outside the write scope.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Separate worktree, clean when this record was written.",
+    "paths": []
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Removes unreachable and unused code only; no screen renders differently and no flow changes."
+  },
+  "validationCommands": [
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent",
+    "npm run validate:data",
+    "npm run validate:backend",
+    "npm run admin:check",
+    "npm run admin:test",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Không có gì đổi trên màn hình. Sau bản build mới: mở 5 tab và bấm Back như thường lệ.",
+  "residualRisk": "Chưa thử trên điện thoại thật; test mount App mới chỉ đi qua các tab và vài đường Back.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
