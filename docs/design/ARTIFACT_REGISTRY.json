@@ -555,6 +555,25 @@
       "approvedOn": "2026-12-24",
       "approvalNote": "Owner 24/12/2026 trong chat: «Duyệt bản vẽ, hai văn bản ví dụ kết quả, màn premium cho gì và thẻ chia sẻ vẫn hoãn. Khi đủ 20 cuộc: Đưa các cuộc trò chuyện cũ nhất vào archived, sau đó các cuộc hội thoại trong archived sẽ lên lịch xóa theo quy tắc đã có.» Duyệt bản vẽ nháp 3 (version 1798048422-7e5c). Phần «Đã lưu trữ» vẽ thêm sau lời duyệt theo câu thứ hai; Owner xem và trả lời «Đồng ý» trong cùng ngày (version 1798079343-0f07), gồm: xóa sau 90 ngày kể từ tin cuối, luôn còn ít nhất 14 ngày sau khi vào lưu trữ, nút «Giữ 90 ngày từ hôm nay», thông báo sau khi xóa. Chỉ duyệt thiết kế và chữ, KHÔNG duyệt mã, merge, SQL hay deploy. Chưa thử trên máy thật; hội đồng khách hàng ảo không chạy lại trên nháp 3. Phân tích UX: docs/design/ux-analysis/chat-library-history-design-2026-12-22.md. Bảng khách hàng: docs/customer-reviews/chat-library-history-design-2026-12-22.md.",
       "featurePlans": ["docs/feature-plans/chat-library-history-design-2026-12-24.json"]
+    },
+    {
+      "id": "num-shortcut-2026-12-22",
+      "title": "Bản đồ số: lối tắt từ Hôm nay, báo cáo là nội dung chính của trang (không còn «Quay lại»), chia sẻ, ví dụ phần trả phí, xóa báo cáo",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-num-shortcut-2026-12-22",
+      "screens": [
+        "Main A/B: thẻ Bản đồ số đứng đầu hàng «Dành cho bạn» (chưa có / đã có báo cáo)",
+        "NumBefore A: tài khoản miễn phí (7 phần, dòng vàng, ví dụ, mời Premium); B: Premium chưa tạo (đồng ý gửi dữ liệu, Để sau)",
+        "NumAfter: báo cáo là nội dung chính, mục lục chip, chia sẻ, Cách tính, Tạo lại/Xóa ở chân trang",
+        "Sheets: bảng Chia sẻ (dọc/vuông, biệt danh tắt sẵn), đoạn ví dụ, xác nhận xóa, thẻ Hợp số mẫu",
+        "Compare, Notes: nội dung 7 phần hiện tại và mục tiêu; quyết định và điều chưa kiểm chứng"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-24",
+      "approvalNote": "Owner 24/12/2026: «Duyệt bản vẽ», trả lời câu hỏi duyệt bản vẽ để bắt đầu Lô 1 (giao diện + dòng nổi bật). Duyệt thiết kế và viết mã Lô 1; KHÔNG duyệt merge, SQL, deploy hay phát hành. Phần dài có cấu trúc trong bản vẽ (Trong công việc, Khi bạn bận rộn, một việc nhỏ) thuộc Lô 2, chưa làm. Soạn 22/12/2026 theo góp ý của Owner (lối tắt, báo cáo chung chung, bỏ nút Quay lại); năm chân dung khách hàng giả định đã phản biện, nhà thiết kế đã trả lời, bản vẽ đã sửa, năm chân dung trả lời lại. Điều kiện còn lại: giá, chu kỳ, cách hủy hiện ở bước mua (điều kiện phát hành, chưa kiểm luồng paywall); kiểm báo cáo có dùng cùng con số với bốn tab (trong Lô 1); thử nội dung nhiều ngày sinh trước khi mở bán phần dài (Lô 2). Hồ sơ phản biện: docs/customer-reviews/numerology-shortcut-report-page-2026-12-22.md. Đề xuất nội dung: docs/proposals/NUMEROLOGY_REPORT_DEPTH_2026-12-22.vi.md. Sau duyệt, cùng ngày: hai câu trên bản vẽ nói gửi họ tên và ngày sinh cho AI là SAI với mã (chỉ gửi con số đã tính) và câu «mỗi 24 giờ» (thật là một báo cáo mỗi ngày) đã sửa trên bản vẽ; chữ của Lô 1 theo vòng rà nội dung nên khác bản vẽ ở vài chỗ (docs/content-reviews/numerology-page-2026-12-24.json).",
+      "featurePlans": [
+        "docs/feature-plans/numerology-shortcut-report-page-2026-12-22.json",
+        "docs/feature-plans/numerology-page-lot1-2026-12-24.json"
+      ]
     }
   ]
 }

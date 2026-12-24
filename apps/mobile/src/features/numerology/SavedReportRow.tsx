@@ -1,5 +1,5 @@
 // 2026-11-28 (R1): the WhoAmI "Báo cáo đã lưu" row of the Number Map report: "Xem lại" opens the saved text below the
-// row, "Xóa" asks once and then empties the key on this device (the server never had a copy).
+// row (2026-12-24: or opens the Number Map page at the report when the profile has a birth date), "Xóa" asks once and then empties the key on this device (the server never had a copy).
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -11,7 +11,7 @@ import { formatReportDate, SavedReportBody } from "./NumerologyReport";
 import { reportCopyText } from "./reportContent";
 import type { SavedNumerologyReport } from "./reportStore";
 
-export function SavedNumerologyReportRow({ report, language, onDelete }: { report: SavedNumerologyReport; language: Language; onDelete: () => Promise<void> | void }) {
+export function SavedNumerologyReportRow({ report, language, onDelete, onOpen }: { report: SavedNumerologyReport; language: Language; onDelete: () => Promise<void> | void; onOpen?: () => void }) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   const text = reportCopyText(language);
@@ -25,7 +25,7 @@ export function SavedNumerologyReportRow({ report, language, onDelete }: { repor
           <Text style={s.title}>{text.rowLabel}</Text>
           <Text style={s.detail}>{fill(text.savedAt, { date: formatReportDate(report.createdAt, language) })}</Text>
         </View>
-        <Button testID="whoami-numerology-report-view" label={text.view} accessibilityLabel={`${text.view} ${text.rowLabel}`} onPress={() => setShown((value) => !value)} />
+        <Button testID="whoami-numerology-report-view" label={text.view} accessibilityLabel={`${text.view} ${text.rowLabel}`} onPress={onOpen ?? (() => setShown((value) => !value))} />
         <Button testID="whoami-numerology-report-delete" label={text.delete} accessibilityLabel={`${text.delete} ${text.rowLabel}`} onPress={() => setConfirming(true)} danger />
       </View>
       {confirming ? (

@@ -84,6 +84,9 @@ export function homeTopicSuggestion(topic: HomeTarotTopic, language: Language) {
   };
 }
 
+/** 300 dp leaves the next card peeking on a 360 dp phone. */
+const NUMBER_MAP_CARD_WIDTH = 300;
+
 export function homeSubtitle(now: Date, language: Language) {
   const copy = brandCopy(language);
   const hour = now.getHours();
@@ -113,7 +116,7 @@ function signVisual(signId?: string): ImageSourcePropType {
   return (signId && getFeatureVisual(`astrology-${signId}-v2` as FeatureVisualId)) || getFeatureVisual("astrology-sanctuary");
 }
 
-export function HomeExperience({ language, greeting, now, revealed, streak, onReveal, onAsk, onAstrology, onSky, onGoalSuggestion, onWritePrompt, primaryGoal, zodiac, onJournal, onOpenRecent, onNotifications, unread, reflection, reflectionActions, preRevealHint, cardBack, deckCover, latest, continuation, nextStep, bookQuote, notice }: {
+export function HomeExperience({ language, greeting, now, revealed, streak, onReveal, onAsk, onAstrology, onSky, onGoalSuggestion, onWritePrompt, primaryGoal, zodiac, onJournal, onOpenRecent, onNotifications, unread, reflection, reflectionActions, preRevealHint, cardBack, deckCover, latest, continuation, nextStep, bookQuote, notice, numberMap }: {
   language: Language; greeting: string; now: Date; revealed: boolean; streak: number; onReveal: () => void;
   onAsk: (text: string) => void; onAstrology: () => void;
   /** Opens "Bầu trời hôm nay"; without it the sky tile opens Astrology. */
@@ -132,6 +135,8 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
    * card when a line of today is there, one quiet line when offline or on an error, nothing when nothing is published.
    */
   bookQuote?: { onPress: () => void; load?: BookQuoteLoader; now?: () => number };
+  /** The Number Map shortcut, first card of "Dành cho bạn" (board nummap2-Main). */
+  numberMap?: ReactNode;
 }) {
   const { colors, scheme } = useTheme();
   const s = useThemedStyles(makeStyles);
@@ -159,6 +164,7 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
   // "Dành cho bạn": one vertical card and a compact pair, as drawn on board flex0-Rail (Owner-approved 17/12/2026).
   const arrow = "\u00a0→";
   const forYouCards: FlexRailItem[] = [
+    ...(numberMap ? [{ key: "number-map", node: numberMap, width: NUMBER_MAP_CARD_WIDTH }] : []),
     { key: "tarot", card: { kind: "vertical", image: deckCover ?? getFeatureVisual("tarot"), title: goal.title, body: goal.detail, action: `${vi ? "Trải bài" : "Start reading"}${arrow}`,
       accessibilityLabel: `${goal.title}. ${goal.detail}`, onPress: () => onGoalSuggestion(goal.topic) } },
     { key: "ask", card: { kind: "compact", icon: <Ionicons name="chatbubble-ellipses-outline" size={20} color={colors.tealOnDark} />, title: goal.person.title, action: `${vi ? "Hỏi Nilaza" : "Ask Nilaza"}${arrow}`,

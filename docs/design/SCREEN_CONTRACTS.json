@@ -65,7 +65,8 @@
     { "id": "cust-priv-2026-12-14", "registryEntryId": "customer-privacy-plan-2026-12-14" },
     { "id": "flex-s0-2026-12-17", "registryEntryId": "flex-s0-2026-12-17" },
     { "id": "chat-s30-2026-12-21", "registryEntryId": "chat-s30-info-sheet-2026-12-21" },
-    { "id": "admin-v5-2026-12-22", "registryEntryId": "admin-v5-2026-12-22" }
+    { "id": "admin-v5-2026-12-22", "registryEntryId": "admin-v5-2026-12-22" },
+    { "id": "num-shortcut-2026-12-22", "registryEntryId": "num-shortcut-2026-12-22" }
   ],
   "screens": [
     { "board": "Main", "page": "thiet-ke-lai", "title": "Hôm nay (Home)", "group": "Vòng lặp hằng ngày", "status": "partial", "verification": "code-read", "code": ["apps/mobile/src/features/home/HomeExperience.tsx", "apps/mobile/App.tsx"], "gaps": ["Nút Oracle nổi vẫn còn", "Mục tiêu onboarding chỉ cá nhân hóa 2/5", "\"Đổi chủ đề\" xoay vòng, không có bảng chọn, thiếu \"Quyết định\"", "Ô Bầu trời thiếu tên pha trăng và câu gợi ý", "Mất lối vào \"Hai bạn hợp nhau?\""], "plannedStep": "R3" },
@@ -242,6 +243,76 @@
     {"board": "flex0-Notes", "page": "flex-s0-2026-12-17", "title": "Thẻ linh hoạt bước 0 · ghi chú: quyết định, câu hỏi chờ Owner, chưa kiểm chứng", "group": "Thẻ linh hoạt bước 0 (bản vẽ chờ Owner duyệt, 17/12)", "status": "unverified", "verification": "code-read", "code": [], "gaps": ["Ghi chú; không phải màn hình để dựng."], "plannedStep": "R3", "lifecycle": "reference"},
     {"board": "admin-v5-Picker", "page": "admin-v5-2026-12-22", "title": "Admin vòng 5 · Bộ chọn model: trình chỉnh, bộ chọn đang mở, bước dự phòng, hộp phát hành", "group": "Admin vòng 5 (Owner duyệt thiết kế 24/12)", "status": "unverified", "verification": "code-read", "code": ["apps/admin/model-picker.js", "apps/admin/model-picker.css", "apps/admin/app.js", "apps/admin/model-providers.js", "apps/admin/persona-model-tiers.js", "apps/admin/ai-studio.html"], "gaps": ["Mã đã viết, chỉ chạy với dữ liệu giả; chưa thử với hàm máy chủ và nhà cung cấp thật.", "Hai hàm Edge (admin-ai-provider-models mới, admin-model-router-config sửa) chờ Owner duyệt deploy riêng.", "Trình soạn 1+1 không bị chặn theo mức dữ liệu nên câu cảnh báo khác bản vẽ (chờ Owner duyệt câu thay thế, P4).", "Chưa so từng điểm ảnh với bản vẽ; chưa thử bàn phím tay, TalkBack, chữ 150% theo cài đặt hệ thống."], "plannedStep": "MP1"},
     {"board": "admin-v5-States", "page": "admin-v5-2026-12-22", "title": "Admin vòng 5 · Bộ chọn model: các trạng thái S1–S16, chữ 150%, điện thoại 390px, mẫu sáng", "group": "Admin vòng 5 (Owner duyệt thiết kế 24/12)", "status": "unverified", "verification": "code-read", "code": ["apps/admin/model-picker.js", "apps/admin/model-picker.css", "apps/admin/app.js", "apps/admin/model-providers.js", "apps/admin/persona-model-tiers.js", "apps/admin/ai-studio.html"], "gaps": ["Dải S16 chỉ đếm tuyến có chuỗi bước và không đếm chuỗi mặc định nằm trong mã hay bậc người dẫn có model riêng.", "Trang Nhà cung cấp: bảng chuỗi tràn ngang (lỗi có sẵn, cần bản vẽ riêng).", "Chưa thử bàn phím tay, đọc màn hình hay thiết bị thật; bộ chọn trong bảng chuỗi ở 390px và trang bậc người dẫn chưa xem trên trình duyệt."], "plannedStep": "MP1"},
-    {"board": "admin-v5-Notes", "page": "admin-v5-2026-12-22", "title": "Admin vòng 5 · ghi chú: quyết định, ba câu hỏi mở, điều người vẽ phải đoán, chưa kiểm chứng", "group": "Admin vòng 5 (Owner duyệt thiết kế 24/12)", "status": "unverified", "verification": "code-read", "code": [], "gaps": ["Ghi chú; không phải màn hình để dựng.", "Câu hỏi mở: giữ lối nhập mã khác hay không; làm chung thẻ trạng thái với bộ chọn; danh sách Gợi ý của Nilaza do mã giữ."], "plannedStep": "MP1", "lifecycle": "reference"}
+    {"board": "admin-v5-Notes", "page": "admin-v5-2026-12-22", "title": "Admin vòng 5 · ghi chú: quyết định, ba câu hỏi mở, điều người vẽ phải đoán, chưa kiểm chứng", "group": "Admin vòng 5 (Owner duyệt thiết kế 24/12)", "status": "unverified", "verification": "code-read", "code": [], "gaps": ["Ghi chú; không phải màn hình để dựng.", "Câu hỏi mở: giữ lối nhập mã khác hay không; làm chung thẻ trạng thái với bộ chọn; danh sách Gợi ý của Nilaza do mã giữ."], "plannedStep": "MP1", "lifecycle": "reference"},
+    {
+      "board": "nummap2-Main",
+      "page": "num-shortcut-2026-12-22",
+      "title": "Hôm nay · thẻ lối tắt Bản đồ số (chưa có / đã có báo cáo)",
+      "group": "Bản đồ số: lối tắt và báo cáo trên trang (Owner duyệt 24/12)",
+      "status": "partial",
+      "verification": "screenshot",
+      "code": [
+        "apps/mobile/src/features/numerology/NumberMapHomeCard.tsx",
+        "apps/mobile/src/features/home/HomeExperience.tsx",
+        "apps/mobile/src/a2ui/FlexRail.tsx"
+      ],
+      "gaps": [
+        "Đã xem thẻ riêng trên bản web xem thử, chưa xem trong hàng «Dành cho bạn» thật (cần tài khoản) hay trên máy Android.",
+        "Chưa có ngày sinh: cùng thẻ nhưng không có số; bản vẽ chưa vẽ trạng thái này."
+      ],
+      "plannedStep": "R4"
+    },
+    {
+      "board": "nummap2-NumBefore",
+      "page": "num-shortcut-2026-12-22",
+      "title": "Bản đồ số · trước khi có báo cáo (miễn phí / Premium chưa tạo)",
+      "group": "Bản đồ số: lối tắt và báo cáo trên trang (Owner duyệt 24/12)",
+      "status": "partial",
+      "verification": "screenshot",
+      "code": [
+        "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+        "apps/mobile/src/features/numerology/reportHeadlines.ts"
+      ],
+      "gaps": [
+        "Chưa có «Xem một đoạn ví dụ».",
+        "Chữ theo vòng rà nội dung 24/12, khác bản vẽ ở vài chỗ (Owner duyệt chữ 24/12).",
+        "Giá, chu kỳ, cách hủy ở bước mua: chưa kiểm."
+      ],
+      "plannedStep": "R4"
+    },
+    {
+      "board": "nummap2-NumAfter",
+      "page": "num-shortcut-2026-12-22",
+      "title": "Bản đồ số · báo cáo là nội dung chính",
+      "group": "Bản đồ số: lối tắt và báo cáo trên trang (Owner duyệt 24/12)",
+      "status": "partial",
+      "verification": "screenshot",
+      "code": [
+        "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+        "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+        "apps/mobile/src/features/numerology/SavedReportRow.tsx"
+      ],
+      "gaps": [
+        "Khối nhỏ trong mỗi phần (Trong công việc, Khi bạn bận rộn, một việc nhỏ) thuộc Lô 2.",
+        "Chưa có «Chia sẻ ba số» và menu ⋮.",
+        "Các khối cũ của tab Bạn (ô số, điểm mạnh, lời nhắn riêng, nút chia sẻ) vẫn nằm dưới báo cáo."
+      ],
+      "plannedStep": "R4"
+    },
+    {
+      "board": "nummap2-Sheets",
+      "page": "num-shortcut-2026-12-22",
+      "title": "Chia sẻ, đoạn ví dụ, xác nhận xóa, thẻ Hợp số",
+      "group": "Bản đồ số: lối tắt và báo cáo trên trang (Owner duyệt 24/12)",
+      "status": "partial",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/features/numerology/NumerologyReport.tsx"
+      ],
+      "gaps": [
+        "Mới làm hộp xác nhận xóa. Chưa làm: bảng chia sẻ dọc/vuông và biệt danh, đoạn ví dụ, thẻ Hợp số."
+      ],
+      "plannedStep": "R4"
+    }
   ]
 }

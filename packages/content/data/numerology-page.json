@@ -1,0 +1,231 @@
+{
+  "version": "2026-12-24",
+  "review": {
+    "status": "approved",
+    "reviewer": "Owner",
+    "reviewedAt": "2026-12-24",
+    "note": "Strings of the Number Map page and Home shortcut (design num-shortcut-2026-12-22). AI-drafted, one independent AI content review (24/12: 1 block, 18 revisions applied), then approved by the Owner 24/12 («Duyệt chữ và gộp»). numerology-report.json and numerology-blocks.json are unchanged."
+  },
+  "home": {
+    "kicker": {
+      "vi": "Bản đồ số của bạn",
+      "en": "Your number map"
+    },
+    "chipFree": {
+      "vi": "Phần 1 miễn phí",
+      "en": "Part 1 free"
+    },
+    "body": {
+      "vi": "Đọc từ các con số của bạn: con người bạn, chặng đang đi, các mối quan hệ và ba câu hỏi để viết.",
+      "en": "Read from your numbers: who you are, the stage you are in, your relationships and three questions to write about."
+    },
+    "bodyPremium": {
+      "vi": "Phần 2 đến 7 nằm trong gói Premium.",
+      "en": "Parts 2 to 7 are part of Premium."
+    },
+    "open": {
+      "vi": "Xem Bản đồ số",
+      "en": "Open the Number Map"
+    },
+    "reportKicker": {
+      "vi": "Từ báo cáo của bạn · {date}",
+      "en": "From your report · {date}"
+    },
+    "questionLabel": {
+      "vi": "Một câu hỏi để viết hôm nay",
+      "en": "A question to write on today"
+    },
+    "write": {
+      "vi": "Viết vào Nhật ký",
+      "en": "Write in Journal"
+    },
+    "read": {
+      "vi": "Đọc báo cáo",
+      "en": "Read the report"
+    },
+    "daily": {
+      "vi": "Mỗi ngày gợi một câu trong báo cáo, viết lúc nào cũng được.",
+      "en": "One question from your report each day; write whenever you like."
+    }
+  },
+  "page": {
+    "intro": {
+      "vi": "Từ số chủ đạo đến năm hiện tại, dựa trên những con số của riêng bạn.",
+      "en": "From your life path to your current year, based on your own numbers."
+    },
+    "meta": {
+      "vi": "7 phần · đọc dần cũng được",
+      "en": "7 parts · read at your own pace"
+    },
+    "reportHeading": {
+      "vi": "Báo cáo của bạn",
+      "en": "Your report"
+    },
+    "createdShort": {
+      "vi": "Tạo {date}",
+      "en": "Created {date}"
+    },
+    "sameNumbers": {
+      "vi": "Ghép các con số của bạn thành một bản đọc dài, gồm nhiều phần.",
+      "en": "Brings your numbers together in one longer reading, in several parts."
+    },
+    "part1Free": {
+      "vi": "Miễn phí · đọc ngay trên trang này",
+      "en": "Free · read it on this page"
+    },
+    "notYet": {
+      "vi": "chưa tạo",
+      "en": "not created yet"
+    },
+    "laterParts": {
+      "vi": "Phần 6 và 7 · có trong báo cáo đầy đủ",
+      "en": "Parts 6 and 7 · in the full report"
+    },
+    "create": {
+      "vi": "Tạo báo cáo của tôi",
+      "en": "Create my report"
+    },
+    "privacyLink": {
+      "vi": "Xem trang Riêng tư",
+      "en": "Open the Privacy page"
+    },
+    "perDay": {
+      "vi": "Mỗi ngày tạo được một báo cáo.",
+      "en": "One report can be created per day."
+    },
+    "lockedCta": {
+      "vi": "Mở phần 2–7 với Premium",
+      "en": "Open parts 2–7 with Premium"
+    },
+    "headlineSource": {
+      "vi": "Câu nổi bật đầu các phần 2–5 lấy thẳng từ con số của bạn, không dùng AI.",
+      "en": "The highlighted lines at the top of parts 2–5 come straight from your numbers, without AI."
+    },
+    "fullSource": {
+      "vi": "Bản đọc dài do AI viết từ các con số của bạn và nội dung đã duyệt.",
+      "en": "The longer reading is written by AI from your numbers and reviewed content."
+    },
+    "calcLink": {
+      "vi": "Cách tính các con số",
+      "en": "How the numbers are worked out"
+    },
+    "next": {
+      "vi": "Tiếp theo: {title}",
+      "en": "Next: {title}"
+    },
+    "saved": {
+      "vi": "Lưu trong máy",
+      "en": "Kept on this phone"
+    },
+    "remove": {
+      "vi": "Xóa báo cáo",
+      "en": "Delete report"
+    },
+    "keep": {
+      "vi": "Giữ lại",
+      "en": "Keep it"
+    },
+    "replaceNote": {
+      "vi": "Báo cáo mới thay cho bản đang lưu; lời văn có thể khác.",
+      "en": "A new report replaces the saved one; the wording may differ."
+    },
+    "compare": {
+      "vi": "So số với một người bạn",
+      "en": "Compare numbers with a friend"
+    },
+    "compareOpen": {
+      "vi": "Mở tab Hợp số",
+      "en": "Open the Match tab"
+    },
+    "share": {
+      "vi": "Chia sẻ",
+      "en": "Share"
+    }
+  },
+  "chips": {
+    "you": {
+      "vi": "Bạn",
+      "en": "You"
+    },
+    "name": {
+      "vi": "Họ tên",
+      "en": "Name"
+    },
+    "chart": {
+      "vi": "Biểu đồ",
+      "en": "Chart"
+    },
+    "year": {
+      "vi": "Năm nay",
+      "en": "This year"
+    },
+    "pinnacle": {
+      "vi": "Chặng",
+      "en": "Stage"
+    },
+    "relationship": {
+      "vi": "Kết nối",
+      "en": "People"
+    },
+    "questions": {
+      "vi": "Câu hỏi",
+      "en": "Questions"
+    }
+  },
+  "headlines": {
+    "name": {
+      "vi": "Tên bạn mang số biểu đạt {n}: {title}.",
+      "en": "Your name carries expression number {n}: {title}."
+    },
+    "chart": {
+      "vi": "Trong ngày sinh của bạn có mặt: {digits}.",
+      "en": "Present in your birth date: {digits}."
+    },
+    "chartAsk": {
+      "vi": "Con số nào trong đó bạn thấy giống mình nhất?",
+      "en": "Which of these do you recognise most in yourself?"
+    },
+    "year": {
+      "vi": "Bạn đang ở Năm cá nhân {n}: {title}.",
+      "en": "You are in Personal Year {n}: {title}."
+    },
+    "pinnacle": {
+      "vi": "Bạn đang ở chặng {stage}, mang số {n}.",
+      "en": "You are in stage {stage}, which carries number {n}."
+    }
+  },
+  "writtenFrom": {
+    "line": {
+      "vi": "Dựa trên: {items}",
+      "en": "Based on: {items}"
+    },
+    "you": {
+      "vi": "số chủ đạo {life} và số ngày sinh {birthday}",
+      "en": "life path {life} and birthday number {birthday}"
+    },
+    "name": {
+      "vi": "các số từ họ tên {expression}, {soulUrge} và {personality}",
+      "en": "name numbers {expression}, {soulUrge} and {personality}"
+    },
+    "chart": {
+      "vi": "các chữ số {digits} của ngày sinh",
+      "en": "the birth-date digits {digits}"
+    },
+    "year": {
+      "vi": "năm cá nhân {year} và tháng cá nhân lúc tạo báo cáo",
+      "en": "personal year {year} and the personal month when the report was created"
+    },
+    "pinnacle": {
+      "vi": "chặng {stage}, đỉnh cao số {n} và thử thách của chặng",
+      "en": "stage {stage}, pinnacle number {n} and that stage's challenge"
+    },
+    "relationship": {
+      "vi": "số chủ đạo {life}",
+      "en": "life path {life}"
+    },
+    "questions": {
+      "vi": "số chủ đạo, số ngày sinh và năm cá nhân",
+      "en": "life path, birthday number and personal year"
+    }
+  }
+}
