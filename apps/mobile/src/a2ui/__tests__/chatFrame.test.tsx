@@ -1,4 +1,5 @@
 import React from "react";
+import { StyleSheet } from "react-native";
 import { fireEvent, render, within } from "@testing-library/react-native";
 import { ChatActionRow, ChatDoorCard, ChatLimitBox, ChatPortrait, ChatToast } from "../chatFrame";
 import { ChatDialog, ChatRoomHeader } from "../chat";
@@ -12,6 +13,13 @@ describe("shared chat frame", () => {
     fireEvent.press(screen.getByText("Chia sẻ"));
     expect(onSave).toHaveBeenCalledTimes(1);
     expect(onShare).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the press areas of Save and Share apart when they wrap", () => {
+    const screen = render(<ChatActionRow onSave={jest.fn()} onShare={jest.fn()} saveLabel="Lưu" shareLabel="Chia sẻ" />);
+    const row = StyleSheet.flatten((screen.toJSON() as unknown as { props: { style: never } }).props.style) as { rowGap: number };
+    const [save, share] = screen.getAllByRole("button").map((button) => button.props.hitSlop);
+    expect(save.bottom + share.top).toBeLessThanOrEqual(row.rowGap);
   });
 
   it("keeps a dimmed door pressable and swaps the chevron for «Mở lại»", () => {

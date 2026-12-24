@@ -7342,13 +7342,13 @@ function ChatScreen({
         ) : null}
 
         <View accessibilityRole="tablist" style={styles.editorialPersonaTabs}>
-          <Pressable accessibilityRole="tab" accessibilityState={{ selected: detailTab === "reflections" }} hitSlop={10} style={styles.editorialPersonaTab} onPress={() => setDetailTab("reflections")}>
+          <Pressable accessibilityRole="tab" accessibilityState={{ selected: detailTab === "reflections" }} hitSlop={{ bottom: 7, left: 10, right: 10, top: 7 }} style={styles.editorialPersonaTab} onPress={() => setDetailTab("reflections")}>
             <Text style={[styles.editorialPersonaTabText, detailTab === "reflections" && styles.editorialPersonaTabTextActive]}>
               {language === "vi" ? "Suy niệm" : "Reflections"}
             </Text>
             <View style={[styles.editorialPersonaTabLine, detailTab === "reflections" && styles.editorialPersonaTabLineActive]} />
           </Pressable>
-          <Pressable accessibilityRole="tab" accessibilityState={{ selected: detailTab === "chronicle" }} hitSlop={10} style={styles.editorialPersonaTab} onPress={() => setDetailTab("chronicle")}>
+          <Pressable accessibilityRole="tab" accessibilityState={{ selected: detailTab === "chronicle" }} hitSlop={{ bottom: 7, left: 10, right: 10, top: 7 }} style={styles.editorialPersonaTab} onPress={() => setDetailTab("chronicle")}>
             <Text style={[styles.editorialPersonaTabText, detailTab === "chronicle" && styles.editorialPersonaTabTextActive]}>
               {language === "vi" ? "Biên niên" : "Chronicle"}
             </Text>
@@ -9086,8 +9086,8 @@ function JournalScreen({
   );
 }
 
-// 34 wide buttons 4 apart: 48 high, and as wide as the gap between them allows.
-const notificationActionSlop = { bottom: 7, left: 2, right: 2, top: 7 };
+// 34 wide buttons 6 apart (spacing.xs): 48 high and 40 wide, the most the gap allows without overlap.
+const notificationActionSlop = { bottom: 7, left: 3, right: 3, top: 7 };
 
 function ProfileScreen({
   c,

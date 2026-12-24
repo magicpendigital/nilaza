@@ -72,7 +72,7 @@
     },
     {
       "path": "apps/mobile/App.tsx",
-      "sha256": "47c1bcb2f7336d3b61a87b52ba42add71072d0299420434caf07413817a5d855",
+      "sha256": "00efdc356e3fb97b0a9522d355e3d4f8f6b87f8328f743315adc943ba3d3522f",
       "reason": "Holds the unnamed inputs, small targets and the page header."
     },
     {
@@ -82,7 +82,7 @@
     },
     {
       "path": "apps/admin/workflow-catalog.js",
-      "sha256": "b064fb2e8b58946e5838325a7637c5129b9d9a2483569ada2a02c1fe3d204b98",
+      "sha256": "31795d995a5bcd44e3a82e615beaacb7bd6fc0af742667d66e546036bfe2f691",
       "reason": "Holds the App.tsx digest."
     }
   ],

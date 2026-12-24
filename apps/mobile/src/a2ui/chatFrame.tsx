@@ -194,7 +194,8 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     justifyContent: "center"
   },
   portraitLetter: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily },
-  actionRow: { alignItems: "center", flexDirection: "row", flexWrap: "wrap", gap: spacing.xs, marginTop: spacing.xs },
+  // rowGap 8: Save and Share are pressed 4 above and below, so a wrapped pair must not overlap.
+  actionRow: { alignItems: "center", flexDirection: "row", flexWrap: "wrap", columnGap: spacing.xs, rowGap: 8, marginTop: spacing.xs },
   actionButton: {
     alignItems: "center",
     borderColor: colors.accentBorder,

@@ -196,3 +196,12 @@ test("English copy", () => {
   expect(screen.getByText("Not sure who to ask? Tell it first")).toBeTruthy();
   expect(screen.getByText("More 4")).toBeTruthy();
 });
+
+test("the clear button's press area stays out of the search box text", () => {
+  const { screen } = renderHub();
+  fireEvent.changeText(screen.getByLabelText("Tìm người dẫn"), "zzz");
+  const { left, right, top, bottom } = screen.getByLabelText("Xóa chữ đang tìm").props.hitSlop;
+  expect(left).toBeLessThanOrEqual(10); // the gap between the text and the button
+  expect(18 + left + right).toBe(48);
+  expect(18 + top + bottom).toBe(48);
+});

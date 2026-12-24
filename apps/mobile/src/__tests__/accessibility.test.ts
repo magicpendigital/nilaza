@@ -9,7 +9,7 @@ const MINIMUM = 48;
 
 /** Style of a target that stays smaller on purpose, with the reason. */
 const SMALLER_ON_PURPOSE: Record<string, string> = {
-  notificationIconAction: "34 wide, 4 apart: 38 wide until the buttons are spaced out (needs an approved design)"
+  notificationIconAction: "34 wide, 6 apart: 40 wide until the buttons are spaced out (needs an approved design)"
 };
 
 type Props = Record<string, ts.Expression | true>;
