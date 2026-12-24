@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 24/12/2026** — Đợt 0 UI/UX (PR #264, chờ duyệt). Mặc định AI → Sonnet 5.5 (chờ duyệt gộp). `account-delete` + 10 hàm đã lên Singapore. Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Bộ lọc AI chạy ngầm; chính sách + Data safety ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 24/12/2026** — Đợt 0 UI/UX (PR #264, chờ duyệt). Lô 1 Bản đồ số duyệt gộp. AI mặc định Sonnet 5.5 (#260). `account-delete` + 10 hàm ở Singapore. Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Bộ lọc AI chạy ngầm; chính sách + Data safety ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -20,6 +20,7 @@
 |---|---|---|---|
 | Lô 0.1 dọn PLAN | `claude/plan-cleanup-2026-12-18` | PLAN.md, OWNER_QUEUE, kho lưu, backlog JSON, kiểm tra kích thước | xong, chờ Owner duyệt gộp |
 | Các lô 0.2, 0.3 và chặng 1–2 của kế hoạch hoàn thiện | tên nhánh `claude/<lô>-2026-12-18` | theo brief từng lô; mỗi lô tự thêm một dòng vào bảng này | do điều phối viên giao; chưa xác nhận từng lô |
+| Thiết kế Thư viện Hội đồng + Lịch sử Oracle | `claude/chat-library-history-design` (chỉ tài liệu, chưa đẩy) | `docs/design/ux-analysis/` + `docs/content-reviews/` (`chat-library-history-*`) | ✅ Owner duyệt bản vẽ + 2 ví dụ (24/12); quá 20 cuộc thì vào «Đã lưu trữ», Owner đồng ý màn này. **Chưa mã.** Trước phát hành: kiểm máy chủ, sao lưu Android |
 | UI/UX Đợt 0 (24/12) | `claude/ecstatic-galileo-0rcdp7`, `dot0-trust-fixes-2026-12-24.json` | App.tsx, MainActivity.kt, apps/mobile/src, ai-persona-chat | chờ Owner duyệt gộp |
 | Phiên cũ ghi 11/12 (Sự kiện mở quyền/Người dẫn; Hội đồng và Admin; Data safety Play `claude/zen-poincare-a685b1`) | — | — | không còn xác nhận được; chi tiết cũ ở kho lưu; kiểm `git branch -r` trước khi tin |
 
@@ -62,7 +63,7 @@ Bảng rà soát 30/10: 107 mục, **53 xong / 36 một phần / 18 chưa làm**
 - 🟡 Thẻ linh hoạt: bước 0 ✅ (#215, #219), bước 2 ✅ (#221), bước 3a (#235, chờ duyệt gộp): hàng «Dành cho bạn» dùng FlexRail; chưa thử điện thoại. 3b (thẻ cung/mời vào hàng, «Để sau») cần bản vẽ cả Trang chủ — [3a](docs/feature-plans/flex-card-home-rail-2026-12-19.json), [bước 2](docs/feature-plans/flex-card-ui-2026-12-18.json).
 - 🟡 «Ai đọc được chuyện bạn kể»: bản rút gọn (#222) và trang khách mở bằng biểu tượng mắt (#238) đã gộp, thử trên máy 20–21/12: Back, chữ 150% (mở lại app), TalkBack ổn, hàm `tarot-guest-draw` trả mã 200. S32 (biểu ngữ ngoại tuyến riêng) Owner bỏ 21/12; email hỗ trợ chờ bản EAS — [hồ sơ](docs/feature-plans/customer-privacy-c4-guest-2026-12-19.json).
 - 🟡 S30 (Owner duyệt 21/12; mã xong, chờ duyệt gộp, chưa thử điện thoại): bảng ⓘ của Oracle, Hội đồng, người dẫn thêm hai đoạn «AI có đọc không?» (+liên kết). Owner báo đã bật Anthropic/Google/OpenAI, bỏ Xiaomi (Admin chưa kiểm); trang riêng tư đã bỏ Xiaomi, Xiaomi đã bỏ ở lô 22/12 bên dưới ([hàng chờ](docs/OWNER_QUEUE.md)) — [hồ sơ](docs/feature-plans/s30-info-sheet-2026-12-21.json).
-- 🟡 Mặc định AI 22/12 (Lô B, chưa duyệt gộp): mã, JSON, seed, Admin → Sonnet 5.5 (effort thấp) + dự phòng DeepSeek; gợi ý người dẫn/tóm tắt ghim DeepSeek. DB: chỉ Tarot đã phát hành Sonnet; Oracle, chat, Chiêm tinh còn nháp; Anthropic «personal» bị bỏ qua ở tính năng nhạy cảm. Lô C (Admin chọn model) chờ thiết kế. [Hồ sơ](docs/feature-plans/model-defaults-sonnet-2026-12-22.json).
+- 🟡 Mặc định AI 22/12: Lô B gộp (#260): Sonnet 5.5 (effort thấp) + dự phòng DeepSeek; DB chưa đổi, còn M1–M4 ([hàng chờ](docs/OWNER_QUEUE.md)). Lô C (thiết kế duyệt 24/12) đã gộp (#265): Admin chọn model từ danh sách. Hàm admin-ai-provider-models đã deploy 24/12 (v1); admin-model-router-config chờ P2 rồi P3; P4–P5 chờ Owner. [Hồ sơ C](docs/feature-plans/admin-model-picker-2026-12-22.json).
 - 🟡 Màn «Gói của bạn» và nhãn «Thông báo» (17/12, PR #218); P3, P6, S24, S25, S27, S29 chờ lô sau — [hồ sơ](docs/feature-plans/customer-plan-screen-lot1-2026-12-17.json).
 - 🟡 «Hai hệ cùng nhìn bạn»: 72 khối còn là bản nháp, màn ghi «Bản thử» — [hồ sơ](docs/feature-plans/two-systems-h0-h1-2026-11-28.json).
 - 🟡 Thông báo: nhắc cục bộ chạy; đẩy/email phía máy chủ chưa có nguồn gửi, cron, FCM; `notificationDeviceId()` đã cấp mã riêng từng máy (lô 1.4, 19/12).
@@ -88,7 +89,7 @@ Các mục ⬜ ở AI/backend, Admin bảo mật và Phát hành lấy từ kế
 - ⬜ Giả mạo `safety_events` (RLS cho user tự INSERT) để lấy quyền Người dẫn Premium: sửa trước khi bật `premiumOnSale` (lô 2.3).
 - 🟡 Báo cáo 9 phần và lưu kết quả AI — [spec](docs/feature-plans/report-spec-contract-p1-2026-12-15.json), [lưu](docs/feature-plans/ai-result-persistence-2026-12-14.json). Bộ lọc AI: P0–P0d ✅ (đo: bắt 51/54, nhầm 0/63); đã deploy 21/12, đang chạy ngầm (chờ số liệu thật), [hướng dẫn](docs/release/judge-shadow-2026-12-21/OWNER_DEPLOY_SHADOW.vi.md); chưa SQL.
 - 🟡 Máy chủ Oracle (OS, 21/12; PR #248 và #251 gộp; **đã deploy** `ai-oracle-turn` v23 từ `0d8917f`, Owner duyệt): tên người dẫn một nguồn, bỏ `reflect_here`, kiểm chữ lạ, Sổ tay nháp, 3 thẻ/lượt, «Hội đồng». **Chưa thử mô hình thật** — [hồ sơ](docs/feature-plans/oracle-os-followup-2026-12-21.json), [gói deploy](docs/release/oracle-server-os-2026-12-21/OWNER_DEPLOY_PACKAGE.vi.md).
-- 🟡 Sửa UI chat theo Bản 4 (21–23/12): đã gộp chữ phẳng, 👍 👎 Oracle, người dẫn, Hội đồng, thẻ «Danh sách người dẫn» (`ai-oracle-turn` v24). Chờ duyệt: bỏ «không đoán tương lai» khỏi lời chào Oracle; Hội đồng đọc số lượt từ máy chủ ([gói deploy `ai-council`](docs/release/council-remaining-turns-2026-12-22/OWNER_DEPLOY_PACKAGE.vi.md), chưa deploy). Đang vẽ: Thư viện Hội đồng, «Lịch sử» Oracle.
+- 🟡 Sửa UI chat theo Bản 4 (21–23/12): đã gộp chữ phẳng, 👍 👎 Oracle, người dẫn, Hội đồng, thẻ «Danh sách người dẫn» (`ai-oracle-turn` v24). Chờ duyệt: bỏ «không đoán tương lai» khỏi lời chào Oracle; Hội đồng đọc số lượt từ máy chủ ([gói deploy `ai-council`](docs/release/council-remaining-turns-2026-12-22/OWNER_DEPLOY_PACKAGE.vi.md), chưa deploy). Thư viện, «Lịch sử»: vẽ xong, chưa mã.
 - ⬜ Sau Máy chủ Oracle: bộ kiểm chữ lạ cho chat người dẫn/Hội đồng (nay chỉ Oracle); `oracle_router_system` trong prompt-library lệch (cần phiên bản prompt mới); câu «bản tóm tắt ngắn» ở thẻ người dẫn chưa khớp (180 ký tự đầu). UI chat/Hội đồng còn LỆCH bản vẽ (thiếu thẻ «Hỏi về Nilaza», ⋮ Lịch sử, 👍👎, bong bóng AI…): [SCREEN_CONTRACTS](docs/design/SCREEN_CONTRACTS.json), chờ Owner xếp lô.
 - 🟡 «Một bước nhỏ» ở chat người dẫn (Owner 24/12, phương án B): lời AI có nhãn «Một bước nhỏ:» được tách thành khối riêng theo Bản 4; chỉ đổi hiển thị, không đổi máy chủ. PR #262, Owner duyệt gộp 24/12; chưa thử máy thật.
 - 🟡 Oracle/Hội đồng v4 và danh sách Người dẫn — [hồ sơ](docs/feature-plans/oracle-council-v4-2026-12-13.json), [gợi ý Người dẫn](docs/feature-plans/guide-recommender-gr1-2026-12-08.json).
@@ -105,6 +106,8 @@ Các mục ⬜ ở AI/backend, Admin bảo mật và Phát hành lấy từ kế
 - ⬜ Sổ phiên bản deploy theo hàm (`ai-tarot-reading` trong mã đi trước bản deploy 14/12); hợp nhất sổ migration (lô 0.3).
 
 ## 4. Đang chờ Owner
+
+- **Bản đồ số Lô 1 (duyệt gộp 24/12):** chưa thử máy Android. Owner còn quyết: tắt thẻ ở Hôm nay, đọc báo cáo khi hết Premium, giá/chu kỳ/hủy ở bước mua. Sau đó: A + D + C một phần, B sau chấm mù. Đề xuất: [nội dung](docs/proposals/NUMEROLOGY_REPORT_DEPTH_2026-12-22.vi.md), [sao/Tarot](docs/proposals/TAROT_ASTRO_DEPTH_2026-12-22.vi.md).
 
 Toàn bộ danh sách, mỗi mục một quyết định và việc cần duyệt riêng theo `CLAUDE.md`: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md). Việc đầu tiên: Q6 (đồng hồ closed test đã chạy chưa), Q1 (Premium), duyệt gộp lô 0.1.
 

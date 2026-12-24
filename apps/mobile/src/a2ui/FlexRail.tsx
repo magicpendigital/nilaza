@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, ScrollView, StyleSheet, View } from "react-native";
 
 import type { Palette } from "../theme";
@@ -12,9 +12,11 @@ import { FlexCard, type FlexCardProps } from "./FlexCard";
  * right edge while more cards remain (on a 360 dp phone the next card may not peek at all, so the fade is
  * what says "there is more"). It owns no data: a screen passes ready cards.
  */
-export type FlexRailItem = { key: string; card: FlexCardProps };
+/** A ready card, or (2026-12-24, board nummap2-Main) a feature's own node with the width its column takes. */
+export type FlexRailItem = { key: string; card: FlexCardProps } | { key: string; node: ReactNode; width: number };
 
-type Column = { key: string; width: number; cards: Array<{ key: string; card: FlexCardProps }> };
+export type FlexCardItem = Extract<FlexRailItem, { card: FlexCardProps }>;
+type Column = { key: string; width: number; cards: FlexCardItem[]; node?: ReactNode };
 
 const FADE_SLICES = 9;
 
@@ -31,7 +33,9 @@ export function railColumns(items: FlexRailItem[]): Column[] {
   for (let i = 0; i < items.length; i += 1) {
     const item = items[i];
     const next = items[i + 1];
-    if (item.card.kind === "compact" && next?.card.kind === "compact") {
+    if ("node" in item) {
+      columns.push({ key: item.key, width: item.width, cards: [], node: item.node });
+    } else if (item.card.kind === "compact" && next && "card" in next && next.card.kind === "compact") {
       columns.push({ key: `${item.key}+${next.key}`, width: COMPACT_PAIR_WIDTH, cards: [item, next] });
       i += 1;
     } else {
@@ -96,6 +100,7 @@ export function FlexRail({ items, gutter = 20, fadeColor, accessibilityLabel, te
       >
         {columns.map((column) => (
           <View key={column.key} style={[s.column, { width: column.width }]}>
+            {column.node}
             {column.cards.map(({ key, card }) => <FlexCard key={key} {...card} {...(card.kind === "compact" && column.cards.length === 2 ? { fill: true } : {})} />)}
           </View>
         ))}

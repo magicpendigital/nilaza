@@ -20,6 +20,10 @@ const defaults = () => ({ tiers: clone(JSON_SPEC.tiers), personaTiers: clone(JSO
 const activeRow = (config = defaults(), version = 1) => ({ id: `r${version}`, version, status: "active", config, note: "Bản đầu tiên cho người dẫn", createdAt: "2026-11-25T01:00:00Z", publishedAt: "2026-11-25T02:00:00Z" });
 const draftRow = (config, version = 2) => ({ id: `r${version}`, version, status: "draft", config, note: "Nháp", createdAt: "2026-11-25T03:00:00Z" });
 
+// What the providers list (contract provider_models_v1), read by the shared model picker.
+const MODELS = { openrouter: ["deepseek/deepseek-v4.1-flash", "openai/gpt-5.1-mini"], anthropic: ["claude-sonnet-5-5"] };
+const modelLists = (url) => ({ ok: true, status: 200, json: async () => ({ status: "ok", contractVersion: "provider_models_v1", checkedAt: "2026-12-24T07:00:00Z", providers: new URL(url).searchParams.get("providers").split(",").map((provider) => ({ provider, state: "ok", fetchedAt: "2026-12-24T07:00:00Z", suggested: [], models: (MODELS[provider] || []).map((id) => ({ id, name: id, contextWindow: null, inputPerMillion: null, outputPerMillion: null, isNew: false, retiresOn: null })) })) }) });
+
 function harness({ capabilities = ["ai.read", "ai.manage"], rows = [], rpc, seed = SEED } = {}) {
   const dom = new JSDOM('<!doctype html><body><main id="mp"></main></body>', { url: "http://localhost/ai-studio.html#model-tiers", runScripts: "outside-only", pretendToBeVisual: true });
   openDoms.add(dom);
@@ -45,6 +49,8 @@ function harness({ capabilities = ["ai.read", "ai.manage"], rows = [], rpc, seed
   };
   w.eval(read("apps/admin/env-band.js"));
   w.eval(read("apps/admin/unsaved-changes.js"));
+  w.NilazaAdminRequest = async (url, init, capability) => { assert.equal(`${init.method} ${capability}`, "GET ai.read"); return modelLists(url); };
+  w.eval(read("apps/admin/model-picker.js"));
   w.eval(read("apps/admin/persona-model-tiers.js"));
   w.NilazaPersonaModelTiers.mount(c);
   return { dom, w, c, rpcs, api: w.NilazaPersonaModelTiers, calls: (name) => rpcs.filter((item) => item[0] === name) };
@@ -193,6 +199,18 @@ test("model tiers: editing marks unsaved, refuses invalid values before the RPC,
   assert.equal($(h, "[data-pmt-review]").getAttribute("aria-disabled"), null);
 });
 
+test("24/12: a draft with a code its provider no longer lists cannot be published, and the page says which one", async () => {
+  const config = defaults();
+  config.tiers.deep_knowledge.steps[0].model = "claude-gone-1";
+  const h = harness({ rows: [activeRow(), draftRow(config)] });
+  await drain(h.dom);
+  assert.match($(h, '[data-pmt-tier-card="deep_knowledge"]').textContent, /Không còn trong danh sách của nhà cung cấp/);
+  click(h, "[data-pmt-review]");
+  assert.equal(h.c.querySelector("#pmt-dialog"), null);
+  assert.match($(h, "[data-pmt-message]").textContent, /Chưa phát hành được\. .*mã “claude-gone-1” không còn trong danh sách của Anthropic/);
+  assert.equal(h.calls("publish_ai_persona_model_tiers").length, 0);
+});
+
 test("model tiers: own models toggle, step add/remove, premium tier add/remove and the paid wall clock", async () => {
   const h = harness();
   await drain(h.dom);
@@ -203,7 +221,11 @@ test("model tiers: own models toggle, step add/remove, premium tier add/remove a
   click(h, '[data-pmt-step-add="standard"]');
   assert.ok(h.c.querySelector('[data-pmt-error="standard:step"]'), "an empty model id is refused");
   click(h, '[data-pmt-step-remove="standard:3"]');
-  setValue(h, '[data-pmt-step="standard:2:model"]', "openai/gpt-5.1-mini");
+  choose(h, '[data-pmt-step="standard:2:model"]', "go-tay-mot-ma");
+  assert.ok(h.c.querySelector('[data-pmt-error="standard:step"]'), "a code outside the provider's list is not taken");
+  click(h, "#pmt-standard-step-2-model"); click(h, "#pmt-standard-step-2-model-tab-all");
+  click(h, '[data-picker-option="openai/gpt-5.1-mini"]');
+  assert.equal($(h, '[data-pmt-step="standard:2:model"]').value, "openai/gpt-5.1-mini");
   assert.equal(h.c.querySelector("[data-pmt-error]"), null);
   const off = $(h, "#pmt-standard-own");
   off.checked = false; off.dispatchEvent(new h.w.Event("change", { bubbles: true }));

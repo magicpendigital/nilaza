@@ -5,7 +5,7 @@ import { useFonts } from "expo-font";
 import { EBGaramond_400Regular } from "@expo-google-fonts/eb-garamond";
 import { HankenGrotesk_400Regular, HankenGrotesk_500Medium, HankenGrotesk_600SemiBold } from "@expo-google-fonts/hanken-grotesk";
 
-import { FlexCard, FlexLargeTextOverride, FlexRail, type FlexRailItem } from "../../a2ui";
+import { FlexCard, FlexLargeTextOverride, FlexRail, type FlexCardItem } from "../../a2ui";
 import type { Palette } from "../../theme";
 import { ThemeProvider, useTheme, useThemedStyles } from "../../themeContext";
 import { getFeatureVisual } from "../../visualAssets";
@@ -24,15 +24,15 @@ const zodiac = {
 };
 const noop = () => undefined;
 
-function contentCards(): FlexRailItem[] {
+function contentCards(): FlexCardItem[] {
   return [
     { key: "tarot", card: { kind: "vertical", image: getFeatureVisual("tarot"), title: "Trải bài về bản thân", body: "Lắng nghe điều đang ở trong lòng", action: `Trải bài${NBSP_ARROW}`, onPress: noop } },
     { key: "ask", card: { kind: "compact", icon: <Ionicons name="chatbubble-ellipses-outline" size={20} color="#9FD3CF" />, title: "Nói điều trong lòng", action: `Hỏi Nilaza${NBSP_ARROW}`, onPress: noop } },
     { key: "write", card: { kind: "compact", icon: <Ionicons name="book-outline" size={20} color="#C9828D" />, title: "Viết cho chính mình", action: `Viết vào nhật ký${NBSP_ARROW}`, onPress: noop } }
   ];
 }
-const zodiacCard = (index = 0): FlexRailItem => ({ key: `zodiac-${zodiac.items[index].id}`, card: { kind: "horizontal", image: getFeatureVisual(zodiac.items[index].visual), label: zodiac.label, title: zodiac.items[index].title, body: zodiac.items[index].body, action: `Xem${NBSP_ARROW}`, onPress: noop } });
-const inviteCard: FlexRailItem = { key: "invite", card: { kind: "invite", kicker: "Cung hoàng đạo", title: "Một câu hỏi nhẹ nhàng theo cung của bạn", explanation: "Nhập ngày sinh để Nilaza tính cung Mặt Trời của bạn. Ví dụ:", example: "«Hôm nay, bạn muốn giữ đều đặn việc gì?»", primaryLabel: "Thêm ngày sinh", onPrimary: noop, laterLabel: "Để sau", onLater: noop } };
+const zodiacCard = (index = 0): FlexCardItem => ({ key: `zodiac-${zodiac.items[index].id}`, card: { kind: "horizontal", image: getFeatureVisual(zodiac.items[index].visual), label: zodiac.label, title: zodiac.items[index].title, body: zodiac.items[index].body, action: `Xem${NBSP_ARROW}`, onPress: noop } });
+const inviteCard: FlexCardItem = { key: "invite", card: { kind: "invite", kicker: "Cung hoàng đạo", title: "Một câu hỏi nhẹ nhàng theo cung của bạn", explanation: "Nhập ngày sinh để Nilaza tính cung Mặt Trời của bạn. Ví dụ:", example: "«Hôm nay, bạn muốn giữ đều đặn việc gì?»", primaryLabel: "Thêm ngày sinh", onPrimary: noop, laterLabel: "Để sau", onLater: noop } };
 
 function Switch<T extends string | number | boolean>({ label, value, options, onChange }: { label: string; value: T; options: Array<{ value: T; text: string }>; onChange: (value: T) => void }) {
   const s = useThemedStyles(makeStyles);

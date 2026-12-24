@@ -1,6 +1,7 @@
 import React from "react";
 import { act, fireEvent, render, waitFor, within } from "@testing-library/react-native";
 import { NumerologyReport } from "../NumerologyReport";
+import { NumerologyScreen } from "../NumerologyScreen";
 import { SavedNumerologyReportRow } from "../SavedReportRow";
 import { buildNumerologyMap, localToday } from "../calc";
 import { buildReportPayload } from "../aiPayload";
@@ -35,42 +36,58 @@ const result = {
   createdAt: "2026-11-28T03:00:00.000Z"
 };
 
-test("without a request function: no Sắp có on the card that opens; inside, a table of seven parts, Part 1 from local content and Parts 2-7 dimmed", () => {
+const savedStore = (hash = currentHash()) => memoryStorage({ [numerologyReportStorageKey]: { schemaVersion: 1, numbersHash: hash, ...result } });
+
+test("without a request function: Sắp có and the list of seven parts, with lines from the person's own numbers", () => {
   const screen = render(<NumerologyReport map={map} language="vi" />);
-  expect(screen.queryByTestId("numerology-report-soon")).toBeNull();
-  fireEvent.press(screen.getByTestId("numerology-report-open"));
   expect(screen.getByTestId("numerology-report-soon").props.children).toBe("Sắp có");
-  const toc = screen.getByTestId("numerology-report-toc");
-  for (const part of ["Phần 1 · Con người bạn", "Phần 2 · Họ tên của bạn", "Phần 7 · Ba câu hỏi để viết"]) expect(within(toc).getByText(part)).toBeTruthy();
-  expect(within(screen.getByTestId("numerology-report-part-you")).getByText(/không dùng AI/)).toBeTruthy();
-  expect(screen.getByTestId("numerology-report-locked")).toBeTruthy();
-  expect(within(screen.getByTestId("numerology-report-part-chart")).getByText("Những chữ số có mặt và các đường đầy hoặc trống.")).toBeTruthy();
+  for (const id of ["you", "name", "chart", "year", "pinnacle", "relationship", "questions"]) expect(screen.getByTestId(`numerology-report-part-${id}`)).toBeTruthy();
+  expect(within(screen.getByTestId("numerology-report-part-chart")).getByText(/^Trong ngày sinh của bạn có mặt: 1, 2, 3, 5\./)).toBeTruthy();
   expect(screen.queryByTestId("numerology-report-action")).toBeNull();
+  expect(screen.queryByTestId("numerology-report-consent")).toBeNull();
   expect(screen.queryByText(/\d+:\d+:\d+/)).toBeNull(); // no countdown anywhere
   if (!numerologyReportReviewed) expect(screen.getByTestId("numerology-report-draft")).toBeTruthy();
-  fireEvent.press(screen.getByTestId("numerology-report-close"));
-  expect(screen.getByTestId("numerology-report-card")).toBeTruthy();
 });
 
-test("Premium flow: consent, one request with numbers only, the report is saved on the device and reused", async () => {
+test("Premium on sale and a free account: locked rows, the way to Premium, and no request", () => {
+  const onOpenPremium = jest.fn();
+  const onRequestReport = jest.fn();
+  const screen = render(<NumerologyReport map={map} language="vi" storage={memoryStorage()} onRequestReport={onRequestReport} locked onOpenPremium={onOpenPremium} />);
+  return waitFor(() => expect(screen.getByTestId("numerology-report-premium")).toBeTruthy()).then(() => {
+    expect(screen.queryByTestId("numerology-report-consent")).toBeNull();
+    expect(within(screen.getByTestId("numerology-report-part-chart")).getByText(/Con số nào trong đó bạn thấy giống mình nhất\?/)).toBeTruthy();
+    fireEvent.press(screen.getByTestId("numerology-report-premium"));
+    expect(onOpenPremium).toHaveBeenCalledTimes(1);
+    expect(onRequestReport).not.toHaveBeenCalled();
+  });
+});
+
+test("Premium flow: consent, one request with numbers only, the report is saved on the device and read on the page", async () => {
   const storage = memoryStorage();
   const onRequestReport = jest.fn(async () => ({ kind: "report" as const, report: result }));
-  const screen = render(<NumerologyReport map={map} language="vi" storage={storage} onRequestReport={onRequestReport} />);
-  fireEvent.press(screen.getByTestId("numerology-report-open"));
-  fireEvent.press(screen.getByTestId("numerology-report-action"));
-  expect(within(screen.getByTestId("numerology-report-consent")).getByText(/máy chủ không giữ nội dung/)).toBeTruthy();
+  const onWriteJournal = jest.fn();
+  const screen = render(<NumerologyReport map={map} language="vi" storage={storage} onRequestReport={onRequestReport} onWriteJournal={onWriteJournal} />);
+  await waitFor(() => expect(screen.getByTestId("numerology-report-consent")).toBeTruthy());
+  const consent = within(screen.getByTestId("numerology-report-consent"));
+  expect(consent.getByText(/họ tên và ngày sinh không đi kèm/)).toBeTruthy();
+  expect(consent.getByText(/nhiều nhà cung cấp/)).toBeTruthy();
   fireEvent.press(screen.getByTestId("numerology-report-cancel"));
   expect(onRequestReport).not.toHaveBeenCalled();
+  expect(screen.queryByTestId("numerology-report-consent")).toBeNull();
   fireEvent.press(screen.getByTestId("numerology-report-action"));
   await act(async () => { fireEvent.press(screen.getByTestId("numerology-report-send")); });
 
   expect(onRequestReport).toHaveBeenCalledTimes(1);
   const sent = JSON.stringify((onRequestReport.mock.calls[0] as unknown[])[0]);
   for (const secret of [name, "Linh", "2000", "15/03"]) expect(sent).not.toContain(secret);
+  expect(screen.getByText("Đoạn AI phần một.")).toBeTruthy(); // part 1 open by default
+  fireEvent.press(screen.getByTestId("numerology-report-chip-chart"));
   expect(within(screen.getByTestId("numerology-report-part-chart")).getByText("Đoạn AI về biểu đồ.")).toBeTruthy();
+  fireEvent.press(screen.getByTestId("numerology-report-chip-questions"));
   expect(screen.getByText("3. Câu thứ ba?")).toBeTruthy();
+  fireEvent.press(screen.getByTestId("numerology-report-journal-2"));
+  expect(onWriteJournal).toHaveBeenCalledWith("Câu thứ ba?");
   expect(screen.getByTestId("numerology-report-ai-label")).toBeTruthy();
-  expect(screen.queryByTestId("numerology-report-action")).toBeNull(); // same numbers: reuse, no new request
 
   const saved = readSavedReport(storage.data[numerologyReportStorageKey]);
   expect(saved?.numbersHash).toBe(currentHash());
@@ -78,36 +95,47 @@ test("Premium flow: consent, one request with numbers only, the report is saved 
   expect(JSON.stringify(storage.data[numerologyReportStorageKey])).not.toContain("Linh");
 });
 
-test("a saved report with the same numbers is shown without a button; a changed number set offers Tạo lại", async () => {
-  const same = memoryStorage({ [numerologyReportStorageKey]: { schemaVersion: 1, numbersHash: currentHash(), ...result } });
-  const first = render(<NumerologyReport map={map} language="vi" storage={same} onRequestReport={jest.fn()} />);
-  await waitFor(() => expect(first.getByText("Tạo lúc 28/11/2026")).toBeTruthy());
-  fireEvent.press(first.getByTestId("numerology-report-open"));
-  expect(first.getByTestId("numerology-report-saved")).toBeTruthy();
-  expect(first.queryByTestId("numerology-report-stale")).toBeNull();
-  expect(first.queryByTestId("numerology-report-action")).toBeNull();
+test("a saved report is on the page with no way 'back'; Tạo lại asks first, older numbers are said so", async () => {
+  const onRequestReport = jest.fn();
+  const first = render(<NumerologyReport map={map} language="vi" storage={savedStore()} onRequestReport={onRequestReport} />);
+  await waitFor(() => expect(first.getByTestId("numerology-report-created").props.children).toBe("Tạo 28/11"));
+  expect(first.queryByText("Quay lại Bản đồ số")).toBeNull();
+  expect(first.getByTestId("numerology-report-same")).toBeTruthy();
+  fireEvent.press(first.getByTestId("numerology-report-action"));
+  expect(within(first.getByTestId("numerology-report-consent")).getByText(/thay cho bản đang lưu/)).toBeTruthy();
+  fireEvent.press(first.getByTestId("numerology-report-cancel"));
+  expect(onRequestReport).not.toHaveBeenCalled();
   first.unmount();
 
-  const old = memoryStorage({ [numerologyReportStorageKey]: { schemaVersion: 1, numbersHash: "00000000", ...result } });
-  const second = render(<NumerologyReport map={map} language="vi" storage={old} onRequestReport={jest.fn()} />);
-  await waitFor(() => expect(second.getByText("Tạo lúc 28/11/2026")).toBeTruthy());
-  fireEvent.press(second.getByTestId("numerology-report-open"));
-  expect(second.getByTestId("numerology-report-stale")).toBeTruthy();
-  expect(within(second.getByTestId("numerology-report-action")).getByText("Tạo lại")).toBeTruthy();
+  const second = render(<NumerologyReport map={map} language="vi" storage={savedStore("00000000")} onRequestReport={jest.fn()} />);
+  await waitFor(() => expect(second.getByTestId("numerology-report-stale")).toBeTruthy());
+  expect(second.queryByTestId("numerology-report-same")).toBeNull();
+  expect(second.queryByText(/^Dựa trên:/)).toBeNull(); // never describe an older text with today's numbers
 });
 
-test("premium_required keeps Parts 2-7 dimmed with the Premium note; soon turns the card into Sắp có", async () => {
+test("delete asks once; Giữ lại keeps it, Xóa empties the key and leaves one create button", async () => {
+  const storage = savedStore();
+  const screen = render(<NumerologyReport map={map} language="vi" storage={storage} onRequestReport={jest.fn()} />);
+  await waitFor(() => expect(screen.getByTestId("numerology-report-delete")).toBeTruthy());
+  fireEvent.press(screen.getByTestId("numerology-report-delete"));
+  fireEvent.press(screen.getByTestId("numerology-report-keep"));
+  expect(storage.saveJson).not.toHaveBeenCalled();
+  fireEvent.press(screen.getByTestId("numerology-report-delete"));
+  await act(async () => { fireEvent.press(screen.getByTestId("numerology-report-confirm-delete")); });
+  expect(storage.data[numerologyReportStorageKey]).toBeNull();
+  expect(screen.getByTestId("numerology-report-action")).toBeTruthy();
+});
+
+test("premium_required shows the Premium note and locked rows; soon turns the page into Sắp có", async () => {
   const premium = render(<NumerologyReport map={map} language="vi" storage={memoryStorage()} onRequestReport={jest.fn(async () => ({ kind: "premium_required" as const }))} />);
-  fireEvent.press(premium.getByTestId("numerology-report-open"));
-  fireEvent.press(premium.getByTestId("numerology-report-action"));
+  await waitFor(() => expect(premium.getByTestId("numerology-report-send")).toBeTruthy());
   await act(async () => { fireEvent.press(premium.getByTestId("numerology-report-send")); });
   expect(premium.getByTestId("numerology-report-note").props.children).toBe("Báo cáo tổng hợp nằm trong gói Premium.");
   expect(premium.getByTestId("numerology-report-locked")).toBeTruthy();
   premium.unmount();
 
   const soon = render(<NumerologyReport map={map} language="vi" storage={memoryStorage()} onRequestReport={jest.fn(async () => ({ kind: "soon" as const }))} />);
-  fireEvent.press(soon.getByTestId("numerology-report-open"));
-  fireEvent.press(soon.getByTestId("numerology-report-action"));
+  await waitFor(() => expect(soon.getByTestId("numerology-report-send")).toBeTruthy());
   await act(async () => { fireEvent.press(soon.getByTestId("numerology-report-send")); });
   expect(soon.getByTestId("numerology-report-soon")).toBeTruthy();
   expect(soon.queryByTestId("numerology-report-action")).toBeNull();
@@ -117,11 +145,19 @@ test("a failure offers Thử lại and never saves anything", async () => {
   const storage = memoryStorage();
   const onRequestReport = jest.fn(async () => ({ kind: "unavailable" as const, reason: "busy" as const }));
   const screen = render(<NumerologyReport map={map} language="vi" storage={storage} onRequestReport={onRequestReport} />);
-  fireEvent.press(screen.getByTestId("numerology-report-open"));
-  fireEvent.press(screen.getByTestId("numerology-report-action"));
+  await waitFor(() => expect(screen.getByTestId("numerology-report-send")).toBeTruthy());
   await act(async () => { fireEvent.press(screen.getByTestId("numerology-report-send")); });
   expect(screen.getByTestId("numerology-report-retry")).toBeTruthy();
+  expect(screen.queryByTestId("numerology-report-send")).toBeNull();
   expect(storage.saveJson).not.toHaveBeenCalled();
+});
+
+test("the Number Map page opens straight on the result when a report is saved", async () => {
+  const storage = savedStore();
+  const screen = render(<NumerologyScreen language="vi" storage={storage} initialBirthDate="2000-03-15" onBack={jest.fn()} />);
+  await waitFor(() => expect(screen.getByTestId("numerology-report-delete")).toBeTruthy());
+  expect(screen.getByTestId("number-lifePath")).toBeTruthy();
+  expect(screen.getByTestId("numerology-hero-compare")).toBeTruthy();
 });
 
 test("WhoAmI row: Xem lại shows the saved text, Xóa asks once before deleting", async () => {
@@ -151,20 +187,18 @@ test("2026-12-14: leaving while the report is being written, then coming back, s
   let finish: () => void = () => {};
   const onRequestReport = jest.fn(() => new Promise<{ kind: "report"; report: typeof result }>((resolve) => { finish = () => resolve({ kind: "report", report: result }); }));
   const first = render(<NumerologyReport map={map} language="vi" storage={storage} onRequestReport={onRequestReport} />);
-  fireEvent.press(first.getByTestId("numerology-report-open"));
-  fireEvent.press(first.getByTestId("numerology-report-action"));
+  await waitFor(() => expect(first.getByTestId("numerology-report-send")).toBeTruthy());
   await act(async () => { fireEvent.press(first.getByTestId("numerology-report-send")); });
   expect(onRequestReport).toHaveBeenCalledTimes(1);
   first.unmount(); // Back: the request is not cancelled
 
   const again = render(<NumerologyReport map={map} language="vi" storage={storage} onRequestReport={onRequestReport} />);
-  fireEvent.press(again.getByTestId("numerology-report-open"));
   await waitFor(() => expect(again.getByTestId("numerology-report-loading")).toBeTruthy());
   expect(again.queryByTestId("numerology-report-action")).toBeNull();
   expect(onRequestReport).toHaveBeenCalledTimes(1);
 
   await act(async () => { finish(); });
-  await waitFor(() => expect(within(again.getByTestId("numerology-report-part-chart")).getByText("Đoạn AI về biểu đồ.")).toBeTruthy());
+  await waitFor(() => expect(again.getByText("Đoạn AI phần một.")).toBeTruthy());
   expect(readSavedReport(storage.data[numerologyReportStorageKey])?.numbersHash).toBe(currentHash());
   expect(onRequestReport).toHaveBeenCalledTimes(1);
 });

@@ -66,7 +66,7 @@
     {
       "path": "apps/mobile/App.tsx",
       "reason": "Bộ xử lý Back, chuyển Oracle sang Tarot, nhãn gói, nút nổi.",
-      "sha256": "cbdd84c31a42a3f0c0eff88e2d5ae62ee28e5f6067065da122006dd314dc38ad"
+      "sha256": "480cbfb9aca9f69fc8197d6ca0233df27f254c494716c6eb9d7a911b185f7fb4"
     },
     {
       "path": "apps/mobile/android/app/src/main/java/app/nilaza/mobile/MainActivity.kt",

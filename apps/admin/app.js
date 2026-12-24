@@ -543,6 +543,10 @@ let state = {
   modelRouterExperimentalRoutes: [],
   modelRouterAmbiguousRoutes: [],
   modelRouterHistory: [],
+  // Data class of each provider (list_ai_providers); "ok" only after the server answered.
+  providerClasses: { status: "idle", rows: [] },
+  modelRouteResult: null,
+  modelRouteRejection: null,
   astrologyPromptAdminEndpoint: adminFunctionEndpoint("admin-astrology-prompt-config"),
   astrologyPromptAdminBusy: false,
   astrologyPromptAdminStatus: "Not loaded",
@@ -752,6 +756,8 @@ function persistFeatureDraft(current = feature(), part = "preview") {
   const draft = { ...(state.aiStudioDrafts[current.id] || {}) };
   if (part === "route") {
     for (const key of modelRouteDraftFields) draft[key] = current[key];
+    draft.routeSavedAt = new Date().toISOString();
+    state.modelRouteResult = null;
   }
   if (part === "prompt" || part === "preview") draft.prompt = current.prompt;
   if (part === "context" || part === "preview") {
@@ -764,7 +770,7 @@ function persistFeatureDraft(current = feature(), part = "preview") {
 function clearPublishedModelRouteDraft(current) {
   const draft = state.aiStudioDrafts[current.id];
   if (!draft) return;
-  for (const key of modelRouteDraftFields) delete draft[key];
+  for (const key of [...modelRouteDraftFields, "routeSavedAt"]) delete draft[key];
   if (!Object.keys(draft).length) delete state.aiStudioDrafts[current.id];
   persistAiStudioDrafts();
 }
@@ -777,7 +783,8 @@ function hydrateAiStudioDrafts() {
     const provider = normalizeProviderId(draft.provider);
     const fallbackProvider = normalizeProviderId(draft.fallbackProvider);
     if (providerCatalog[provider]) current.provider = provider;
-    if (typeof draft.model === "string" && draft.model.trim()) current.model = draft.model;
+    // An empty model is a real draft state: the provider was changed and no model has been chosen yet.
+    if (typeof draft.model === "string" && (draft.model.trim() || providerCatalog[provider])) current.model = draft.model.trim();
     if (draft.fallbackProvider === "" || providerCatalog[fallbackProvider]) current.fallbackProvider = fallbackProvider;
     if (typeof draft.fallbackModel === "string") current.fallbackModel = draft.fallbackModel;
     if (Number.isFinite(Number(draft.temperature))) current.temperature = Number(draft.temperature);
@@ -820,6 +827,7 @@ function applyRemoteModelRoutes(routes) {
     max_output_tokens: route.max_output_tokens,
     fallback_when: route.fallback_when,
     safety_policy: route.safety_policy,
+    published_at: route.published_at || null,
     steps: Array.isArray(route.steps) && route.steps.length ? route.steps : null
   }));
   const activeRoutes = eligibleRoutes.filter(route => route.status === "active");
@@ -871,6 +879,9 @@ function clearDraftsOnScopeChange() {
   state.modelRouterRemoteRoutes = [];
   state.modelRouterHistory = [];
   state.modelRouterAdminResult = null;
+  state.providerClasses = { status: "idle", rows: [] };
+  state.modelRouteResult = null;
+  state.modelRouteRejection = null;
   for (let i = 0; i < features.length; i++) {
     for (const key of Object.keys(features[i])) delete features[i][key];
     Object.assign(features[i], JSON.parse(JSON.stringify(aiStudioInitialFeatures[i])));
@@ -882,6 +893,7 @@ window.NilazaClearSensitiveAdminState = () => {
   window.NilazaAiFeatures?.clear();
   window.NilazaAiEvals?.clear();
   window.NilazaModelProviders?.clear();
+  window.NilazaModelPicker?.clear();
   window.NilazaModelCampaigns?.clear();
   window.NilazaContextConfig?.clear();
   window.NilazaPersonaModelTiers?.clear();
@@ -995,47 +1007,211 @@ function renderHeader() {
     healthSummary.textContent = `Tình trạng cấu hình · ${ambiguous ? "Xung đột phiên bản đang chạy" : remoteRoute ? `Bản đang chạy ${remoteRoute.version}` : "Chưa tải bản đang chạy"} · sơ đồ từ mã nguồn, chưa kiểm chứng khi chạy`;
   }
   updatePublishButton();
+  renderDataClassStrip();
 }
 
 function renderModelRouteEditor(current) {
     const draft = hasModelRouteDraft(current);
-    const effectiveRoute = state.modelRouterRemoteRoutes.find((route) => route.feature === modelRouteFeatureId(current.id));
+    const effectiveRoute = runningModelRoute(current);
     const temperature = Number(current.temperature ?? effectiveRoute?.temperature ?? 0.7);
     const maxOutputTokens = Number(current.maxOutputTokens ?? effectiveRoute?.max_output_tokens ?? 2000);
     const reasoning = routeReasoningSetting(current);
+    const viewer = isModelRouteViewer(), locked = viewer ? "disabled" : "";
+    const needed = window.NilazaModelPicker?.featureClass(modelRouteFeatureId(current.id));
+    // Read the lists of every provider on offer, so changing the provider can start from its first suggestion.
+    window.NilazaModelPicker?.ensure(Object.keys(providerCatalog).filter(providerAvailable));
     return `<div class="model-route-form">
       <div class="inspector-section">
-        <p class="helper">Thay đổi được giữ làm nháp trên trình duyệt cho tới khi phát hành lên máy chủ. App vẫn chỉ gọi máy chủ Nilaza. Muốn chuỗi 3–4 bước hoặc nhà cung cấp trực tiếp, dùng trang “Nhà cung cấp & chuỗi model”.</p>
+        <p class="helper">${viewer ? "Bạn chỉ xem. Lưu nháp và phát hành cần quyền quản lý AI." : "Thay đổi được giữ làm nháp trên trình duyệt cho tới khi phát hành lên máy chủ. Muốn chuỗi 3–4 bước, dùng trang “Nhà cung cấp & chuỗi model”."}</p>
       </div>
-      <div class="inspector-section">
-        <label class="helper" for="provider-select">Nhà cung cấp chính</label>
-        <select id="provider-select">${providerOptions(current.provider)}</select>
-        <label class="helper" for="model-select">Model chính · tìm theo tên hoặc mã</label>
-        <input id="model-select" class="input" type="search" list="primary-model-options" autocomplete="off" value="${escapeHtml(current.model)}" placeholder="Tìm model…" />
-        <datalist id="primary-model-options">${modelOptions(current.provider, current.model)}</datalist>
-      </div>
-      <div class="inspector-section">
-        <label class="helper" for="fallback-provider-select">Nhà cung cấp dự phòng</label>
-        <select id="fallback-provider-select">${providerOptions(current.fallbackProvider, true)}</select>
-        <label class="helper" for="fallback-model-select">Model dự phòng · tìm theo tên hoặc mã</label>
-        <input id="fallback-model-select" class="input" type="search" list="fallback-model-options" autocomplete="off" value="${escapeHtml(current.fallbackModel)}" placeholder="Tìm model…" ${current.fallbackProvider ? "" : "disabled"} />
-        <datalist id="fallback-model-options">${modelOptions(current.fallbackProvider, current.fallbackModel)}</datalist>
-      </div>
+      <section class="a5-step" aria-labelledby="model-step-primary">
+        <div class="a5-step__hd"><h4 id="model-step-primary">Bước 1 · Model chính</h4>${needed ? `<span class="a5-chip">Tính năng cần mức dữ liệu: ${escapeHtml(needed)}</span>` : ""}</div>
+        <div class="a5-two">
+          <div class="a5-f"><label class="a5-lbl" for="provider-select">Nhà cung cấp</label><select id="provider-select" ${locked}>${providerOptions(current.provider)}</select></div>
+          ${renderModelField(current, "primary")}
+        </div>
+        ${renderStepClassWarning(current, current.provider)}
+      </section>
+      <section class="a5-step" aria-labelledby="model-step-fallback">
+        <div class="a5-step__hd"><h4 id="model-step-fallback">Bước 2 · Model dự phòng</h4></div>
+        <div class="a5-two">
+          <div class="a5-f"><label class="a5-lbl" for="fallback-provider-select">Nhà cung cấp</label><select id="fallback-provider-select" ${locked}>${providerOptions(current.fallbackProvider, true)}</select></div>
+          ${renderModelField(current, "fallback")}
+        </div>
+        ${renderStepClassWarning(current, current.fallbackProvider)}
+        ${window.NilazaModelPicker ? `<p class="a5-note"><b>${escapeHtml(window.NilazaModelPicker.FALLBACK_ADVICE)}</b> ${escapeHtml(window.NilazaModelPicker.FALLBACK_LOG)}</p>` : ""}
+        <p class="a5-note">Muốn bỏ dự phòng? Chọn “Không dùng dự phòng” ở ô Nhà cung cấp. Màn này không có ô gõ mã.</p>
+      </section>
       <div class="inspector-section route-limits">
-        <div><label class="helper" for="model-temperature">Nhiệt độ</label><input id="model-temperature" class="input" type="number" min="0" max="2" step="0.05" value="${escapeHtml(temperature)}" /></div>
-        <div><label class="helper" for="max-output-tokens">Số token trả lời tối đa</label><input id="max-output-tokens" class="input" type="number" min="64" max="8192" step="1" value="${escapeHtml(maxOutputTokens)}" /></div>
-        <div><label class="helper" for="reasoning-mode">Suy luận ẩn</label><select id="reasoning-mode"><option value="" ${reasoning ? "" : "selected"}>Mặc định của model</option>${reasoningModes.map(([mode, label]) => `<option value="${mode}" ${reasoning?.mode === mode ? "selected" : ""}>${label}</option>`).join("")}</select></div>
-        <div><label class="helper" for="reasoning-max-tokens">Giới hạn token suy luận (không bắt buộc)</label><input id="reasoning-max-tokens" class="input" type="number" min="64" max="8192" step="1" placeholder="Theo mức đã chọn" value="${escapeHtml(reasoning?.maxTokens ?? "")}" ${reasoning && reasoning.mode !== "off" ? "" : "disabled"} /></div>
+        <div><label class="helper" for="model-temperature">Nhiệt độ</label><input id="model-temperature" class="input" type="number" min="0" max="2" step="0.05" value="${escapeHtml(temperature)}" ${locked} /></div>
+        <div><label class="helper" for="max-output-tokens">Số token trả lời tối đa</label><input id="max-output-tokens" class="input" type="number" min="64" max="8192" step="1" value="${escapeHtml(maxOutputTokens)}" ${locked} /></div>
+        <div><label class="helper" for="reasoning-mode">Suy luận ẩn</label><select id="reasoning-mode" ${locked}><option value="" ${reasoning ? "" : "selected"}>Mặc định của model</option>${reasoningModes.map(([mode, label]) => `<option value="${mode}" ${reasoning?.mode === mode ? "selected" : ""}>${label}</option>`).join("")}</select></div>
+        <div><label class="helper" for="reasoning-max-tokens">Giới hạn token suy luận (không bắt buộc)</label><input id="reasoning-max-tokens" class="input" type="number" min="64" max="8192" step="1" placeholder="Theo mức đã chọn" value="${escapeHtml(reasoning?.maxTokens ?? "")}" ${!viewer && reasoning && reasoning.mode !== "off" ? "" : "disabled"} /></div>
         <p class="helper">Chỉ áp dụng với OpenRouter. Token suy luận tính vào số token trả lời tối đa; Tắt là nhanh và rẻ nhất.</p>
         ${reasoningBudgetProblem(current) ? `<div class="warning-card" role="alert"><strong>Không đủ chỗ cho câu trả lời</strong><p class="helper">${escapeHtml(reasoningBudgetProblem(current))}</p></div>` : ""}
         <div class="mini-grid">
           <div class="mini-card"><span>Nguồn cấu hình</span><strong>${draft ? "Nháp trên trình duyệt" : effectiveRoute?.status === "active" ? "Đang chạy trên máy chủ" : "Chưa tải"}</strong></div>
           <div class="mini-card"><span>Định dạng trả lời</span><strong>${escapeHtml(effectiveRoute?.response_schema || current.schema)}</strong></div>
-          <div class="mini-card"><span>Chính</span><strong>${escapeHtml(current.provider)}</strong></div>
-          <div class="mini-card"><span>Dự phòng</span><strong>${escapeHtml(current.fallbackProvider)}</strong></div>
         </div>
       </div>
     </div>`;
+}
+
+function runningModelRoute(current = feature()) {
+  return state.modelRouterRemoteRoutes.find((route) => route.feature === modelRouteFeatureId(current.id)) || null;
+}
+
+// A session that loaded its capability list and lacks ai.manage may open the lists and read, nothing else.
+function isModelRouteViewer() {
+  const capabilities = window.NilazaAdminSession?.capabilities;
+  return Array.isArray(capabilities) && !capabilities.includes("ai.manage");
+}
+
+// The model code is chosen in the shared picker only (apps/admin/model-picker.js, design admin-v5); there is no typed code.
+function renderModelField(current, step) {
+  const primary = step === "primary", id = primary ? "model-select" : "fallback-model-select", label = primary ? "Model chính" : "Model dự phòng";
+  const provider = primary ? current.provider : current.fallbackProvider, value = primary ? current.model : current.fallbackModel;
+  const route = runningModelRoute(current), runningProvider = primary ? route?.primary_provider : route?.fallback_provider;
+  if (!window.NilazaModelPicker) return `<div class="a5-f"><span class="a5-lbl">${label}</span><p class="a5-view">${escapeHtml(value || "Chưa chọn")}</p><p class="a5-help">Không tải được bộ chọn model nên chưa đổi được. Tải lại trang.</p></div>`;
+  return window.NilazaModelPicker.html({
+    id, provider, value, label, scope: current.id, running: runningProvider === provider ? (primary ? route.primary_model : route.fallback_model) || "" : "",
+    readonly: isModelRouteViewer(), disabled: !provider, emptyText: "Không dùng dự phòng",
+    help: primary ? "Chọn từ danh sách của nhà cung cấp, không gõ mã." : provider ? "Dùng khi bước 1 lỗi hoặc bị bỏ qua. Cùng bộ chọn với bước 1." : ""
+  });
+}
+
+function providerClassRow(provider) {
+  return state.providerClasses.status === "ok" ? state.providerClasses.rows.find((row) => row.provider === provider) || null : null;
+}
+
+function classWarningHtml(warning) {
+  return warning ? `<div class="a5-warn" role="note" data-class-warning="${warning.chained ? "skipped" : "sent"}"><p><b>${escapeHtml(warning.title)}</b></p><p>${escapeHtml(warning.body)}</p><div class="a5-warn__act"><a class="a5-link" href="#providers">Mở trang Nhà cung cấp</a></div></div>` : "";
+}
+
+// This editor publishes a plain primary + fallback route, which the server does not hold back by data class.
+function renderStepClassWarning(current, provider) {
+  if (!provider || !window.NilazaModelPicker) return "";
+  return classWarningHtml(window.NilazaModelPicker.classWarning({ provider, providerClass: providerClassRow(provider)?.allowedDataClass, feature: modelRouteFeatureId(current.id), chained: false }));
+}
+
+function modelLabel(provider, model) {
+  return window.NilazaModelPicker?.model(provider, model)?.name || model || "";
+}
+
+function routePairText(provider, model) {
+  return provider && model ? modelLabel(provider, model) : "không dự phòng";
+}
+
+function shortDate(value, withTime = false) {
+  const date = new Date(value ?? NaN);
+  if (Number.isNaN(date.getTime())) return "";
+  const two = (number) => String(number).padStart(2, "0");
+  const day = `${two(date.getDate())}/${two(date.getMonth() + 1)}`;
+  return withTime ? `${two(date.getHours())}:${two(date.getMinutes())} ngày ${day}` : day;
+}
+
+/** What stops this draft from being published, in plain words; [] when nothing is known to be wrong. */
+function modelRouteProblems(current = feature()) {
+  const picker = window.NilazaModelPicker;
+  if (!picker) return [];
+  const problems = [];
+  const check = (provider, model, step) => {
+    if (!model) problems.push(`Chọn model ở ${step} rồi mới phát hành được.`);
+    else if (picker.codeState(provider, model) === "missing") problems.push(`Chọn lại model ở ${step} rồi mới phát hành được.`);
+  };
+  check(current.provider, current.model, "bước chính");
+  if (current.fallbackProvider) check(current.fallbackProvider, current.fallbackModel, "bước dự phòng");
+  return problems;
+}
+
+function renderModelRouteCards(current) {
+  const route = runningModelRoute(current), draft = hasModelRouteDraft(current);
+  const line = (label, provider, model, before) => `<div class="ln"><i>${label}</i><span>${provider && model ? `${escapeHtml(modelLabel(provider, model))}<small>${escapeHtml(providerCatalog[provider]?.label || provider)} · ${escapeHtml(model)}</small>` : provider ? "Chưa chọn model" : "Không dùng"}${before ? `<small>(trước: ${escapeHtml(before)})</small>` : ""}</span></div>`;
+  const live = route
+    ? `<div data-k="live" id="model-live-card"><span class="hd">Đang chạy thật</span>${line("Chính", route.primary_provider, route.primary_model)}${line("Dự phòng", route.fallback_provider, route.fallback_model)}<p class="sub">${shortDate(route.published_at) ? `Phát hành ${shortDate(route.published_at)} · ` : ""}app đang dùng bản này</p></div>`
+    : `<div data-k="none" id="model-live-card"><span class="hd">Đang chạy thật</span><p class="sub">${state.modelRouterLoadedScope ? "Chưa có bản nào trên máy chủ; app dùng mặc định trong mã." : "Chưa tải được bản đang chạy. Bấm Kiểm tra kết nối."}</p></div>`;
+  if (!draft) return live;
+  const changed = (provider, model, oldProvider, oldModel) => route && (provider !== (oldProvider || "") || model !== (oldModel || "")) ? routePairText(oldProvider, oldModel) : "";
+  const savedAt = shortDate(state.aiStudioDrafts[current.id]?.routeSavedAt, true);
+  return `${live}<div data-k="draft" id="model-draft-card"><span class="hd">Bạn có bản nháp chưa phát hành</span>
+    ${line("Chính", current.provider, current.model, changed(current.provider, current.model, route?.primary_provider, route?.primary_model))}
+    ${line("Dự phòng", current.fallbackProvider, current.fallbackModel, changed(current.fallbackProvider || "", current.fallbackModel || "", route?.fallback_provider, route?.fallback_model))}
+    <p class="sub">${savedAt ? `Lưu nháp lúc ${savedAt} · ` : ""}app chưa dùng bản này</p>
+    ${isModelRouteViewer() ? "" : `<div class="act"><button type="button" class="button primary" id="model-draft-publish" ${modelRoutePublishDisabled(current) ? "disabled" : ""}>Phát hành</button><button type="button" class="button ghost" id="model-draft-discard" ${state.modelRouterAdminBusy ? "disabled" : ""}>Bỏ nháp</button></div>`}</div>`;
+}
+
+function modelRoutePublishDisabled(current = feature()) {
+  return !isModelRouterAdminReady() || state.modelRouterAdminBusy || modelRouteProblems(current).length > 0;
+}
+
+function renderModelRouteBar(current) {
+  if (isModelRouteViewer()) return '<p class="a5-view">Bạn chỉ xem. Lưu nháp và phát hành cần quyền quản lý AI.</p>';
+  const route = runningModelRoute(current), problems = modelRouteProblems(current), picker = window.NilazaModelPicker;
+  const times = current.fallbackProvider ? picker?.cheaperTimes(picker.model(current.provider, current.model), picker.model(current.fallbackProvider, current.fallbackModel)) : null;
+  const pair = (provider, model, nextProvider, nextModel) => `${escapeHtml(modelLabel(provider, model) || "chưa chọn")} → ${escapeHtml(nextProvider ? modelLabel(nextProvider, nextModel) || "chưa chọn" : "không dự phòng")}`;
+  return `${route ? `<p class="a5-note"><b>Hiện đang chạy:</b> ${pair(route.primary_provider, route.primary_model, route.fallback_provider, route.fallback_model)}.${hasModelRouteDraft(current) ? ` <b>Bản nháp:</b> ${pair(current.provider, current.model, current.fallbackProvider, current.fallbackModel)}.` : ""}</p>` : ""}
+    ${times ? `<p class="a5-note" id="fallback-price-note">Dự phòng rẻ hơn khoảng ${times} lần (theo giá vào trong danh sách của nhà cung cấp): câu trả lời có thể khác giọng.</p>` : ""}
+    ${problems.length ? `<div class="a5-err" id="model-route-blocked"><span>Chưa phát hành được. ${problems.map(escapeHtml).join(" ")} Bản đang chạy giữ nguyên.</span></div>` : ""}
+    <div><button id="model-router-publish-config" class="button ${isModelRouterAdminReady() ? "primary" : ""}" ${modelRoutePublishDisabled(current) ? "disabled" : ""}>${state.modelRouterAdminBusy ? "Đang xử lý…" : "Xem lại & phát hành"}</button></div>`;
+}
+
+// A provider list arrived or changed: refresh only the parts that depend on it, so an open picker stays open.
+function refreshModelRouteParts() {
+  updatePublishButton();
+  if (state.detail !== "modelRouter" || !canPublishModelRoute()) return;
+  const focusId = document.activeElement?.id;
+  const cards = $("#model-route-cards"), bar = $("#model-route-bar");
+  if (cards) cards.innerHTML = renderModelRouteCards(feature());
+  if (bar) bar.innerHTML = renderModelRouteBar(feature());
+  if (focusId && document.activeElement?.id !== focusId) document.getElementById(focusId)?.focus();
+}
+
+function discardModelRouteDraft() {
+  const current = feature();
+  if (state.modelRouterAdminBusy || !hasModelRouteDraft(current)) return;
+  clearPublishedModelRouteDraft(current);
+  const initial = aiStudioInitialFeatures.find((item) => item.id === current.id) || {};
+  for (const key of modelRouteDraftFields) {
+    if (initial[key] === undefined) delete current[key];
+    else current[key] = JSON.parse(JSON.stringify(initial[key]));
+  }
+  applyRemoteModelRoutes([...state.modelRouterRemoteRoutes, ...state.modelRouterExperimentalRoutes, ...state.modelRouterAmbiguousRoutes]);
+  window.NilazaModelPicker?.settle();
+  $("#draft-status").textContent = "Đã bỏ nháp; bản đang chạy giữ nguyên.";
+  renderAll();
+}
+
+async function loadProviderClasses() {
+  if (typeof window.NilazaAdminRpc !== "function" || !window.NilazaModelPicker || !window.NilazaAdminSession?.userId) return;
+  const scope = modelRouteScope();
+  let next = { status: "error", rows: [] };
+  try {
+    const rows = await window.NilazaAdminRpc("list_ai_providers", {}, "ai.read");
+    if (Array.isArray(rows) && rows.length) next = { status: "ok", rows: rows.filter((row) => row && typeof row.provider === "string" && Object.hasOwn(window.NilazaModelPicker.RANK, row.allowedDataClass)) };
+  } catch { /* shown as "Chưa kiểm được mức dữ liệu", never as "no feature affected" */ }
+  if (scope !== modelRouteScope()) return;
+  state.providerClasses = next;
+  renderDataClassStrip();
+  if (state.detail === "modelRouter") renderDetail();
+}
+
+function featureTitle(id) {
+  const routeId = modelRouteFeatureId(id);
+  return window.NilazaModelProviders?.features.find((item) => item.id === routeId)?.label || features.find((item) => item.id === adminFeatureId(id))?.name || id;
+}
+
+// S16: features whose running chain skips its first step because the provider's data class is too low. No close button.
+function renderDataClassStrip() {
+  const strip = $("#data-class-strip"), picker = window.NilazaModelPicker;
+  if (!strip || !picker) return;
+  const routesRead = state.modelRouterRemoteRoutes.length > 0;
+  const affected = routesRead && state.providerClasses.status === "ok" ? picker.featuresOnFallback(state.modelRouterRemoteRoutes, state.providerClasses.rows) : [];
+  const drafts = features.filter((item) => hasModelRouteDraft(item));
+  strip.innerHTML = affected.length ? `<section class="a5-warn a5-strip" aria-labelledby="data-class-strip-title"><p><b id="data-class-strip-title">Có ${affected.length} tính năng đang chạy dự phòng vì mức dữ liệu</b></p>
+      <p>Nhà cung cấp chính của các tính năng này đang ở mức dữ liệu thấp hơn mức tính năng cần, nên người dùng đang nhận câu trả lời từ bước dự phòng. Tính năng tâm sự và cá nhân xếp trên cùng.</p>
+      <ul class="a5-fbk">${affected.map((item) => `<li><span class="nm">${escapeHtml(featureTitle(item.feature))}</span><span class="a5-chip">${picker.isPrivateTalk(item.feature) ? "tâm sự" : "cá nhân"}</span><button type="button" class="button ghost" data-strip-feature="${escapeHtml(adminFeatureId(item.feature))}" aria-label="Xem lý do: ${escapeHtml(featureTitle(item.feature))}">Xem lý do</button></li>`).join("")}</ul>
+      ${drafts.length ? `<p>Bản nháp chưa phát hành: ${drafts.length} tính năng (${drafts.map((item) => escapeHtml(featureTitle(item.id))).join(", ")}).</p>` : ""}</section>`
+    : routesRead && state.providerClasses.status === "error" ? '<p class="helper a5-strip">Chưa kiểm được mức dữ liệu của các nhà cung cấp.</p>' : "";
 }
 
 // Owner decision 2026-11-01: offer the providers the backend reports as configured (Kiểm tra kết nối);
@@ -1053,10 +1229,11 @@ function providerOptions(selected, includeNone = false) {
     .join("");
 }
 
-function modelOptions(provider, selected) {
-  const models = providerCatalog[provider]?.models || [];
-  if (selected && !models.includes(selected)) models.push(selected);
-  return models.map((model) => `<option value="${escapeHtml(model)}"></option>`).join("");
+// The model a newly chosen provider starts with: the running one when it is that provider's, else the first suggestion,
+// else none (publishing waits until one is chosen).
+function startingModel(provider, runningProvider, runningModel) {
+  if (!provider) return "";
+  return provider === runningProvider && runningModel ? runningModel : window.NilazaModelPicker?.firstSuggestion(provider) || "";
 }
 
 function enabledFields() {
@@ -1258,11 +1435,15 @@ function renderDetail() {
   }
 }
 
+let lastRenderedDetail = "";
 function renderDetailPanel() {
   clearDraftsOnScopeChange();
   monitorWorkflowScope();
   invalidateChangedOraclePreview();
   document.body.dataset.studioSection = studioRouteState().route;
+  // The providers page can change a data class or publish a chain: read both again when leaving it.
+  if (lastRenderedDetail === "providers" && state.detail !== "providers") queueMicrotask(() => { void checkModelRouterConnection(); });
+  lastRenderedDetail = state.detail;
   if (state.detail !== "traceExplorer") clearTraceQaPayload();
   syncStudioRoute();
   if (state.detail !== "feedback") window.NilazaFeedbackInbox?.clear();
@@ -1641,11 +1822,13 @@ function updatePublishButton() {
   button.hidden = locked;
   button.disabled = locked;
   button.title = "";
+  const problems = action === "modelRoute" && !locked ? modelRouteProblems() : [];
+  if (problems.length) button.disabled = true;
   button.dataset.publishMeaning = locked ? "locked" : action === "browserDraft" ? "browser-draft" : "publish";
   const reason = $("#publish-locked-reason");
   if (reason) {
-    reason.hidden = !locked;
-    reason.textContent = locked ? (ownerOnly ? "Chỉ Owner phát hành cài đặt AI. Bạn vẫn xem và soạn nháp ở các mục khác." : publishLockedReason(action)) : "";
+    reason.hidden = !locked && !problems.length;
+    reason.textContent = problems.length ? problems.join(" ") : locked ? (ownerOnly ? "Chỉ Owner phát hành cài đặt AI. Bạn vẫn xem và soạn nháp ở các mục khác." : publishLockedReason(action)) : "";
   }
 }
 
@@ -1704,7 +1887,7 @@ function updateModelRouterAdminButtonState() {
   const publishButton = $("#model-router-publish-config");
   const checkButton = $("#model-router-check-connection");
   const statusPill = $(".model-router-admin-connector .pill");
-  if (publishButton) publishButton.disabled = !ready;
+  if (publishButton) publishButton.disabled = !ready || modelRouteProblems().length > 0;
   if (checkButton) checkButton.disabled = !ready;
   if (statusPill) statusPill.textContent = state.modelRouterAdminStatus;
 }
@@ -1730,7 +1913,7 @@ async function checkModelRouterConnection() {
     state.modelRouterAdminResult = {
       projectHost: body.projectHost, checkedAt: body.checkedAt, contractVersion: body.contractVersion,
       providers: body.providers.map(item => ({ provider: item.provider, secretName: item.secretName, configured: item.configured === true, verification: "not_tested" })),
-      routes: body.routes.map(item => ({ id: item.id, feature: item.feature, version: item.version, status: item.status, primary_provider: item.primary_provider, primary_model: item.primary_model, fallback_provider: item.fallback_provider, fallback_model: item.fallback_model, response_schema: item.response_schema, temperature: item.temperature, max_output_tokens: item.max_output_tokens, fallback_when: item.fallback_when, safety_policy: item.safety_policy, steps: Array.isArray(item.steps) && item.steps.length ? item.steps : null })),
+      routes: body.routes.map(item => ({ id: item.id, feature: item.feature, version: item.version, status: item.status, primary_provider: item.primary_provider, primary_model: item.primary_model, fallback_provider: item.fallback_provider, fallback_model: item.fallback_model, response_schema: item.response_schema, temperature: item.temperature, max_output_tokens: item.max_output_tokens, fallback_when: item.fallback_when, safety_policy: item.safety_policy, published_at: item.published_at, steps: Array.isArray(item.steps) && item.steps.length ? item.steps : null })),
       history: (Array.isArray(body.history) ? body.history : []).map(item => ({ id: item.id, feature: item.feature, version: item.version, status: item.status, primary_provider: item.primary_provider, primary_model: item.primary_model, fallback_provider: item.fallback_provider, fallback_model: item.fallback_model, response_schema: item.response_schema, temperature: item.temperature, max_output_tokens: item.max_output_tokens, fallback_when: item.fallback_when, safety_policy: item.safety_policy, published_at: item.published_at, created_at: item.created_at }))
     };
     state.modelRouterHistory = state.modelRouterAdminResult.history;
@@ -1738,6 +1921,7 @@ async function checkModelRouterConnection() {
     if (body.contractVersion === "model_route_publish_v2" && body.routes.every(route => route.id)) state.modelRouterLoadedScope = scope;
     renderHeader();
     state.modelRouterAdminStatus = "Đã kết nối máy chủ";
+    void loadProviderClasses();
   } catch {
     state.modelRouterAdminStatus = "Không kiểm tra được. Kiểm tra phiên đăng nhập, quyền hoặc kết nối rồi thử lại.";
   } finally {
@@ -1755,6 +1939,7 @@ async function publishModelRouterConfig(review) {
   }
   if (review?.action !== "modelRoute" || !isPublishReviewCurrent(review)) { rejectChangedPublishReview(); return; }
   if (reasoningBudgetProblem()) { closePublishModal(); $("#draft-status").textContent = reasoningBudgetProblem(); return; }
+  state.modelRouteResult = null;
   if (!await window.NilazaRequireCapability?.("ai.manage")) { $("#draft-status").textContent = "Không có quyền phát hành (cần ai.manage)"; return; }
   if (!isPublishReviewCurrent(review)) { rejectChangedPublishReview(); return; }
   if (state.modelRouterLoadedScope !== modelRouteScope()) {
@@ -1786,6 +1971,13 @@ async function publishModelRouterConfig(review) {
     const response = await adminRequest(review.endpoint, reviewedPublishRequest(review, modelRouterAdminHeaders()), "ai.manage");
     const body = await response.json().catch(() => ({ error: "Response was not valid JSON" }));
     if (scope !== modelRouteScope()) return;
+    // Nothing was written: one model code is not in its provider's list. The dialog opens again below with the reason.
+    if (response.status === 422 && body?.code === "model_not_listed" && typeof body.model === "string") {
+      state.modelRoutePendingPublication = null;
+      state.modelRouteRejection = { featureId: review.featureId, provider: normalizeProviderId(body.provider), model: body.model, closest: (Array.isArray(body.closest) ? body.closest : []).find((id) => typeof id === "string" && id && id.length <= 200) || "" };
+      state.modelRouterAdminStatus = "Chưa phát hành được: có một mã model không đúng";
+      return;
+    }
     state.modelRouterAdminResult = body;
     if (response.ok) {
       const config = body.config;
@@ -1807,7 +1999,9 @@ async function publishModelRouterConfig(review) {
         current.maxOutputTokens = payload.maxTokens;
         current.status = "Active";
         clearPublishedModelRouteDraft(current);
+        window.NilazaModelPicker?.settle();
       }
+      if (config.status === "active") state.modelRouteResult = { featureId: review.featureId, skipped: body.modelCheck === "skipped" };
       state.modelRoutePendingPublication = null;
       state.modelRouterAdminStatus = `Đã phát hành ${body.version} (${config.status}); biên nhận khớp. Chưa kiểm chứng khi chạy thật.`;
       $("#draft-status").textContent = unchanged && config.status === "active" ? "Đã phát hành model; biên nhận khớp; chưa kiểm chứng khi chạy" : "Đã lưu bản đã xem lại; các sửa mới hơn trên trình duyệt được giữ";
@@ -1825,8 +2019,12 @@ async function publishModelRouterConfig(review) {
   } finally {
     state.modelRouterAdminBusy = false;
     renderDetail();
+    if (state.modelRouteRejection) openModelRejection();
   }
-  if (state.modelRouterAdminStatus.startsWith("Đã phát hành ")) await checkModelRouterConnection();
+  if (state.modelRouterAdminStatus.startsWith("Đã phát hành ")) {
+    await checkModelRouterConnection();
+    $("#model-route-result")?.scrollIntoView?.({ block: "center" });
+  }
 }
 
 async function publishCouncilAdminConfig() {
@@ -2217,25 +2415,32 @@ function renderModelRouteReferences(current) {
   return `${chain ? `<section class="code-card" aria-label="Chuỗi đang chạy"><strong>Chuỗi đang chạy · chỉ xem</strong><ol>${chain.map(step => `<li>${escapeHtml(step.provider)} · ${escapeHtml(step.model)} · chờ ${escapeHtml(Math.round(Number(step.timeout_ms) / 1000))} giây</li>`).join("")}</ol></section>` : ""}${conflicts.length ? `<section class="warning-card" aria-label="Các bản đang chạy xung đột"><strong>Các bản cùng đang chạy · chỉ xem</strong>${conflicts.map(row).join("")}</section>` : ""}${experimental.length ? `<details><summary>Bản thử nghiệm · chỉ xem, không tính là bản đang chạy (${experimental.length})</summary><p>Đây là các bản lưu trên máy chủ. Chúng không được chọn hay nạp vào trình sửa này. Muốn biết khi chạy thật cần deploy và xem Nhật ký AI.</p>${experimental.map(row).join("")}</details>` : ""}`;
 }
 
+// A running chain does skip a step whose provider may not receive this feature's data.
+function renderChainClassWarning(current) {
+  const picker = window.NilazaModelPicker;
+  if (!picker || state.providerClasses.status !== "ok") return "";
+  const item = picker.featuresOnFallback(state.modelRouterRemoteRoutes, state.providerClasses.rows).find((found) => found.feature === modelRouteFeatureId(current.id));
+  return item ? classWarningHtml(picker.classWarning({ ...item, chained: true })) : "";
+}
+
 function renderModelRouterDetail() {
   const current = feature();
   if (!canPublishModelRoute(current)) {
     const chain = activeModelRouteChain(current);
-    $("#detail-content").innerHTML = `<div class="detail-layout single"><div class="code-card"><p class="eyebrow">Chưa phát hành model ở đây được</p><h3>${hasAmbiguousModelRoutes(current) ? "Cần xử lý các bản cùng đang chạy" : chain ? "Tính năng này dùng chuỗi nhiều bước" : "Tính năng này không có model AI để chọn"}</h3><p>${escapeHtml(modelRouteUnavailableReason(current))}</p>${hasAmbiguousModelRoutes(current) ? `<button id="model-router-check-connection" class="button" ${isModelRouterAdminReady() && !state.modelRouterAdminBusy ? "" : "disabled"}>${state.modelRouterAdminBusy ? "Đang kiểm tra…" : "Kiểm tra kết nối lại"}</button>` : ""}${chain ? '<p><a class="button" href="#providers">Mở Nhà cung cấp & chuỗi model</a></p>' : ""}</div>${renderModelRouteReferences(current)}</div>`;
+    $("#detail-content").innerHTML = `<div class="detail-layout single"><div class="code-card"><p class="eyebrow">Chưa phát hành model ở đây được</p><h3>${hasAmbiguousModelRoutes(current) ? "Cần xử lý các bản cùng đang chạy" : chain ? "Tính năng này dùng chuỗi nhiều bước" : "Tính năng này không có model AI để chọn"}</h3><p>${escapeHtml(modelRouteUnavailableReason(current))}</p>${hasAmbiguousModelRoutes(current) ? `<button id="model-router-check-connection" class="button" ${isModelRouterAdminReady() && !state.modelRouterAdminBusy ? "" : "disabled"}>${state.modelRouterAdminBusy ? "Đang kiểm tra…" : "Kiểm tra kết nối lại"}</button>` : ""}${chain ? '<p><a class="button" href="#providers">Mở Nhà cung cấp & chuỗi model</a></p>' : ""}</div>${chain ? renderChainClassWarning(current) : ""}${renderModelRouteReferences(current)}</div>`;
     return;
   }
-  const remoteRoute = state.modelRouterRemoteRoutes.find((route) => route.feature === modelRouteFeatureId(current.id));
+  const remoteRoute = runningModelRoute(current);
   const hasLocalDraft = hasModelRouteDraft(current);
+  const result = state.modelRouteResult?.featureId === current.id ? state.modelRouteResult : null;
   $("#detail-content").innerHTML = `
     <div class="detail-layout single">
-      <div class="code-card"><p class="eyebrow">Model chính & dự phòng · ${hasLocalDraft ? "nháp trên trình duyệt" : remoteRoute ? `máy chủ: ${escapeHtml(remoteRoute.status)}` : "chưa tải từ máy chủ"}</p><h3>Model chính, dự phòng và giới hạn</h3>${renderModelRouteEditor(current)}</div>
+      <div class="code-card"><p class="eyebrow">Model chính & dự phòng · ${hasLocalDraft ? "nháp trên trình duyệt" : remoteRoute ? `máy chủ: ${escapeHtml(remoteRoute.status)}` : "chưa tải từ máy chủ"}</p><h3>Model chính, dự phòng và giới hạn</h3>
+        ${result ? `<div class="a5-result" id="model-route-result" role="status"><p><b>Đã phát hành, có hiệu lực trong khoảng 1 phút</b></p>${result.skipped ? "<p>Chưa kiểm được mã với nhà cung cấp</p>" : ""}</div>` : ""}
+        <div class="a5-vs" id="model-route-cards">${renderModelRouteCards(current)}</div>
+        ${renderModelRouteEditor(current)}
+        <div class="a5-bar" id="model-route-bar">${renderModelRouteBar(current)}</div></div>
       ${renderModelRouteReferences(current)}
-      <details><summary>Danh mục model · để chọn, không phải bằng chứng về sức khỏe hay chất lượng</summary>
-      <div class="variant-grid">
-        ${Object.entries(providerCatalog).filter(([name]) => name !== "expo" && providerAvailable(name)).map(([name, provider]) => renderProviderCard(name, provider, current)).join("")}
-      </div>
-      <p>Danh mục phía trên giúp tìm model; tình trạng nhà cung cấp bên dưới chỉ xác nhận có khóa. Máy chủ đích hiện ở đầu trang và không đổi được trong phiên này.</p>
-      </details>
       <div class="status-strip" aria-label="Nguồn cấu hình">
         <strong>Nguồn cấu hình:</strong>
         ${hasLocalDraft ? "Đang có nháp trên trình duyệt này; chưa phát hành." : remoteRoute ? `Bản ${escapeHtml(remoteRoute.status)} trên máy chủ: ${escapeHtml(remoteRoute.primary_provider)} / ${escapeHtml(remoteRoute.primary_model)}${remoteRoute.fallback_provider ? ` → ${escapeHtml(remoteRoute.fallback_provider)} / ${escapeHtml(remoteRoute.fallback_model || "")}` : " · không dự phòng"}` : "Chưa tải bản nào từ máy chủ."}
@@ -2270,39 +2475,9 @@ function renderModelRouterDetail() {
           <p>Kiểm tra chỉ đọc; không gọi AI, không phát sinh phí. Có khóa không có nghĩa khóa còn hiệu lực hay còn hạn mức — dùng Kiểm tra khóa ở trang “Nhà cung cấp & chuỗi model”.</p>
           <p>Khóa chỉ lưu trong Supabase Dashboard → Edge Functions → Secrets: OPENAI_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY, DEEPSEEK_API_KEY hoặc OPENROUTER_API_KEY. Không dán khóa vào chat, JWT hay cấu hình model.</p>
           <button id="model-router-check-connection" class="button" ${isModelRouterAdminReady() && !state.modelRouterAdminBusy ? "" : "disabled"}>Kiểm tra kết nối</button>
-          <button id="model-router-publish-config" class="button ${isModelRouterAdminReady() ? "primary" : ""}" ${isModelRouterAdminReady() && !state.modelRouterAdminBusy ? "" : "disabled"}>
-            ${state.modelRouterAdminBusy ? "Đang phát hành…" : "Xem lại & phát hành"}
-          </button>
           ${Array.isArray(state.modelRouterAdminResult?.providers) ? renderModelRouterReadiness() : state.modelRouterAdminResult ? `<pre>${escapeHtml(JSON.stringify(state.modelRouterAdminResult, null, 2))}</pre>` : ""}
         </div>
       </div>
-    </div>
-  `;
-}
-
-function renderProviderCard(name, provider, current) {
-  const isPrimary = current.provider === name;
-  const isFallback = current.fallbackProvider === name;
-  const stateLabel = isPrimary ? "Đang chọn làm chính" : isFallback ? "Đang chọn làm dự phòng" : "Trong danh mục · chưa kiểm tình trạng";
-
-  let fetchButton = "";
-  if (name === "openrouter") {
-    fetchButton = `<button class="button text-button" data-fetch-models="${escapeHtml(name)}" style="padding: 0; font-size: 0.8rem; margin-top: 0.5rem;">Tải danh sách model từ OpenRouter</button>`;
-  }
-
-  return `
-    <div class="variant-card ${isPrimary ? "winner" : ""}">
-      <p class="eyebrow">${escapeHtml(provider.label)}</p>
-      <h3>${escapeHtml(stateLabel)}</h3>
-      <label class="visually-hidden" for="search-provider-${escapeHtml(name)}">Tìm model ${escapeHtml(provider.label)}</label><input type="search" class="input" id="search-provider-${escapeHtml(name)}" data-search-provider="${escapeHtml(name)}" placeholder="Tìm model…" style="width: 100%; margin-bottom: 0.5rem; font-size: 0.8rem; padding: 0.25rem 0.5rem;" />
-      <div class="variable-list" id="model-list-${escapeHtml(name)}" style="max-height: 200px; overflow-y: auto;">
-        ${provider.models.map((model) => `<button data-set-model-provider="${escapeHtml(name)}" data-set-model="${escapeHtml(model)}">${escapeHtml(model)}</button>`).join("")}
-      </div>
-      <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-        <label class="visually-hidden" for="custom-model-${escapeHtml(name)}">Mã model ${escapeHtml(provider.label)} tự nhập</label><input type="text" class="input" style="flex: 1; min-width: 120px; font-size: 0.8rem; padding: 0.25rem 0.5rem;" placeholder="Mã model tự nhập" id="custom-model-${escapeHtml(name)}" />
-        <button class="button" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;" data-add-custom-model="${escapeHtml(name)}">Thêm</button>
-      </div>
-      ${fetchButton}
     </div>
   `;
 }
@@ -2955,6 +3130,8 @@ async function openPublishModal() {
     $("#draft-status").textContent = publishLockedReason(action);
     return;
   }
+  const problems = action === "modelRoute" ? modelRouteProblems() : [];
+  if (problems.length) { $("#draft-status").textContent = problems.join(" "); return; }
   const astrologyPromptPublish = action === "astrologyPrompt";
   const modelCallPublish = action === "modelRoute";
   state.pendingPublish = review;
@@ -2963,7 +3140,10 @@ async function openPublishModal() {
   const payload = review.payload;
   const summary = $("#publish-summary");
   const warning = $("#publish-warning");
-  $("#modal-title").textContent = modelCallPublish ? "Xem lại & phát hành model route" : astrologyPromptPublish ? "Xem lại & phát hành prompt Chiêm tinh (VI + EN)" : "Lưu nháp trên trình duyệt này?";
+  if (warning) warning.hidden = false;
+  const reviewBox = $("#publish-model-review");
+  if (reviewBox) { reviewBox.hidden = !modelCallPublish; reviewBox.innerHTML = modelCallPublish ? renderPublishDiff(payload) : ""; }
+  $("#modal-title").textContent = modelCallPublish ? "Xem lại và phát hành" : astrologyPromptPublish ? "Xem lại & phát hành prompt Chiêm tinh (VI + EN)" : "Lưu nháp trên trình duyệt này?";
   const isPublish = modelCallPublish || astrologyPromptPublish;
   const environment = window.NilazaDescribeEnvironment?.(window.ENV)?.label || "CHƯA RÕ MÔI TRƯỜNG";
   const environmentLine = $("#publish-environment");
@@ -2979,20 +3159,24 @@ async function openPublishModal() {
   const promptReady = Boolean(state.astrologyPromptActive?.vi && state.astrologyPromptActive?.en
     && promptVi.trim().length >= 100 && promptEn.trim().length >= 100 && adminFunctionEndpoint("admin-astrology-prompt-config"));
   if (summary) summary.textContent = modelCallPublish
-    ? `${payload.feature} · ${payload.primary.provider}/${payload.primary.model} · fallback ${payload.fallback?.provider || "none"}/${payload.fallback?.model || "none"} · temperature ${payload.temperature} · max output ${payload.maxTokens} · schema ${payload.responseSchema}. Version ${payload.version}. Target ${backendHost}.`
+    ? `${payload.feature} · ${payload.primary.provider}/${payload.primary.model} · dự phòng ${payload.fallback ? `${payload.fallback.provider}/${payload.fallback.model}` : "không dùng"} · nhiệt độ ${payload.temperature} · tối đa ${payload.maxTokens} token · định dạng ${payload.responseSchema}. Bản ${payload.version}. Máy chủ ${backendHost}.`
     : astrologyPromptPublish
       ? `Publish one atomic VI + EN pair to ${backendHost}. Vietnamese: ${promptVi.length} characters; English: ${promptEn.length} characters. Active versions: vi ${payload.expectedViVersion || "none"}, en ${payload.expectedEnVersion || "none"}. New version ${payload.version}.`
       : "Only this browser draft will be saved. The backend prompt and route will remain unchanged.";
   if (warning) warning.textContent = modelCallPublish
-    ? "Provider health and response quality have not been tested by this publish. Use a synthetic staging request and check its end-to-end trace after publishing."
+    ? "Phát hành không thử chất lượng câu trả lời. Sau khi phát hành, gửi một câu thử rồi xem Nhật ký AI."
     : astrologyPromptPublish
       ? "This replaces the active Astrology prompt in both languages in one transaction. The backend appends its safety and JSON-schema instructions. No provider call is made."
       : "This action does not publish a prompt or activate a backend version.";
   state.publishConfirmBlocked = (modelCallPublish && !modelCallReady) || (astrologyPromptPublish && !promptReady);
   if (confirmButton) {
-    confirmButton.textContent = modelCallPublish ? (modelCallReady ? "Phát hành route" : "Backend connector unavailable")
+    confirmButton.textContent = modelCallPublish ? (modelCallReady ? "Phát hành" : "Chưa kết nối được máy chủ")
       : astrologyPromptPublish ? (promptReady ? "Phát hành cặp prompt" : "Load and review both prompts") : publishButtonLabels.browserDraft;
   }
+  showPublishModal(trigger);
+}
+
+function showPublishModal(trigger) {
   updatePublishConfirmState();
   $("#modal").hidden = false;
   state.publishFocusReturn = { element: trigger, id: trigger?.id || "" };
@@ -3000,6 +3184,48 @@ async function openPublishModal() {
   $(".studio-shell").setAttribute("aria-hidden", "true");
   hideMentionMenu();
   $("#cancel-publish").focus();
+}
+
+/** Running steps beside the steps after publishing. */
+function renderPublishDiff(payload) {
+  const route = runningModelRoute();
+  const cell = (provider, model) => provider && model ? `${escapeHtml(modelLabel(provider, model))}<br><small class="a5-id">${escapeHtml(providerCatalog[provider]?.label || provider)} · ${escapeHtml(model)}</small>` : "Không dùng";
+  const row = (label, before, after) => `<tr class="${before === after ? "" : "changed"}"><th scope="row">${label}</th><td>${before}</td><td>${after}</td></tr>`;
+  const before = (provider, model) => route ? cell(provider, model) : "Chưa có bản trên máy chủ";
+  return `<div class="a5-dlg"><table class="config-table diff-table"><caption class="visually-hidden">So sánh trước và sau khi phát hành</caption><thead><tr><th scope="col">Bước</th><th scope="col">Đang chạy</th><th scope="col">Sau khi phát hành</th></tr></thead><tbody>${row("Chính", before(route?.primary_provider, route?.primary_model), cell(payload.primary.provider, payload.primary.model))}${row("Dự phòng", before(route?.fallback_provider, route?.fallback_model), cell(payload.fallback?.provider, payload.fallback?.model))}</tbody></table></div>`;
+}
+
+// The server refused a code that its provider does not list (HTTP 422): say which one and offer the closest listed code.
+function openModelRejection() {
+  const rejected = state.modelRouteRejection;
+  if (!rejected || rejected.featureId !== state.featureId || state.detail !== "modelRouter" || !$("#modal").hidden) return;
+  const name = window.NilazaModelPicker?.providerName(rejected.provider) || rejected.provider;
+  const step = feature().model === rejected.model && feature().provider === rejected.provider ? "bước chính" : "bước dự phòng";
+  $("#modal-title").textContent = "Xem lại và phát hành";
+  $("#publish-model-review").innerHTML = `<div class="a5-dlg"><div class="a5-msg" data-kind="err" role="alert"><div><b>Chưa phát hành được: có một mã model không đúng</b><span>Mã “${escapeHtml(rejected.model)}” không có trong danh sách của ${escapeHtml(name)}. Có thể do bản nháp cũ gõ tay hoặc model vừa bị gỡ. Bản đang chạy vẫn giữ nguyên, người dùng chưa bị ảnh hưởng.</span></div></div>
+    ${rejected.closest ? `<div class="a5-fix"><span>Có phải bạn muốn <b>${escapeHtml(modelLabel(rejected.provider, rejected.closest))}</b> <span class="a5-id">${escapeHtml(rejected.closest)}</span>?</span><button type="button" class="button primary" id="model-use-closest">Dùng gợi ý này</button></div>` : ""}
+    <div><button type="button" class="button ghost" id="model-choose-again" data-step="${step === "bước chính" ? "model-select" : "fallback-model-select"}">Chọn lại model ở ${step}</button></div></div>`;
+  $("#publish-model-review").hidden = false;
+  $("#publish-summary").textContent = "";
+  $("#publish-environment").textContent = "Chưa ghi gì lên máy chủ.";
+  $("#publish-warning").hidden = true;
+  $("#publish-note-field").hidden = true;
+  $("#confirm-publish").textContent = "Phát hành";
+  state.pendingPublish = null;
+  state.publishConfirmBlocked = true;
+  showPublishModal($("#model-router-publish-config"));
+}
+
+function applyClosestModel() {
+  const rejected = state.modelRouteRejection, current = feature();
+  if (!rejected?.closest || rejected.featureId !== current.id) return;
+  if (current.provider === rejected.provider && current.model === rejected.model) current.model = rejected.closest;
+  if (current.fallbackProvider === rejected.provider && current.fallbackModel === rejected.model) current.fallbackModel = rejected.closest;
+  persistFeatureDraft(current, "route");
+  closePublishModal();
+  renderAll();
+  $("#draft-status").textContent = `Đã chọn ${modelLabel(rejected.provider, rejected.closest)}, chưa phát hành. Xem lại rồi phát hành.`;
+  $("#model-router-publish-config")?.focus();
 }
 
 function publishNoteRequired() {
@@ -3019,6 +3245,7 @@ function updatePublishConfirmState() {
 function closePublishModal() {
   $("#modal").hidden = true;
   state.pendingPublish = null;
+  state.modelRouteRejection = null;
   $(".studio-shell").inert = false;
   $(".studio-shell").removeAttribute("aria-hidden");
   const trigger = state.publishFocusReturn;
@@ -3061,7 +3288,7 @@ async function confirmPublish() {
 
 function renderAll() {
   const focusedEditor = document.activeElement;
-  const focusId = focusedEditor?.matches?.("input, select, textarea") ? focusedEditor.id : "";
+  const focusId = focusedEditor?.matches?.("input, select, textarea, [data-picker-trigger]") ? focusedEditor.id : "";
   const selection = focusId && typeof focusedEditor.selectionStart === "number" ? [focusedEditor.selectionStart, focusedEditor.selectionEnd] : null;
   renderFeatures();
   renderHeader();
@@ -3272,7 +3499,21 @@ document.addEventListener("click", (event) => {
     publishCouncilAdminConfig();
     return;
   }
-  if (event.target.closest("#model-router-publish-config")) {
+  if (event.target.closest("#model-draft-discard")) { discardModelRouteDraft(); return; }
+  if (event.target.closest("#model-use-closest")) { applyClosestModel(); return; }
+  const chooseAgain = event.target.closest("#model-choose-again");
+  if (chooseAgain) { closePublishModal(); document.getElementById(chooseAgain.dataset.step)?.focus(); return; }
+  const stripFeature = event.target.closest("[data-strip-feature]");
+  if (stripFeature) {
+    if (!features.some((item) => item.id === stripFeature.dataset.stripFeature)) return;
+    state.featureId = stripFeature.dataset.stripFeature;
+    state.detail = "modelRouter"; state.nodeId = "model";
+    persistAiStudioUiState();
+    renderAll();
+    $("#detail-content [data-class-warning]")?.scrollIntoView?.({ block: "center" });
+    return;
+  }
+  if (event.target.closest("#model-router-publish-config, #model-draft-publish")) {
     if (reasoningBudgetProblem()) { $("#draft-status").textContent = reasoningBudgetProblem(); return; }
     openPublishModal();
     return;
@@ -3286,59 +3527,6 @@ document.addEventListener("click", (event) => {
     insertMention(mentionButton.dataset.mentionValue);
     return;
   }
-  const setModelButton = event.target.closest("[data-set-model-provider]");
-  if (setModelButton) {
-    feature().provider = normalizeProviderId(setModelButton.dataset.setModelProvider);
-    feature().model = setModelButton.dataset.setModel;
-    persistFeatureDraft(feature(), "route");
-    $("#draft-status").textContent = "Model route saved to draft";
-    state.nodeId = "model";
-    renderAll();
-  }
-
-  const addCustomModelButton = event.target.closest("[data-add-custom-model]");
-  if (addCustomModelButton) {
-    const providerName = addCustomModelButton.dataset.addCustomModel;
-    const input = document.getElementById(`custom-model-${providerName}`);
-    if (input && input.value.trim()) {
-      const newModel = input.value.trim();
-      if (!providerCatalog[providerName].models.includes(newModel)) {
-        providerCatalog[providerName].models.push(newModel);
-      }
-      input.value = "";
-      renderAll();
-    }
-    return;
-  }
-
-  const fetchModelsButton = event.target.closest("[data-fetch-models]");
-  if (fetchModelsButton) {
-    const providerName = fetchModelsButton.dataset.fetchModels;
-    if (providerName === "openrouter") {
-      fetchModelsButton.textContent = "Fetching...";
-      fetchModelsButton.disabled = true;
-      fetch("https://openrouter.ai/api/v1/models")
-        .then(res => res.json())
-        .then(data => {
-          if (data && data.data) {
-            const models = data.data.map(m => m.id);
-            for (const m of models) {
-              if (!providerCatalog.openrouter.models.includes(m)) {
-                providerCatalog.openrouter.models.push(m);
-              }
-            }
-            renderAll();
-          }
-        })
-        .catch(err => {
-          console.error(err);
-          fetchModelsButton.textContent = "Failed to fetch";
-          fetchModelsButton.disabled = false;
-        });
-    }
-    return;
-  }
-
   if (event.target.closest("#publish-button")) openPublishModal();
   if (event.target.closest("#close-modal") || event.target.closest("#cancel-publish")) closePublishModal();
   if (event.target.closest("#confirm-publish")) confirmPublish();
@@ -3392,32 +3580,22 @@ document.addEventListener("change", (event) => {
     $("#draft-status").textContent = "Context prompt mapping saved";
     renderDetail();
   }
-  if (event.target.id === "provider-select") {
-    const current = feature();
-    current.provider = normalizeProviderId(event.target.value);
-    current.model = providerCatalog[current.provider].models[0];
+  if (["provider-select", "model-select", "fallback-provider-select", "fallback-model-select"].includes(event.target.id) && !isModelRouteViewer()) {
+    const current = feature(), route = runningModelRoute(current), value = event.target.value;
+    if (event.target.id === "provider-select") {
+      current.provider = normalizeProviderId(value);
+      current.model = startingModel(current.provider, route?.primary_provider, route?.primary_model);
+    } else if (event.target.id === "fallback-provider-select") {
+      current.fallbackProvider = normalizeProviderId(value);
+      current.fallbackModel = startingModel(current.fallbackProvider, route?.fallback_provider, route?.fallback_model);
+    } else {
+      // Only a code from the provider's own list is accepted, whatever fired the event.
+      const primary = event.target.id === "model-select";
+      if (!window.NilazaModelPicker?.isListed(primary ? current.provider : current.fallbackProvider, value)) { renderDetail(); return; }
+      if (primary) current.model = value; else current.fallbackModel = value;
+    }
     persistFeatureDraft(current, "route");
-    $("#draft-status").textContent = "Primary provider saved to draft";
-    renderAll();
-  }
-  if (event.target.id === "model-select") {
-    feature().model = event.target.value;
-    persistFeatureDraft(feature(), "route");
-    $("#draft-status").textContent = "Primary model saved to draft";
-    renderAll();
-  }
-  if (event.target.id === "fallback-provider-select") {
-    const current = feature();
-    current.fallbackProvider = normalizeProviderId(event.target.value);
-    current.fallbackModel = providerCatalog[current.fallbackProvider]?.models[0] || "";
-    persistFeatureDraft(current, "route");
-    $("#draft-status").textContent = "Fallback provider saved to draft";
-    renderAll();
-  }
-  if (event.target.id === "fallback-model-select") {
-    feature().fallbackModel = event.target.value;
-    persistFeatureDraft(feature(), "route");
-    $("#draft-status").textContent = "Fallback model saved to draft";
+    $("#draft-status").textContent = "Đã lưu nháp model trên trình duyệt này, chưa phát hành.";
     renderAll();
   }
   if (event.target.id === "model-temperature" || event.target.id === "max-output-tokens") {
@@ -3495,23 +3673,6 @@ document.addEventListener("input", (event) => {
     state.traceExplorerQuery = event.target.value;
     return;
   }
-  if (event.target.matches("[data-search-provider]")) {
-    const providerName = event.target.dataset.searchProvider;
-    const list = document.getElementById(`model-list-${providerName}`);
-    if (list) {
-      const query = event.target.value.toLowerCase();
-      const buttons = list.querySelectorAll("button");
-      buttons.forEach(btn => {
-        const modelName = btn.dataset.setModel.toLowerCase();
-        if (modelName.includes(query)) {
-          btn.style.display = "";
-        } else {
-          btn.style.display = "none";
-        }
-      });
-    }
-    return;
-  }
 });
 
 document.addEventListener("keydown", (event) => {
@@ -3558,6 +3719,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const target = $("#environment-status");
   if (target) target.textContent = `Đang ghi vào: ${window.NilazaDescribeEnvironment?.(window.ENV)?.label || "CHƯA RÕ MÔI TRƯỜNG"}`;
 }, { once: true });
+if (window.NilazaModelPicker) window.addEventListener(window.NilazaModelPicker.CHANGED, refreshModelRouteParts);
 window.addEventListener("hashchange", restoreStudioRoute);
 if (Object.hasOwn(studioRouteDetails, location.hash.slice(1).split("?")[0])) restoreStudioRoute();
 else renderAll();

@@ -27,6 +27,10 @@ const tarotActive = {
 };
 const routesBody = (extra = {}) => ({ status: "connected", contractVersion: "model_route_publish_v2", routes: [tarotActive], history: [], stepsSupported: true, providers: [], ...extra });
 
+// What each provider lists (contract provider_models_v1); the first code is its suggestion.
+const MODELS = { openrouter: ["deepseek/deepseek-v4.1-flash", "xiaomi/mimo-v2.6-flash", "openai/gpt-5.4-mini"], anthropic: ["claude-haiku-4-5", "claude-sonnet-4-5", "claude-sonnet-5-5"], gemini: ["gemini-2.5-flash"], openai: ["gpt-4o-mini"], deepseek: ["deepseek-flash"] };
+const modelLists = (url) => ({ ok: true, status: 200, json: async () => ({ status: "ok", contractVersion: "provider_models_v1", checkedAt: "2026-12-24T07:00:00Z", providers: new URL(url).searchParams.get("providers").split(",").map((provider) => ({ provider, state: "ok", fetchedAt: "2026-12-24T07:00:00Z", suggested: MODELS[provider].slice(0, 1), models: MODELS[provider].map((id) => ({ id, name: id, contextWindow: null, inputPerMillion: null, outputPerMillion: null, isNew: false, retiresOn: null })) })) }) });
+
 function harness({ capabilities = ["ai.read", "ai.manage"], providers = providerRows(), routes = routesBody(), rpc, request } = {}) {
   const dom = new JSDOM('<!doctype html><body><main id="mp"></main></body>', { url: "http://localhost/ai-studio.html#providers", runScripts: "outside-only", pretendToBeVisual: true });
   openDoms.add(dom);
@@ -42,6 +46,7 @@ function harness({ capabilities = ["ai.read", "ai.manage"], providers = provider
     throw Object.assign(Error("unexpected"), { code: "" });
   };
   w.NilazaAdminRequest = async (url, init, capability) => {
+    if (/\/admin-ai-provider-models\?/.test(url)) { assert.equal(capability, "ai.read"); return modelLists(url); }
     const body = init.body ? JSON.parse(init.body) : null;
     requests.push({ url, method: init.method, capability, body });
     if (request) { const handled = await request(url, init, capability, body); if (handled) return handled; }
@@ -51,6 +56,9 @@ function harness({ capabilities = ["ai.read", "ai.manage"], providers = provider
   };
   w.eval(read("apps/admin/env-band.js"));
   w.eval(read("apps/admin/unsaved-changes.js"));
+  w.eval(read("apps/admin/model-picker.js"));
+  // Read before the page so a changed provider starts from its first suggestion.
+  w.NilazaModelPicker.ensure(Object.keys(MODELS));
   w.eval(read("apps/admin/model-providers.js"));
   w.NilazaModelProviders.mount(c);
   return { dom, w, c, rpcs, requests, posts: () => requests.filter((item) => item.method === "POST") };
@@ -100,7 +108,7 @@ test("A7: a viewer sees chains and providers read-only, without Kiểm tra khóa
   assert.match(card(h, "tarot_reading").textContent, /chỉ có quyền xem/);
 });
 
-test("A7: the chain editor allows at most 4 steps, catalogue models only, and warns about skipped providers", async () => {
+test("A7: the chain editor allows at most 4 steps, listed models only, and warns about skipped providers", async () => {
   const h = harness();
   await drain(h.dom);
   const tarot = () => card(h, "tarot_reading");
@@ -110,12 +118,37 @@ test("A7: the chain editor allows at most 4 steps, catalogue models only, and wa
   assert.equal(tarot().querySelectorAll(".chain-table tbody tr").length, 4);
   assert.equal(tarot().querySelector('[data-chain-add="tarot_reading"]').disabled, true, "no fifth step");
   setValue(h, '#chain-tarot_reading-2-provider', "anthropic", "change");
-  const models = [...tarot().querySelectorAll("#chain-tarot_reading-2-model option")].map((option) => option.value);
+  assert.equal(tarot().querySelector("#chain-tarot_reading-2-model").value, "claude-haiku-4-5", "starts from the first suggestion");
+  assert.equal(tarot().querySelector("#chain-tarot_reading-2-model").tagName, "BUTTON", "no free-text model field");
+  click(h, "#chain-tarot_reading-2-model"); click(h, "#chain-tarot_reading-2-model-tab-all");
+  const models = [...tarot().querySelectorAll("[data-picker-option]")].map((option) => option.dataset.pickerOption);
   assert.deepEqual(models, ["claude-haiku-4-5", "claude-sonnet-4-5", "claude-sonnet-5-5"]);
-  assert.equal(tarot().querySelector("#chain-tarot_reading-2-model").tagName, "SELECT", "no free-text model field");
+  click(h, '[data-picker-option="claude-sonnet-5-5"]');
+  assert.equal(tarot().querySelector("#chain-tarot_reading-2-model").value, "claude-sonnet-5-5");
+  setValue(h, "#chain-tarot_reading-2-model", "go-tay-mot-ma", "change");
+  assert.equal(tarot().querySelector("#chain-tarot_reading-2-model").value, "claude-sonnet-5-5", "a code outside the list is not taken");
   assert.match(tarot().textContent, /Sẽ bị bỏ qua: đang tắt/);
   setValue(h, '#chain-tarot_reading-3-provider', "deepseek", "change");
   assert.match(tarot().textContent, /chỉ được nhận dữ liệu công khai/);
+});
+
+test("24/12: a refused code (422) is named in the chain dialog with the closest listed code; the decision APIs keep their fixed choice", async () => {
+  const h = harness({ request: async (url, init, capability, body) => body?.status === "active" ? { ok: false, status: 422, json: async () => ({ error: "model_not_listed", code: "model_not_listed", provider: "openrouter", model: "xiaomi/mimo-v2.6-flash", closest: ["openai/gpt-5.4-mini"] }) } : undefined });
+  await drain(h.dom);
+  click(h, '[data-chain-review="tarot_reading"]');
+  setValue(h, "#chain-publish-note", "Phát hành chuỗi để thử");
+  click(h, '[data-chain-publish="tarot_reading"]');
+  await drain(h.dom);
+  assert.match(h.c.querySelector("#chain-dialog").textContent, /Mã “xiaomi\/mimo-v2\.6-flash” không có trong danh sách của OpenRouter/);
+  assert.equal(h.c.querySelector('[data-chain-publish="tarot_reading"]').disabled, true);
+  click(h, "[data-chain-use-closest]");
+  assert.equal(h.c.querySelector("#chain-dialog"), null);
+  assert.equal(h.c.querySelector("#chain-tarot_reading-1-model").value, "openai/gpt-5.4-mini");
+  assert.equal(h.posts().length, 1, "nothing is sent until it is reviewed again");
+  click(h, '[data-chain-add="reader_router"]');
+  setValue(h, "#chain-reader_router-0-provider", "openrouter_decisions", "change");
+  assert.equal(h.c.querySelector("#chain-reader_router-0-model").tagName, "SELECT");
+  assert.equal(h.c.querySelector("#chain-reader_router-0-model").value, "typesafe/jev-1.14");
 });
 
 test("A7: Lưu nháp posts a draft chain with per-step settings and keeps the route's safety policy", async () => {

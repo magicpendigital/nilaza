@@ -179,6 +179,7 @@ import { previousDayKey, visibleStreak } from "./src/features/home/streak";
 import { CardLibrary } from "./src/features/tarot/CardLibrary";
 import { ExploreHome } from "./src/features/explore/ExploreHome";
 import { NumerologyScreen } from "./src/features/numerology/NumerologyScreen";
+import { NumberMapHomeCard } from "./src/features/numerology/NumberMapHomeCard";
 import type { ReportStorage } from "./src/features/numerology/reportStore";
 import { loadSavedName } from "./src/features/numerology/store";
 import { BookQuoteScreen } from "./src/features/bookQuote/BookQuoteScreen";
@@ -3216,6 +3217,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   // TG2a: Bản đồ số opened from the Tarot far-span card returns to the Tarot ask step and opens on Nhịp.
   const [numerologyFromTarot, setNumerologyFromTarot] = useState(false);
   useEffect(() => { if (screen !== "numerology") setNumerologyFromTarot(false); }, [screen]);
+  // "Đọc báo cáo" (Home) and "Xem lại" (Tôi là ai) open the Number Map scrolled to the saved report.
+  const [numerologyOpenReport, setNumerologyOpenReport] = useState(false);
+  // Back from the Number Map goes to where it was opened from; Khám phá unless said otherwise.
+  const [numerologyReturn, setNumerologyReturn] = useState<"explore" | "home" | "profile">("explore");
+  useEffect(() => { if (screen !== "numerology") { setNumerologyOpenReport(false); setNumerologyReturn("explore"); } }, [screen]);
   const [astrologyFocus, setAstrologyFocus] = useState<AstrologyFocus>("soul");
   const [astrologyReport, setAstrologyReport] = useState<AstrologyReport | null>(null);
   const [astrologyGenerating, setAstrologyGenerating] = useState(false);
@@ -4270,6 +4276,15 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     navigate("profile");
     setProfileEntrySection("premium");
   };
+  const openNumerologyReport = (from: "home" | "profile") => {
+    setNumerologyOpenReport(true);
+    setNumerologyReturn(from);
+    navigate("numerology");
+  };
+  const openWhoReads = () => {
+    navigate("profile");
+    setProfileEntrySection("whoReads");
+  };
   const openAppearance = () => {
     dismissThemeNotice();
     navigate("profile");
@@ -4410,7 +4425,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     if (screen === "numerology") {
       // TG1.1: back from the input opened by "Sửa" returns to the result; otherwise Khám phá.
       if (numerologyBackRef.current?.()) return true;
-      navigate(numerologyFromTarot ? "tarot" : "explore");
+      navigate(numerologyFromTarot ? "tarot" : numerologyReturn);
       return true;
     }
     if (screen === "bookQuote") {
@@ -6541,7 +6556,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
               onWriteJournal={(prompt) => { setJournalPrompt(prompt); setJournalEntryToOpen(null); navigate("journal"); }}
               onOpenJournal={() => { setJournalPrompt(null); setJournalEntryToOpen(null); navigate("journal"); }}
               openOnTime={numerologyFromTarot}
-              onBack={() => navigate(numerologyFromTarot ? "tarot" : "explore")} />
+              openReport={numerologyOpenReport}
+              premiumLocked={premiumOnSale && displayedTier === "free"}
+              onOpenPremium={paywallEnabled ? openPremium : undefined}
+              onOpenPrivacy={authState.status === "signed_in" ? openWhoReads : undefined}
+              onBack={() => navigate(numerologyFromTarot ? "tarot" : numerologyReturn)} />
           </View>
         ) : screen === "bookQuote" ? (
           <BookQuoteScreen key={`${scope.key}:${bookQuoteBook ?? ""}`} language={language} book={bookQuoteBook}
@@ -6569,6 +6588,11 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             {screen === "home" && (
               <HomeScreen
                 c={c}
+                numberMap={<NumberMapHomeCard key={scope.key} language={language} now={currentTime} birthDate={birthDate}
+                  storage={scope.userId ? storage : undefined} locked={premiumOnSale && displayedTier === "free"}
+                  onOpen={birthDate ? () => openNumerologyReport("home") : () => { setNumerologyReturn("home"); navigate("numerology"); }}
+                  onReadReport={() => openNumerologyReport("home")}
+                  onWrite={(prompt) => { setJournalPrompt(prompt); setJournalEntryToOpen(null); navigate("journal"); }} />}
                 dailyReminderOn={dailyReminder.enabled}
                 onOpenReminder={() => setScreen("profile")}
                 dailyInsight={effectiveDailyInsight}
@@ -6722,6 +6746,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 onOpenSavedChart={(chart) => { startAstrology("hub"); setAstrologyChartToOpen(chart.id); }}
                 onMakeChart={() => startAstrology("hub")}
                 onOpenNumerology={() => navigate("numerology")}
+                onOpenNumerologyReport={() => openNumerologyReport("profile")}
                 onWriteJournal={() => { setJournalEntryToOpen(null); navigate("journal"); }}
                 onWriteJournalPrompt={(prompt) => { setJournalPrompt(prompt); setJournalEntryToOpen(null); navigate("journal"); }}
                 twoSystemsPremium={displayedTier === "premium"}
@@ -7070,7 +7095,8 @@ function HomeScreen({
   dailyReminderOn,
   onOpenReminder,
   onBookQuote,
-  notice
+  notice,
+  numberMap
 }: {
   c: Copy;
   currentDateKey: string;
@@ -7111,6 +7137,7 @@ function HomeScreen({
   onOpenReminder: () => void;
   onBookQuote?: (book?: BookQuoteBookId) => void;
   notice?: React.ReactNode;
+  numberMap?: React.ReactNode;
 }) {
   const card = todayPulse.card;
   const savedTodayEntry = journalEntries.find((entry) => entry.sourceType === "daily" && entry.sourceId === todayCardSourceId(currentDateKey));
@@ -7128,7 +7155,7 @@ function HomeScreen({
     primaryGoal={profile.goals[0]} zodiac={{ hasBirthDate: zodiacPulse.hasBirthDate, sign: zodiacPulse.sign ?? "", signId: zodiacPulse.signId, line: zodiacPulse.reflection }}
     onJournal={onJournal} onNotifications={onNotifications} unread={unreadNotificationCount}
     latest={homeLatestEntry(journalEntries, currentTime, language)} deckCover={getDeckThumbnailImage(selectedDeck.id)}
-    onOpenRecent={onOpenRecent} onWritePrompt={onWritePrompt} notice={notice}
+    onOpenRecent={onOpenRecent} onWritePrompt={onWritePrompt} notice={notice} numberMap={numberMap}
     bookQuote={onBookQuote ? {
       // The card loads the library-wide line of the day itself (server + 24 h cache); no book: the screen shows the same line.
       onPress: () => onBookQuote()
@@ -9662,6 +9689,7 @@ function ProfileScreen({
   onDeleteSavedChart,
   onMakeChart,
   onOpenNumerology,
+  onOpenNumerologyReport,
   onWriteJournal,
   onWriteJournalPrompt,
   twoSystemsPremium,
@@ -9786,6 +9814,7 @@ function ProfileScreen({
   onDeleteSavedChart: (chart: SavedChart) => void;
   onMakeChart: () => void;
   onOpenNumerology?: () => void;
+  onOpenNumerologyReport?: () => void;
   onWriteJournal: () => void;
   /** Hai hệ cùng nhìn bạn (lô H1): Journal pre-filled with the block question, the displayed tier, the saved birth name. */
   onWriteJournalPrompt: (prompt: string) => void;
@@ -9996,6 +10025,7 @@ function ProfileScreen({
           onDeleteChart={onDeleteSavedChart}
           onMakeChart={onMakeChart}
           onOpenNumerology={onOpenNumerology}
+          onOpenNumerologyReport={onOpenNumerologyReport}
           reportStorage={storage}
           onWriteJournal={onWriteJournal}
           onOpenTwoSystems={() => setProfileSection("twoSystems")}

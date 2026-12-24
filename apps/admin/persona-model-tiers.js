@@ -365,6 +365,23 @@
     const value = displayField(kind, getPath(form.config.tiers[tierKey], path));
     return `<div class="config-field"><label for="${id}">${escape(label)}</label><input class="input" id="${id}" data-pmt-tier="${tierKey}" data-pmt-path="${path}" data-pmt-kind="${kind}" value="${escape(value)}" ${kind === "text" ? "" : 'inputmode="decimal"'} ${attrs} ${editable ? "" : "disabled"}>${help ? `<small class="helper">${escape(help)}</small>` : ""}</div>`;
   }
+  // The code is chosen in the shared picker (model-picker.js, 24/12); nobody types it.
+  function renderStepModel(tierKey, step, index, role, editable) {
+    const picker = window.NilazaModelPicker, value = typeof step?.model === "string" ? step.model : "";
+    if (!picker) return `<span>${escape(role)} · ${escape(value || "chưa chọn")}</span><small class="helper">Không tải được bộ chọn model. Tải lại trang.</small>`;
+    const running = rows().activeRow?.config?.tiers?.[tierKey]?.steps;
+    return picker.html({ id: `pmt-${tierKey}-step-${index}-model`, provider: step?.provider, value, label: `${role} · model`, scope: tierKey,
+      running: (Array.isArray(running) ? running : []).find(item => item?.provider === step?.provider)?.model, readonly: !editable, disabled: !step?.provider,
+      attrs: `data-pmt-step="${tierKey}:${index}:model"` });
+  }
+  // Codes the provider no longer lists, as plain sentences. The database check knows only the code's shape, so this blocks here.
+  function unlistedModels(config) {
+    const picker = window.NilazaModelPicker, found = [];
+    if (picker) for (const key of SPEC.tierKeys) for (const step of Array.isArray(config?.tiers?.[key]?.steps) ? config.tiers[key].steps : []) {
+      if (picker.codeState(step?.provider, step?.model) === "missing") found.push(`${tierName(key, config)}: mã “${step.model}” không còn trong danh sách của ${picker.providerName(step.provider)}. Chọn lại model.`);
+    }
+    return found;
+  }
   function stepRows(tierKey, tier, editable) {
     const steps = Array.isArray(tier.steps) ? tier.steps : [];
     const providerOptions = value => SPEC.providers.map(provider => `<option value="${provider}" ${provider === value ? "selected" : ""}>${provider}</option>`).join("")
@@ -373,11 +390,12 @@
       const id = `pmt-${tierKey}-step-${index}`;
       const role = index === 0 ? "Model chính" : `Model dự phòng ${steps.length > 2 ? index : ""}`.trim();
       return `<div class="param-row" data-pmt-step-row="${tierKey}:${index}"><div class="config-field"><label for="${id}-provider">${role} · nhà cung cấp</label><select class="input" id="${id}-provider" data-pmt-step="${tierKey}:${index}:provider" ${editable ? "" : "disabled"}>${providerOptions(step?.provider)}</select></div>
-        <div class="config-field"><label for="${id}-model">${role} · mã model</label><input class="input" id="${id}-model" data-pmt-step="${tierKey}:${index}:model" value="${escape(step?.model ?? "")}" placeholder="vd. deepseek/deepseek-v4.1-flash" ${editable ? "" : "disabled"}></div>
+        <div class="config-field">${renderStepModel(tierKey, step, index, role, editable)}</div>
         ${editable && steps.length > 1 ? `<button type="button" class="button ghost" data-pmt-step-remove="${tierKey}:${index}" aria-label="Bỏ ${role}">Bỏ</button>` : ""}</div>`;
     }).join("");
     const add = editable && steps.length < SPEC.bounds.maxSteps ? `<button type="button" class="button ghost" data-pmt-step-add="${tierKey}">Thêm model dự phòng</button>` : "";
-    return `<div class="pmt-steps">${list || '<p class="helper">Chưa có model nào.</p>'}${add}</div>`;
+    const advice = steps.length > 1 && window.NilazaModelPicker ? `<p class="a5-note"><b>${escape(window.NilazaModelPicker.FALLBACK_ADVICE)}</b> ${escape(window.NilazaModelPicker.FALLBACK_LOG)}</p>` : "";
+    return `<div class="pmt-steps">${list || '<p class="helper">Chưa có model nào.</p>'}${add}${advice}</div>`;
   }
   function renderTier(tierKey, editable) {
     const config = form.config, tier = config.tiers[tierKey];
@@ -631,6 +649,7 @@
       active.rows = active.rows.map(row => row.version === result.version ? { ...row, ...result } : row.status === "active" ? { ...row, status: "archived" } : row);
       active.dialog = null;
       if (!form.dirty) form.config = null;
+      window.NilazaModelPicker?.settle();
       say("ok", `Đã phát hành phiên bản ${result.version}. Áp dụng trong khoảng 1 phút.`);
       active.statusText = `Đã phát hành phiên bản ${result.version} lúc ${clockTime()}`;
     } catch (error) {
@@ -641,6 +660,8 @@
   }
   function openDialog() {
     if (!active || active.busy || !can("ai.manage")) return;
+    const unlisted = unlistedModels(rows().draftRow?.config);
+    if (unlisted.length) { say("error", `Chưa phát hành được. ${unlisted.join(" ")} Bản đang chạy giữ nguyên.`); render(); return; }
     // A blocked button used to do nothing, with no word why (the Owner pressed it after editing the draft note).
     if (form.dirty) { say("error", "Bạn đã sửa sau lần lưu nháp gần nhất (kể cả ô ghi chú nháp), nên chưa phát hành được bản đang hiện. Bấm Lưu nháp trước, rồi bấm Xem lại & phát hành."); render(); return; }
     if (!rows().draftRow) { say("error", "Chưa có bản nháp trên máy chủ. Bấm Lưu nháp trước, rồi mới phát hành."); render(); return; }
@@ -677,12 +698,6 @@
       markDirty(tierKey, false);
       return;
     }
-    const step = target.dataset.pmtStep;
-    if (step && target.tagName === "INPUT") {
-      const [key, index, field] = step.split(":");
-      const steps = config.tiers?.[key]?.steps;
-      if (Array.isArray(steps) && isObject(steps[Number(index)])) { steps[Number(index)][field] = target.value.trim(); markDirty(key, false); }
-    }
   }
   function onChange(event) {
     if (!editable()) return;
@@ -700,11 +715,14 @@
       }
       markDirty(key, true); return;
     }
-    if (target.dataset.pmtStep && target.tagName === "SELECT") {
-      const [key, index] = target.dataset.pmtStep.split(":");
-      const steps = config.tiers?.[key]?.steps;
-      if (Array.isArray(steps) && isObject(steps[Number(index)])) { steps[Number(index)].provider = target.value; markDirty(key, false); }
-      return;
+    if (target.dataset.pmtStep) {
+      const [key, index, field] = target.dataset.pmtStep.split(":");
+      const step = config.tiers?.[key]?.steps?.[Number(index)], picker = window.NilazaModelPicker;
+      if (!isObject(step)) return;
+      if (field === "provider") { step.provider = target.value; step.model = picker?.firstSuggestion(target.value) || ""; }
+      else if (picker?.isListed(step.provider, target.value)) step.model = target.value;
+      else { render(); return; }
+      markDirty(key, true); return;
     }
     if (target.dataset.pmtReasoning) {
       const key = target.dataset.pmtReasoning, tier = config.tiers[key];
@@ -756,7 +774,7 @@
     const addStep = target.closest("[data-pmt-step-add]")?.dataset.pmtStepAdd;
     if (addStep) {
       const steps = config.tiers[addStep]?.steps;
-      if (Array.isArray(steps) && steps.length < SPEC.bounds.maxSteps) { steps.push({ provider: "openrouter", model: "" }); markDirty(addStep, true); }
+      if (Array.isArray(steps) && steps.length < SPEC.bounds.maxSteps) { steps.push({ provider: "openrouter", model: window.NilazaModelPicker?.firstSuggestion("openrouter") || "" }); markDirty(addStep, true); }
       return;
     }
     const removeStep = target.closest("[data-pmt-step-remove]")?.dataset.pmtStepRemove;

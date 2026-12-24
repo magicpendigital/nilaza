@@ -270,7 +270,7 @@ describe("Lô 5: Nhịp thời gian, Hợp số, Lời nhắn riêng", () => {
     await act(async () => { fireEvent.press(screen.getByText("Xem bản đồ số của mình")); });
     expect(screen.queryByTestId("private-message-card")).toBeNull();
     expect(screen.queryByText("Lời nhắn riêng")).toBeNull();
-    expect(screen.queryByText("Sắp có")).toBeNull();
+    expect(screen.queryByTestId("private-message-soon")).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
     (globalThis as { fetch: unknown }).fetch = original;
   });
