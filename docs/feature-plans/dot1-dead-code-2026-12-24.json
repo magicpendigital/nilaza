@@ -67,22 +67,22 @@
     },
     {
       "path": "apps/mobile/App.tsx",
-      "sha256": "a6abc0df6919307c2cd98a7d57e53cad5c3b0ee401d9bdcf576abaa9ca982f47",
+      "sha256": "e26fe8ba0a37518c00e70e308aacdf17bd8b26139fe4c9214f2d60877b669b91",
       "reason": "File to clean."
     },
     {
       "path": "apps/mobile/src/navigation/backTargets.ts",
-      "sha256": "097d3e6862857c8b11cb6a77cbda92b7c8e76dc645fff41047d55716a2dd9606",
+      "sha256": "8d1b95ca4724856c54472d51fd415eb07b732947a5877f91aa8ca7520417ec21",
       "reason": "Back rules touched by the unreachable Council hub removal."
     },
     {
       "path": "apps/mobile/jest.config.js",
-      "sha256": "0ef0f49fe03f602ef07de0f856e8249ae8f09b57e858682ee0b6fc28dd924f52",
+      "sha256": "d02ee98a1da8113a211271b24e2c1951ced1662d823e62a2479389b203811340",
       "reason": "Jest setup the mount test extends."
     },
     {
       "path": "apps/admin/workflow-catalog.js",
-      "sha256": "7d282fd2bd5aca035ddcbee6eebf443c9653a0120116314502f2fd7593db6663",
+      "sha256": "0a3cb5bee36a2ddd5d08a737bbd603d138ad6d3f608fbfd61a6d6ceb7f05b15b",
       "reason": "Holds the App.tsx digest."
     }
   ],
