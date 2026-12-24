@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "taskId": "privacy-oracle-deletion-draft-2026-12-25",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane legal/privacy drafts: draft wording only (no publication) for the Oracle chat history and its deletion dates.",
+  "goal": "Owner approved on 24/12/2026 drafting the 90-day deletion rule of Oracle chat history (merged in #271) into the privacy policy draft and checking Play Data safety. Nothing is published or filed.",
+  "successCriteria": [
+    "Section 9 exists in the Vietnamese and English privacy drafts, matching the merged code, with a publish condition and unverified points marked.",
+    "The draft records that Play Data safety answers do not change, with the source read and its limit.",
+    "PLAN.md records that the draft exists and is not published."
+  ],
+  "writeScope": [
+    "docs/legal/",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/web public privacy and account deletion pages.",
+    "App, Admin, Edge Functions, SQL, secrets, settings.",
+    "Google Play Console (Owner task)."
+  ],
+  "impact": {
+    "entryPoint": "Owner and lawyer read the draft; no user-facing change.",
+    "dataWrite": "None: documentation only.",
+    "backendContract": "None changed.",
+    "canonicalContract": "apps/mobile/src/features/oracle/historyModel.ts; docs/legal/PRIVACY_DRAFT_2026-12.vi.md.",
+    "adminVisibility": "None: no Admin screen or setting is touched.",
+    "privacySafety": "The draft says history is kept on this device, what is sent to get a reply, what the server records, and when archived chats are deleted. Server AI tracing setting and provider retention are not verified and are marked.",
+    "observability": "None: no logs, traces or metrics change.",
+    "rollback": "Revert the PR.",
+    "surfacesIntentionallyUntouched": "Public privacy page, app, Edge Functions, Play Console.",
+    "agentHandoff": "Agent edits drafts only; publishing and Data safety filing stay Owner actions after the lawyer."
+  },
+  "canonicalContracts": [
+    "apps/mobile/src/features/oracle/historyModel.ts (deletion dates, read only)",
+    "supabase/functions/ai-oracle-turn/handler.ts and index.ts (what the server records, read only)"
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Documentation draft only. No screen, flow or app copy is added or changed."
+  },
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Guardrails and approval boundaries.",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Legal draft route.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Impact brief and validation matrix.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "apps/mobile/src/features/oracle/historyModel.ts",
+      "reason": "Deletion and archive rules.",
+      "sha256": "8c380e2878e35a31ff3ab5b1607d70687f58e6ce56443ed3a68abdf2264d39c2"
+    },
+    {
+      "path": "supabase/functions/ai-oracle-turn/handler.ts",
+      "reason": "Fields recorded for an Oracle turn.",
+      "sha256": "63c5d12222d183219209a12260dbf54c01d4dd11e31f6cd7ade10c1a0f96a05d"
+    },
+    {
+      "path": "supabase/functions/ai-oracle-turn/index.ts",
+      "reason": "Safety and usage events, tracing context.",
+      "sha256": "611be28d9b8f848a91784c563a5cd4e8fe13ed9814bc3658f82ee4ed58a9e34d"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief and approval boundary applied."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Google Play Data safety help read on 25/12/2026; the page was cut off before the end."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://support.google.com/googleplay/android-developer/answer/10787469",
+      "reason": "Whether data kept only on the device must be declared.",
+      "checkedAt": "2026-12-25"
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No authorization or RLS change.",
+    "sensitiveData": "No user data read or written.",
+    "secretsLogging": "No secret or environment value read.",
+    "externalInput": "No new input is accepted by any code.",
+    "dependencies": "No dependency change.",
+    "migrationRelease": "No migration, deploy or release.",
+    "stopCondition": "Stop if it would need publishing, SQL, a deploy, a setting or a secret.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/feature-plans/privacy-oracle-deletion-draft-2026-12-25.json",
+      "docs/legal/PRIVACY_DRAFT_2026-12.en.md",
+      "docs/legal/PRIVACY_DRAFT_2026-12.vi.md"
+    ],
+    "note": "Branch from origin/main 93130ade. This record was written after the two draft files were edited, not before."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --record docs/feature-plans/privacy-oracle-deletion-draft-2026-12-25.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Read section 9 of docs/legal/PRIVACY_DRAFT_2026-12.vi.md.",
+  "residualRisk": "Not reviewed by a lawyer. Server AI tracing setting, AI provider retention and Android device-to-device transfer are not verified. Deletion on the due date is not tried on a real phone.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}

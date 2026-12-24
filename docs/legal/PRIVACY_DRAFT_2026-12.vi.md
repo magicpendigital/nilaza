@@ -139,3 +139,34 @@ Ghi chú nội bộ (không công bố):
 - Nếu bộ lọc sau này mở sang tính năng khác (trò chuyện, Tarot, nhật ký) thì chữ gửi đi sẽ nhạy cảm hơn nhiều: phải sửa mục tương ứng và xin duyệt riêng, không áp dụng tự động.
 - Chọn chạy ngầm (J-shadow) hay chạy thật: Owner quyết ở lô J1; câu chữ trên đúng cho cả hai.
 - Bản tiếng Anh ở tệp `.en.md` chưa được đối chiếu từng chữ; kiểm lại khi công bố.
+
+---
+
+## 9. Mục mới: "Cuộc trò chuyện với Oracle: lưu ở đâu, khi nào bị xóa" (soạn 25/12/2026)
+
+**Điều kiện công bố (bắt buộc):** công bố trước hoặc cùng lúc phát hành bản ứng dụng có «Lịch sử trò chuyện», vì bản đó tự xóa dữ liệu của người dùng. Trước khi công bố phải kiểm những điểm ghi trong ngoặc vuông.
+
+**Hiện tại:** mục "Thông tin bạn chủ động cung cấp" chỉ nói chung là việc lưu cục bộ hoặc đồng bộ phụ thuộc vào phiên bản; chưa nói gì về thời hạn xóa.
+
+**Đề xuất**
+
+> **Lưu ở đâu.** Lịch sử trò chuyện với Oracle lưu trên máy này. Nilaza không đồng bộ Lịch sử đó lên tài khoản và không giữ bản trên máy chủ để khôi phục. Đăng xuất không xóa Lịch sử. "Xuất dữ liệu trên thiết bị" có kèm Lịch sử.
+>
+> **Gửi đi khi trả lời.** Để Oracle trả lời, mỗi lần bạn gửi tin, ứng dụng gửi lên máy chủ Nilaza tin vừa viết, tối đa 8 tin gần nhất của cuộc đang mở (mỗi tin cắt ở 1.500 ký tự), cùng tên gọi, mục tiêu và giọng điệu trong hồ sơ. Máy chủ nhờ một mô hình AI, do nhà cung cấp xử lý dữ liệu thay cho Nilaza, viết câu trả lời. Máy chủ Nilaza không lưu chữ của cuộc trò chuyện Oracle [chỉ công bố sau khi kiểm cài đặt ghi vết AI đang chạy không giữ chữ]. Máy chủ ghi thông tin kỹ thuật gắn với tài khoản (thời điểm, ngôn ngữ, loại yêu cầu, kết quả) và, khi bộ lọc an toàn can thiệp, loại cảnh báo, không kèm chữ của bạn. Nếu bạn chuyển từ Oracle sang Người dẫn hay Hội đồng, những gì bạn gửi ở đó được lưu như mọi cuộc trò chuyện khác. Nhà cung cấp AI có thể giữ nội dung bạn gửi theo chính sách riêng của họ; xóa trong ứng dụng không xóa phần đó [ghi rõ từng nhà cung cấp và thời hạn sau khi kiểm chứng].
+>
+> **Giữ bao nhiêu, bao lâu.**
+> - Mỗi cuộc Oracle chỉ giữ 40 tin gần nhất.
+> - Lịch sử giữ 20 cuộc, tính cả cuộc đang mở. Các cuộc này không tự xóa theo thời gian.
+> - Khi quá 20 cuộc, cuộc có tin cuối của bạn cũ nhất chuyển vào «Đã lưu trữ».
+> - Cuộc trong «Đã lưu trữ» đến hạn xóa vào ngày muộn nhất trong ba mốc: 90 ngày sau tin cuối của bạn; 90 ngày sau lần bạn bấm «Giữ 90 ngày từ hôm nay»; 14 ngày sau khi chuyển vào «Đã lưu trữ».
+> - Từ ngày đến hạn, cuộc đó bị xóa vào lúc bạn mở ứng dụng và không thể khôi phục. Nếu bạn không mở ứng dụng, cuộc đó vẫn còn trên máy.
+> - Nhắn tiếp trong một cuộc đã lưu trữ đưa cuộc đó trở lại Lịch sử. Chỉ đọc thì không đổi thời hạn.
+>
+> **Tự xóa.** Bạn xóa được từng cuộc (kể cả cuộc đang mở) hoặc «Xóa các cuộc cũ». «Xóa chat» trong Hồ sơ xóa cả Lịch sử Oracle. "Xóa dữ liệu trên thiết bị" và xóa tài khoản cũng xóa Lịch sử trên điện thoại bạn đang dùng. Những gì bạn đã lưu vào Nhật ký vẫn ở Nhật ký.
+>
+> Thời hạn trên chỉ áp dụng cho Oracle. Trên máy chủ, hiện Nilaza chưa tự động xóa cuộc trò chuyện với Người dẫn hay Hội đồng.
+
+Ghi chú nội bộ (không công bố):
+- **Data safety trên Google Play: quy tắc xóa này không làm đổi câu trả lời nào.** Tin nhắn gửi đi đã được khai ở «Tin nhắn khác trong app» ([biên nhận 27/11](../release/PLAY_CONSOLE_SETUP_2026-11-27.vi.md)). Lịch sử chỉ nằm ở máy thì không phải khai: Google viết dữ liệu "only processed locally on the user's device and not sent off device does not need to be disclosed" ([trang trợ giúp](https://support.google.com/googleplay/android-developer/answer/10787469), đọc 25/12/2026). Câu hỏi về xóa trên biểu mẫu là người dùng có yêu cầu xóa được không, không đổi. Trang bị cắt khi đọc, nên chưa xác nhận đầy đủ rằng biểu mẫu không hỏi thời hạn lưu: Owner xem lại khi mở biểu mẫu.
+- **Chưa kiểm chứng:** cài đặt ghi vết AI đang chạy trên máy chủ (mã mặc định che chữ); nhà cung cấp AI chính và dự phòng giữ nội dung bao lâu; chuyển máy trực tiếp trên Android (ứng dụng đã tắt sao lưu `allowBackup`, chưa kiểm việc này có chặn chuyển máy không); việc xóa đến hạn trên điện thoại thật.
+- Không viết «chỉ nằm trên máy bạn» (Owner 24/12): nội dung vẫn được gửi đi để trả lời.
