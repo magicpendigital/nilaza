@@ -50,12 +50,12 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "4e6c2b7d86e4ea7ada2e78f6bcd317280826c5fe9b87d47e34ec9a9735e2fa57",
+      "sha256": "3f1a1ac82dd549d3d76eb6f5e9544db109ffd5877f5e9da5e60349733742d270",
       "reason": "Current plan state."
     },
     {
       "path": "docs/OWNER_QUEUE.md",
-      "sha256": "9bc1743f827ed19504249068659e2e48661054e5e8003d6af93d8f5d67be007d",
+      "sha256": "a5cc503569c73dd33bb8ba4e8cae50d2a80c906c92722fbd17d4ba2e7f51865c",
       "reason": "Item M3, partly done by this deploy."
     },
     {

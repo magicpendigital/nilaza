@@ -71,7 +71,7 @@ Owner chốt: mặc định Anthropic `claude-sonnet-5-5` gọi thẳng (effort 
 |---|---|---|---|
 | M1 | Đặt mức dữ liệu của Anthropic trong Admin từ «personal» lên «sensitive»; không đổi thì tính năng nhạy cảm (chat, Oracle, Hội đồng, Chiêm tinh, Thần số học) bỏ qua Sonnet và dùng dự phòng DeepSeek. Cần khớp điều khoản dữ liệu của Anthropic và trang «Ai đọc được chuyện bạn kể» | Owner | Cài đặt Admin (riêng) |
 | M2 | Phát hành các route Sonnet cho Oracle, chat, Chiêm tinh (đang nháp) và đổi các route còn DeepSeek/Xiaomi (Hội đồng, Hằng ngày, Ghi chú Tarot, Thần số học): bấm «Phát hành» trong Admin hoặc agent soạn gói SQL kèm mã băm | Owner hoặc agent soạn, Owner duyệt | SQL/Admin (riêng, theo mã băm) |
-| M3 | Triển khai lại các hàm Edge dùng route mặc định và gợi ý người dẫn (ghim DeepSeek). ✅ `ai-persona-chat` v31 (24/12, [biên nhận](release/persona-chat-dot0-2026-12-24/RECEIPT.vi.md)); các hàm khác còn chờ | Agent soạn danh sách, Owner duyệt | Deploy (riêng) |
+| M3 | Triển khai lại các hàm Edge dùng route mặc định và gợi ý người dẫn (ghim DeepSeek). `ai-council` đã deploy 24/12 (v20); ✅ `ai-persona-chat` v31 (24/12, [biên nhận](release/persona-chat-dot0-2026-12-24/RECEIPT.vi.md)); các hàm khác còn chờ | Agent soạn danh sách, Owner duyệt | Deploy (riêng) |
 | M4 | Owner báo đã bật Gemini và OpenAI, nhưng đọc DB 22/12 chỉ thấy Anthropic và OpenRouter bật; Owner xem lại trong Admin | Owner | Cài đặt Admin |
 
 ## B3. Lô C — Admin chọn model từ danh sách nhà cung cấp (thiết kế Owner duyệt 24/12/2026)

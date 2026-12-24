@@ -1,6 +1,6 @@
 # Gói xin duyệt deploy: `ai-council` báo số lượt còn lại (22/12/2026)
 
-**Chưa deploy.** Chờ Owner duyệt (hạng mục riêng, không nằm trong duyệt gộp PR).
+**Đã deploy 24/12/2026** (Owner chọn «Deploy từ main»): `ai-council` phiên bản 20. Kết quả ở mục 7.
 
 ## 1. Đổi gì
 - Máy chủ `ai-council` thêm trường tùy chọn `quota` vào phản hồi thành công: `turnsLeftToday` (số lượt hỏi còn lại hôm nay) và, ở lượt mở đầu, `councilsLeftToday`. Số lấy từ kết quả của hàm claim hiện có (`remaining`), nên đúng với số lượt Admin đặt và với lượt hoàn.
@@ -28,3 +28,11 @@ Deploy lại bản `ai-council` trước đó từ `main` ở commit ngay trư�
 
 ## 6. Chưa kiểm chứng
 Chưa thử trên máy chủ thật và điện thoại thật. Đã chạy Deno test (35 test của `ai-council` và `daily-attempts` xanh) và jest.
+
+## 7. Kết quả deploy (24/12/2026)
+- Từ `main` commit `4ab1aeba`; 5 tệp ở mục 3 khớp mã băm trước khi deploy.
+- Trước deploy: bản 19 khác `main` ở 5 tệp: 3 tệp của gói này và `_shared/model-router.ts` (chỉ đổi tên nhà cung cấp/model mặc định, PR #260), `_shared/model-provider.ts` (chỉ một dòng chú thích).
+- Đọc DB (chỉ đọc): route `ai_council` đang phát hành là `deepseek/deepseek-v4.1-flash`, dự phòng `xiaomi/mimo-v2.6-flash`; route này được ưu tiên hơn mặc định trong mã, nên model của Hội đồng không đổi.
+- Sau deploy: `ai-council` ACTIVE phiên bản 20, `verify_jwt` bật; 33 tệp đang chạy khớp `main`; yêu cầu dò OPTIONS trả 200, POST không đăng nhập trả 401.
+- **Chưa kiểm chứng:** chưa có lượt hỏi đã đăng nhập nào qua bản 20; dòng «còn N lượt» chưa thử trên điện thoại.
+- Hoàn tác: deploy lại `ai-council` từ `main` ở commit ngay trước PR #261. Bản đó vẫn mang mặc định model mới, như đã ghi ở trên.
