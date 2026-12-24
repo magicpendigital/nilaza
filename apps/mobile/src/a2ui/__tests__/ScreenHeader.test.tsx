@@ -36,7 +36,7 @@ it("keeps 48 targets and lets a long title wrap", () => {
 
 it("names the back button of the older sub-screen bar and drops its empty right button", () => {
   const onLeft = jest.fn();
-  inTheme("dark", <SubflowTopBar title="Riêng tư và dữ liệu" onLeft={onLeft} />);
+  inTheme("dark", <SubflowTopBar title="Riêng tư và dữ liệu" leftLabel="Quay lại" onLeft={onLeft} />);
   expect(screen.getAllByRole("button")).toHaveLength(1);
   fireEvent.press(screen.getByLabelText("Quay lại"));
   expect(onLeft).toHaveBeenCalledTimes(1);

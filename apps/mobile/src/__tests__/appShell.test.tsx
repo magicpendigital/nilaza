@@ -342,6 +342,16 @@ describe("App shell", () => {
     expect(await pressAndroidBack()).toBe(false);
   });
 
+  it("names the back arrow of a Me page in the app's language", async () => {
+    await openApp();
+    for (const tap of [tab("Me"), text("Other notifications")]) {
+      tap();
+      await settle();
+    }
+    expect(screen.getByLabelText("Back")).toBeTruthy();
+    expect(screen.queryByLabelText("Quay lại")).toBeNull();
+  });
+
   it.each([
     ["chat", "oracle"], ["journal", "journal"], ["profile", "me"], ["tarot", "tarotStart"], ["astrology", "astrology"]
   ] as const)("a push that opens %s returns to the page it interrupted", async (targetRoute, arrival) => {

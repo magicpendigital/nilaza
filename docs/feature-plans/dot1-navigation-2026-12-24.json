@@ -62,7 +62,7 @@
     },
     {
       "path": "apps/mobile/App.tsx",
-      "sha256": "27fb4e4176511427b0237bc1221e0331e729ec96422992ab42674d3cc083b2f4",
+      "sha256": "32d579177ee880c13b85d0c40da958c35259ba195f46a5624d3c34e89d117048",
       "reason": "Holds every screen change and the Android Back handler."
     },
     {
@@ -72,12 +72,12 @@
     },
     {
       "path": "apps/mobile/src/__tests__/appShell.test.tsx",
-      "sha256": "706c96b6a4000ff071718026c484a2c9676b159f49ad470a69af75e85177361a",
+      "sha256": "8f2962221d829914c3429b631807e46cbc8b3c0945e5c904d59c8caca68e44fa",
       "reason": "App mount test that records what Back does."
     },
     {
       "path": "apps/admin/workflow-catalog.js",
-      "sha256": "8f9181f047673c05a63f21794fd3dafd68d05332271ed65e1aa107307046bbbe",
+      "sha256": "90d7fb22a7f187040cf8cb10b5984e56ad1d0a09314fa1dd0663ede4ffd82066",
       "reason": "Holds the App.tsx digest."
     }
   ],

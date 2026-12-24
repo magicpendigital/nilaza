@@ -251,7 +251,7 @@ export function LanguageSelector({ language, onChange }: { language: Language; o
 }
 
 /** ScreenHeader "stack" for callers not migrated yet. Pass leftLabel in the app language; new code uses ScreenHeader. */
-export function SubflowTopBar({ title, leftLabel = "Quay lại", onLeft }: { title: string; leftLabel?: string; onLeft: () => void }) {
+export function SubflowTopBar({ title, leftLabel, onLeft }: { title: string; leftLabel: string; onLeft: () => void }) {
   return <ScreenHeader kind="stack" backLabel={leftLabel} onBack={onLeft} title={title} />;
 }
 

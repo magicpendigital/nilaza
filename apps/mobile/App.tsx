@@ -9409,7 +9409,7 @@ function ProfileScreen({
         <AppearanceScreen language={language} value={theme.preference} shownScheme={theme.appScheme}
           onChange={theme.setPreference} onBack={goBack} />
       ) : (
-        <SubflowTopBar title={detailTitles[profileSection]} onLeft={goBack} />
+        <SubflowTopBar title={detailTitles[profileSection]} leftLabel={language === "vi" ? "Quay lại" : "Back"} onLeft={goBack} />
       )}
 
       {profileSection === "whoAmI" ? (

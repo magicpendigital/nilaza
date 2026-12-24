@@ -458,14 +458,20 @@
       "page": "dot1-main-2026-12-24",
       "title": "Đợt 1 · Thành phần chung",
       "group": "Đợt 1 · Năm màn chính (Owner duyệt 24/12, chưa có mã)",
-      "status": "missing",
+      "status": "partial",
       "verification": "code-read",
       "code": [
-        "apps/mobile/src/theme.ts"
+        "apps/mobile/src/theme.ts",
+        "apps/mobile/src/a2ui/index.tsx",
+        "apps/mobile/src/a2ui/Button.tsx",
+        "apps/mobile/src/a2ui/Chip.tsx",
+        "apps/mobile/src/a2ui/ScreenHeader.tsx",
+        "apps/mobile/src/a2ui/Sheet.tsx",
+        "apps/mobile/src/a2ui/StateFrame.tsx"
       ],
       "gaps": [
-        "Owner duyệt mẫu 24/12; chưa viết mã.",
-        "App chưa có bộ đầu trang, nút, chip, tấm trượt và khung trạng thái dùng chung như bản vẽ."
+        "Bộ chung đã có (24/12); tấm trượt và khung trạng thái chưa màn nào dùng.",
+        "Năm màn chính chưa dựng lại theo bản vẽ; chưa thử trên điện thoại."
       ],
       "plannedStep": "UX1"
     },
