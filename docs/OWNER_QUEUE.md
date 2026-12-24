@@ -76,11 +76,11 @@ Owner chốt: mặc định Anthropic `claude-sonnet-5-5` gọi thẳng (effort 
 
 ## B3. Lô C — Admin chọn model từ danh sách nhà cung cấp (thiết kế Owner duyệt 24/12/2026)
 
-Điều kiện Owner đã nhận: lô này **không đổi giá hay hạn mức của khách**; đổi giá/hạn mức sau này cần thiết kế riêng và báo trước, không đếm ngược. Mã xong ([hồ sơ](feature-plans/admin-model-picker-2026-12-22.json)); chưa deploy, chưa chạy với nhà cung cấp thật.
+Điều kiện Owner đã nhận: lô này **không đổi giá hay hạn mức của khách**; đổi giá/hạn mức sau này cần thiết kế riêng và báo trước, không đếm ngược. Đã gộp `main` (#265, 24/12). Hàm `admin-ai-provider-models` đã deploy 24/12 (P1); `admin-model-router-config` chưa deploy (P3). Chưa gọi nhà cung cấp thật ([hồ sơ](feature-plans/admin-model-picker-2026-12-22.json)).
 
 | # | Việc | Ai làm | Loại duyệt |
 |---|---|---|---|
-| P1 | Deploy hàm mới `admin-ai-provider-models` (chỉ đọc, quyền `ai.read`, không ghi DB) | Agent soạn, Owner duyệt | Deploy (riêng) |
+| P1 | ✅ Xong 24/12/2026 (Owner duyệt): deploy hàm mới `admin-ai-provider-models` (chỉ đọc, quyền `ai.read`, không ghi DB) từ `main` khớp `8f2b362e`; phiên bản 1 ACTIVE; gọi không token trả 401. Chưa thử bằng tài khoản Admin nên chưa biết nhà cung cấp nào đã có khóa | Agent đã làm | Đã duyệt |
 | P2 | Trước P3: mở Admin → bộ chọn Anthropic và kiểm các mã đang dùng có trong danh sách thật (nhà cung cấp có thể chỉ liệt kê tên có ngày, khi đó bước kiểm mã sẽ từ chối tên ngắn) | Owner | Xem trong Admin |
 | P3 | Deploy hàm sửa `admin-model-router-config` (từ chối mã model không có trong danh sách khi phát hành; hợp đồng `model_route_publish_v2` không đổi) | Agent soạn, Owner duyệt | Deploy (riêng) |
 | P4 | **Quyết định:** trình soạn đơn giản «1 chính + 1 dự phòng» không bị chặn theo mức dữ liệu (chỉ tuyến có chuỗi bước mới bị chặn). Giao diện hiện câu «Bước này vẫn chạy, chưa bị chặn…» thay câu đã duyệt «sẽ bị bỏ qua». Duyệt câu thay thế, và quyết có cho máy chủ chặn cả tuyến 1+1 không (việc riêng, cần thiết kế và duyệt) | Owner | Quyết định |
