@@ -17,10 +17,12 @@ import {
 } from "../../a2ui";
 import { ChatKeyboardView } from "../../a2ui/keyboard";
 import { chatV5Copy } from "../chat/chatV5Copy";
+import { councilLibraryCopy } from "../council/libraryCopy";
 import { radius, spacing, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import { Language, OracleActionCard, OracleTurn } from "../../types";
 import { CrisisSupportCard, crisisSupportCopy } from "../safety/CrisisSupportCard";
+import { historyCopy } from "./historyCopy";
 import { buildOracleDoors, type OracleDoorContext } from "./oracleDoors";
 
 const oracleAvatar = require("../../../assets/runtime/brand/open-reflection-v1/logo/symbol-ivory.png");
@@ -44,6 +46,17 @@ type OracleRoomProps = {
   onChangeInput: (text: string) => void;
   onNew: () => void;
   onOpenJournal?: () => void;
+  /** «Lịch sử trò chuyện» in the ⋮ menu. */
+  onOpenHistory?: () => void;
+  /** «Xem các Hội đồng mẫu» under a Council door. */
+  onOpenLibrary?: () => void;
+  /** History has not been opened yet: the menu row carries «MỚI». */
+  historyIsNew?: boolean;
+  /** A line above the chat: an archived chat being read, or one that was just reopened. */
+  banner?: { text: string; actionLabel?: string; onAction?: () => void };
+  /** A short message over the composer, such as «Cuộc trước được giữ trong Lịch sử · Xem». */
+  notice?: { text: string; actionLabel?: string; onAction?: () => void };
+  onNoticeDone?: () => void;
   /**
    * Opens the privacy page «Ai đọc được chuyện bạn kể» from the ⓘ sheet (CV5). Pass it only for a signed-in person:
    * without it the sheet shows a line that asks to sign in instead of a link.
@@ -71,6 +84,12 @@ export function OracleRoom({
   onChangeInput,
   onNew,
   onOpenJournal,
+  onOpenHistory,
+  onOpenLibrary,
+  historyIsNew = false,
+  banner,
+  notice,
+  onNoticeDone,
   onOpenWhoReads,
   onRateTurn,
   onReport,
@@ -84,6 +103,8 @@ export function OracleRoom({
   const inputRef = useRef<TextInput>(null);
   const v5 = chatV5Copy(language);
   const copy = v5.oracle;
+  const history = historyCopy(language);
+  const library = councilLibraryCopy(language);
   const typing = input.trim().length > 0;
   // CV4: a tapped starter only fills the box. While the box holds exactly a starter the list stays (that one is marked),
   // so the person can pick another; once they edit it, the list hides like any typing.
@@ -101,6 +122,13 @@ export function OracleRoom({
     const timer = setTimeout(() => setToastVisible(false), 4000);
     return () => clearTimeout(timer);
   }, [toastVisible]);
+
+  const noticeText = notice?.text;
+  useEffect(() => {
+    if (!noticeText) return undefined;
+    const timer = setTimeout(() => onNoticeDone?.(), 6000);
+    return () => clearTimeout(timer);
+  }, [noticeText]);
 
   const lastOracleTurn = [...turns].reverse().find((turn) => turn.role === "oracle");
   const lastSaveable = [...turns].reverse().find((turn) => turn.role === "oracle" && !turn.safety);
@@ -146,10 +174,18 @@ export function OracleRoom({
             menuActions={[
               {
                 id: "new-oracle",
-                label: language === "vi" ? "Oracle mới" : "New Oracle chat",
+                label: history.menuNew,
+                hint: onOpenHistory ? history.menuNewHint : undefined,
                 icon: "add-circle-outline",
                 onPress: onNew
               },
+              ...(onOpenHistory ? [{
+                id: "history",
+                label: history.menuHistory,
+                badge: historyIsNew ? history.newBadge : undefined,
+                icon: "time-outline",
+                onPress: onOpenHistory
+              }] : []),
               {
                 id: "save-journal",
                 label: v5.menu.saveToJournal,
@@ -174,6 +210,7 @@ export function OracleRoom({
         composer={
           <View style={styles.composerWrap}>
             {toastVisible ? <ChatToast actionLabel={onOpenJournal ? v5.toast.view : undefined} onAction={onOpenJournal} text={v5.toast.saved} /> : null}
+            {notice && !toastVisible ? <ChatToast actionLabel={notice.actionLabel} onAction={notice.onAction} text={notice.text} /> : null}
             {limitReached ? (
               <ChatLimitBox body={copy.limitBody} title={copy.limitTitle} />
             ) : (
@@ -229,6 +266,17 @@ export function OracleRoom({
           </View>
         ) : null}
 
+        {banner ? (
+          <View style={styles.banner}>
+            <Text style={styles.bannerText}>{banner.text}</Text>
+            {banner.actionLabel ? (
+              <Pressable accessibilityRole="button" onPress={banner.onAction} style={styles.bannerButton}>
+                <Text style={styles.bannerButtonText}>{banner.actionLabel}</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
+
         {turns.map((turn, index) => {
           const isLast = index === turns.length - 1;
           const isLastOracle = turn.id === lastOracleTurn?.id;
@@ -278,8 +326,8 @@ export function OracleRoom({
                   {doors.map((door) => {
                     const used = usedDoors.has(`${turn.id}:${door.id}`);
                     return (
+                      <View key={door.id} style={styles.door}>
                       <ChatDoorCard
-                        key={door.id}
                         a11yTitle={door.a11yTitle}
                         aiBadge={door.aiBadge}
                         dimmed={!isLastOracle}
@@ -296,6 +344,17 @@ export function OracleRoom({
                         text={door.text}
                         title={door.title}
                       />
+                      {door.card.kind === "open_council" && onOpenLibrary ? (
+                        <Pressable accessibilityRole="button" accessibilityLabel={library.entryTitle} onPress={onOpenLibrary} style={styles.libraryLink}>
+                          <Ionicons name="albums-outline" size={18} color={colors.gold} />
+                          <View style={styles.libraryCopy}>
+                            <Text style={styles.libraryTitle}>{library.entryTitle}</Text>
+                            <Text style={styles.libraryHint}>{library.entryHint}</Text>
+                          </View>
+                          <Ionicons name="chevron-forward-outline" size={16} color={colors.gold} />
+                        </Pressable>
+                      ) : null}
+                      </View>
                     );
                   })}
                 </View>
@@ -347,6 +406,23 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     marginHorizontal: spacing.md,
     marginTop: spacing.xs
   },
+  banner: {
+    backgroundColor: colors.accentSoft,
+    borderColor: colors.accentBorder,
+    borderRadius: radius.card,
+    borderWidth: 1,
+    gap: spacing.xs,
+    marginHorizontal: spacing.md,
+    padding: spacing.md
+  },
+  bannerText: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
+  bannerButton: { alignSelf: "flex-start", borderColor: colors.accentBorder, borderRadius: radius.control, borderWidth: 1, justifyContent: "center", minHeight: 44, paddingHorizontal: spacing.md },
+  bannerButtonText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
+  door: { gap: 2 },
+  libraryLink: { alignItems: "center", flexDirection: "row", gap: spacing.sm, minHeight: 48, paddingHorizontal: spacing.sm },
+  libraryCopy: { flex: 1, minWidth: 0 },
+  libraryTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
+  libraryHint: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   emptyMessages: {
     justifyContent: "flex-end"
   },

@@ -1,0 +1,83 @@
+[
+ {
+  "id": "c4.keep.nodelete.body",
+  "kind": "privacy page «Ai đọc được chuyện bạn kể», section «Giữ bao lâu?»",
+  "texts": {
+   "vi": "Trên máy này, cuộc trò chuyện Oracle trong «Đã lưu trữ» bị xóa khi đến hạn, vào lúc bạn mở ứng dụng. Mỗi cuộc Oracle chỉ giữ 40 tin gần nhất, và trên máy chỉ giữ 20 phiên Hội đồng gần nhất. Trên máy chủ, hiện Nilaza chưa tự động xóa cuộc trò chuyện nào.",
+   "en": "On this device, archived Oracle chats are deleted when they reach their deletion date, at the time you open the app. Each Oracle chat keeps only its latest 40 messages, and this device keeps only the 20 most recent Council sessions. On the server, Nilaza does not currently delete any conversation automatically."
+  },
+  "contentSha256": "cb72b137493b46ef88c89dc8d5f5bdbd15b7427f18e35e48da2ad923563f9cbf"
+ },
+ {
+  "id": "ui.history.saveFailed",
+  "kind": "toast when a History change cannot be saved",
+  "texts": {
+   "vi": "Chưa lưu được thay đổi. Cuộc trò chuyện vẫn còn, bạn thử lại nhé.",
+   "en": "Could not save that change. Your chat is still here; please try again."
+  },
+  "contentSha256": "319f0304b23a268c878d128e6184aaf3753626c34a2fbdf9bc5e20b9c7756368"
+ },
+ {
+  "id": "ui.history.keepFailed",
+  "kind": "toast when «Giữ 90 ngày» cannot be saved",
+  "texts": {
+   "vi": "Chưa giữ lại được. Hạn xóa chưa thay đổi, bạn thử lại nhé.",
+   "en": "Could not keep it. The deletion date has not changed; please try again."
+  },
+  "contentSha256": "569e23f46fee5a56786811c5a7eb24f147c884205682d663d1fd7d46e0cb25c5"
+ },
+ {
+  "id": "ui.history.deleteFailed",
+  "kind": "toast when a deletion cannot be saved",
+  "texts": {
+   "vi": "Chưa xóa được. Cuộc trò chuyện vẫn còn, bạn thử lại nhé.",
+   "en": "Could not delete it. The chat is still here; please try again."
+  },
+  "contentSha256": "c4d242c8e8297c98eb2971efb2846023116704ed960d9102cfa5a2c247645dd2"
+ },
+ {
+  "id": "ui.history.busy",
+  "kind": "toast while Oracle is replying",
+  "texts": {
+   "vi": "Oracle đang trả lời. Bạn đợi một chút rồi thử lại nhé.",
+   "en": "Oracle is replying. Give it a moment, then try again."
+  },
+  "contentSha256": "fc36118e3aea351b134d28fbd8220843f5af2c745aefee20d28b9d1498af8774"
+ },
+ {
+  "id": "ui.history.loading",
+  "kind": "History loading line",
+  "texts": {
+   "vi": "Đang mở lịch sử…",
+   "en": "Opening history…"
+  },
+  "contentSha256": "f1ff810f0ca652cc25714242dd99a9a0de7bc3ee71dedbf26b470596bb54534f"
+ },
+ {
+  "id": "ui.history.archiveEmpty",
+  "kind": "«Đã lưu trữ» with nothing left",
+  "texts": {
+   "vi": "Không còn cuộc nào trong «Đã lưu trữ».",
+   "en": "Nothing left in “Archived”."
+  },
+  "contentSha256": "96188813944cfec545136027f19e475914134fc01c2a4fa570961dc4cefd4391"
+ },
+ {
+  "id": "ui.history.kept",
+  "kind": "toast after «Giữ 90 ngày», {date} is the new deletion date",
+  "texts": {
+   "vi": "Đã giữ lại. Hạn xóa mới: {date}.",
+   "en": "Kept. New deletion date: {date}."
+  },
+  "contentSha256": "3d51eb2ada8075729ee3a6be4aa5429078e5be365bcb15efc045b48ef481f59c"
+ },
+ {
+  "id": "ui.history.dueMore",
+  "kind": "extra line on the due-soon card, {n} more chats",
+  "texts": {
+   "vi": "Còn {n} cuộc nữa cũng sắp đến hạn.",
+   "en": "{n} more are also nearing a deletion date."
+  },
+  "contentSha256": "bd5270fc8ac6fbe6ffba667148628d9876dcf66d9d3c82659f88b5a55064e9c1"
+ }
+]

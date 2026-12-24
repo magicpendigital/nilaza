@@ -22,6 +22,7 @@ import { CrisisSupportCard, crisisSupportCopy } from "../safety/CrisisSupportCar
 import { chatV5Copy } from "../chat/chatV5Copy";
 import { shareChatExcerpt } from "../chat/chatShare";
 import { firstSentence } from "../tarot/shareText";
+import { councilLibraryCopy } from "./libraryCopy";
 import { AiCouncilTemplate, Language, Persona } from "../../types";
 
 export type AiCouncilTurn = {
@@ -123,6 +124,10 @@ export type AiCouncilRoomProps = {
    * sheet also says that the AI reads the message; without it the sheet stays as it was.
    */
   onOpenWhoReads?: () => void;
+  /** «Hội đồng mẫu» in the ⋮ menu (Thư viện Hội đồng). */
+  onOpenLibrary?: () => void;
+  /** The library has not been opened yet: the menu row carries «MỚI». */
+  libraryIsNew?: boolean;
 };
 
 export function AiCouncilRoom({
@@ -168,6 +173,8 @@ export function AiCouncilRoom({
   turnsLeftToday,
   onChatWithGuide,
   onOpenWhoReads,
+  onOpenLibrary,
+  libraryIsNew,
   sessionSummaries,
   setupExpanded,
   template,
@@ -269,6 +276,14 @@ export function AiCouncilRoom({
             label: language === "vi" ? "Hội đồng mới" : "New council",
             onPress: onStartNewSession
           },
+          ...(onOpenLibrary ? [{
+            badge: libraryIsNew ? councilLibraryCopy(language).newBadge : undefined,
+            hint: councilLibraryCopy(language).entryHint,
+            icon: "albums-outline",
+            id: "library",
+            label: councilLibraryCopy(language).menuLabel,
+            onPress: onOpenLibrary
+          }] : []),
           {
             disabled: thread.length === 0,
             icon: "bookmark-outline",

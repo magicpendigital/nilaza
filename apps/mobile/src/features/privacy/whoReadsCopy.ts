@@ -8,7 +8,8 @@ import type { Language } from "../../types";
  * __tests__/whoReadsCopy.test.ts compares every string against it.
  *
  * The three archive strings of the approved 17/12 copy (c4.keep.archive.body, c4.keep.notices.body,
- * c4.link.archived) are left out on purpose: conversation archiving does not exist in the app yet.
+ * c4.link.archived) are left out on purpose: they describe server-side archiving of guide chats, which does
+ * not exist. c4.keep.nodelete.body covers what the device does delete (Oracle «Đã lưu trữ», 40/20 limits).
  * {providerList} comes from packages/agent-config/ai-provider-disclosure.json; {supportEmail} from the build
  * configuration (never written in the repo). Without a support email the fallback c4.delete.server.noEmail is used.
  */
@@ -92,7 +93,7 @@ export const whoReadsCopy: Record<WhoReadsLanguage, Record<WhoReadsKey, string>>
     "c4.where.backup.label": "Bản sao lưu của hệ thống",
     "c4.where.backup.body": "Nilaza chưa xác nhận hệ thống có bản sao lưu nào chứa chuyện bạn kể hay không, và giữ trong bao lâu.",
     "c4.keep.title": "Giữ bao lâu?",
-    "c4.keep.nodelete.body": "Hiện Nilaza chưa tự động xóa cuộc trò chuyện nào.",
+    "c4.keep.nodelete.body": "Trên máy này, cuộc trò chuyện Oracle trong «Đã lưu trữ» bị xóa khi đến hạn, vào lúc bạn mở ứng dụng. Mỗi cuộc Oracle chỉ giữ 40 tin gần nhất, và trên máy chỉ giữ 20 phiên Hội đồng gần nhất. Trên máy chủ, hiện Nilaza chưa tự động xóa cuộc trò chuyện nào.",
     "c4.delete.title": "Làm sao để xóa?",
     "c4.delete.device.body": "Trên máy này: vào Tôi → Riêng tư & dữ liệu → «Xuất hoặc xóa dữ liệu trên máy». Xóa Nhật ký ở đó cũng gửi yêu cầu xóa lên tài khoản khi có mạng. Xóa lịch sử trò chuyện ở đó chỉ xóa bản trên máy; bản đã đồng bộ trên máy chủ vẫn còn và có thể hiện lại ở lần đồng bộ sau.",
     "c4.delete.server.body": "Khi đã đăng nhập, bạn xóa được tài khoản ngay trong ứng dụng: vào Tôi → Tài khoản → «Xóa tài khoản». Việc này xóa tài khoản trên máy chủ cùng hồ sơ, Nhật ký, cuộc trò chuyện với Người dẫn và Hội đồng, bài đọc Tarot và Chiêm tinh bằng AI. Nếu cần hỗ trợ, hãy gửi email tới {supportEmail} từ địa chỉ bạn dùng để đăng nhập, để Nilaza biết đúng tài khoản.",
@@ -152,7 +153,7 @@ export const whoReadsCopy: Record<WhoReadsLanguage, Record<WhoReadsKey, string>>
     "c4.where.backup.label": "System backups",
     "c4.where.backup.body": "Nilaza has not confirmed whether the system keeps any backup that contains what you tell Nilaza, or for how long.",
     "c4.keep.title": "How long is it kept?",
-    "c4.keep.nodelete.body": "Right now Nilaza does not automatically delete any conversation.",
+    "c4.keep.nodelete.body": "On this device, archived Oracle chats are deleted when they reach their deletion date, at the time you open the app. Each Oracle chat keeps only its latest 40 messages, and this device keeps only the 20 most recent Council sessions. On the server, Nilaza does not currently delete any conversation automatically.",
     "c4.delete.title": "How do I delete?",
     "c4.delete.device.body": "On this device: go to Me → Privacy & data → “Export or delete data on this device”. Clearing the Journal there also sends a delete request to your account when you are online. Clearing chat history there removes only the copy on this device; the synced copy on the server stays and may load again on the next sync.",
     "c4.delete.server.body": "When you are signed in, you can delete your account in the app: go to Me → Account → “Delete account”. This removes your account on the server together with your profile, Journal, Guide and Council conversations, and Tarot and Astrology AI readings. If you need help, please email {supportEmail} from the address you sign in with, so Nilaza knows which account it is.",
