@@ -574,6 +574,27 @@
         "docs/feature-plans/numerology-shortcut-report-page-2026-12-22.json",
         "docs/feature-plans/numerology-page-lot1-2026-12-24.json"
       ]
+    },
+    {
+      "id": "dot1-main-2026-12-24",
+      "title": "Đợt 1: năm màn chính (Hôm nay, Trò chuyện, kết quả Tarot 3 lá, Chào mừng và lần đầu, Tôi) và thành phần chung",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-dot1-main-2026-12-24",
+      "screens": [
+        "dot1-Notes: 10 quyết định cần Owner, tóm tắt phản biện và điều chưa kiểm chứng",
+        "dot1-Components: đầu trang, nút, chip, tấm trượt, khung tải/rỗng/lỗi/ngoại tuyến/hết lượt/an toàn, 8 cỡ chữ (sáng và tối)",
+        "dot1-Home: đầy đủ, sau khi lật, ngày đầu, đang tải, ngoại tuyến, xem trước thẻ chia sẻ, đang lật, đã lưu, theo mục tiêu, sáng, 320, chữ 150%, tên dài",
+        "dot1-Chat: Hội đồng đầu trang, người dẫn gợi ý, lọc theo nhu cầu, sáng, đang tải, ngoại tuyến, lỗi, không tìm thấy, lần đầu chưa trò chuyện, 320, 150%",
+        "dot1-Tarot: ba lá, tóm lại, bước nhỏ, người dẫn, lời nhắn riêng và các trạng thái, ngoại tuyến, khung an toàn, bảng ⓘ, xem trước thẻ chia sẻ, đã lưu, sáng, 320, 150%",
+        "dot1-Welcome: ba lý do, rút thử (3A đang có, 3B đề xuất), đăng ký, mục tiêu, lá đầu, mời bật nhắc",
+        "dot1-Me: thẻ chân dung, màn Gói của bạn, ngày đầu, chưa có ngày sinh, đang tải, ngoại tuyến, lỗi, sáng, 320, 150%",
+        "dot1-Compare: ảnh đang chạy, bảng đã duyệt trước, đề xuất và thay đổi"
+      ],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Bản nháp 24/12/2026 (canvas version 1798132936-b818), Owner chưa duyệt. Đã sửa sau phản biện khách hàng giả định (docs/customer-reviews/dot1-main-screens-2026-12-24.md), chưa chạy lại hội đồng; chưa rà soát câu chữ, chưa xem trên điện thoại. Không thay thế bảng đã duyệt nào; 10 quyết định ở dot1-Notes và docs/design/ux-analysis/dot1-main-screens-2026-12-24.md.",
+      "featurePlans": [
+        "docs/feature-plans/dot1-design-2026-12-24.json"
+      ]
     }
   ]
 }

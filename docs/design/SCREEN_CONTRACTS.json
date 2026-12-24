@@ -45,7 +45,8 @@
     "PR2": "Persona roster v4, lot PR2: roster data (six Nilaza guides, Kinh Pháp Cú free), need chips, For-you strip, 2-column cards, detail page with try-voice sample, chat header",
     "RT1": "Bộ chọn hạng người dẫn, giai đoạn quan sát 1a: luật nội bộ, cài đặt đo, kết quả đối chiếu và hộp phát hành trong AI Studio (design Owner-approved 16/12/2026; đã có mã Admin ngày 18/12/2026, chờ Owner duyệt chạy SQL, deploy và kiểm trên Admin thật; 1b Gemini Decision khóa, cần duyệt riêng)",
     "CS1": "Bốn màn phía khách (Owner duyệt thiết kế 14/12, chữ 17/12/2026): lô 1 màn «Gói của bạn» và nhãn «Thông báo»; các lô sau: lưu trữ/xóa, Sổ ghi nhớ, trang «Ai đọc được chuyện bạn kể» khi có cờ và Owner chốt điều còn mở",
-    "MP1": "Bộ chọn model trong Model Router (AI Studio): chọn từ danh sách của nhà cung cấp, thẻ Đang chạy thật / Bản nháp, cảnh báo mức dữ liệu (Owner duyệt thiết kế 24/12/2026; mã Admin và hai hàm Edge đã viết, chưa deploy; chưa thử với nhà cung cấp thật, TalkBack, chữ 150%)"
+    "MP1": "Bộ chọn model trong Model Router (AI Studio): chọn từ danh sách của nhà cung cấp, thẻ Đang chạy thật / Bản nháp, cảnh báo mức dữ liệu (Owner duyệt thiết kế 24/12/2026; mã Admin và hai hàm Edge đã viết, chưa deploy; chưa thử với nhà cung cấp thật, TalkBack, chữ 150%)",
+    "UX1": "Kế hoạch giao diện B, đợt 1: năm màn chính và thành phần chung (bản vẽ nháp 24/12/2026, chờ Owner duyệt; chưa có mã)"
   },
   "pages": [
     { "id": "thiet-ke-lai", "registryEntryId": "tarot-astrology-redesign-2026-11" },
@@ -67,7 +68,8 @@
     { "id": "chat-s30-2026-12-21", "registryEntryId": "chat-s30-info-sheet-2026-12-21" },
     { "id": "admin-v5-2026-12-22", "registryEntryId": "admin-v5-2026-12-22" },
     { "id": "num-shortcut-2026-12-22", "registryEntryId": "num-shortcut-2026-12-22" },
-    { "id": "chat-library-history-2026-12-24", "registryEntryId": "chat-library-history-2026-12-24" }
+    { "id": "chat-library-history-2026-12-24", "registryEntryId": "chat-library-history-2026-12-24" },
+    { "id": "dot1-main-2026-12-24", "registryEntryId": "dot1-main-2026-12-24" }
   ],
   "screens": [
     { "board": "Main", "page": "thiet-ke-lai", "title": "Hôm nay (Home)", "group": "Vòng lặp hằng ngày", "status": "partial", "verification": "code-read", "code": ["apps/mobile/src/features/home/HomeExperience.tsx", "apps/mobile/App.tsx"], "gaps": ["Nút Oracle nổi vẫn còn", "Mục tiêu onboarding chỉ cá nhân hóa 2/5", "\"Đổi chủ đề\" xoay vòng, không có bảng chọn, thiếu \"Quyết định\"", "Ô Bầu trời thiếu tên pha trăng và câu gợi ý", "Mất lối vào \"Hai bạn hợp nhau?\""], "plannedStep": "R3" },
@@ -435,6 +437,136 @@
         "Chưa thử trên điện thoại Android (Back, TalkBack, bàn phím, chữ 200%)."
       ],
       "plannedStep": "R5"
+    },
+    {
+      "board": "dot1-Notes",
+      "page": "dot1-main-2026-12-24",
+      "title": "Đợt 1 · 10 quyết định",
+      "group": "Đợt 1 · Năm màn chính (bản nháp 24/12, chưa có mã)",
+      "status": "missing",
+      "verification": "code-read",
+      "code": [],
+      "gaps": [
+        "Bản nháp 24/12, Owner chưa duyệt; chưa viết mã.",
+        "Bảng ghi chú, không phải màn của app."
+      ],
+      "plannedStep": "UX1",
+      "lifecycle": "reference"
+    },
+    {
+      "board": "dot1-Components",
+      "page": "dot1-main-2026-12-24",
+      "title": "Đợt 1 · Thành phần chung",
+      "group": "Đợt 1 · Năm màn chính (bản nháp 24/12, chưa có mã)",
+      "status": "missing",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/theme.ts"
+      ],
+      "gaps": [
+        "Bản nháp 24/12, Owner chưa duyệt; chưa viết mã.",
+        "App chưa có bộ đầu trang, nút, chip, tấm trượt và khung trạng thái dùng chung như bản vẽ."
+      ],
+      "plannedStep": "UX1"
+    },
+    {
+      "board": "dot1-Home",
+      "page": "dot1-main-2026-12-24",
+      "title": "Đợt 1 · Trang Hôm nay",
+      "group": "Đợt 1 · Năm màn chính (bản nháp 24/12, chưa có mã)",
+      "status": "missing",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/App.tsx",
+        "apps/mobile/src/features/home/HomeExperience.tsx"
+      ],
+      "gaps": [
+        "Bản nháp 24/12, Owner chưa duyệt; chưa viết mã.",
+        "Chờ quyết Q3, Q9 và Q10."
+      ],
+      "plannedStep": "UX1"
+    },
+    {
+      "board": "dot1-Chat",
+      "page": "dot1-main-2026-12-24",
+      "title": "Đợt 1 · Trò chuyện",
+      "group": "Đợt 1 · Năm màn chính (bản nháp 24/12, chưa có mã)",
+      "status": "missing",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/features/chat/ChatHub.tsx"
+      ],
+      "gaps": [
+        "Bản nháp 24/12, Owner chưa duyệt; chưa viết mã.",
+        "Chờ quyết Q2 và Q9."
+      ],
+      "plannedStep": "UX1"
+    },
+    {
+      "board": "dot1-Tarot",
+      "page": "dot1-main-2026-12-24",
+      "title": "Đợt 1 · Kết quả trải bài 3 lá",
+      "group": "Đợt 1 · Năm màn chính (bản nháp 24/12, chưa có mã)",
+      "status": "missing",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/features/tarot/TarotResultView.tsx",
+        "apps/mobile/src/features/tarot/TarotFreeNote.tsx"
+      ],
+      "gaps": [
+        "Bản nháp 24/12, Owner chưa duyệt; chưa viết mã.",
+        "Chờ quyết Q4 và Q9."
+      ],
+      "plannedStep": "UX1"
+    },
+    {
+      "board": "dot1-Welcome",
+      "page": "dot1-main-2026-12-24",
+      "title": "Đợt 1 · Chào mừng và lần đầu",
+      "group": "Đợt 1 · Năm màn chính (bản nháp 24/12, chưa có mã)",
+      "status": "missing",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/auth/AuthFlow.tsx",
+        "apps/mobile/src/features/guest/GuestPreview.tsx",
+        "apps/mobile/src/features/onboarding/GoalsScreen.tsx"
+      ],
+      "gaps": [
+        "Bản nháp 24/12, Owner chưa duyệt; chưa viết mã.",
+        "Chờ quyết Q1, Q7 và Q10."
+      ],
+      "plannedStep": "UX1"
+    },
+    {
+      "board": "dot1-Me",
+      "page": "dot1-main-2026-12-24",
+      "title": "Đợt 1 · Tôi",
+      "group": "Đợt 1 · Năm màn chính (bản nháp 24/12, chưa có mã)",
+      "status": "missing",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/features/profile/ProfileHome.tsx"
+      ],
+      "gaps": [
+        "Bản nháp 24/12, Owner chưa duyệt; chưa viết mã.",
+        "Chờ quyết Q5 và Q6."
+      ],
+      "plannedStep": "UX1"
+    },
+    {
+      "board": "dot1-Compare",
+      "page": "dot1-main-2026-12-24",
+      "title": "Đợt 1 · So cũ và mới",
+      "group": "Đợt 1 · Năm màn chính (bản nháp 24/12, chưa có mã)",
+      "status": "missing",
+      "verification": "code-read",
+      "code": [],
+      "gaps": [
+        "Bản nháp 24/12, Owner chưa duyệt; chưa viết mã.",
+        "Bảng đối chiếu, không phải màn của app."
+      ],
+      "plannedStep": "UX1",
+      "lifecycle": "reference"
     }
   ]
 }

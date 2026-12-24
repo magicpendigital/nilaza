@@ -16,7 +16,8 @@
     "docs/customer-reviews/dot1-main-screens-2026-12-24.md",
     "docs/design/ARTIFACT_REGISTRY.json",
     "docs/design/SCREEN_CONTRACTS.json",
-    "PLAN.md"
+    "PLAN.md",
+    "docs/design/ux-analysis/ux-review-2026-12-23.vi.md"
   ],
   "untouchedSurfaces": [
     "All app, Admin and web code, Edge Functions, SQL, prompt data and tests.",
@@ -58,7 +59,7 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "3f1a1ac82dd549d3d76eb6f5e9544db109ffd5877f5e9da5e60349733742d270",
+      "sha256": "cbdc9e8790cc35ed55cb32c403a1abac655fc5b7b786cc774e9912bedf6b6871",
       "reason": "Current state and parallel sessions."
     },
     {
@@ -73,12 +74,12 @@
     },
     {
       "path": "docs/design/ux-analysis/ux-review-2026-12-23.vi.md",
-      "sha256": "6bac83aee963523976b00e0f61c537eabdbdfa11b9db61d0f0ef673712acff04",
+      "sha256": "2c657decaaab8d14c46d4b797bbb402389cfa9e7a1106828942a2b734a64b01a",
       "reason": "Approved plan B and phase gates."
     },
     {
       "path": "docs/design/ARTIFACT_REGISTRY.json",
-      "sha256": "4a3d50cf74a6c4d7cff88d151b747747addc96aa99d0aad443025a92b5dc68d9",
+      "sha256": "b11ad0daa9f2f294e48603cf366b0f9a03cbf4d35a4b5ed79c03b59d27c2f969",
       "reason": "Existing approved prototypes."
     }
   ],

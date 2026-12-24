@@ -57,12 +57,12 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "cdfd0dbd67babb0d6071a0afcb41f0a488ec0f21164370178ddfa86471c66492",
+      "sha256": "cbdc9e8790cc35ed55cb32c403a1abac655fc5b7b786cc774e9912bedf6b6871",
       "reason": "Current state."
     },
     {
       "path": "docs/design/ux-analysis/ux-review-2026-12-23.vi.md",
-      "sha256": "6bac83aee963523976b00e0f61c537eabdbdfa11b9db61d0f0ef673712acff04",
+      "sha256": "2c657decaaab8d14c46d4b797bbb402389cfa9e7a1106828942a2b734a64b01a",
       "reason": "Approved plan B, phase 1 item 1.1."
     },
     {
