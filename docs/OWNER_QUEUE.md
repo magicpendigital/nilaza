@@ -74,6 +74,18 @@ Owner chốt: mặc định Anthropic `claude-sonnet-5-5` gọi thẳng (effort 
 | M3 | Triển khai lại các hàm Edge dùng route mặc định và gợi ý người dẫn (ghim DeepSeek) | Agent soạn danh sách, Owner duyệt | Deploy (riêng) |
 | M4 | Owner báo đã bật Gemini và OpenAI, nhưng đọc DB 22/12 chỉ thấy Anthropic và OpenRouter bật; Owner xem lại trong Admin | Owner | Cài đặt Admin |
 
+## B3. Lô C — Admin chọn model từ danh sách nhà cung cấp (thiết kế Owner duyệt 24/12/2026)
+
+Điều kiện Owner đã nhận: lô này **không đổi giá hay hạn mức của khách**; đổi giá/hạn mức sau này cần thiết kế riêng và báo trước, không đếm ngược. Mã xong ([hồ sơ](feature-plans/admin-model-picker-2026-12-22.json)); chưa deploy, chưa chạy với nhà cung cấp thật.
+
+| # | Việc | Ai làm | Loại duyệt |
+|---|---|---|---|
+| P1 | Deploy hàm mới `admin-ai-provider-models` (chỉ đọc, quyền `ai.read`, không ghi DB) | Agent soạn, Owner duyệt | Deploy (riêng) |
+| P2 | Trước P3: mở Admin → bộ chọn Anthropic và kiểm các mã đang dùng có trong danh sách thật (nhà cung cấp có thể chỉ liệt kê tên có ngày, khi đó bước kiểm mã sẽ từ chối tên ngắn) | Owner | Xem trong Admin |
+| P3 | Deploy hàm sửa `admin-model-router-config` (từ chối mã model không có trong danh sách khi phát hành; hợp đồng `model_route_publish_v2` không đổi) | Agent soạn, Owner duyệt | Deploy (riêng) |
+| P4 | **Quyết định:** trình soạn đơn giản «1 chính + 1 dự phòng» không bị chặn theo mức dữ liệu (chỉ tuyến có chuỗi bước mới bị chặn). Giao diện hiện câu «Bước này vẫn chạy, chưa bị chặn…» thay câu đã duyệt «sẽ bị bỏ qua». Duyệt câu thay thế, và quyết có cho máy chủ chặn cả tuyến 1+1 không (việc riêng, cần thiết kế và duyệt) | Owner | Quyết định |
+| P5 | `admin-model-campaigns` chưa đi qua bước kiểm mã nên mã sai vẫn vào được qua chiến dịch; bậc model người dẫn phát hành bằng RPC nên chỉ giao diện chặn | Việc sau | Ghi nhận |
+
 ## C. Chờ duyệt gộp `main`
 
 | # | Mục | Ghi chú |
