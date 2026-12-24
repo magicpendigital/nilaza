@@ -18,6 +18,7 @@ import type { ImageSourcePropType, NativeScrollEvent, NativeSyntheticEvent, Text
 import { alpha, layout, radius, spacing, typography, type Palette } from "../theme";
 import { useTheme, useThemedStyles } from "../themeContext";
 import { useMotionPreference } from "./useMotionPreference";
+import { splitSmallStep } from "../features/chat/smallStep";
 
 type IconName = any;
 
@@ -439,6 +440,7 @@ export function ChatMessageBubble({
   author,
   children,
   meta,
+  smallStepTitle,
   tone = "guide"
 }: {
   action?: ReactNode;
@@ -447,9 +449,12 @@ export function ChatMessageBubble({
   avatar?: ImageSourcePropType;
   children: ReactNode;
   meta?: string;
+  /** Set for a guide's reply only: a labelled «Một bước nhỏ: …» is then shown as its own block under this title. */
+  smallStepTitle?: string;
   tone?: ChatBubbleTone;
 }) {
   const chatStyles = useThemedStyles(makeChatStyles);
+  const stepParts = smallStepTitle && tone === "guide" && typeof children === "string" ? splitSmallStep(children) : null;
   const isUser = tone === "user";
   const isSystem = tone === "system";
 
@@ -470,7 +475,16 @@ export function ChatMessageBubble({
             {author}
           </Text>
         ) : null}
-        {typeof children === "string" ? (
+        {stepParts ? (
+          <View style={chatStyles.stepParts}>
+            {stepParts.before ? <MarkdownMessageText text={stepParts.before} style={chatStyles.bubbleBody} /> : null}
+            <View style={chatStyles.stepBlock}>
+              <Text style={chatStyles.stepTitle}>{smallStepTitle}</Text>
+              <MarkdownMessageText text={stepParts.step} style={chatStyles.bubbleBody} />
+            </View>
+            {stepParts.after ? <MarkdownMessageText text={stepParts.after} style={chatStyles.bubbleBody} /> : null}
+          </View>
+        ) : typeof children === "string" ? (
           <MarkdownMessageText
             text={children}
             style={[chatStyles.bubbleBody, isUser && chatStyles.userBubbleBody]}
@@ -1096,6 +1110,17 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     maxWidth: "100%",
     flex: 1
   },
+  stepParts: { gap: spacing.sm },
+  stepBlock: {
+    backgroundColor: colors.accentSoft,
+    borderBottomRightRadius: radius.control,
+    borderLeftColor: colors.gold,
+    borderLeftWidth: 3,
+    borderTopRightRadius: radius.control,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm
+  },
+  stepTitle: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, marginBottom: 2 },
   // Owner 16/12/2026: the person's bubble is dimmed (surface-hi, ivory text, gold label, soft gold border).
   userBubble: {
     backgroundColor: colors.surfaceHigh,

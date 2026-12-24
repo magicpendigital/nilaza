@@ -367,6 +367,7 @@ export function PersonaChatRoom({
               ? language === "vi" ? "Câu trả lời dự phòng — AI chưa kết nối được." : "Fallback reply — AI is not connected."
               : undefined}
             tone={message.role === "user" ? "user" : "guide"}
+            smallStepTitle={message.role === "guide" && message.uiMetadata?.safety !== "crisis" ? v5.smallStepTitle : undefined}
           >
             {message.text}
           </ChatMessageBubble>
@@ -408,6 +409,7 @@ export function PersonaChatRoom({
           <ChatMessageBubble
             author={personaName}
             avatar={personaThumbnail}
+            smallStepTitle={v5.smallStepTitle}
             meta={streamingReply?.status === "interrupted"
               ? language === "vi" ? "Câu trả lời bị gián đoạn, chưa được lưu." : "Reply interrupted and not saved."
               : undefined}

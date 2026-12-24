@@ -87,6 +87,23 @@ it("keeps structured synthesis visible when an older backend omits the optional 
   hook.unmount();
 });
 
+it("keeps the turns left today that the server reports, and shows none before it has said", async () => {
+  const input = options("A", true, true);
+  (generateAiCouncilTurn as jest.Mock).mockResolvedValueOnce({
+    turns: [{ personaId: personas[0].id, text: "A grounded reply", kind: "opening", sequence: 1 }],
+    promptVersionId: config.contract.promptVersionId,
+    councilTemplateId: config.defaultTemplateId,
+    quota: { turnsLeftToday: 4, councilsLeftToday: 0 }
+  });
+  const hook = renderHook(() => useAiCouncilRoom(input));
+  await waitFor(() => expect(AsyncStorage.setItem).toHaveBeenCalled());
+  expect(hook.result.current.roomProps.turnsLeftToday).toBeUndefined();
+  act(() => hook.result.current.roomProps.onQuestionChange("Một bước nhỏ cho hôm nay?"));
+  await act(async () => { await hook.result.current.roomProps.onSend(); });
+  await waitFor(() => expect(hook.result.current.roomProps.turnsLeftToday).toBe(4));
+  hook.unmount();
+});
+
 it("a crisis message gets the safety reply and 115 card instead of council turns", async () => {
   const input = options();
   const hook = renderHook(() => useAiCouncilRoom(input));

@@ -91,6 +91,22 @@ function baseProps() {
 }
 
 describe("PersonaChatRoom", () => {
+  it("shows a labelled small step as its own block in a guide reply, never in the person's words or a crisis reply", () => {
+    const text = "I hear you. One small step: write one line tonight.";
+    const messages = [
+      { id: "g1", role: "guide" as const, personaId: "marcus", text, createdAt: "2026-12-24T00:00:00Z" },
+      { id: "u1", role: "user" as const, personaId: "marcus", text: "One small step: mine.", createdAt: "2026-12-24T00:00:01Z" },
+      { id: "g2", role: "guide" as const, personaId: "marcus", text: "Small step: call someone.", createdAt: "2026-12-24T00:00:02Z", uiMetadata: { safety: "crisis" as const } }
+    ];
+    const tree = renderTree(<PersonaChatRoom {...baseProps()} messages={messages as never} />);
+    const shown = textContent(tree.toJSON());
+
+    expect(shown.match(/One small step, if you like/g)).toHaveLength(1);
+    expectText(tree, "Write one line tonight.");
+    expectText(tree, "One small step: mine.");
+    expectText(tree, "Small step: call someone.");
+  });
+
   it("renders empty-state guidance and sends quick replies", () => {
     const props = baseProps();
     const tree = renderTree(<PersonaChatRoom {...props} />);

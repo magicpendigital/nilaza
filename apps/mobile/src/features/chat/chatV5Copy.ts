@@ -37,10 +37,13 @@ export type ChatV5Copy = {
     privacyLink: string;
   };
   actions: { save: string; saved: string; share: string };
+  smallStepTitle: string;
   toast: { saved: string; view: string };
   share: { footerGuide: string; footerCouncil: string };
   council: {
     subtitleOpen: string;
+    /** Follow-up turns left today, as counted by the server; never a fixed number. */
+    subtitleLeft: (turns: number) => string;
     subtitleDone: string;
     limitTitle: string;
     limitBody: string;
@@ -115,10 +118,12 @@ const vi: ChatV5Copy = {
     privacyLink: "Ai đọc được chuyện bạn kể"
   },
   actions: { save: "Lưu", saved: "Đã lưu", share: "Chia sẻ" },
+  smallStepTitle: "Một bước nhỏ, nếu bạn muốn",
   toast: { saved: "Đã lưu vào Nhật ký", view: "Xem" },
   share: { footerGuide: "Nilaza", footerCouncil: "Hội đồng Nilaza" },
   council: {
-    subtitleOpen: "AI mô phỏng · còn 1 lượt hôm nay",
+    subtitleOpen: "AI mô phỏng",
+    subtitleLeft: (turns) => `AI mô phỏng · còn ${turns} lượt hỏi tiếp hôm nay`,
     subtitleDone: "AI mô phỏng · hết lượt hôm nay",
     limitTitle: "Hôm nay bạn đã dùng 1 lượt Hội đồng.",
     limitBody: "Lượt mới mở lại vào ngày mai. Bạn vẫn có thể trò chuyện với một người dẫn.",
@@ -132,7 +137,7 @@ const vi: ChatV5Copy = {
     title: "Nilaza Oracle",
     subtitle: "Trợ lý AI của Nilaza",
     name: "Oracle",
-    intro: "Mình là Oracle, trợ lý AI của Nilaza. Mình không đoán tương lai; mình giúp bạn tìm đúng chỗ trong app: người dẫn, Tarot, Chiêm tinh, Hội đồng, Nhật ký.",
+    intro: "Mình là Oracle, trợ lý AI của Nilaza. Mình giúp bạn tìm đúng chỗ trong app: người dẫn, Tarot, Chiêm tinh, Hội đồng, Nhật ký.",
     capabilitiesLabel: "Mình giúp được",
     capabilities: [
       "Gợi ý người dẫn hợp với điều bạn đang nghĩ",
@@ -212,10 +217,12 @@ const en: ChatV5Copy = {
     privacyLink: "Who can read what you tell Nilaza"
   },
   actions: { save: "Save", saved: "Saved", share: "Share" },
+  smallStepTitle: "One small step, if you like",
   toast: { saved: "Saved to Journal", view: "View" },
   share: { footerGuide: "Nilaza", footerCouncil: "Nilaza Council" },
   council: {
-    subtitleOpen: "AI simulation · 1 turn left today",
+    subtitleOpen: "AI simulation",
+    subtitleLeft: (turns) => `AI simulation · ${turns} follow-up ${turns === 1 ? "turn" : "turns"} left today`,
     subtitleDone: "AI simulation · no turns left today",
     limitTitle: "You used today's Council turn.",
     limitBody: "A new turn opens tomorrow. You can still talk with a guide.",
@@ -229,7 +236,7 @@ const en: ChatV5Copy = {
     title: "Nilaza Oracle",
     subtitle: "Nilaza's AI assistant",
     name: "Oracle",
-    intro: "I'm Oracle, Nilaza's AI assistant. I don't predict the future; I help you find the right place in the app: guides, Tarot, Astrology, Council, Journal.",
+    intro: "I'm Oracle, Nilaza's AI assistant. I help you find the right place in the app: guides, Tarot, Astrology, Council, Journal.",
     capabilitiesLabel: "I can help with",
     capabilities: [
       "Suggest a guide that fits what you are thinking about",
