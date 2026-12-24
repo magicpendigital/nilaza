@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="./workspace-guard.css" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./access-events.css" />
+    <link rel="stylesheet" href="./model-picker.css" />
   </head>
   <body>
     <div class="studio-shell">
@@ -43,6 +44,7 @@
             <p class="helper publish-locked-reason" id="publish-locked-reason" role="note" hidden></p>
           </div>
         </header>
+        <div id="data-class-strip"></div>
         <details class="configuration-health" id="configuration-health"><summary id="configuration-health-summary">Tình trạng cấu hình</summary><section class="status-strip" aria-label="Tình trạng cấu hình">
           <div><span class="status-label">Luồng xử lý</span><strong>Chỉ xem</strong></div><div><span class="status-label">An toàn</span><strong id="safety-state">Strict</strong></div>
           <div><span class="status-label">Rủi ro ngữ cảnh</span><strong id="risk-state">Medium</strong></div><div><span class="status-label">Model</span><strong id="model-state">GPT-4o</strong></div>
@@ -57,7 +59,7 @@
         </section>
       </main>
     </div>
-    <div class="modal-backdrop" id="modal" hidden><section class="modal" id="publish-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="publish-summary publish-environment publish-warning" tabindex="-1"><div class="modal-header"><div><p class="eyebrow">Thay đổi cấu hình</p><h2 id="modal-title">Xem lại trước khi phát hành</h2></div><button class="icon-button" id="close-modal" aria-label="Đóng">×</button></div><p id="publish-summary"></p><p class="pill" id="publish-environment"></p><div class="warning-card" id="publish-warning">Phát hành ảnh hưởng tới máy chủ ghi ở trên. Bản xem trước này không gọi nhà cung cấp AI.</div><div class="publish-note-field" id="publish-note-field" hidden><label class="helper" for="publish-note">Ghi chú thay đổi (bắt buộc, ít nhất 5 ký tự)</label><textarea id="publish-note" rows="3" maxlength="500"></textarea></div><div class="modal-actions"><button class="button ghost" id="cancel-publish">Hủy</button><button class="button primary" id="confirm-publish">Phát hành route</button></div></section></div>
+    <div class="modal-backdrop" id="modal" hidden><section class="modal" id="publish-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="publish-summary publish-environment publish-warning" tabindex="-1"><div class="modal-header"><div><p class="eyebrow">Thay đổi cấu hình</p><h2 id="modal-title">Xem lại trước khi phát hành</h2></div><button class="icon-button" id="close-modal" aria-label="Đóng">×</button></div><div id="publish-model-review" hidden></div><p id="publish-summary"></p><p class="pill" id="publish-environment"></p><div class="warning-card" id="publish-warning">Phát hành ảnh hưởng tới máy chủ ghi ở trên. Bản xem trước này không gọi nhà cung cấp AI.</div><div class="publish-note-field" id="publish-note-field" hidden><label class="helper" for="publish-note">Ghi chú thay đổi (bắt buộc, ít nhất 5 ký tự)</label><textarea id="publish-note" rows="3" maxlength="500"></textarea></div><div class="modal-actions"><button class="button ghost" id="cancel-publish">Hủy</button><button class="button primary" id="confirm-publish">Phát hành route</button></div></section></div>
     <div class="mention-menu" id="mention-menu" hidden></div>
     <script src="./workflow-catalog.js"></script>
     <script src="./workflow-view.js"></script>
@@ -70,6 +72,7 @@
     <script src="./release-gate.js"></script>
     <script src="./access-events.js"></script>
     <script src="./ai-evals.js"></script>
+    <script src="./model-picker.js"></script>
     <script src="./model-providers.js"></script>
     <script src="./model-campaigns.js"></script>
     <script src="./context-config.js"></script>

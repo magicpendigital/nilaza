@@ -1,12 +1,16 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.7.1";
 import { providerReadiness } from "./readiness.ts";
-import { MODEL_ROUTE_PUBLISH_CONTRACT, publishModelRoute } from "./contract.ts";
+import { MODEL_ROUTE_PUBLISH_CONTRACT, modelRouteRpcPayload, publishModelRoute } from "./contract.ts";
+import { chatPairs, checkRouteModels, RUNNING_ROUTE_COLUMNS, runningPairs } from "./model-check.ts";
+import { createProviderModelReader } from "../_shared/provider-models.ts";
 
 const STEP_COLUMNS = "steps, total_deadline_ms, publish_note";
 const STEPS_MIGRATION = "20261113140000_model_route_steps.sql";
 // Set once this instance has seen the step columns; a warm instance then skips the extra check on every publish.
 let stepColumnsVerified = false;
+// One reader per instance: its 10-minute cache keeps publishing from calling the providers each time.
+const readProviderModels = createProviderModelReader({ getSecret: (name) => Deno.env.get(name) });
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -95,6 +99,20 @@ serve(async (req) => {
       if (columnError) return jsonResponse({ error: "Step chains need migration " + STEPS_MIGRATION, code: "migration_missing", migration: STEPS_MIGRATION }, 412);
       stepColumnsVerified = true;
     }
+    // A code the provider does not list would only fail when a user calls the AI, so it is refused here. Drafts are not
+    // checked. The payload is built first: an invalid input fails as before, without a provider call.
+    let modelCheck: "unchanged" | "passed" | "skipped" | null = null;
+    const payload = modelRouteRpcPayload(input);
+    if (payload.status !== "draft") {
+      // An unreadable running route counts as "every code changed".
+      const { data: running } = payload.expected_active_id === null ? { data: null }
+        : await supabase.from("model_route_versions").select(RUNNING_ROUTE_COLUMNS).eq("id", payload.expected_active_id).maybeSingle();
+      const check = await checkRouteModels(chatPairs(payload), runningPairs(running), readProviderModels);
+      if (check.result === "not_listed") {
+        return jsonResponse({ error: "model_not_listed", code: "model_not_listed", provider: check.provider, model: check.model, closest: check.closest }, 422);
+      }
+      modelCheck = check.result;
+    }
     const { data: config, error: configError } = await publishModelRoute(supabase, input);
     if (configError) return jsonResponse({
       error: ["40001", "23505"].includes(configError.code) ? "Configuration changed or publication request conflicts; reload before reviewing again" : "Unable to publish model route configuration",
@@ -108,7 +126,8 @@ serve(async (req) => {
       contractVersion: MODEL_ROUTE_PUBLISH_CONTRACT,
       publishRequestId: config.publishRequestId,
       replayed: config.replayed === true,
-      config: config.config
+      config: config.config,
+      ...(modelCheck ? { modelCheck } : {})
     });
   } catch (error) {
     return jsonResponse({ error: error instanceof Error ? error.message : "Unknown error" }, 400);

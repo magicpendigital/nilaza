@@ -46,6 +46,7 @@ Admin-only paths are not exposed as mobile navigation routes. They are called by
 | `/admin/documentation` | `admin-documentation` | `ai.read` (GET) |
 | `/admin/ai-eval-run` | `admin-ai-eval-run` | `ai.manage`, or `ai.read` + `content.draft` (POST; Admin A6, needs migration `20261113110000_ai_eval_release_gate.sql`) |
 | `/admin/ai-provider-probe` | `admin-ai-provider-probe` | `ai.manage` (POST; Kiểm tra khóa, never returns key values) |
+| `/admin/ai-provider-models` | `admin-ai-provider-models` | `ai.read` (GET; danh sách model của nhà cung cấp, never returns key values) |
 | `/admin/team-invite` | `admin-team-invite` | `roles.manage` (POST; Thành viên & quyền, needs migration `20261114090000_admin_team_roles.sql`) |
 
 AI Studio operations use the reviewed migration `20260926152118_ai_studio_operations.sql`, present in the legacy QA audit. The overall migration ledger remains blocked by foreign-schema divergence: no generic db push/repair is allowed. Clean QA is awaiting the user-created project and a separately accepted bootstrap. QA payload capture additionally requires `AI_TRACE_QA_CAPTURE_ENABLED=true`, a 32-byte base64 `AI_TRACE_QA_ENCRYPTION_KEY`, `AI_TRACE_ENVIRONMENT=staging`, and a verified purge schedule. Keep capture disabled if `pg_cron` or the actual purge schedule is missing.
@@ -79,6 +80,7 @@ supabase functions deploy admin-ai-trace-qa-payload
 supabase functions deploy admin-documentation
 supabase functions deploy admin-ai-eval-run
 supabase functions deploy admin-ai-provider-probe
+supabase functions deploy admin-ai-provider-models
 supabase functions deploy admin-team-invite
 supabase functions deploy marketing-waitlist --no-verify-jwt
 supabase functions deploy revenuecat-webhook --no-verify-jwt
