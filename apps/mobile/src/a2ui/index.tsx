@@ -22,6 +22,8 @@ export * from "./generationActivity";
 export * from "./layout";
 export * from "./ReadingDetails";
 export * from "./ScreenHeader";
+export * from "./Sheet";
+export * from "./StateFrame";
 
 type IconName = any;
 type StatusTone = "good" | "warn" | "bad" | "neutral" | "accent";

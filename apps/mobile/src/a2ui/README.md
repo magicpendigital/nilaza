@@ -40,12 +40,25 @@ Only Primitive and Pattern components belong in A2UI. Feature adapters belong un
 
 ## Current Inventory
 
+### Shared Set (start here)
+
+Approved board `dot1-Components` (Owner 24/12/2026). New and migrated screens use these; do not style another header, button, chip, sheet or empty/error card in a feature.
+
+- `ScreenHeader`: `kind` root (bottom-bar screen, title 32), stack (opened screen, back button, title 20) or sheet (close button). Icon buttons need a spoken label.
+- `Button`: `kind` primary (one per screen), secondary, quiet or danger; `busy` with `busyLabel` keeps the width and blocks a second press.
+- `Chip`: with `active` a choice (tick and ground), without it a suggestion. `StatusChip` is the label that cannot be pressed; tone `accent` is the «AI» label.
+- `Sheet` and `SheetText`: bottom sheet; Android Back, the area above and a named button close it. Title, content and buttons scroll together.
+- `StateFrame`: loading, empty, error, offline, limit, safety. The screen passes the words; `boardStateCopyVi` holds the approved Vietnamese ones. The words for `safety` stay in `features/safety`.
+- `textStyles` in `theme.ts`: the eight text styles, nothing under 12.
+
+No fixed height on anything that holds text, no `numberOfLines` and no font-scale cap in this set. `testSupport.tsx` has the check (`textLimits`).
+
 ### Shell And Navigation
 
 - `ScreenShell`
 - `TopBar`
 - `GlassTopBar`
-- `SubflowTopBar`
+- `SubflowTopBar`: thin wrapper over `ScreenHeader` for a caller not migrated yet
 - `FadeInView`
 
 ### Typography And Section Structure
@@ -60,10 +73,7 @@ Only Primitive and Pattern components belong in A2UI. Feature adapters belong un
 
 - `IconButton`
 - `IconText`
-- `PrimaryButton`
-- `RitualButton`
-- `SecondaryButton`
-- `Chip`
+- `PrimaryButton`, `RitualButton`, `SecondaryButton`: thin wrappers over `Button` that keep the outer spacing of their callers
 - `ChoiceTile`
 - `ActionTile`
 - `FeatureWide`
