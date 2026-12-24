@@ -22,6 +22,7 @@
 | Các lô 0.2, 0.3 và chặng 1–2 của kế hoạch hoàn thiện | tên nhánh `claude/<lô>-2026-12-18` | theo brief từng lô; mỗi lô tự thêm một dòng vào bảng này | do điều phối viên giao; chưa xác nhận từng lô |
 | Thiết kế Thư viện Hội đồng + Lịch sử Oracle | `claude/chat-library-history-design` (chỉ tài liệu, chưa đẩy) | `docs/design/ux-analysis/` + `docs/content-reviews/` (`chat-library-history-*`) | ✅ Owner duyệt bản vẽ + 2 ví dụ (24/12); quá 20 cuộc thì vào «Đã lưu trữ», Owner đồng ý màn này. **Chưa mã.** Trước phát hành: kiểm máy chủ, sao lưu Android |
 | UI/UX Đợt 0 (24/12) | `claude/ecstatic-galileo-0rcdp7`, `dot0-trust-fixes-2026-12-24.json` | App.tsx, MainActivity.kt, apps/mobile/src, ai-persona-chat | ✅ gộp và deploy 24/12; chờ thử máy thật |
+| UI/UX Đợt 1 (24/12) | `claude/ecstatic-galileo-0rcdp7`, `dot1-design-2026-12-24.json` | `docs/design/`, `docs/customer-reviews/` (chưa đụng mã app) | 🟡 đang vẽ mẫu; phần mã chờ PR #271 |
 | Phiên cũ ghi 11/12 (Sự kiện mở quyền/Người dẫn; Hội đồng và Admin; Data safety Play `claude/zen-poincare-a685b1`) | — | — | không còn xác nhận được; chi tiết cũ ở kho lưu; kiểm `git branch -r` trước khi tin |
 
 Ký hiệu: ✅ xong · 🟡 làm một phần · ⬜ chưa làm · ⛔ bị chặn (chờ Owner/cloud) · 🔍 chờ kiểm trên máy thật
