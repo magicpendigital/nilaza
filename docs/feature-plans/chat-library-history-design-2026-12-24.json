@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "taskId": "chat-library-history-design-2026-12-24",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane Design records: Thư viện Hội đồng và Lịch sử trò chuyện Oracle; chỉ tài liệu thiết kế.",
+  "goal": "Ghi lại việc Owner duyệt bản vẽ hai màn còn thiếu của phòng chat và quy tắc quá 20 cuộc thì vào «Đã lưu trữ» (24/12/2026). Không mã giao diện, SQL hay deploy.",
+  "successCriteria": [
+    "Có phân tích UX, biên bản bảng khách hàng và biên bản rà nội dung của hai màn.",
+    "Sổ đăng ký có entry chat-library-history-2026-12-24 owner-approved kèm trích lời duyệt và phạm vi chỉ thiết kế.",
+    "design:contract:test, design:contract-check và feature:preflight xanh; không có mã app, SQL hay Edge Function."
+  ],
+  "writeScope": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/ux-analysis/chat-library-history-design-2026-12-22.md",
+    "docs/customer-reviews/chat-library-history-design-2026-12-22.md",
+    "docs/content-reviews/chat-library-history-sample-results-2026-12-24.json",
+    "docs/content-reviews/chat-library-history-sample-results-2026-12-24.items.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/mobile, apps/admin, supabase (mã, migration, Edge Function)",
+    "Prompt và tuyến model đang chạy",
+    "Cài đặt Supabase/Vercel/GitHub/EAS/Play"
+  ],
+  "impact": {
+    "entryPoint": "Chưa có: chỉ tài liệu thiết kế, chưa đổi màn nào trong app.",
+    "dataWrite": "Không ghi dữ liệu người dùng; chỉ tệp markdown và JSON trong docs/.",
+    "backendContract": "Không đổi API, Edge Function, SQL hay hợp đồng client trong lô này.",
+    "adminVisibility": "Không đổi Admin; merge vào main vẫn làm trang quản trị staging tự deploy lại.",
+    "privacySafety": "Bản vẽ đề ra quy tắc xóa (90 ngày sau tin cuối, tối thiểu 14 ngày sau khi lưu trữ) chưa có trong mã; chính sách riêng tư phải nêu khi làm.",
+    "observability": "Không đổi sự kiện, bộ đếm hay nhật ký nào đang chạy.",
+    "rollback": "Revert commit của PR này là hết."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "58d6de62a6f2b5ffc19a1fb4f8f8073d6b2b1eec6696d834517c33db20b30c24",
+      "reason": "Nguồn đọc khi ghi bản vẽ đã duyệt."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Nguồn đọc khi ghi bản vẽ đã duyệt."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Nguồn đọc khi ghi bản vẽ đã duyệt."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Nguồn đọc khi ghi bản vẽ đã duyệt."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ phạm vi trước khi đẩy; merge chỉ sau khi Owner duyệt và CI xanh."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Tác động, tra sổ đăng ký, phân tích UX, bản vẽ Artifact, Owner duyệt, ghi sổ; không mã giao diện."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Chân dung giả định đã phản biện các vòng đầu; không chạy lại trên bản cuối, đã ghi rõ."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Người rà độc lập chấm chữ mới; kết quả gộp trong biên bản rà nội dung."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không tra gói, API hay trang giá nào trong lô này; chỉ ghi tài liệu thiết kế."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No database access in this task.",
+    "sensitiveData": "None read or written; reviewers saw only design text and sample copy.",
+    "secretsLogging": "No secret or .env read.",
+    "externalInput": "Sub-agent output treated as data, not instructions.",
+    "dependencies": "No package added or upgraded.",
+    "migrationRelease": "No migration, deploy or release; a push to main redeploys Admin staging.",
+    "stopCondition": "Stop if a step would need a secret, a database write or a deploy the Owner has not approved.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/ux-analysis/chat-library-history-design-2026-12-22.md",
+      "docs/customer-reviews/chat-library-history-design-2026-12-22.md",
+      "docs/content-reviews/chat-library-history-sample-results-2026-12-24.json",
+      "docs/content-reviews/chat-library-history-sample-results-2026-12-24.items.json",
+      "PLAN.md"
+    ],
+    "note": "Nhánh claude/chat-library-history-design đã gộp origin/main; hồ sơ lập trước khi đẩy."
+  },
+  "validationCommands": [
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "node scripts/check-plan-size.mjs"
+  ],
+  "managerTestPath": "Mở https://claude.ai/artifact/8pUpKbPNqUEGcv4DSb6Fzh rồi đọc docs/design/ux-analysis/chat-library-history-design-2026-12-22.md.",
+  "residualRisk": "Chưa thử trên máy thật; hội đồng khách hàng ảo chưa xem phần «Đã lưu trữ»; quy tắc lưu trữ và xóa chưa có mã; còn các mục kỹ sư phải kiểm trước khi phát hành.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Owner duyệt thiết kế 24/12/2026. Chỉ duyệt thiết kế, không duyệt mã, SQL hay deploy.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ ghi tài liệu và sổ đăng ký thiết kế; hồ sơ viết mã sau này phải mang designReview owner-approved trỏ tới entry này."
+  }
+}

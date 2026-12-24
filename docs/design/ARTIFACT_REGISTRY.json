@@ -541,6 +541,20 @@
       "approvedOn": "2026-12-24",
       "approvalNote": "Owner 24/12/2026: «Duyệt thiết kế» (bộ chọn model admin-v5, S1–S16). Điều kiện đi kèm: lô này không đổi giá hay hạn mức của khách; mọi thay đổi giá hoặc hạn mức sau này cần thiết kế riêng và báo trước, không đếm ngược. Phân tích UX: docs/design/ux-analysis/admin-model-picker-2026-12-22.md; bảng khách hàng: docs/customer-reviews/admin-model-picker-2026-12-22.md (hai chân dung, không thấy màn Admin; mọi phát hiện là giả thuyết). Mọi số và tên model trên bản vẽ là số mẫu; chưa thử bàn phím, đọc màn hình, chữ 150–200% thật hay thiết bị thật.",
       "featurePlans": ["docs/feature-plans/admin-model-picker-2026-12-22.json"]
+    },
+    {
+      "id": "chat-library-history-2026-12-24",
+      "title": "Phòng chat: Thư viện Hội đồng và Lịch sử trò chuyện Oracle",
+      "url": "https://claude.ai/artifact/8pUpKbPNqUEGcv4DSb6Fzh",
+      "screens": [
+        "Thư viện Hội đồng: hai điểm vào (thẻ cửa Oracle; menu ⋮ phòng Hội đồng), danh sách hai mẫu, xem trước có ví dụ kết quả, hết lượt, đang tải, lỗi, rỗng, ⓘ",
+        "Lịch sử trò chuyện Oracle: menu ⋮ Oracle, nhắc ẩn tiêu đề lần đầu, danh sách tối đa 20, xóa (một, cuộc đang mở, các cuộc cũ), mở lại, «Oracle mới», Hồ sơ «Xóa chat», rỗng, đang tải, lỗi, ngoại tuyến, hết lượt, bảng riêng tư",
+        "Đã lưu trữ (vẽ thêm sau khi duyệt): danh sách, mở cuộc đã lưu trữ, thẻ nhắc sắp đến hạn xóa"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-24",
+      "approvalNote": "Owner 24/12/2026 trong chat: «Duyệt bản vẽ, hai văn bản ví dụ kết quả, màn premium cho gì và thẻ chia sẻ vẫn hoãn. Khi đủ 20 cuộc: Đưa các cuộc trò chuyện cũ nhất vào archived, sau đó các cuộc hội thoại trong archived sẽ lên lịch xóa theo quy tắc đã có.» Duyệt bản vẽ nháp 3 (version 1798048422-7e5c). Phần «Đã lưu trữ» vẽ thêm sau lời duyệt theo câu thứ hai; Owner xem và trả lời «Đồng ý» trong cùng ngày (version 1798079343-0f07), gồm: xóa sau 90 ngày kể từ tin cuối, luôn còn ít nhất 14 ngày sau khi vào lưu trữ, nút «Giữ 90 ngày từ hôm nay», thông báo sau khi xóa. Chỉ duyệt thiết kế và chữ, KHÔNG duyệt mã, merge, SQL hay deploy. Chưa thử trên máy thật; hội đồng khách hàng ảo không chạy lại trên nháp 3. Phân tích UX: docs/design/ux-analysis/chat-library-history-design-2026-12-22.md. Bảng khách hàng: docs/customer-reviews/chat-library-history-design-2026-12-22.md.",
+      "featurePlans": ["docs/feature-plans/chat-library-history-design-2026-12-24.json"]
     }
   ]
 }
