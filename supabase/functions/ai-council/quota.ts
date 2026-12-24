@@ -47,14 +47,20 @@ export type CouncilUsageRow = { event_name?: unknown; metadata?: unknown };
 export type CouncilQuotaDeps = {
   /** Today's rows of COUNCIL_EVENTS.generated and COUNCIL_EVENTS.released for this account; null when unreadable. */
   readToday: () => Promise<CouncilUsageRow[] | null>;
-  /** nilaza_claim_daily_attempt for one event (claimDailyAttempt). */
-  claim: (eventName: string, limit: number) => Promise<DailyAttemptResult>;
+  /**
+   * nilaza_claim_daily_attempt for one event. A plain result is enough; claimDailyAttemptDetailed also gives the
+   * `remaining` count the RPC reports, which the allowed claim passes on as `quota` for the app's subtitle.
+   */
+  claim: (eventName: string, limit: number) => Promise<DailyAttemptResult | { result: DailyAttemptResult; remaining?: number }>;
   /** Writes one COUNCIL_EVENTS.released row; may throw (then the claim simply stays counted). */
   release: (scope: CouncilQuotaScope, reason: CouncilReleaseReason) => Promise<void>;
 };
 
+/** What is left today after this claim, as the claim RPC counted it. councilsLeftToday only on an opening. */
+export type CouncilQuota = { turnsLeftToday: number; councilsLeftToday?: number };
+
 export type CouncilClaim =
-  | { status: "allowed"; release: (reason: CouncilReleaseReason) => Promise<void> }
+  | { status: "allowed"; release: (reason: CouncilReleaseReason) => Promise<void>; quota?: CouncilQuota }
   | { status: "limit_reached"; reason: "daily_council_limit" | "daily_followup_limit" }
   | { status: "unavailable" };
 
@@ -97,6 +103,10 @@ export function councilClaimLimits(limits: CouncilLimits, summary: ReturnType<ty
   };
 }
 
+function settleClaim(answer: DailyAttemptResult | { result: DailyAttemptResult; remaining?: number }): { result: DailyAttemptResult; remaining?: number } {
+  return typeof answer === "string" ? { result: answer } : answer;
+}
+
 async function safeRelease(deps: CouncilQuotaDeps, scope: CouncilQuotaScope, reason: CouncilReleaseReason) {
   try { await deps.release(scope, reason); }
   catch { console.warn("ai-council: a claim could not be released; it stays counted"); }
@@ -111,20 +121,28 @@ export async function claimCouncilTurn(isOpening: boolean, limits: CouncilLimits
   if (!rows) return { status: "unavailable" };
   const claimLimits = councilClaimLimits(limits, councilUsageSummary(rows));
 
+  let councilsLeftToday: number | undefined;
   if (isOpening) {
-    const opening = await deps.claim(COUNCIL_EVENTS.openingClaim, claimLimits.opening);
-    if (opening === "limit_reached") return { status: "limit_reached", reason: "daily_council_limit" };
-    if (opening !== "allowed") return { status: "unavailable" };
+    const openingClaim = settleClaim(await deps.claim(COUNCIL_EVENTS.openingClaim, claimLimits.opening));
+    if (openingClaim.result === "limit_reached") return { status: "limit_reached", reason: "daily_council_limit" };
+    if (openingClaim.result !== "allowed") return { status: "unavailable" };
+    councilsLeftToday = openingClaim.remaining;
   }
-  const turn = await deps.claim(COUNCIL_EVENTS.turnClaim, claimLimits.turn);
+  const turnClaim = settleClaim(await deps.claim(COUNCIL_EVENTS.turnClaim, claimLimits.turn));
+  const turn = turnClaim.result;
   if (turn !== "allowed") {
     if (isOpening) await safeRelease(deps, "opening", turn === "limit_reached" ? "turn_limit" : "usage_unavailable");
     return turn === "limit_reached" ? { status: "limit_reached", reason: "daily_followup_limit" } : { status: "unavailable" };
   }
 
   let released = false;
+  // Only a count the RPC really reported is passed on; a missing count means the app shows no number.
+  const quota: CouncilQuota | undefined = turnClaim.remaining === undefined ? undefined
+    : councilsLeftToday === undefined ? { turnsLeftToday: turnClaim.remaining }
+    : { turnsLeftToday: turnClaim.remaining, councilsLeftToday };
   return {
     status: "allowed",
+    ...(quota ? { quota } : {}),
     release: async (reason) => {
       if (released) return;
       released = true;

@@ -537,7 +537,7 @@
   },
   {
     "path": "supabase/functions/ai-council/index.ts",
-    "sha256": "6674735a8fa2029317c83570429e6badc5f28f2aed87d559a423bbe3773b9333"
+    "sha256": "8f3e43de445135a931ec4c35e431c8d9a225ae9b728d7aa8621cedb24c9de205"
   },
   {
     "path": "supabase/functions/ai-daily-insight/index.ts",
@@ -645,7 +645,7 @@
   },
   {
     "path": "supabase/functions/_shared/daily-attempts.ts",
-    "sha256": "e6528b0f86db2401b8ae2c3515453285b0c861c0b0987e38acc9c896171c5971"
+    "sha256": "74339656af2e73eb1a3bed8ecdbcb3b2345fe3b510c6b09ec9be72a2057da12f"
   },
   {
     "path": "supabase/functions/_shared/numerology-blocks.ts",
