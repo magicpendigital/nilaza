@@ -158,15 +158,15 @@ export function ChatHub({ language, forYou, councilThumbnails, guides, showPlanL
           {guide.role ? (
             <View style={s.vtagRow}>
               <View testID={`hub-dot-${guide.id}`} style={[s.dot, { backgroundColor: guide.accent ?? colors.gold }]} />
-              <Text numberOfLines={2} style={s.vtag}>{guide.role}{guide.voice ? ` · ${guide.voice}` : ""}</Text>
+              <Text numberOfLines={rows ? undefined : 2} style={s.vtag}>{guide.role}{guide.voice ? ` · ${guide.voice}` : ""}</Text>
             </View>
           ) : null}
           <View style={s.nameRow}>
-            <Text numberOfLines={2} style={[s.name, s.flexShrink]}>{guide.name}</Text>
+            <Text numberOfLines={rows ? undefined : 2} style={[s.name, s.flexShrink]}>{guide.name}</Text>
             <View style={s.aiChip}><Text style={s.aiChipText}>AI</Text></View>
           </View>
-          <Text numberOfLines={3} style={s.tagline}>{guide.comingSoon ? (vi ? "Sắp ra mắt" : "Coming soon") : guide.tagline}</Text>
-          {guide.fitWhen ? <Text numberOfLines={3} style={s.fitWhen}>{guide.fitWhen}</Text> : null}
+          <Text numberOfLines={rows ? undefined : 3} style={s.tagline}>{guide.comingSoon ? (vi ? "Sắp ra mắt" : "Coming soon") : guide.tagline}</Text>
+          {guide.fitWhen ? <Text numberOfLines={rows ? undefined : 3} style={s.fitWhen}>{guide.fitWhen}</Text> : null}
         </View>
       </Pressable>
     );
@@ -217,7 +217,7 @@ export function ChatHub({ language, forYou, councilThumbnails, guides, showPlanL
         <TextInput value={query} onChangeText={setQuery} accessibilityLabel={vi ? "Tìm người dẫn" : "Search guides"}
           placeholder={vi ? "Tìm người dẫn" : "Search guides"} placeholderTextColor={colors.textFaint} style={s.searchInput} returnKeyType="search" />
         {searching ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Xóa chữ đang tìm" : "Clear search"} hitSlop={8} onPress={() => setQuery("")}>
+          <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Xóa chữ đang tìm" : "Clear search"} hitSlop={15} onPress={() => setQuery("")}>
             <Ionicons name="close-circle" size={18} color={colors.textFaint} />
           </Pressable>
         ) : null}
@@ -240,17 +240,19 @@ export function ChatHub({ language, forYou, councilThumbnails, guides, showPlanL
       {shelved && forYou.length ? (
         <View style={s.section}>
           <Text style={s.kicker}>{vi ? "Dành cho bạn lúc này" : "For you right now"}</Text>
-          <View style={s.forYouRow}>
+          <View style={[s.forYouRow, rows && s.forYouRows]}>
             {forYou.map((item) => (
-              <Pressable key={item.key} accessibilityRole="button" accessibilityLabel={`${item.name}${item.ai ? " AI" : ""}. ${item.line}`} onPress={item.onPress} style={s.forYouItem}>
-                {item.thumbnail ? <View style={s.forYouThumb}><Image source={item.thumbnail} style={s.coverImage} resizeMode="cover" /></View> : (
-                  <View style={[s.forYouThumb, s.forYouIcon]}><Ionicons name={item.icon ?? "sparkles-outline"} size={22} color={colors.gold} /></View>
+              <Pressable key={item.key} accessibilityRole="button" accessibilityLabel={`${item.name}${item.ai ? " AI" : ""}. ${item.line}`} onPress={item.onPress} style={[s.forYouItem, rows && s.forYouItemRow]}>
+                {item.thumbnail ? <View style={[s.forYouThumb, rows && s.forYouThumbRow]}><Image source={item.thumbnail} style={s.coverImage} resizeMode="cover" /></View> : (
+                  <View style={[s.forYouThumb, rows && s.forYouThumbRow, s.forYouIcon]}><Ionicons name={item.icon ?? "sparkles-outline"} size={22} color={colors.gold} /></View>
                 )}
-                <View style={s.nameRow}>
-                  <Text numberOfLines={2} style={[s.forYouName, s.flexShrink]}>{item.name}</Text>
-                  {item.ai ? <View style={s.aiChip}><Text style={s.aiChipText}>AI</Text></View> : null}
+                <View style={[s.forYouText, rows && s.flex]}>
+                  <View style={s.nameRow}>
+                    <Text numberOfLines={rows ? undefined : 2} style={[s.forYouName, s.flexShrink]}>{item.name}</Text>
+                    {item.ai ? <View style={s.aiChip}><Text style={s.aiChipText}>AI</Text></View> : null}
+                  </View>
+                  <Text numberOfLines={rows ? undefined : 3} style={s.forYouLine}>{item.line}</Text>
                 </View>
-                <Text numberOfLines={3} style={s.forYouLine}>{item.line}</Text>
               </Pressable>
             ))}
           </View>
@@ -306,7 +308,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   searchBox: { minHeight: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, backgroundColor: colors.cardDark, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10 },
   searchInput: { flex: 1, minHeight: layout.minimumTouchTarget, color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 15 },
   section: { gap: 10 },
-  kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
+  kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.5, textTransform: "uppercase" },
   meta: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12.5, lineHeight: 17 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, flexDirection: "row", gap: 6, alignItems: "center", justifyContent: "center" },
@@ -316,6 +318,11 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   chipTextActive: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily },
   forYouRow: { flexDirection: "row", gap: 10, alignItems: "flex-start" },
   forYouItem: { flex: 1, minWidth: 0, gap: 6 },
+  forYouText: { gap: 6 },
+  // Large text: one guide per row, picture beside the words (approved board, 150% frame).
+  forYouRows: { flexDirection: "column", alignItems: "stretch" },
+  forYouItemRow: { flex: 0, flexDirection: "row", alignItems: "center", gap: 12 },
+  forYouThumbRow: { width: 56 },
   forYouThumb: { width: "100%", aspectRatio: 1, borderRadius: radius.card, overflow: "hidden" },
   forYouIcon: { backgroundColor: colors.accentSoft, alignItems: "center", justifyContent: "center" },
   forYouName: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5, lineHeight: 17 },
@@ -338,15 +345,15 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   cardText: { gap: 3 },
   vtagRow: { flexDirection: "row", alignItems: "center", gap: 6 },
   dot: { width: 8, height: 8, borderRadius: 4 },
-  vtag: { flexShrink: 1, color: colors.textSmall, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 10.5, lineHeight: 14, letterSpacing: 0.8, textTransform: "uppercase" },
+  vtag: { flexShrink: 1, color: colors.textSmall, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 16, letterSpacing: 0.8, textTransform: "uppercase" },
   nameRow: { flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" },
   name: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 15, lineHeight: 19 },
   aiChip: { paddingHorizontal: 6, minHeight: 18, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.accentBorder, alignItems: "center", justifyContent: "center" },
-  aiChipText: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 10, lineHeight: 13 },
+  aiChipText: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 16 },
   tagline: { color: colors.textBody, fontFamily: typography.headlineRegularFontFamily, fontStyle: "italic", fontSize: 14, lineHeight: 19 },
   fitWhen: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 16 },
   lockBadge: { position: "absolute", top: 8, right: 8, flexDirection: "row", alignItems: "center", gap: 4, minHeight: 22, paddingHorizontal: 8, borderRadius: radius.pill, backgroundColor: colors.charcoal, borderWidth: 1, borderColor: colors.accentBorder },
-  lockText: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11.5, lineHeight: 15 },
+  lockText: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 16 },
   shelf: { gap: 4, marginTop: 10 },
   shelfHead: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: 10 },
   shelfTitle: { flexShrink: 1, color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 26 },
