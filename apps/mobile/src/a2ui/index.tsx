@@ -3,23 +3,28 @@ import { ReactNode, useEffect, useRef, useMemo, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View, Animated, Easing } from "react-native";
 
 import { languageOptions } from "../i18n";
-import { alpha, layout, radius, spacing, typography, type Palette } from "../theme";
+import { alpha, layout, radius, spacing, textStyles, typography, type Palette } from "../theme";
 import { useTheme, useThemedStyles } from "../themeContext";
 import { Language } from "../types";
 
 import { Brand } from "./Brand";
+import { Button } from "./Button";
+import { ScreenHeader } from "./ScreenHeader";
 import { useMotionPreference } from "./useMotionPreference";
 export * from "./Brand";
+export * from "./Button";
 export * from "./chat";
 export * from "./chatFrame";
+export * from "./Chip";
 export * from "./FlexCard";
 export * from "./FlexRail";
 export * from "./generationActivity";
 export * from "./layout";
 export * from "./ReadingDetails";
+export * from "./ScreenHeader";
 
 type IconName = any;
-type StatusTone = "good" | "warn" | "bad" | "neutral";
+type StatusTone = "good" | "warn" | "bad" | "neutral" | "accent";
 
 function iconAccessibilityLabel(name: IconName) {
   return String(name).replace(/-outline$/, "").replace(/-/g, " ");
@@ -169,42 +174,19 @@ export function OnboardingProgress({ step, total = 5 }: { step: number; total?: 
   );
 }
 
+/** Button "primary" with the outer spacing its callers rely on. New code uses Button. */
 export function PrimaryButton({ label, onPress, disabled = false }: { label: string; onPress: () => void; disabled?: boolean }) {
-  const styles = useThemedStyles(makeStyles);
-  return (
-    <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} style={[styles.primaryButton, disabled && styles.disabled]} onPress={onPress}>
-      <Text style={styles.primaryButtonText}>{label}</Text>
-    </Pressable>
-  );
+  return <Button disabled={disabled} label={label} onPress={onPress} style={{ marginTop: spacing.lg }} />;
 }
 
+/** Button "primary" with an icon and the outer spacing its callers rely on. New code uses Button. */
 export function RitualButton({ label, icon = "sparkles-outline", onPress, disabled = false }: { label: string; icon?: IconName; onPress: () => void; disabled?: boolean }) {
-  const { colors } = useTheme();
-  const styles = useThemedStyles(makeStyles);
-  return (
-    <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} style={[styles.ritualButton, disabled && styles.disabled]} onPress={onPress}>
-      <Ionicons name={icon} size={18} color={colors.charcoal} />
-      <Text style={styles.ritualButtonText}>{label}</Text>
-    </Pressable>
-  );
+  return <Button disabled={disabled} icon={icon} label={label} onPress={onPress} style={{ marginTop: spacing.lg }} />;
 }
 
+/** Button "secondary" with the outer spacing its callers rely on. New code uses Button. */
 export function SecondaryButton({ label, onPress, disabled = false }: { label: string; onPress: () => void; disabled?: boolean }) {
-  const styles = useThemedStyles(makeStyles);
-  return (
-    <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} style={[styles.secondaryButton, disabled && styles.disabled]} onPress={onPress}>
-      <Text style={styles.secondaryButtonText}>{label}</Text>
-    </Pressable>
-  );
-}
-
-export function Chip({ active, label, onPress }: { active: boolean; label: string; onPress: () => void }) {
-  const styles = useThemedStyles(makeStyles);
-  return (
-    <Pressable accessibilityRole="button" accessibilityState={{ selected: active }} style={[styles.chip, active && styles.activeChip]} onPress={onPress}>
-      <Text style={[styles.chipText, active && styles.activeChipText]}>{label}</Text>
-    </Pressable>
-  );
+  return <Button disabled={disabled} kind="secondary" label={label} onPress={onPress} style={{ marginTop: spacing.md }} />;
 }
 
 export function LanguageSelector({ language, onChange }: { language: Language; onChange: (language: Language) => void }) {
@@ -266,41 +248,9 @@ export function LanguageSelector({ language, onChange }: { language: Language; o
   );
 }
 
-export function SubflowTopBar({
-  title,
-  subtitle,
-  leftIcon = "arrow-back-outline",
-  rightIcon,
-  leftLabel,
-  rightLabel,
-  onLeft,
-  onRight
-}: {
-  title: string;
-  subtitle?: string;
-  leftIcon?: IconName;
-  rightIcon?: IconName;
-  leftLabel?: string;
-  rightLabel?: string;
-  onLeft: () => void;
-  onRight?: () => void;
-}) {
-  const { colors } = useTheme();
-  const styles = useThemedStyles(makeStyles);
-  return (
-    <View style={styles.subflowTopBar}>
-      <Pressable hitSlop={8} accessibilityLabel={leftLabel} accessibilityRole="button" onPress={onLeft} style={styles.subflowButton}>
-        <Ionicons name={leftIcon} size={22} color={colors.ivory} />
-      </Pressable>
-      <View style={styles.subflowCenter}>
-        <Text style={styles.subflowTitle}>{title}</Text>
-        {subtitle ? <Text style={styles.subflowSubtitle}>{subtitle}</Text> : null}
-      </View>
-      <Pressable hitSlop={8} accessibilityLabel={rightLabel} accessibilityRole="button" accessibilityState={{ disabled: !rightIcon || !onRight }} disabled={!rightIcon || !onRight} onPress={onRight} style={[styles.subflowButton, !rightIcon && styles.invisible]}>
-        {rightIcon ? <Ionicons name={rightIcon} size={21} color={colors.gold} /> : null}
-      </Pressable>
-    </View>
-  );
+/** ScreenHeader "stack" for callers not migrated yet. Pass leftLabel in the app language; new code uses ScreenHeader. */
+export function SubflowTopBar({ title, leftLabel = "Quay lại", onLeft }: { title: string; leftLabel?: string; onLeft: () => void }) {
+  return <ScreenHeader kind="stack" backLabel={leftLabel} onBack={onLeft} title={title} />;
 }
 
 function LanguageFlag({ code, disabled = false }: { code: Language; disabled?: boolean }) {
@@ -544,10 +494,11 @@ export function MiniStat({ label, value }: { label: string; value: string }) {
   );
 }
 
+/** Label that cannot be pressed. Tone "accent" is the «AI» label of the board dot1-Components. */
 export function StatusChip({ label, tone = "neutral" }: { label: string; tone?: StatusTone }) {
   const styles = useThemedStyles(makeStyles);
   return (
-    <Text style={[styles.statusChip, tone === "good" && styles.statusGood, tone === "warn" && styles.statusWarn, tone === "bad" && styles.statusBad]}>
+    <Text style={[styles.statusChip, tone === "accent" && styles.statusAccent, tone === "good" && styles.statusGood, tone === "warn" && styles.statusWarn, tone === "bad" && styles.statusBad]}>
       {label}
     </Text>
   );
@@ -659,47 +610,6 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     minWidth: 32,
     textAlign: "center"
   },
-  subflowTopBar: {
-    alignItems: "center",
-    borderBottomColor: colors.border,
-    borderBottomWidth: 1,
-    flexDirection: "row",
-    height: 64,
-    justifyContent: "space-between",
-    paddingHorizontal: spacing.md
-  },
-  subflowButton: {
-    alignItems: "center",
-    backgroundColor: colors.panel,
-    borderColor: colors.border,
-    borderRadius: radius.control,
-    borderWidth: 1,
-    height: layout.minimumTouchTarget,
-    justifyContent: "center",
-    width: layout.minimumTouchTarget
-  },
-  subflowCenter: {
-    alignItems: "center",
-    flex: 1
-  },
-  subflowTitle: {
-    color: colors.ivory,
-    fontFamily: typography.headlineFontFamily,
-    fontSize: 24,
-    fontWeight: "700",
-    letterSpacing: 1.2
-  },
-  subflowSubtitle: {
-    color: colors.gold,
-    fontFamily: typography.bodySemiBoldFontFamily,
-    fontSize: 10,
-    letterSpacing: 1.4,
-    marginTop: -2,
-    textTransform: "uppercase"
-  },
-  invisible: {
-    opacity: 0
-  },
   iconButton: {
     alignItems: "center",
     backgroundColor: colors.panel,
@@ -794,77 +704,8 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   progressDotActive: {
     backgroundColor: colors.gold
   },
-  primaryButton: {
-    alignItems: "center",
-    backgroundColor: colors.ivory,
-    borderRadius: radius.pill,
-    marginTop: spacing.lg,
-    minHeight: 64,
-    justifyContent: "center",
-    padding: spacing.md
-  },
-  primaryButtonText: {
-    color: colors.charcoal,
-    fontSize: 13,
-    fontWeight: "900",
-    letterSpacing: 1.4,
-    textTransform: "uppercase"
-  },
-  ritualButton: {
-    alignItems: "center",
-    backgroundColor: colors.gold,
-    borderRadius: radius.pill,
-    flexDirection: "row",
-    gap: spacing.xs,
-    justifyContent: "center",
-    marginTop: spacing.lg,
-    minHeight: 48,
-    padding: spacing.md
-  },
-  ritualButtonText: {
-    color: colors.charcoal,
-    fontSize: 15,
-    fontWeight: "900"
-  },
   disabled: {
     opacity: 0.52
-  },
-  secondaryButton: {
-    alignItems: "center",
-    borderColor: colors.gold,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    marginTop: spacing.md,
-    minHeight: 48,
-    padding: spacing.md
-  },
-  secondaryButtonText: {
-    color: colors.gold,
-    fontSize: 14,
-    fontWeight: "800"
-  },
-  chip: {
-    alignItems: "center",
-    borderColor: colors.border,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    justifyContent: "center",
-    minHeight: layout.minimumTouchTarget,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm
-  },
-  activeChip: {
-    backgroundColor: alpha(colors.gold, 0.18),
-    borderColor: colors.gold
-  },
-  chipText: {
-    color: colors.ivory,
-    fontFamily: typography.bodyFontFamily,
-    fontSize: 14,
-    fontWeight: "700"
-  },
-  activeChipText: {
-    color: colors.gold
   },
   languageMenu: {
     marginTop: spacing.sm,
@@ -1193,15 +1034,19 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   statusChip: {
     alignSelf: "flex-start",
     borderColor: colors.border,
-    borderRadius: radius.control,
+    borderRadius: radius.pill,
     borderWidth: 1,
     color: colors.textSmall,
-    fontSize: 11,
-    fontWeight: "800",
+    fontFamily: textStyles.label.fontFamily,
+    fontSize: 12,
+    lineHeight: 18,
     overflow: "hidden",
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xs,
-    textTransform: "uppercase"
+    paddingHorizontal: 8,
+    paddingVertical: 1
+  },
+  statusAccent: {
+    borderColor: colors.accentBorder,
+    color: colors.gold
   },
   statusGood: {
     borderColor: colors.teal,
