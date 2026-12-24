@@ -30,6 +30,12 @@ describe("return places", () => {
     expect(open([explore, tarot], [tarot, journal]).map((step) => step.from)).toEqual([explore, tarot]);
   });
 
+  it("leaves no step from a page to itself when a second reading opens from the same page", () => {
+    const entry: ReturnPlace = { screen: "journal", journalEntryId: "entry-1" };
+    expect(open([entry, tarot], [tarot, { screen: "journal" }], [entry, tarot])).toEqual([{ from: entry, to: tarot }]);
+    expect(open([home, oracle], [oracle, tarot], [tarot, oracle], [oracle, tarot])).toEqual([{ from: home, to: oracle }, { from: oracle, to: tarot }]);
+  });
+
   it("keeps a bounded number of places", () => {
     const jumps = Array.from({ length: 20 }, (_, index): [ReturnPlace, ReturnPlace] => [room(`g${index}`), room(`g${index + 1}`)]);
     const steps = open(...jumps);
@@ -93,8 +99,11 @@ describe("chatBackMode", () => {
 
   it("returns an archived chat to History, unless it was opened from another place", () => {
     const opened = { screen: "chat", chatMode: "oracle" } as const;
-    expect(chatBackMode("oracle", { readingArchived: true, opened })).toBe("oracleArchive");
-    expect(chatBackMode("oracle", { readingArchived: true, opened: { ...opened, archivedChatId: "chat-1" } })).toBeNull();
+    expect(chatBackMode("oracle", { archivedChatId: "chat-1", opened })).toBe("oracleArchive");
+    expect(chatBackMode("oracle", { archivedChatId: "chat-1", opened: { ...opened, archivedChatId: "chat-1" } })).toBeNull();
+    // Another archived chat was picked from the list since; or a message was sent, so the chat is the open one again.
+    expect(chatBackMode("oracle", { archivedChatId: "chat-2", opened: { ...opened, archivedChatId: "chat-1" } })).toBe("oracleArchive");
+    expect(chatBackMode("oracle", { opened: { ...opened, archivedChatId: "chat-1" } })).toBeNull();
   });
 });
 

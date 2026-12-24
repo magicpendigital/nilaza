@@ -62,22 +62,22 @@
     },
     {
       "path": "apps/mobile/App.tsx",
-      "sha256": "13d1ff2a49824f451b770ef93f0e11046c60c6e71169fb79b3b80e95a2aaf393",
+      "sha256": "27fb4e4176511427b0237bc1221e0331e729ec96422992ab42674d3cc083b2f4",
       "reason": "Holds every screen change and the Android Back handler."
     },
     {
       "path": "apps/mobile/src/navigation/backTargets.ts",
-      "sha256": "665c0429667c7343d0ab4b3b3e91390126cca5ce8de395251506dcfaf007bdca",
+      "sha256": "dd3cef8b0442aa6c91b08c9c1f1344e525d85b455bf740bb20aaa9d426ae0a98",
       "reason": "Back rules shared by the arrows and Android Back."
     },
     {
       "path": "apps/mobile/src/__tests__/appShell.test.tsx",
-      "sha256": "b5300db003cd01fd91707cfb3c761de9cc84ce8daa22e79a59b389e9639f73d8",
+      "sha256": "706c96b6a4000ff071718026c484a2c9676b159f49ad470a69af75e85177361a",
       "reason": "App mount test that records what Back does."
     },
     {
       "path": "apps/admin/workflow-catalog.js",
-      "sha256": "a3c59e65a18a3829d7d0419ac80222fd91dbc8dc151d986a2e16f5f7619ffd25",
+      "sha256": "8f9181f047673c05a63f21794fd3dafd68d05332271ed65e1aa107307046bbbe",
       "reason": "Holds the App.tsx digest."
     }
   ],
@@ -126,7 +126,7 @@
     "node scripts/feature-preflight.mjs --ci --base origin/main"
   ],
   "managerTestPath": "Trên điện thoại Android với bản build mới, bấm Back sau mỗi đường: Hôm nay > Bầu trời của bạn; Hôm nay > Hỏi về một người; Nhật ký > nút Oracle; Khám phá > một người dẫn > phòng chat; Khám phá > Hội đồng; Tôi > Tôi là ai > Lập lá số; Tôi > Thông báo khác > Mở Thông báo. Mỗi lần phải về đúng nơi vừa mở, và mũi tên trên màn phải về cùng chỗ.",
-  "residualRisk": "Not tried on a real phone: gesture Back and a push tapped while the app is closed. Checked by reading the code only: the generation bubble, Premium opened from a locked feature (off in the test build), an archived Oracle chat opened from a Journal entry. Scroll position is still lost on return. Leaving Astrology for Premium returns to the Astrology hub, not to the open chart.",
+  "residualRisk": "Not tried on a real phone: gesture Back and a push tapped while the app is closed. Checked by reading the code only: the generation bubble and Premium opened from a locked feature. Scroll position is still lost on return. Leaving Astrology for Premium returns to the Astrology hub, not to the open chart.",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false

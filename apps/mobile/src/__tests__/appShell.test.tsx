@@ -46,6 +46,7 @@ const placeMarkers = {
   me: () => screen.queryByLabelText("Test, open Who am I"),
   oracle: () => screen.queryByLabelText("Message to Oracle"),
   oracleHistory: () => screen.queryByText("Back to Oracle"),
+  oracleArchive: () => screen.queryByText(/^When History goes over 20 chats/),
   council: () => screen.queryByLabelText(/^(Write your situation|Ask the council more)…$/),
   councilLibrary: () => screen.queryByText("A Council is a few guides looking at one thing from different sides."),
   councilPreview: () => screen.queryByText("How the Council works"),
@@ -101,6 +102,8 @@ async function pressAndroidBack() {
 const tab = (name: string) => () => fireEvent.press(screen.getByRole("tab", { name }));
 const button = (name: string | RegExp) => () => fireEvent.press(screen.getByLabelText(name));
 const text = (value: string | RegExp) => () => fireEvent.press(screen.getByText(value));
+/** Android Back as a step on the way, in a list of taps. */
+const back = () => { act(() => { [...backHandlers].reverse().some((handler) => handler() === true); }); };
 
 type Seed = Record<string, unknown>;
 const store = (seed: Seed) => AsyncStorage.multiSet(
@@ -173,6 +176,15 @@ const seeds = {
     ],
     "nilaza.journal": [{ id: "entry-chat", sourceType: "chat", sourceId: "message-2", title: "A line from Ines", summary: "Hello to you", createdAt: at, sourceSnapshot: { type: "chat_message", personaId: "archetype-the-love-oracle" } }]
   },
+  archivedChats: {
+    "nilaza.oracleHistory.v1": {
+      version: 1, purged: 0, settings: { hideTitles: false, reminderSeen: true, historySeen: true, librarySeen: true },
+      conversations: [{ id: "chat-a", archivedAt: at }, { id: "chat-b", archivedAt: at }]
+    },
+    "nilaza.oracleHistory.v1.chat.chat-a": [{ id: "a1", role: "user", text: "First old chat", createdAt: at }, { id: "a2", role: "oracle", text: "First answer", createdAt: at }],
+    "nilaza.oracleHistory.v1.chat.chat-b": [{ id: "b1", role: "user", text: "Second old chat", createdAt: at }, { id: "b2", role: "oracle", text: "Second answer", createdAt: at }],
+    "nilaza.journal": [{ id: "entry-oracle", sourceType: "chat", sourceId: "a2", title: "A line from Oracle", summary: "First answer", createdAt: at, sourceSnapshot: { type: "oracle_turn" } }]
+  },
   notice: (targetRoute: string) => ({
     "nilaza.inAppNotifications": [{ id: "notice-1", type: "daily_reflection", title: { en: "A notice", vi: "Tin" }, body: { en: "Body", vi: "Nội dung" }, channel: "in_app", status: "read", targetRoute, createdAt: at }]
   }),
@@ -233,6 +245,15 @@ describe("App shell", () => {
       ["guideRoom", "tarotResult", "journalEntry", "journal", "home"], seeds.tarotEntry],
     ["Tarot > Write in Journal", [tab("Journal"), text("My saved reading"), text("Reopen source"), text("Write in Journal")],
       ["journalComposer", "journal", "tarotResult", "journalEntry", "journal", "home"], seeds.tarotEntry],
+    ["Journal entry > Tarot > Write in Journal > the entry > Tarot again",
+      [tab("Journal"), text("My saved reading"), text("Reopen source"), text("Write in Journal"), back, text("My saved reading"), text("Reopen source")],
+      ["tarotResult", "journalEntry", "journal", "home"], seeds.tarotEntry],
+    ["Journal entry > its archived Oracle chat", [tab("Journal"), text("A line from Oracle"), text("Reopen source")],
+      ["oracle", "journalEntry", "journal", "home"], seeds.archivedChats],
+    ["Journal entry > its archived Oracle chat > another archived chat",
+      [tab("Journal"), text("A line from Oracle"), text("Reopen source"), button("More options"), text("Chat history"),
+        text("View archived conversations (2)"), text("Second old chat")],
+      ["oracle", "oracleArchive", "oracleHistory", "oracle", "journalEntry", "journal", "home"], seeds.archivedChats],
     ["Journal entry > its chat", [tab("Journal"), text("A line from Ines"), text("Reopen source")],
       ["guideRoom", "journalEntry", "journal", "home"], seeds.chatEntry],
     ["Today > Astrology", [button(/^Your sky\./)], ["astrology", "home"]],

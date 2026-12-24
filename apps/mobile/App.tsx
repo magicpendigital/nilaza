@@ -3899,7 +3899,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   // The header arrows and Android Back share these rules.
   const goBackInChat = () => {
     const opened = returnsRef.current[returnsRef.current.length - 1]?.to;
-    const previous = chatBackMode(chatMode, { opened, libraryOrigin, libraryPreview: Boolean(libraryPreview), readingArchived: Boolean(viewedConversation) });
+    const previous = chatBackMode(chatMode, { opened, libraryOrigin, libraryPreview: Boolean(libraryPreview), archivedChatId: viewedConversation?.id });
     if (!previous) leaveScreen();
     else if (chatMode === "councilLibrary" && libraryPreview) setLibraryPreview(null);
     else setChatMode(previous);

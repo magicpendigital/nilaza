@@ -50,7 +50,7 @@ function withoutTarot(steps: ReturnStep[]): ReturnStep[] {
   return steps.reduce<ReturnStep[]>((kept, step) => {
     if (step.from.screen !== "tarot") return [...kept, step];
     return [...kept.slice(0, -1), { from: kept[kept.length - 1]?.from ?? { screen: "home" }, to: step.to }];
-  }, []);
+  }, []).filter((step) => !isSamePlace(step.from, step.to)); // Journal > Tarot > Journal joins into a step that goes nowhere.
 }
 
 /** place undefined: nothing to return to, so Back goes to Hôm nay. */
@@ -94,16 +94,17 @@ export function chatBackMode(
     /** Where the Council library or an archived chat was opened from. */
     libraryOrigin?: "oracle" | "council";
     libraryPreview?: boolean;
-    readingArchived?: boolean;
+    /** The archived chat being read in Oracle. */
+    archivedChatId?: string;
   } = {}
 ): ChatMode | null {
   if (mode === "list") return null;
-  // An archived chat read from History goes back through History even when Oracle itself was opened from elsewhere.
-  if (from.opened?.chatMode === mode && (!from.readingArchived || from.opened.archivedChatId)) return null;
+  // An archived chat picked in History goes back through History, even when Oracle or another archived chat was opened from elsewhere.
+  if (from.opened?.chatMode === mode && (!from.archivedChatId || from.archivedChatId === from.opened.archivedChatId)) return null;
   if (mode === "councilLibrary") return from.libraryPreview ? "councilLibrary" : from.libraryOrigin ?? "council";
   if (mode === "oracleHistory") return "oracle";
   if (mode === "oracleArchive") return "oracleHistory";
-  if (mode === "oracle" && from.readingArchived) return "oracleArchive";
+  if (mode === "oracle" && from.archivedChatId) return "oracleArchive";
   return mode === "room" ? "detail" : "list";
 }
 
