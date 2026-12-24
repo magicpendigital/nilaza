@@ -41,6 +41,7 @@ jest.mock("react-native", () => {
     Text: createComponent("Text"),
     TextInput: createComponent("TextInput"),
     View: createComponent("View"),
+    useWindowDimensions: () => ({ fontScale: 1, height: 800, scale: 2, width: 360 }),
   };
 });
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Image, type ImageSourcePropType, Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { LARGE_FONT_SCALE } from "../../a2ui/cardSpec";
 import { layout, radius, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
@@ -112,6 +113,7 @@ export function ChatHub({ language, forYou, councilThumbnails, guides, showPlanL
   const s = useThemedStyles(makeStyles);
   const { fontScale } = useWindowDimensions();
   const rows = fontScale >= ROW_LAYOUT_FONT_SCALE;
+  const large = fontScale >= LARGE_FONT_SCALE;
   const vi = language === "vi";
   const [need, setNeedState] = useState<HubNeed>(rememberedNeed);
   const [moreOpen, setMoreOpen] = useState(isMoreNeed(rememberedNeed));
@@ -158,15 +160,15 @@ export function ChatHub({ language, forYou, councilThumbnails, guides, showPlanL
           {guide.role ? (
             <View style={s.vtagRow}>
               <View testID={`hub-dot-${guide.id}`} style={[s.dot, { backgroundColor: guide.accent ?? colors.gold }]} />
-              <Text numberOfLines={rows ? undefined : 2} style={s.vtag}>{guide.role}{guide.voice ? ` · ${guide.voice}` : ""}</Text>
+              <Text style={s.vtag}>{guide.role}{guide.voice ? ` · ${guide.voice}` : ""}</Text>
             </View>
           ) : null}
           <View style={s.nameRow}>
-            <Text numberOfLines={rows ? undefined : 2} style={[s.name, s.flexShrink]}>{guide.name}</Text>
+            <Text numberOfLines={large ? undefined : 2} style={[s.name, s.flexShrink]}>{guide.name}</Text>
             <View style={s.aiChip}><Text style={s.aiChipText}>AI</Text></View>
           </View>
-          <Text numberOfLines={rows ? undefined : 3} style={s.tagline}>{guide.comingSoon ? (vi ? "Sắp ra mắt" : "Coming soon") : guide.tagline}</Text>
-          {guide.fitWhen ? <Text numberOfLines={rows ? undefined : 3} style={s.fitWhen}>{guide.fitWhen}</Text> : null}
+          <Text numberOfLines={large ? undefined : 3} style={s.tagline}>{guide.comingSoon ? (vi ? "Sắp ra mắt" : "Coming soon") : guide.tagline}</Text>
+          {guide.fitWhen ? <Text numberOfLines={large ? undefined : 3} style={s.fitWhen}>{guide.fitWhen}</Text> : null}
         </View>
       </Pressable>
     );
@@ -217,7 +219,7 @@ export function ChatHub({ language, forYou, councilThumbnails, guides, showPlanL
         <TextInput value={query} onChangeText={setQuery} accessibilityLabel={vi ? "Tìm người dẫn" : "Search guides"}
           placeholder={vi ? "Tìm người dẫn" : "Search guides"} placeholderTextColor={colors.textFaint} style={s.searchInput} returnKeyType="search" />
         {searching ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Xóa chữ đang tìm" : "Clear search"} hitSlop={15} onPress={() => setQuery("")}>
+          <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Xóa chữ đang tìm" : "Clear search"} hitSlop={{ bottom: 15, left: 10, right: 20, top: 15 }} onPress={() => setQuery("")}>
             <Ionicons name="close-circle" size={18} color={colors.textFaint} />
           </Pressable>
         ) : null}
@@ -248,10 +250,10 @@ export function ChatHub({ language, forYou, councilThumbnails, guides, showPlanL
                 )}
                 <View style={[s.forYouText, rows && s.flex]}>
                   <View style={s.nameRow}>
-                    <Text numberOfLines={rows ? undefined : 2} style={[s.forYouName, s.flexShrink]}>{item.name}</Text>
+                    <Text numberOfLines={large ? undefined : 2} style={[s.forYouName, s.flexShrink]}>{item.name}</Text>
                     {item.ai ? <View style={s.aiChip}><Text style={s.aiChipText}>AI</Text></View> : null}
                   </View>
-                  <Text numberOfLines={rows ? undefined : 3} style={s.forYouLine}>{item.line}</Text>
+                  <Text numberOfLines={large ? undefined : 3} style={s.forYouLine}>{item.line}</Text>
                 </View>
               </Pressable>
             ))}
