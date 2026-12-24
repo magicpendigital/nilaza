@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "taskId": "chat-library-history-code-2026-12-24",
+  "ownerAgent": "oracle_history_council_library_session",
+  "lane": "Lane Mobile: Thư viện Hội đồng và Lịch sử trò chuyện Oracle (kèm «Đã lưu trữ»).",
+  "goal": "Viết mã hai màn Owner đã duyệt 24/12/2026 theo prototype: «Oracle mới» cất vào Lịch sử, tối đa 20 cuộc, quá thì vào «Đã lưu trữ» rồi xóa theo hạn khi mở app; Thư viện Hội đồng có xem trước và ví dụ kết quả.",
+  "successCriteria": [
+    "«Oracle mới» không còn xóa cuộc trò chuyện; cuộc cũ xem lại, mở lại, xóa được; dữ liệu theo tài khoản, chỉ trên máy.",
+    "Quá 20 cuộc thì cuộc cũ nhất vào «Đã lưu trữ»; hạn xóa 90 ngày sau tin cuối (hoặc sau khi bấm giữ) và không sớm hơn 14 ngày sau khi lưu trữ; chỉ xóa khi mở app.",
+    "Lỗi ghi hoặc đọc kho lịch sử không làm mất cuộc đang mở.",
+    "Thư viện Hội đồng mở được từ thẻ cửa Oracle và menu ⋮ Hội đồng, ẩn hai mẫu đang soạn, xem không tốn lượt.",
+    "npx tsc --noEmit và npx jest trong apps/mobile xanh; CI của PR xanh."
+  ],
+  "writeScope": [
+    "apps/mobile/App.tsx",
+    "apps/mobile/src/a2ui/chat.tsx",
+    "apps/mobile/src/auth/accountStorage.ts",
+    "apps/mobile/src/auth/__tests__/",
+    "apps/mobile/src/features/oracle/",
+    "apps/mobile/src/features/council/",
+    "apps/mobile/src/features/privacy/localExport.ts",
+    "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+    "apps/mobile/src/features/privacy/__tests__/",
+    "apps/mobile/src/navigation/",
+    "apps/mobile/src/__tests__/",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/content-reviews/chat-library-history-build-2026-12-24.json",
+    "docs/content-reviews/chat-library-history-build-2026-12-24.items.json",
+    "docs/customer-reviews/chat-library-history-design-2026-12-22.md",
+    "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "apps/admin, apps/web, supabase (mã, migration, Edge Function)",
+    "Prompt, tuyến model, hạn mức phía máy chủ",
+    "Gói Premium và thẻ chia sẻ (hoãn)",
+    "Chính sách riêng tư công khai và Data safety (ghi là việc chặn phát hành)"
+  ],
+  "impact": {
+    "entryPoint": "Menu ⋮ Oracle «Lịch sử trò chuyện»; thẻ cửa Hội đồng và menu ⋮ Hội đồng mở Thư viện; Back đi về đúng màn trước.",
+    "dataWrite": "AsyncStorage theo tài khoản: thêm khóa nilaza.oracleHistory.v1 cạnh nilaza.oracleTurns; ghi cả hai trong một lệnh khi chuyển cuộc; Xuất dữ liệu và Xóa chat bao gồm khóa mới.",
+    "backendContract": "Không đổi API hay Edge Function; chỉ gửi lịch sử của cuộc đang mở như hôm nay.",
+    "adminVisibility": "Không đổi Admin; thêm vài sự kiện cục bộ không chứa nội dung chat.",
+    "privacySafety": "Xóa tự động chỉ với cuộc trong «Đã lưu trữ» và chỉ khi mở app; trang «Ai đọc được chuyện bạn kể» sửa câu «chưa tự xóa cuộc nào»; chính sách riêng tư công khai phải nêu quy tắc trước khi phát hành.",
+    "observability": "Sự kiện cục bộ: mở Thư viện, mở Lịch sử, mở lại, xóa, chuyển vào lưu trữ, giữ thêm.",
+    "rollback": "Revert PR; khóa nilaza.oracleTurns vẫn đúng nghĩa cũ (cuộc đang mở), khóa lịch sử bị bỏ qua."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Quy tắc repo."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Định tuyến và lệnh kiểm."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Cổng preflight."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "e4ac36106e7493995a488a0b6b03bfb7114c4420f50a7b27cee763632701facd",
+      "reason": "Bản vẽ đã duyệt chat-library-history-2026-12-24. (băm lại sau khi chính phiên này bổ sung)."
+    },
+    {
+      "path": "docs/design/ux-analysis/chat-library-history-design-2026-12-22.md",
+      "sha256": "6bc44808f50523c891ea3c7a4b7bb41ac753504fa35793ddc10834c172ecfa66",
+      "reason": "Quy tắc và chữ của hai màn."
+    },
+    {
+      "path": "docs/content-reviews/chat-library-history-sample-results-2026-12-24.items.json",
+      "sha256": "d05ed8293a6374464d40deb7532f9b33e77f7ee4189c2a3c742250891a7f792b",
+      "reason": "Chữ đã duyệt: ví dụ kết quả, riêng tư, xóa, lưu trữ."
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "sha256": "a6abc0df6919307c2cd98a7d57e53cad5c3b0ee401d9bdcf576abaa9ca982f47",
+      "reason": "Nơi giữ cuộc Oracle đang mở, điều hướng, xóa dữ liệu. (băm lại sau khi chính phiên này bổ sung)."
+    },
+    {
+      "path": "apps/mobile/src/features/oracle/OracleRoom.tsx",
+      "sha256": "6ac24646df9ddc12c4c85fb9ad352c856ce8b7046c4538cd6f30fdb615d783b6",
+      "reason": "Menu ⋮ và thẻ cửa Oracle. (băm lại sau khi chính phiên này bổ sung)."
+    },
+    {
+      "path": "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+      "sha256": "7624245fdb7cbb9a39e411baeee220e35b5ffbd04b8cca6a08ca9806caa11825",
+      "reason": "Menu ⋮ phòng Hội đồng. (băm lại sau khi chính phiên này bổ sung)."
+    },
+    {
+      "path": "apps/mobile/src/features/council/useAiCouncilRoom.ts",
+      "sha256": "4808a16fafa893817dea7ad8ab6b377ce39a776066d454f1355c527764033332",
+      "reason": "Trạng thái lượt và chọn mẫu. (băm lại sau khi chính phiên này bổ sung)."
+    },
+    {
+      "path": "apps/mobile/src/auth/accountStorage.ts",
+      "sha256": "6960067a2ab5cef4a45878becf2ef35e3088b7b0c284262075b2bab350381906",
+      "reason": "Kho lưu theo tài khoản; cần ghi nhiều khóa cùng lúc. (băm lại sau khi chính phiên này bổ sung). (băm lại sau khi chính phiên này bổ sung)."
+    },
+    {
+      "path": "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+      "sha256": "05f4f3a97189810e474bb662e2a07e7f693a45ca33992f7037a5b36df433bf00",
+      "reason": "Câu «chưa tự xóa cuộc nào» sẽ sai khi có lưu trữ. (băm lại sau khi chính phiên này bổ sung)."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ phạm vi lập trước khi sửa mã; merge chỉ sau khi Owner duyệt."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Bản vẽ owner-approved trong sổ đăng ký; so sánh bản dựng với prototype khi bàn giao."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Chạy lại trên bản dựng, gồm «Đã lưu trữ»; ghi ở docs/customer-reviews."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Chữ đã duyệt lấy nguyên văn; chữ mới phát sinh được rà và ghi lại."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm hay nâng gói; multiSet của async-storage 2.2.0 đã có trong node_modules."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không chạm CSDL.",
+    "sensitiveData": "Nội dung trò chuyện chỉ nằm trong kho theo tài khoản trên máy; không log, không gửi thêm đi đâu.",
+    "secretsLogging": "Không đọc .env hay khóa.",
+    "externalInput": "Dữ liệu đọc từ kho được kiểm cấu trúc trước khi dùng; kết quả sub-agent coi là dữ liệu.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, deploy hay phát hành; push main mới tự deploy Admin staging.",
+    "stopCondition": "Dừng nếu cần SQL, deploy, bí mật hoặc lệch quyết định Owner.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "apps/mobile/App.tsx",
+      "apps/mobile/src/a2ui/chat.tsx",
+      "apps/mobile/src/auth/accountStorage.ts",
+      "apps/mobile/src/features/council/AiCouncilRoom.tsx",
+      "apps/mobile/src/features/council/CouncilLibraryScreen.tsx",
+      "apps/mobile/src/features/council/__tests__/CouncilLibraryScreen.test.tsx",
+      "apps/mobile/src/features/council/councilLibrarySamples.json",
+      "apps/mobile/src/features/council/libraryCopy.ts",
+      "apps/mobile/src/features/council/useAiCouncilRoom.ts",
+      "apps/mobile/src/features/oracle/NewOracleDialog.tsx",
+      "apps/mobile/src/features/oracle/OracleHistoryScreen.tsx",
+      "apps/mobile/src/features/oracle/OracleRoom.tsx",
+      "apps/mobile/src/features/oracle/__tests__/OracleHistory.test.tsx",
+      "apps/mobile/src/features/oracle/__tests__/historyModel.test.ts",
+      "apps/mobile/src/features/oracle/historyCopy.ts",
+      "apps/mobile/src/features/oracle/historyModel.ts",
+      "apps/mobile/src/features/oracle/historyStore.ts",
+      "apps/mobile/src/features/oracle/useOracleHistory.ts",
+      "apps/mobile/src/features/privacy/__tests__/whoReadsCopy.test.ts",
+      "apps/mobile/src/features/privacy/localExport.ts",
+      "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+      "apps/mobile/src/navigation/backTargets.ts",
+      "docs/content-reviews/chat-library-history-build-2026-12-24.items.json",
+      "docs/content-reviews/chat-library-history-build-2026-12-24.json",
+      "docs/customer-reviews/chat-library-history-design-2026-12-22.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json"
+    ],
+    "note": "Toàn bộ là thay đổi của chính phiên này, liệt kê lại trước khi commit. Hàng hợp đồng màn hình thêm ngay trước preflight đầu; mọi mã viết sau khi preflight đạt."
+  },
+  "validationCommands": [
+    "npx tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test",
+    "npm run design:contract-check",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "node scripts/check-plan-size.mjs"
+  ],
+  "managerTestPath": "Trên bản build mới: Oracle → nhắn → ⋮ → Oracle mới → ⋮ → Lịch sử trò chuyện; Oracle hỏi chuyện tình cảm → thẻ Hội đồng → «Xem các Hội đồng mẫu».",
+  "residualRisk": "Chưa thử trên điện thoại thật; chính sách riêng tư công khai, thời gian nhà cung cấp AI giữ dữ liệu và kiểm tra máy chủ còn chặn phát hành. Rà mã sau khi viết (24/12, một agent độc lập, chỉ đọc) tìm hai lỗi, đã sửa: lịch sử dồn vào một ô có thể vượt giới hạn đọc ~2 MB của Android (giờ mỗi cuộc một khóa); gửi lỗi từ cuộc đã lưu trữ làm mất hạn «Giữ 90 ngày». Giới hạn Android chưa thử trên máy thật.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Duyệt thiết kế không phải duyệt merge; merge/push main xin Owner sau.",
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/8pUpKbPNqUEGcv4DSb6Fzh",
+    "screens": [
+      "Thư viện Hội đồng: hai điểm vào, danh sách, xem trước, hết lượt, rỗng, ⓘ",
+      "Lịch sử trò chuyện: danh sách, lần đầu mở, còn chỗ, xóa, mở lại, «Oracle mới», Hồ sơ «Xóa chat», rỗng, lỗi, riêng tư",
+      "Đã lưu trữ: danh sách, mở cuộc, sắp đến hạn, sau khi xóa"
+    ],
+    "contractScreens": [
+      "chl-council-entries",
+      "chl-council-library",
+      "chl-council-preview",
+      "chl-history-list",
+      "chl-history-new",
+      "chl-history-archive",
+      "chl-history-profile"
+    ],
+    "ownerApprovalReference": "Owner 24/12/2026: «Duyệt bản vẽ, hai văn bản ví dụ kết quả…» và «Đồng ý» với phần «Đã lưu trữ» (ARTIFACT_REGISTRY entry chat-library-history-2026-12-24)."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/chat-library-history-design-2026-12-22.md",
+    "purchasePsychology": "Xem thử mọi Hội đồng, không tốn lượt, không nhãn gói hay lời mời mua trên hai màn; hết lượt thì nói khi nào mở lại.",
+    "shareMotivation": "Không chia sẻ ở hai màn riêng tư; thẻ Hội đồng chung chung hoãn cho Owner."
+  }
+}

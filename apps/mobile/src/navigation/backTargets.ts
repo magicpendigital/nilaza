@@ -27,9 +27,19 @@ export function journalBackStep({ composing, saving, entryOpen }: {
   return entryOpen ? "closeEntry" : null;
 }
 
+type ChatBackSource = "oracle" | "list" | "detail" | "room" | "council" | "councilHub" | "councilLibrary" | "oracleHistory" | "oracleArchive";
+
 /** A guide room goes back to the guide's page, like its header arrow; other chat views go to the list. null: the list. */
-export function chatBackMode(mode: "oracle" | "list" | "detail" | "room" | "council" | "councilHub"): "detail" | "list" | null {
+export function chatBackMode(
+  mode: ChatBackSource,
+  /** Where the Council library or an archived chat was opened from. */
+  from: { libraryOrigin?: "oracle" | "council"; libraryPreview?: boolean; readingArchived?: boolean } = {}
+): "detail" | "list" | "oracle" | "council" | "councilLibrary" | "oracleHistory" | "oracleArchive" | null {
   if (mode === "list") return null;
+  if (mode === "councilLibrary") return from.libraryPreview ? "councilLibrary" : from.libraryOrigin ?? "council";
+  if (mode === "oracleHistory") return "oracle";
+  if (mode === "oracleArchive") return "oracleHistory";
+  if (mode === "oracle" && from.readingArchived) return "oracleArchive";
   return mode === "room" ? "detail" : "list";
 }
 

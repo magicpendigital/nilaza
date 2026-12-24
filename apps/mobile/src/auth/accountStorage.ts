@@ -51,6 +51,31 @@ export function createAccountStorage(scope: AccountScope, onError: () => void = 
         failedWrites.delete(scopedKey);
       });
     },
+    // Several keys that must change together (moving a chat between «Oracle» and «Lịch sử»). Signed out: nothing is
+    // stored, like saveJson, so the caller keeps working in memory.
+    async saveManyJsonOrThrow(entries: [string, unknown][], removeKeys: string[] = []): Promise<void> {
+      if (!prefix) return;
+      if (!scope.active || !writable) throw new Error("Account storage is not ready");
+      const pairs = entries.map(([key, value]) => [keyFor(key)!, JSON.stringify(value)] as [string, string]);
+      await ordered(async () => {
+        if (!scope.active || !writable) throw new Error("Account storage is no longer active");
+        await AsyncStorage.multiSet(pairs);
+        for (const [key] of pairs) failedWrites.delete(key);
+        // The new values are in. A removal that fails leaves an unlisted key that removeUnlisted cleans up later.
+        if (removeKeys.length) await AsyncStorage.multiRemove(removeKeys.map((key) => keyFor(key)!)).catch(() => undefined);
+      });
+    },
+    /** Removes this account's keys under keyPrefix that are not in keep. */
+    async removeUnlisted(keyPrefix: string, keep: string[]): Promise<void> {
+      if (!prefix || !scope.active || !writable) return;
+      const start = keyFor(keyPrefix)!;
+      const listed = new Set(keep.map((key) => keyFor(key)!));
+      await ordered(async () => {
+        if (!scope.active || !writable) return;
+        const stale = (await AsyncStorage.getAllKeys()).filter((key) => key.startsWith(start) && !listed.has(key));
+        if (stale.length) await AsyncStorage.multiRemove(stale);
+      });
+    },
     async retryFailed(): Promise<boolean> {
       if (!scope.active || !writable) return false;
       // A bounded transaction stays before a queued clear/new edit. Do not

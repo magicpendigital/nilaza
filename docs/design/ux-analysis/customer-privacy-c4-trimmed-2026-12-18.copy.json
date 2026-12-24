@@ -376,8 +376,8 @@
   {
    "k": "c4.keep.nodelete.body",
    "role": "body",
-   "vi": "Hiện Nilaza chưa tự động xóa cuộc trò chuyện nào.",
-   "en": "Right now Nilaza does not automatically delete any conversation."
+   "vi": "Trên máy này, cuộc trò chuyện Oracle trong «Đã lưu trữ» bị xóa khi đến hạn, vào lúc bạn mở ứng dụng. Mỗi cuộc Oracle chỉ giữ 40 tin gần nhất, và trên máy chỉ giữ 20 phiên Hội đồng gần nhất. Trên máy chủ, hiện Nilaza chưa tự động xóa cuộc trò chuyện nào.",
+   "en": "On this device, archived Oracle chats are deleted when they reach their deletion date, at the time you open the app. Each Oracle chat keeps only its latest 40 messages, and this device keeps only the 20 most recent Council sessions. On the server, Nilaza does not currently delete any conversation automatically."
   },
   {
    "k": "c4.delete.title",

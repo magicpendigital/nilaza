@@ -1,4 +1,5 @@
 import { journalStateKey, readJournalState } from "../journal/journalRepository";
+import { readHistory } from "../oracle/historyStore";
 import { journalDraftStorageKey, readJournalDraft } from "../journal/journalDraftStore";
 import { feedbackStorageKey, readFeedbackQueue } from "../feedback/feedbackQueue";
 import { bookQuoteSavedStorageKey } from "../bookQuote/savedQuotes";
@@ -9,7 +10,7 @@ const sources = {
   profile: "nilaza.profile", birthProfile: "nilaza.birthProfile", journal: journalStateKey,
   journalDraft: journalDraftStorageKey,
   feedback: feedbackStorageKey,
-  personaMessages: "nilaza.messages", oracleTurns: "nilaza.oracleTurns", dailyInsight: "nilaza.dailyInsight",
+  personaMessages: "nilaza.messages", oracleTurns: "nilaza.oracleTurns", oracleHistory: "nilaza.oracleHistory.v1", dailyInsight: "nilaza.dailyInsight",
   astrology: "nilaza.astrology.v2", councilSessions: "nilaza.aiCouncilSessions.v2",
   savedArtifacts: "nilaza.generatedArtifacts", favorites: "nilaza.favoritePersonaIds",
   memoryConsent: "nilaza.oracleMemoryConsent", notificationPreferences: "nilaza.notificationPreferences",
@@ -42,7 +43,9 @@ export async function buildLocalExport(options: {
   const capturedJournal = readJournalState(options.journalSnapshot());
   const items = await Promise.all(Object.entries(sources).filter(([name]) => name !== "journal")
     .map(async ([name, key]) => {
-      const value = await options.read<unknown>(key, null);
+      let value = await options.read<unknown>(key, null);
+      // The history key only lists the chats; their messages are stored one key each.
+      if (name === "oracleHistory" && value !== null) value = await readHistory(options.read) ?? value;
       return [name, exportValue(name === "journalDraft" ? readJournalDraft(value).draft : name === "feedback" ? readFeedbackQueue(value) : value)] as const;
     }));
   if (!options.active()) throw new Error("Account closed during export");
