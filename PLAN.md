@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 24/12/2026** — Lô 1 Bản đồ số (lối tắt, báo cáo trên trang) Owner duyệt gộp. Oracle OS xong; `account-delete` + 10 hàm đã lên Singapore. Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Bộ lọc AI: chạy ngầm; chính sách + Data safety Google ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 24/12/2026** — Lô 1 Bản đồ số duyệt gộp. Mặc định AI: Sonnet 5.5 (PR #260). Oracle OS xong; `account-delete` + 10 hàm đã lên Singapore. Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Bộ lọc AI: chạy ngầm; chính sách + Data safety Google ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Chờ Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -44,7 +44,7 @@ Ký hiệu: ✅ xong · 🟡 làm một phần · ⬜ chưa làm · ⛔ bị ch�
 | 1 | Làm sạch Android release (manifest) | ✅ |
 | 2 | Backend Singapore: 33 migration + seed 08/11, 18 hàm + khóa OpenRouter 09/11, Auth/SMTP Resend 15–16/11 | ✅ phần dựng; 🟡 sổ migration lệch, chưa có trần chi phí AI toàn hệ thống |
 | 3 | UI/UX trước closed test (Gói A + rà soát 30/10) | 🟡 phần lớn xong, xem mục 3 |
-| 4 | QA + AAB | 🟡 AAB 0.1.3 đã dựng nhiều lần (versionCode 8–12, bản 12 ở kênh nội bộ Play 02/12); AAB 0.1.4 chờ Owner dựng ([lô 1.3](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)); chưa thử máy thật Back/TalkBack/chữ lớn; biến EAS `preview` chưa xác nhận đủ |
+| 4 | QA + AAB | 🟡 AAB 0.1.3 đã dựng nhiều lần (versionCode 8–12, bản 12 ở kênh nội bộ Play 02/12); AAB 0.1.4 (versionCode 13, sha256 `8175C68F…D817`) dựng 21/12, ở kênh nội bộ Play từ 22/12; Owner báo biến EAS đủ và các tính năng mới «chạy khá ổn» trên máy thật (chưa có bảng ✅/❌ từng dòng; Back/TalkBack/chữ lớn chưa ghi nhận) ([lô 1.3](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)) |
 | 5 | Play Console, Data safety, store listing | 🟡 app tạo 27/11, thiết lập xong 07/12 ([biên nhận](docs/release/PLAY_CONSOLE_SETUP_2026-11-27.vi.md)); chính sách riêng tư công khai và Data safety cần viết lại (lô 1.2) |
 | 6–7 | Internal → Closed (≥12 người, ≥14 ngày) → Production | 🟡 nội bộ có; closed ghi 11 người thử (cần ≥12); chưa xác nhận đồng hồ 14 ngày (Q6) |
 
@@ -66,7 +66,7 @@ Bảng rà soát 30/10: 107 mục, **53 xong / 36 một phần / 18 chưa làm**
 - 🟡 Thông báo: nhắc cục bộ chạy; đẩy/email phía máy chủ chưa có nguồn gửi, cron, FCM; `notificationDeviceId()` đã cấp mã riêng từng máy (lô 1.4, 19/12).
 - ⬜ CH-12 bàn phím che ô nhập (cần máy Android thật) · HO-07 nối «lá hôm nay» với Tarot · JO-08 xuất Nhật ký · chữ lớn 150–200%, danh sách dài, màu cứng (~100 chỗ).
 - 🟡 Còn một phần trong backlog: TA-06, HO-04, JO-06, JO-07, JO-09, CH-13, N-04, PR-04, CO-03 (chi tiết trong JSON).
-- 🔍 Chờ thử trên máy thật ([kịch bản mục 6](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)): Back, TalkBack, nhắc buổi sáng, chọn ngày giờ native, bàn phím, chữ lớn. Google Sign-In đã thử trên điện thoại thật 02–05/12 ([hồ sơ](docs/feature-plans/google-sign-in-2026-11-29.json)).
+- 🔍 Còn chờ ghi kết quả thử máy thật (tính năng mới đã «khá ổn» theo Owner 23/12) ([kịch bản mục 6](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)): Back, TalkBack, nhắc buổi sáng, chọn ngày giờ native, bàn phím, chữ lớn. Google Sign-In đã thử trên điện thoại thật 02–05/12 ([hồ sơ](docs/feature-plans/google-sign-in-2026-11-29.json)).
 - ⬜ Chưa làm: đăng nhập Apple (không có mã), đợt 2 Soi chiếu (Big Five, Enneagram, Rune, Bói Kiều: mới có cờ), Vận 9 như tính năng riêng (chỉ là mục trong hồ sơ Kinh Dịch), crash reporting, e2e trên thiết bị.
 
 ### Admin
@@ -86,8 +86,9 @@ Các mục ⬜ ở AI/backend, Admin bảo mật và Phát hành lấy từ kế
 - ⬜ Giả mạo `safety_events` (RLS cho user tự INSERT) để lấy quyền Người dẫn Premium: sửa trước khi bật `premiumOnSale` (lô 2.3).
 - 🟡 Báo cáo 9 phần và lưu kết quả AI — [spec](docs/feature-plans/report-spec-contract-p1-2026-12-15.json), [lưu](docs/feature-plans/ai-result-persistence-2026-12-14.json). Bộ lọc AI: P0–P0d ✅ (đo: bắt 51/54, nhầm 0/63); đã deploy 21/12, đang chạy ngầm (chờ số liệu thật), [hướng dẫn](docs/release/judge-shadow-2026-12-21/OWNER_DEPLOY_SHADOW.vi.md); chưa SQL.
 - 🟡 Máy chủ Oracle (OS, 21/12; PR #248 và #251 gộp; **đã deploy** `ai-oracle-turn` v23 từ `0d8917f`, Owner duyệt): tên người dẫn một nguồn, bỏ `reflect_here`, kiểm chữ lạ, Sổ tay nháp, 3 thẻ/lượt, «Hội đồng». **Chưa thử mô hình thật** — [hồ sơ](docs/feature-plans/oracle-os-followup-2026-12-21.json), [gói deploy](docs/release/oracle-server-os-2026-12-21/OWNER_DEPLOY_PACKAGE.vi.md).
-- 🟡 Sửa UI chat theo Bản 4 (21–22/12): đã gộp chữ phẳng, 👍 👎 Oracle, người dẫn, Hội đồng (bỏ dải, «Đọc thêm» cùng dòng, «còn 1 lượt hôm nay»), thẻ «Danh sách người dẫn» (`ai-oracle-turn` v24, chưa thử mô hình thật). Còn: Thư viện Hội đồng và «Lịch sử» Oracle cần bản vẽ trước — [hợp đồng](docs/design/SCREEN_CONTRACTS.json).
+- 🟡 Sửa UI chat theo Bản 4 (21–23/12): đã gộp chữ phẳng, 👍 👎 Oracle, người dẫn, Hội đồng, thẻ «Danh sách người dẫn» (`ai-oracle-turn` v24). Chờ duyệt: bỏ «không đoán tương lai» khỏi lời chào Oracle; Hội đồng đọc số lượt từ máy chủ ([gói deploy `ai-council`](docs/release/council-remaining-turns-2026-12-22/OWNER_DEPLOY_PACKAGE.vi.md), chưa deploy). Đang vẽ: Thư viện Hội đồng, «Lịch sử» Oracle.
 - ⬜ Sau Máy chủ Oracle: bộ kiểm chữ lạ cho chat người dẫn/Hội đồng (nay chỉ Oracle); `oracle_router_system` trong prompt-library lệch (cần phiên bản prompt mới); câu «bản tóm tắt ngắn» ở thẻ người dẫn chưa khớp (180 ký tự đầu). UI chat/Hội đồng còn LỆCH bản vẽ (thiếu thẻ «Hỏi về Nilaza», ⋮ Lịch sử, 👍👎, bong bóng AI…): [SCREEN_CONTRACTS](docs/design/SCREEN_CONTRACTS.json), chờ Owner xếp lô.
+- 🟡 «Một bước nhỏ» ở chat người dẫn (Owner 24/12, phương án B): lời AI có nhãn «Một bước nhỏ:» được tách thành khối riêng theo Bản 4; chỉ đổi hiển thị, không đổi máy chủ. PR #262, Owner duyệt gộp 24/12; chưa thử máy thật.
 - 🟡 Oracle/Hội đồng v4 và danh sách Người dẫn — [hồ sơ](docs/feature-plans/oracle-council-v4-2026-12-13.json), [gợi ý Người dẫn](docs/feature-plans/guide-recommender-gr1-2026-12-08.json).
 - 🟡 AI trong backlog: AI-06 (cờ không lưu dữ liệu), AI-07 (cổng chấm chưa phủ đổi chuỗi model), AI-08 một phần; ⬜ AI-03, AI-05, AI-10.
 - ⬜ Hai hàm stub `generate-today-pulse` và `group-chat-orchestrator` (trả dữ liệu soạn sẵn, không nơi nào gọi): chờ Owner duyệt xóa (Q4).

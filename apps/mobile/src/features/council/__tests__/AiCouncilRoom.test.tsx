@@ -118,4 +118,9 @@ describe("AiCouncilRoom (Phòng chat v5)", () => {
     fireEvent.press(screen.getByText("Trò chuyện với một người dẫn"));
     expect(onChatWithGuide).toHaveBeenCalled();
   });
+  it("shows the follow-up turns the server reports, and no number before the server has said", () => {
+    expect(render(<AiCouncilRoom {...props()} />).getByText("AI mô phỏng")).toBeTruthy();
+    expect(render(<AiCouncilRoom {...props({ turnsLeftToday: 3 })} />).getByText("AI mô phỏng · còn 3 lượt hỏi tiếp hôm nay")).toBeTruthy();
+    expect(render(<AiCouncilRoom {...props({ turnsLeftToday: 0 })} />).getByText("AI mô phỏng · hết lượt hôm nay")).toBeTruthy();
+  });
 });

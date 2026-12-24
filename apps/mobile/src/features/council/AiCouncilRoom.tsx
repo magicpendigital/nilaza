@@ -113,6 +113,8 @@ export type AiCouncilRoomProps = {
   onReportTurn?: (turnId: string) => void;
   /** Today's council turn is used (the server said so). Replaces the composer with the out-of-turns box. */
   limitReached?: boolean;
+  /** Turns the server says are left today after the last answer; undefined until it says (then no number is shown). */
+  turnsLeftToday?: number;
   /** Leaves the council for the guide list, offered when no turn is left today. */
   onChatWithGuide?: () => void;
   /**
@@ -162,6 +164,7 @@ export function AiCouncilRoom({
   roomNotice,
   onReportTurn,
   limitReached,
+  turnsLeftToday,
   onChatWithGuide,
   onOpenWhoReads,
   sessionSummaries,
@@ -280,7 +283,7 @@ export function AiCouncilRoom({
         onBack={onBack}
         onResumeSession={onResumeSession}
         sessions={councilHistory}
-        subtitle={limitReached ? v5.council.subtitleDone : v5.council.subtitleOpen}
+        subtitle={limitReached || turnsLeftToday === 0 ? v5.council.subtitleDone : turnsLeftToday && turnsLeftToday > 0 ? v5.council.subtitleLeft(turnsLeftToday) : v5.council.subtitleOpen}
         title={customCouncilName.trim() || (thread.length > 0 ? localizedText(template.name, language) : councilTitle)}
       />
 
