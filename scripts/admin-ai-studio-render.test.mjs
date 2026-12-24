@@ -9,6 +9,14 @@ import { composePromptPreview, PROMPT_BUNDLE } from "../packages/agent-config/pr
 const root = process.cwd();
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
+// The model picker accepts only codes that a provider lists. These lists hold the codes the tests choose; they are marked
+// as cut short (truncated), so a running code outside them is not reported as removed.
+const pickerModels = ["synthetic-new-model", "fictional-model", "candidate", "reviewed", "changed-after-review", "changed-during-transport-refresh", "claude-sonnet-5-5"];
+const providerModelsReply = url => ({ ok: true, status: 200, json: async () => ({ status: "ok", contractVersion: "provider_models_v1", checkedAt: "2026-12-24T07:00:00Z",
+  providers: new URL(url).searchParams.get("providers").split(",").map(provider => ({ provider, state: "ok", fetchedAt: "2026-12-24T07:00:00Z", truncated: true, suggested: [pickerModels[0]],
+    models: pickerModels.map(id => ({ id, name: `Tên ${id}`, contextWindow: 200000, inputPerMillion: 3, outputPerMillion: 15, isNew: false, retiresOn: null })) })) }) });
+const withModelLists = request => async (url, options, capability) => /\/admin-ai-provider-models\?/.test(url) ? providerModelsReply(url) : request(url, options, capability);
+
 function createAiStudioDom(fetchMock, adminRequestMock, storage = {}, environment = {}, hash = "", compiler = "canonical", workflow = true) {
   const html = read("apps/admin/ai-studio.html")
     .replace(/<script src="\.\/workspace-guard\.js"><\/script>/, "")
@@ -30,10 +38,16 @@ function createAiStudioDom(fetchMock, adminRequestMock, storage = {}, environmen
   else if (compiler) dom.window.NilazaPromptCompiler = compiler;
   dom.window.NilazaAdminSession = { userId: "fictional-admin", role: "owner", capabilities: ["ai.read", "ai.manage"] };
   dom.window.NilazaRequireCapability = async capability => dom.window.NilazaAdminSession?.capabilities?.includes(capability) === true;
-  if (adminRequestMock) dom.window.NilazaAdminRequest = adminRequestMock;
+  if (adminRequestMock) dom.window.NilazaAdminRequest = withModelLists(adminRequestMock);
   if (workflow && fs.existsSync(path.join(root, "apps/admin/workflow-catalog.js"))) dom.window.eval(read("apps/admin/workflow-catalog.js"));
   if (workflow) dom.window.eval(read("apps/admin/workflow-view.js"));
   dom.window.eval(read("apps/admin/feedback-inbox.js"));
+  // A closed test window has no document: drop list answers and queued list reads that arrive after close().
+  const queue = dom.window.queueMicrotask.bind(dom.window), close = dom.window.close.bind(dom.window);
+  let closed = false;
+  dom.window.queueMicrotask = task => queue(() => { if (!closed) task(); });
+  dom.window.close = () => { if (!closed) { dom.window.NilazaModelPicker.clear(); closed = true; close(); } };
+  dom.window.eval(read("apps/admin/model-picker.js"));
   dom.window.eval(read("apps/admin/app.js"));
   return dom;
 }
@@ -99,7 +113,7 @@ test("Model Router exposes the Oracle route as an explicit backend feature", () 
   doc.querySelector('[data-feature="oracle_router"]').click();
   doc.querySelector('[data-detail="modelRouter"]').click();
   assert.match(doc.body.textContent, /Nilaza Oracle/);
-  assert.match(doc.body.textContent, /openrouter\/free/);
+  assert.match(doc.querySelector("#fallback-model-select").textContent, /deepseek\/deepseek-v4\.1-flash/);
   assert.match(doc.body.textContent, /oracle router v1/);
   assert.match(doc.body.textContent, /\/ai\/oracle-turn/);
   dom.window.close();
@@ -326,6 +340,8 @@ test("AI Studio model route drafts survive a browser reload", () => {
   reloadedDoc.querySelector('[data-feature="persona_chat"]').click();
   reloadedDoc.querySelector('[data-detail="modelRouter"]').click();
   assert.equal(reloadedDoc.querySelector("#provider-select").value, "openrouter");
+  assert.equal(reloadedDoc.querySelector("#model-select").value, "", "no list was read, so no code is guessed for the new provider");
+  assert.equal(reloadedDoc.querySelector("#model-router-publish-config").disabled, true);
   reloaded.window.close();
 });
 
@@ -371,7 +387,7 @@ test("Publish review clearly identifies the Model Call route and target project"
   assert.match(doc.querySelector("#publish-summary").textContent, /persona_chat · anthropic\/claude-sonnet-5-5/);
   assert.match(doc.querySelector("#publish-summary").textContent, /staging\.supabase\.co/);
   assert.equal(doc.querySelector("#publish-button").textContent, "Xem lại & phát hành");
-  assert.match(doc.querySelector("#confirm-publish").textContent, /Phát hành route/);
+  assert.match(doc.querySelector("#confirm-publish").textContent, /^Phát hành$/);
   assert.equal(doc.querySelector("#confirm-publish").disabled, true, "note required");
   fillPublishNote(doc);
   assert.equal(doc.querySelector("#confirm-publish").disabled, false);
@@ -392,6 +408,7 @@ test("Model Router publish sends the canonical provider contract with a unique v
   doc.querySelector('[data-feature="tarot_reading"]').click();
   doc.querySelector('[data-detail="modelRouter"]').click();
   doc.querySelector('[data-detail="modelRouter"]').click();
+  await new Promise(resolve => dom.window.setTimeout(resolve, 0));
   const provider = doc.querySelector("#provider-select");
   provider.value = "openrouter";
   provider.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
@@ -564,15 +581,23 @@ test("Exact QA trace payload is revealed only through the Owner-scoped staging e
   dom.window.close();
 });
 
-test("AI Studio search controls are keyboard tabs and use real model names", () => {
-  const dom = createAiStudioDom();
+test("AI Studio search controls are keyboard tabs and use real model names", async () => {
+  const dom = createAiStudioDom(undefined, async () => connected([]), {}, { SUPABASE_URL: "https://staging.supabase.co" });
+  await settle(dom);
   const doc = dom.window.document;
   doc.querySelector('[data-feature="astrology"]').click();
   doc.querySelector('[data-detail="modelRouter"]').click();
   doc.querySelector('[data-detail="modelRouter"]').click();
-  assert.equal(doc.querySelector("#model-select").type, "search");
-  assert.equal(doc.querySelector("#fallback-model-select").type, "search");
-  assert.ok(doc.querySelectorAll("#primary-model-options option").length > 0);
+  await settle(dom);
+  // 24/12: typed code fields became the shared picker; the only text field is its search, which never becomes a code.
+  for (const id of ["model-select", "fallback-model-select"]) {
+    assert.equal(doc.getElementById(id).tagName, "BUTTON");
+    doc.getElementById(id).click();
+    assert.equal(doc.getElementById(`${id}-q`).getAttribute("role"), "combobox");
+    doc.getElementById(`${id}-tab-all`).click();
+    assert.match(doc.getElementById(`${id}-list`).textContent, /Tên claude-sonnet-5-5/);
+    doc.getElementById(id).click();
+  }
   assert.equal(doc.querySelector('[data-detail="modelRouter"]').getAttribute("aria-selected"), "true");
   assert.equal(doc.querySelector("#detail-content").getAttribute("aria-labelledby"), "detail-tab-modelRouter");
   const denied = createAiStudioDom();
@@ -656,7 +681,7 @@ test("Astrology Model Router publishes only the route despite a previous Prompt 
   doc.querySelector('[data-detail="modelRouter"]').click();
   doc.querySelector("#model-router-publish-config").click();
   await settle(dom);
-  assert.equal(doc.querySelector("#confirm-publish").textContent, "Phát hành route");
+  assert.equal(doc.querySelector("#confirm-publish").textContent, "Phát hành");
   confirmReviewed(doc);
   await settle(dom);
   const posts = calls.filter(call => call.method === "POST");
@@ -705,7 +730,7 @@ for (const action of ["Model route", "Astrology prompt pair"]) {
           doc.querySelector('[data-feature="astrology"]').click();
           doc.querySelector('[data-detail="prompt"]').click();
           await settle(dom);
-        } else doc.querySelector('[data-detail="modelRouter"]').click();
+        } else { doc.querySelector('[data-detail="modelRouter"]').click(); await settle(dom); }
         let resume;
         let checks = 0;
         dom.window.NilazaRequireCapability = async capability => {
@@ -751,6 +776,7 @@ test("Reviewed model route is revalidated after the transport's asynchronous per
   await settle(dom);
   const doc = dom.window.document;
   doc.querySelector('[data-detail="modelRouter"]').click();
+  await settle(dom);
   doc.querySelector("#model-router-publish-config").click();
   await settle(dom);
   confirmReviewed(doc);
@@ -824,6 +850,7 @@ test("Publishing a model route retains unrelated prompt and context drafts throu
   const doc = dom.window.document;
   await settle(dom);
   doc.querySelector('[data-detail="modelRouter"]').click();
+  await settle(dom);
   const model = doc.querySelector("#model-select");
   model.value = "synthetic-new-model";
   model.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
@@ -991,17 +1018,22 @@ test("Model editor is the only route form and precedes optional catalog/referenc
   assert.ok(doc.querySelector("#detail-content #provider-select"));
   assert.equal(doc.querySelector("#inspector-body"), null);
   assert.equal(doc.querySelector("#workflow-reference"), null);
-  const catalog = doc.querySelector("#detail-content .variant-grid").closest("details");
-  assert.equal(catalog.open, false);
-  assert.ok(doc.querySelector("#provider-select").compareDocumentPosition(catalog) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING);
+  // 24/12: the second way in (catalogue cards with a typed code and a direct openrouter.ai call) is gone.
+  assert.equal(doc.querySelector("#detail-content .variant-grid, [data-add-custom-model], [data-fetch-models], [data-set-model]"), null);
+  assert.doesNotMatch(read("apps/admin/app.js"), /openrouter\.ai/);
+  const reference = doc.querySelector("#detail-content .technical-details");
+  assert.equal(reference.open, false);
+  assert.ok(doc.querySelector("#provider-select").compareDocumentPosition(reference) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING);
   assert.equal(doc.querySelector("#model-router-admin-endpoint, #model-router-admin-jwt"), null);
   dom.window.close();
 });
 
-test("Rebuilding a route draft preserves focus on the edited control", () => {
-  const dom = createAiStudioDom();
+test("Rebuilding a route draft preserves focus on the edited control", async () => {
+  const dom = createAiStudioDom(undefined, async () => connected([]), {}, { SUPABASE_URL: "https://staging.supabase.co" });
   const doc = dom.window.document;
+  await settle(dom);
   doc.querySelector('[data-detail="modelRouter"]').click();
+  await settle(dom);
   for (const [id, value] of [["model-select", "fictional-model"], ["max-output-tokens", "777"]]) {
     const input = doc.getElementById(id);
     input.focus();
@@ -1428,7 +1460,7 @@ test('v2 publication rejects stale revision receipts and retains operator draft'
   return connected([{id,feature:'tarot_reading',version:'server-v1',status:'active',primary_provider:'openai',primary_model:'synthetic',fallback_provider:null,fallback_model:null,fallback_when:[],safety_policy:{preserve:true},temperature:0,max_output_tokens:900,response_schema:'tarot_reading_v2'}]);
  },{}, {SUPABASE_URL:'https://staging.supabase.co'});
  await settle(dom); const doc=dom.window.document; doc.querySelector('[data-detail="modelRouter"]').click();
- const input=doc.querySelector('#model-select'); input.value='candidate';input.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
+ await settle(dom); const input=doc.querySelector('#model-select'); input.value='candidate';input.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
  doc.querySelector('#model-router-publish-config').click(); await settle(dom);confirmReviewed(doc);await settle(dom);
  assert.equal(post.expectedActiveId,id);assert.equal(post.fallback,null);assert.deepEqual(post.fallbackWhen,[]);assert.deepEqual(post.safetyPolicy,{preserve:true});
  assert.match(doc.body.textContent,/Active route changed/); assert.equal(JSON.parse(dom.window.localStorage.getItem(draftKey)).tarot_reading.model,'candidate');dom.window.close();
@@ -1441,7 +1473,7 @@ test('v2 retry reuses reviewed request after unknown outcome and only exact rece
   const payload=JSON.parse(options.body);posts.push(payload);if(failure){failure=false;throw Error('network interrupted');}return routeReceipt(payload);
  },{}, {SUPABASE_URL:'https://staging.supabase.co'});
  await settle(dom);const doc=dom.window.document;doc.querySelector('[data-detail="modelRouter"]').click();
- const input=doc.querySelector('#model-select');input.value='reviewed';input.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
+ await settle(dom); const input=doc.querySelector('#model-select');input.value='reviewed';input.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
  for(let attempt=0;attempt<2;attempt++){doc.querySelector('#model-router-publish-config').click();await settle(dom);confirmReviewed(doc);await settle(dom);}
  assert.equal(posts.length,2);assert.deepEqual(posts[0],posts[1]);assert.equal(JSON.parse(dom.window.localStorage.getItem(draftKey)).tarot_reading,undefined);dom.window.close();
 });
@@ -1451,7 +1483,7 @@ test('v2 wrong receipt and delayed account change cannot clear or migrate drafts
   if(options.method!=='POST')return connected([]); const input=JSON.parse(options.body);await new Promise(done=>{resolve=done});return routeReceipt(input,{primary_model:'wrong'});
  },{'nilaza.admin.aiStudio.draft.v1':JSON.stringify({tarot_reading:{model:'legacy-other-user'}})},{SUPABASE_URL:'https://staging.supabase.co'});
  await settle(dom);const doc=dom.window.document;doc.querySelector('[data-detail="modelRouter"]').click();assert.notEqual(doc.querySelector('#model-select').value,'legacy-other-user');
- const input=doc.querySelector('#model-select');input.value='candidate';input.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
+ await settle(dom); const input=doc.querySelector('#model-select');input.value='candidate';input.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
  doc.querySelector('#model-router-publish-config').click();await settle(dom);confirmReviewed(doc);await settle(dom);resolve();await settle(dom);
  assert.match(doc.body.textContent,/Biên nhận phát hành không khớp/);assert.equal(JSON.parse(dom.window.localStorage.getItem(draftKey)).tarot_reading.model,'candidate');
  dom.window.NilazaAdminSession.userId='different-account';input.value='do-not-cross-account';input.dispatchEvent(new dom.window.Event('change',{bubbles:true}));

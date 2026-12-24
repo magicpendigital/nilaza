@@ -19,14 +19,9 @@
   const DECISION_IDS = Object.keys(DECISION_LABELS);
   const DECISION_NOTE = "API quyết định: chỉ trả về một lựa chọn, không có văn bản. Chỉ dùng cho Gợi ý người đọc. Gửi đi: câu hỏi, chủ đề, kiểu trải bài, tên lá bài và mô tả các người đọc được phép; không gửi mã tài khoản, biệt danh, lịch sử, nhật ký hay ngày sinh. Chính sách dữ liệu của jev (typesafe/jev-1.14, bản alpha) chưa được kiểm chứng.";
   const stepLabel = provider => PROVIDER_LABELS[provider] || DECISION_LABELS[provider] || provider;
-  // Model catalogue (code, reviewed 13/11). Only these models can be chosen; a model already in use outside the list
-  // stays visible but cannot be picked again. Direct-provider names are not yet checked against a live account.
+  // Chat models are chosen from the provider's own list in the shared picker (model-picker.js, 24/12). The decision APIs
+  // have no such list, so their one reviewed model each stays here.
   const CATALOGUE = Object.freeze({
-    openrouter: ["deepseek/deepseek-v4.1-flash", "deepseek/deepseek-v4.1-flash-1017", "openai/gpt-5.4-mini", "openai/gpt-5.4", "anthropic/claude-sonnet-4.6", "google/gemini-3.5-flash", "deepseek/deepseek-v4-flash", "deepseek/deepseek-v4-pro"],
-    anthropic: ["claude-haiku-4-5", "claude-sonnet-4-5", "claude-sonnet-5-5"],
-    gemini: ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro"],
-    openai: ["gpt-4o-mini", "gpt-4.1-mini"],
-    deepseek: ["deepseek-flash", "deepseek-v4-pro"],
     openrouter_decisions: ["typesafe/jev-1.14"],
     openai_decisions: ["gpt-6-luna"],
     gemini_decisions: ["gemini-decision-1"]
@@ -48,6 +43,7 @@
   const REASONING = [["", "Mặc định của model"], ["off", "Tắt"], ["minimal", "Rất ít"], ["low", "Ít"], ["medium", "Vừa"], ["high", "Nhiều"]];
   const PROBE_LABELS = { ok: "Ổn", bad_key: "Sai khóa", no_credit: "Hết tiền", unreachable: "Không gọi được", not_configured: "Chưa cấu hình" };
   const DEFAULT_FALLBACK_WHEN = ["missing_api_key", "provider_timeout", "rate_limit", "provider_5xx", "malformed_response"];
+  const picker = () => window.NilazaModelPicker;
   const initialTransport = { target: window.NilazaAdminTransportTarget || "", url: window.ENV?.SUPABASE_URL || "" };
   let active = null, epoch = 0, invalidated = false;
   let forms = { owner: "", chains: {}, dirty: new Set() };
@@ -150,9 +146,8 @@
       const label = `Bước ${index + 1}`;
       if (DECISION_IDS.includes(step.provider) && !item.decisions) throw Error(`${label}: API quyết định chỉ dùng cho Gợi ý người đọc.`);
       if (!PROVIDER_IDS.includes(step.provider) && !DECISION_IDS.includes(step.provider)) throw Error(`${label}: chọn nhà cung cấp.`);
-      if (!CATALOGUE[step.provider].includes(step.model) && !(chain.source === "active" && step.model === stepsFromRoute(routesFor(id).activeRoute, item)[index]?.model)) {
-        throw Error(`${label}: chọn model trong danh mục.`);
-      }
+      if (!step.model || (DECISION_IDS.includes(step.provider) && !CATALOGUE[step.provider].includes(step.model))) throw Error(`${label}: chọn model.`);
+      if (picker()?.codeState(step.provider, step.model) === "missing") throw Error(`${label}: mã “${step.model}” không còn trong danh sách của ${stepLabel(step.provider)}. Chọn lại model.`);
       const reasoning = step.reasoning ? { mode: step.reasoning, ...(step.reasoning !== "off" && String(step.reasoningMax).trim() ? { maxTokens: number(step.reasoningMax, 64, 8192, `${label} · giới hạn suy luận`) } : {}) } : null;
       return {
         provider: step.provider, model: step.model,
@@ -232,6 +227,17 @@
     return `<ul class="probe-results" aria-label="Kết quả kiểm tra khóa">${probe.results.map(item => `<li><strong>${escape(PROVIDER_LABELS[item.provider] || item.provider)}:</strong> ${escape(PROBE_LABELS[item.result] || item.result)}${item.httpStatus ? ` (HTTP ${escape(item.httpStatus)})` : ""}</li>`).join("")}</ul>
       ${probe.recorded === false ? `<p class="helper">Kết quả chưa ghi vào máy chủ — cần migration ${PROVIDERS_MIGRATION}.</p>` : ""}`;
   }
+  function renderStepModel(id, step, index, editable, field) {
+    const label = `Model bước ${index + 1}`, htmlId = `chain-${id}-${index}-model`;
+    if (DECISION_IDS.includes(step.provider)) {
+      const models = [...new Set([...CATALOGUE[step.provider], step.model])].filter(Boolean);
+      return `<label class="visually-hidden" for="${htmlId}">${label}</label><select class="input" ${field("model")}>${models.map(model => `<option value="${escape(model)}" ${model === step.model ? "selected" : ""}>${escape(model)}</option>`).join("")}</select>`;
+    }
+    if (!picker()) return `<span>${escape(step.model)}</span><br><small class="helper">Không tải được bộ chọn model. Tải lại trang.</small>`;
+    const running = stepsFromRoute(routesFor(id).activeRoute, feature(id)).find(item => item.provider === step.provider);
+    return picker().html({ id: htmlId, provider: step.provider, value: step.model, running: running?.model, label, hideLabel: true, scope: id,
+      readonly: !can("ai.manage"), disabled: can("ai.manage") && !editable, emptyText: "Chưa chọn", attrs: `data-chain-feature="${id}" data-chain-step="${index}" data-chain-field="model"` });
+  }
   function renderStepRows(id, editable) {
     const item = feature(id), chain = chainFor(id);
     if (!chain.steps.length) return '<p class="muted">Chưa có chuỗi trên máy chủ: dùng chuỗi mặc định trong mã (OpenRouter, 1 model chính + 1 dự phòng).</p>';
@@ -239,11 +245,9 @@
       <thead><tr><th scope="col">Bước</th><th scope="col">Nhà cung cấp</th><th scope="col">Model</th><th scope="col">Chờ tối đa (giây)</th><th scope="col">Token trả lời</th><th scope="col">Nhiệt độ</th><th scope="col">JSON</th><th scope="col">Suy luận</th>${editable ? '<th scope="col"><span class="visually-hidden">Thao tác</span></th>' : ""}</tr></thead>
       <tbody>${chain.steps.map((step, index) => {
         const warning = stepWarning(step.provider, item), field = (name, attrs) => `id="chain-${id}-${index}-${name}" data-chain-feature="${id}" data-chain-step="${index}" data-chain-field="${name}" ${editable ? "" : "disabled"} ${attrs || ""}`;
-        const models = CATALOGUE[step.provider] || [];
-        const outside = step.model && !models.includes(step.model);
         return `<tr><th scope="row">${index + 1}${warning ? `<br><small class="helper warning-text">Sẽ bị bỏ qua: ${escape(warning)}</small>` : ""}</th>
           <td><label class="visually-hidden" for="chain-${id}-${index}-provider">Nhà cung cấp bước ${index + 1}</label><select class="input" ${field("provider")}>${[...PROVIDER_IDS, ...(item.decisions ? DECISION_IDS : [])].map(provider => `<option value="${provider}" ${provider === step.provider ? "selected" : ""}>${escape(stepLabel(provider))}</option>`).join("")}</select>${DECISION_IDS.includes(step.provider) ? '<br><small class="helper">API quyết định: chỉ trả về một lựa chọn, không có văn bản.</small>' : ""}</td>
-          <td><label class="visually-hidden" for="chain-${id}-${index}-model">Model bước ${index + 1}</label><select class="input" ${field("model")}>${outside ? `<option value="${escape(step.model)}" selected>${escape(step.model)} (đang dùng, ngoài danh mục)</option>` : ""}${models.map(model => `<option value="${escape(model)}" ${model === step.model ? "selected" : ""}>${escape(model)}</option>`).join("")}</select></td>
+          <td>${renderStepModel(id, step, index, editable, field)}</td>
           <td><label class="visually-hidden" for="chain-${id}-${index}-timeoutS">Chờ tối đa bước ${index + 1}</label><input class="input" type="number" min="1" max="140" ${field("timeoutS", `value="${escape(step.timeoutS)}"`)}></td>
           <td><label class="visually-hidden" for="chain-${id}-${index}-maxTokens">Token trả lời bước ${index + 1}</label><input class="input" type="number" min="64" max="8192" ${field("maxTokens", `value="${escape(step.maxTokens)}"`)}></td>
           <td><label class="visually-hidden" for="chain-${id}-${index}-temperature">Nhiệt độ bước ${index + 1}</label><input class="input" type="number" min="0" max="2" step="0.05" ${field("temperature", `value="${escape(step.temperature)}"`)}></td>
@@ -293,17 +297,21 @@
     const oldDeadline = Number.isInteger(activeRoute?.total_deadline_ms) ? `${Math.round(activeRoute.total_deadline_ms / 1000)} giây` : "Theo các bước";
     const newDeadline = dialog.built.totalDeadlineMs ? `${dialog.built.totalDeadlineMs / 1000} giây` : "Theo các bước";
     const warnings = after.map((step, index) => [index, stepWarning(step.provider, item)]).filter(([, text]) => text);
+    const rejected = dialog.rejected;
+    const rejection = !rejected ? "" : `<div class="a5-dlg"><div class="a5-msg" data-kind="err" role="alert"><div><b>Chưa phát hành được: có một mã model không đúng</b><span>Mã “${escape(rejected.model)}” không có trong danh sách của ${escape(stepLabel(rejected.provider))}. Bản đang chạy vẫn giữ nguyên, người dùng chưa bị ảnh hưởng.</span></div></div>
+      ${rejected.closest ? `<div class="a5-fix"><span>Có phải bạn muốn <b>${escape(rejected.closest)}</b>?</span><button type="button" class="button primary" data-chain-use-closest>Dùng gợi ý này</button></div>` : '<p class="helper">Bấm Hủy rồi chọn lại model của bước đó.</p>'}</div>`;
     const noteOk = dialog.note.trim().length >= 10 && dialog.note.trim().length <= 500;
     return `<div class="modal-backdrop ai-feature-dialog-backdrop"><section class="modal ai-feature-dialog" id="chain-dialog" role="dialog" aria-modal="true" aria-labelledby="chain-dialog-title" tabindex="-1">
       <div class="modal-header"><div><p class="eyebrow">Xem lại trước khi phát hành</p><h2 id="chain-dialog-title">Chuỗi model: ${escape(item.label)}</h2></div></div>
       <p class="pill" id="chain-dialog-environment">Đang ghi vào: ${escape(environmentLabel())}</p>
+      ${rejection}
       <p>${activeRoute ? `Thay chuỗi đang chạy ${escape(activeRoute.version)}; bản cũ được lưu trữ, không bị xóa.` : "Thay chuỗi mặc định trong mã."} Các Edge Function đọc chuỗi mới ở yêu cầu kế tiếp.</p>
       <table class="config-table diff-table"><thead><tr><th scope="col">Bước</th><th scope="col">Đang chạy</th><th scope="col">Sau khi phát hành</th><th scope="col">Thay đổi</th></tr></thead><tbody>${rows}
         <tr class="${oldDeadline === newDeadline ? "" : "changed"}"><th scope="row">Tổng thời gian</th><td>${escape(oldDeadline)}</td><td>${escape(newDeadline)}</td><td>${oldDeadline === newDeadline ? "Giữ nguyên" : "Đổi"}</td></tr></tbody></table>
       ${warnings.length ? `<div class="warning-card" role="note">${warnings.map(([index, text]) => `<p>Bước ${index + 1} sẽ bị bỏ qua khi chạy: ${escape(text)}.</p>`).join("")}</div>` : ""}
       <p class="muted">Bị chặn vì an toàn thì không chuyển sang bước khác. Chưa có cổng chạy thử & chấm điểm (A6); hãy thử lại trên app staging sau khi phát hành.</p>
       <div class="config-field"><label for="chain-publish-note">Ghi chú phát hành (bắt buộc, 10–500 ký tự)</label><textarea class="input" id="chain-publish-note" rows="3" maxlength="500">${escape(dialog.note)}</textarea></div>
-      <div class="modal-actions"><button type="button" class="button ghost" data-chain-dialog-cancel>Hủy</button><button type="button" class="button primary" data-chain-publish="${item.id}" ${noteOk && !active.busy ? "" : "disabled"}>Phát hành chuỗi</button></div>
+      <div class="modal-actions"><button type="button" class="button ghost" data-chain-dialog-cancel>Hủy</button><button type="button" class="button primary" data-chain-publish="${item.id}" ${noteOk && !rejected && !active.busy ? "" : "disabled"}>Phát hành chuỗi</button></div>
     </section></div>`;
   }
   function render() {
@@ -326,7 +334,7 @@
       <div class="ai-feature-grid">${FEATURES.map(item => `<article class="code-card ai-feature-card" data-chain-card="${item.id}" aria-labelledby="chain-${item.id}-title">
         <div class="layer-row"><h3 id="chain-${item.id}-title">${escape(item.label)}</h3><span class="pill">Dữ liệu ${escape(DATA_CLASS[item.dataClass].toLowerCase())}</span></div>
         ${renderChain(item, manage)}</article>`).join("")}</div>
-      <p class="helper">Danh mục model nằm trong mã (13/11); tên model của nhà cung cấp trực tiếp chưa kiểm với tài khoản thật. Model đang dùng ngoài danh mục vẫn hiện nhưng không chọn lại được.</p>
+      <p class="helper">Model được chọn từ danh sách của chính nhà cung cấp, không gõ mã. ${escape(picker()?.FALLBACK_ADVICE)} ${escape(picker()?.FALLBACK_LOG)}</p>
       ${renderDialog()}`;
     if (active.dialog) container.querySelector("#chain-publish-note")?.focus();
   }
@@ -421,14 +429,20 @@
       const response = await window.NilazaAdminRequest(endpoint("admin-model-router-config"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, "ai.manage");
       const body = await response.json().catch(() => null);
       if (!current(snapshot, version)) return false;
+      if (response.status === 422 && body?.code === "model_not_listed" && typeof body.model === "string") {
+        const closest = (Array.isArray(body.closest) ? body.closest : []).find(code => typeof code === "string" && code && code.length <= 200) || "";
+        if (active.dialog?.feature === id) active.dialog.rejected = { provider: String(body.provider || ""), model: body.model, closest };
+        active.messages[id] = `Chưa phát hành được: mã “${body.model}” không có trong danh sách của ${stepLabel(body.provider)}.`;
+        return false;
+      }
       if (!response.ok || body?.status !== "published" || body.configStatus !== status || body.config?.feature !== id || !Array.isArray(body.config?.steps)) {
         active.messages[id] = postErrorMessage(response, body, status === "active" ? "publish" : "save");
         return false;
       }
-      forms.dirty.delete(id); delete forms.chains[id]; reportUnsaved();
+      forms.dirty.delete(id); delete forms.chains[id]; reportUnsaved(); picker()?.settle();
       if (status === "active") {
         active.routes = [...active.routes.filter(route => !(route.feature === id && route.status === "active")), body.config];
-        active.messages[id] = `Đã phát hành ${body.version}. Áp dụng từ yêu cầu kế tiếp.`;
+        active.messages[id] = `Đã phát hành ${body.version}, có hiệu lực trong khoảng 1 phút.${body.modelCheck === "skipped" ? " Chưa kiểm được mã với nhà cung cấp." : ""}`;
       } else {
         active.history = [body.config, ...active.history];
         active.messages[id] = `Đã lưu nháp ${body.version}. Người dùng chưa thấy thay đổi này.`;
@@ -457,8 +471,20 @@
     const note = active.dialog.note.trim();
     if (note.length < 10 || note.length > 500) { render(); return; }
     const built = active.dialog.built;
-    if (await send(id, "active", built, note)) active.dialog = null;
+    const published = await send(id, "active", built, note);
+    if (!active) return;
+    if (published) active.dialog = null;
     render();
+    if (published) active.container.querySelector(`[data-chain-message="${id}"]`)?.scrollIntoView?.({ block: "center" });
+  }
+  /** Put the server's closest listed code in place of the refused one; the chain must be reviewed again. */
+  function applyClosest() {
+    const { feature: id, rejected } = active.dialog;
+    if (!rejected?.closest) return;
+    for (const step of chainFor(id).steps) if (step.provider === rejected.provider && step.model === rejected.model) step.model = rejected.closest;
+    active.messages[id] = `Đã chọn ${rejected.closest}, chưa phát hành. Xem lại rồi phát hành.`;
+    closeDialog();
+    markDirty(id);
   }
   function closeDialog() {
     if (!active?.dialog) return;
@@ -503,7 +529,7 @@
           const id = add.dataset.chainAdd, chain = chainFor(id);
           if (chain.steps.length >= MAX_STEPS) return;
           const last = chain.steps[chain.steps.length - 1];
-          chain.steps.push({ provider: "openrouter", model: CATALOGUE.openrouter[0], timeoutS: "30", maxTokens: last?.maxTokens || "2000", temperature: last?.temperature || "0.6", jsonMode: false, reasoning: "off", reasoningMax: "" });
+          chain.steps.push({ provider: "openrouter", model: picker()?.firstSuggestion("openrouter") || "", timeoutS: "30", maxTokens: last?.maxTokens || "2000", temperature: last?.temperature || "0.6", jsonMode: false, reasoning: "off", reasoningMax: "" });
           markDirty(id); render(); return;
         }
         const remove = target.closest("[data-chain-remove]");
@@ -527,6 +553,7 @@
         }
         const review = target.closest("[data-chain-review]");
         if (review) { openDialog(review.dataset.chainReview); return; }
+        if (target.closest("[data-chain-use-closest]")) { applyClosest(); return; }
         if (target.closest("[data-chain-dialog-cancel]")) { closeDialog(); return; }
         const publishButton = target.closest("[data-chain-publish]");
         if (publishButton) void publish(publishButton.dataset.chainPublish);
@@ -555,11 +582,17 @@
         if (!step) return;
         step[key] = key === "jsonMode" ? event.target.checked : event.target.value;
         markDirty(id);
-        // A new provider offers only its own catalogue: pick its first model and redraw the row.
-        if (key === "provider" && event.type === "change") { step.model = CATALOGUE[step.provider]?.[0] || ""; render(); }
+        // A new provider has its own codes: start with its first suggestion (or none, until one is chosen) and redraw the row.
+        if (key === "provider" && event.type === "change") { step.model = CATALOGUE[step.provider]?.[0] || picker()?.firstSuggestion(step.provider) || ""; render(); }
+        if (key === "model" && event.type === "change") render();
       };
       container.oninput = onEdit;
-      container.onchange = event => { if (["SELECT"].includes(event.target.tagName) || event.target.type === "checkbox") onEdit(event); };
+      container.onchange = event => {
+        const { target } = event, model = target.dataset?.pickerTrigger !== undefined;
+        // The picker's button carries the chosen code; only a code from the provider's list is accepted.
+        if (model && !picker()?.isListed(chainFor(target.dataset.chainFeature).steps[Number(target.dataset.chainStep)]?.provider, target.value)) { render(); return; }
+        if (model || target.tagName === "SELECT" || target.type === "checkbox") onEdit(event);
+      };
       container.onkeydown = event => { if (event.key === "Escape" && active?.dialog) { event.preventDefault(); closeDialog(); } };
       render();
       void load();

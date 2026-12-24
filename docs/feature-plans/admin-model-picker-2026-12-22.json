@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "taskId": "admin-model-picker-2026-12-22",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane A AI runtime + Admin: model picker in AI Studio fed by the providers' own model lists, server-side check at publish, status cards and blocked-step warnings.",
+  "goal": "Owner decision 22/12/2026: in Admin, model codes are chosen from the provider's real list instead of typed. The server fetches the lists (keys never reach the browser), caches them about 10 minutes, and refuses to publish a changed model code that is not in the provider's list. The editor shows what is running now next to any unpublished draft, and says plainly when a step is skipped because the provider's data class is below the feature's. This lot changes no customer price or quota.",
+  "successCriteria": [
+    "A new read-only function admin-ai-provider-models (ai.read) returns normalised text-model lists for openrouter, anthropic, gemini, openai and deepseek with cache, stale fallback and plain failure states; no key, provider error text or project name in the reply.",
+    "admin-model-router-config refuses to publish an active or experimental route whose changed model code is not in the provider's list, names the code and the closest listed codes, and passes when the list cannot be obtained or the code is unchanged.",
+    "Every model field in the route editor, the step chain and the persona tiers is a picker with search, a Nilaza suggestions tab and labels; a typed code outside the list cannot be chosen.",
+    "The editor shows 'running now' and 'draft not published' cards, the blocked-by-data-class warning with who the user really gets, and the AI Studio strip for features running on fallback.",
+    "Admin, Deno, backend-contract, design-contract and governance checks pass; the publish contract model_route_publish_v2 is byte-identical."
+  ],
+  "writeScope": [
+    "supabase/functions/_shared/provider-models.ts",
+    "supabase/functions/_shared/provider-models_test.ts",
+    "supabase/functions/admin-ai-provider-models/index.ts",
+    "supabase/functions/admin-model-router-config/index.ts",
+    "supabase/functions/admin-model-router-config/model-check.ts",
+    "supabase/functions/admin-model-router-config/model-check_test.ts",
+    "scripts/check-supabase-readiness.mjs",
+    "scripts/probe-edge-auth.mjs",
+    "scripts/validate-backend-contracts.mjs",
+    "apps/admin/model-picker.js",
+    "apps/admin/model-picker.css",
+    "package.json",
+    "supabase/functions/README.md",
+    "apps/admin/app.js",
+    "apps/admin/model-providers.js",
+    "apps/admin/persona-model-tiers.js",
+    "apps/admin/ai-studio.html",
+    "apps/admin/workspace-guard.js",
+    "apps/admin/workflow-catalog.js",
+    "scripts/admin-model-picker.test.mjs",
+    "scripts/admin-a7-providers.test.mjs",
+    "scripts/admin-ai-studio-render.test.mjs",
+    "scripts/admin-persona-model-tiers.test.mjs",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "docs/design/ux-analysis/admin-model-picker-2026-12-22.md",
+    "docs/customer-reviews/admin-model-picker-2026-12-22.md",
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md"
+  ],
+  "untouchedSurfaces": [
+    "Mobile app (apps/mobile): no screen, flow or copy changes; no customer price or quota changes.",
+    "Publish contract model_route_publish_v2, the RPC publish_model_route_config and every migration: unchanged.",
+    "Provider data-class settings, secrets and database rows: not changed by this lot; the warning links to the provider page where the Owner decides.",
+    "No Edge Function is deployed and no SQL is run by this lot; each deploy needs separate Owner approval."
+  ],
+  "impact": {
+    "entryPoint": "Admin AI Studio, Model Router editor, provider chain editor and persona tier editor; new function admin-ai-provider-models called by Admin only.",
+    "dataWrite": "None new. Lists are cached in function memory (about 10 minutes) and in the browser; draft and publish keep using model_route_versions through the unchanged RPC.",
+    "backendContract": "New GET admin-ai-provider-models (contract provider_models_v1, ai.read). admin-model-router-config POST gains a model-list check before the RPC; GET and the payload are unchanged.",
+    "adminVisibility": "Pickers, running/draft cards, data-class blocked warning and AI Studio fallback strip (design admin-v5-2026-12-22, states S1-S16).",
+    "privacySafety": "Keys stay in Edge secrets; replies carry only public model catalogue fields. No user data is sent to providers (catalogue calls only). Customers see no change except the AI running the chosen model.",
+    "observability": "No new logging of keys or provider error text; provider failures map to short state names.",
+    "rollback": "Revert the commit; routes already published keep working because the check only reads lists. Without the new function Admin shows the 'no list' state and keeps the current codes.",
+    "surfacesUntouched": "Mobile, pricing and quotas, migrations, secrets, provider settings."
+  },
+  "canonicalContracts": [
+    "supabase/functions/admin-model-router-config/contract.ts",
+    "Owner decision 22/12/2026: model codes are picked from the provider's list; Anthropic Sonnet 5.5 default, OpenRouter DeepSeek v4.1 Flash fallback.",
+    "Owner approval 24/12/2026 of the admin-v5-2026-12-22 design; condition: this lot changes no customer price or quota."
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Guardrails and approval boundaries."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "AI operations and Admin route owners."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Impact brief and validation matrix."
+    },
+    {
+      "path": "supabase/functions/admin-ai-provider-probe/probe.ts",
+      "sha256": "d792bec50be1e062fe4a1fef2802dc4a3eb7cabd9327c210b7bacf66bbb237c8",
+      "reason": "Existing provider model-list calls, safe error classes, key handling."
+    },
+    {
+      "path": "supabase/functions/admin-ai-provider-probe/index.ts",
+      "sha256": "62381e3d2875adfd9ef1f2e51a32b2238bf8cf196de8012a287a5af919426a6c",
+      "reason": "Admin auth pattern and response shape for provider calls."
+    },
+    {
+      "path": "supabase/functions/admin-model-router-config/index.ts",
+      "sha256": "7c1a197d4a737b393baab650b5df2a212f9c4762e3aa6b6fae0f8006c248b9f6",
+      "reason": "Publish path where the server-side model check is added."
+    },
+    {
+      "path": "supabase/functions/admin-model-router-config/contract.ts",
+      "sha256": "f62320590e9a24efeea4bb9ef421e1276b972290eaf40da47d2233735dbdaec3",
+      "reason": "Publish contract model_route_publish_v2 (kept unchanged)."
+    },
+    {
+      "path": "supabase/functions/admin-model-router-config/readiness.ts",
+      "sha256": "7f922a7d356a762f56cd7436b3ecbf9ceebd1983821db8e97f7a22e26b9a40b2",
+      "reason": "Provider key readiness shape."
+    },
+    {
+      "path": "supabase/functions/_shared/model-router.ts",
+      "sha256": "1bea01d7755622a64d420ab59967caf95f810784fb8d84dcf460080d18c5d227",
+      "reason": "Data-class gate and FEATURE_DATA_CLASS used for the blocked-step warning."
+    },
+    {
+      "path": "apps/admin/app.js",
+      "sha256": "f4620f68466577b892cc10af350fede0d188a9fa96cfc51ed5f09f35677aeb40",
+      "reason": "Model route editor, provider and model options, publish flow."
+    },
+    {
+      "path": "apps/admin/model-providers.js",
+      "sha256": "f9715a40f16d61dace1ed6e0b70211c1daaa505e67ce3aace782a3428e5362fd",
+      "reason": "Provider page and step chain editor."
+    },
+    {
+      "path": "apps/admin/persona-model-tiers.js",
+      "sha256": "b45adde630d03a1ada80d0e3aca23868b5244214dd05fbc0dcac9afb6318de97",
+      "reason": "Persona tier editor with model inputs."
+    },
+    {
+      "path": "apps/admin/workspace-guard.js",
+      "sha256": "94b47525767a4541f34c2e9e74aa5e83103e68961d7e313463b8c61aa3ebac14",
+      "reason": "Endpoint capability allowlist."
+    },
+    {
+      "path": "apps/admin/workflow-catalog.js",
+      "sha256": "d0a4f67fff72fc12550f8073c5b1c1be214cab80d29b36ce5857382795a3885c",
+      "reason": "Pinned source hashes of Admin-mirrored files."
+    },
+    {
+      "path": "docs/design/ux-analysis/admin-model-picker-2026-12-22.md",
+      "sha256": "07584c2fd1690af97acc4f87b82ea2c0fbfb6882e62504272ac22828f97d8941",
+      "reason": "UX analysis and open questions."
+    },
+    {
+      "path": "docs/customer-reviews/admin-model-picker-2026-12-22.md",
+      "sha256": "e626c464af0d8652db9d76f8448cb0218dfc036a2d783b4e58065935fbbec1f6",
+      "reason": "Customer panel findings and debate."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "8c64fa1ebe4cbaf17df80ae771dcd828607477da3a8566b5f7c98856fb7be30c",
+      "reason": "Owner-approved entry admin-v5-2026-12-22."
+    },
+    {
+      "path": "docs/design/SCREEN_CONTRACTS.json",
+      "sha256": "45404adb7ef831cde05766d994bc1e8800ec5aa8aa601711f78e7ebce1667f9e",
+      "reason": "Screen contract rows for admin-v5."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, record before edits, delivery rule (no merge or deploy without Owner approval)."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Route chain, data-class gate and provider adapters read; no runtime route semantics change."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Impact review, registry lookup, UX analysis, prototype on the canvas, customer panel, Owner approval 24/12/2026 recorded in the registry before any code."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Two synthetic personas that never saw the Admin screen; findings are hypotheses; designer debate recorded; personas did not re-read the revised screens."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Provider model-list endpoints and response fields (OpenRouter, Anthropic, Gemini, OpenAI, DeepSeek) change over time; the implementation reads current official documentation and keeps parsing tolerant, falling back to the stale list or the 'no list' state.",
+    "sources": []
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://openrouter.ai/docs/api-reference/models/get-models",
+      "reason": "GET /api/v1/models: offset/limit, output_modalities default text; fields id, name, context_length, pricing (USD per token strings), created, expiration_date, architecture.output_modalities. Guide examples call it without a key.",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/api/models-list",
+      "reason": "GET /v1/models with limit up to 1000 and after_id/has_more; fields id, display_name, created_at, lifecycle, retires_at, max_input_tokens; no prices.",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "url": "https://aistudio.google.com/api-reference/models/list-models",
+      "reason": "GET /v1beta/models with pageSize up to 1000 and pageToken; fields name (models/...), displayName, inputTokenLimit, supportedGenerationMethods; no prices or dates.",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "url": "https://developers.openai.com/api/reference/resources/models/methods/list",
+      "reason": "GET /v1/models; fields id, created, owned_by, shutdown_date; no names, context or prices; paging optional.",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/api/list-models",
+      "reason": "GET /models; data[] with id, optional name, context_window, max_output_tokens, input/output_modalities; auth header not stated on the page (Bearer used by the existing probe).",
+      "checkedAt": "2026-12-24"
+    }
+  ],
+  "securityReview": {
+    "authzRls": "New function checks the user and has_admin_capability ai.read; publish keeps ai.manage. No RLS or SQL change.",
+    "sensitiveData": "Only public catalogue data is returned; no user data is sent to providers.",
+    "secretsLogging": "Provider keys are read from Edge secrets for the call only and never returned, logged or stored; provider error bodies are reduced to short state names.",
+    "externalInput": "The only request input is an optional list of known provider names; model codes compared at publish are matched against fetched lists, never executed or interpolated.",
+    "dependencies": "No new package; Deno std and the existing Supabase client import pattern only.",
+    "migrationRelease": "No migration. Deploying admin-ai-provider-models and admin-model-router-config needs separate Owner approval; merging to main also deploys Admin staging.",
+    "stopCondition": "Stop before any deploy, SQL, secret or provider setting change without Owner approval, or if any check fails.",
+    "unresolvedHighRisks": []
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/admin-model-picker-2026-12-22.json",
+    "npx --yes deno@2 test --allow-read --allow-env --no-lock supabase/functions/_shared/provider-models_test.ts supabase/functions/admin-model-router-config/",
+    "node --test scripts/admin-model-picker.test.mjs scripts/admin-a7-providers.test.mjs scripts/admin-ai-studio-render.test.mjs scripts/admin-persona-model-tiers.test.mjs",
+    "npm run admin:check",
+    "npm run admin:test",
+    "npm run design:contract-check",
+    "npm run validate:backend",
+    "npm run supabase:check",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "After the Owner approves deploying the two functions: open Admin AI Studio, Model Router for one feature, open the model picker and confirm the list loads with a fetched time, choose a model, save a draft, see the draft card next to the running card, publish with a note, and reload to see the running card change. Try a deliberately wrong code through the old input path is no longer possible; the server refusal is covered by tests.",
+  "residualRisk": "Provider list shapes were written from current documentation but not exercised against live accounts in tests; Anthropic and OpenAI may not return prices or context windows (columns then stay empty); the 'new' and 'retiring' labels depend on fields providers may not send; TalkBack, keyboard and 150-200% text on the real Admin are not tested; personas never saw the revised screens.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "workingTreeReview": {
+    "paths": [
+      "supabase/functions/_shared/provider-models.ts",
+      "supabase/functions/_shared/provider-models_test.ts",
+      "supabase/functions/admin-ai-provider-models/index.ts",
+      "supabase/functions/admin-model-router-config/index.ts",
+      "supabase/functions/admin-model-router-config/model-check.ts",
+      "supabase/functions/admin-model-router-config/model-check_test.ts",
+      "scripts/check-supabase-readiness.mjs",
+      "scripts/probe-edge-auth.mjs",
+      "scripts/validate-backend-contracts.mjs",
+      "apps/admin/model-picker.js",
+      "apps/admin/model-picker.css",
+      "package.json",
+      "supabase/functions/README.md",
+      "apps/admin/app.js",
+      "apps/admin/model-providers.js",
+      "apps/admin/persona-model-tiers.js",
+      "apps/admin/ai-studio.html",
+      "apps/admin/workspace-guard.js",
+      "apps/admin/workflow-catalog.js",
+      "scripts/admin-model-picker.test.mjs",
+      "scripts/admin-a7-providers.test.mjs",
+      "scripts/admin-ai-studio-render.test.mjs",
+      "scripts/admin-persona-model-tiers.test.mjs",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "docs/design/ux-analysis/admin-model-picker-2026-12-22.md",
+      "docs/customer-reviews/admin-model-picker-2026-12-22.md",
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md"
+    ],
+    "note": "The record and its preflight passed on 2026-12-24 before any code edit (design documents only were edited earlier). The code files were then written in the same session by two implementation agents and reviewed by the coordinator; this list was added afterwards so the record matches the working tree."
+  },
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-v5-2026-12-22",
+    "screens": [
+      "Trình chỉnh model: hai thẻ trạng thái, cảnh báo bị chặn, dải dự phòng, bộ chọn đang mở, bước dự phòng, hộp phát hành có lỗi mã (admin-v5-Picker)",
+      "Trạng thái S1-S16 gồm khung điện thoại 390px và mẫu sáng (admin-v5-States)",
+      "Ghi chú: quyết định, câu hỏi mở, chưa kiểm chứng (admin-v5-Notes)"
+    ],
+    "ownerApprovalReference": "Owner 24/12/2026 «Duyệt thiết kế» (admin-v5-2026-12-22), kèm điều kiện: lô này không đổi giá hay hạn mức của khách.",
+    "contractScreens": [
+      "admin-v5-Picker",
+      "admin-v5-States",
+      "admin-v5-Notes"
+    ]
+  },
+  "customerReview": {
+    "personas": [
+      "emotional_reflection_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/admin-model-picker-2026-12-22.md",
+    "purchasePsychology": "Admin không bán hàng; không giá bán, không đếm ngược. Giá trong bộ chọn là chi phí nhà vận hành; lô này không đổi giá hay hạn mức của khách; mọi thay đổi giá sau này cần thiết kế riêng và báo trước.",
+    "shareMotivation": "Không có màn chia sẻ; không màn nào hiện nội dung tin nhắn của khách."
+  },
+  "note": "Lô C của yêu cầu 22/12/2026. Triển khai hai hàm Edge, merge vào main (deploy Admin staging) và đổi cài đặt nhà cung cấp là các bước riêng, mỗi bước cần Owner duyệt."
+}
