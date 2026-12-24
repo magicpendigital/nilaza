@@ -31,13 +31,13 @@ Các mục 5, 6, 8, 9 và 10 bên dưới là chữ của bản nháp 2; **chỗ
 
 Lời Owner: «Duyệt bản vẽ, hai văn bản ví dụ kết quả, màn premium cho gì và thẻ chia sẻ vẫn hoãn. Khi đủ 20 cuộc: Đưa các cuộc trò chuyện cũ nhất vào archived, sau đó các cuộc hội thoại trong archived sẽ lên lịch xóa theo quy tắc đã có.» Đã ghi registry: `chat-library-history-2026-12-24` = `owner-approved`. Chỗ nào ở các mục khác nói «xóa cuộc cũ nhất» hay «chờ duyệt» thì mục này đúng.
 
-**Quy tắc khi quá 20 cuộc (đã vẽ thêm sau khi duyệt, Owner chưa xem phần vẽ này):**
+**Quy tắc khi quá 20 cuộc** (vẽ thêm sau lời duyệt trên; Owner xem và trả lời «Đồng ý» ngày 24/12/2026, gồm cả hai đề xuất ghi bên dưới và thông báo sau khi xóa):
 
 - Cuộc có tin cuối cũ nhất chuyển vào «Đã lưu trữ»; không xóa ngay.
 - Đến hạn xóa = tin cuối + 90 ngày, hoặc 90 ngày sau khi bấm «Giữ thêm 90 ngày» (theo quy tắc 30/90 ngày và bản vẽ C1 đã duyệt 14/12, `customer-privacy-plan-2026-12-14`). Mốc 30 ngày tự chuyển lưu trữ KHÔNG áp cho Lịch sử Oracle: quyết định 2 giữ 20 cuộc không tự hết hạn; chỉ cuộc bị đẩy vào lưu trữ mới có hạn.
 - Nhắc trong Lịch sử trước hạn (ngày 60 và 85 của quy tắc cũ); chưa có thông báo đẩy vì dữ liệu chỉ ở trên máy.
 - Nhắn tiếp thì cuộc trở lại Lịch sử và tính lại từ đầu; chỉ đọc không kéo dài.
-- **Đề xuất của nhà thiết kế:** cuộc nào vào lưu trữ cũng còn ít nhất 14 ngày trước khi bị xóa (mức 14 ngày theo ân hạn đã vẽ ở C1); sau khi xóa hiện một thông báo (có số cuộc nếu hơn một).
+- **Owner đã đồng ý:** cuộc nào vào lưu trữ cũng còn ít nhất 14 ngày trước khi bị xóa (mức 14 ngày theo ân hạn đã vẽ ở C1); sau khi xóa hiện một thông báo (có số cuộc nếu hơn một).
 - Nút ghi «Giữ 90 ngày từ hôm nay» thay «Giữ thêm 90 ngày» của bản vẽ C1, vì người rà chỉ ra nhãn cũ dễ hiểu là cộng thêm 90 ngày. Bản C1 nên đổi theo khi làm mã.
 - Không có «Tải về» (chưa có chức năng xuất cho Oracle trên máy).
 - **Kỹ sư cần xác nhận:** việc xóa đến hạn chỉ chạy khi mở app; kho lưu trên máy không giới hạn số cuộc lưu trữ ngoài hạn 90 ngày.

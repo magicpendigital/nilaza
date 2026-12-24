@@ -20,7 +20,7 @@
 |---|---|---|---|
 | Lô 0.1 dọn PLAN | `claude/plan-cleanup-2026-12-18` | PLAN.md, OWNER_QUEUE, kho lưu, backlog JSON, kiểm tra kích thước | xong, chờ Owner duyệt gộp |
 | Các lô 0.2, 0.3 và chặng 1–2 của kế hoạch hoàn thiện | tên nhánh `claude/<lô>-2026-12-18` | theo brief từng lô; mỗi lô tự thêm một dòng vào bảng này | do điều phối viên giao; chưa xác nhận từng lô |
-| Thiết kế Thư viện Hội đồng + Lịch sử Oracle | `claude/chat-library-history-design` (chỉ tài liệu, chưa đẩy) | `docs/design/ux-analysis/` + `docs/content-reviews/` (`chat-library-history-*`) | ✅ Owner duyệt bản vẽ + 2 ví dụ (24/12); quá 20 cuộc thì vào «Đã lưu trữ». **Chưa mã.** Trước phát hành: kiểm máy chủ, sao lưu Android |
+| Thiết kế Thư viện Hội đồng + Lịch sử Oracle | `claude/chat-library-history-design` (chỉ tài liệu, chưa đẩy) | `docs/design/ux-analysis/` + `docs/content-reviews/` (`chat-library-history-*`) | ✅ Owner duyệt bản vẽ + 2 ví dụ (24/12); quá 20 cuộc thì vào «Đã lưu trữ», Owner đồng ý màn này. **Chưa mã.** Trước phát hành: kiểm máy chủ, sao lưu Android |
 | Phiên cũ ghi 11/12 (Sự kiện mở quyền/Người dẫn; Hội đồng và Admin; Data safety Play `claude/zen-poincare-a685b1`) | — | — | không còn xác nhận được; chi tiết cũ ở kho lưu; kiểm `git branch -r` trước khi tin |
 
 Ký hiệu: ✅ xong · 🟡 làm một phần · ⬜ chưa làm · ⛔ bị chặn (chờ Owner/cloud) · 🔍 chờ kiểm trên máy thật

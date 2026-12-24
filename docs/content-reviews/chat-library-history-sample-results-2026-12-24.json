@@ -211,7 +211,7 @@
         }
       ],
       "ownerSpotCheck": true,
-      "note": "Chữ thêm SAU lời duyệt của Owner; Owner chưa xem."
+      "note": "Chữ thêm sau lời duyệt đầu; Owner đồng ý các màn «Đã lưu trữ» ngày 24/12/2026."
     }
   ],
   "summary": {
@@ -234,6 +234,6 @@
   "ownerDecision": {
     "status": "approved",
     "date": "2026-12-24",
-    "note": "Owner trong chat: «Duyệt bản vẽ, hai văn bản ví dụ kết quả…». Duyệt hai ví dụ kết quả (love_confusion, career_fog) và bản vẽ chứa nhãn vai, chữ riêng tư/xóa. Chữ riêng tư/xóa vẫn chờ kỹ sư kiểm các mục notVerified trước khi phát hành. Mục ui.history_archive được thêm sau quyết định này và KHÔNG nằm trong lời duyệt."
+    "note": "Owner trong chat: «Duyệt bản vẽ, hai văn bản ví dụ kết quả…». Duyệt hai ví dụ kết quả (love_confusion, career_fog) và bản vẽ chứa nhãn vai, chữ riêng tư/xóa. Chữ riêng tư/xóa vẫn chờ kỹ sư kiểm các mục notVerified trước khi phát hành. Mục ui.history_archive thêm sau quyết định này; Owner trả lời «Đồng ý» cho các màn «Đã lưu trữ» trong cùng ngày."
   }
 }
