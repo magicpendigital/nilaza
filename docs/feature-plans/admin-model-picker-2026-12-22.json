@@ -134,7 +134,7 @@
     },
     {
       "path": "apps/admin/workflow-catalog.js",
-      "sha256": "919ddd3b1e7a67ae043920668eb6f0dec7cc491004431d4f03cebec7fea32609",
+      "sha256": "d0a4f67fff72fc12550f8073c5b1c1be214cab80d29b36ce5857382795a3885c",
       "reason": "Pinned source hashes of Admin-mirrored files."
     },
     {
@@ -154,7 +154,7 @@
     },
     {
       "path": "docs/design/SCREEN_CONTRACTS.json",
-      "sha256": "53df5fd02981f9f73299101278c2c572f584303c8b57f49e2e9a0c248a5f895d",
+      "sha256": "45404adb7ef831cde05766d994bc1e8800ec5aa8aa601711f78e7ebce1667f9e",
       "reason": "Screen contract rows for admin-v5."
     }
   ],
