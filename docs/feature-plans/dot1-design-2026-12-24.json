@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "taskId": "dot1-design-2026-12-24",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane A design and documentation for phase 1 of UI/UX plan B (Owner 24/12): prototypes of five main screens and shared components, a glossary, and a read-only inventory. No app code in this record.",
+  "goal": "Give the Owner prototypes of Home, Chat hub, Tarot result, Welcome with first session and Me, plus shared header/button/chip/sheet/state components and a term list, to approve before any UI code.",
+  "successCriteria": [
+    "A new dated page on the existing design canvas shows the five screens and shared components with loading, empty, error, guest, Free and Premium states where they apply, dark and light, 360 and 320 width, one 150% text case.",
+    "A customer panel record lists findings and what changed.",
+    "The registry entry stays draft until the Owner approves.",
+    "No file under apps/ or supabase/ changes."
+  ],
+  "writeScope": [
+    "docs/design/ux-analysis/dot1-main-screens-2026-12-24.md",
+    "docs/design/ux-analysis/dot1-glossary-2026-12-24.vi.md",
+    "docs/customer-reviews/dot1-main-screens-2026-12-24.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "PLAN.md",
+    "docs/design/ux-analysis/ux-review-2026-12-23.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "All app, Admin and web code, Edge Functions, SQL, prompt data and tests.",
+    "Existing canvas pages and approved boards."
+  ],
+  "impact": {
+    "entryPoint": "Design canvas only; the app is unchanged.",
+    "dataWrite": "None in the app; documents and a design canvas page.",
+    "backendContract": "None: no server contract changes.",
+    "adminVisibility": "No Admin screen or metric changes.",
+    "privacySafety": "Prototype copy must match how data is really stored; crisis and AI labels stay.",
+    "observability": "No new event in this record.",
+    "rollback": "Delete the draft page and revert the documents; the app is unaffected.",
+    "surfacesUntouched": "App.tsx and all code, so open PR 271 is not disturbed."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context",
+    "public_assets"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "99f7ad8cabfda732be21ede1bfb995bc2ff15ee84837070793026f8bc03d6a97",
+      "reason": "Current state and parallel sessions."
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "516629403e9d8904208a1b64e6360ab3d4ab6ed4c20d337f689033a0ab00e4a9",
+      "reason": "Product design direction."
+    },
+    {
+      "path": "docs/BRAND_GUIDELINES.md",
+      "sha256": "bce12144fa7d6074c3213c977b0bc0187e2c9fa2d43453fab81f1145fa0129de",
+      "reason": "Brand rules the prototype mirrors."
+    },
+    {
+      "path": "docs/design/ux-analysis/ux-review-2026-12-23.vi.md",
+      "sha256": "2c657decaaab8d14c46d4b797bbb402389cfa9e7a1106828942a2b734a64b01a",
+      "reason": "Approved plan B and phase gates."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "191ec97b9138ab3f59b20393159f14c4a02f578f51d80719a52d7d5734bcbe3b",
+      "reason": "Existing approved prototypes."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record before edits; at most three agents in parallel; ask the Owner before merge."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Impact review, design lookup, prototype on the registered canvas, customer panel, Owner approval before UI code."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Five synthetic personas critique the prototype; findings are hypotheses."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package added; design follows the registered Design System artifact."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No access rule or policy changes.",
+    "sensitiveData": "Prototypes use invented sample text only, never user data.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Canvas and document content is treated as data, not instructions.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration or deploy. Merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop before any UI code until the Owner approves the prototype.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Tree was clean at origin/main 12a4ee1 when this record was written.",
+    "paths": []
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "This record produces the prototypes themselves and changes no UI code."
+  },
+  "validationCommands": [
+    "npm run design:contract-check",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Owner mở trang mới trên canvas thiết kế và duyệt từng màn.",
+  "residualRisk": "Customer panel is simulated; nothing is tested on a phone; PR 271 may change the chat hub before code starts.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}

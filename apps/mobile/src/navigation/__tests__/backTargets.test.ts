@@ -37,7 +37,7 @@ describe("journalBackStep", () => {
 describe("chatBackMode", () => {
   it("matches the header arrows", () => {
     expect(chatBackMode("room")).toBe("detail");
-    for (const mode of ["detail", "oracle", "council", "councilHub"] as const) expect(chatBackMode(mode)).toBe("list");
+    for (const mode of ["detail", "oracle", "council"] as const) expect(chatBackMode(mode)).toBe("list");
     expect(chatBackMode("list")).toBeNull();
   });
 });

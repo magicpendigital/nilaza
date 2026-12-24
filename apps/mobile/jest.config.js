@@ -3,6 +3,8 @@ const expoPreset = require("jest-expo/jest-preset");
 module.exports = {
   ...expoPreset,
   transform: {
+    // App.tsx calls Metro's require.context; the first matching pattern wins, so this entry stays above the preset.
+    "[/\\\\]App\\.tsx$": ["<rootDir>/jest.app-transform.js", expoPreset.transform["\\.[jt]sx?$"][1]],
     ...expoPreset.transform,
     "^.+\\.mjs$": ["babel-jest", { presets: ["babel-preset-expo"] }]
   },
