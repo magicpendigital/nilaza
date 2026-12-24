@@ -192,7 +192,9 @@ export const radius = {
   card: 8,
   control: 8,
   // Buttons, single-line inputs and chips (Owner decision 2026-10-30); cards stay at 8.
-  pill: 999
+  pill: 999,
+  // Top corners of a bottom sheet only (board dot1-Components, Owner 24/12/2026).
+  sheet: 24
 };
 
 export const typography = {
@@ -228,6 +230,28 @@ export const typography = {
     letterSpacing: 0.8
   }
 };
+
+/**
+ * The eight text styles of the app (board dot1-Components, Owner 24/12/2026: one scale, nothing under 12).
+ * New and migrated screens take their text from here; "typography" above stays for screens not migrated yet.
+ * No fontWeight: the weight is in the font file, and Android draws a second, false bold when both are set.
+ */
+export const textStyles = {
+  /** Screen name. */
+  screenTitle: { fontFamily: typography.headlineFontFamily, fontSize: 32, lineHeight: 40 },
+  /** Large section and sheet title. */
+  sectionTitle: { fontFamily: typography.headlineFontFamily, fontSize: 24, lineHeight: 31 },
+  /** Card title and the title of a screen opened from another one. */
+  cardTitle: { fontFamily: typography.headlineFontFamily, fontSize: 20, lineHeight: 26 },
+  /** The person's question or a quotation. The italic font file is not loaded by the app, so the slant is drawn by the phone. */
+  quote: { fontFamily: typography.headlineRegularFontFamily, fontStyle: "italic" as const, fontSize: 20, lineHeight: 28 },
+  body: { fontFamily: typography.bodyFontFamily, fontSize: 16, lineHeight: 24 },
+  /** Buttons and strong labels. */
+  label: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 20 },
+  caption: { fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
+  /** Small capitals above a section. */
+  overline: { fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, lineHeight: 17, letterSpacing: 0.8, textTransform: "uppercase" as const }
+} as const;
 
 export const motion = {
   fast: 180,
