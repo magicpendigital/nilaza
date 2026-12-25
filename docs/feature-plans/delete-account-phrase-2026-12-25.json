@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "taskId": "delete-account-phrase-2026-12-25",
+  "ownerAgent": "coordinator_bugfix_agent",
+  "lane": "Mobile bug fix: account deletion confirmation phrase",
+  "goal": "Let a Vietnamese user enable the delete button with either tone placement (XÓA or XOÁ) and with decomposed keyboard input, without loosening the check in any other way.",
+  "successCriteria": [
+    "In Vietnamese, XÓA and XOÁ enable the delete button in any letter case, composed (NFC) or decomposed (NFD).",
+    "Unaccented XOA, other words and the English word on the Vietnamese screen keep the button disabled.",
+    "The English screen still accepts only DELETE and the visible instruction text is unchanged.",
+    "Mobile type check and the full mobile Jest suite pass."
+  ],
+  "writeScope": [
+    "apps/mobile/src/features/profile/DeleteAccountPanel.tsx",
+    "apps/mobile/src/features/profile/__tests__/ProfileHome.test.tsx",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "account-delete Edge Function and SQL: they check the machine token delete-my-account, not the typed phrase.",
+    "Visible copy, layout, styles, the web account-deletion page and the English phrase."
+  ],
+  "impact": {
+    "entryPoint": "Me tab, Account group, Delete account panel; the row and navigation do not change.",
+    "dataWrite": "None changes; deletion still starts only after the person presses the enabled button.",
+    "backendContract": "Unchanged: the app keeps sending confirm = delete-my-account to account-delete.",
+    "adminVisibility": "No Admin surface reads or configures the typed confirmation phrase.",
+    "privacySafety": "The irreversible action still needs a deliberately typed word and a button press.",
+    "observability": "No events or logs are added; the typed text is never sent or stored.",
+    "rollback": "Revert the single commit; no data, backend or setting has to be undone."
+  },
+  "canonicalContracts": [
+    "DELETE_CONFIRMATION in supabase/functions/account-delete/handler.ts stays the only server contract."
+  ],
+  "validationCommands": [
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm run mobile:test"
+  ],
+  "managerTestPath": "On an Android build, signed in with a test account: Tôi, Xóa tài khoản, type xoá and see the button enable; do not press it on a real account.",
+  "residualRisk": "Not tried on a physical phone or a Vietnamese keyboard; the Jest run uses Node normalisation, not the Hermes engine.",
+  "securityReview": {
+    "authzRls": "No change; the function still authenticates the access token before deleting.",
+    "sensitiveData": "The typed phrase stays in component state and is never transmitted.",
+    "secretsLogging": "No secret is read and nothing new is logged.",
+    "externalInput": "The typed text is normalised and compared with a fixed list of exact words.",
+    "dependencies": "No new dependency; String.prototype.normalize is already used by mobile features.",
+    "migrationRelease": "No SQL, deploy or release step; it ships with a later app build.",
+    "stopCondition": "Stop if the change needs a server change or a wider set of accepted words.",
+    "unresolvedHighRisks": []
+  },
+  "allowedDataClasses": [
+    "repository_source",
+    "synthetic_test_data"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Delivery rule and product guardrails."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Mobile flow routing and checks."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Preflight and design gate exemption rule."
+    },
+    {
+      "path": "supabase/functions/account-delete/handler.ts",
+      "sha256": "df07a19c90f47c057d5fe0fff6e88922eaf20249ee310ced4cd294dcde8af4c3",
+      "reason": "Confirms the server compares the machine token only."
+    },
+    {
+      "path": "apps/mobile/src/backendClient.ts",
+      "sha256": "d20156fb597894552a5e1d9f0059734bcb656093a397d4e8b7c8c62f501848f6",
+      "reason": "Confirms the app sends the fixed token, not the typed text."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Its bug-fix, design exemption and mobile check rules cover this task unchanged."
+    }
+  ],
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Layout-neutral bug fix: only the comparison of the typed word changes; no layout, flow or visible copy changes."
+  },
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Uses only the standard string normalisation already present in the mobile code."
+  },
+  "externalSourceReview": [],
+  "externalActions": {
+    "databaseWrite": false
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "apps/mobile/src/features/profile/DeleteAccountPanel.tsx",
+      "apps/mobile/src/features/profile/__tests__/ProfileHome.test.tsx"
+    ],
+    "note": "All three changes are this task's own fix, tests and plan line; the checkout was clean before."
+  }
+}

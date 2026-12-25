@@ -7,6 +7,8 @@ import type { Language } from "../../types";
 // Account deletion (Google Play requirement). The person types the phrase themselves; the app then
 // sends the machine token. Hidden until the account-delete function and its SQL are deployed.
 export const deletePhrase = { vi: "XÓA", en: "DELETE" };
+// Vietnamese writes the tone mark on either vowel (XÓA / XOÁ); both are the same word.
+const acceptedPhrases = { vi: [deletePhrase.vi, "XOÁ"], en: [deletePhrase.en] };
 
 export function DeleteAccountPanel({ language, onDelete, notice }: {
   language: Language;
@@ -20,7 +22,9 @@ export function DeleteAccountPanel({ language, onDelete, notice }: {
   const [typed, setTyped] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const ready = typed.trim().toUpperCase() === phrase && !busy;
+  // NFC first: some keyboards send the letter and its tone mark as separate characters.
+  const entry = typed.normalize("NFC").trim().toUpperCase();
+  const ready = acceptedPhrases[vi ? "vi" : "en"].includes(entry) && !busy;
   return (
     <View style={s.root}>
       <Text style={s.title} accessibilityRole="header">{vi ? "Xóa tài khoản" : "Delete account"}</Text>
