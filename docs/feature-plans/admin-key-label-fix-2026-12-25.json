@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "taskId": "admin-key-label-fix-2026-12-25",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Admin: sửa nhãn «chưa có khóa ở backend» sai khi chưa kiểm tra, và tự tải bản đang chạy khi mở Model chính & dự phòng.",
+  "goal": "Owner thấy «Anthropic · chưa có khóa ở backend» và «Chưa tải được bản đang chạy» dù Anthropic đã có khóa: nguyên nhân là kiểm tra kết nối chỉ chạy một lần lúc tải trang, khi phiên đăng nhập có thể chưa sẵn sàng. Sửa: chưa kiểm tra thì ghi «chưa kiểm tra khóa», và tự kiểm tra một lần khi mở trang.",
+  "successCriteria": [
+    "Chưa kiểm tra: ô nhà cung cấp không ghi «chưa có khóa» và liệt kê đủ nhà cung cấp.",
+    "Mở Model chính & dự phòng khi phiên đã sẵn sàng thì tự gọi kiểm tra kết nối đúng một lần cho mỗi phạm vi, không lặp khi lỗi.",
+    "Đã kiểm tra: nhãn «chưa có khóa ở backend» chỉ cho nhà cung cấp thật sự chưa có khóa.",
+    "admin:check và admin:test xanh."
+  ],
+  "writeScope": [
+    "apps/admin/app.js",
+    "scripts/admin-model-picker.test.mjs",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Hàm Edge, SQL, bí mật, cài đặt: không đổi.",
+    "Bố cục, luồng, hợp đồng publish: không đổi."
+  ],
+  "impact": {
+    "entryPoint": "Admin → AI Studio → Model chính & dự phòng (lối vào không đổi).",
+    "dataWrite": "Không ghi dữ liệu; chỉ thêm một lần GET kiểm tra kết nối (ai.read) khi mở trang.",
+    "backendContract": "Không đổi; dùng lại GET admin-model-router-config đã có.",
+    "adminVisibility": "Ô nhà cung cấp và thẻ «Đang chạy thật» hiện đúng trạng thái sớm hơn.",
+    "privacySafety": "Không gọi nhà cung cấp; GET chỉ báo khóa đã cấu hình hay chưa, không lộ giá trị khóa.",
+    "observability": "Không đổi: không thêm số đo hay nhật ký mới.",
+    "rollback": "Revert PR; Admin về hành vi cũ (bấm Kiểm tra kết nối bằng tay)."
+  },
+  "canonicalContracts": [
+    "supabase/functions/admin-model-router-config/index.ts (GET, ai.read)"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Quy tắc làm việc."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy tắc làm việc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Quy tắc làm việc."
+    },
+    {
+      "path": "apps/admin/app.js",
+      "sha256": "171dcb1bf0d394e807e3b4fcdd9728bbccf446e3843c94e5e4fbe552532ef836",
+      "reason": "Mã được sửa hoặc đọc."
+    },
+    {
+      "path": "apps/admin/model-picker.js",
+      "sha256": "1cd636858c438492808f772a501655057e94db36d2e08fbf5e9cafef53f3315b",
+      "reason": "Mã được sửa hoặc đọc."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, hồ sơ lập trước khi sửa, quy tắc giao việc về main; không merge, không deploy khi Owner chưa duyệt riêng."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Làm theo quy tắc: kiểm đầu ra trong router để thử mô hình dự phòng; câu khủng hoảng không qua mô hình; trường Admin sửa được phải có nơi dùng (sổ tay không tạo trường Admin); chữ dự phòng ghi rõ không phải AI."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Sổ tay Nilaza (vi + en) rà bằng sub-agent độc lập (ngôn ngữ, an toàn, đối chiếu dữ kiện với mã) trước khi vào mã; bản ghi docs/content-reviews/oracle-app-guide-2026-12-21.json."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API; chỉ dùng Deno, JSON và mã sẵn có trong repo. Bảng chữ dùng thuộc tính Unicode Script của JavaScript (có sẵn trong Deno)."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi xác thực, RLS hay khóa ghi; hàm vẫn cần JWT người dùng, hạn mức và công tắc như cũ.",
+    "sensitiveData": "Sổ tay không chứa dữ liệu người dùng; không gửi thêm nhật ký, dữ liệu sinh hay tên thật; mã lỗi từ chối không chứa nội dung câu trả lời.",
+    "secretsLogging": "Không đọc bí mật hay .env.",
+    "externalInput": "Câu trả lời của mô hình là dữ liệu không tin cậy: kiểm bảng chữ, kiểm tên và allowlist công cụ trước khi app thấy; thẻ do mô hình đề xuất chỉ lấy từ danh mục cố định.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration. Deploy admin-model-router-config (P3) vẫn chờ Owner duyệt riêng.",
+    "stopCondition": "Dừng nếu cần bí mật, đọc dấu vết sản xuất, chạy SQL, deploy, đổi luật lượt hoặc đổi chữ hiển thị trái bản vẽ v5.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "apps/admin/app.js",
+      "scripts/admin-model-picker.test.mjs",
+      "PLAN.md"
+    ],
+    "note": "Hồ sơ lập trước khi sửa mã; nhánh cắt từ origin/main sau PR #274."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/admin-key-label-fix-2026-12-25.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run admin:check",
+    "npm run admin:test",
+    "node scripts/check-plan-size.mjs",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở thẳng liên kết AI Studio → Model chính & dự phòng sau khi đăng nhập: ô nhà cung cấp không còn ghi «Anthropic · chưa có khóa ở backend» khi Anthropic đã có khóa, và thẻ «Đang chạy thật» tự hiện bản đang chạy mà không phải bấm Kiểm tra kết nối.",
+  "residualRisk": "Chỉ kiểm bằng bộ kiểm thử Admin với phản hồi giả; chưa thử trên Admin staging thật sau khi gộp.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Hồ sơ lập trước khi sửa mã, băm làm mới sau khi sửa xong. Không deploy, không SQL, không bí mật. Mỗi push lên main tự deploy Admin staging; chưa merge khi Owner chưa duyệt.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Sửa lỗi nhãn sai và thời điểm tải dữ liệu; không đổi bố cục, luồng hay chữ đã duyệt (chữ «chưa kiểm tra khóa» thay một nhãn sai)."
+  },
+  "customerReview": {
+    "exempt": true,
+    "exemptReason": "Màn hình chỉ dành cho người quản trị; không đổi trải nghiệm khách."
+  }
+}

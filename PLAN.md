@@ -1,6 +1,7 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
 > **Cập nhật lần cuối: 25/12/2026** — Đợt 1: 1.1–1.3 gộp, 1.4 chờ duyệt. Hội đồng + Lịch sử Oracle gộp (#271); nháp xóa. Đợt 0 xong (#264). Bản đồ số Lô 1 gộp. AI mặc định Sonnet 5.5. Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Chính sách + Data safety ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> 25/12: Owner chốt UI-P1..P6: iOS làm song song; nâng Expo 58 rồi đổi sang điều hướng gốc, trước Đợt 2 — [tóm tắt](docs/design/ux-analysis/ux-platform-2026-12-24.vi.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -21,7 +22,7 @@
 | Lô 0.1 dọn PLAN | `claude/plan-cleanup-2026-12-18` | PLAN.md, OWNER_QUEUE, kho lưu, backlog JSON, kiểm tra kích thước | xong, chờ Owner duyệt gộp |
 | Các lô 0.2, 0.3 và chặng 1–2 của kế hoạch hoàn thiện | tên nhánh `claude/<lô>-2026-12-18` | theo brief từng lô; mỗi lô tự thêm một dòng vào bảng này | do điều phối viên giao; chưa xác nhận từng lô |
 | UI/UX Đợt 0 (24/12) | `claude/ecstatic-galileo-0rcdp7`, `dot0-trust-fixes-2026-12-24.json` | App.tsx, MainActivity.kt, apps/mobile/src, ai-persona-chat | ✅ gộp và deploy 24/12; chờ thử máy thật |
-| UI/UX Đợt 1 (24/12) | `claude/ecstatic-galileo-0rcdp7`, `dot1-dead-code-…`, `dot1-design-2026-12-24.json` | App.tsx, `apps/mobile/src/navigation`, `docs/design/`, `docs/customer-reviews/` | 🟡 1.1–1.3 gộp (#273, #276); 1.4 chờ duyệt gộp |
+| UI/UX Đợt 1 (24/12) | `claude/ecstatic-galileo-0rcdp7`, `dot1-dead-code-…`, `dot1-design-2026-12-24.json` | App.tsx, `apps/mobile/src/navigation`, `docs/design/`, `docs/customer-reviews/` | 🟡 1.1–1.3 gộp (#273, #276); 1.4 chờ duyệt gộp; rồi nâng Expo 58 |
 | Phiên cũ ghi 11/12 (Sự kiện mở quyền/Người dẫn; Hội đồng và Admin; Data safety Play `claude/zen-poincare-a685b1`) | — | — | không còn xác nhận được; chi tiết cũ ở kho lưu; kiểm `git branch -r` trước khi tin |
 
 Ký hiệu: ✅ xong · 🟡 làm một phần · ⬜ chưa làm · ⛔ bị chặn (chờ Owner/cloud) · 🔍 chờ kiểm trên máy thật
@@ -66,7 +67,7 @@ Bảng rà soát 30/10: 107 mục, **53 xong / 36 một phần / 18 chưa làm**
 - 🟡 Thẻ linh hoạt: bước 0 ✅ (#215, #219), bước 2 ✅ (#221), bước 3a (#235, chờ duyệt gộp): hàng «Dành cho bạn» dùng FlexRail; chưa thử điện thoại. 3b (thẻ cung/mời vào hàng, «Để sau») cần bản vẽ cả Trang chủ — [3a](docs/feature-plans/flex-card-home-rail-2026-12-19.json), [bước 2](docs/feature-plans/flex-card-ui-2026-12-18.json).
 - 🟡 «Ai đọc được chuyện bạn kể»: bản rút gọn (#222) và trang khách mở bằng biểu tượng mắt (#238) đã gộp, thử trên máy 20–21/12: Back, chữ 150% (mở lại app), TalkBack ổn, hàm `tarot-guest-draw` trả mã 200. S32 (biểu ngữ ngoại tuyến riêng) Owner bỏ 21/12; email hỗ trợ chờ bản EAS — [hồ sơ](docs/feature-plans/customer-privacy-c4-guest-2026-12-19.json).
 - 🟡 S30 (Owner duyệt 21/12; mã xong, chờ duyệt gộp, chưa thử điện thoại): bảng ⓘ của Oracle, Hội đồng, người dẫn thêm hai đoạn «AI có đọc không?» (+liên kết). Owner báo đã bật Anthropic/Google/OpenAI, bỏ Xiaomi (Admin chưa kiểm); trang riêng tư đã bỏ Xiaomi, Xiaomi đã bỏ ở lô 22/12 bên dưới ([hàng chờ](docs/OWNER_QUEUE.md)) — [hồ sơ](docs/feature-plans/s30-info-sheet-2026-12-21.json).
-- 🟡 Mặc định AI 22/12: Lô B gộp (#260): Sonnet 5.5 (effort thấp) + dự phòng DeepSeek; DB chưa đổi, còn M1–M4 ([hàng chờ](docs/OWNER_QUEUE.md)). Lô C (thiết kế duyệt 24/12) đã gộp (#265): Admin chọn model từ danh sách. Hàm admin-ai-provider-models đã deploy 24/12 (v1); admin-model-router-config chờ P2 rồi P3; P4–P5 chờ Owner. [Hồ sơ C](docs/feature-plans/admin-model-picker-2026-12-22.json).
+- 🟡 AI 22/12: Lô B (#260): Sonnet 5.5 (effort thấp) + dự phòng DeepSeek; DB chưa đổi, còn M1–M4 ([hàng chờ](docs/OWNER_QUEUE.md)). Lô C (#265): Admin chọn model từ danh sách; hàm admin-ai-provider-models deploy 24/12; admin-model-router-config chờ P2→P3; P4–P5 chờ Owner. Sửa nhãn «chưa có khóa» sai + tự tải bản chạy: chờ duyệt gộp. [Hồ sơ C](docs/feature-plans/admin-model-picker-2026-12-22.json).
 - 🟡 Màn «Gói của bạn» và nhãn «Thông báo» (17/12, PR #218); P3, P6, S24, S25, S27, S29 chờ lô sau — [hồ sơ](docs/feature-plans/customer-plan-screen-lot1-2026-12-17.json).
 - 🟡 «Hai hệ cùng nhìn bạn»: 72 khối còn là bản nháp, màn ghi «Bản thử» — [hồ sơ](docs/feature-plans/two-systems-h0-h1-2026-11-28.json).
 - 🟡 Thông báo: nhắc cục bộ chạy; đẩy/email phía máy chủ chưa có nguồn gửi, cron, FCM; `notificationDeviceId()` đã cấp mã riêng từng máy (lô 1.4, 19/12).
@@ -106,7 +107,7 @@ Các mục ⬜ ở AI/backend, Admin bảo mật và Phát hành lấy từ kế
 - ⛔ Sao lưu CSDL (D1a): workflow `db-backup` chưa từng chạy, thiếu 2 secret GitHub (việc Owner), chưa thử khôi phục — [hồ sơ](docs/feature-plans/d1a-db-backup-2026-12-01.json), [quy trình](docs/runbooks/DB_BACKUP_RESTORE.vi.md).
 - ⬜ Chính sách riêng tư công khai thiếu nhiều mục (đăng nhập Google, AI, nhà cung cấp, chuyển dữ liệu ra nước ngoài); khai lại Data safety (lô 1.2) — [nháp](docs/legal/PRIVACY_DRAFT_2026-12.vi.md), [gói luật sư](docs/legal/LAWYER_QUESTION_PACKET.vi.md).
 - ⬜ CI hẹp: Deno test, `ai-operations:test`, test SQL ngoài CI; `validate:brand`, `validate:launch`, `growth:validate` đang lỗi (lô 0.2).
-- ⬜ iOS 2–6 (Apple Developer, đăng nhập Apple, TestFlight, nộp duyệt): hoãn sau Play Production (Q2) — [cấu hình iOS lô 1](docs/feature-plans/ios-lo-1-config-2026-11-28.json).
+- ⬜ iOS 2–6 (TestFlight, nộp duyệt): Owner 25/12 chốt [làm song song với Android](docs/design/ux-analysis/ux-platform-2026-12-24.vi.md), bản đầu chỉ email, chưa mở EU; chờ Apple duyệt tài khoản; mỗi bước phát hành cần duyệt riêng — [cấu hình iOS lô 1](docs/feature-plans/ios-lo-1-config-2026-11-28.json).
 - ⬜ Sổ phiên bản deploy theo hàm (`ai-tarot-reading` trong mã đi trước bản deploy 14/12); hợp nhất sổ migration (lô 0.3).
 
 ## 4. Đang chờ Owner
