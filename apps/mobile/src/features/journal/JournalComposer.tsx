@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Chip, PrimaryButton, SecondaryButton } from "../../a2ui";
 import { layout, radius, spacing, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
@@ -7,11 +7,13 @@ import type { JournalEntry, Language } from "../../types";
 import type { JournalDraft, JournalDraftStore } from "./journalDraftStore";
 
 type NoteDraft = Pick<JournalEntry, "title" | "summary" | "mood">;
-export function JournalComposer({ language, onSave, onClose, draftStore, prompt }: {
+export function JournalComposer({ language, onSave, onClose, draftStore, prompt, backLabel }: {
   language: Language; onSave: (draft: NoteDraft) => Promise<boolean>; onClose: () => void;
   draftStore?: JournalDraftStore;
   // A writing prompt from Home; shown as the heading and used as the title when none is typed. Never written into the draft.
   prompt?: string;
+  // Opened from another reading (board numfix-Journal): a way back to it above the question. It closes like "Back".
+  backLabel?: string;
 }) {
   const { colors } = useTheme();
   const styles = useThemedStyles(makeStyles);
@@ -72,6 +74,9 @@ export function JournalComposer({ language, onSave, onClose, draftStore, prompt 
     if (wasClear && succeeded && mounted.current && currentStore.current === store && store.isActive()) onClose();
   };
   return <View style={styles.stack}>
+    {backLabel ? <Pressable testID="journal-composer-back" accessibilityRole="button" disabled={saving} onPress={onClose} style={styles.backLink}>
+      <Text style={styles.backText}>{`‹ ${backLabel}`}</Text>
+    </Pressable> : null}
     <Text accessibilityRole="header" style={styles.title}>{prompt ?? (vi ? "Viết cho mình" : "Write for yourself")}</Text>
     <Text style={styles.body}>{vi ? "Một vài dòng để ghi lại điều bạn đang cảm thấy. Ghi chú này được giữ trong nhật ký riêng của bạn." : "A few lines to remember what you are feeling. This note stays in your private journal."}</Text>
     {draftStore && !ready ? <View style={styles.stack}>
@@ -114,5 +119,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   input: { ...typography.body, fontFamily: typography.bodyFontFamily, color: colors.ivory, minHeight: layout.minimumTouchTarget,
     borderColor: colors.outline, borderWidth: 1, borderRadius: radius.control, padding: spacing.md, backgroundColor: colors.panel },
   note: { minHeight: 160, textAlignVertical: "top" }, moods: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
-  error: { ...typography.body, color: colors.errorText }
+  error: { ...typography.body, color: colors.errorText },
+  backLink: { minHeight: layout.minimumTouchTarget, justifyContent: "center", alignSelf: "flex-start" },
+  backText: { ...typography.body, fontFamily: typography.bodySemiBoldFontFamily, color: colors.gold }
 });

@@ -622,6 +622,24 @@
       "featurePlans": [
         "docs/feature-plans/ios-android-main-screens-2026-12-25.json"
       ]
+    },
+    {
+      "id": "num-fix-2026-12-24",
+      "title": "Bản đồ số: sửa sau khi thử trên máy (24/12)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-num-fix-2026-12-24",
+      "screens": [
+        "Đọc báo cáo: đoạn ngắn, lưới số, mục lục tự theo, không nút Oracle nổi",
+        "Cuối trang: bỏ phần lặp, «Các con số khác của bạn»",
+        "Viết vào Nhật ký rồi về đúng phần",
+        "Bản sáng, chữ 150% máy 360 dp, điều cần Owner chọn"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-25",
+      "approvalNote": "Owner 25/12 trong phiên: «Duyệt bản vẽ». Duyệt này cho phép viết mã, không phải gộp hay phát hành. Canvas 1798132050-4a0b. Hồ sơ phản biện: docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md.",
+      "featurePlans": [
+        "docs/feature-plans/numerology-post-device-fixes-design-2026-12-24.json",
+        "docs/feature-plans/numerology-post-device-fixes-2026-12-25.json"
+      ]
     }
   ]
 }

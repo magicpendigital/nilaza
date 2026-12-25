@@ -1,10 +1,10 @@
 {
-  "version": "2026-12-24",
+  "version": "2026-12-25",
   "review": {
     "status": "approved",
     "reviewer": "Owner",
-    "reviewedAt": "2026-12-24",
-    "note": "Strings of the Number Map page and Home shortcut (design num-shortcut-2026-12-22). AI-drafted, one independent AI content review (24/12: 1 block, 18 revisions applied), then approved by the Owner 24/12 («Duyệt chữ và gộp»). numerology-report.json and numerology-blocks.json are unchanged."
+    "reviewedAt": "2026-12-25",
+    "note": "Strings of the Number Map page and Home shortcut (design num-shortcut-2026-12-22). AI-drafted, one independent AI content review (24/12: 1 block, 18 revisions applied), then approved by the Owner 24/12 («Duyệt chữ và gộp»). numerology-report.json and numerology-blocks.json are unchanged. 25/12: added the interface labels of the approved drawing num-fix-2026-12-24 (grid legend, other numbers row, return from Journal). Vietnamese wording as drawn and approved by the Owner («Duyệt bản vẽ»), except otherNamed, which was not drawn; English is AI-written and not reviewed separately."
   },
   "home": {
     "kicker": {
@@ -140,6 +140,42 @@
     "share": {
       "vi": "Chia sẻ",
       "en": "Share"
+    },
+    "gridLegend": {
+      "vi": "Ô sáng: chữ số có trong ngày sinh. Ô nét đứt: không có.",
+      "en": "Lit cells: digits in your birth date. Dashed cells: not there."
+    },
+    "gridEmptyLines": {
+      "vi": "Ba ô nét đứt thẳng hàng gọi là «đường trống»: ở bạn là {lines}.",
+      "en": "Three dashed cells in a line are called an empty line: yours are {lines}."
+    },
+    "otherTitle": {
+      "vi": "Các con số khác của bạn",
+      "en": "Your other numbers"
+    },
+    "otherNoName": {
+      "vi": "Số ngày sinh {n} · thêm họ tên để có 3 số nữa",
+      "en": "Birthday number {n} · add your name for 3 more"
+    },
+    "otherNamed": {
+      "vi": "Số ngày sinh {n} và 3 số từ họ tên",
+      "en": "Birthday number {n} and 3 numbers from your name"
+    },
+    "justWrote": {
+      "vi": "Bạn vừa viết câu này",
+      "en": "You just wrote on this one"
+    },
+    "backToReport": {
+      "vi": "Về báo cáo · phần {n}",
+      "en": "Back to report · part {n}"
+    },
+    "savedToast": {
+      "vi": "Đã lưu vào Nhật ký",
+      "en": "Saved to your Journal"
+    },
+    "savedView": {
+      "vi": "Xem",
+      "en": "View"
     }
   },
   "chips": {

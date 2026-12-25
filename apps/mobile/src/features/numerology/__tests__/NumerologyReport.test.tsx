@@ -86,7 +86,7 @@ test("Premium flow: consent, one request with numbers only, the report is saved 
   fireEvent.press(screen.getByTestId("numerology-report-chip-questions"));
   expect(screen.getByText("3. Câu thứ ba?")).toBeTruthy();
   fireEvent.press(screen.getByTestId("numerology-report-journal-2"));
-  expect(onWriteJournal).toHaveBeenCalledWith("Câu thứ ba?");
+  expect(onWriteJournal).toHaveBeenCalledWith("Câu thứ ba?", { open: expect.arrayContaining(["you", "questions"]), question: 2 });
   expect(screen.getByTestId("numerology-report-ai-label")).toBeTruthy();
 
   const saved = readSavedReport(storage.data[numerologyReportStorageKey]);
@@ -201,4 +201,73 @@ test("2026-12-14: leaving while the report is being written, then coming back, s
   await waitFor(() => expect(again.getByText("Đoạn AI phần một.")).toBeTruthy());
   expect(readSavedReport(storage.data[numerologyReportStorageKey])?.numbersHash).toBe(currentHash());
   expect(onRequestReport).toHaveBeenCalledTimes(1);
+});
+
+test("2026-12-25: part 3 draws the birth-date grid and says what the dashed cells are", async () => {
+  const screen = render(<NumerologyReport map={map} language="vi" storage={savedStore()} onRequestReport={jest.fn()} />);
+  await waitFor(() => expect(screen.getByTestId("numerology-report-toggle-chart")).toBeTruthy());
+  fireEvent.press(screen.getByTestId("numerology-report-toggle-chart"));
+  const grid = screen.getByTestId("numerology-report-grid");
+  // 15/03/2000: 1, 2, 3 and 5 once each.
+  expect(grid.props.accessibilityLabel).toBe("3 ×1, 6 trống, 9 trống, 2 ×1, 5 ×1, 8 trống, 1 ×1, 4 trống, 7 trống");
+  const legend = screen.getByTestId("numerology-report-grid-legend").props.children as string;
+  expect(legend).toMatch(/Ô nét đứt: không có/);
+  expect(legend.includes("đường trống")).toBe(map.grid.empty.length > 0);
+});
+
+test("2026-12-25: back from the Journal, part 7 is open and the saved question is marked", async () => {
+  const onScrollTo = jest.fn();
+  const onResumed = jest.fn();
+  const screen = render(<NumerologyReport map={map} language="vi" storage={savedStore()} onWriteJournal={jest.fn()} onScrollTo={onScrollTo} onResumed={onResumed}
+    resume={{ open: ["you", "questions"], written: 1 }} />);
+  await waitFor(() => expect(screen.getByTestId("numerology-report-wrote-1")).toBeTruthy());
+  expect(screen.queryByTestId("numerology-report-wrote-0")).toBeNull();
+  expect(screen.getByTestId("numerology-report-chip-questions").props.accessibilityState).toEqual({ selected: true });
+  await waitFor(() => expect(onResumed).toHaveBeenCalledTimes(1));
+});
+
+test("2026-12-25: closing the writing box without saving marks nothing", async () => {
+  const screen = render(<NumerologyReport map={map} language="vi" storage={savedStore()} onWriteJournal={jest.fn()} resume={{ open: ["questions"] }} />);
+  await waitFor(() => expect(screen.getByTestId("numerology-report-journal-0")).toBeTruthy());
+  expect(screen.queryByText(/Bạn vừa viết câu này/)).toBeNull();
+});
+
+test("2026-12-25: with a current report the page no longer repeats it below", async () => {
+  const onCurrentReportChange = jest.fn();
+  const screen = render(<NumerologyScreen language="vi" initialBirthDate="2000-03-15" storage={savedStore(reportNumbersHash(buildReportPayload(buildNumerologyMap("2000-03-15", "")!, localToday(), "vi")))}
+    onWriteJournal={jest.fn()} onOpenShare={jest.fn()} onCurrentReportChange={onCurrentReportChange} onBack={jest.fn()} />);
+  await waitFor(() => expect(screen.getByTestId("numerology-after-report")).toBeTruthy());
+  await waitFor(() => expect(onCurrentReportChange).toHaveBeenLastCalledWith(true));
+  expect(screen.queryByText("Chia sẻ thẻ")).toBeNull();
+  expect(screen.queryByText("Cách tính")).toBeNull();
+  expect(screen.queryByText("ĐIỂM MẠNH")).toBeNull();
+  expect(screen.queryByTestId("numerology-write-journal")).toBeNull();
+  expect(screen.getByTestId("numerology-disclaimer")).toBeTruthy();
+  expect(screen.queryByTestId("number-birthday")).toBeNull();
+  fireEvent.press(screen.getByTestId("numerology-other-numbers"));
+  fireEvent.press(screen.getByTestId("number-birthday"));
+  expect(screen.getByTestId("reading-birthday")).toBeTruthy();
+  fireEvent.press(screen.getByTestId("numerology-report-delete"));
+  await act(async () => { fireEvent.press(screen.getByTestId("numerology-report-confirm-delete")); });
+  await waitFor(() => expect(onCurrentReportChange).toHaveBeenLastCalledWith(false));
+  expect(screen.queryByTestId("numerology-after-report")).toBeNull();
+  expect(screen.getByText("Chia sẻ thẻ")).toBeTruthy();
+});
+
+test("2026-12-25: a report written from older numbers keeps the page as it was", async () => {
+  const onCurrentReportChange = jest.fn();
+  const screen = render(<NumerologyScreen language="vi" initialBirthDate="2000-03-15" storage={savedStore("00000000")} onOpenShare={jest.fn()} onCurrentReportChange={onCurrentReportChange} onBack={jest.fn()} />);
+  await waitFor(() => expect(screen.getByTestId("numerology-report-stale")).toBeTruthy());
+  expect(screen.queryByTestId("numerology-after-report")).toBeNull();
+  expect(screen.getByText("Chia sẻ thẻ")).toBeTruthy();
+  expect(onCurrentReportChange).not.toHaveBeenCalledWith(true);
+});
+
+test("2026-12-25: a signed-in account keeps the private message and Tạo lại under a current report, delete last", async () => {
+  const screen = render(<NumerologyScreen language="vi" initialBirthDate="2000-03-15" storage={savedStore(reportNumbersHash(buildReportPayload(buildNumerologyMap("2000-03-15", "")!, localToday(), "vi")))}
+    onRequestReport={jest.fn()} onRequestPrivateMessage={jest.fn()} onBack={jest.fn()} />);
+  await waitFor(() => expect(screen.getByTestId("numerology-after-report")).toBeTruthy());
+  expect(within(screen.getByTestId("numerology-after-report")).getByTestId("private-message-card")).toBeTruthy();
+  expect(screen.getAllByTestId("private-message-card")).toHaveLength(1);
+  expect(screen.getByTestId("numerology-report-action")).toBeTruthy();
 });
