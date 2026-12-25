@@ -6,7 +6,7 @@ Tài liệu này là **điểm vào duy nhất** để một Agent mới (hoặc
 
 ## 1. Mục tiêu hiện tại
 
-Đưa **bản Android miễn phí lên Google Play** (iOS làm sau khi Android thành công). Chủ dự án (Owner) là người không chuyên kỹ thuật, giao tiếp **tiếng Việt**, giữ mọi tài khoản, khóa và quyền duyệt phát hành. Agent chuẩn bị, kiểm thử và hướng dẫn; **không** tự làm các việc ở mục 7.
+Đưa **bản Android miễn phí lên Google Play** (Owner quyết 25/12/2026: iOS chuẩn bị song song, không chặn bản Android). Chủ dự án (Owner) là người không chuyên kỹ thuật, giao tiếp **tiếng Việt**, giữ mọi tài khoản, khóa và quyền duyệt phát hành. Agent chuẩn bị, kiểm thử và hướng dẫn; **không** tự làm các việc ở mục 7.
 
 ## 2. Quyết định của Owner (23/10/2026) — không hỏi lại
 

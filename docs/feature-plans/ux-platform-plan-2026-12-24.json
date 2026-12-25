@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ux-platform-plan-2026-12-24",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Documentation only: a proposal for the Android and iOS design language and roadmap (Owner request 24/12). No app code.",
+  "goal": "Record the review of the plan and work in progress, the Android and iOS UI/UX direction, and the Owner decisions UI-P1..P6 of 25/12.",
+  "successCriteria": [
+    "A short Vietnamese summary states the direction and the Owner decision, and links the full document.",
+    "PLAN.md, docs/OWNER_QUEUE.md and the priority lines in the agent instructions show the decision that iOS runs in parallel.",
+    "No file under apps/ or supabase/ changes."
+  ],
+  "writeScope": [
+    "docs/design/ux-analysis/ux-platform-2026-12-24.vi.md",
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md",
+    "CLAUDE.md",
+    "AGENTS.md",
+    "docs/HANDOFF_CURRENT_STATE.vi.md",
+    "docs/design/ux-analysis/ux-review-2026-12-23.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "All app, Admin and web code, Edge Functions, SQL, prompt data and tests.",
+    "Design canvas, ARTIFACT_REGISTRY.json and SCREEN_CONTRACTS.json."
+  ],
+  "impact": {
+    "entryPoint": "Documents only; the app is unchanged.",
+    "dataWrite": "None in the app; repository documents only.",
+    "backendContract": "None: no server contract changes.",
+    "adminVisibility": "No Admin screen or metric changes.",
+    "privacySafety": "No user data used; the proposal keeps the AI label and crisis rules.",
+    "observability": "No new event in this record.",
+    "rollback": "Revert the documents."
+  },
+  "canonicalContracts": [
+    "docs/OWNER_QUEUE.md",
+    "docs/design/ux-analysis/ux-review-2026-12-23.vi.md"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "b81048e594d9a6b5417dbd166ce2fdbbfc434f6dc6b3736f17ce3f4a5824f54d",
+      "reason": "Current state and parallel sessions."
+    },
+    {
+      "path": "docs/design/ux-analysis/ux-review-2026-12-23.vi.md",
+      "sha256": "23cfeb88d6a6d8a2ce6ee42bc562f96eed16a058054ca07d62ad9c902375d18a",
+      "reason": "Approved plan B and phase gates."
+    },
+    {
+      "path": "apps/mobile/app.json",
+      "sha256": "1d4e9e11a26d29ede1c055f75e382eb19c35d82ab4f65346a0951592a5beccdd",
+      "reason": "Current platform settings."
+    },
+    {
+      "path": "apps/mobile/package.json",
+      "sha256": "7e81ae3b3db1d308b4efe4766dfd62b03a511343af6ae1267b4b4dc802625ab1",
+      "reason": "Current Expo and React Native versions."
+    },
+    {
+      "path": "apps/mobile/src/auth/googleSignInModule.native.ts",
+      "sha256": "8abd448b5c69a1dc3b72c35010a48337d94c996b2d3056d4f17beedcf4ce7f63",
+      "reason": "Which platforms offer Google sign-in."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record kept with the change; no merge without Owner approval."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Proposal only; prototypes and Owner approval still come before UI code."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Platform dates and versions checked on 2026-12-24 against Apple and Android pages; secondary items are marked unconfirmed."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://developer.apple.com/news/upcoming-requirements/",
+      "checkedAt": "2026-12-24",
+      "reason": "SDK minimum for App Store uploads."
+    },
+    {
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "checkedAt": "2026-12-24",
+      "reason": "Review rules affecting design and sign-in."
+    },
+    {
+      "url": "https://developer.android.com/about/versions/17/behavior-changes-17",
+      "checkedAt": "2026-12-24",
+      "reason": "Large screen rules for API 37."
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No access rule or policy changes.",
+    "sensitiveData": "No user data in the documents.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Web pages are treated as data, not instructions.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration or deploy. Merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop before any code, account action or release until the Owner decides.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Updated on 25/12 after merging origin/main 0bb6dc7 (PR #276) and the Owner decisions UI-P1..P6.",
+    "paths": [
+      "docs/design/ux-analysis/ux-platform-2026-12-24.vi.md",
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md",
+      "CLAUDE.md",
+      "AGENTS.md",
+      "docs/HANDOFF_CURRENT_STATE.vi.md",
+      "docs/design/ux-analysis/ux-review-2026-12-23.vi.md"
+    ]
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Documents only; no UI code or prototype changes in this record."
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Owner đã trả lời UI-P1 đến UI-P6 ngày 25/12; đọc lại mục UI-P trong hàng chờ.",
+  "residualRisk": "Nothing was built or tried on a phone; some 2027 dates come from secondary sources.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
