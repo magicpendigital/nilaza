@@ -58,7 +58,7 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "8e008794ef3726f4d4800abec2dbad9e8f0450d10dc262c821209cd2111703e5",
+      "sha256": "aca1e87bc5991cd66e177043dcb7a52a5efad9be8ea9e707c2f357ca9b81a21b",
       "reason": "Current state."
     },
     {
@@ -78,7 +78,7 @@
     },
     {
       "path": "docs/design/ARTIFACT_REGISTRY.json",
-      "sha256": "191ec97b9138ab3f59b20393159f14c4a02f578f51d80719a52d7d5734bcbe3b",
+      "sha256": "8860bd5c1c0eaa0aa5ec9c82b83b2d563e063dc1c739c794fba3967b655acc92",
       "reason": "Approved prototypes to extend."
     }
   ],
@@ -115,8 +115,14 @@
     "unresolvedHighRisks": []
   },
   "workingTreeReview": {
-    "note": "Tree was clean at origin/main 1927cbe when this record was written.",
-    "paths": []
+    "note": "Changes by this task only; tree was clean at origin/main 1927cbe before it.",
+    "paths": [
+      "docs/customer-reviews/ios-android-main-screens-2026-12-25.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md"
+    ]
   },
   "designReview": {
     "exempt": true,
@@ -134,5 +140,15 @@
     "databaseWrite": false,
     "productionRelease": false
   },
-  "note": null
+  "note": null,
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/ios-android-main-screens-2026-12-25.md",
+    "purchasePsychology": "Đợt này không bán gói; giá trị (rút thử, trải bài) thấy trước khi tạo tài khoản.",
+    "shareMotivation": "Chia sẻ một câu hoặc lá bài, chỉ khi xem trước được và không kèm câu hỏi riêng."
+  }
 }

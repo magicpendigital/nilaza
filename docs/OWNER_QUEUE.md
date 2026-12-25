@@ -52,6 +52,17 @@ Owner đồng ý cả sáu đề xuất. Đây là chốt hướng và thứ t�
 | UI-P5 | ✅ Chưa phát hành iOS ở EU lúc đầu |
 | UI-P6 | ✅ Trên iOS dẫn bằng tự nhìn lại thay vì tarot (rủi ro quy tắc 4.3(b)) |
 
+### UI-IOS. Mẫu iOS/Android của 5 màn chính — ⬜ chờ Owner duyệt (25/12/2026)
+
+[Mẫu](https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-ios-android-2026-12-25) · [phản biện](customer-reviews/ios-android-main-screens-2026-12-25.md). Duyệt mẫu không phải duyệt merge, deploy hay phát hành.
+
+| # | Câu hỏi | Đề xuất |
+|---|---|---|
+| UI-IOS1 | Trang Hôm nay trên iPhone: ô hỏi ở trên hay lá bài ở trên? | Ô hỏi ở trên; Android giữ như đã duyệt |
+| UI-IOS2 | Thứ tự ba lý do ở màn chào iPhone | Góc viết → người dẫn → lá bài |
+| UI-IOS3 | Hỏi đồng ý trước lần gửi AI đầu tiên (trò chuyện, Oracle, trải bài), cả hai máy | Có; cần tên nhà cung cấp AI đang bật trước khi làm mã |
+| UI-IOS4 | Bốn thay đổi nhỏ áp cho cả Android (nhãn AI, một nút nổi khi chữ lớn, hộp gói chỉ khi có gói, ngày sinh không chọn sẵn) | Đồng ý cả bốn |
+
 ## B. Việc chỉ Owner làm được (agent không làm thay)
 
 | # | Việc | Vì sao | Loại duyệt |
