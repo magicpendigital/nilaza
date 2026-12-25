@@ -754,11 +754,13 @@ function AstrologyChartStoryStage({
               horizontal
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.peekPlacements}
+              style={styles.peekPlacementScroll}
             >
               {selectionModel.bodies
                 .filter((item) => ["sun", "moon", "ascendant"].includes(item.bodyId))
                 .map((item) => (
                   <Pressable
+                    hitSlop={{ bottom: 5, top: 5 }}
                     accessibilityRole="button"
                     accessibilityState={{ selected: item.id === selected.id }}
                     key={item.id}
@@ -875,6 +877,7 @@ function AstrologyChartStoryStage({
                     </Text>
                   </View>
                   <Pressable
+                    hitSlop={{ bottom: 8, top: 8 }}
                     accessibilityRole="button"
                     onPress={() => activateTab("data")}
                     style={({ pressed }) => [styles.storyDataLink, pressed && styles.pressed]}
@@ -889,11 +892,13 @@ function AstrologyChartStoryStage({
                   horizontal
                   showsHorizontalScrollIndicator={false}
                   contentContainerStyle={styles.storySelectionRail}
+                  style={styles.storySelectionScroll}
                 >
                   {selectionModel.bodies
                     .filter((item) => ["sun", "moon", "ascendant"].includes(item.bodyId))
                     .map((item) => (
                       <Pressable
+                        hitSlop={{ bottom: 6, top: 6 }}
                         accessibilityRole="button"
                         accessibilityState={{ selected: item.id === selected.id }}
                         key={item.id}
@@ -924,9 +929,11 @@ function AstrologyChartStoryStage({
                       horizontal
                       showsHorizontalScrollIndicator={false}
                       contentContainerStyle={styles.storySelectionRail}
+                      style={styles.storySelectionScroll}
                     >
                       {selectionModel.houses.map((item) => (
                         <Pressable
+                          hitSlop={{ bottom: 6, top: 6 }}
                           accessibilityLabel={getAstrologySelectionLabel(item, panelLanguage)}
                           accessibilityRole="button"
                           accessibilityState={{ selected: item.id === selected.id }}
@@ -1497,10 +1504,13 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
     paddingHorizontal: spacing.screen,
   },
+  // The row clips presses at its edge: this room, taken back by the margin, lets a chip be pressed 48 high without moving anything.
+  peekPlacementScroll: { marginVertical: -5 },
   peekPlacements: {
     alignItems: "center",
     gap: 8,
     paddingHorizontal: 2,
+    paddingVertical: 5,
   },
   peekPlacement: {
     alignItems: "center",
@@ -1681,7 +1691,9 @@ const styles = StyleSheet.create({
     fontFamily: typography.bodyMediumFontFamily,
     fontSize: 12,
   },
-  storySelectionRail: { gap: 8 },
+  // As peekPlacementScroll: room for a 48 high press.
+  storySelectionScroll: { marginVertical: -6 },
+  storySelectionRail: { gap: 8, paddingVertical: 6 },
   storyHousesBlock: { gap: 6 },
   storyHousesLabel: {
     color: colors.teal,

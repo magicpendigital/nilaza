@@ -309,12 +309,13 @@ export function AiCouncilRoom({
 
       {/* Owner 21/12/2026 (Bản 4): once the council talks, no participant strip; each voice card names its guide, and «Tự chọn người dẫn» lives in the ⋮ menu. */}
       {thread.length > 0 ? null : (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.templateScroller} accessibilityRole="radiogroup">
-          <View style={styles.templateRail}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[styles.templateScroller, styles.topicScroller]} accessibilityRole="radiogroup">
+          <View style={[styles.templateRail, styles.topicRail]}>
             {activeTemplates.map((item) => {
               const active = item.id === template.id;
               return (
                 <Pressable
+                  hitSlop={{ bottom: 4, top: 4 }}
                   key={`top-template-${item.id}`}
                   accessibilityRole="radio"
                   accessibilityState={{ checked: active }}
@@ -341,7 +342,7 @@ export function AiCouncilRoom({
                   : "Rename it, choose a tone, and keep 2-4 guides. Nilaza keeps prompts structured for safety."}
               </Text>
             </View>
-            <Pressable accessibilityRole="button" onPress={onToggleSetup} style={styles.gatherCloseButton}>
+            <Pressable accessibilityLabel={language === "vi" ? "Đóng" : "Close"} accessibilityRole="button" onPress={onToggleSetup} style={styles.gatherCloseButton}>
               <Ionicons name="close-outline" size={18} color={colors.ivory} />
             </Pressable>
           </View>
@@ -379,12 +380,13 @@ export function AiCouncilRoom({
           </View>
 
           {thread.length === 0 ? (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.templateScroller}>
-            <View style={styles.templateRail}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[styles.templateScroller, styles.gatherTemplateScroller]}>
+            <View style={[styles.templateRail, styles.gatherTemplateRail]}>
               {activeTemplates.map((item) => {
                 const active = item.id === template.id;
                 return (
                   <Pressable
+                    hitSlop={{ bottom: 11, top: 11 }}
                     key={`gather-template-${item.id}`}
                     accessibilityRole="button"
                     accessibilityState={{ selected: active }}
@@ -430,10 +432,10 @@ export function AiCouncilRoom({
               {language === "vi" ? " / 4 người dẫn đã chọn" : " / 4 guides selected"}
             </Text>
             <View style={styles.gatherFooterActions}>
-              <Pressable accessibilityRole="button" onPress={onSaveCustomCouncil} style={styles.gatherSaveButton}>
+              <Pressable hitSlop={{ bottom: 5, top: 5 }} accessibilityRole="button" onPress={onSaveCustomCouncil} style={styles.gatherSaveButton}>
                 <Text style={styles.gatherSaveText}>{language === "vi" ? "Lưu hội đồng" : "Save Council"}</Text>
               </Pressable>
-              <Pressable accessibilityRole="button" onPress={onToggleSetup} style={styles.gatherDoneButton}>
+              <Pressable hitSlop={{ bottom: 5, top: 5 }} accessibilityRole="button" onPress={onToggleSetup} style={styles.gatherDoneButton}>
                 <Text style={styles.gatherDoneText}>{language === "vi" ? "Xong" : "Done"}</Text>
                 <Ionicons name="sparkles-outline" size={16} color={colors.charcoal} />
               </Pressable>
@@ -549,7 +551,7 @@ export function AiCouncilRoom({
                   onSave={onSaveTranscript}
                   onShare={() => { void shareChatExcerpt(shareSynthesisText, v5.share.footerCouncil); }}
                 >
-                  <Pressable accessibilityRole="button" accessibilityState={{ expanded: synthesisOpen }} onPress={() => setSynthesisOpen((open) => !open)} style={styles.readMore}>
+                  <Pressable hitSlop={{ bottom: 4, top: 4 }} accessibilityRole="button" accessibilityState={{ expanded: synthesisOpen }} onPress={() => setSynthesisOpen((open) => !open)} style={styles.readMore}>
                     <Text style={styles.readMoreText}>{synthesisOpen ? (vi ? "Thu gọn" : "Show less") : v5.council.openAll}</Text>
                   </Pressable>
                 </ChatActionRow>
@@ -789,6 +791,11 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     flexGrow: 0,
     flexShrink: 0
   },
+  // The row clips presses at its edge: this room, taken back by the margin, lets a chip be pressed 48 high without moving anything.
+  topicScroller: { marginVertical: -4 },
+  topicRail: { paddingVertical: 4 },
+  gatherTemplateScroller: { marginVertical: -11 },
+  gatherTemplateRail: { paddingVertical: 11 },
   templateRail: {
     flexDirection: "row",
     gap: spacing.xs

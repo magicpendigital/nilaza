@@ -178,6 +178,20 @@ export type ChatInfoContent = {
   link?: { label: string; onPress: () => void };
 };
 
+/**
+ * Dimmed screen and panel of the chat sheets. The area that closes is a sibling of the panel, not its parent (as in
+ * Sheet): a pressable parent would hide the panel's own text and buttons from a screen reader.
+ */
+function SheetFrame({ children, closeLabel, onClose }: { children: ReactNode; closeLabel: string; onClose: () => void }) {
+  const chatStyles = useThemedStyles(makeChatStyles);
+  return (
+    <View accessibilityViewIsModal style={chatStyles.sheetBackdrop}>
+      <Pressable accessibilityLabel={closeLabel} accessibilityRole="button" onPress={onClose} style={chatStyles.sheetScrim} testID="chat-sheet-scrim" />
+      <View style={chatStyles.confirmSheet}>{children}</View>
+    </View>
+  );
+}
+
 /** Chat room header, v5: one row (back, portrait, name, ⓘ, ⋮). History and room actions live in the ⋮ sheet. */
 export function ChatRoomHeader({
   activeSessionId,
@@ -187,8 +201,8 @@ export function ChatRoomHeader({
   hideAvatar,
   hideMenu,
   subtitleBelow,
-  backLabel = "Quay lại",
-  menuLabel = "Thêm tùy chọn",
+  backLabel,
+  menuLabel,
   emptyHistoryLabel,
   historyLabel,
   historyTitle,
@@ -208,13 +222,10 @@ export function ChatRoomHeader({
   avatarTint?: string;
   /** Long names (Council): no placeholder tile, so the title gets its width. */
   hideAvatar?: boolean;
-  /** Pages with no room actions (Thư viện, Lịch sử) show no ⋮ button. */
-  hideMenu?: boolean;
   /** A long subtitle runs across the whole header under the buttons instead of being cut beside them. */
   subtitleBelow?: boolean;
-  /** Screen reader labels in the app language (analysis CH-10). */
-  backLabel?: string;
-  menuLabel?: string;
+  /** Spoken name of the back button in the app language (analysis CH-10). */
+  backLabel: string;
   emptyHistoryLabel?: string;
   /** With a history label the ⋮ sheet starts with a «history» row that lists the saved sessions. */
   historyLabel?: string;
@@ -228,7 +239,11 @@ export function ChatRoomHeader({
   style?: StyleProp<ViewStyle>;
   subtitle?: string;
   title: string;
-}) {
+} & (
+  /** Pages with no room actions (Thư viện, Lịch sử) show no ⋮ button; the others name it in the app language. */
+  | { hideMenu: true; menuLabel?: string }
+  | { hideMenu?: false; menuLabel: string }
+)) {
   const { colors } = useTheme();
   const chatStyles = useThemedStyles(makeChatStyles);
   const [sheet, setSheet] = useState<"none" | "menu" | "history" | "info">("none");
@@ -308,91 +323,87 @@ export function ChatRoomHeader({
 
       {sheet !== "none" ? (
         <Modal animationType="fade" transparent visible onRequestClose={() => setSheet("none")}>
-          <Pressable accessibilityLabel={info?.closeLabel ?? backLabel} style={chatStyles.sheetBackdrop} onPress={() => setSheet("none")}>
-            <Pressable style={chatStyles.confirmSheet}>
-              {sheet === "menu" ? (
-                <View style={chatStyles.menuList}>
-                  {rows.map((row) => (
-                    <Pressable
-                      key={row.key}
-                      accessibilityRole="button"
-                      accessibilityState={{ disabled: row.disabled }}
-                      disabled={row.disabled}
-                      onPress={row.onPress}
-                      style={[chatStyles.menuRow, row.disabled && chatStyles.disabled]}
-                    >
-                      <Ionicons name={row.icon} size={20} color={row.tone === "danger" ? colors.errorText : colors.gold} />
-                      <View style={chatStyles.menuRowCopy}>
-                        <Text style={[chatStyles.menuRowText, row.tone === "danger" && { color: colors.errorText }]}>{row.label}</Text>
-                        {row.hint ? <Text style={chatStyles.menuRowHint}>{row.hint}</Text> : null}
-                      </View>
-                      {row.badge ? <Text style={chatStyles.menuRowBadge}>{row.badge}</Text> : null}
-                    </Pressable>
-                  ))}
-                </View>
-              ) : null}
+          <SheetFrame closeLabel={info?.closeLabel ?? backLabel} onClose={() => setSheet("none")}>
+            {sheet === "menu" ? (
+              <View style={chatStyles.menuList}>
+                {rows.map((row) => (
+                  <Pressable
+                    key={row.key}
+                    accessibilityRole="button"
+                    accessibilityState={{ disabled: row.disabled }}
+                    disabled={row.disabled}
+                    onPress={row.onPress}
+                    style={[chatStyles.menuRow, row.disabled && chatStyles.disabled]}
+                  >
+                    <Ionicons name={row.icon} size={20} color={row.tone === "danger" ? colors.errorText : colors.gold} />
+                    <View style={chatStyles.menuRowCopy}>
+                      <Text style={[chatStyles.menuRowText, row.tone === "danger" && { color: colors.errorText }]}>{row.label}</Text>
+                      {row.hint ? <Text style={chatStyles.menuRowHint}>{row.hint}</Text> : null}
+                    </View>
+                    {row.badge ? <Text style={chatStyles.menuRowBadge}>{row.badge}</Text> : null}
+                  </Pressable>
+                ))}
+              </View>
+            ) : null}
 
-              {sheet === "history" ? (
-                <View style={chatStyles.menuList}>
-                  <Text accessibilityRole="header" style={chatStyles.confirmTitle}>{historyTitle ?? historyLabel}</Text>
-                  {sessions.length > 0 ? (
-                    sessions.slice(0, 8).map((session) => {
-                      const active = session.id === activeSessionId;
-                      return (
-                        <Pressable
-                          key={session.id}
-                          accessibilityRole="button"
-                          accessibilityState={{ selected: active }}
-                          onPress={() => {
-                            onResumeSession?.(session.id);
-                            setSheet("none");
-                          }}
-                          style={[chatStyles.sessionRow, active && chatStyles.sessionRowActive]}
-                        >
-                          <View style={chatStyles.sessionCopy}>
-                            <Text numberOfLines={1} style={chatStyles.sessionTitle}>{session.title}</Text>
-                            {session.meta ? <Text numberOfLines={1} style={chatStyles.sessionMeta}>{session.meta}</Text> : null}
-                          </View>
-                          <Ionicons name={active ? "checkmark-circle-outline" : "chevron-forward-outline"} size={18} color={active ? colors.gold : colors.moon} />
-                        </Pressable>
-                      );
-                    })
-                  ) : (
-                    <Text style={chatStyles.sessionEmpty}>{emptyHistoryLabel}</Text>
-                  )}
-                </View>
-              ) : null}
+            {sheet === "history" ? (
+              <View style={chatStyles.menuList}>
+                <Text accessibilityRole="header" style={chatStyles.confirmTitle}>{historyTitle ?? historyLabel}</Text>
+                {sessions.length > 0 ? (
+                  sessions.slice(0, 8).map((session) => {
+                    const active = session.id === activeSessionId;
+                    return (
+                      <Pressable
+                        key={session.id}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: active }}
+                        onPress={() => {
+                          onResumeSession?.(session.id);
+                          setSheet("none");
+                        }}
+                        style={[chatStyles.sessionRow, active && chatStyles.sessionRowActive]}
+                      >
+                        <View style={chatStyles.sessionCopy}>
+                          <Text numberOfLines={1} style={chatStyles.sessionTitle}>{session.title}</Text>
+                          {session.meta ? <Text numberOfLines={1} style={chatStyles.sessionMeta}>{session.meta}</Text> : null}
+                        </View>
+                        <Ionicons name={active ? "checkmark-circle-outline" : "chevron-forward-outline"} size={18} color={active ? colors.gold : colors.moon} />
+                      </Pressable>
+                    );
+                  })
+                ) : (
+                  <Text style={chatStyles.sessionEmpty}>{emptyHistoryLabel}</Text>
+                )}
+              </View>
+            ) : null}
 
-              {sheet === "info" && info ? <ChatInfoSheetBody info={info} onClose={() => setSheet("none")} /> : null}
-            </Pressable>
-          </Pressable>
+            {sheet === "info" && info ? <ChatInfoSheetBody info={info} onClose={() => setSheet("none")} /> : null}
+          </SheetFrame>
         </Modal>
       ) : null}
 
       {confirmAction ? (
         <Modal animationType="fade" transparent visible onRequestClose={() => setConfirmAction(null)}>
-          <Pressable style={chatStyles.sheetBackdrop} onPress={() => setConfirmAction(null)}>
-            <Pressable style={chatStyles.confirmSheet}>
-              <Text style={chatStyles.confirmTitle}>{confirmAction.confirmTitle}</Text>
-              {confirmAction.confirmBody ? <Text style={chatStyles.confirmBody}>{confirmAction.confirmBody}</Text> : null}
-              <View style={chatStyles.confirmActions}>
-                <Pressable accessibilityRole="button" onPress={() => setConfirmAction(null)} style={chatStyles.confirmSecondary}>
-                  <Text style={chatStyles.confirmSecondaryText}>{confirmAction.cancelLabel ?? "Cancel"}</Text>
-                </Pressable>
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => {
-                    const action = confirmAction;
-                    setConfirmAction(null);
-                    action.onPress();
-                  }}
-                  style={chatStyles.confirmPrimary}
-                >
-                  <Text style={chatStyles.confirmPrimaryText}>{confirmAction.confirmLabel ?? confirmAction.label}</Text>
-                </Pressable>
-              </View>
-            </Pressable>
-          </Pressable>
+          <SheetFrame closeLabel={confirmAction.cancelLabel ?? backLabel} onClose={() => setConfirmAction(null)}>
+            <Text style={chatStyles.confirmTitle}>{confirmAction.confirmTitle}</Text>
+            {confirmAction.confirmBody ? <Text style={chatStyles.confirmBody}>{confirmAction.confirmBody}</Text> : null}
+            <View style={chatStyles.confirmActions}>
+              <Pressable accessibilityRole="button" onPress={() => setConfirmAction(null)} style={chatStyles.confirmSecondary}>
+                <Text style={chatStyles.confirmSecondaryText}>{confirmAction.cancelLabel ?? "Cancel"}</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => {
+                  const action = confirmAction;
+                  setConfirmAction(null);
+                  action.onPress();
+                }}
+                style={chatStyles.confirmPrimary}
+              >
+                <Text style={chatStyles.confirmPrimaryText}>{confirmAction.confirmLabel ?? confirmAction.label}</Text>
+              </Pressable>
+            </View>
+          </SheetFrame>
         </Modal>
       ) : null}
     </View>
@@ -428,35 +439,33 @@ export function ChatDialog({
   const chatStyles = useThemedStyles(makeChatStyles);
   return (
     <Modal animationType="fade" transparent visible onRequestClose={onClose}>
-      <Pressable accessibilityLabel={closeLabel} style={chatStyles.sheetBackdrop} onPress={onClose}>
-        <Pressable accessibilityViewIsModal style={chatStyles.confirmSheet}>
-          <Text accessibilityRole="header" style={chatStyles.confirmTitle}>{title}</Text>
-          <ScrollView style={chatStyles.infoScroll}>
-            {(body ?? []).map((paragraph, index) => (
-              <Text key={index} style={[chatStyles.confirmBody, index > 0 && chatStyles.infoGap]}>{paragraph}</Text>
-            ))}
-            {children}
-          </ScrollView>
-          {link ? (
-            <Pressable accessibilityRole="link" accessibilityLabel={link.label} onPress={link.onPress} style={chatStyles.infoLink}>
-              <Text style={chatStyles.infoLinkText}>{link.label}</Text>
-              <Ionicons name="chevron-forward-outline" size={16} color={colors.tealOnDark} />
+      <SheetFrame closeLabel={closeLabel} onClose={onClose}>
+        <Text accessibilityRole="header" style={chatStyles.confirmTitle}>{title}</Text>
+        <ScrollView style={chatStyles.infoScroll}>
+          {(body ?? []).map((paragraph, index) => (
+            <Text key={index} style={[chatStyles.confirmBody, index > 0 && chatStyles.infoGap]}>{paragraph}</Text>
+          ))}
+          {children}
+        </ScrollView>
+        {link ? (
+          <Pressable accessibilityRole="link" accessibilityLabel={link.label} onPress={link.onPress} style={chatStyles.infoLink}>
+            <Text style={chatStyles.infoLinkText}>{link.label}</Text>
+            <Ionicons name="chevron-forward-outline" size={16} color={colors.tealOnDark} />
+          </Pressable>
+        ) : null}
+        <View style={chatStyles.confirmActions}>
+          {actions.map((action) => (
+            <Pressable
+              key={action.label}
+              accessibilityRole="button"
+              onPress={action.onPress}
+              style={action.tone === "primary" ? chatStyles.confirmPrimary : [chatStyles.confirmSecondary, action.tone === "danger" && { borderColor: colors.errorText }]}
+            >
+              <Text style={action.tone === "primary" ? chatStyles.confirmPrimaryText : [chatStyles.confirmSecondaryText, action.tone === "danger" && { color: colors.errorText }]}>{action.label}</Text>
             </Pressable>
-          ) : null}
-          <View style={chatStyles.confirmActions}>
-            {actions.map((action) => (
-              <Pressable
-                key={action.label}
-                accessibilityRole="button"
-                onPress={action.onPress}
-                style={action.tone === "primary" ? chatStyles.confirmPrimary : [chatStyles.confirmSecondary, action.tone === "danger" && { borderColor: colors.errorText }]}
-              >
-                <Text style={action.tone === "primary" ? chatStyles.confirmPrimaryText : [chatStyles.confirmSecondaryText, action.tone === "danger" && { color: colors.errorText }]}>{action.label}</Text>
-              </Pressable>
-            ))}
-          </View>
-        </Pressable>
-      </Pressable>
+          ))}
+        </View>
+      </SheetFrame>
     </Modal>
   );
 }
@@ -640,7 +649,7 @@ function MarkdownMessageText({ text, style }: { text: string; style: StyleProp<T
 
 export function ChatComposer({
   accessibilityLabel,
-  sendLabel = "Gửi",
+  sendLabel,
   disabled,
   inputRef,
   onChangeText,
@@ -653,7 +662,7 @@ export function ChatComposer({
   /** Lets a room put the cursor in the box after it fills a starter question (Oracle). */
   inputRef?: Ref<TextInput>;
   /** Screen reader label of the send button, in the app language. */
-  sendLabel?: string;
+  sendLabel: string;
   disabled?: boolean;
   onChangeText: (value: string) => void;
   onSend: () => void;
@@ -983,6 +992,7 @@ const makeChatStyles = (colors: Palette) => StyleSheet.create({
     justifyContent: "flex-end",
     padding: spacing.md
   },
+  sheetScrim: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
   confirmSheet: {
     backgroundColor: colors.panel,
     borderColor: colors.border,

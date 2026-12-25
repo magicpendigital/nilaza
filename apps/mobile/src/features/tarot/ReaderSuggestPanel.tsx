@@ -192,13 +192,13 @@ export function ReaderSuggestPanel({ language, suggestion, readers, selectedSlug
             ) : null}
           </>
         ) : (
-          <Pressable accessibilityRole="button" onPress={() => onSelect(primary.slug)} style={s.linkTarget}>
+          <Pressable hitSlop={2} accessibilityRole="button" onPress={() => onSelect(primary.slug)} style={s.linkTarget}>
             <Text style={s.link}>{vi ? `Quay về gợi ý: ${primary.name}` : `Back to the suggestion: ${primary.name}`}</Text>
           </Pressable>
         )}
         <View style={s.openers}>
           {suggestion.openers.map((opener) => (
-            <Pressable key={opener} accessibilityRole="button" accessibilityHint={vi ? `Mở trò chuyện với ${selected.name} bằng câu này` : `Opens a chat with ${selected.name} with this question`}
+            <Pressable hitSlop={{ bottom: 2, top: 2 }} key={opener} accessibilityRole="button" accessibilityHint={vi ? `Mở trò chuyện với ${selected.name} bằng câu này` : `Opens a chat with ${selected.name} with this question`}
               onPress={() => onAsk(selected.slug, opener)} style={s.opener}>
               <Text style={s.openerText}>{opener}</Text>
             </Pressable>
@@ -230,7 +230,7 @@ export function ReaderSuggestPanel({ language, suggestion, readers, selectedSlug
           {readers.map((reader) => {
             const active = reader.slug === selected.slug;
             return (
-              <Pressable key={reader.slug} accessibilityRole="button" accessibilityState={{ selected: active }}
+              <Pressable hitSlop={{ bottom: 2, top: 2 }} key={reader.slug} accessibilityRole="button" accessibilityState={{ selected: active }}
                 onPress={() => onSelect(reader.slug)} style={[s.allItem, active && s.allItemActive]}>
                 <Image source={reader.image} style={s.allImage} resizeMode="cover" accessibilityIgnoresInvertColors />
                 <Text style={[s.allName, active && s.allNameActive]}>{reader.name}</Text>
@@ -239,7 +239,7 @@ export function ReaderSuggestPanel({ language, suggestion, readers, selectedSlug
           })}
         </View>
       ) : (
-        <Pressable accessibilityRole="button" onPress={() => setShowAll(true)} style={s.linkTarget}>
+        <Pressable hitSlop={2} accessibilityRole="button" onPress={() => setShowAll(true)} style={s.linkTarget}>
           <Text style={s.link}>{vi ? "Xem tất cả người dẫn" : "See all guides"}</Text>
         </Pressable>
       )}

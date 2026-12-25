@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { Image, ImageSourcePropType, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Image, ImageSourcePropType, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Brand } from "../../a2ui/Brand";
+import { LARGE_FONT_SCALE } from "../../a2ui/cardSpec";
 import { FlexRail, type FlexRailItem } from "../../a2ui/FlexRail";
 import { brandCopy, notificationLabel } from "../../brand/copy";
 import { getFeatureVisual, type FeatureVisualId } from "../../visualAssets";
@@ -140,6 +141,7 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
 }) {
   const { colors, scheme } = useTheme();
   const s = useThemedStyles(makeStyles);
+  const large = useWindowDimensions().fontScale >= LARGE_FONT_SCALE;
   const [open, setOpen] = useState(false);
   const [cardOpened, setCardOpened] = useState(false);
   const [askText, setAskText] = useState("");
@@ -228,7 +230,7 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
         </View>
         <View style={s.mediaCopy}>
           <Text style={s.tileKicker}>{zodiac.hasBirthDate ? copy.signToday.replace("{sign}", zodiac.sign) : copy.yourSky}</Text>
-          <Text style={s.tileBodyBright} numberOfLines={4}>{zodiac.hasBirthDate ? zodiac.line : copy.addBirthDate}</Text>
+          <Text style={s.tileBodyBright} numberOfLines={large ? undefined : 4}>{zodiac.hasBirthDate ? zodiac.line : copy.addBirthDate}</Text>
           <Text style={s.link}>{`${copy.openSky} →`}</Text>
         </View>
       </Pressable>
@@ -244,7 +246,7 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
         <Ionicons name="arrow-forward" size={18} color={colors.ivory} />
       </Pressable>
     </View>
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chipRow}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.chipScroll} contentContainerStyle={s.chipRow}>
       {goal.asks.map(text => <Pressable key={text} accessibilityRole="button" hitSlop={{ top: 2, bottom: 2 }} onPress={() => ask(text)} style={s.chip}><Text style={s.chipText}>{text}</Text></Pressable>)}
     </ScrollView>
 
@@ -265,7 +267,7 @@ export function HomeExperience({ language, greeting, now, revealed, streak, onRe
           style={[s.thumb, { left: index * 15, top: list.length > 1 && index !== 1 ? 4 : 0, transform: [{ rotate: list.length > 1 ? `${(index - 1) * 8}deg` : "0deg" }] }]} />)}
       </View> : <View style={s.latestIcon}><Ionicons name="bookmark-outline" size={22} color={colors.gold} /></View>}
       <View style={{ flex: 1 }}>
-        <Text style={s.latestTitle} numberOfLines={2}>{latest.title}</Text>
+        <Text style={s.latestTitle} numberOfLines={large ? undefined : 2}>{latest.title}</Text>
         <Text style={s.meta}>{latest.meta}</Text>
       </View>
       <Ionicons name="chevron-forward" size={18} color={colors.moon} />
@@ -296,9 +298,9 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 18 },
   iconButton: { minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" },
   bell: { width: 48, height: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
-  badge: { position: "absolute", top: 4, right: 2, minWidth: 18, height: 18, borderRadius: radius.pill, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 },
-  badgeText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11 },
-  kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
+  badge: { position: "absolute", top: 4, right: 2, minWidth: 18, minHeight: 18, borderRadius: radius.pill, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 },
+  badgeText: { color: colors.charcoal, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12 },
+  kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.5, textTransform: "uppercase" },
   greeting: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, includeFontPadding: false, lineHeight: 42, marginTop: 8 },
   subtitle: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 15, lineHeight: 22, marginTop: 8, marginBottom: 20 },
   nextStep: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 12, minHeight: 48, padding: 16, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
@@ -319,7 +321,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   dotFilled: { backgroundColor: colors.gold, borderColor: colors.gold },
   tileRow: { flexDirection: "row", gap: 12, marginTop: 14 },
   tile: { flex: 1, minHeight: 48, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline, padding: 16, gap: 8 },
-  tileKicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 10.5, letterSpacing: 1.4, textTransform: "uppercase" },
+  tileKicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.4, textTransform: "uppercase" },
   tileTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 20, lineHeight: 23 },
   tileBody: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
   tileBodyBright: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13, lineHeight: 19 },
@@ -338,7 +340,9 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   askRow: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 10, minHeight: 56, borderRadius: radius.pill, backgroundColor: colors.ivory, paddingLeft: 20, paddingRight: 4 },
   askInput: { flex: 1, minHeight: 48, color: colors.charcoal, fontFamily: typography.bodyFontFamily, fontSize: 15 },
   askSend: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: colors.charcoal, alignItems: "center", justifyContent: "center" },
-  chipRow: { gap: 8, paddingTop: 12 },
+  // The row clips presses at its edge: the 2 below, taken back by the margin, lets a chip be pressed 48 high.
+  chipScroll: { marginBottom: -2 },
+  chipRow: { gap: 8, paddingTop: 12, paddingBottom: 2 },
   chip: { minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline },
   chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13 },
   latest: { flexDirection: "row", alignItems: "center", gap: 14, padding: 12, marginTop: 4, borderRadius: radius.card, backgroundColor: colors.cardDark, borderWidth: 1, borderColor: colors.hairline },
@@ -362,6 +366,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
 // Prototype v4 Home card: kicker, the first whole sentence of the line, "Author · Title · Ref", "Đọc lời bình".
 function HomeBookQuote({ language, onPress, load, now }: { language: Language; onPress: () => void; load?: BookQuoteLoader; now?: () => number }) {
   const s = useThemedStyles(makeStyles);
+  const large = useWindowDimensions().fontScale >= LARGE_FONT_SCALE;
   const vi = language === "vi";
   const { state } = useBookQuoteOfDay({ load, now });
   if (state.status === "offline" || state.status === "error") {
@@ -376,7 +381,7 @@ function HomeBookQuote({ language, onPress, load, now }: { language: Language; o
     <Pressable testID="home-book-quote" accessibilityRole="button" accessibilityLabel={a11ySentence([vi ? "Lời người xưa" : "Words of the ancients", excerpt, meta, action])}
       onPress={onPress} style={s.quoteCard}>
       <Text style={s.tileKicker}>{vi ? "Lời người xưa" : "Words of the ancients"}</Text>
-      <Text testID="home-book-quote-text" style={s.quoteText} numberOfLines={4}>{`“${excerpt}”`}</Text>
+      <Text testID="home-book-quote-text" style={s.quoteText} numberOfLines={large ? undefined : 4}>{`“${excerpt}”`}</Text>
       <Text style={s.quoteBook}>{meta}</Text>
       <Text style={s.link}>{action}</Text>
     </Pressable>

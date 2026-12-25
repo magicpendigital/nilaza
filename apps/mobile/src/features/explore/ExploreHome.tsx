@@ -138,7 +138,7 @@ export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrolo
       <View style={s.section}>
         <View style={s.sectionHead}>
           <Text style={s.kicker}>{vi ? "Chọn bộ bài theo tâm trạng" : "Pick a deck by mood"}</Text>
-          <Pressable accessibilityRole="button" onPress={onAllDecks} hitSlop={8}><Text style={s.link}>{vi ? `Xem ${deckCount} bộ` : `See ${deckCount} decks`}</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={onAllDecks} hitSlop={15}><Text style={s.link}>{vi ? `Xem ${deckCount} bộ` : `See ${deckCount} decks`}</Text></Pressable>
         </View>
         <View style={s.decks}>
           {decks.map((deck) => (
@@ -154,7 +154,7 @@ export function ExploreHome({ language, deckCount, onTarot, onLibrary, onAstrolo
       <View style={s.section}>
         <View style={s.sectionHead}>
           <Text style={s.kicker}>{vi ? "Trò chuyện với người dẫn" : "Talk with a guide"}</Text>
-          <Pressable accessibilityRole="button" onPress={onAllGuides} hitSlop={8}><Text style={s.link}>{vi ? "Xem tất cả" : "See all"}</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={onAllGuides} hitSlop={15}><Text style={s.link}>{vi ? "Xem tất cả" : "See all"}</Text></Pressable>
         </View>
         {guides.map((guide) => (
           <Pressable key={guide.key} accessibilityRole="button" onPress={guide.onPress} style={s.row}>

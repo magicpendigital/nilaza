@@ -45,7 +45,7 @@ export function OwnerHub({ options, consoleUrl, onBack }: { options: BackendOpti
   }
   const counts: Record<string, string> = { activePersonas: "Người dẫn đường đang hoạt động", activeDecks: "Bộ bài đang hoạt động", openSafetyReports: "Báo cáo cần kiểm duyệt", failedJobs: "Tác vụ gặp lỗi", activeAssignments: "Phân quyền đang hiệu lực" };
   return <View style={styles.hub}>
-    <Pressable accessibilityRole="button" onPress={onBack} style={styles.button}><Text style={styles.buttonText}>Quay lại hồ sơ</Text></Pressable>
+    <Pressable hitSlop={{ bottom: 2, top: 2 }} accessibilityRole="button" onPress={onBack} style={styles.button}><Text style={styles.buttonText}>Quay lại hồ sơ</Text></Pressable>
     <Text accessibilityRole="header" style={styles.title}>Trung tâm quản trị</Text>
     <Text style={styles.body}>Quản lý nội dung và cấu hình Nilaza. Không hiển thị hội thoại, Nhật ký hoặc hồ sơ riêng của người dùng.</Text>
     {loading ? <Text accessibilityLiveRegion="polite" style={styles.body}>Đang xác minh quyền…</Text> : null}
@@ -57,11 +57,11 @@ export function OwnerHub({ options, consoleUrl, onBack }: { options: BackendOpti
       {(["content", "ai-studio"] as const).map(workspace => {
         const configured = Boolean(adminWorkspaceUrl(consoleUrl, workspace, __DEV__));
         const allowed = access.capabilities.includes(workspace === "content" ? "content.read" : "ai.read") && configured;
-        return <Pressable key={workspace} accessibilityRole="button" accessibilityState={{ disabled: !allowed }} disabled={!allowed} onPress={() => void open(workspace)} style={[styles.button, !allowed && { opacity: 0.5 }]}><Text style={styles.buttonText}>{workspace === "content" ? "Quản lý nội dung" : "AI Studio"}</Text></Pressable>;
+        return <Pressable hitSlop={{ bottom: 2, top: 2 }} key={workspace} accessibilityRole="button" accessibilityState={{ disabled: !allowed }} disabled={!allowed} onPress={() => void open(workspace)} style={[styles.button, !allowed && { opacity: 0.5 }]}><Text style={styles.buttonText}>{workspace === "content" ? "Quản lý nội dung" : "AI Studio"}</Text></Pressable>;
       })}
       <Text style={styles.body}>{consoleUrl ? "Trang quản trị sẽ yêu cầu đăng nhập riêng; không chuyển token qua liên kết." : "Chưa cấu hình địa chỉ trang quản trị cho môi trường này."}</Text>
     </> : null}
-    <Pressable accessibilityRole="button" disabled={loading} accessibilityState={{ disabled: loading }} onPress={() => setRevision(value => value + 1)} style={styles.button}><Text style={styles.buttonText}>Xác minh lại quyền</Text></Pressable>
+    <Pressable hitSlop={{ bottom: 2, top: 2 }} accessibilityRole="button" disabled={loading} accessibilityState={{ disabled: loading }} onPress={() => setRevision(value => value + 1)} style={styles.button}><Text style={styles.buttonText}>Xác minh lại quyền</Text></Pressable>
   </View>;
 }
 const makeStyles = (colors: Palette) => StyleSheet.create({
