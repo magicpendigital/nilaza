@@ -5,6 +5,8 @@
 //   Signed in: the consent box → ai-numerology-report. Premium on sale and a free account: locked rows and the way to
 //   Premium. The server still decides the tier (premium_required → the Premium note and locked rows).
 // - Saved report: it is read on the page (contents chips, one card per part, create again, delete).
+//   2026-12-25 (page num-fix-2026-12-24): long text in short paragraphs, the birth-date grid in part 3, chips that follow
+//   the scroll, and a way back to part 7 after writing in the Journal.
 // - The report is saved on this device (reportStore.ts). Without a request function (a guest, no backend) or while the
 //   server says feature_paused/content_not_approved, the page says "Sắp có" and makes no request.
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -16,18 +18,24 @@ import type { Language } from "../../types";
 import type { NumerologyReportOutcome } from "../../backendClient";
 import { chatV5Copy } from "../chat/chatV5Copy";
 import { buildReportPayload, reportSectionIds, type ReportPayload, type ReportSectionId } from "./aiPayload";
-import { localToday, type NumerologyMap } from "./calc";
+import { gridLayout, localToday, type NumerologyMap } from "./calc";
 import { fill } from "./content";
 import { numerologyPageReviewed, numerologyReportReviewed, pageCopy, reportCopyText, reportSectionHint, reportSectionTitle, type ReportCopy } from "./reportContent";
 import { chartQuestion, reportHeadline, reportWrittenFrom } from "./reportHeadlines";
+import { readingParagraphs, sectionAt } from "./reportLayout";
 import { deleteSavedReport, loadSavedReport, reportNumbersHash, saveReport, type ReportStorage, type SavedNumerologyReport } from "./reportStore";
 
 type RequestState =
   | { kind: "idle" } | { kind: "consent" } | { kind: "loading" } | { kind: "soon" } | { kind: "premium" }
   | { kind: "limit" } | { kind: "blocked" } | { kind: "unavailable" };
 
-/** What the screen needs to pin the contents chips above the scroll. */
-export type ReportTocState = { selected: ReportSectionId };
+/** What the screen needs: the pinned contents chips, and whether the saved report matches today's numbers. */
+export type ReportTocState = { selected: ReportSectionId; current: boolean };
+
+/** Where the person was when they went to write: the parts left open and the question (0-2). */
+export type ReportPlace = { open: ReportSectionId[]; question: number };
+/** Coming back from the Journal; `written` is set only when a note was saved. */
+export type ReportResume = { open: ReportSectionId[]; written?: number };
 
 type Props = {
   map: NumerologyMap;
@@ -35,7 +43,15 @@ type Props = {
   /** Account storage. Without it (a guest) nothing can be saved, so the report stays "Sắp có". */
   storage?: ReportStorage;
   onRequestReport?: (payload: ReportPayload) => Promise<NumerologyReportOutcome>;
-  onWriteJournal?: (prompt: string) => void;
+  onWriteJournal?: (prompt: string, place: ReportPlace) => void;
+  resume?: ReportResume;
+  /** False once the screen has already scrolled back, so a tab change does not scroll again. */
+  scrollToResume?: boolean;
+  onResumed?: () => void;
+  /** Shown between the parts and the saved-report row, only while the report matches today's numbers. */
+  beforeFooter?: React.ReactNode;
+  /** Set to a function that marks the part at the given window y, so the chips follow the scroll. */
+  spyRef?: { current: ((line: number) => void) | null };
   onOpenPrivacy?: () => void;
   /** Premium is on sale and this account is free. */
   locked?: boolean;
@@ -74,7 +90,7 @@ const measure = (view: unknown, done: (windowY: number) => void) => {
   (view as Measurable | null)?.measureInWindow?.((_x, y) => done(y));
 };
 
-export function NumerologyReport({ map, language, storage, onRequestReport, onWriteJournal, onOpenPrivacy, locked = false, onOpenPremium, how, focus = false, onScrollTo, onToc, tocProbeRef, jumpRef }: Props) {
+export function NumerologyReport({ map, language, storage, onRequestReport, onWriteJournal, onOpenPrivacy, locked = false, onOpenPremium, how, focus = false, onScrollTo, onToc, tocProbeRef, jumpRef, resume, scrollToResume = true, onResumed, beforeFooter, spyRef }: Props) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   const text = reportCopyText(language);
@@ -84,8 +100,11 @@ export function NumerologyReport({ map, language, storage, onRequestReport, onWr
   const [state, setState] = useState<RequestState>({ kind: "idle" });
   const [later, setLater] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [open, setOpen] = useState<ReportSectionId[]>(["you"]);
-  const [selected, setSelected] = useState<ReportSectionId>("you");
+  const [open, setOpen] = useState<ReportSectionId[]>(resume?.open ?? ["you"]);
+  const [selected, setSelected] = useState<ReportSectionId>(resume ? "questions" : "you");
+  const wrap = useRef<View>(null);
+  const partTops = useRef<Partial<Record<ReportSectionId, number>>>({});
+  const resumed = useRef(false);
   const busy = useRef(false);
   const focused = useRef(false);
   const head = useRef<View>(null);
@@ -116,7 +135,7 @@ export function NumerologyReport({ map, language, storage, onRequestReport, onWr
   const sections = new Map((saved?.sections ?? []).map((section) => [section.id, section]));
   const hasReport = saved !== null;
 
-  useEffect(() => { onToc?.(hasReport ? { selected } : null); }, [hasReport, selected, onToc]);
+  useEffect(() => { onToc?.(hasReport ? { selected, current } : null); }, [hasReport, selected, current, onToc]);
 
   const jump = (id: ReportSectionId) => {
     setSelected(id);
@@ -126,6 +145,12 @@ export function NumerologyReport({ map, language, storage, onRequestReport, onWr
   };
   if (jumpRef) jumpRef.current = jump;
   if (tocProbeRef) tocProbeRef.current = (done) => measure(chips.current, done);
+  // One measurement per scroll step: the parts report their own place inside the report as they are laid out.
+  if (spyRef) spyRef.current = (line) => measure(wrap.current, (wrapY) => {
+    const tops = reportSectionIds.flatMap((id) => (partTops.current[id] === undefined ? [] : [{ id, top: wrapY + (partTops.current[id] as number) }]));
+    const next = sectionAt(tops, line);
+    if (next) setSelected(next);
+  });
 
   // "Đọc báo cáo": after the report has loaded and the top of the page has settled around it.
   useEffect(() => {
@@ -136,6 +161,17 @@ export function NumerologyReport({ map, language, storage, onRequestReport, onWr
     }, 120);
     return () => clearTimeout(timer);
   }, [focus, hasReport]);
+
+  // Back from the Journal: the same part, once the report has loaded.
+  useEffect(() => {
+    if (!resume || !scrollToResume || !hasReport || resumed.current) return;
+    const timer = setTimeout(() => {
+      resumed.current = true;
+      measure(parts.current.questions, (y) => onScrollTo?.(y));
+      onResumed?.();
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [resume, scrollToResume, hasReport]);
 
   const send = async () => {
     if (!onRequestReport || !storage || busy.current || reportInFlight) return;
@@ -280,8 +316,11 @@ export function NumerologyReport({ map, language, storage, onRequestReport, onWr
     );
   }
 
+  const counts = map.grid.counts;
+  const emptyLines = map.grid.empty.join(language === "vi" ? " và " : " and ");
+
   return (
-    <View testID="numerology-report" style={s.wrap}>
+    <View ref={wrap} collapsable={false} testID="numerology-report" style={s.wrap}>
       <View ref={head} collapsable={false} style={s.head}>
         <Text accessibilityRole="header" style={s.title}>{page.page.reportHeading}</Text>
         <Text testID="numerology-report-created" style={s.created}>{fill(page.page.createdShort, { date: shortReportDate(saved.createdAt) })}</Text>
@@ -305,7 +344,8 @@ export function NumerologyReport({ map, language, storage, onRequestReport, onWr
         const from = current && section ? reportWrittenFrom(id, payload, language) : undefined;
         const next = reportSectionIds[position + 1];
         return (
-          <View key={id} ref={(view) => { parts.current[id] = view; }} collapsable={false} testID={`numerology-report-part-${id}`} style={s.part}>
+          <View key={id} ref={(view) => { parts.current[id] = view; }} collapsable={false} testID={`numerology-report-part-${id}`} style={s.part}
+            onLayout={(event) => { partTops.current[id] = event.nativeEvent.layout.y; }}>
             <Pressable testID={`numerology-report-toggle-${id}`} accessibilityRole="button" accessibilityState={{ expanded: shown }}
               onPress={() => { setSelected(id); setOpen((ids) => (shown ? ids.filter((other) => other !== id) : [...ids, id])); }} style={s.partHead}>
               <View style={s.flex}>
@@ -320,20 +360,37 @@ export function NumerologyReport({ map, language, storage, onRequestReport, onWr
                 {from ? <Text style={s.hint}>{from}</Text> : null}
                 {id === "chart" && current ? (
                   <>
-                    <View style={s.digits} accessibilityLabel={payload.chart.digits.join(", ")}>
-                      {payload.chart.digits.map((digit) => <View key={digit} style={s.digit}><Text style={s.digitText}>{digit}</Text></View>)}
+                    <View testID="numerology-report-grid" style={s.grid} accessible
+                      accessibilityLabel={gridLayout.flat().map((digit) => (counts[digit] ? `${digit} ×${counts[digit]}` : `${digit} ${language === "vi" ? "trống" : "empty"}`)).join(", ")}>
+                      {gridLayout.map((row) => (
+                        <View key={row.join("")} style={s.gridRow}>
+                          {row.map((digit) => {
+                            const count = counts[digit] ?? 0;
+                            return (
+                              <View key={digit} style={[s.cell, count > 0 ? s.cellOn : s.cellOff]}>
+                                <Text style={[s.cellDigit, count === 0 && s.cellDim]}>{digit}</Text>
+                                {count > 1 ? <Text style={s.cellCount}>{`×${count}`}</Text> : null}
+                              </View>
+                            );
+                          })}
+                        </View>
+                      ))}
                     </View>
+                    <Text testID="numerology-report-grid-legend" style={s.hint}>
+                      {emptyLines ? `${page.page.gridLegend} ${fill(page.page.gridEmptyLines, { lines: emptyLines })}` : page.page.gridLegend}
+                    </Text>
                     {how}
                   </>
                 ) : null}
                 {section
-                  ? section.body.split(/\n+/).filter(Boolean).map((paragraph, index) => <Text key={index} selectable style={s.body}>{paragraph}</Text>)
+                  ? readingParagraphs(section.body).map((paragraph, index) => <Text key={index} selectable style={s.body}>{paragraph}</Text>)
                   : <Text style={s.hint}>{id === "name" && !map.name ? text.noName : reportSectionHint(id, language)}</Text>}
                 {id === "questions" && section ? saved.questions.map((question, index) => (
                   <View key={index} style={s.ask}>
                     <Text selectable style={s.question}>{`${index + 1}. ${question}`}</Text>
+                    {resume?.written === index ? <Text testID={`numerology-report-wrote-${index}`} style={s.wrote}>{`✓ ${page.page.justWrote}`}</Text> : null}
                     {onWriteJournal ? (
-                      <Pressable testID={`numerology-report-journal-${index}`} accessibilityRole="button" accessibilityLabel={`${page.home.write}: ${question}`} onPress={() => onWriteJournal(question)} style={s.secondary}>
+                      <Pressable testID={`numerology-report-journal-${index}`} accessibilityRole="button" accessibilityLabel={`${page.home.write}: ${question}`} onPress={() => onWriteJournal(question, { open, question: index })} style={s.secondary}>
                         <Text style={s.secondaryText}>{page.home.write}</Text>
                       </Pressable>
                     ) : null}
@@ -349,6 +406,8 @@ export function NumerologyReport({ map, language, storage, onRequestReport, onWr
           </View>
         );
       })}
+
+      {current ? beforeFooter : null}
 
       <View testID="numerology-report-saved" style={s.footerRow}>
         <Text style={s.hint}>{page.page.saved}</Text>
@@ -385,12 +444,21 @@ export function NumerologyReport({ map, language, storage, onRequestReport, onWr
 export function ReportToc({ language, selected, onPick, idPrefix = "" }: { language: Language; selected: ReportSectionId; onPick: (id: ReportSectionId) => void; idPrefix?: string }) {
   const s = useThemedStyles(makeStyles);
   const chips = pageCopy(language).chips;
+  const row = useRef<ScrollView>(null);
+  const places = useRef<Partial<Record<ReportSectionId, number>>>({});
+  // The chip of the part being read stays in view.
+  const reveal = (id: ReportSectionId) => {
+    const x = places.current[id];
+    if (x !== undefined) row.current?.scrollTo({ x: Math.max(0, x - 16), animated: true });
+  };
+  useEffect(() => { reveal(selected); }, [selected]);
   return (
-    <ScrollView testID={`${idPrefix}numerology-report-toc`} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
+    <ScrollView ref={row} testID={`${idPrefix}numerology-report-toc`} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
       {reportSectionIds.map((id, index) => {
         const on = id === selected;
         return (
-          <Pressable hitSlop={{ bottom: 4, top: 4 }} key={id} testID={`${idPrefix}numerology-report-chip-${id}`} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => onPick(id)} style={[s.chip, on && s.chipOn]}>
+          <Pressable hitSlop={{ bottom: 4, top: 4 }} key={id} testID={`${idPrefix}numerology-report-chip-${id}`} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => onPick(id)} style={[s.chip, on && s.chipOn]}
+            onLayout={(event) => { places.current[id] = event.nativeEvent.layout.x; if (on) reveal(id); }}>
             <Text maxFontSizeMultiplier={1.3} style={[s.chipText, on && s.chipTextOn]}>{`${index + 1} · ${chips[id]}`}</Text>
           </Pressable>
         );
@@ -444,9 +512,15 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   preview: { color: colors.ivory, fontFamily: typography.bodyFontFamily, fontSize: 14, lineHeight: 20, marginTop: 4 },
   partBody: { paddingHorizontal: 16, paddingBottom: 16, gap: 10 },
   partTitle: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 21, lineHeight: 27 },
-  digits: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  digit: { minWidth: 48, height: 48, borderRadius: radius.card, borderWidth: 1, borderColor: alpha(colors.gold, 0.6), alignItems: "center", justifyContent: "center" },
-  digitText: { color: colors.gold, fontFamily: typography.headlineRegularFontFamily, fontSize: 24 },
+  grid: { gap: 8, width: "100%", maxWidth: 240 },
+  gridRow: { flexDirection: "row", gap: 8 },
+  cell: { flex: 1, minHeight: 52, borderRadius: radius.card, borderWidth: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 3 },
+  cellOn: { backgroundColor: alpha(colors.gold, 0.14), borderColor: colors.gold },
+  cellOff: { borderStyle: "dashed", borderColor: alpha(colors.ivory, 0.22) },
+  cellDigit: { color: colors.gold, fontFamily: typography.headlineRegularFontFamily, fontSize: 24 },
+  cellDim: { color: colors.textFaint, fontSize: 18 },
+  cellCount: { color: colors.textSoft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11 },
+  wrote: { color: colors.tealOnDark, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13 },
   ask: { gap: 8 },
   question: { color: colors.gold, fontFamily: typography.bodyItalicFontFamily, fontSize: 14.5, lineHeight: 21 },
   next: { minHeight: 44, justifyContent: "center", alignItems: "flex-end" },
