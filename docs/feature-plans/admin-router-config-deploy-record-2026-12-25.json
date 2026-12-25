@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "taskId": "admin-router-config-deploy-record-2026-12-25",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Tài liệu: ghi kết quả deploy admin-model-router-config (Owner duyệt 25/12/2026). Không đổi mã.",
+  "goal": "Ghi lại deploy hàm admin-model-router-config: nguồn main c3a90684, v18 ACTIVE, gọi không token trả 401, chưa phát hành thử thật qua hàm mới.",
+  "successCriteria": [
+    "PLAN.md và docs/OWNER_QUEUE.md khớp kết quả deploy; validate:governance xanh."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md"
+  ],
+  "untouchedSurfaces": [
+    "Mọi mã nguồn, SQL, bí mật, cài đặt: không đổi."
+  ],
+  "impact": {
+    "entryPoint": "Admin → AI Studio → Model chính & dự phòng (lối vào không đổi).",
+    "dataWrite": "Không ghi dữ liệu mới; hàm phát hành tuyến vẫn ghi model_route_versions như trước, chỉ thêm bước kiểm mã model.",
+    "backendContract": "model_route_publish_v2 không đổi; thêm trường modelCheck và lỗi 422 model_not_listed.",
+    "adminVisibility": "Hộp thoại phát hành báo mã model không có trong danh sách, kèm mã gần nhất.",
+    "privacySafety": "Không gửi dữ liệu người dùng; khóa nhà cung cấp chỉ nằm trong Secrets và chỉ gửi tới đúng nhà cung cấp của nó.",
+    "observability": "Phản hồi phát hành ghi modelCheck: unchanged, passed hoặc skipped.",
+    "rollback": "Deploy lại mã cũ của hàm từ lịch sử git, cần Owner duyệt riêng."
+  },
+  "canonicalContracts": [
+    "supabase/functions/admin-model-router-config/index.ts",
+    "docs/OWNER_QUEUE.md mục B3"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Quy tắc làm việc chung."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy tắc làm việc chung."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Quy tắc làm việc chung."
+    },
+    {
+      "path": "supabase/functions/admin-model-router-config/index.ts",
+      "sha256": "7c1a197d4a737b393baab650b5df2a212f9c4762e3aa6b6fae0f8006c248b9f6",
+      "reason": "Mã hàm đã deploy; chỉ đọc, không sửa."
+    },
+    {
+      "path": "supabase/functions/admin-model-router-config/model-check.ts",
+      "sha256": "d6f67d6ce1377b736fab9e286e0030d281a9747e09a4a288d5347cb536d8e77f",
+      "reason": "Mã hàm đã deploy; chỉ đọc, không sửa."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, hồ sơ lập trước khi sửa, quy tắc giao việc về main; không merge, không deploy khi Owner chưa duyệt riêng."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Làm theo quy tắc: kiểm đầu ra trong router để thử mô hình dự phòng; câu khủng hoảng không qua mô hình; trường Admin sửa được phải có nơi dùng (sổ tay không tạo trường Admin); chữ dự phòng ghi rõ không phải AI."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Sổ tay Nilaza (vi + en) rà bằng sub-agent độc lập (ngôn ngữ, an toàn, đối chiếu dữ kiện với mã) trước khi vào mã; bản ghi docs/content-reviews/oracle-app-guide-2026-12-21.json."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không thêm gói hay API; chỉ dùng Deno, JSON và mã sẵn có trong repo. Bảng chữ dùng thuộc tính Unicode Script của JavaScript (có sẵn trong Deno)."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi xác thực, RLS hay khóa ghi; hàm vẫn cần JWT người dùng, hạn mức và công tắc như cũ.",
+    "sensitiveData": "Sổ tay không chứa dữ liệu người dùng; không gửi thêm nhật ký, dữ liệu sinh hay tên thật; mã lỗi từ chối không chứa nội dung câu trả lời.",
+    "secretsLogging": "Không đọc bí mật hay .env.",
+    "externalInput": "Câu trả lời của mô hình là dữ liệu không tin cậy: kiểm bảng chữ, kiểm tên và allowlist công cụ trước khi app thấy; thẻ do mô hình đề xuất chỉ lấy từ danh mục cố định.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration. Deploy đã làm trước khi mở hồ sơ này, theo duyệt riêng của Owner 25/12/2026.",
+    "stopCondition": "Dừng nếu cần bí mật, SQL, deploy thêm hoặc đổi cài đặt.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md"
+    ],
+    "note": "Chỉ tài liệu, nhánh cắt từ origin/main sau PR #277; deploy làm trước hồ sơ này theo duyệt riêng của Owner."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/admin-router-config-deploy-record-2026-12-25.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "node scripts/check-plan-size.mjs",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở Admin → AI Studio → Model chính & dự phòng, phát hành thử một tuyến đổi sang mã có trong danh sách (kỳ vọng thành công, modelCheck passed) rồi thử mã không có trong danh sách (kỳ vọng hộp thoại báo không có trong danh sách).",
+  "residualRisk": "Chưa phát hành thử thật qua hàm mới nên chưa thấy 422 hay modelCheck ở môi trường thật; chỉ kiểm 401 không đăng nhập và 23 bài kiểm Deno.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Chỉ tài liệu. Không deploy thêm, không SQL, không bí mật. Mỗi push lên main tự deploy Admin staging.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ tài liệu, không đổi giao diện."
+  },
+  "customerReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ đổi chữ Owner nêu; không đổi trải nghiệm."
+  }
+}
