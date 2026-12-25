@@ -636,7 +636,8 @@
       ],
       "gaps": [
         "Owner duyệt mẫu 25/12; chưa viết mã.",
-        "Chưa thử trên iPhone hay máy Android."
+        "Chưa thử trên iPhone hay máy Android.",
+        "Mã hiện tại (PR #277) xếp nút đáy thành hai hàng khi chữ lớn hoặc máy hẹp; mẫu đã duyệt chỉ nổi một nút, hai nút kia nằm cuối bài."
       ],
       "plannedStep": "UX1"
     },
