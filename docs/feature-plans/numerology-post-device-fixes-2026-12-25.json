@@ -24,7 +24,8 @@
   "PLAN.md",
   "docs/design/ARTIFACT_REGISTRY.json",
   "docs/design/SCREEN_CONTRACTS.json",
-  "docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md"
+  "docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md",
+  "apps/admin/workflow-catalog.js"
  ],
  "untouchedSurfaces": [
   "Edge Function, prompt, SQL, bí mật, cài đặt, .env, numerology-report.json, numerology-blocks.json, cách tính con số, gói Premium."
@@ -182,7 +183,7 @@
    "apps/mobile/src/features/numerology/reportLayout.ts",
    "docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md"
   ],
-  "note": "Hồ sơ đã đạt preflight trước khi sửa mã (25/12); danh sách này ghi các tệp của chính lô này để chạy lại trước khi commit. sourceReview làm mới sau khi đọc lại diff của năm tệp đã sửa. 26/12: ghép main (điều hướng quay lui mới), đọc lại chỗ đụng và làm mới sourceReview."
+  "note": "Hồ sơ đã đạt preflight trước khi sửa mã (25/12); danh sách này ghi các tệp của chính lô này để chạy lại trước khi commit. sourceReview làm mới sau khi đọc lại diff của năm tệp đã sửa. 26/12: ghép main (điều hướng quay lui mới), đọc lại chỗ đụng và làm mới sourceReview. 26/12: thêm apps/admin/workflow-catalog.js vào phạm vi — chỉ đổi dấu vân tay App.tsx mà CI Admin yêu cầu; thẻ Xem tướng được sổ tham chiếu không đổi."
  },
  "note": "Gộp cùng lô bản vẽ (chưa commit)."
 }
