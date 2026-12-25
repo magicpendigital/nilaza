@@ -80,7 +80,7 @@ export function TarotCardGuide({ language, name, originalName, arcanaLabel, imag
         {orientationTabs.map((tab) => {
           const selected = tab.id === reversed;
           return (
-            <Pressable key={tab.label} accessibilityRole="tab" accessibilityState={{ selected }} onPress={() => setReversed(tab.id)} style={[s.tab, selected && s.tabSelected]}>
+            <Pressable hitSlop={{ bottom: 2, top: 2 }} key={tab.label} accessibilityRole="tab" accessibilityState={{ selected }} onPress={() => setReversed(tab.id)} style={[s.tab, selected && s.tabSelected]}>
               <Text style={[s.tabText, selected && s.tabTextSelected]}>{tab.label}</Text>
             </Pressable>
           );

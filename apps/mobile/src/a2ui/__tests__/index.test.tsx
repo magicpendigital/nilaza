@@ -41,6 +41,7 @@ jest.mock("react-native", () => {
     Text: createComponent("Text"),
     TextInput: createComponent("TextInput"),
     View: createComponent("View"),
+    useWindowDimensions: () => ({ fontScale: 1, height: 800, scale: 2, width: 360 }),
   };
 });
 
@@ -206,8 +207,10 @@ describe("a2ui Components", () => {
   });
 
   it("renders TopBar correctly", () => {
-    const tree = renderTree(<TopBar title="Test Title" leftIcon="chevron-back" rightIcon="settings" />);
+    const tree = renderTree(<TopBar title="Test Title" leftIcon="chevron-back" leftLabel="Quay lại" onLeft={jest.fn()} rightIcon="settings" rightLabel="Cài đặt" onRight={jest.fn()} />);
     expectText(tree, "Test Title");
+    const buttons = tree.root.findAll((node) => node.props.accessibilityRole === "button" && (node.type as unknown) === "Pressable");
+    expect(buttons.map((node) => node.props.accessibilityLabel)).toEqual(["Quay lại", "Cài đặt"]);
   });
 
   it("adds the brand emblem to Nilaza top bars", () => {
@@ -219,11 +222,11 @@ describe("a2ui Components", () => {
 
   it("renders IconButton and responds to press", () => {
     const onPressMock = jest.fn();
-    const tree = renderTree(<IconButton name="settings" onPress={onPressMock} />);
+    const tree = renderTree(<IconButton accessibilityLabel="Cài đặt" name="settings" onPress={onPressMock} />);
     pressFirstButton(tree);
     expect(onPressMock).toHaveBeenCalledTimes(1);
     const button = tree.root.find((node) => node.props.accessibilityRole === "button");
-    expect(button.props.accessibilityLabel).toBe("settings");
+    expect(button.props.accessibilityLabel).toBe("Cài đặt");
     expect(button.props.style).toEqual(expect.objectContaining({ height: 48, width: 48 }));
     expect(button.props.hitSlop).toBe(8);
   });
@@ -378,14 +381,14 @@ describe("a2ui Components", () => {
 
   it("renders ChatComposer and sends only when it has content", () => {
     const onSendMock = jest.fn();
-    const tree = renderTree(<ChatComposer onChangeText={jest.fn()} onSend={onSendMock} placeholder="Ask the council" value="" />);
+    const tree = renderTree(<ChatComposer onChangeText={jest.fn()} onSend={onSendMock} placeholder="Ask the council" sendLabel="Send" value="" />);
     const emptySendButton = tree.root.findAll((node) => node.props.accessibilityRole === "button")[0];
 
     expect(emptySendButton.props.accessibilityState.disabled).toBe(true);
-    expect(emptySendButton.props.accessibilityLabel).toBe("Gửi");
+    expect(emptySendButton.props.accessibilityLabel).toBe("Send");
 
     act(() => {
-      tree.update(<ChatComposer onChangeText={jest.fn()} onSend={onSendMock} placeholder="Ask the council" value="I need perspective" />);
+      tree.update(<ChatComposer onChangeText={jest.fn()} onSend={onSendMock} placeholder="Ask the council" sendLabel="Send" value="I need perspective" />);
     });
 
     const activeSendButton = tree.root.findAll((node) => node.props.accessibilityRole === "button")[0];

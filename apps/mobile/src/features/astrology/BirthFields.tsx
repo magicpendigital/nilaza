@@ -225,7 +225,7 @@ export function BirthTimeFields({ language, value, onChange }: { language: Langu
       <Box label={vi ? "Phút" : "Minute"} value={minute} max={2} width={72} onChange={(m) => update(hour, m, afternoon)} />
       <View style={s.ampm} accessibilityRole="radiogroup">
         {[false, true].map((pm) => (
-          <Pressable key={String(pm)} accessibilityRole="radio" accessibilityState={{ selected: afternoon === pm }} onPress={() => update(toggleBirthHour(hour, pm), minute, pm)}
+          <Pressable hitSlop={{ bottom: 2, top: 2 }} key={String(pm)} accessibilityRole="radio" accessibilityState={{ selected: afternoon === pm }} onPress={() => update(toggleBirthHour(hour, pm), minute, pm)}
             style={[s.ampmOption, afternoon === pm && s.ampmSelected]}>
             <Text style={[s.ampmText, afternoon === pm && s.ampmTextSelected]}>{pm ? (vi ? "Chiều" : "PM") : vi ? "Sáng" : "AM"}</Text>
           </Pressable>

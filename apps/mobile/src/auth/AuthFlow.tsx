@@ -261,6 +261,7 @@ function LanguageMenu({ language, onChange }: { language: Language; onChange: (l
   return (
     <View style={styles.languageMenu}>
       <Pressable
+        hitSlop={2}
         accessibilityLabel={language === "vi" ? `Ngôn ngữ: ${currentLanguage.viLabel}` : `Language: ${currentLanguage.label}`}
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
@@ -676,6 +677,7 @@ export function AuthFlow({
                     <Text style={styles.signInPrimaryText}>{resetSubmitting ? copy.resettingPassword : copy.sendResetLink}</Text>
                   </Pressable>
                   <Pressable
+                    hitSlop={2}
                     accessibilityRole="button"
                     onPress={() => changeView("sign-in")}
                     style={({ pressed }) => [styles.forgotBackButton, pressed && styles.controlPressed]}
@@ -811,6 +813,7 @@ export function AuthFlow({
                     value={password}
                   />
                   <Pressable
+                    hitSlop={2}
                     accessibilityRole="button"
                     accessibilityLabel={passwordToggleLabel}
                     onPress={() => setPasswordVisible((current) => !current)}
@@ -910,6 +913,7 @@ export function AuthFlow({
               </View>
               {!signUp && onPreview ? (
                 <Pressable
+                  hitSlop={2}
                   accessibilityRole="button"
                   disabled={googleBusy}
                   onPress={onPreview}
@@ -998,7 +1002,7 @@ const makeStyles = (colors: Palette, board = boardFor(colors)) => StyleSheet.cre
   siSwitchLinkText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14, lineHeight: 20 },
   siPreview: { justifyContent: "center", minHeight: 44 },
   siPreviewText: { color: board.lead, fontFamily: typography.bodyFontFamily, fontSize: 13.5, lineHeight: 20, textAlign: "center", textDecorationLine: "underline" },
-  siLegal: { color: board.faint, fontFamily: typography.bodyFontFamily, fontSize: 11.5, lineHeight: 17, marginTop: 4, textAlign: "center" },
+  siLegal: { color: board.faint, fontFamily: typography.bodyFontFamily, fontSize: 12, lineHeight: 18, marginTop: 4, textAlign: "center" },
   siLegalLink: { color: colors.gold, textDecorationLine: "underline" },
   safeArea: {
     backgroundColor: colors.surface,

@@ -119,6 +119,7 @@ export function AstrologySignGuide({
             </Text>
             {signGuides.taxonomyReferences.map((reference) => (
               <Pressable
+                hitSlop={{ bottom: 2, top: 2 }}
                 accessibilityRole="link"
                 key={reference.id}
                 onPress={() => void Linking.openURL(reference.url).catch(() => {})}

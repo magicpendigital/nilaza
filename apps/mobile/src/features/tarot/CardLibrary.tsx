@@ -60,7 +60,7 @@ export function CardLibrary({ language, deckName, cards, onOpen, onPreview }: {
         {chips.map((chip) => {
           const active = chip.id === group;
           return (
-            <Pressable key={chip.id} accessibilityRole="button" accessibilityState={{ selected: active }} onPress={() => setGroup(chip.id)} style={[s.chip, active && s.chipActive]}>
+            <Pressable hitSlop={{ bottom: 4, top: 4 }} key={chip.id} accessibilityRole="button" accessibilityState={{ selected: active }} onPress={() => setGroup(chip.id)} style={[s.chip, active && s.chipActive]}>
               <Text style={[s.chipText, active && s.chipTextActive]}>{chip.label}</Text>
             </Pressable>
           );
@@ -99,8 +99,9 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   progress: { color: colors.textSoft, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13, paddingBottom: 4 },
   bar: { height: 4, borderRadius: 2, backgroundColor: alpha(colors.ivory, 0.1), overflow: "hidden" },
   barFill: { height: 4, backgroundColor: colors.gold },
-  chipScroll: { flexGrow: 0 },
-  chips: { gap: 8 },
+  // The row clips presses at its edge: this room, taken back by the margin, lets a chip be pressed 48 high without moving anything.
+  chipScroll: { flexGrow: 0, marginVertical: -4 },
+  chips: { gap: 8, paddingVertical: 4 },
   chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.outline, alignItems: "center", justifyContent: "center" },
   chipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
   chipText: { color: colors.textBody, fontFamily: typography.bodyFontFamily, fontSize: 13.5 },

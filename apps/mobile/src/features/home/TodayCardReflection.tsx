@@ -51,7 +51,7 @@ export function TodayCardReflection({ language, cardImage, cardName, cardMeta, d
     <View style={s.moods}>
       {moods.map(mood => {
         const selected = mood.id === selectedMood;
-        return <Pressable key={mood.id} accessibilityRole="button" accessibilityState={{ selected }} onPress={() => onMood(mood.id)} style={[s.mood, selected && s.moodSelected]}>
+        return <Pressable hitSlop={{ bottom: 2, top: 2 }} key={mood.id} accessibilityRole="button" accessibilityState={{ selected }} onPress={() => onMood(mood.id)} style={[s.mood, selected && s.moodSelected]}>
           {selected ? <Ionicons name="checkmark" size={16} color={colors.charcoal} /> : null}
           <Text style={[s.moodText, selected && s.moodTextSelected]}>{mood.label}</Text>
         </Pressable>;
@@ -60,7 +60,7 @@ export function TodayCardReflection({ language, cardImage, cardName, cardMeta, d
     {guidance ? <View style={s.panel}>
       <Text style={s.kicker}>{copy.guidance}</Text>
       <Text style={s.body}>{guidance}</Text>
-      {onAnotherGuidance ? <Pressable accessibilityRole="button" onPress={onAnotherGuidance} style={s.linkButton}><Text style={s.link}>{copy.anotherGuidance}</Text></Pressable> : null}
+      {onAnotherGuidance ? <Pressable hitSlop={2} accessibilityRole="button" onPress={onAnotherGuidance} style={s.linkButton}><Text style={s.link}>{copy.anotherGuidance}</Text></Pressable> : null}
     </View> : null}
     <Text style={s.disclaimer}>{disclaimer}</Text>
   </View>;

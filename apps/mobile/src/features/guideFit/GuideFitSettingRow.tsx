@@ -30,7 +30,7 @@ export function GuideFitSettingRow({ language, enabled, onToggle, onOpenData }: 
         <Text style={s.title}>{title}</Text>
         <Text style={s.detail}>{lead}</Text>
         {link ? (
-          <Pressable accessibilityRole="link" onPress={onOpenData} style={s.link} testID="profile-guide-fit-link">
+          <Pressable hitSlop={2} accessibilityRole="link" onPress={onOpenData} style={s.link} testID="profile-guide-fit-link">
             <Text style={s.linkText}>{link}</Text>
           </Pressable>
         ) : null}

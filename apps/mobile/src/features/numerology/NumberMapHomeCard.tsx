@@ -44,10 +44,10 @@ export function NumberMapHomeCard({ language, now, birthDate, storage, locked = 
         <Text style={s.label}>{copy.questionLabel}</Text>
         <Text style={s.question} numberOfLines={4}>{question}</Text>
         <View style={s.pair}>
-          <Pressable testID="home-number-map-write" accessibilityRole="button" accessibilityLabel={`${copy.write}: ${question}`} onPress={() => onWrite(question)} style={s.primary}>
+          <Pressable hitSlop={{ bottom: 4, top: 4 }} testID="home-number-map-write" accessibilityRole="button" accessibilityLabel={`${copy.write}: ${question}`} onPress={() => onWrite(question)} style={s.primary}>
             <Text style={s.primaryText}>{copy.write}</Text>
           </Pressable>
-          <Pressable testID="home-number-map-read" accessibilityRole="button" onPress={onReadReport} style={s.secondary}>
+          <Pressable hitSlop={{ bottom: 4, top: 4 }} testID="home-number-map-read" accessibilityRole="button" onPress={onReadReport} style={s.secondary}>
             <Text style={s.secondaryText}>{copy.read}</Text>
           </Pressable>
         </View>

@@ -84,7 +84,7 @@ let restore: Array<() => void> = [];
 /** The back arrow on screen, or false where the page has none (the tabs). */
 async function pressArrow() {
   const subpage = screen.UNSAFE_queryAllByType(SubflowTopBar)[0];
-  const arrow = screen.queryAllByLabelText(/^(Back|arrow back|← Back)$/)[0] ?? screen.queryByText("← Back");
+  const arrow = screen.queryAllByLabelText(/^(Back|← Back)$/)[0] ?? screen.queryByText("← Back");
   if (!subpage && !arrow) return false;
   await act(async () => { if (subpage) subpage.props.onLeft(); else fireEvent.press(arrow!); });
   await settle();
@@ -313,6 +313,17 @@ describe("App shell", () => {
     await pressAndroidBack();
     expect(currentPlaces()).toEqual(["guidePage"]);
     expect(screen.queryByText("Chat with Aristotle")).not.toBeNull();
+  });
+
+  it("names the buttons and the text box of an open journal entry in the app language", async () => {
+    await openApp(seeds.tarotEntry);
+    for (const tap of [tab("Journal"), text("My saved reading")]) {
+      tap();
+      await settle();
+    }
+    expect(screen.getByLabelText("Back")).toBeTruthy();
+    expect(screen.getByLabelText("Delete this entry")).toBeTruthy();
+    expect(screen.getByLabelText("Private note").props.multiline).toBe(true);
   });
 
   it("forgets the way back when a tab is pressed", async () => {
