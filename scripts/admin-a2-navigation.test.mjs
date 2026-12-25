@@ -191,7 +191,8 @@ test("AI features show one card per feature with code defaults when no configura
   assert.ok(h.card("ai_council").querySelector('[data-cfg-field="followUps"]'));
   assert.match(h.card("tarot_reading").textContent, /Đang chạy: mặc định trong mã/);
   assert.match(h.card("tarot_reading").textContent, /Nhóm dùng chung lượt\s*Chưa áp dụng/);
-  assert.match(h.card("tarot_reading").textContent, /Trần chi phí mỗi lượt\s*Chưa áp dụng/);
+  assert.match(h.card("tarot_reading").textContent, /Trần chi phí mỗi lượt\s*Chỉ áp cho chuỗi nhiều bước[^]*Mặc định: 0,02 USD/);
+  assert.doesNotMatch(h.card("tarot_reading").textContent, /cần backend/);
   assert.equal(h.card("tarot_reading").querySelector("[data-cfg-review]").disabled, true, "nothing to publish before a draft exists");
   assert.equal(h.card("astrology_report").querySelector("[data-cfg-form]"), null, "the legacy report only has its switch");
   assert.ok(h.card("astrology_report").querySelector("[data-ai-switch-edit]"));
@@ -552,4 +553,11 @@ test("trace detail keeps raw JSON collapsed under Chi tiết kỹ thuật and fe
   const feedback = read("apps/admin/feedback-inbox.js");
   assert.doesNotMatch(feedback, / \/ (?:Load|Loading|Saving|Status|Feedback|Session|Backend|Could)/);
   assert.match(feedback, /open: "Mới", investigating: "Đang xem", resolved: "Đã xong", dismissed: "Bỏ qua"/);
+});
+
+test("AI features show a stored cost cap instead of the code default", async () => {
+  const h = featuresHarness({ configs: [{ feature: "oracle_router", status: "active", version: 1, costCapMicro: 50000, copy: {} }] });
+  await drain(h.dom);
+  assert.match(h.card("oracle_router").textContent, /Trần chi phí mỗi lượt[^]*0,05 USD/);
+  assert.match(h.card("persona_chat").textContent, /Hạng người dẫn có thể đặt ngân sách riêng/);
 });

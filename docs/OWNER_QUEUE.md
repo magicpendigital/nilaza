@@ -98,6 +98,17 @@ Owner chốt: mặc định Anthropic `claude-sonnet-5-5` gọi thẳng (effort 
 | M3 | Triển khai lại các hàm Edge dùng route mặc định và gợi ý người dẫn (ghim DeepSeek). `ai-council` đã deploy 24/12 (v20); ✅ `ai-persona-chat` v31 (24/12, [biên nhận](release/persona-chat-dot0-2026-12-24/RECEIPT.vi.md)); các hàm khác còn chờ | Agent soạn danh sách, Owner duyệt | Deploy (riêng) |
 | M4 | Owner báo đã bật Gemini và OpenAI, nhưng đọc DB 22/12 chỉ thấy Anthropic và OpenRouter bật; Owner xem lại trong Admin | Owner | Cài đặt Admin |
 
+### Trần chi phí mỗi lượt đang chặn Sonnet (26/12/2026) — chờ Owner
+
+Chi tiết, bảng ảnh hưởng và câu lệnh đọc CSDL: [đề xuất](proposals/COST_CAP_SONNET_2026-12-26.vi.md). Trần mặc định 0,02 USD làm chuỗi nhiều bước có Sonnet từ 2000 token bị bỏ qua; làm M1 xong vẫn chưa đủ.
+
+| # | Việc | Ai làm | Loại duyệt |
+|---|---|---|---|
+| CC1 | Trần mặc định 0,02 → 0,05 USD mỗi lượt | Agent sửa mã, Owner duyệt | Quyết định, rồi deploy (riêng) |
+| CC2 | Hạng «Tri thức sâu»: ngân sách mỗi tin nhắn 0,03 → 0,12 USD (hiện lần nào cũng bỏ qua Sonnet theo mặc định trong mã) | Owner đổi trong Admin | Cài đặt Admin |
+| CC3 | [Bản vẽ ô «Trần chi phí mỗi lượt»](https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-cost-cap-2026-12-26) trong Tính năng AI | Owner duyệt, rồi agent viết mã | Thiết kế |
+| CC4 | Cho đọc CSDL (chỉ đọc) để biết tuyến và hạng nào đang chạy hay nằm nháp | Owner | SQL chỉ đọc |
+
 ## B3. Lô C — Admin chọn model từ danh sách nhà cung cấp (thiết kế Owner duyệt 24/12/2026)
 
 Điều kiện Owner đã nhận: lô này **không đổi giá hay hạn mức của khách**; đổi giá/hạn mức sau này cần thiết kế riêng và báo trước, không đếm ngược. Đã gộp `main` (#265, 24/12). Hàm `admin-ai-provider-models` đã deploy 24/12 (P1); `admin-model-router-config` đã deploy 25/12 (P3, v18). Chưa gọi nhà cung cấp thật ([hồ sơ](feature-plans/admin-model-picker-2026-12-22.json)).

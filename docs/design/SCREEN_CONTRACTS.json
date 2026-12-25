@@ -70,7 +70,8 @@
     { "id": "num-shortcut-2026-12-22", "registryEntryId": "num-shortcut-2026-12-22" },
     { "id": "chat-library-history-2026-12-24", "registryEntryId": "chat-library-history-2026-12-24" },
     { "id": "dot1-main-2026-12-24", "registryEntryId": "dot1-main-2026-12-24" },
-    { "id": "ios-android-2026-12-25", "registryEntryId": "ios-android-main-screens-2026-12-25" }
+    { "id": "ios-android-2026-12-25", "registryEntryId": "ios-android-main-screens-2026-12-25" },
+    { "id": "admin-cost-cap-2026-12-26", "registryEntryId": "admin-cost-cap-2026-12-26" }
   ],
   "screens": [
     { "board": "Main", "page": "thiet-ke-lai", "title": "Hôm nay (Home)", "group": "Vòng lặp hằng ngày", "status": "partial", "verification": "code-read", "code": ["apps/mobile/src/features/home/HomeExperience.tsx", "apps/mobile/App.tsx"], "gaps": ["Nút Oracle nổi vẫn còn", "Mục tiêu onboarding chỉ cá nhân hóa 2/5", "\"Đổi chủ đề\" xoay vòng, không có bảng chọn, thiếu \"Quyết định\"", "Ô Bầu trời thiếu tên pha trăng và câu gợi ý", "Mất lối vào \"Hai bạn hợp nhau?\""], "plannedStep": "R3" },
@@ -674,6 +675,7 @@
         "Chưa thử trên iPhone hay máy Android."
       ],
       "plannedStep": "UX1"
-    }
+    },
+    {"board":"admin-costcap-1","page":"admin-cost-cap-2026-12-26","title":"Admin · Trần chi phí mỗi lượt: ô nhập, bảng kiểm bước, trạng thái, điện thoại","group":"Admin trần chi phí (nháp 26/12, chờ Owner duyệt)","status":"blocked","verification":"code-read","code":["apps/admin/ai-features.js"],"gaps":["Chờ Owner duyệt mẫu; chưa viết ô nhập. Màn hiện chỉ hiện giá trị đang lưu."],"plannedStep":"MP1"}
   ]
 }

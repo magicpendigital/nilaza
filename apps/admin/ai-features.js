@@ -162,12 +162,16 @@
         <button type="submit" class="button primary" ${active.busy ? "disabled" : ""}>${row.enabled ? "Xác nhận tắt" : "Xác nhận bật"}</button>
         <button type="button" class="button ghost" data-ai-switch-cancel>Hủy</button></form>` : ""}`;
   }
+  // The cap is read by the step-chain router only (_shared/model-router.ts, default 20 000 micro-USD); no input here yet.
+  function describeCostCap(row) {
+    return Number.isInteger(row?.costCapMicro) ? `${(row.costCapMicro / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 6 })} USD` : "Mặc định: 0,02 USD";
+  }
   function renderValues(item, activeRow, draftRow) {
     return `<table class="config-table"><caption class="visually-hidden">Giá trị đang chạy và bản nháp của ${escape(item.label)}</caption>
       <thead><tr><th scope="col">Thiết lập</th><th scope="col">Đang chạy</th><th scope="col">Bản nháp</th></tr></thead><tbody>
       ${settingKeys(item).map(key => `<tr><th scope="row">${settingLabels[key]}</th><td>${escape(describe(item, activeRow, key))}</td><td>${draftRow ? escape(describe(item, draftRow, key)) : "—"}</td></tr>`).join("")}
       <tr><th scope="row">Nhóm dùng chung lượt</th><td colspan="2">Chưa áp dụng — nhóm lượt vẫn đặt trong mã (Trò chuyện và Oracle dùng chung).</td></tr>
-      <tr><th scope="row">Trần chi phí mỗi lượt</th><td colspan="2">Chưa áp dụng — cần backend (bước A7).</td></tr>
+      <tr><th scope="row">Trần chi phí mỗi lượt<br><small class="muted">Chỉ áp cho chuỗi nhiều bước; chưa sửa được ở màn này.${item.id === "persona_chat" ? " Hạng người dẫn có thể đặt ngân sách riêng." : ""}</small></th><td>${escape(describeCostCap(activeRow))}</td><td>${draftRow ? escape(describeCostCap(draftRow)) : "—"}</td></tr>
       </tbody></table>`;
   }
   function renderForm(item, draftRow, manage) {

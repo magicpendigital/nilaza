@@ -622,6 +622,19 @@
       "featurePlans": [
         "docs/feature-plans/ios-android-main-screens-2026-12-25.json"
       ]
+    },
+    {
+      "id": "admin-cost-cap-2026-12-26",
+      "title": "Admin: ô «Trần chi phí mỗi lượt» trong «Tính năng AI» (nháp 26/12)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-cost-cap-2026-12-26",
+      "screens": [
+        "Ô nhập trần trong «Hạn mức & thời gian chờ», bảng kiểm từng bước của chuỗi (bước nào bị bỏ qua), trạng thái đủ trần / để trống / nhập sai / chưa dùng chuỗi / không đọc được chuỗi / chỉ xem, hộp xem lại trước khi phát hành, khung điện thoại 390px (board admin-costcap-1)"
+      ],
+      "status": "draft",
+      "approvalNote": "Chưa được Owner duyệt. Không code giao diện theo mẫu này. Mọi số trên bản vẽ là số mẫu tính từ bảng giá tham khảo trong repo; chưa thử bàn phím, đọc màn hình hay chữ 150%.",
+      "featurePlans": [
+        "docs/feature-plans/cost-cap-sonnet-2026-12-26.json"
+      ]
     }
   ]
 }

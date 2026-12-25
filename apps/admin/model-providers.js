@@ -270,7 +270,7 @@
       <form class="config-form" data-chain-form="${id}" novalidate>
         <div class="config-grid">
           <div class="config-field"><label for="chain-${id}-deadline">Tổng thời gian tối đa (giây, ≤ 140)</label><input class="input" type="number" min="5" max="140" id="chain-${id}-deadline" data-chain-feature="${id}" data-chain-field="deadlineS" value="${escape(chain.deadlineS)}" ${editable ? "" : "disabled"}><small class="helper">Để trống = cộng thời gian chờ các bước (tối đa 140 giây). Nếu “Tính năng AI” đặt thời gian chờ, dùng số nhỏ hơn.</small></div>
-          <div class="config-field"><p class="helper">Trần chi phí mỗi lượt: theo “Tính năng AI”, mặc định 0,02 USD. Bước có thể vượt trần sẽ bị bỏ qua.</p></div>
+          <div class="config-field"><p class="helper">Trần chi phí mỗi lượt: ${id === "numerology_report" ? "0,10 USD (đặt trong mã cho báo cáo này)" : "mặc định 0,02 USD, chưa sửa được ở Admin"}. Trước khi gọi, máy chủ tính mức tốn nhất của bước (lời gửi và số token trả lời tối đa nhân giá model); bước vượt trần bị bỏ qua. Ví dụ: ở trần 0,02 USD, Claude Sonnet 5.5 từ 2000 token trở lên luôn bị bỏ qua.</p></div>
         </div>
         ${editable ? `<div class="param-row">
           <button type="button" class="button ghost" data-chain-add="${id}" ${chain.steps.length >= MAX_STEPS ? "disabled" : ""}>Thêm bước</button>
