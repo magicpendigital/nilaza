@@ -2,7 +2,7 @@
 
 > **Cập nhật lần cuối: 25/12/2026** — Đợt 1: dọn mã xong, mẫu 5 màn đã duyệt. Hội đồng + Lịch sử Oracle gộp (#271); nháp xóa. Đợt 0 xong (#264). Bản đồ số Lô 1 gộp. AI mặc định Sonnet 5.5. Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Chính sách + Data safety ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > 25/12: Owner chốt UI-P1..P6: iOS làm song song; nâng Expo 58 rồi đổi sang điều hướng gốc, trước Đợt 2 — [tóm tắt](docs/design/ux-analysis/ux-platform-2026-12-24.vi.md).
-> 25/12: **chờ Owner duyệt** [mẫu iOS/Android 5 màn chính](https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-ios-android-2026-12-25) + 4 quyết định (chưa có mã) — [phản biện](docs/customer-reviews/ios-android-main-screens-2026-12-25.md).
+> 25/12: Owner **duyệt** [mẫu iOS/Android 5 màn chính](https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-ios-android-2026-12-25) (chưa có mã; còn chờ tên nhà cung cấp AI) — [phản biện](docs/customer-reviews/ios-android-main-screens-2026-12-25.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -114,7 +114,7 @@ Các mục ⬜ ở AI/backend, Admin bảo mật và Phát hành lấy từ kế
 
 ## 4. Đang chờ Owner
 
-- **Mẫu iOS/Android 5 màn (25/12):** duyệt mẫu; thứ tự Hôm nay và màn chào trên iPhone; hỏi đồng ý trước lượt AI đầu; bốn thay đổi nhỏ cho Android; **tên nhà cung cấp AI đang bật** (chặn mã hộp đồng ý).
+- **Mẫu iOS/Android 5 màn (duyệt 25/12, UI-IOS1–4):** còn chờ **tên nhà cung cấp AI đang bật** (chặn mã hộp đồng ý).
 - **Bản đồ số Lô 1 (duyệt gộp 24/12):** chưa thử máy Android. Owner còn quyết: tắt thẻ ở Hôm nay, đọc báo cáo khi hết Premium, giá/chu kỳ/hủy ở bước mua. Sau đó: A + D + C một phần, B sau chấm mù. Đề xuất: [nội dung](docs/proposals/NUMEROLOGY_REPORT_DEPTH_2026-12-22.vi.md), [sao/Tarot](docs/proposals/TAROT_ASTRO_DEPTH_2026-12-22.vi.md).
 
 Toàn bộ danh sách, mỗi mục một quyết định và việc cần duyệt riêng theo `CLAUDE.md`: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md). Việc đầu tiên: Q6 (đồng hồ closed test đã chạy chưa), Q1 (Premium), duyệt gộp lô 0.1.

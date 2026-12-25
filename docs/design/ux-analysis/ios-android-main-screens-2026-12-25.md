@@ -1,6 +1,6 @@
 # UX analysis: iOS và Android, 5 màn chính (25/12/2026)
 
-Hồ sơ: `docs/feature-plans/ios-android-main-screens-2026-12-25.json`. Hướng đã duyệt: UI-P1..P6 (`ux-platform-2026-12-24.vi.md`). Chỉ là bản vẽ; chưa sửa mã app.
+Hồ sơ: `docs/feature-plans/ios-android-main-screens-2026-12-25.json`. Hướng đã duyệt: UI-P1..P6 (`ux-platform-2026-12-24.vi.md`). Chỉ là bản vẽ; chưa sửa mã app. **Owner duyệt mẫu 25/12/2026** («Duyệt mẫu và merge 279») theo bốn đề xuất (mục 9).
 
 ## 0. Phạm vi và rà tác động
 
@@ -24,7 +24,7 @@ Tối, một tay, trước khi ngủ; tâm trạng tò mò hoặc đang nặng l
 
 Cuộn xuống hết rồi quay lại; hành động chính trong tầm ngón cái; thanh tab nổi (iOS) che phần cuối nên nội dung phải cuộn qua được.
 
-## 4. Khác nhau giữa hai nền tảng (đề xuất)
+## 4. Khác nhau giữa hai nền tảng (đã duyệt 25/12)
 
 | Điểm | iOS | Android |
 |---|---|---|
@@ -33,10 +33,10 @@ Cuộn xuống hết rồi quay lại; hành động chính trong tầm ngón c�
 | Tấm trượt | Nổi, bo lớn, nút ✕ | Sát đáy, tay kéo |
 | Chọn ngày | Bánh xe | Lịch Material |
 | Đăng ký | Chỉ email | Email và Google |
-| Thứ tự Hôm nay | Ô hỏi và người dẫn trước, lá bài sau (chờ Owner chọn) | Giữ bản đã duyệt |
-| Ba lý do ở màn chào | Viết, người dẫn, lá bài (chờ Owner chọn) | Giữ bản đã duyệt |
+| Thứ tự Hôm nay | Ô hỏi và người dẫn trước, lá bài sau (đã duyệt) | Giữ bản đã duyệt |
+| Ba lý do ở màn chào | Viết, người dẫn, lá bài (đã duyệt) | Giữ bản đã duyệt |
 | Câu về gói đăng ký khi xóa tài khoản | App Store | Google Play |
-| Đồng ý gửi cho AI | Hỏi trước lượt trò chuyện đầu | Giống iOS |
+| Đồng ý gửi cho AI | Hỏi trước lần gửi AI đầu tiên (trò chuyện, Oracle, trải bài) | Giống iOS |
 
 ## 5. Phản hồi
 
@@ -58,11 +58,12 @@ Không đổi so với bản đã duyệt.
 
 Trạng thái trống, đang tải, lỗi, khách, Free, offline: giữ theo bản `dot1` (không vẽ lại). Bản này vẽ: sáng/tối, chữ 150%, chữ dài, máy nhỏ/hẹp, hộp xin quyền thông báo, hộp đồng ý AI. Chưa vẽ: giảm chuyển động, giảm trong suốt (iOS), chữ 200%.
 
-## 9. Câu hỏi cho Owner
+## 9. Quyết định của Owner (25/12/2026)
 
-1. Thứ tự Hôm nay trên iOS (chặn code Home iOS).
-2. Thứ tự ba lý do ở màn chào iOS (chặn code Welcome iOS).
-3. Bước đồng ý gửi cho AI cho cả hai nền tảng (chặn bản iOS; cần tên nhà cung cấp và rà câu chữ).
+1. Trang Hôm nay trên iOS: ô hỏi ở trên; Android giữ như đã duyệt.
+2. Màn chào iOS: góc viết → người dẫn → lá bài.
+3. Hỏi đồng ý trước lần gửi AI đầu tiên (trò chuyện, Oracle, trải bài) trên cả hai máy. Còn thiếu: tên nhà cung cấp AI đang bật và rà câu chữ (chặn mã hộp đồng ý).
+4. Bốn thay đổi nhỏ áp cả Android: nhãn AI cạnh Oracle; chữ lớn hoặc máy thấp chỉ nổi một nút; chỉ nhắc gói đăng ký khi có gói; ngày sinh không chọn sẵn.
 
 ## 10. Giả thuyết để hội đồng khách hàng thử phá
 

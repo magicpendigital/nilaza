@@ -616,9 +616,9 @@
         "os-Welcome: màn chào, rút thử, đăng ký, mục tiêu, ngày sinh, xin thông báo",
         "os-Me: tab Tôi, xóa tài khoản (chưa có gói, có gói), sáng, chữ 150%"
       ],
-      "status": "draft",
-      "approvedOn": null,
-      "approvalNote": "Vẽ 25/12/2026 theo «Đồng ý vẽ 5 màn hình chính bản iOS và Android», canvas version 1798213263-68ab. Chờ Owner duyệt; chưa có mã. Phản biện: docs/customer-reviews/ios-android-main-screens-2026-12-25.md.",
+      "status": "owner-approved",
+      "approvedOn": "2026-12-25",
+      "approvalNote": "Owner duyệt 25/12/2026: «Duyệt mẫu và merge 279» (trả lời câu hỏi duyệt mẫu theo 4 đề xuất), canvas version 1798221067-ec10 (hình vẽ như bản đã xem, chỉ đổi chữ ghi trạng thái duyệt). Bốn quyết định ghi ở docs/OWNER_QUEUE.md (UI-IOS1–4). Chưa viết mã; câu chữ mới còn chờ rà soát nội dung; hộp đồng ý AI còn chờ tên nhà cung cấp. Phản biện: docs/customer-reviews/ios-android-main-screens-2026-12-25.md.",
       "featurePlans": [
         "docs/feature-plans/ios-android-main-screens-2026-12-25.json"
       ]

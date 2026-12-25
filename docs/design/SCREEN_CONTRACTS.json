@@ -578,13 +578,13 @@
     {
       "board": "os-Notes",
       "page": "ios-android-2026-12-25",
-      "title": "iOS và Android · Điều cần Owner quyết",
-      "group": "iOS và Android · 5 màn chính (25/12, chờ Owner duyệt)",
+      "title": "iOS và Android · Bốn quyết định đã duyệt",
+      "group": "iOS và Android · 5 màn chính (Owner duyệt 25/12, chưa có mã)",
       "status": "missing",
       "verification": "code-read",
       "code": [],
       "gaps": [
-        "Bản vẽ nháp chờ Owner duyệt; chưa viết mã.",
+        "Owner duyệt mẫu 25/12; chưa viết mã.",
         "Bảng ghi chú, không phải màn của app."
       ],
       "plannedStep": "UX1",
@@ -594,7 +594,7 @@
       "board": "os-Home",
       "page": "ios-android-2026-12-25",
       "title": "iOS và Android · Trang Hôm nay",
-      "group": "iOS và Android · 5 màn chính (25/12, chờ Owner duyệt)",
+      "group": "iOS và Android · 5 màn chính (Owner duyệt 25/12, chưa có mã)",
       "status": "missing",
       "verification": "code-read",
       "code": [
@@ -602,7 +602,7 @@
         "apps/mobile/src/features/home/HomeExperience.tsx"
       ],
       "gaps": [
-        "Bản vẽ nháp chờ Owner duyệt; chưa viết mã.",
+        "Owner duyệt mẫu 25/12; chưa viết mã.",
         "Chưa thử trên iPhone hay máy Android."
       ],
       "plannedStep": "UX1"
@@ -611,14 +611,14 @@
       "board": "os-Chat",
       "page": "ios-android-2026-12-25",
       "title": "iOS và Android · Trò chuyện",
-      "group": "iOS và Android · 5 màn chính (25/12, chờ Owner duyệt)",
+      "group": "iOS và Android · 5 màn chính (Owner duyệt 25/12, chưa có mã)",
       "status": "missing",
       "verification": "code-read",
       "code": [
         "apps/mobile/src/features/chat/ChatHub.tsx"
       ],
       "gaps": [
-        "Bản vẽ nháp chờ Owner duyệt; chưa viết mã.",
+        "Owner duyệt mẫu 25/12; chưa viết mã.",
         "Chưa thử trên iPhone hay máy Android."
       ],
       "plannedStep": "UX1"
@@ -627,7 +627,7 @@
       "board": "os-Tarot",
       "page": "ios-android-2026-12-25",
       "title": "iOS và Android · Kết quả trải bài 3 lá",
-      "group": "iOS và Android · 5 màn chính (25/12, chờ Owner duyệt)",
+      "group": "iOS và Android · 5 màn chính (Owner duyệt 25/12, chưa có mã)",
       "status": "missing",
       "verification": "code-read",
       "code": [
@@ -635,7 +635,7 @@
         "apps/mobile/src/features/tarot/TarotFreeNote.tsx"
       ],
       "gaps": [
-        "Bản vẽ nháp chờ Owner duyệt; chưa viết mã.",
+        "Owner duyệt mẫu 25/12; chưa viết mã.",
         "Chưa thử trên iPhone hay máy Android."
       ],
       "plannedStep": "UX1"
@@ -644,7 +644,7 @@
       "board": "os-Welcome",
       "page": "ios-android-2026-12-25",
       "title": "iOS và Android · Chào mừng và lần đầu",
-      "group": "iOS và Android · 5 màn chính (25/12, chờ Owner duyệt)",
+      "group": "iOS và Android · 5 màn chính (Owner duyệt 25/12, chưa có mã)",
       "status": "missing",
       "verification": "code-read",
       "code": [
@@ -653,7 +653,7 @@
         "apps/mobile/src/features/onboarding/GoalsScreen.tsx"
       ],
       "gaps": [
-        "Bản vẽ nháp chờ Owner duyệt; chưa viết mã.",
+        "Owner duyệt mẫu 25/12; chưa viết mã.",
         "Chưa thử trên iPhone hay máy Android."
       ],
       "plannedStep": "UX1"
@@ -662,14 +662,14 @@
       "board": "os-Me",
       "page": "ios-android-2026-12-25",
       "title": "iOS và Android · Tôi",
-      "group": "iOS và Android · 5 màn chính (25/12, chờ Owner duyệt)",
+      "group": "iOS và Android · 5 màn chính (Owner duyệt 25/12, chưa có mã)",
       "status": "missing",
       "verification": "code-read",
       "code": [
         "apps/mobile/src/features/profile/ProfileHome.tsx"
       ],
       "gaps": [
-        "Bản vẽ nháp chờ Owner duyệt; chưa viết mã.",
+        "Owner duyệt mẫu 25/12; chưa viết mã.",
         "Chưa thử trên iPhone hay máy Android."
       ],
       "plannedStep": "UX1"

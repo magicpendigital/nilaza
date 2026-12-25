@@ -91,6 +91,10 @@ S1: mở app lần đầu, rút thử, tạo tài khoản. S2: tối muộn mở
 - Chưa hỏi lại persona: hộp đồng ý Oracle và trải bài, thu lá ở chữ 150%.
 - Still hypotheses to test with real users: thứ tự trang Hôm nay trên iPhone (2 chọn A, 1 chọn B); Hội đồng ở đầu tab; câu chữ buổi tối.
 
+## Owner approval (2026-12-25)
+
+Owner: «Duyệt mẫu và merge 279», trả lời câu hỏi duyệt mẫu theo bốn đề xuất. Lúc duyệt đã được báo: F4 còn mở (wisdom P1, việc nội dung); hộp đồng ý cho Oracle và trải bài chưa được persona xem lại; tên nhà cung cấp AI còn trống (F1, chặn mã hộp đồng ý và phát hành).
+
 ## Feature plan fields
 
 customerReview: {personas: ["gen_z_discovery_customer_qa_agent", "emotional_reflection_customer_qa_agent", "wisdom_mentor_customer_qa_agent"], recordPath: "docs/customer-reviews/ios-android-main-screens-2026-12-25.md", purchasePsychology: "Đợt này không bán gói; giá trị (rút thử, trải bài) thấy trước khi tạo tài khoản.", shareMotivation: "Chia sẻ một câu hoặc lá bài, chỉ khi xem trước được và không kèm câu hỏi riêng."}

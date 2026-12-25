@@ -58,7 +58,7 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "aca1e87bc5991cd66e177043dcb7a52a5efad9be8ea9e707c2f357ca9b81a21b",
+      "sha256": "760098c3fbc5a5288c374a47dd814f6d7b90566e51f9935ecf4d3b2eecac0f07",
       "reason": "Current state."
     },
     {
@@ -78,7 +78,7 @@
     },
     {
       "path": "docs/design/ARTIFACT_REGISTRY.json",
-      "sha256": "8860bd5c1c0eaa0aa5ec9c82b83b2d563e063dc1c739c794fba3967b655acc92",
+      "sha256": "e6907b41c41f4d432924726db38799fb79541e720962e934a8a4c4fe2d95b62a",
       "reason": "Approved prototypes to extend."
     }
   ],
@@ -115,8 +115,9 @@
     "unresolvedHighRisks": []
   },
   "workingTreeReview": {
-    "note": "Changes by this task only; tree was clean at origin/main 1927cbe before it.",
+    "note": "Records the Owner approval of 25/12 by this task only.",
     "paths": [
+      "docs/design/ux-analysis/ios-android-main-screens-2026-12-25.md",
       "docs/customer-reviews/ios-android-main-screens-2026-12-25.md",
       "docs/design/ARTIFACT_REGISTRY.json",
       "docs/design/SCREEN_CONTRACTS.json",
@@ -140,7 +141,7 @@
     "databaseWrite": false,
     "productionRelease": false
   },
-  "note": null,
+  "note": "Owner approved the design on 25/12/2026 and asked to merge PR 279.",
   "customerReview": {
     "personas": [
       "gen_z_discovery_customer_qa_agent",
