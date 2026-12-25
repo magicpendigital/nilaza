@@ -57,7 +57,7 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "99f7ad8cabfda732be21ede1bfb995bc2ff15ee84837070793026f8bc03d6a97",
+      "sha256": "b631d8de8b5424781b7c6ab84f70910ca5902f6762655a21e1ec7e47b9752f3e",
       "reason": "Current state."
     },
     {
@@ -67,12 +67,12 @@
     },
     {
       "path": "apps/mobile/App.tsx",
-      "sha256": "e26fe8ba0a37518c00e70e308aacdf17bd8b26139fe4c9214f2d60877b669b91",
+      "sha256": "32d579177ee880c13b85d0c40da958c35259ba195f46a5624d3c34e89d117048",
       "reason": "File to clean."
     },
     {
       "path": "apps/mobile/src/navigation/backTargets.ts",
-      "sha256": "8d1b95ca4724856c54472d51fd415eb07b732947a5877f91aa8ca7520417ec21",
+      "sha256": "dd3cef8b0442aa6c91b08c9c1f1344e525d85b455bf740bb20aaa9d426ae0a98",
       "reason": "Back rules touched by the unreachable Council hub removal."
     },
     {
@@ -82,7 +82,7 @@
     },
     {
       "path": "apps/admin/workflow-catalog.js",
-      "sha256": "0a3cb5bee36a2ddd5d08a737bbd603d138ad6d3f608fbfd61a6d6ceb7f05b15b",
+      "sha256": "90d7fb22a7f187040cf8cb10b5984e56ad1d0a09314fa1dd0663ede4ffd82066",
       "reason": "Holds the App.tsx digest."
     }
   ],

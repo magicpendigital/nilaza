@@ -9,8 +9,9 @@ Bản đầy đủ (bảng từng thành phần, điều kiện App Store, ngu�
 ## Hướng đã chốt
 
 - Một thương hiệu (màu, chữ, tranh, câu chữ), khung điều khiển theo hệ điều hành (tab, quay lại, tấm trượt, bộ chọn, biểu tượng, chuyển động). Kính mờ Liquid Glass chỉ ở lớp điều hướng trên iOS.
-- Thứ tự: bản thử TestFlight trên Expo 54 → Đợt 1.2, 1.4 → nâng Expo 58 (lô riêng) → Đợt 1.3 bằng thư viện điều hướng gốc → Đợt 2 và nộp App Store → Đợt 3.
-- Lý do đổi thứ tự: điều hướng tự viết ở 1.3 sẽ phải bỏ khi thêm vuốt quay lại và tab gốc.
+- Thứ tự: bản thử TestFlight trên Expo 54 → Đợt 1.4 → nâng Expo 58 (lô riêng) → chuyển sang thư viện điều hướng gốc → Đợt 2 và nộp App Store → Đợt 3.
+- Lý do đổi thứ tự: điều hướng tự viết sẽ phải thay khi thêm vuốt quay lại và tab gốc.
+- Đợt 1.2–1.3 đã gộp qua PR #276 ngày 25/12: phần «Back về đúng chỗ» viết trên điều hướng tự viết, khi chuyển thư viện cần chuyển lại và giữ các test hành vi.
 - Bản iOS đầu: chỉ đăng nhập email, chưa phát hành ở EU, dẫn bằng tự nhìn lại thay vì tarot.
 
 ## Đọc mã ngày 24/12 (chưa chạy trên máy)

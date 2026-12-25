@@ -1,7 +1,7 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
 > **Cập nhật lần cuối: 25/12/2026** — Đợt 1: dọn mã xong, mẫu 5 màn đã duyệt. Hội đồng + Lịch sử Oracle gộp (#271); nháp xóa. Đợt 0 xong (#264). Bản đồ số Lô 1 gộp. AI mặc định Sonnet 5.5. Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Chính sách + Data safety ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
-> 25/12: Owner chốt UI-P1..P6: iOS làm song song; nâng Expo 58 trước khi đổi điều hướng (1.3) và trước Đợt 2 — [tóm tắt](docs/design/ux-analysis/ux-platform-2026-12-24.vi.md).
+> 25/12: Owner chốt UI-P1..P6: iOS làm song song; nâng Expo 58 rồi đổi sang điều hướng gốc, trước Đợt 2 — [tóm tắt](docs/design/ux-analysis/ux-platform-2026-12-24.vi.md).
 > Đây là **tệp đầu tiên** Owner và mọi Agent đọc khi bắt đầu phiên mới: *đang ở đâu, còn gì, chờ ai*. Lý do, quy trình, bẫy môi trường: [`docs/HANDOFF_CURRENT_STATE.vi.md`](docs/HANDOFF_CURRENT_STATE.vi.md); chi tiết từng việc: `docs/feature-plans/*.json`.
 > Kế hoạch hoàn thiện đã Owner duyệt 18/12/2026: [`docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md`](docs/proposals/COMPLETION_PLAN_2026-12-18.vi.md) (chặng 0 nền, 1 gỡ chặn Play, 2 an toàn/chi phí, 3 closed test, 4 Production).
 
@@ -22,7 +22,7 @@
 | Lô 0.1 dọn PLAN | `claude/plan-cleanup-2026-12-18` | PLAN.md, OWNER_QUEUE, kho lưu, backlog JSON, kiểm tra kích thước | xong, chờ Owner duyệt gộp |
 | Các lô 0.2, 0.3 và chặng 1–2 của kế hoạch hoàn thiện | tên nhánh `claude/<lô>-2026-12-18` | theo brief từng lô; mỗi lô tự thêm một dòng vào bảng này | do điều phối viên giao; chưa xác nhận từng lô |
 | UI/UX Đợt 0 (24/12) | `claude/ecstatic-galileo-0rcdp7`, `dot0-trust-fixes-2026-12-24.json` | App.tsx, MainActivity.kt, apps/mobile/src, ai-persona-chat | ✅ gộp và deploy 24/12; chờ thử máy thật |
-| UI/UX Đợt 1 (24/12) | `claude/ecstatic-galileo-0rcdp7`, `dot1-dead-code-…`, `dot1-design-2026-12-24.json` | App.tsx, `apps/mobile/src/navigation`, `docs/design/`, `docs/customer-reviews/` | 🟡 1.1 xong (#273); mẫu 5 màn đã duyệt; tiếp 1.2, 1.4; 1.3 sau nâng Expo 58 |
+| UI/UX Đợt 1 (24/12) | `claude/ecstatic-galileo-0rcdp7`, `dot1-dead-code-…`, `dot1-design-2026-12-24.json` | App.tsx, `apps/mobile/src/navigation`, `docs/design/`, `docs/customer-reviews/` | 🟡 1.1 xong (#273); 1.2–1.3 đã gộp (#276); tiếp 1.4, rồi nâng Expo 58 |
 | Phiên cũ ghi 11/12 (Sự kiện mở quyền/Người dẫn; Hội đồng và Admin; Data safety Play `claude/zen-poincare-a685b1`) | — | — | không còn xác nhận được; chi tiết cũ ở kho lưu; kiểm `git branch -r` trước khi tin |
 
 Ký hiệu: ✅ xong · 🟡 làm một phần · ⬜ chưa làm · ⛔ bị chặn (chờ Owner/cloud) · 🔍 chờ kiểm trên máy thật
@@ -61,7 +61,8 @@ Bảng rà soát 30/10: 107 mục, **53 xong / 36 một phần / 18 chưa làm**
 - 🟡 Chat v5 · Lô 1.2 (CV1–CV5, Owner duyệt bản vẽ Bản 4 và chữ 20/12; chờ duyệt gộp): Oracle ẩn Chia sẻ (giữ Lưu); thẻ «Hỏi …» có chip «AI» + lý do; mỗi thẻ cửa một dòng giá; «Thử hỏi» điền sẵn vào ô nhập; tờ ⓘ có đường tới «Ai đọc được chuyện bạn kể». Kiểm: tsc, 1700 test, preflight xanh; **chưa thử điện thoại thật** — [hồ sơ](docs/feature-plans/chat-v5-lo12-cv1-5-2026-12-20.json).
 - 🔍 Xóa tài khoản: mã đã bật `accountDeleteLive=true` (`features/profile/accountDeletion.ts`, lô 1.1, 19/12); chưa thấy ghi nhận thử xóa thật trên máy (PR-01) — [web](docs/feature-plans/web-account-deletion-page-2026-11-11.json), [RevenueCat](docs/feature-plans/revenuecat-account-deletion-legal-2026-11-16.json).
 - 🟡 UI/UX phương án B (Owner 24/12, 5 đợt): Đợt 0 ✅ gộp (#264); `ai-persona-chat` v31 deploy 24/12 ([biên nhận](docs/release/persona-chat-dot0-2026-12-24/RECEIPT.vi.md)); 🔍 chờ gửi thử một tin chat và bản build mới (Back, bàn phím). Đợt 1–4 cần bản vẽ được duyệt — [tóm tắt](docs/design/ux-analysis/ux-review-2026-12-23.vi.md).
-- 🟡 Đợt 1 (24/12): 1.1 bỏ ~1.000 dòng mã chết trong `App.tsx`, thêm test mở app (rà soát độc lập đạt, #273); ✅ Owner duyệt 24/12 [mẫu 5 màn](docs/design/ux-analysis/dot1-main-screens-2026-12-24.md) + [phản biện](docs/customer-reviews/dot1-main-screens-2026-12-24.md) (câu chữ chờ rà soát, bảng cũ lưu trữ khi viết mã); ⬜ 1.2 nút/khung chung, 1.4 trợ năng; 1.3 điều hướng sau Expo 58 (UI-P3).
+- 🟡 Đợt 1 (24/12): ✅ 1.1 bỏ ~1.000 dòng mã chết (#273); ✅ Owner duyệt [mẫu 5 màn](docs/design/ux-analysis/dot1-main-screens-2026-12-24.md) ([phản biện](docs/customer-reviews/dot1-main-screens-2026-12-24.md); câu chữ chờ rà soát); 🔍 1.2 nút/khung chung + 1.3 Back về đúng chỗ đã gộp (#276), chưa thử máy; ⬜ 1.4 trợ năng.
+- ⬜ Chờ Owner: Back từ «Viết theo gợi ý» ở Hôm nay có nên về thẳng Hôm nay (nay qua Nhật ký)?
 - ⬜ Phát hiện khi làm Đợt 0, chờ Owner quyết: chat người dẫn không tải lại trên máy mới; sự kiện dùng app phần lớn nằm trên máy nên chưa đo được phễu.
 - 🟡 Thẻ linh hoạt: bước 0 ✅ (#215, #219), bước 2 ✅ (#221), bước 3a (#235, chờ duyệt gộp): hàng «Dành cho bạn» dùng FlexRail; chưa thử điện thoại. 3b (thẻ cung/mời vào hàng, «Để sau») cần bản vẽ cả Trang chủ — [3a](docs/feature-plans/flex-card-home-rail-2026-12-19.json), [bước 2](docs/feature-plans/flex-card-ui-2026-12-18.json).
 - 🟡 «Ai đọc được chuyện bạn kể»: bản rút gọn (#222) và trang khách mở bằng biểu tượng mắt (#238) đã gộp, thử trên máy 20–21/12: Back, chữ 150% (mở lại app), TalkBack ổn, hàm `tarot-guest-draw` trả mã 200. S32 (biểu ngữ ngoại tuyến riêng) Owner bỏ 21/12; email hỗ trợ chờ bản EAS — [hồ sơ](docs/feature-plans/customer-privacy-c4-guest-2026-12-19.json).

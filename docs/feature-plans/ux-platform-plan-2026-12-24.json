@@ -56,12 +56,12 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "ad76c0b9f2f671cc9d12190ee5d89100db38b716cce485c79dc5c47e7a21da04",
+      "sha256": "b81048e594d9a6b5417dbd166ce2fdbbfc434f6dc6b3736f17ce3f4a5824f54d",
       "reason": "Current state and parallel sessions."
     },
     {
       "path": "docs/design/ux-analysis/ux-review-2026-12-23.vi.md",
-      "sha256": "0f2da4a6e687eb9b228631c1bb0e2df15791cc01350c0ad09cb675d3f9d4755d",
+      "sha256": "23cfeb88d6a6d8a2ce6ee42bc562f96eed16a058054ca07d62ad9c902375d18a",
       "reason": "Approved plan B and phase gates."
     },
     {
@@ -124,7 +124,7 @@
     "unresolvedHighRisks": []
   },
   "workingTreeReview": {
-    "note": "Tree was clean at origin/main 862fecd when this record was written.",
+    "note": "Updated on 25/12 after merging origin/main 0bb6dc7 (PR #276) and the Owner decisions UI-P1..P6.",
     "paths": [
       "docs/design/ux-analysis/ux-platform-2026-12-24.vi.md",
       "PLAN.md",
