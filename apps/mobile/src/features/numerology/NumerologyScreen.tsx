@@ -8,6 +8,7 @@ import { BirthDateFields } from "../astrology/BirthFields";
 import { numerologyModel, type ShareRequest } from "../share/shareCardContent";
 import { buildNumerologyMap, gridLayout, localToday, reduceNumber, type ArrowId, type NumerologyMap, type NumerologyNumber } from "./calc";
 import { arrowLabel, arrowNotes, arrowText, chartCopy, digitReading, fill, kindFrame, kindTitle, numberBlock, numerologyContentReviewed, numerologyExtraReviewed, type NumerologyKind } from "./content";
+import type { ReportPlace, ReportResume } from "./NumerologyReport";
 import { cleanName, loadSavedName, nameMaxLength, saveName, type NumerologyStorage } from "./store";
 import { NumerologyCompat, PrivateMessageSoon } from "./NumerologyCompat";
 import { NumerologyTime } from "./NumerologyTime";
@@ -31,8 +32,13 @@ type Props = {
   onRequestPrivateMessage?: (payload: PrivateMessagePayload) => Promise<NumerologyMessageOutcome>;
   /** 2026-11-28: signed-in accounts only: sends the report payload (numbers, digits present, arrows and block ids). */
   onRequestReport?: (payload: ReportPayload) => Promise<NumerologyReportOutcome>;
-  /** Opens the Journal pre-filled with an approved question; the name, date and numbers are not passed. */
-  onWriteJournal?: (prompt: string) => void;
+  /** Opens the Journal pre-filled with an approved question; the name, date and numbers are not passed.
+   *  `place` is given for a question of the report, so the person can be brought back to it. */
+  onWriteJournal?: (prompt: string, place?: ReportPlace) => void;
+  /** Coming back from the Journal: reopen the report at its questions. */
+  resume?: ReportResume;
+  /** True while the page shows a report written from today's numbers (the floating Oracle button steps aside). */
+  onCurrentReportChange?: (shown: boolean) => void;
   /** TG1.1: "mục Nhật ký" under a saved choice opens the Journal list. */
   onOpenJournal?: () => void;
   /** TG1.1: App's Android Back asks the screen first; true means the screen handled it. */
@@ -56,7 +62,7 @@ type ResultSection = "you" | "chart" | "time" | "compat";
 // Characters that are neither letters nor spaces: digits and symbols are skipped by the calculation, so say so.
 const oddNameChars = /[0-9_@#$%^&*()+=<>/\\|~`!?;:,"[\]{}]/;
 
-export function NumerologyScreen({ language, storage, initialBirthDate, onBirthDateChange, onOpenShare, onEvent, onRequestPrivateMessage, onRequestReport, onWriteJournal, onOpenJournal, backHandlerRef, openOnTime = false, openReport = false, premiumLocked = false, onOpenPremium, onOpenPrivacy, onBack }: Props) {
+export function NumerologyScreen({ language, storage, initialBirthDate, onBirthDateChange, onOpenShare, onEvent, onRequestPrivateMessage, onRequestReport, onWriteJournal, onOpenJournal, backHandlerRef, openOnTime = false, openReport = false, premiumLocked = false, onOpenPremium, onOpenPrivacy, onBack, resume, onCurrentReportChange }: Props) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
   const vi = language === "vi";
@@ -66,7 +72,7 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
   const [shownName, setShownName] = useState("");
   // "Sửa" keeps the result in memory so back from the input returns to it on the same tab.
   const [editing, setEditing] = useState(false);
-  const [section, setSection] = useState<ResultSection>(openOnTime ? "time" : "you");
+  const [section, setSection] = useState<ResultSection>(openOnTime && !resume ? "time" : "you");
   const [scrolled, setScrolled] = useState(false);
   const scrollRef = useRef<ScrollView>(null);
   const scrollY = useRef(0);
@@ -79,6 +85,18 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
   const jumpRef = useRef<((id: ReportSectionId) => void) | null>(null);
   const nameTouched = useRef(false);
   const showResult = Boolean(map) && !editing;
+  const currentReport = showResult && Boolean(toc?.current);
+  // Scroll back once per visit, not each time the "you" tab is opened again.
+  const [resumeDone, setResumeDone] = useState(false);
+  // The chips follow the scroll. A jump made by the app pauses that until the next drag, so a tapped chip keeps its
+  // mark even when its part is too near the end to reach the top.
+  const userScrolling = useRef(true);
+  const spyRef = useRef<((line: number) => void) | null>(null);
+
+  useEffect(() => {
+    onCurrentReportChange?.(currentReport);
+  }, [currentReport]);
+  useEffect(() => () => onCurrentReportChange?.(false), []);
 
   const handleBack = () => {
     if (map && editing) {
@@ -137,6 +155,7 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
     view?.measureInWindow?.((_x, top) => done(top));
   };
   const scrollToWindowY = (windowY: number) => withScrollTop((top) => {
+    userScrolling.current = false;
     scrollRef.current?.scrollTo({ y: Math.max(0, scrollY.current + windowY - top - 12), animated: false });
   });
   const focusYear = (windowY: number) => {
@@ -148,6 +167,7 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
 
   const share = map && showResult && onOpenShare ? () => onOpenShare(shareRequest(map, language)) : undefined;
   const changeSection = (next: ResultSection) => {
+    userScrolling.current = true;
     setSection(next);
     setPinToc(false);
     scrollRef.current?.scrollTo({ y: 0, animated: false });
@@ -157,6 +177,8 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
     const next = event.nativeEvent.contentOffset.y > 8;
     if (next !== scrolled) setScrolled(next);
     checkPin();
+    // A part counts as "being read" once its top is in the upper part of the page.
+    if (userScrolling.current && section === "you") withScrollTop((top) => spyRef.current?.(top + 120));
   };
   const dateText = map ? `${String(map.birth.day).padStart(2, "0")}/${String(map.birth.month).padStart(2, "0")}/${map.birth.year}` : "";
 
@@ -182,7 +204,7 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
         ) : null}
       </View>
       <ScrollView ref={scrollRef} style={s.scroll} contentContainerStyle={s.screen} keyboardShouldPersistTaps="handled"
-        onScroll={onScroll} scrollEventThrottle={32}>
+        onScroll={onScroll} scrollEventThrottle={32} onScrollBeginDrag={() => { userScrolling.current = true; }}>
         {!(numerologyContentReviewed && numerologyExtraReviewed) ? (
           <Text testID="numerology-draft-note" style={s.draft}>
             {vi ? "Bản thử: phần diễn giải đang chờ người duyệt chuyên môn. Hãy đọc như một gợi ý để tự soi." : "Test version: the readings are waiting for an expert reviewer. Read them as prompts for reflection."}
@@ -201,12 +223,13 @@ export function NumerologyScreen({ language, storage, initialBirthDate, onBirthD
             onCompared={() => onEvent?.("numerology_compat_compared")} onRequestPrivateMessage={onRequestPrivateMessage}
             reportStorage={storage as ReportStorage | undefined} onOpenJournal={onOpenJournal}
             arrivedFromTarot={openOnTime} focusYear={openOnTime && !yearFocusDone} onFocusYear={focusYear}
-            hasReport={toc !== null} onCompare={() => changeSection("compat")}
-            report={<NumerologyReport map={map} language={language} storage={storage as ReportStorage | undefined} onRequestReport={onRequestReport}
-              onWriteJournal={onWriteJournal ? (prompt) => { onEvent?.("numerology_journal_opened"); onWriteJournal(prompt); } : undefined}
+            hasReport={toc !== null} currentReport={Boolean(toc?.current)} onCompare={() => changeSection("compat")}
+            report={(beforeFooter) => <NumerologyReport map={map} language={language} storage={storage as ReportStorage | undefined} onRequestReport={onRequestReport}
+              onWriteJournal={onWriteJournal ? (prompt, place) => { onEvent?.("numerology_journal_opened"); onWriteJournal(prompt, place); } : undefined}
+              resume={resume} scrollToResume={!resumeDone} onResumed={() => setResumeDone(true)} beforeFooter={beforeFooter} spyRef={spyRef}
               onOpenPrivacy={onOpenPrivacy} locked={premiumLocked} onOpenPremium={onOpenPremium}
               how={<HowTo title={pageCopy(language).page.calcLink} open={vi ? "Mở ra để xem" : "Open to see"} lines={howLines(map, vi)} />}
-              focus={openReport} onScrollTo={scrollToWindowY} onToc={setToc} tocProbeRef={tocProbeRef} jumpRef={jumpRef} />}
+              focus={openReport && !resume} onScrollTo={scrollToWindowY} onToc={setToc} tocProbeRef={tocProbeRef} jumpRef={jumpRef} />}
             onWriteJournal={onWriteJournal ? (prompt) => { onEvent?.("numerology_journal_opened"); onWriteJournal(prompt); } : undefined} />
         </>) : (
           <Input
@@ -364,8 +387,8 @@ function SectionBar({ value, onChange, language }: { value: ResultSection; onCha
   );
 }
 
-function Result({ map, language, section, onShare, onAddName, onCompared, onRequestPrivateMessage, reportStorage, report, hasReport, onCompare, onWriteJournal, onOpenJournal, arrivedFromTarot, focusYear, onFocusYear }: { map: NumerologyMap; language: Language; section: ResultSection; onShare?: () => void; onAddName: () => void; onCompared?: () => void;
-  onRequestPrivateMessage?: Props["onRequestPrivateMessage"]; reportStorage?: ReportStorage; report: ReactNode; hasReport: boolean; onCompare: () => void; onWriteJournal?: (prompt: string) => void; onOpenJournal?: () => void;
+function Result({ map, language, section, onShare, onAddName, onCompared, onRequestPrivateMessage, reportStorage, report, hasReport, currentReport, onCompare, onWriteJournal, onOpenJournal, arrivedFromTarot, focusYear, onFocusYear }: { map: NumerologyMap; language: Language; section: ResultSection; onShare?: () => void; onAddName: () => void; onCompared?: () => void;
+  onRequestPrivateMessage?: Props["onRequestPrivateMessage"]; reportStorage?: ReportStorage; report: (beforeFooter: ReactNode) => ReactNode; hasReport: boolean; currentReport: boolean; onCompare: () => void; onWriteJournal?: (prompt: string) => void; onOpenJournal?: () => void;
   arrivedFromTarot?: boolean; focusYear?: boolean; onFocusYear?: (windowY: number) => void }) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
@@ -389,6 +412,59 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
   ];
   const pickedTile = tiles.find((tile) => tile.kind === picked);
   const hasEmptyCells = present.length < 9;
+  const [others, setOthers] = useState(false);
+  const page = pageCopy(language).page;
+  const numberTiles = (
+    <>
+      <View style={s.tileGrid}>
+        {tiles.map((tile) => (
+          <Pressable
+            key={tile.kind}
+            testID={`number-${tile.kind}`}
+            accessibilityRole="button"
+            accessibilityLabel={`${kindTitle(tile.kind, language)} ${tile.number.label}`}
+            accessibilityState={{ selected: picked === tile.kind }}
+            onPress={() => setPicked(picked === tile.kind ? null : tile.kind)}
+            style={[s.tile, currentReport && s.tileInner, picked === tile.kind && s.tileOn]}
+          >
+            <Text style={s.tileFrom}>{tile.from}</Text>
+            <Text style={s.tileKind}>{kindTitle(tile.kind, language)}</Text>
+            <Text style={s.tileNumber}>{tile.number.label}</Text>
+          </Pressable>
+        ))}
+        {!map.name ? (
+          <Pressable accessibilityRole="button" onPress={onAddName} style={[s.tile, s.addName]}>
+            <Text style={s.addNameText}>{vi ? "Thêm họ tên để xem thêm 3 số: biểu đạt, linh hồn, nhân cách" : "Add a name to see 3 more numbers: expression, soul urge, personality"}</Text>
+          </Pressable>
+        ) : null}
+      </View>
+      {pickedTile ? <NumberReading kind={pickedTile.kind} number={pickedTile.number} language={language} /> : <Text style={s.hint}>{vi ? "Chạm một số để đọc." : "Tap a number to read it."}</Text>}
+    </>
+  );
+  const privateMessage = (
+    <PrivateMessageSoon language={language} onRequestMessage={onRequestPrivateMessage
+      ? () => onRequestPrivateMessage(buildPrivateMessagePayload(map, localToday(), language)) : undefined} />
+  );
+  // Board numfix-Tail: with a current report, only what the report does not already say stays below it.
+  const afterReport = (
+    <View testID="numerology-after-report" style={s.stackSm}>
+      <View style={s.others}>
+        <Pressable testID="numerology-other-numbers" accessibilityRole="button" accessibilityState={{ expanded: others }} onPress={() => setOthers((value) => !value)} style={s.othersHead}>
+          <Text style={s.othersNumber}>{map.birthday.label}</Text>
+          <View style={s.flex}>
+            <Text style={s.howTitle}>{page.otherTitle}</Text>
+            <Text style={s.hint}>{fill(map.name ? page.otherNamed : page.otherNoName, { n: map.birthday.label })}</Text>
+          </View>
+          <Ionicons name={others ? "chevron-up" : "chevron-down"} size={18} color={colors.textSmall} />
+        </Pressable>
+        {others ? <View style={s.othersBody}>{numberTiles}</View> : null}
+      </View>
+      {privateMessage}
+    </View>
+  );
+  const disclaimer = vi
+    ? "Thần số học là một khung truyền thống để tự phản chiếu, không phải khoa học và không dự đoán tương lai."
+    : "Numerology is a traditional frame for self-reflection, not science and not a forecast.";
   return (
     <View style={s.stack}>
       {section === "you" ? (<>
@@ -420,33 +496,12 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
         </View>
       </View>
 
-      {report}
+      {report(afterReport)}
 
+      {currentReport ? null : (<>
       <HowTo title={vi ? "Cách tính" : "How it is worked out"} open={vi ? "Mở ra để xem từng bước" : "Open to see each step"} lines={howLines(map, vi)} />
 
-      <View style={s.tileGrid}>
-        {tiles.map((tile) => (
-          <Pressable
-            key={tile.kind}
-            testID={`number-${tile.kind}`}
-            accessibilityRole="button"
-            accessibilityLabel={`${kindTitle(tile.kind, language)} ${tile.number.label}`}
-            accessibilityState={{ selected: picked === tile.kind }}
-            onPress={() => setPicked(picked === tile.kind ? null : tile.kind)}
-            style={[s.tile, picked === tile.kind && s.tileOn]}
-          >
-            <Text style={s.tileFrom}>{tile.from}</Text>
-            <Text style={s.tileKind}>{kindTitle(tile.kind, language)}</Text>
-            <Text style={s.tileNumber}>{tile.number.label}</Text>
-          </Pressable>
-        ))}
-        {!map.name ? (
-          <Pressable accessibilityRole="button" onPress={onAddName} style={[s.tile, s.addName]}>
-            <Text style={s.addNameText}>{vi ? "Thêm họ tên để xem thêm 3 số: biểu đạt, linh hồn, nhân cách" : "Add a name to see 3 more numbers: expression, soul urge, personality"}</Text>
-          </Pressable>
-        ) : null}
-      </View>
-      {pickedTile ? <NumberReading kind={pickedTile.kind} number={pickedTile.number} language={language} /> : <Text style={s.hint}>{vi ? "Chạm một số để đọc." : "Tap a number to read it."}</Text>}
+      {numberTiles}
 
       <View style={s.twoCol}>
         <View style={[s.pro, s.flex]}>
@@ -458,8 +513,8 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
           <Text style={s.proText}>{lifeBlock.trap}</Text>
         </View>
       </View>
-      <PrivateMessageSoon language={language} onRequestMessage={onRequestPrivateMessage
-        ? () => onRequestPrivateMessage(buildPrivateMessagePayload(map, localToday(), language)) : undefined} />
+      {privateMessage}
+      </>)}
       </>) : null}
 
       {section === "chart" ? (<>
@@ -482,7 +537,8 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
       {section === "compat" ? <NumerologyCompat map={map} language={language} onCompared={onCompared} /> : null}
 
       {/* TG1: the time tab has its own journal button and footer (board tg1-Main). */}
-      {section !== "time" ? <View style={s.section}>
+      {section === "you" && currentReport ? <Text testID="numerology-disclaimer" style={s.footer}>{disclaimer}</Text> : null}
+      {section !== "time" && !(section === "you" && currentReport) ? <View style={s.section}>
         {onShare ? (
           <Pressable accessibilityRole="button" onPress={onShare} style={s.primary}>
             <Text style={s.primaryText}>{vi ? "Chia sẻ thẻ" : "Share card"}</Text>
@@ -495,11 +551,7 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
             <Text style={s.secondaryText}>{vi ? "Viết vào Nhật ký" : "Write in Journal"}</Text>
           </Pressable>
         ) : null}
-        <Text style={[s.footer, s.gapTop]}>
-          {vi
-            ? "Thần số học là một khung truyền thống để tự phản chiếu, không phải khoa học và không dự đoán tương lai."
-            : "Numerology is a traditional frame for self-reflection, not science and not a forecast."}
-        </Text>
+        <Text style={[s.footer, s.gapTop]}>{disclaimer}</Text>
       </View> : null}
     </View>
   );
@@ -694,6 +746,11 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   tileNumber: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, lineHeight: 42, marginTop: 2 },
   addName: { backgroundColor: "transparent", borderStyle: "dashed", borderColor: alpha(colors.gold, 0.5), justifyContent: "center", minHeight: 48 },
   addNameText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5, lineHeight: 19 },
+  others: { borderRadius: radius.card, backgroundColor: colors.cardDark, paddingHorizontal: 16 },
+  othersHead: { minHeight: 64, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12 },
+  othersNumber: { color: colors.gold, fontFamily: typography.headlineRegularFontFamily, fontSize: 34, lineHeight: 40 },
+  othersBody: { paddingBottom: 14, gap: 10 },
+  tileInner: { borderColor: alpha(colors.ivory, 0.16) },
   twoCol: { flexDirection: "row", gap: 10 },
   pro: { padding: 14, borderRadius: radius.card, backgroundColor: alpha(colors.tealOnDark, 0.12), gap: 6 },
   proWatch: { backgroundColor: alpha(colors.labelGold, 0.12) },

@@ -1,0 +1,188 @@
+{
+ "schemaVersion": 1,
+ "taskId": "numerology-post-device-fixes-2026-12-25",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane mobile: viết mã theo bản vẽ num-fix-2026-12-24 Owner đã duyệt 25/12. Không đổi máy chủ, SQL, prompt hay cài đặt.",
+ "goal": "Năm điểm thấy khi thử máy được sửa đúng bản vẽ: chia đoạn và lưới số trong báo cáo, bỏ nội dung lặp dưới báo cáo, mục lục tự theo khi cuộn, Viết vào Nhật ký rồi về đúng phần, nút Oracle ẩn khi trang có báo cáo.",
+ "successCriteria": [
+  "Có báo cáo đúng số hiện tại: dưới báo cáo chỉ còn «Các con số khác», Lời nhắn riêng, hàng Lưu/Tạo lại/Xóa và câu lưu ý. Chưa có hoặc đã cũ: như đang chạy.",
+  "Viết từ câu hỏi của báo cáo rồi lưu, Quay lại hoặc Back đều về phần 7; chỉ khi đã lưu mới có dấu «Bạn vừa viết câu này» và thông báo «Xem».",
+  "Chip mục lục đổi theo phần đang đọc và tự trượt; chạm chip không bị cuộn ghi đè.",
+  "Jest, tsc, kiểm dữ liệu và hợp đồng thiết kế đạt."
+ ],
+ "writeScope": [
+  "apps/mobile/App.tsx",
+  "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+  "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+  "apps/mobile/src/features/numerology/reportLayout.ts",
+  "apps/mobile/src/features/numerology/__tests__/NumerologyReport.test.tsx",
+  "apps/mobile/src/features/numerology/__tests__/NumerologyScreen.test.tsx",
+  "apps/mobile/src/features/numerology/__tests__/reportLayout.test.ts",
+  "apps/mobile/src/features/journal/JournalComposer.tsx",
+  "apps/mobile/src/features/journal/__tests__/JournalComposer.test.tsx",
+  "packages/content/data/numerology-page.json",
+  "PLAN.md",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md"
+ ],
+ "untouchedSurfaces": [
+  "Edge Function, prompt, SQL, bí mật, cài đặt, .env, numerology-report.json, numerology-blocks.json, cách tính con số, gói Premium."
+ ],
+ "impact": {
+  "entryPoint": "Hôm nay › thẻ Bản đồ số; Tôi là ai; Khám phá › Bản đồ số; câu hỏi của báo cáo › Nhật ký › về báo cáo.",
+  "dataWrite": "Không thêm dữ liệu lưu. Trạng thái «về báo cáo» chỉ nằm trong bộ nhớ của lần mở; ghi chú Nhật ký lưu như hiện nay.",
+  "backendContract": "Không đổi API, Edge Function hay SQL.",
+  "adminVisibility": "Không đổi; mỗi lần đẩy lên main là deploy Admin staging.",
+  "privacySafety": "Không gửi thêm gì đi đâu; câu hỏi chuyển sang Nhật ký như trước, không kèm tên, ngày sinh hay số.",
+  "observability": "Giữ sự kiện numerology_journal_opened; không thêm sự kiện.",
+  "rollback": "Revert commit.",
+  "surfacesUntouched": "Thẻ Bản đồ số ở Hôm nay, thẻ chia sẻ, tab Biểu đồ/Nhịp/Hợp số, Oracle và các màn khác."
+ },
+ "canonicalContracts": [
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "packages/content/data/numerology-page.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "reason": "Quy tắc repo và lệnh kiểm.",
+   "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d"
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "reason": "Giao thức hồ sơ và preflight.",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "reason": "Bảng định tuyến lệnh kiểm.",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+  },
+  {
+   "path": "apps/mobile/App.tsx",
+   "reason": "Đường sang Nhật ký, Back Android, nút Oracle, thông báo.",
+   "sha256": "ff43d81ed0877f5c9f0cbd494df6e84eb4f1fd57db277e4dc80479e6b8d74763"
+  },
+  {
+   "path": "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+   "reason": "Các khối dưới báo cáo, cuộn và mục lục ghim.",
+   "sha256": "703b93a9248d0b973d85ee1472e66ffdb79aa3ff1acfd2bbfba4e0d8776e9d4d"
+  },
+  {
+   "path": "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+   "reason": "Báo cáo, mục lục, nút viết.",
+   "sha256": "e0bb572793b89d48716b89620e16e2889034bc1219a57779712a94ad141f0ea4"
+  },
+  {
+   "path": "apps/mobile/src/features/journal/JournalComposer.tsx",
+   "reason": "Ô viết, nút Quay lại, lưu.",
+   "sha256": "419e8959fdf7f62b52e654e5372309fdcae8aa5795cacc4251b2096e6bde0487"
+  },
+  {
+   "path": "apps/mobile/src/features/numerology/calc.ts",
+   "reason": "gridLayout và các đường trống.",
+   "sha256": "8965d234a138e9ce4f09ca1933d28b97343142615cf4e07b16aa891caf730bbc"
+  },
+  {
+   "path": "packages/content/data/numerology-page.json",
+   "reason": "Chữ giao diện của trang.",
+   "sha256": "18b63bcdeb92f55cca2517d6b3e6d8564bde35e248bc1683863de8a8616f6895"
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Hồ sơ viết và preflight chạy trước khi sửa."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Bản vẽ num-fix-2026-12-24 Owner duyệt 25/12; so bản chạy với bản vẽ khi bàn giao."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Phản biện trước thiết kế đã ghi; vòng sau mã ghi thêm vào cùng hồ sơ."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "Chỉ dùng API React Native đã có trong mã (ScrollView, onLayout, measureInWindow); không thêm gói."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Không chạm cơ sở dữ liệu hay quyền.",
+  "sensitiveData": "Ngày sinh, tên, ghi chú xử lý như trước; không log nội dung.",
+  "secretsLogging": "Không đọc hay ghi bí mật.",
+  "externalInput": "Chữ báo cáo từ AI chỉ được ngắt đoạn khi hiển thị, không diễn giải hay thực thi.",
+  "dependencies": "Không thêm gói.",
+  "migrationRelease": "Không migration, deploy hay phát hành.",
+  "stopCondition": "Dừng trước commit, gộp, đẩy; xin Owner duyệt.",
+  "unresolvedHighRisks": []
+ },
+ "designReview": {
+  "status": "owner-approved",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-num-fix-2026-12-24",
+  "screens": [
+   "numfix-Main",
+   "numfix-Tail",
+   "numfix-Journal",
+   "numfix-States"
+  ],
+  "ownerApprovalReference": "Owner 25/12 trong phiên: «Duyệt bản vẽ».",
+  "contractScreens": [
+   "numfix-Main",
+   "numfix-Tail",
+   "numfix-Journal",
+   "numfix-States"
+  ]
+ },
+ "customerReview": {
+  "personas": [
+   "emotional_reflection_customer_qa_agent",
+   "gen_z_discovery_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md",
+  "purchasePsychology": "Không đổi lời mời trả phí hay giá; trang gọn hơn để giá trị đã mua không bị lặp.",
+  "shareMotivation": "Không đổi thẻ chia sẻ; nút chia sẻ giữ nguyên."
+ },
+ "validationCommands": [
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "npm run validate:data",
+  "npm run design:contract-check",
+  "node scripts/check-plan-size.mjs"
+ ],
+ "managerTestPath": "Trên điện thoại: Bản đồ số có báo cáo → cuộn đọc, xem chip; mở phần 3; xuống cuối trang; ở phần 7 bấm Viết vào Nhật ký, lưu, rồi thử lại với nút Back.",
+ "residualRisk": "Mục lục tự theo, Back, chữ lớn, TalkBack và nút Oracle cần thử trên máy. Chữ tiếng Anh mới do AI viết, chưa rà riêng.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false,
+  "databaseRead": "None."
+ },
+ "workingTreeReview": {
+  "paths": [
+   "PLAN.md",
+   "apps/mobile/App.tsx",
+   "apps/mobile/src/features/journal/JournalComposer.tsx",
+   "apps/mobile/src/features/journal/__tests__/JournalComposer.test.tsx",
+   "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+   "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+   "apps/mobile/src/features/numerology/__tests__/NumerologyReport.test.tsx",
+   "docs/design/ARTIFACT_REGISTRY.json",
+   "docs/design/SCREEN_CONTRACTS.json",
+   "packages/content/data/numerology-page.json",
+   "apps/mobile/src/features/numerology/__tests__/reportLayout.test.ts",
+   "apps/mobile/src/features/numerology/reportLayout.ts",
+   "docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md"
+  ],
+  "note": "Hồ sơ đã đạt preflight trước khi sửa mã (25/12); danh sách này ghi các tệp của chính lô này để chạy lại trước khi commit. sourceReview làm mới sau khi đọc lại diff của năm tệp đã sửa. 26/12: ghép main (điều hướng quay lui mới), đọc lại chỗ đụng và làm mới sourceReview."
+ },
+ "note": "Gộp cùng lô bản vẽ (chưa commit)."
+}

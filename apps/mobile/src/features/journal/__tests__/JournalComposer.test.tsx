@@ -3,7 +3,7 @@ import renderer, { act } from "react-test-renderer";
 jest.mock("react-native", () => {
   const React = require("react");
   const component = (name: string) => ({ children, ...props }: any) => React.createElement(name, props, children);
-  return { View: component("View"), Text: component("Text"), TextInput: component("TextInput"), StyleSheet: { create: (x: unknown) => x } };
+  return { Pressable: component("Pressable"), View: component("View"), Text: component("Text"), TextInput: component("TextInput"), StyleSheet: { create: (x: unknown) => x } };
 });
 jest.mock("../../../a2ui", () => {
   const React = require("react");
@@ -107,4 +107,14 @@ test("empty and rapid double submit cannot create duplicate notes", async () => 
   expect(tree.root.findByType("SecondaryButton" as any).props.disabled).toBe(true);
   await act(async () => { acknowledge(true); });
   expect(close).toHaveBeenCalledTimes(1);
+});
+test("opened from a reading, the way back sits above the question and closes like Back", async () => {
+  const close = jest.fn(); let tree!: renderer.ReactTestRenderer;
+  await act(async () => { tree = renderer.create(<JournalComposer language="vi" prompt="Câu hỏi?" backLabel="Về báo cáo · phần 7" onSave={jest.fn()} onClose={close} />); });
+  const link = tree.root.findByType("Pressable" as any);
+  expect(link.findByType("Text" as any).props.children).toBe("‹ Về báo cáo · phần 7");
+  await act(async () => { link.props.onPress(); });
+  expect(close).toHaveBeenCalledTimes(1);
+  await act(async () => { tree.update(<JournalComposer language="vi" onSave={jest.fn()} onClose={close} />); });
+  expect(tree.root.findAllByType("Pressable" as any)).toHaveLength(0);
 });
