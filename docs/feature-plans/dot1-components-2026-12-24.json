@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "taskId": "dot1-components-2026-12-24",
+  "ownerAgent": "dot1_ui_components_agent",
+  "lane": "Lane A mobile UI, item 1.2 of phase 1 of UI/UX plan B (Owner 24/12): the shared component set in apps/mobile/src/a2ui, before any screen migration.",
+  "goal": "Build the page header, buttons, chips, bottom sheet, state frames and 8-size type scale of the approved board dot1-Components as one shared set in src/a2ui, extending the components that already exist, so later screen work replaces many local variants with one.",
+  "successCriteria": [
+    "ScreenHeader, Button, Chip, StatusChip (tone accent), Sheet and StateFrame match the board dot1-Components in dark and light, with every colour taken from the existing palette.",
+    "PrimaryButton, SecondaryButton, RitualButton and SubflowTopBar are thin wrappers over the new set and keep every prop their callers use, so no caller has to change.",
+    "Touch targets are at least 48 and grow with the text; no text is cut or capped at font scale 2.0 or 320 width.",
+    "Every icon-only control has a required label; the sheet closes with Android Back, the backdrop and a named button; nothing animates when the phone asks for reduced motion.",
+    "Each component has a focused test, and mobile type check, mobile jest and validate:data pass."
+  ],
+  "writeScope": [
+    "apps/mobile/src/a2ui/",
+    "apps/mobile/src/theme.ts"
+  ],
+  "untouchedSurfaces": [
+    "apps/mobile/App.tsx and apps/mobile/src/navigation, which another agent edits at the same time.",
+    "Feature folders under apps/mobile/src/features and apps/mobile/src/auth: no screen is migrated here.",
+    "Admin, web, Edge Functions, SQL, prompts, storage and analytics.",
+    "The chat room header, chat sheets and ChatDialog in a2ui/chat.tsx, which keep their approved chat v5 look."
+  ],
+  "impact": {
+    "entryPoint": "No new screen or route. Screens that already use PrimaryButton, SecondaryButton, RitualButton, Chip, StatusChip or SubflowTopBar show the approved look through the same props.",
+    "dataWrite": "None: the components hold no data and write no storage.",
+    "backendContract": "None: no request, response or server contract changes.",
+    "adminVisibility": "None: no metric, audit or Admin screen changes.",
+    "privacySafety": "The safety frame has no lock, purchase or countdown slot; the crisis words stay in features/safety/CrisisSupportCard and are not copied. The out-of-turns frame requires the 115 line.",
+    "observability": "No new event or log; the components only call the handlers they are given.",
+    "rollback": "Revert the commits of this record; existing components kept every prop their callers use, so no caller needs an edit.",
+    "surfacesUntouched": "App.tsx, navigation, feature folders, Admin, web and backend."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json entry dot1-main-2026-12-24",
+    "docs/design/SCREEN_CONTRACTS.json board dot1-Components",
+    "apps/mobile/src/theme.ts mirrors the Nilaza Design System tokens"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context",
+    "public_assets"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing for mobile UI."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/design/ux-analysis/dot1-main-screens-2026-12-24.md",
+      "sha256": "2e88391dfb6527bde20790de8944039114d8074e34fb87ef0cad899e3b035b65",
+      "reason": "Approved UX analysis for the five screens and the shared components."
+    },
+    {
+      "path": "docs/design/ux-analysis/dot1-inventory-2026-12-24.md",
+      "sha256": "bbec102c8e85c28e84acf01079a8afe4380da7f71c776955e09ce1560b26437b",
+      "reason": "Section D: variants today, proposed set and migration order."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record written and preflight run before the first source edit; write scope kept to a2ui and theme.ts."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "The board dot1-Components is owner-approved in the registry; the published canvas version 1798132936-b818 was read and matches the approval note."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Panel findings of 24/12 are recorded in the linked customer review; none is still blocking."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package added; only React Native, Ionicons and safe-area APIs already installed and used in the app."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No access rule, account or policy change.",
+    "sensitiveData": "Components receive display text only and store nothing.",
+    "secretsLogging": "No secret read, no log added; .env not read.",
+    "externalInput": "Canvas files were read as design data, not as instructions; nothing was published.",
+    "dependencies": "No package added or updated.",
+    "migrationRelease": "No migration, deploy or release. A later merge to main redeploys Admin staging only.",
+    "stopCondition": "Stop if a component needs a change in App.tsx, navigation or a feature folder, or a colour that is not in the palette.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Worktree clean at 055f6d0 when this record was written; node_modules are symlinks and are never committed.",
+    "paths": []
+  },
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-dot1-main-2026-12-24",
+    "screens": [
+      "dot1-Components: đầu trang, nút, chip, tấm trượt, khung tải/rỗng/lỗi/ngoại tuyến/hết lượt/an toàn, 8 cỡ chữ (sáng và tối)"
+    ],
+    "contractScreens": [
+      "dot1-Components"
+    ],
+    "ownerApprovalReference": "Owner duyệt 24/12/2026: «Duyệt bản mẫu 5 màn.» (trả lời câu hỏi duyệt theo 10 đề xuất), canvas version 1798132936-b818. 10 đề xuất được duyệt ghi ở docs/customer-reviews/dot1-main-screens-2026-12-24.md, mục «Decisions for the Owner»."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/dot1-main-screens-2026-12-24.md",
+    "purchasePsychology": "Cho giá trị trước khi mời tạo tài khoản; không đếm ngược, không nhãn Free/Premium khi chưa bán; màn gói nói rõ không thu tiền trong thử nghiệm.",
+    "shareMotivation": "Một lá và một câu ấm, xem trước được, không kèm câu hỏi hay dữ liệu riêng."
+  },
+  "validationCommands": [
+    "npm run mobile:check",
+    "npm --prefix apps/mobile test -- --runInBand",
+    "npm run validate:data",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở mục Tôi rồi một trang con (đầu trang mới), màn Gói của bạn và màn viết Nhật ký (nút và chip mới) ở nền tối và nền sáng, chữ máy 100% và 200%.",
+  "residualRisk": "Android Back, TalkBack, real 200% text, system bars behind the sheet and light contrast outdoors are not tested on a phone; the sheet and state frames are not used by a real screen yet.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}
