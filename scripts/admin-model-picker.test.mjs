@@ -44,11 +44,12 @@ function pickerPage({ lists = LISTS(), field = {}, request } = {}) {
 }
 
 /** The whole AI Studio page with the picker, the provider table and the running routes. */
-async function studio({ routes = [], history = [], classes = {}, providers, lists = LISTS(), post, storage, capabilities = ["ai.read", "ai.manage"], rpc } = {}) {
+async function studio({ routes = [], history = [], classes = {}, providers, lists = LISTS(), post, storage, capabilities = ["ai.read", "ai.manage"], rpc, routerFailures = 0 } = {}) {
   const html = read("apps/admin/ai-studio.html").replace(/<script[^>]*>[\s\S]*?<\/script>/g, "");
   const dom = new JSDOM(html, { url: "http://localhost:4173/apps/admin/ai-studio.html", runScripts: "outside-only", pretendToBeVisual: true });
   openDoms.add(dom);
   const w = dom.window, posts = [];
+  let routerGets = 0;
   w.crypto.randomUUID = randomUUID;
   w.ENV = { SUPABASE_URL: TARGET };
   w.NilazaAdminSession = { userId: "u1", capabilities };
@@ -59,6 +60,7 @@ async function studio({ routes = [], history = [], classes = {}, providers, list
   w.NilazaAdminRequest = async (url, init) => {
     if (isListUrl(url)) return listReply(url, lists);
     if (init.method === "POST") { const body = JSON.parse(init.body); posts.push(body); return post(body, posts.length); }
+    if (routerGets++ < routerFailures) return { ok: false, status: 503, json: async () => ({}) };
     return { ok: true, status: 200, json: async () => clone({ status: "connected", contractVersion: "model_route_publish_v2", history, routes: routes.map((row, i) => ({ id: `00000000-0000-4000-8000-${String(i + 1).padStart(12, "0")}`, version: `v${i}`, status: "active", ...row })),
       providers: ["openrouter", "anthropic", "gemini", "openai"].map((provider) => ({ provider, configured: true })) }) };
   };
@@ -68,7 +70,7 @@ async function studio({ routes = [], history = [], classes = {}, providers, list
   const pick = async (id, code) => { $(`#${id}`).click(); $(`#${id}-tab-all`).click(); $(`[data-picker-option="${code}"]`).click(); await settle(dom); };
   const publish = async () => { $("#model-router-publish-config").click(); await settle(dom); const note = $("#publish-note"); note.value = "Đổi model để thử"; note.dispatchEvent(event(w, "input")); $("#confirm-publish").click(); await settle(dom); };
   await settle(dom);
-  return { dom, w, doc: w.document, posts, $, openFeature, pick, publish, content: () => $("#detail-content").textContent.replace(/\s+/g, " ") };
+  return { dom, w, doc: w.document, posts, routerGets: () => routerGets, $, openFeature, pick, publish, content: () => $("#detail-content").textContent.replace(/\s+/g, " ") };
 }
 const tarotRoute = { feature: "tarot_reading", primary_provider: "anthropic", primary_model: "claude-sonnet-5-5", fallback_provider: "openrouter", fallback_model: "deepseek/deepseek-v4.1-flash", published_at: "2026-11-30T05:00:00Z", temperature: 0.6, max_output_tokens: 2000 };
 const receipt = (body, extra = {}) => ({ ok: true, status: 200, json: async () => ({ status: "published", contractVersion: "model_route_publish_v2", publishRequestId: body.publishRequestId, configId: "c1", version: body.version, configStatus: "active", modelCheck: "passed", ...extra,
@@ -230,6 +232,25 @@ test("session guard: the list endpoint takes only its own query, with ai.read; e
   await assert.rejects(w.NilazaAdminRequest(`${url}?providers=anthropic`, { method: "GET" }, "ai.manage"), /Untrusted/);
   await assert.rejects(w.NilazaAdminRequest(`${TARGET}/functions/v1/admin-model-router-config?providers=anthropic`, { method: "GET" }, "ai.read"), /Untrusted/);
   assert.equal(calls.length, 3);
+});
+
+test("opening the route editor reads the running route once when the check on page load had failed; the key label says unchecked, not missing", async () => {
+  const h = await studio({ routes: [tarotRoute], routerFailures: 1 });
+  assert.equal(h.routerGets(), 1, "the check on page load ran and failed");
+  await h.openFeature("tarot_reading");
+  assert.equal(h.routerGets(), 2, "opening the page checks once more");
+  assert.match(h.$("#model-live-card").textContent, /Đang chạy thật[\s\S]*Claude Sonnet 5\.5/);
+  assert.doesNotMatch(h.$("#provider-select option[value=anthropic]").textContent, /chưa có khóa|chưa kiểm tra/, "anthropic has a key and the check has answered");
+});
+
+test("when every check fails the route editor does not loop, and the label says the keys are unchecked", async () => {
+  const h = await studio({ routes: [tarotRoute], routerFailures: 99 });
+  await h.openFeature("tarot_reading");
+  await h.openFeature("tarot_reading");
+  assert.equal(h.routerGets(), 2, "one automatic retry per scope, no loop");
+  const label = h.$("#provider-select option[value=anthropic]").textContent;
+  assert.match(label, /chưa kiểm tra khóa/); assert.doesNotMatch(label, /chưa có khóa/);
+  assert.match(h.$("#model-live-card").textContent, /Chưa tải được bản đang chạy/);
 });
 
 test("route editor: running card, draft card with what it was, price note, and Bỏ nháp goes back to the running route", async () => {

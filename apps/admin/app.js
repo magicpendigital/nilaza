@@ -538,6 +538,7 @@ let state = {
   modelRouterAdminResult: null,
   modelRouterAdminBusy: false,
   modelRouterLoadedScope: null,
+  modelRouterAutoCheckedScope: null,
   modelRoutePendingPublication: null,
   modelRouterRemoteRoutes: [],
   modelRouterExperimentalRoutes: [],
@@ -1222,10 +1223,15 @@ function providerAvailable(provider) {
   return status.some((item) => item.provider === provider && item.configured === true);
 }
 
+// Until Kiểm tra kết nối has answered, the backend's keys are unknown: say so instead of claiming a key is missing.
+function providerKeysChecked() {
+  return Array.isArray(state.modelRouterAdminResult?.providers);
+}
+
 function providerOptions(selected, includeNone = false) {
   return (includeNone ? `<option value="" ${!selected ? "selected" : ""}>Không dùng dự phòng</option>` : "") + Object.keys(providerCatalog)
     .filter((provider) => provider !== "expo" && (providerAvailable(provider) || provider === selected))
-    .map((provider) => `<option value="${escapeHtml(provider)}" ${provider === selected ? "selected" : ""}>${escapeHtml(providerCatalog[provider].label)}${providerAvailable(provider) ? "" : " · chưa có khóa ở backend"}</option>`)
+    .map((provider) => `<option value="${escapeHtml(provider)}" ${provider === selected ? "selected" : ""}>${escapeHtml(providerCatalog[provider].label)}${providerAvailable(provider) ? "" : providerKeysChecked() ? " · chưa có khóa ở backend" : " · chưa kiểm tra khóa"}</option>`)
     .join("");
 }
 
@@ -1444,6 +1450,11 @@ function renderDetailPanel() {
   // The providers page can change a data class or publish a chain: read both again when leaving it.
   if (lastRenderedDetail === "providers" && state.detail !== "providers") queueMicrotask(() => { void checkModelRouterConnection(); });
   lastRenderedDetail = state.detail;
+  // The check on page load can run before the sign-in is ready (deep link): read the running route once per scope when this page opens.
+  if (state.detail === "modelRouter" && !state.modelRouterAdminResult && !state.modelRouterAdminBusy && isModelRouterAdminReady() && state.modelRouterAutoCheckedScope !== modelRouteScope()) {
+    state.modelRouterAutoCheckedScope = modelRouteScope();
+    queueMicrotask(() => { void checkModelRouterConnection(); });
+  }
   if (state.detail !== "traceExplorer") clearTraceQaPayload();
   syncStudioRoute();
   if (state.detail !== "feedback") window.NilazaFeedbackInbox?.clear();
