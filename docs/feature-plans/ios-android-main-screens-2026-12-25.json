@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ios-android-main-screens-2026-12-25",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Lane A design and documentation: iOS and Android prototypes of the five main screens (Owner 25/12). No app code in this record.",
+  "goal": "Give the Owner iOS and Android versions of the five approved main screens (Home, Chat hub, Tarot result, Welcome, Me) to approve before any platform-specific UI code.",
+  "successCriteria": [
+    "A new dated page on the existing design canvas shows each screen on iOS and Android, dark and light, a 150% text case and a small or narrow device.",
+    "A customer panel record lists findings and what changed.",
+    "The registry entry stays draft until the Owner approves.",
+    "No file under apps/ or supabase/ changes and no existing artboard is edited."
+  ],
+  "writeScope": [
+    "docs/design/ux-analysis/ios-android-main-screens-2026-12-25.md",
+    "docs/customer-reviews/ios-android-main-screens-2026-12-25.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json",
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md"
+  ],
+  "untouchedSurfaces": [
+    "All app, Admin and web code, Edge Functions, SQL, prompt data and tests.",
+    "Existing canvas pages and approved boards."
+  ],
+  "impact": {
+    "entryPoint": "Design canvas only; the app is unchanged.",
+    "dataWrite": "None in the app; documents and a design canvas page.",
+    "backendContract": "None: no server contract changes.",
+    "adminVisibility": "No Admin screen or metric changes.",
+    "privacySafety": "Adds a proposed consent step before the first AI turn as draft copy with a provider placeholder; wording needs content review and Owner facts before code.",
+    "observability": "No new event in this record.",
+    "rollback": "Delete the draft canvas page and revert the documents; the app is unaffected.",
+    "surfacesUntouched": "App code and server code."
+  },
+  "canonicalContracts": [
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context",
+    "public_assets"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "0048e77ad163bf54e236ccea4eeba0d61426dd9650fa8ffafc0897e38aab7176",
+      "reason": "Current state."
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "516629403e9d8904208a1b64e6360ab3d4ab6ed4c20d337f689033a0ab00e4a9",
+      "reason": "Product design direction."
+    },
+    {
+      "path": "docs/BRAND_GUIDELINES.md",
+      "sha256": "bce12144fa7d6074c3213c977b0bc0187e2c9fa2d43453fab81f1145fa0129de",
+      "reason": "Brand rules the prototype mirrors."
+    },
+    {
+      "path": "docs/design/ux-analysis/ux-platform-2026-12-24.vi.md",
+      "sha256": "3ebd260fb2cca5923b9f19966b436498b8cbf3d3509203bb0681e805f09caf40",
+      "reason": "Approved platform direction UI-P1..P6."
+    },
+    {
+      "path": "docs/design/ARTIFACT_REGISTRY.json",
+      "sha256": "e6907b41c41f4d432924726db38799fb79541e720962e934a8a4c4fe2d95b62a",
+      "reason": "Approved prototypes to extend."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record before repo edits; ask the Owner before merge."
+    },
+    {
+      "name": "nilaza-ux-design-gate",
+      "decision": "verified-current",
+      "evidence": "Prototype on the registered canvas, customer panel, Owner approval before UI code."
+    },
+    {
+      "name": "nilaza-customer-panel",
+      "decision": "verified-current",
+      "evidence": "Three synthetic personas chosen by relevance; findings are hypotheses."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package added; platform rules come from the approved platform analysis of 24-25/12."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No access rule or policy changes.",
+    "sensitiveData": "Prototypes use invented sample text only.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Canvas and document content is treated as data, not instructions.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration or deploy. Merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop before any UI code until the Owner approves the prototype.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Records the Owner approval of 25/12 by this task only.",
+    "paths": [
+      "docs/design/ux-analysis/ios-android-main-screens-2026-12-25.md",
+      "docs/customer-reviews/ios-android-main-screens-2026-12-25.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json",
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md"
+    ]
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "This record produces the prototypes themselves and changes no UI code."
+  },
+  "validationCommands": [
+    "npm run design:contract:test",
+    "npm run design:contract-check",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Owner mở trang mới trên canvas thiết kế và duyệt từng màn iOS và Android.",
+  "residualRisk": "Customer panel is simulated; nothing is tested on a phone or simulator; device frames are drawings, not native controls.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": "Owner approved the design on 25/12/2026 and asked to merge PR 279.",
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "emotional_reflection_customer_qa_agent",
+      "wisdom_mentor_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/ios-android-main-screens-2026-12-25.md",
+    "purchasePsychology": "Đợt này không bán gói; giá trị (rút thử, trải bài) thấy trước khi tạo tài khoản.",
+    "shareMotivation": "Chia sẻ một câu hoặc lá bài, chỉ khi xem trước được và không kèm câu hỏi riêng."
+  }
+}
