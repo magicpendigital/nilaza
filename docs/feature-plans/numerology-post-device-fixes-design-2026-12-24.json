@@ -40,7 +40,7 @@
   {
    "path": "AGENTS.md",
    "reason": "Quy tắc repo và lệnh kiểm.",
-   "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff"
+   "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d"
   },
   {
    "path": "docs/PLAN_QC_PROTOCOL.md",
@@ -55,12 +55,12 @@
   {
    "path": "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
    "reason": "Các khối cũ của tab Bạn còn nằm dưới báo cáo.",
-   "sha256": "d7cdc802913eb4285ebeab105f9aabe75143402cf98ada6e84f32a4f534b0cd7"
+   "sha256": "703b93a9248d0b973d85ee1472e66ffdb79aa3ff1acfd2bbfba4e0d8776e9d4d"
   },
   {
    "path": "apps/mobile/src/features/numerology/NumerologyReport.tsx",
    "reason": "Mục lục, chia đoạn và nút Viết vào Nhật ký hiện tại.",
-   "sha256": "d46befec678ba5f56ee377d8c74e450e04d0ad27c160a1c9fca939dffeb4822c"
+   "sha256": "e0bb572793b89d48716b89620e16e2889034bc1219a57779712a94ad141f0ea4"
   }
  ],
  "skillReview": [
@@ -136,7 +136,7 @@
    "docs/design/ux-analysis/numerology-post-device-fixes-2026-12-24.md",
    "docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md"
   ],
-  "note": "Chỉ tài liệu; hồ sơ lập trước khi sửa."
+  "note": "Chỉ tài liệu; hồ sơ lập trước khi sửa. 26/12: làm mới sourceReview sau khi ghép main (AGENTS.md, apps/mobile/src/features/numerology/NumerologyScreen.tsx, apps/mobile/src/features/numerology/NumerologyReport.tsx)."
  },
  "note": "Lô thiết kế, không mã."
 }
