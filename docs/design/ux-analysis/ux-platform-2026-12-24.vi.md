@@ -2,15 +2,16 @@
 
 Bản đầy đủ (bảng từng thành phần, điều kiện App Store, nguồn): tài liệu Claude «Nilaza · Phương án UI/UX Android và iOS», <https://claude.ai/artifact/XgLAx7gFQbayJS5aqpyEtK> (riêng tư của Owner). Tệp này chỉ giữ phần một phiên sau cần.
 
-**Trạng thái:** đề xuất, **Owner chưa duyệt**. Phương án B (5 đợt) vẫn là kế hoạch hiện hành cho tới khi Owner trả lời mục UI-P trong `docs/OWNER_QUEUE.md`. Đây không phải duyệt thiết kế: đổi giao diện vẫn qua `nilaza-ux-design-gate`.
+**Trạng thái:** Owner **chốt ngày 25/12/2026** cả sáu mục UI-P trong `docs/OWNER_QUEUE.md`. Phương án B (5 đợt) vẫn hiện hành, với thứ tự mới dưới đây. Đây không phải duyệt thiết kế: đổi giao diện vẫn qua `nilaza-ux-design-gate`.
 
 **Sự kiện mới:** Owner báo 24/12 đã đăng ký Apple Developer, chờ duyệt trong 2 ngày làm việc.
 
-## Đề xuất
+## Hướng đã chốt
 
 - Một thương hiệu (màu, chữ, tranh, câu chữ), khung điều khiển theo hệ điều hành (tab, quay lại, tấm trượt, bộ chọn, biểu tượng, chuyển động). Kính mờ Liquid Glass chỉ ở lớp điều hướng trên iOS.
 - Thứ tự: bản thử TestFlight trên Expo 54 → Đợt 1.2, 1.4 → nâng Expo 58 (lô riêng) → Đợt 1.3 bằng thư viện điều hướng gốc → Đợt 2 và nộp App Store → Đợt 3.
 - Lý do đổi thứ tự: điều hướng tự viết ở 1.3 sẽ phải bỏ khi thêm vuốt quay lại và tab gốc.
+- Bản iOS đầu: chỉ đăng nhập email, chưa phát hành ở EU, dẫn bằng tự nhìn lại thay vì tarot.
 
 ## Đọc mã ngày 24/12 (chưa chạy trên máy)
 

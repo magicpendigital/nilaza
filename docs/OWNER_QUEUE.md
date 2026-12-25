@@ -9,7 +9,7 @@
 | # | Câu hỏi cho Owner | Đề xuất của điều phối viên | Cần duyệt riêng sau đó |
 |---|---|---|---|
 | Q1 | Premium: (a) closed test chạy `all_premium` như hiện nay, chốt bán ở cổng Production; hay (b) làm trọn Nil + RevenueCat trước closed test | (a); làm Nil/billing song song 14 ngày closed test. Trái chữ quyết định 15/11 «bán Premium từ bản đầu», cần Owner xác nhận | Có: SQL, deploy, sản phẩm Play/RevenueCat khi làm |
-| Q2 | Đăng nhập Apple và iOS | Hoãn iOS đến sau Play Production; chỉ làm khi Owner đăng ký Apple Developer | Có: tài khoản Apple, chứng chỉ, nộp duyệt |
+| Q2 | Đăng nhập Apple và iOS | ✅ 25/12 thay bằng UI-P1 (làm song song) và UI-P4 (bản đầu chỉ email). Đề xuất cũ: hoãn iOS đến sau Play Production | Có: tài khoản Apple, chứng chỉ, nộp duyệt |
 | Q3 | Đợt 2 Soi chiếu (Big Five, Enneagram, Rune, Bói Kiều): chưa có mã, chỉ có cờ | Hoãn sau Play Production; mỗi tính năng cần thiết kế và duyệt nội dung | Không (khi làm: bản vẽ + `nilaza-content-review`) |
 | Q4 | Xóa hai hàm stub `generate-today-pulse`, `group-chat-orchestrator` trên Singapore (không nơi nào gọi) | Đồng ý xóa. Đối chiếu 19/12: hai hàm **không có** trên Singapore, chỉ còn mã trong repo | Có: xóa mã trong repo (không cần xóa trên máy chủ) |
 | Q5 | Trần chi phí AI toàn hệ thống: mức mỗi ngày và hành vi khi chạm trần | Owner chọn số; đề xuất «tạm dừng AI, báo thân thiện, giữ nội dung tĩnh» | Có: SQL + deploy (lô 2.2) |
@@ -39,18 +39,18 @@ Mã đã xong trên nhánh `claude/oracle-server-os` (chưa deploy, chưa thử 
 | OS4 | ✅ Owner 21/12: nâng lên 3 thẻ mỗi lượt Oracle (`ORACLE_MAX_TOOLS = 3`, đã làm trong mã; chờ deploy cùng OS3) | — | — |
 | OS5 | ✅ Owner 21/12: dọn chữ thẻ máy chủ cho khớp app, và đổi «Hội đồng 3 góc nhìn» thành «Hội đồng» (đã làm trong mã; chờ duyệt gộp) | — | — |
 
-### UI-P. UI/UX Android + iOS (đề xuất 24/12/2026) — chờ Owner
+### UI-P. UI/UX Android + iOS — ✅ Owner chốt 25/12/2026
 
-[Tóm tắt](design/ux-analysis/ux-platform-2026-12-24.vi.md). Owner báo đã đăng ký Apple Developer (chờ duyệt), nên Q2 cần quyết lại.
+Owner đồng ý cả sáu đề xuất. Đây là chốt hướng và thứ tự ([tóm tắt](design/ux-analysis/ux-platform-2026-12-24.vi.md)), không phải duyệt thiết kế hay phát hành: tài khoản, chứng chỉ, TestFlight và nộp duyệt vẫn cần duyệt riêng.
 
-| # | Câu hỏi cho Owner | Đề xuất |
-|---|---|---|
-| UI-P1 | Bỏ «hoãn iOS sau Play Production», làm song song? | Có |
-| UI-P2 | Một thương hiệu chung, khung điều khiển theo từng hệ điều hành? | Có |
-| UI-P3 | Nâng Expo 58 và đổi điều hướng trước Đợt 2 (đổi thứ tự phương án B)? | Có |
-| UI-P4 | Bản iOS đầu chỉ đăng nhập email? | Có |
-| UI-P5 | Chưa phát hành iOS ở EU lúc đầu? | Có |
-| UI-P6 | Trên iOS dẫn bằng tự nhìn lại thay vì tarot (rủi ro quy tắc 4.3(b))? | Có |
+| # | Đã chốt |
+|---|---|
+| UI-P1 | ✅ Bỏ «hoãn iOS sau Play Production»; làm iOS song song với Android |
+| UI-P2 | ✅ Một thương hiệu chung, khung điều khiển theo từng hệ điều hành |
+| UI-P3 | ✅ Nâng Expo 58 và đổi điều hướng trước Đợt 2 (đổi thứ tự phương án B) |
+| UI-P4 | ✅ Bản iOS đầu chỉ đăng nhập email |
+| UI-P5 | ✅ Chưa phát hành iOS ở EU lúc đầu |
+| UI-P6 | ✅ Trên iOS dẫn bằng tự nhìn lại thay vì tarot (rủi ro quy tắc 4.3(b)) |
 
 ## B. Việc chỉ Owner làm được (agent không làm thay)
 

@@ -3,16 +3,20 @@
   "taskId": "ux-platform-plan-2026-12-24",
   "ownerAgent": "orchestrator_claude_session",
   "lane": "Documentation only: a proposal for the Android and iOS design language and roadmap (Owner request 24/12). No app code.",
-  "goal": "Record the review of the plan and work in progress and a proposed Android and iOS UI/UX direction, with the decisions the Owner still has to make.",
+  "goal": "Record the review of the plan and work in progress, the Android and iOS UI/UX direction, and the Owner decisions UI-P1..P6 of 25/12.",
   "successCriteria": [
-    "A short Vietnamese summary states the proposal as not approved and links the full document.",
-    "PLAN.md and docs/OWNER_QUEUE.md show the open decisions.",
+    "A short Vietnamese summary states the direction and the Owner decision, and links the full document.",
+    "PLAN.md, docs/OWNER_QUEUE.md and the priority lines in the agent instructions show the decision that iOS runs in parallel.",
     "No file under apps/ or supabase/ changes."
   ],
   "writeScope": [
     "docs/design/ux-analysis/ux-platform-2026-12-24.vi.md",
     "PLAN.md",
-    "docs/OWNER_QUEUE.md"
+    "docs/OWNER_QUEUE.md",
+    "CLAUDE.md",
+    "AGENTS.md",
+    "docs/HANDOFF_CURRENT_STATE.vi.md",
+    "docs/design/ux-analysis/ux-review-2026-12-23.vi.md"
   ],
   "untouchedSurfaces": [
     "All app, Admin and web code, Edge Functions, SQL, prompt data and tests.",
@@ -37,7 +41,7 @@
   "sourceReview": [
     {
       "path": "AGENTS.md",
-      "sha256": "8d56826ae7f1c1ed3f78c57204ccf3a6ad2d7246d9e3cbde0a9d777de8f44aff",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
       "reason": "Repository rules."
     },
     {
@@ -52,12 +56,12 @@
     },
     {
       "path": "PLAN.md",
-      "sha256": "08db290063ceebcada55f6fa0f461d1ef3d746473c2c09f098c3df0e2b108cd1",
+      "sha256": "ad76c0b9f2f671cc9d12190ee5d89100db38b716cce485c79dc5c47e7a21da04",
       "reason": "Current state and parallel sessions."
     },
     {
       "path": "docs/design/ux-analysis/ux-review-2026-12-23.vi.md",
-      "sha256": "2c657decaaab8d14c46d4b797bbb402389cfa9e7a1106828942a2b734a64b01a",
+      "sha256": "0f2da4a6e687eb9b228631c1bb0e2df15791cc01350c0ad09cb675d3f9d4755d",
       "reason": "Approved plan B and phase gates."
     },
     {
@@ -124,7 +128,11 @@
     "paths": [
       "docs/design/ux-analysis/ux-platform-2026-12-24.vi.md",
       "PLAN.md",
-      "docs/OWNER_QUEUE.md"
+      "docs/OWNER_QUEUE.md",
+      "CLAUDE.md",
+      "AGENTS.md",
+      "docs/HANDOFF_CURRENT_STATE.vi.md",
+      "docs/design/ux-analysis/ux-review-2026-12-23.vi.md"
     ]
   },
   "designReview": {
@@ -135,7 +143,7 @@
     "npm run validate:governance",
     "node scripts/feature-preflight.mjs --ci --base origin/main"
   ],
-  "managerTestPath": "Owner đọc tài liệu và trả lời các câu UI-P1 đến UI-P6.",
+  "managerTestPath": "Owner đã trả lời UI-P1 đến UI-P6 ngày 25/12; đọc lại mục UI-P trong hàng chờ.",
   "residualRisk": "Nothing was built or tried on a phone; some 2027 dates come from secondary sources.",
   "externalActions": {
     "databaseWrite": false,
