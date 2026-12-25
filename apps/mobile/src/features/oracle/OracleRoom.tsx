@@ -270,7 +270,7 @@ export function OracleRoom({
           <View style={styles.banner}>
             <Text style={styles.bannerText}>{banner.text}</Text>
             {banner.actionLabel ? (
-              <Pressable accessibilityRole="button" onPress={banner.onAction} style={styles.bannerButton}>
+              <Pressable hitSlop={2} accessibilityRole="button" onPress={banner.onAction} style={styles.bannerButton}>
                 <Text style={styles.bannerButtonText}>{banner.actionLabel}</Text>
               </Pressable>
             ) : null}
@@ -309,10 +309,10 @@ export function OracleRoom({
                 >
                   {onRateTurn ? (
                     <>
-                      <Pressable accessibilityLabel={language === "vi" ? "Phản hồi hữu ích" : "Mark as useful"} accessibilityRole="button" onPress={() => onRateTurn(turn.id, "useful")} style={styles.rateButton}>
+                      <Pressable hitSlop={2} accessibilityLabel={language === "vi" ? "Phản hồi hữu ích" : "Mark as useful"} accessibilityRole="button" onPress={() => onRateTurn(turn.id, "useful")} style={styles.rateButton}>
                         <Ionicons name="thumbs-up-outline" size={18} color={colors.gold} />
                       </Pressable>
-                      <Pressable accessibilityLabel={language === "vi" ? "Phản hồi chưa hữu ích" : "Mark as not useful"} accessibilityRole="button" onPress={() => onRateTurn(turn.id, "not_useful")} style={styles.rateButton}>
+                      <Pressable hitSlop={2} accessibilityLabel={language === "vi" ? "Phản hồi chưa hữu ích" : "Mark as not useful"} accessibilityRole="button" onPress={() => onRateTurn(turn.id, "not_useful")} style={styles.rateButton}>
                         <Ionicons name="thumbs-down-outline" size={18} color={colors.gold} />
                       </Pressable>
                     </>

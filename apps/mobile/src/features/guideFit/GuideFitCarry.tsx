@@ -38,7 +38,7 @@ export function GuideFitCarryRow({ language, ticked, onToggle, onBack }: GuideFi
           testID="guide-fit-carry-switch"
         />
       </View>
-      <Pressable accessibilityRole="link" onPress={onBack} style={s.back} testID="guide-fit-back">
+      <Pressable hitSlop={2} accessibilityRole="link" onPress={onBack} style={s.back} testID="guide-fit-back">
         <Text style={s.backText}>{guideFitText("GF-17", language)}</Text>
       </Pressable>
     </View>
@@ -53,10 +53,10 @@ export function GuideFitCarryLine({ language, onView, onRemove }: GuideFitCarryL
     <View style={s.line} testID="guide-fit-carry-line">
       <Text style={s.lineText}>{guideFitText("GF-47", language)}</Text>
       <View style={s.lineButtons}>
-        <Pressable accessibilityRole="button" onPress={onView} style={s.textButton} testID="guide-fit-carry-view">
+        <Pressable hitSlop={2} accessibilityRole="button" onPress={onView} style={s.textButton} testID="guide-fit-carry-view">
           <Text style={s.textButtonLabel}>{guideFitText("GF-50", language)}</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" onPress={onRemove} style={s.textButton} testID="guide-fit-carry-remove">
+        <Pressable hitSlop={2} accessibilityRole="button" onPress={onRemove} style={s.textButton} testID="guide-fit-carry-remove">
           <Text style={s.textButtonLabel}>{guideFitText("GF-51", language)}</Text>
         </Pressable>
       </View>

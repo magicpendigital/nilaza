@@ -188,7 +188,7 @@ export function NumerologyReport({ map, language, storage, onRequestReport, onWr
         <Text style={s.secondaryText}>{text.consentCancel}</Text>
       </Pressable>
       {onOpenPrivacy ? (
-        <Pressable testID="numerology-report-privacy" accessibilityRole="link" onPress={onOpenPrivacy} style={s.link}>
+        <Pressable hitSlop={2} testID="numerology-report-privacy" accessibilityRole="link" onPress={onOpenPrivacy} style={s.link}>
           <Text style={s.linkText}>{`${page.page.privacyLink} ›`}</Text>
         </Pressable>
       ) : null}
@@ -340,7 +340,7 @@ export function NumerologyReport({ map, language, storage, onRequestReport, onWr
                   </View>
                 )) : null}
                 {next ? (
-                  <Pressable testID={`numerology-report-next-${id}`} accessibilityRole="button" onPress={() => jump(next)} style={s.next}>
+                  <Pressable hitSlop={2} testID={`numerology-report-next-${id}`} accessibilityRole="button" onPress={() => jump(next)} style={s.next}>
                     <Text style={s.linkText}>{`${fill(page.page.next, { title: `${position + 2} · ${reportSectionTitle(next, language)}` })} ›`}</Text>
                   </Pressable>
                 ) : null}
@@ -353,11 +353,11 @@ export function NumerologyReport({ map, language, storage, onRequestReport, onWr
       <View testID="numerology-report-saved" style={s.footerRow}>
         <Text style={s.hint}>{page.page.saved}</Text>
         {live && state.kind === "idle" ? (
-          <Pressable testID="numerology-report-action" accessibilityRole="button" onPress={() => { setDeleting(false); setState({ kind: "consent" }); }} style={s.link}>
+          <Pressable hitSlop={2} testID="numerology-report-action" accessibilityRole="button" onPress={() => { setDeleting(false); setState({ kind: "consent" }); }} style={s.link}>
             <Text style={s.linkText}>{text.regenerate}</Text>
           </Pressable>
         ) : null}
-        <Pressable testID="numerology-report-delete" accessibilityRole="button" onPress={() => setDeleting(true)} style={s.link}>
+        <Pressable hitSlop={2} testID="numerology-report-delete" accessibilityRole="button" onPress={() => setDeleting(true)} style={s.link}>
           <Text style={[s.linkText, s.dangerText]}>{page.page.remove}</Text>
         </Pressable>
       </View>
@@ -390,7 +390,7 @@ export function ReportToc({ language, selected, onPick, idPrefix = "" }: { langu
       {reportSectionIds.map((id, index) => {
         const on = id === selected;
         return (
-          <Pressable key={id} testID={`${idPrefix}numerology-report-chip-${id}`} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => onPick(id)} style={[s.chip, on && s.chipOn]}>
+          <Pressable hitSlop={{ bottom: 4, top: 4 }} key={id} testID={`${idPrefix}numerology-report-chip-${id}`} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => onPick(id)} style={[s.chip, on && s.chipOn]}>
             <Text maxFontSizeMultiplier={1.3} style={[s.chipText, on && s.chipTextOn]}>{`${index + 1} · ${chips[id]}`}</Text>
           </Pressable>
         );

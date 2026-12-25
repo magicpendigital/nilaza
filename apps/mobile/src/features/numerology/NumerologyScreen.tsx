@@ -295,10 +295,10 @@ function Input({ language, birthDate, birthPrefilled, name, onBirthDate, onName,
         </Pressable>
         {!ready ? <Text style={[s.hint, s.gapTop, s.center]}>{vi ? "Nhập ngày sinh hợp lệ để xem bản đồ." : "Enter a valid birth date to see the map."}</Text> : null}
         <View style={s.links}>
-          <Pressable accessibilityRole="button" accessibilityState={{ disabled: !ready }} disabled={!ready} onPress={() => onCompute(false)} style={[s.link, !ready && s.disabled]}>
+          <Pressable hitSlop={{ top: 4 }} accessibilityRole="button" accessibilityState={{ disabled: !ready }} disabled={!ready} onPress={() => onCompute(false)} style={[s.link, !ready && s.disabled]}>
             <Text style={s.linkText}>{vi ? "Chưa muốn nhập tên? Xem các số từ ngày sinh trước" : "Not ready to add a name? See the birth-date numbers first"}</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityState={{ expanded: how }} onPress={() => setHow((value) => !value)} style={s.link}>
+          <Pressable hitSlop={{ bottom: 4 }} accessibilityRole="button" accessibilityState={{ expanded: how }} onPress={() => setHow((value) => !value)} style={s.link}>
             <Text style={[s.linkText, s.linkSoft]}>{vi ? "Nilaza tính thế nào?" : "How does Nilaza work this out?"}</Text>
           </Pressable>
         </View>
@@ -354,7 +354,7 @@ function SectionBar({ value, onChange, language }: { value: ResultSection; onCha
       {items.map((item) => {
         const on = item.id === value;
         return (
-          <Pressable key={item.id} testID={`numerology-section-${item.id}`} accessibilityRole="tab" accessibilityState={{ selected: on }}
+          <Pressable hitSlop={{ bottom: 4, top: 4 }} key={item.id} testID={`numerology-section-${item.id}`} accessibilityRole="tab" accessibilityState={{ selected: on }}
             onPress={() => onChange(item.id)} style={[s.segment, grid && s.segmentGrid, on && s.segmentOn]}>
             <Text numberOfLines={grid ? 2 : 1} maxFontSizeMultiplier={capChrome} style={[s.segmentText, grid && s.center, on && s.segmentTextOn]}>{item.label}</Text>
           </Pressable>
@@ -403,7 +403,7 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
               <Text style={s.heroLabel}>{kindTitle("lifePath", language)}</Text>
               <Text style={s.heroTitle}>{lifeBlock.title}</Text>
               {onShare ? (
-                <Pressable testID="numerology-hero-share" accessibilityRole="button" onPress={onShare} style={s.heroShare}>
+                <Pressable hitSlop={4} testID="numerology-hero-share" accessibilityRole="button" onPress={onShare} style={s.heroShare}>
                   <Ionicons name="share-outline" size={16} color={colors.ivory} />
                   <Text style={s.heroShareText}>{pageCopy(language).page.share}</Text>
                 </Pressable>
@@ -411,7 +411,7 @@ function Result({ map, language, section, onShare, onAddName, onCompared, onRequ
             </View>
           </View>
           {hasReport ? (
-            <Pressable testID="numerology-hero-compare" accessibilityRole="button" onPress={onCompare} style={s.compareRow}>
+            <Pressable hitSlop={2} testID="numerology-hero-compare" accessibilityRole="button" onPress={onCompare} style={s.compareRow}>
               <Text style={[s.heroBody, s.flex]}>{pageCopy(language).page.compare}</Text>
               <Text style={s.compareText}>{`${pageCopy(language).page.compareOpen} ›`}</Text>
             </Pressable>
@@ -692,7 +692,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   tileFrom: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 11.5 },
   tileKind: { color: colors.textSoft, fontFamily: typography.bodyFontFamily, fontSize: 13, marginTop: 4 },
   tileNumber: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 36, lineHeight: 42, marginTop: 2 },
-  addName: { backgroundColor: "transparent", borderStyle: "dashed", borderColor: alpha(colors.gold, 0.5), justifyContent: "center", minHeight: 44 },
+  addName: { backgroundColor: "transparent", borderStyle: "dashed", borderColor: alpha(colors.gold, 0.5), justifyContent: "center", minHeight: 48 },
   addNameText: { color: colors.gold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 13.5, lineHeight: 19 },
   twoCol: { flexDirection: "row", gap: 10 },
   pro: { padding: 14, borderRadius: radius.card, backgroundColor: alpha(colors.tealOnDark, 0.12), gap: 6 },

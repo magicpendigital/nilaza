@@ -28,7 +28,7 @@ export function GoalsScreen({ language, choices, selected, saving, error, onTogg
         {choices.map((goal) => {
           const active = selected.includes(goal.id);
           return (
-            <Pressable key={goal.id} accessibilityRole="checkbox" accessibilityState={{ checked: active }} onPress={() => onToggle(goal.id)} style={[styles.chip, active && styles.chipActive]}>
+            <Pressable hitSlop={{ bottom: 2, top: 2 }} key={goal.id} accessibilityRole="checkbox" accessibilityState={{ checked: active }} onPress={() => onToggle(goal.id)} style={[styles.chip, active && styles.chipActive]}>
               <Text style={[styles.chipText, active && styles.chipTextActive]}>{goal.label}</Text>
             </Pressable>
           );

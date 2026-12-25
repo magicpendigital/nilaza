@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
-import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
+import { Pressable, StyleSheet, Switch, Text, useWindowDimensions, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { LARGE_FONT_SCALE } from "../../a2ui/cardSpec";
 import { layout, radius, typography, type Palette } from "../../theme";
 import { useTheme, useThemedStyles } from "../../themeContext";
 import type { Language } from "../../types";
@@ -51,12 +52,13 @@ export type ProfileHomeProps = {
 function Row({ icon, title, detail, onPress, right, danger, testID }: { icon: keyof typeof Ionicons.glyphMap; title: string; detail?: string; onPress?: () => void; right?: ReactNode; danger?: boolean; testID?: string }) {
   const { colors } = useTheme();
   const s = useThemedStyles(makeStyles);
+  const large = useWindowDimensions().fontScale >= LARGE_FONT_SCALE;
   const body = (
     <>
       <Ionicons name={icon} size={19} color={danger ? colors.errorText : colors.gold} />
       <View style={s.flex}>
         <Text style={[s.rowTitle, danger && s.danger]}>{title}</Text>
-        {detail ? <Text numberOfLines={2} style={s.rowDetail}>{detail}</Text> : null}
+        {detail ? <Text numberOfLines={large ? undefined : 2} style={s.rowDetail}>{detail}</Text> : null}
       </View>
       {right ?? (onPress ? <Ionicons name="chevron-forward" size={18} color={colors.textFaint} /> : null)}
     </>
@@ -104,7 +106,7 @@ export function ProfileHome(props: ProfileHomeProps) {
             {props.onWhoAmI ? <Text style={s.whoAmI}>{vi ? "Tôi là ai ›" : "Who am I ›"}</Text> : null}
           </View>
         </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel={vi ? "Sửa tên và ngôn ngữ" : "Edit name and language"} onPress={props.onEdit} style={s.edit}>
+        <Pressable hitSlop={4} accessibilityRole="button" accessibilityLabel={vi ? "Sửa tên và ngôn ngữ" : "Edit name and language"} onPress={props.onEdit} style={s.edit}>
           <Text style={s.editText}>{vi ? "Sửa" : "Edit"}</Text>
         </Pressable>
       </View>
@@ -152,7 +154,7 @@ export function ProfileHome(props: ProfileHomeProps) {
             {dailyReminderTimes.map((time) => {
               const active = time.hour === reminder.hour && time.minute === reminder.minute;
               return (
-                <Pressable key={reminderTimeLabel(time)} accessibilityRole="radio" accessibilityState={{ checked: active }}
+                <Pressable hitSlop={{ bottom: 4, top: 4 }} key={reminderTimeLabel(time)} accessibilityRole="radio" accessibilityState={{ checked: active }}
                   onPress={() => props.onReminderChange({ ...reminder, ...time, enabled: true })} style={[s.time, active && s.timeActive]}>
                   <Text style={[s.timeText, active && s.timeTextActive]}>{reminderTimeLabel(time)}</Text>
                 </Pressable>
@@ -206,7 +208,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
   statValue: { color: colors.ivory, fontFamily: typography.headlineRegularFontFamily, fontSize: 26 },
   statLabel: { color: colors.textSmall, fontFamily: typography.bodyFontFamily, fontSize: 12 },
   section: { gap: 8 },
-  kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" },
+  kicker: { color: colors.labelGold, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 12, letterSpacing: 1.5, textTransform: "uppercase" },
   card: { borderRadius: radius.card, backgroundColor: colors.cardDark, overflow: "hidden" },
   row: { minHeight: layout.minimumTouchTarget + 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: "row", alignItems: "center", gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.hairline },
   rowTitle: { color: colors.ivory, fontFamily: typography.bodySemiBoldFontFamily, fontSize: 14.5 },

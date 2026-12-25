@@ -28,10 +28,6 @@ export * from "./StateFrame";
 type IconName = any;
 type StatusTone = "good" | "warn" | "bad" | "neutral" | "accent";
 
-function iconAccessibilityLabel(name: IconName) {
-  return String(name).replace(/-outline$/, "").replace(/-/g, " ");
-}
-
 export function TopBar({
   title,
   leftIcon,
@@ -42,23 +38,26 @@ export function TopBar({
   onRight
 }: {
   title: string;
-  leftIcon?: IconName;
-  rightIcon?: IconName;
-  leftLabel?: string;
-  rightLabel?: string;
   onLeft?: () => void;
   onRight?: () => void;
-}) {
+} & (
+  // An icon needs its spoken name, in the app language.
+  | { leftIcon?: undefined; leftLabel?: string }
+  | { leftIcon: IconName; leftLabel: string }
+) & (
+  | { rightIcon?: undefined; rightLabel?: string }
+  | { rightIcon: IconName; rightLabel: string }
+)) {
   const styles = useThemedStyles(makeStyles);
   const leftAction = leftIcon && onLeft ? (
-    <Pressable hitSlop={8} accessibilityLabel={leftLabel ?? iconAccessibilityLabel(leftIcon)} accessibilityRole="button" onPress={onLeft} style={styles.topIconButton}>
+    <Pressable hitSlop={8} accessibilityLabel={leftLabel} accessibilityRole="button" onPress={onLeft} style={styles.topIconButton}>
       <Ionicons name={leftIcon} size={24} style={styles.topIcon} />
     </Pressable>
   ) : (
     <View style={styles.topIconButton} />
   );
   const rightAction = rightIcon && onRight ? (
-    <Pressable hitSlop={8} accessibilityLabel={rightLabel ?? iconAccessibilityLabel(rightIcon)} accessibilityRole="button" onPress={onRight} style={styles.topIconButton}>
+    <Pressable hitSlop={8} accessibilityLabel={rightLabel} accessibilityRole="button" onPress={onRight} style={styles.topIconButton}>
       <Ionicons name={rightIcon} size={24} style={styles.topIcon} />
     </Pressable>
   ) : (
@@ -104,27 +103,27 @@ export function FadeInView({ children, style }: { children: ReactNode; style?: a
   );
 }
 
-export function GlassTopBar({ title, leftIcon, rightIcon, onLeft, onRight }: { title: string; leftIcon: IconName; rightIcon: IconName; onLeft?: () => void; onRight?: () => void }) {
+export function GlassTopBar({ title, leftIcon, leftLabel, rightIcon, rightLabel, onLeft, onRight }: { title: string; leftIcon: IconName; leftLabel: string; rightIcon: IconName; rightLabel: string; onLeft?: () => void; onRight?: () => void }) {
   const { colors } = useTheme();
   const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.glassTopBar}>
-      <Pressable hitSlop={8} accessibilityLabel={iconAccessibilityLabel(leftIcon)} accessibilityRole="button" onPress={onLeft} style={styles.glassIconButton}>
+      <Pressable hitSlop={8} accessibilityLabel={leftLabel} accessibilityRole="button" onPress={onLeft} style={styles.glassIconButton}>
         <Ionicons name={leftIcon} size={22} color={colors.ivory} />
       </Pressable>
       <Text style={styles.glassTitle}>{title}</Text>
-      <Pressable hitSlop={8} accessibilityLabel={iconAccessibilityLabel(rightIcon)} accessibilityRole="button" onPress={onRight} style={styles.glassIconButton}>
+      <Pressable hitSlop={8} accessibilityLabel={rightLabel} accessibilityRole="button" onPress={onRight} style={styles.glassIconButton}>
         <Ionicons name={rightIcon} size={22} color={colors.ivory} />
       </Pressable>
     </View>
   );
 }
 
-export function IconButton({ accessibilityLabel, name, onPress }: { accessibilityLabel?: string; name: IconName; onPress: () => void }) {
+export function IconButton({ accessibilityLabel, name, onPress }: { /** Spoken name in the app language. */ accessibilityLabel: string; name: IconName; onPress: () => void }) {
   const { colors } = useTheme();
   const styles = useThemedStyles(makeStyles);
   return (
-    <Pressable hitSlop={8} accessibilityLabel={accessibilityLabel ?? iconAccessibilityLabel(name)} accessibilityRole="button" style={styles.iconButton} onPress={onPress}>
+    <Pressable hitSlop={8} accessibilityLabel={accessibilityLabel} accessibilityRole="button" style={styles.iconButton} onPress={onPress}>
       <Ionicons name={name} size={24} color={colors.ivory} />
     </Pressable>
   );
@@ -545,7 +544,7 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     borderBottomColor: colors.border,
     borderBottomWidth: 1,
     flexDirection: "row",
-    height: 56,
+    minHeight: 56,
     justifyContent: "space-between",
     // Match the compact 16px content gutter so the header never creates a
     // 4px horizontal overflow when the browser scrollbar reduces clientWidth.
