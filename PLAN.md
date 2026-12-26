@@ -73,10 +73,10 @@ Bảng rà soát 30/10: 107 mục, **53 xong / 36 một phần / 18 chưa làm**
 - 🟡 AI 22/12: Lô B (#260): Sonnet 5.5 (effort thấp) + dự phòng DeepSeek; DB chưa đổi, còn M1–M4 ([hàng chờ](docs/OWNER_QUEUE.md)). Lô C (#265): Admin chọn model từ danh sách; hàm admin-ai-provider-models deploy 24/12; admin-model-router-config deploy 25/12 (v18); P4–P5 chờ Owner. Nhãn «chưa có khóa» sửa (#278). [Hồ sơ C](docs/feature-plans/admin-model-picker-2026-12-22.json).
 - 🟡 Màn «Gói của bạn» và nhãn «Thông báo» (17/12, PR #218); P3, P6, S24, S25, S27, S29 chờ lô sau — [hồ sơ](docs/feature-plans/customer-plan-screen-lot1-2026-12-17.json).
 - 🟡 «Hai hệ cùng nhìn bạn»: 72 khối còn là bản nháp, màn ghi «Bản thử» — [hồ sơ](docs/feature-plans/two-systems-h0-h1-2026-11-28.json).
-- 🟡 Thông báo: nhắc cục bộ chạy; đẩy/email phía máy chủ chưa có nguồn gửi, cron, FCM; `notificationDeviceId()` đã cấp mã riêng từng máy (lô 1.4, 19/12).
+- 🟡 Thông báo: nhắc cục bộ chạy; đẩy/email phía máy chủ chưa có nguồn gửi, cron, FCM (nút «bật thông báo» báo lỗi trên AAB 13 vì thiếu FCM, Owner 26/12). Owner chọn làm trọn: [kế hoạch N0–N4](docs/proposals/PUSH_NOTIFICATIONS_PLAN_2026-12-26.vi.md), chờ trả lời 6 câu; chưa có mã.
 - ⬜ CH-12 bàn phím che ô nhập (cần máy Android thật) · HO-07 nối «lá hôm nay» với Tarot · JO-08 xuất Nhật ký · chữ lớn 150–200%, danh sách dài, màu cứng (~100 chỗ).
 - 🟡 Còn một phần trong backlog: TA-06, HO-04, JO-06, JO-07, JO-09, CH-13, N-04, PR-04, CO-03 (chi tiết trong JSON).
-- 🔍 Còn chờ ghi kết quả thử máy thật (tính năng mới đã «khá ổn» theo Owner 23/12) ([kịch bản mục 6](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)): Back, TalkBack, nhắc buổi sáng, chọn ngày giờ native, bàn phím, chữ lớn. Google Sign-In đã thử trên điện thoại thật 02–05/12 ([hồ sơ](docs/feature-plans/google-sign-in-2026-11-29.json)).
+- 🔍 Thử máy 26/12: H4, H7–H9 đúng; H2 (gõ XOÁ) đã sửa trên main, chưa vào AAB 13; H6 (màn sáng thiếu tương phản) chờ thiết kế. Còn chờ ghi: Back, TalkBack, nhắc buổi sáng, chọn ngày giờ native, bàn phím, chữ lớn ([kịch bản mục 6](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md)).
 - ⬜ Chưa làm: đăng nhập Apple (không có mã), đợt 2 Soi chiếu (Big Five, Enneagram, Rune, Bói Kiều: mới có cờ), Vận 9 như tính năng riêng (chỉ là mục trong hồ sơ Kinh Dịch), crash reporting, e2e trên thiết bị.
 
 ### Admin
