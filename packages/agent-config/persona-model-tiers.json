@@ -40,7 +40,7 @@
       "maxOutputTokens": 8000,
       "timeoutMs": 300000,
       "primaryShare": 0.65,
-      "costCapMicro": 30000,
+      "costCapMicro": 120000,
       "history": { "turns": 12, "chars": 2500 },
       "outputStyle": "knowledge"
     }

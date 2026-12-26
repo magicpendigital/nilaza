@@ -145,7 +145,7 @@ test("model tiers: no published version shows the code defaults, every tier fiel
     assert.ok(h.c.querySelector(`[data-pmt-tier="deep_knowledge"][data-pmt-path="${path}"]`), `deep_knowledge ${path}`);
   }
   assert.equal($(h, '[data-pmt-tier="deep_knowledge"][data-pmt-path="timeoutMs"]').value, "300");
-  assert.equal($(h, '[data-pmt-tier="deep_knowledge"][data-pmt-path="costCapMicro"]').value, "0.03");
+  assert.equal($(h, '[data-pmt-tier="deep_knowledge"][data-pmt-path="costCapMicro"]').value, "0.12");
   assert.equal($(h, '[data-pmt-tier="deep_knowledge"][data-pmt-path="primaryShare"]').value, "65");
   assert.equal($(h, '[data-pmt-step="deep_knowledge:0:model"]').value, "claude-sonnet-5-5");
   assert.equal($(h, '[data-pmt-step="deep_knowledge:1:model"]').value, "deepseek/deepseek-v4.1-flash");
@@ -155,7 +155,7 @@ test("model tiers: no published version shows the code defaults, every tier fiel
   assert.match(wait, /tối đa 135 s/);
   assert.match(wait, /Đặt 300 s nhưng gói Free chỉ cho 135 s/);
   assert.match(wait, /300 s cần chuyển Supabase sang gói trả phí/);
-  assert.match($(h, '[data-pmt-budget="deep_knowledge"]').textContent, /\$0\.03 mỗi tin nhắn/);
+  assert.match($(h, '[data-pmt-budget="deep_knowledge"]').textContent, /\$0\.12 mỗi tin nhắn/);
   const rows = [...h.c.querySelectorAll("[data-pmt-persona-row]")];
   assert.equal(rows.length, SEED.personas.length);
   assert.equal(rows.length, 19);

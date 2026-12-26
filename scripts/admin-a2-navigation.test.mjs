@@ -148,7 +148,7 @@ test("every manifest route stays reachable and every navigation item resolves to
 });
 
 // ---- Tính năng AI ----
-function featuresHarness({ capabilities = ["ai.read", "ai.manage"], switches, configs, rpc } = {}) {
+function featuresHarness({ capabilities = ["ai.read", "ai.manage"], switches, configs, rpc, routes } = {}) {
   const dom = new JSDOM('<!doctype html><body><main id="features"></main></body>', { url: "http://localhost/ai-studio.html#features", runScripts: "outside-only", pretendToBeVisual: true });
   openDoms.add(dom);
   const w = dom.window, c = w.document.querySelector("main"), calls = [];
@@ -163,6 +163,10 @@ function featuresHarness({ capabilities = ["ai.read", "ai.manage"], switches, co
     if (args[0] === "get_ai_feature_switches") return switchRows.map((row) => ({ ...row }));
     if (args[0] === "get_ai_feature_configs") return (configs ?? []).map((row) => ({ ...row }));
     throw Object.assign(Error("unexpected"), { code: "" });
+  };
+  if (routes) w.NilazaAdminRequest = async (url, init, capability) => {
+    calls.push(["request", url, init.method, capability]);
+    return { ok: true, json: async () => ({ status: "connected", routes: routes.map((row) => ({ ...row })) }) };
   };
   w.eval(read("apps/admin/env-band.js"));
   w.eval(read("apps/admin/unsaved-changes.js"));
@@ -191,7 +195,7 @@ test("AI features show one card per feature with code defaults when no configura
   assert.ok(h.card("ai_council").querySelector('[data-cfg-field="followUps"]'));
   assert.match(h.card("tarot_reading").textContent, /Đang chạy: mặc định trong mã/);
   assert.match(h.card("tarot_reading").textContent, /Nhóm dùng chung lượt\s*Chưa áp dụng/);
-  assert.match(h.card("tarot_reading").textContent, /Trần chi phí mỗi lượt\s*Chỉ áp cho chuỗi nhiều bước[^]*Mặc định: 0,02 USD/);
+  assert.match(h.card("tarot_reading").textContent, /Trần chi phí mỗi lượt\s*Mặc định: 0,05 USD/);
   assert.doesNotMatch(h.card("tarot_reading").textContent, /cần backend/);
   assert.equal(h.card("tarot_reading").querySelector("[data-cfg-review]").disabled, true, "nothing to publish before a draft exists");
   assert.equal(h.card("astrology_report").querySelector("[data-cfg-form]"), null, "the legacy report only has its switch");
@@ -524,7 +528,7 @@ test("Tổng quan Chi phí AI: table by feature, estimate and unverified labels,
   assert.match(rows[1], /giá chưa xác minh 1 lần/);
   assert.match(content(), /Giả định pilot Free: 1 USD\/ngày \(quyết định 15\/11, chưa cấu hình\)/);
   assert.match(content(), /g1-2026-10-02: 5,00 USD\/ngày, 50,00 USD\/14 ngày — chưa kích hoạt/);
-  assert.match(content(), /Trần mỗi lượt trong bộ định tuyến: 0,02 USD/);
+  assert.match(content(), /Trần mỗi lượt trong bộ định tuyến: 0,05 USD/);
   assert.match(content(), /cần ít nhất 5 người-ngày/);
   assert.match(content(), /Chạy thử của Admin \(không tính ở trên\): 2 lần/);
   assert.doesNotMatch(content(), /userId|user_id/);
@@ -555,9 +559,71 @@ test("trace detail keeps raw JSON collapsed under Chi tiết kỹ thuật and fe
   assert.match(feedback, /open: "Mới", investigating: "Đang xem", resolved: "Đã xong", dismissed: "Bỏ qua"/);
 });
 
-test("AI features show a stored cost cap instead of the code default", async () => {
-  const h = featuresHarness({ configs: [{ feature: "oracle_router", status: "active", version: 1, costCapMicro: 50000, copy: {} }] });
+// Design admin-costcap-1 (Owner 26/12/2026): the cost cap field and the check of the running chain.
+const chainRoute = (feature, models) => ({ feature, status: "active", version: "v1", steps: models.map(([provider, model]) => ({ provider, model, max_tokens: 2000, timeout_ms: 30000, temperature: 0.6 })) });
+const SONNET_CHAIN = [["anthropic", "claude-sonnet-5-5"], ["openrouter", "deepseek/deepseek-v4.1-flash"]];
+const capCheck = (h, id) => h.c.querySelector(`[data-cap-check="${id}"]`);
+const change = (h, selector) => h.c.querySelector(selector).dispatchEvent(new h.w.Event("change", { bubbles: true }));
+
+test("cost cap: the field says which steps of the running chain a cap would skip, and saves micro-USD", async () => {
+  const h = featuresHarness({ configs: [], routes: [chainRoute("oracle_router", SONNET_CHAIN), chainRoute("astrology_report", SONNET_CHAIN)],
+    rpc: async (name, params) => name === "save_ai_feature_config_draft"
+      ? { feature: params.feature_input, version: 1, status: "draft", costCapMicro: params.payload.costCapMicro, copy: {} } : undefined });
   await drain(h.dom);
-  assert.match(h.card("oracle_router").textContent, /Trần chi phí mỗi lượt[^]*0,05 USD/);
-  assert.match(h.card("persona_chat").textContent, /Hạng người dẫn có thể đặt ngân sách riêng/);
+  assert.deepEqual(plain(h.calls.filter((call) => call[0] === "request")), [["request", "https://etfajmrwyywokgafzxsb.supabase.co/functions/v1/admin-model-router-config", "GET", "ai.read"]]);
+  const field = "#cfg-oracle_router-costCapUsd";
+  assert.equal(h.c.querySelector(field).placeholder, "0,05");
+  assert.match(capCheck(h, "oracle_router").textContent, /Cả 2 bước đều nằm trong trần/);
+  typeInto(h, field, "0,02");
+  assert.match(capCheck(h, "oracle_router").textContent, /Với trần 0,02 USD, bước 1 sẽ bị bỏ qua/);
+  assert.deepEqual([...capCheck(h, "oracle_router").querySelectorAll("tbody tr")].map((row) => row.textContent.replace(/\s+/g, " ").trim()),
+    ["1 · Claude Sonnet 5.520000,02 USD Bị bỏ qua", "2 · DeepSeek V4.1 Flash2000dưới 0,001 USD Trong trần"]);
+  assert.match(capCheck(h, "astrology_insight").textContent, /Cả 2 bước/, "Astrology reads the astrology_report route");
+  assert.match(capCheck(h, "tarot_reading").textContent, /một model chính và một dự phòng nên trần chưa có tác dụng/);
+  typeInto(h, field, "0,001");
+  assert.match(capCheck(h, "oracle_router").textContent, /bước 1 sẽ bị bỏ qua/);
+  typeInto(h, field, "50");
+  change(h, field);
+  assert.equal(h.c.querySelector(field).hasAttribute("aria-invalid"), true);
+  assert.equal(h.c.querySelector('[data-cap-error="oracle_router"]').hidden, false);
+  assert.equal(capCheck(h, "oracle_router").textContent, "");
+  submit(h, '[data-cfg-form="oracle_router"]');
+  await drain(h.dom);
+  assert.equal(h.calls.filter((call) => call[0] === "save_ai_feature_config_draft").length, 0, "an out of range cap is not saved");
+  assert.match(h.card("oracle_router").textContent, /Trần chi phí: Nhập số từ 0,001 đến 1 USD/);
+  typeInto(h, field, "0.03");
+  submit(h, '[data-cfg-form="oracle_router"]');
+  await drain(h.dom);
+  const save = h.calls.find((call) => call[0] === "save_ai_feature_config_draft");
+  assert.equal(save[1].payload.costCapMicro, 30000);
+  assert.equal(h.c.querySelector(field).value, "0,03", "the saved draft fills the field");
+  h.dom.window.close();
+});
+
+test("cost cap: a raised cap is shown as a change before publishing, with what it allows", async () => {
+  const h = featuresHarness({ configs: [
+    { feature: "oracle_router", status: "draft", version: 2, costCapMicro: 100000, copy: {} },
+    { feature: "oracle_router", status: "active", version: 1, copy: {} }
+  ], routes: [] });
+  await drain(h.dom);
+  h.card("oracle_router").querySelector("[data-cfg-review]").click();
+  await drain(h.dom);
+  const dialog = h.c.querySelector("#ai-feature-dialog");
+  assert.match(dialog.querySelector("tr.changed").textContent, /Trần chi phí mỗi lượt\s*Mặc định: 0,05 USD\s*0,1 USD\s*Đổi/);
+  assert.match(dialog.textContent, /tối đa 0,1 USD thay vì 0,05 USD/);
+  h.dom.window.close();
+});
+
+test("cost cap: unreadable routes keep the field usable; a viewer gets no field", async () => {
+  const h = featuresHarness({ configs: [] });
+  await drain(h.dom);
+  assert.match(capCheck(h, "oracle_router").textContent, /Chưa kiểm được các bước/);
+  assert.match(h.card("persona_chat").textContent, /Người dẫn có hạng riêng dùng «Ngân sách mỗi tin nhắn»/);
+  assert.equal(h.card("numerology_report").querySelector('[data-cfg-field="costCapUsd"]'), null);
+  h.dom.window.close();
+  const viewer = featuresHarness({ capabilities: ["ai.read"], configs: [{ feature: "oracle_router", status: "active", version: 1, costCapMicro: 200000, copy: {} }], routes: [] });
+  await drain(viewer.dom);
+  assert.equal(viewer.c.querySelector('[data-cfg-field="costCapUsd"]'), null);
+  assert.match(viewer.card("oracle_router").textContent, /Trần chi phí mỗi lượt\s*0,2 USD/);
+  viewer.dom.window.close();
 });

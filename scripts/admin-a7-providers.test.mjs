@@ -114,7 +114,7 @@ test("A7: the chain editor allows at most 4 steps, listed models only, and warns
   const tarot = () => card(h, "tarot_reading");
   assert.equal(tarot().querySelectorAll(".chain-table tbody tr").length, 2, "legacy primary + fallback shown as 2 steps");
   assert.equal(tarot().querySelector('[data-chain-field="timeoutS"]').value, "40", "legacy wait 40 s");
-  assert.match(tarot().textContent, /Trần chi phí mỗi lượt: mặc định 0,02 USD, chưa sửa được ở Admin/);
+  assert.match(tarot().textContent, /Trần chi phí mỗi lượt: mặc định 0,05 USD, đổi được ở Tính năng AI/);
   click(h, '[data-chain-add="tarot_reading"]'); click(h, '[data-chain-add="tarot_reading"]');
   assert.equal(tarot().querySelectorAll(".chain-table tbody tr").length, 4);
   assert.equal(tarot().querySelector('[data-chain-add="tarot_reading"]').disabled, true, "no fifth step");

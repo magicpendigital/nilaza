@@ -25,23 +25,24 @@ Hai lưu ý:
 
 **Chưa biết:** tuyến và hạng nào đang chạy hay nằm nháp trên máy chủ. Cần Owner cho đọc CSDL (chỉ đọc), câu lệnh ở cuối tệp.
 
-## Đề xuất (chờ Owner duyệt)
+## Owner duyệt 26/12/2026 và đã làm trong mã
 
-1. **Trần mặc định 0,02 → 0,05 USD mỗi lượt.** Đủ cho 2000 token Sonnet kèm khoảng 45.000 chữ gửi đi. Đổi một hằng số trong mã, cần deploy lại các hàm AI (duyệt riêng). Bảng «Chi phí AI» còn đọc số 0,02 từ một hàm SQL, nên cần một migration nhỏ hoặc đổi Admin cho khớp.
-2. **Hạng «Tri thức sâu»: trần 0,03 → 0,12 USD mỗi tin nhắn**, giữ 8000 token. Owner tự đổi được ngay ở Admin → Hạng model người dẫn → «Ngân sách mỗi tin nhắn», không cần deploy. Muốn rẻ hơn: giảm còn 4000 token và đặt trần 0,08 USD.
-3. **Thêm ô «Trần chi phí mỗi lượt» trong Admin → Tính năng AI**, để tự chỉnh theo từng tính năng, không cần deploy (máy chủ đã nhận trường này, không cần SQL). Cần duyệt bản vẽ trước khi viết mã: [bản vẽ nháp 26/12](https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-cost-cap-2026-12-26).
+Owner duyệt cả ba phần và [bản vẽ](https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-cost-cap-2026-12-26) («Duyệt phương án»). **Chưa gộp vào `main`, chưa deploy.**
 
-Bản vẽ giải quyết ba điều: ô nằm ngay cạnh hạn mức và thời gian chờ (không phải đi tìm màn khác); ngay khi nhập, thấy bước nào của chuỗi sẽ bị bỏ qua và người dùng sẽ nhận câu trả lời nào; trần cao hơn được nhắc lại trong hộp phát hành vì là khoản tốn thêm. Bảng kiểm bước cần Admin đọc chuỗi đang chạy và bảng giá; nếu muốn làm gọn thì có thể chỉ làm ô nhập và câu cảnh báo. Đây là màn nội bộ nên không qua bảng khách hàng giả định.
+1. **Trần mặc định 0,02 → 0,05 USD mỗi lượt.** Đủ cho 2000 token Sonnet kèm khoảng 45.000 chữ gửi đi. Bảng «Chi phí AI» dùng hằng số của Admin (hàm SQL vẫn trả số cũ 20000; không cần migration).
+2. **Hạng «Tri thức sâu»: 0,03 → 0,12 USD mỗi tin nhắn** (mức mặc định trong mã), giữ 8000 token. Nếu Admin đã phát hành bảng hạng riêng thì bảng đó vẫn thắng mức mặc định.
+3. **Ô «Trần chi phí mỗi lượt (USD)»** trong Admin → Tính năng AI (0,001 đến 1 USD, để trống = mặc định). Máy chủ đã nhận trường này, không cần SQL. Ô chỉ ra bước nào của chuỗi đang chạy sẽ bị bỏ qua; hộp phát hành nhắc khi trần tăng. Bảng giá dùng để kiểm là bản sao của bảng máy chủ, có test giữ cho khớp.
+
+**Thứ tự khi phát hành:** gộp vào `main` là Admin staging tự deploy và hiện mức 0,05 ngay, nhưng máy chủ chỉ áp sau khi deploy lại hàm. Nên duyệt gộp và deploy cùng lúc. Hàm cần deploy: `admin-ai-eval-run`, `ai-astrology-insight`, `ai-council`, `ai-daily-insight`, `ai-numerology-message`, `ai-numerology-report`, `ai-oracle-turn`, `ai-persona-chat`, `ai-tarot-reading`.
 
 Trần là mức **tốn nhất dự kiến**, không phải số tiền thường chi. Ước lượng (chưa đo): một tin «Tri thức sâu» thường khoảng 0,02 đến 0,05 USD; mức tốn nhất khoảng 0,15 USD vì phần suy luận được cộng ngoài 8000 token và công thức dự kiến chưa tính phần đó.
 
-Hoàn tác: đặt lại số cũ trong Admin hoặc revert mã.
+Hoàn tác: đặt lại số cũ trong ô Admin, hoặc revert mã rồi deploy lại.
 
-## Đã sửa trong lô này (chỉ chữ Admin)
+## Đã kiểm và chưa kiểm
 
-- «Tính năng AI»: bỏ «Chưa áp dụng — cần backend (bước A7)», hiện trần máy chủ đang áp.
-- «Nhà cung cấp & Model»: bỏ «theo Tính năng AI» (ở đó chưa sửa được), nói rõ Sonnet 2000 token bị bỏ qua ở mức mặc định.
-- «Suy luận ẩn»: bỏ «Chỉ áp dụng với OpenRouter».
+- Đã kiểm trên máy: test bộ định tuyến và toàn bộ test hàm, test Admin, ảnh chụp màn hình với dữ liệu mẫu (máy tính và điện thoại).
+- Chưa kiểm: Admin staging thật, CSDL thật, gọi model thật.
 
 ## Câu lệnh đọc CSDL (chỉ đọc, cần Owner duyệt)
 

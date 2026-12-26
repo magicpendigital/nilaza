@@ -3,13 +3,13 @@
   "taskId": "cost-cap-sonnet-2026-12-26",
   "ownerAgent": "orchestrator_claude_session",
   "lane": "Admin + AI runtime: trần chi phí mỗi lượt làm Claude Sonnet bị bỏ qua trong chuỗi nhiều bước.",
-  "goal": "Xác minh lỗi trần chi phí (cost_cap), nêu đúng phạm vi ảnh hưởng, sửa ba chỗ chữ Admin đang nói sai, và đề xuất mức trần cùng ô nhập để Owner duyệt trước khi đổi hành vi tiêu tiền hay giao diện.",
+  "goal": "Sửa việc trần chi phí mỗi lượt làm Claude Sonnet bị bỏ qua: trần mặc định 0,05 USD, ngân sách hạng Tri thức sâu 0,12 USD, ô nhập trần trong Admin theo bản vẽ Owner duyệt 26/12, và chữ Admin nói đúng.",
   "successCriteria": [
-    "Màn Tính năng AI không còn ghi «Chưa áp dụng» cho trần chi phí; hiện giá trị máy chủ đang áp.",
-    "Màn Nhà cung cấp & Model nói đúng: trần mặc định 0,02 USD chưa sửa được ở Admin; Sonnet 2000 token bị bỏ qua.",
-    "Chú thích «Suy luận ẩn» không còn ghi «chỉ áp dụng với OpenRouter».",
-    "Có đề xuất kèm con số trong docs/proposals và một mục chờ Owner trong OWNER_QUEUE.",
-    "admin:check và admin:test xanh."
+    "Chuỗi nhiều bước có Claude Sonnet 5.5 2000 token không còn bị bỏ qua ở trần mặc định (test Deno).",
+    "Chuỗi hạng Tri thức sâu mặc định gọi được Sonnet với lịch sử dài (test Deno).",
+    "Admin → Tính năng AI có ô trần theo bản vẽ: lưu nháp, xem lại, phát hành; bảng kiểm bước; báo lỗi khi nhập sai.",
+    "Bảng giá trong Admin khớp bảng giá máy chủ (test).",
+    "admin:check, admin:test, test Deno liên quan xanh."
   ],
   "writeScope": [
     "apps/admin/ai-features.js",
@@ -22,20 +22,33 @@
     "docs/OWNER_QUEUE.md",
     "docs/proposals/COST_CAP_SONNET_2026-12-26.vi.md",
     "docs/design/ARTIFACT_REGISTRY.json",
-    "docs/design/SCREEN_CONTRACTS.json"
+    "docs/design/SCREEN_CONTRACTS.json",
+    "supabase/functions/_shared/model-router.ts",
+    "supabase/functions/_shared/model-router-steps_test.ts",
+    "supabase/functions/_shared/model-router-cost_test.ts",
+    "supabase/functions/_shared/feature-config.ts",
+    "packages/agent-config/persona-model-tiers.json",
+    "apps/admin/persona-model-tiers.js",
+    "apps/admin/overview.js",
+    "apps/admin/styles.css",
+    "scripts/admin-ai-cost.test.mjs",
+    "scripts/persona-model-tiers.test.mjs",
+    "scripts/admin-persona-model-tiers.test.mjs",
+    "apps/admin/workflow-catalog.js"
   ],
   "untouchedSurfaces": [
-    "Không đổi mã Edge Function, mức trần, SQL, cấu hình hay deploy trong lô này.",
-    "Không thêm ô nhập hay đổi bố cục/luồng Admin; chỉ vẽ mẫu nháp (trang admin-cost-cap-2026-12-26) và ghi vào sổ thiết kế ở trạng thái chờ duyệt."
+    "Không chạy SQL hay migration, không đổi hàm SQL get_ai_cost_summary (Admin tự hiện mức mặc định mới).",
+    "Không deploy Edge Function, không đổi cấu hình hay cài đặt trên máy chủ, không đọc cơ sở dữ liệu.",
+    "Báo cáo Thần số học giữ trần 0,10 USD đặt trong mã. Không đổi giá, hạn mức lượt hay màn hình của khách."
   ],
   "impact": {
-    "entryPoint": "Admin → Tính năng AI; AI Studio → Nhà cung cấp & Model và Model chính & dự phòng (lối vào không đổi).",
-    "dataWrite": "Không ghi dữ liệu.",
-    "backendContract": "Không đổi; chỉ đọc costCapMicro đã có trong get_ai_feature_configs.",
-    "adminVisibility": "Ba câu chữ nói đúng hành vi máy chủ.",
-    "privacySafety": "Không đổi dữ liệu gửi mô hình.",
-    "observability": "Không đổi; lý do bỏ bước đã ghi sẵn trong dấu vết (chain.skipped).",
-    "rollback": "Revert PR; Admin về chữ cũ."
+    "entryPoint": "Admin → Tính năng AI (thẻ từng tính năng, ô mới cạnh thời gian chờ). Máy chủ: bộ định tuyến chuỗi nhiều bước.",
+    "dataWrite": "Admin lưu cost_cap_micro vào bản nháp ai_feature_configs bằng hàm có sẵn; không đổi lược đồ.",
+    "backendContract": "Không đổi hợp đồng; save_ai_feature_config_draft đã nhận costCapMicro 1..1.000.000. Đổi hai giá trị mặc định trong mã.",
+    "adminVisibility": "Ô nhập, dòng so sánh trong hộp phát hành, bảng bước nào bị bỏ qua; trang Tổng quan và Nhà cung cấp nói mức mới.",
+    "privacySafety": "Không đổi dữ liệu gửi mô hình. Sonnet được gọi thay vì model dự phòng ở chuỗi nhiều bước, nên nhà cung cấp Anthropic nhận dữ liệu theo đúng tuyến đã cấu hình và mức dữ liệu của Anthropic.",
+    "observability": "Không đổi; chain.costCapMicro và chain.skipped đã có trong dấu vết.",
+    "rollback": "Revert PR rồi triển khai lại hàm; hoặc đặt trần cũ trong Admin."
   },
   "canonicalContracts": [
     "supabase/functions/_shared/model-router.ts (runStepChain, DEFAULT_COST_CAP_MICRO)"
@@ -61,7 +74,7 @@
     },
     {
       "path": "supabase/functions/_shared/model-router.ts",
-      "sha256": "1bea01d7755622a64d420ab59967caf95f810784fb8d84dcf460080d18c5d227",
+      "sha256": "f425f020b799004981bdbae38eeda768f12dde323bc7dfb2ba3c18009daad3fb",
       "reason": "Cơ chế bỏ bước vì cost_cap (chỉ đọc)."
     },
     {
@@ -76,17 +89,17 @@
     },
     {
       "path": "packages/agent-config/persona-model-tiers.json",
-      "sha256": "4c9cf1f171f7a33ffae7479de78a6347d4bcdbf4e8d84b17d9525bd229af45f4",
+      "sha256": "d1f5cfc47aa269a5acfc764fdeaeedc2d71735e57a850e393486faeef62c7726",
       "reason": "Token và trần mặc định của hạng Tri thức sâu (chỉ đọc)."
     },
     {
       "path": "apps/admin/ai-features.js",
-      "sha256": "e53b0c7d50bcfce2f72af7a1ad68349440e0692481507a8be64374df87f2c54f",
+      "sha256": "8c9bedb3ef4368650c5db035a9e3df15f5e105f1b243a9ad9ea0053cdb7d7ee1",
       "reason": "Chữ được sửa."
     },
     {
       "path": "apps/admin/model-providers.js",
-      "sha256": "65ba2a5de9ab870dea9dec127cea2209696075ce0339981f81bec86c0c0d4797",
+      "sha256": "502e2ae753c5bf55f8e9e0fba694d993bae5abee8e73e5e0aae7b15eab7f2818",
       "reason": "Chữ được sửa."
     },
     {
@@ -99,7 +112,7 @@
     {
       "name": "nilaza-plan-qc",
       "decision": "verified-current",
-      "evidence": "Impact brief, hồ sơ lập trước khi sửa, đổi trần và giao diện đều chờ Owner; không merge, không deploy."
+      "evidence": "Impact brief, hồ sơ cập nhật và preflight trước khi sửa mã; bản vẽ được Owner duyệt trước; không merge, không deploy."
     },
     {
       "name": "nilaza-ai-runtime",
@@ -119,13 +132,13 @@
     }
   ],
   "securityReview": {
-    "authzRls": "Không đổi xác thực, RLS hay quyền.",
+    "authzRls": "Không đổi xác thực, RLS hay quyền; ô nhập dùng đúng quyền lưu nháp và phát hành sẵn có; đọc tuyến dùng ai.read.",
     "sensitiveData": "Không đọc hay ghi dữ liệu người dùng.",
     "secretsLogging": "Không đọc bí mật hay .env.",
-    "externalInput": "Giá trị costCapMicro từ máy chủ được định dạng thành số và đi qua hàm escape sẵn có.",
+    "externalInput": "Giá trị người quản trị nhập được kiểm 0,001..1 USD ở Admin và 1..1.000.000 ở hàm SQL; dữ liệu tuyến đọc từ máy chủ đi qua hàm escape.",
     "dependencies": "Không thêm hay nâng gói.",
     "migrationRelease": "Không migration, không deploy.",
-    "stopCondition": "Dừng nếu cần đọc CSDL, đổi mức trần, thêm ô nhập, chạy SQL hay deploy khi Owner chưa duyệt.",
+    "stopCondition": "Dừng nếu cần đọc CSDL, chạy SQL, deploy, đổi cài đặt hay gộp vào main khi Owner chưa duyệt riêng.",
     "unresolvedHighRisks": []
   },
   "workingTreeReview": {
@@ -140,7 +153,19 @@
       "docs/OWNER_QUEUE.md",
       "docs/proposals/COST_CAP_SONNET_2026-12-26.vi.md",
       "docs/design/ARTIFACT_REGISTRY.json",
-      "docs/design/SCREEN_CONTRACTS.json"
+      "docs/design/SCREEN_CONTRACTS.json",
+      "supabase/functions/_shared/model-router.ts",
+      "supabase/functions/_shared/model-router-steps_test.ts",
+      "supabase/functions/_shared/model-router-cost_test.ts",
+      "supabase/functions/_shared/feature-config.ts",
+      "packages/agent-config/persona-model-tiers.json",
+      "apps/admin/persona-model-tiers.js",
+      "apps/admin/overview.js",
+      "apps/admin/styles.css",
+      "scripts/admin-ai-cost.test.mjs",
+      "scripts/persona-model-tiers.test.mjs",
+      "scripts/admin-persona-model-tiers.test.mjs",
+      "apps/admin/workflow-catalog.js"
     ],
     "note": "Hồ sơ lập trước khi sửa; nhánh cắt từ origin/main 6f6624ea."
   },
@@ -150,10 +175,12 @@
     "npm run admin:check",
     "npm run admin:test",
     "node scripts/check-plan-size.mjs",
-    "npm run validate:governance"
+    "npm run validate:governance",
+    "deno test supabase/functions/_shared/",
+    "npm run design:contract-check"
   ],
-  "managerTestPath": "Sau khi gộp: mở Admin → Tính năng AI, dòng «Trần chi phí mỗi lượt» ghi «Mặc định: 0,02 USD» thay vì «Chưa áp dụng».",
-  "residualRisk": "Lỗi bỏ qua Sonnet CHƯA được sửa trong lô này; chưa đọc cấu hình đang chạy trên máy chủ; chưa thử Admin staging.",
+  "managerTestPath": "Sau khi gộp và triển khai hàm: Admin → Tính năng AI → thẻ bất kỳ, nhập trần 0,02 thấy cảnh báo (nếu tính năng có chuỗi), nhập 0,05 rồi Lưu nháp và Xem lại & phát hành.",
+  "residualRisk": "Chưa đọc tuyến đang chạy trên máy chủ; chưa thử Admin staging hay gọi model thật; chi phí mỗi lượt có thể tăng tới mức trần mới. Admin hiện mức 0,05 ngay khi gộp, còn máy chủ chỉ áp sau khi triển khai lại hàm.",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false,
@@ -161,8 +188,23 @@
   },
   "note": "Không deploy, không SQL, không bí mật. Mỗi push lên main tự deploy Admin staging; chưa merge khi Owner chưa duyệt.",
   "designReview": {
-    "exempt": true,
-    "exemptReason": "Sửa ba câu chữ nói sai về hành vi máy chủ; không đổi bố cục hay luồng. Ô nhập trần chi phí không nằm trong lô này."
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-cost-cap-2026-12-26",
+    "screens": [
+      "A trần quá thấp",
+      "B đủ trần",
+      "C để trống",
+      "D nhập sai",
+      "E chưa dùng chuỗi",
+      "F không đọc được chuỗi",
+      "G chỉ xem",
+      "H hộp xem lại",
+      "I điện thoại 390px"
+    ],
+    "contractScreens": [
+      "admin-costcap-1"
+    ],
+    "ownerApprovalReference": "Owner 26/12/2026 trong phiên: «Duyệt phương án» sau câu hỏi duyệt phương án nâng trần và bản vẽ."
   },
   "customerReview": {
     "exempt": true,
