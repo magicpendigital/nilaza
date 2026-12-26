@@ -640,6 +640,20 @@
         "docs/feature-plans/numerology-post-device-fixes-design-2026-12-24.json",
         "docs/feature-plans/numerology-post-device-fixes-2026-12-25.json"
       ]
+    },
+    {
+      "id": "admin-cost-cap-2026-12-26",
+      "title": "Admin: ô «Trần chi phí mỗi lượt» trong «Tính năng AI» (26/12)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-cost-cap-2026-12-26",
+      "screens": [
+        "Ô nhập trần trong «Hạn mức & thời gian chờ», bảng kiểm từng bước của chuỗi (bước nào bị bỏ qua), trạng thái đủ trần / để trống / nhập sai / chưa dùng chuỗi / không đọc được chuỗi / chỉ xem, hộp xem lại trước khi phát hành, khung điện thoại 390px (board admin-costcap-1)"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2026-12-26",
+      "approvalNote": "Owner 26/12/2026 trong phiên: «Duyệt phương án» (trả lời câu «Bạn duyệt phương án nâng trần và bản vẽ ô Trần chi phí mỗi lượt không?»). Duyệt này cho phép viết mã, không phải gộp, deploy hay phát hành. Màn nội bộ nên không qua bảng khách hàng. Mọi số trên bản vẽ là số mẫu tính từ bảng giá tham khảo trong repo; số mặc định trên bản vẽ (0,02) được đổi thành 0,05 theo cùng phương án.",
+      "featurePlans": [
+        "docs/feature-plans/cost-cap-sonnet-2026-12-26.json"
+      ]
     }
   ]
 }

@@ -469,6 +469,9 @@ test("Hidden reasoning is set per route, blocks a budget with no room for the an
   doc.querySelector('[data-detail="modelRouter"]').click();
   doc.querySelector('[data-detail="modelRouter"]').click();
   assert.equal(doc.querySelector("#reasoning-max-tokens").disabled, true);
+  // 26/12: the Anthropic, OpenAI, Gemini and DeepSeek adapters apply reasoning too.
+  assert.doesNotMatch(doc.body.textContent, /Chỉ áp dụng với OpenRouter/);
+  assert.match(doc.body.textContent, /gọi thẳng Anthropic thì được cộng thêm ngân sách suy luận/);
   change("#max-output-tokens", "2000");
   change("#reasoning-mode", "high");
   assert.match(doc.body.textContent, /Không đủ chỗ cho câu trả lời/);

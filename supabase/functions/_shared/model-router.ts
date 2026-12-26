@@ -415,7 +415,7 @@ export async function generateWithModelRoute(input: {
   deadlineMs?: number | null;
   /**
    * Admin A7: per-turn cost cap in micro-USD for step chains. Undefined reads ai_feature_configs.cost_cap_micro;
-   * when that is unset too, 20 000 (0.02 USD, Owner 04/11) applies. Routes without steps ignore it (today's behaviour).
+   * when that is unset too, DEFAULT_COST_CAP_MICRO applies. Routes without steps ignore it (today's behaviour).
    */
   costCapMicro?: number | null;
   /** Tests and tools: provider switches/circuits to use instead of reading ai_providers. */
@@ -1035,8 +1035,12 @@ export function experimentTraceMetadata(experiment: { campaignId: string; varian
   return experiment ? { campaignId: experiment.campaignId, variant: experiment.variant } : {};
 }
 
-/** Owner 04/11: a fallback step may cost more than the first, but one turn stays under 0.02 USD unless configured. */
-export const DEFAULT_COST_CAP_MICRO = 20_000;
+/**
+ * Per-turn cap of a step chain when nothing is configured. Owner 26/12/2026: 0.05 USD, up from 0.02 (04/11), which
+ * 2000 output tokens of claude-sonnet-5-5 alone reached, so such a step was always skipped. Mirrored in
+ * apps/admin (scripts/admin-ai-cost.test.mjs).
+ */
+export const DEFAULT_COST_CAP_MICRO = 50_000;
 
 /** P1-C: the turn's cost_source is the least certain of its calls. */
 const COST_SOURCE_RANK: Record<CostSource, number> = { reported: 0, estimated: 1, unknown: 2 };

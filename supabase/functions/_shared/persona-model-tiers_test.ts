@@ -10,6 +10,7 @@ import {
   tierMetadata,
   tierRoute
 } from "./persona-model-tiers.ts";
+import { projectCallCostMicro, referencePrice } from "./provider-registry.ts";
 
 function assert(value: unknown, label: string) { if (!value) throw new Error(label); }
 function equal(actual: unknown, expected: unknown, label: string) {
@@ -35,6 +36,16 @@ Deno.test("tiers: the knowledge guides (five books and four classic figures) use
     assert(tier.history === undefined && tier.outputStyle === "concise", "standard keeps 8 x 800 history and the concise style");
     assert(tierRoute(tier, 135_000) === undefined, "standard never overrides the active route");
   }
+});
+
+// Owner 26/12/2026: at 0.03 USD the 8000-token first step was always skipped, so these guides never reached Sonnet.
+Deno.test("tiers: the default deep_knowledge budget covers its first step with full history and a long system prompt", () => {
+  const tier = resolvePersonaTier(defaultPersonaTierConfig(), { id: "book-i-ching" });
+  const first = tier.steps![0];
+  const inputChars = tier.history!.turns * tier.history!.chars + 20_000;
+  const projected = projectCallCostMicro(referencePrice(first.provider, first.model), inputChars, tier.maxOutputTokens!);
+  assert(first.model === "claude-sonnet-5-5" && projected > 80_000, `projection ${projected}`);
+  assert(projected <= tier.costCapMicro!, `projection ${projected} over the budget ${tier.costCapMicro}`);
 });
 
 Deno.test("tiers: deadlines stay under the platform cap (Free plan 150 s)", () => {
