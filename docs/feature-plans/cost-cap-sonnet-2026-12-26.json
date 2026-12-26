@@ -34,7 +34,8 @@
     "scripts/admin-ai-cost.test.mjs",
     "scripts/persona-model-tiers.test.mjs",
     "scripts/admin-persona-model-tiers.test.mjs",
-    "apps/admin/workflow-catalog.js"
+    "apps/admin/workflow-catalog.js",
+    "supabase/functions/_shared/persona-model-tiers_test.ts"
   ],
   "untouchedSurfaces": [
     "Không chạy SQL hay migration, không đổi hàm SQL get_ai_cost_summary (Admin tự hiện mức mặc định mới).",
@@ -165,7 +166,8 @@
       "scripts/admin-ai-cost.test.mjs",
       "scripts/persona-model-tiers.test.mjs",
       "scripts/admin-persona-model-tiers.test.mjs",
-      "apps/admin/workflow-catalog.js"
+      "apps/admin/workflow-catalog.js",
+      "supabase/functions/_shared/persona-model-tiers_test.ts"
     ],
     "note": "Hồ sơ lập trước khi sửa; nhánh cắt từ origin/main 6f6624ea."
   },
