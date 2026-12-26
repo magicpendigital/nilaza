@@ -26,7 +26,8 @@ export async function deliverExport(json: string, filename: string, active: () =
   let retainForRecipient = false;
   try {
     file.create(); created = true;
-    file.write(json);
+    // Expo 58 makes write() asynchronous; sharing before it finishes would send an empty or partial file.
+    await file.write(json);
     if (!active()) throw new Error("Account closed during export");
     await Sharing.shareAsync(file.uri, { mimeType: "application/json", UTI: "public.json", dialogTitle: "Nilaza" });
     if (Platform.OS === "android") {

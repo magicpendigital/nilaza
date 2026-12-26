@@ -3,7 +3,7 @@ import renderer, { act } from "react-test-renderer";
 jest.mock("react-native", () => {
   const React = require("react");
   const component = (name: string) => ({ children, ...props }: any) => React.createElement(name, props, children);
-  return { Pressable: component("Pressable"), View: component("View"), Text: component("Text"), TextInput: component("TextInput"), StyleSheet: { create: (x: unknown) => x } };
+  return { Pressable: component("Pressable"), View: component("View"), Text: component("Text"), TextInput: component("TextInput"), StyleSheet: { create: (x: unknown) => x }, Platform: { OS: "android", select: (o: any) => o.android ?? o.default } };
 });
 jest.mock("../../../a2ui", () => {
   const React = require("react");

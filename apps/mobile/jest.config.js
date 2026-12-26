@@ -1,4 +1,8 @@
+const path = require("path");
 const expoPreset = require("jest-expo/jest-preset");
+
+// Resolve from this app, so the paths stay right when npm hoists a package to the repository root.
+const packageDir = (name) => path.dirname(require.resolve(`${name}/package.json`));
 
 module.exports = {
   ...expoPreset,
@@ -12,13 +16,13 @@ module.exports = {
     ...(expoPreset.moduleNameMapper ?? {}),
     "^@expo/vector-icons$": "<rootDir>/src/__mocks__/ExpoIcon.js",
     "^@expo/vector-icons/(.*)$": "<rootDir>/src/__mocks__/ExpoIcon.js",
-    "^react$": "<rootDir>/node_modules/react",
-    "^react/(.*)$": "<rootDir>/node_modules/react/$1",
-    "^react-test-renderer$": "<rootDir>/node_modules/react-test-renderer",
-    "^react-test-renderer/(.*)$": "<rootDir>/node_modules/react-test-renderer/$1",
+    "^react$": packageDir("react"),
+    "^react/(.*)$": `${packageDir("react")}/$1`,
+    "^react-test-renderer$": packageDir("react-test-renderer"),
+    "^react-test-renderer/(.*)$": `${packageDir("react-test-renderer")}/$1`,
     "^react-native/Libraries/EventEmitter/NativeEventEmitter$": "<rootDir>/src/__mocks__/NativeEventEmitter.js",
-    "^react-native$": "<rootDir>/node_modules/react-native",
-    "^react-native/(.*)$": "<rootDir>/node_modules/react-native/$1"
+    "^react-native$": packageDir("react-native"),
+    "^react-native/(.*)$": `${packageDir("react-native")}/$1`
   },
   setupFiles: ["<rootDir>/jest.bridge-setup.js", ...(expoPreset.setupFiles ?? [])],
   setupFilesAfterEnv: ["<rootDir>/jest.setup.js"]

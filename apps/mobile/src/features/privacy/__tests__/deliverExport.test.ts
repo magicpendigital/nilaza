@@ -1,10 +1,11 @@
 const mockFiles: any[] = [];
+const mockWrite = jest.fn();
 jest.mock("react-native", () => ({ Platform: { OS: "ios" } }));
 jest.mock("expo-sharing", () => ({ isAvailableAsync: jest.fn(async () => true), shareAsync: jest.fn(async () => undefined) }));
 jest.mock("expo-file-system", () => {
   class File {
     name: string; uri: string; exists = false;
-    create = jest.fn(() => { this.exists = true; }); write = jest.fn();
+    create = jest.fn(() => { this.exists = true; }); write = jest.fn((_text: string) => mockWrite());
     delete = jest.fn(() => { this.exists = false; });
     constructor(parent: any, name: string) { this.name = name; this.uri = `${parent.uri}/${name}`; mockFiles.push(this); }
   }
@@ -26,6 +27,17 @@ test("iOS sheet completion removes the private temp without claiming a saved cop
   await expect(deliverExport('{"fixture":true}', "nilaza-data-2026-10-01.json", () => true)).resolves.toBe("dialog_closed");
   expect(mockFiles[0].write).toHaveBeenCalledWith('{"fixture":true}');
   expect(mockFiles[0].delete).toHaveBeenCalledTimes(1);
+});
+test("the share sheet opens only after the file is fully written", async () => {
+  let finishWrite!: () => void;
+  mockWrite.mockImplementationOnce(() => new Promise<void>(done => { finishWrite = done; }));
+  const running = deliverExport("{}", "nilaza-data-2026-10-01.json", () => true);
+  await jest.advanceTimersByTimeAsync(0);
+  expect(mockWrite).toHaveBeenCalledTimes(1);
+  expect(Sharing.shareAsync).not.toHaveBeenCalled();
+  finishWrite();
+  await running;
+  expect(Sharing.shareAsync).toHaveBeenCalledTimes(1);
 });
 test("Android retains a readable file after chooser then expires it", async () => {
   (Platform as any).OS = "android";

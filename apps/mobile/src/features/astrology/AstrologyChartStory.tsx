@@ -1390,7 +1390,11 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   stageScrim: {
-    ...StyleSheet.absoluteFillObject,
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     backgroundColor: "rgba(7, 15, 16, 0.28)",
   },
   header: {

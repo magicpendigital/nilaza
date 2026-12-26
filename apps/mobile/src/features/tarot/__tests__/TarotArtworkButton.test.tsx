@@ -2,7 +2,7 @@ import React from "react";
 import renderer, { act } from "react-test-renderer";
 import { TarotArtworkButton } from "../TarotArtworkButton";
 
-jest.mock("react-native", () => ({ Pressable: "Pressable" }));
+jest.mock("react-native", () => ({ Pressable: "Pressable", Platform: { OS: "android", select: (o: any) => o.android ?? o.default } }));
 
 it("separates tap, long press and accessible preview without changing cards", () => {
   const onPress = jest.fn();
