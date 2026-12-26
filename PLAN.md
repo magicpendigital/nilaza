@@ -119,7 +119,7 @@ Các mục ⬜ ở AI/backend, Admin bảo mật và Phát hành lấy từ kế
 
 - **Mẫu iOS/Android 5 màn (duyệt 25/12, UI-IOS1–4):** còn chờ **tên nhà cung cấp AI đang bật** (chặn mã hộp đồng ý).
 - **Bản đồ số Lô 1 (duyệt gộp 24/12):** chưa thử máy Android. Owner còn quyết: tắt thẻ ở Hôm nay, đọc báo cáo khi hết Premium, giá/chu kỳ/hủy ở bước mua. Sau đó: A + D + C một phần, B sau chấm mù. Đề xuất: [nội dung](docs/proposals/NUMEROLOGY_REPORT_DEPTH_2026-12-22.vi.md), [sao/Tarot](docs/proposals/TAROT_ASTRO_DEPTH_2026-12-22.vi.md).
-- **Bản đồ số sau thử máy (25/12):** 5 điểm đã viết mã theo bản vẽ `num-fix-2026-12-24` (Owner duyệt 25/12), Owner duyệt gộp 26/12 (PR #284). Thử máy Android 25/12: Back (trước khi ghép main), Oracle, lưu rồi về đúng phần đã đúng; chưa thử chữ 150%, TalkBack, bản sáng. [Phản biện](docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md).
+- **Bản đồ số sau thử máy (25/12):** 5 điểm theo bản vẽ `num-fix-2026-12-24` đã gộp (PR #284); thử lại trên máy Android với `main` 26/12: Back về đúng báo cáo. Owner quyết 26/12: viết từ Hôm nay thì Back một lần về Hôm nay (PR #288, Owner duyệt gộp; chưa thử trên máy). Chưa thử chữ 150%, TalkBack, bản sáng. [Phản biện](docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md).
 
 Toàn bộ danh sách, mỗi mục một quyết định và việc cần duyệt riêng theo `CLAUDE.md`: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md). Việc đầu tiên: Q6 (đồng hồ closed test đã chạy chưa), Q1 (Premium), duyệt gộp lô 0.1.
 
