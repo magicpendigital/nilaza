@@ -200,6 +200,6 @@ export function useThemedStyles<T>(makeStyles: (colors: Palette) => T): T {
 
 /** Status bar that follows the palette of the place it is rendered in. */
 export function ThemedStatusBar() {
-  const { colors, scheme } = useTheme();
-  return <StatusBar barStyle={scheme === "light" ? "dark-content" : "light-content"} backgroundColor={colors.charcoal} />;
+  const { scheme } = useTheme();
+  return <StatusBar barStyle={scheme === "light" ? "dark-content" : "light-content"} />;
 }

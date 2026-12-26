@@ -3,7 +3,6 @@
     "name": "Nilaza",
     "slug": "nilaza",
     "version": "0.1.4",
-    "newArchEnabled": true,
     "orientation": "default",
     "scheme": "nilaza",
     "userInterfaceStyle": "dark",
