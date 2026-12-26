@@ -23,10 +23,11 @@
     "apps/mobile/src/",
     "apps/mobile/android/",
     "scripts/android-release-environment.ps1",
-    "PLAN.md"
+    "PLAN.md",
+    ".github/workflows/android-build.yml"
   ],
   "untouchedSurfaces": [
-    "Navigation, screen layout and copy, server, Admin screens, website source, content, billing products, EAS and Play settings, CI workflows."
+    "Navigation, screen layout and copy, server, Admin screens, website source, content, billing products, EAS and Play settings."
   ],
   "impact": {
     "entryPoint": "Same entry file, launch activity and both URL schemes; Back handling in MainActivity is unchanged.",
@@ -143,8 +144,8 @@
     },
     {
       "path": ".github/workflows/android-build.yml",
-      "sha256": "61bca4ac015c5d753ff53334fc334c50eb9b296c725a1d3da84a600c35399615",
-      "reason": "The CI job that compiles this change."
+      "sha256": "c34a1f684de6959ab6818902e8d8c21bb79fb72ac26ddaa5e6d46948840025ea",
+      "reason": "The CI job that compiles this change and prints what the built app declares."
     }
   ],
   "skillReview": [
