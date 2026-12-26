@@ -15,8 +15,8 @@ $javaExecutable = Join-Path $JavaHome 'bin/java.exe'
 $sdkManager = Join-Path $SdkRoot 'cmdline-tools/22.0/bin/sdkmanager.bat'
 if (-not (Test-Path -LiteralPath $javaExecutable)) { throw 'Required JDK 17 installation is missing.' }
 if (-not (Test-Path -LiteralPath $sdkManager)) { throw 'Pinned Android command-line tools 22.0 are missing.' }
-foreach ($component in @('build-tools/36.0.0', 'platforms/android-36', 'ndk/27.1.12297006', 'cmake/3.22.1', 'licenses')) {
-    if (-not (Test-Path -LiteralPath (Join-Path $SdkRoot $component))) { throw "SDK prerequisite missing: $component" }
+foreach ($component in @('build-tools/37.0.0', 'platforms/android-37*', 'ndk/27.1.12297006', 'cmake/3.22.1', 'licenses')) {
+    if (-not (Test-Path -Path (Join-Path $SdkRoot $component))) { throw "SDK prerequisite missing: $component" }
 }
 
 $environmentNames = @('JAVA_HOME', 'ANDROID_HOME', 'ANDROID_SDK_ROOT', 'GRADLE_USER_HOME', 'NODE_ENV', 'Path')

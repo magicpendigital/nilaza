@@ -71,3 +71,11 @@ jobs:
 
       - name: Verify the APK exists
         run: test -s apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
+
+      # Permissions, SDK levels, components and URL schemes of the merged manifest, for review in the log.
+      - name: Show what the built app declares
+        run: |
+          aapt2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2"
+          apk=apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          "$aapt2" dump badging "$apk" | grep -E "^(package|sdkVersion|minSdkVersion|targetSdkVersion|uses-|  uses-)"
+          "$aapt2" dump xmltree --file AndroidManifest.xml "$apk" | grep -E "E: |android:(name|scheme|host|exported|permission|allowBackup|foregroundServiceType)"

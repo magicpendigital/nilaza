@@ -14,7 +14,7 @@ global.__fbBatchedBridgeConfig = global.__fbBatchedBridgeConfig ?? {
         interfaceIdiom: "phone",
         isTesting: true,
         osVersion: "17.0",
-        reactNativeVersion: { major: 0, minor: 81, patch: 5, prerelease: null },
+        reactNativeVersion: { major: 0, minor: 88, patch: 2, prerelease: null },
         systemName: "iOS"
       },
       [],

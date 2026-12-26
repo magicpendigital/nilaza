@@ -101,6 +101,13 @@
     "deno": "^2.9.0",
     "supabase": "^2.108.0",
     "sharp": "^0.34.5",
-    "ajv": "8.17.1"
+    "ajv": "8.17.1",
+    "jsdom": "20.0.3"
+  },
+  "overrides": {
+    "react-native": "0.88.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@astrojs/language-server": "2.16.16"
   }
 }

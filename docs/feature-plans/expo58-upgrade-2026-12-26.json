@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "taskId": "expo58-upgrade-2026-12-26",
+  "ownerAgent": "expo58_upgrade_agent",
+  "lane": "Lane A/B mobile: step PR 2 of the Expo 58 upgrade (Owner UI-P3, 25/12), Expo 54 to Expo 58.",
+  "goal": "Move the mobile app to Expo 58 (React Native 0.88.2, React 19.3.0) with the native Android project merged by hand and no intended change to screens or flows.",
+  "successCriteria": [
+    "A clean npm ci installs one copy each of expo, react and react-native, and expo install --check has no unexplained difference.",
+    "Types, every mobile test (count not lower than before), the web export and the Android bundle pass on Expo 58; website, Admin and shared-package checks pass with the new lockfile.",
+    "The Android project follows the Expo 58 template while keeping the Android 16 Back handling, permission removals, schemes, BILLING, notification icon, version format and minification off.",
+    "The Android build workflow compiles the debug app after the coordinator pushes the branch."
+  ],
+  "writeScope": [
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "apps/mobile/package.json",
+    "apps/mobile/app.json",
+    "apps/mobile/tsconfig.json",
+    "apps/mobile/jest.config.js",
+    "apps/mobile/jest.setup.js",
+    "apps/mobile/jest.bridge-setup.js",
+    "apps/mobile/src/",
+    "apps/mobile/android/",
+    "scripts/android-release-environment.ps1",
+    "PLAN.md",
+    ".github/workflows/android-build.yml"
+  ],
+  "untouchedSurfaces": [
+    "Navigation, screen layout and copy, server, Admin screens, website source, content, billing products, EAS and Play settings."
+  ],
+  "impact": {
+    "entryPoint": "Same entry file, launch activity and both URL schemes; Back handling in MainActivity is unchanged.",
+    "dataWrite": "Same storage libraries and keys (async-storage stays 2.2.0); no stored format changes.",
+    "backendContract": "No request or response changes.",
+    "adminVisibility": "Nothing changes in Admin; App.tsx is unchanged, so its stored digest stays valid.",
+    "privacySafety": "Permission removals and allowBackup=false stay; the export still waits for the file write added in PR 0.",
+    "observability": "No new event or log.",
+    "rollback": "Revert the pull request: lockfile, package versions and android/ return together. A published build cannot be downgraded on Play, only rebuilt from the earlier commit with a higher versionCode.",
+    "surfacesUntouched": "Server, Admin screens, website source, content and billing."
+  },
+  "canonicalContracts": [
+    "docs/proposals/EXPO58_UPGRADE_PLAN_2026-12-25.vi.md sections 3 to 6, PR 2",
+    "docs/design/ux-analysis/ux-platform-2026-12-24.vi.md"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/proposals/EXPO58_UPGRADE_PLAN_2026-12-25.vi.md",
+      "sha256": "82171fefa706aa98e006129f06d3e8279cb544f9b9332e335e1dd2abad85460b",
+      "reason": "The plan this step follows: section 5 for android/, section 6 PR 2 for scope and stop conditions."
+    },
+    {
+      "path": "package.json",
+      "sha256": "b2e473de0b39c27fb871a9d9f54a473a288f0b8e3ad6116531e0aa0bf058cde3",
+      "reason": "Holds the overrides that keep one React and one React Native, and declares jsdom 20 which the Admin tests already imported undeclared."
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "caa48a7ab58f6ef8618d04668366d1ef3fd0d8512303d7eec9abdcd3e27f620c",
+      "reason": "Its extends of expo/tsconfig.base never resolved before; Expo 58 makes it resolve and gives the Deno tests browser-only types, so it is removed."
+    },
+    {
+      "path": "apps/mobile/package.json",
+      "sha256": "a6326ba2a6d55b2ab734fce43bcdc8d95247417499bea1e916694e5c37aebbac",
+      "reason": "Expo 58 package versions."
+    },
+    {
+      "path": "apps/mobile/app.json",
+      "sha256": "d4e1208abe8bede79023122a9deaffe6e43d0d27e2fc449992c8a4016776a293",
+      "reason": "newArchEnabled is no longer an Expo 58 field."
+    },
+    {
+      "path": "apps/mobile/tsconfig.json",
+      "sha256": "887515f047a6a2f8dc20e9c499edef57ba4037637b11901422f73b4366a0b971",
+      "reason": "Compatibility condition for the React Native 0.88 types."
+    },
+    {
+      "path": "apps/mobile/jest.config.js",
+      "sha256": "241e8937935a0e46cbebedef6b2b79345a83743c4ab7d7c652f5e58146df8718",
+      "reason": "Worklets resolver."
+    },
+    {
+      "path": "apps/mobile/jest.setup.js",
+      "sha256": "5b9e8b4f6fec782513d4799e987fedf169d43c802d4b88e263af85b07ca81e7d",
+      "reason": "Reanimated stand-in for Jest."
+    },
+    {
+      "path": "apps/mobile/jest.bridge-setup.js",
+      "sha256": "c34aa7d5a03166963da59ab47aa3047b6768e62d61ec9a675e4d18950a9ad89d",
+      "reason": "React Native version number seen by Jest."
+    },
+    {
+      "path": "apps/mobile/src/themeContext.tsx",
+      "sha256": "2a5dd2c2b4cefaf20d326a2597b01bc26be3229099d01aea8c9b532ff65515d2",
+      "reason": "StatusBar no longer takes backgroundColor."
+    },
+    {
+      "path": "apps/mobile/src/a2ui/keyboard.tsx",
+      "sha256": "bd526aa16d776bef701bf9030806082f9da22166536b9dd4542d993466e84836",
+      "reason": "How composers avoid the keyboard once older Android draws edge to edge too."
+    },
+    {
+      "path": "apps/mobile/android/app/src/main/AndroidManifest.xml",
+      "sha256": "ab7cf6ed02138e480133655634c6b8b3a9b86473cc512faa44266ef444f605dd",
+      "reason": "Permission removals, BILLING, schemes and notification icon to keep."
+    },
+    {
+      "path": "apps/mobile/android/app/src/main/java/app/nilaza/mobile/MainActivity.kt",
+      "sha256": "a777435f7a1a75e8dc1799d62b96c0b402c546a88eec2cab709fae2f83539db0",
+      "reason": "Android 16 Back handling, kept as is."
+    },
+    {
+      "path": "apps/mobile/android/app/src/main/java/app/nilaza/mobile/MainApplication.kt",
+      "sha256": "3738d8cd1b2a366774a5115b64c85024e8354eae2e39a35e46d97dc8639941df",
+      "reason": "Moves to the Expo 58 React host."
+    },
+    {
+      "path": "apps/mobile/android/app/build.gradle",
+      "sha256": "392d46df79676e6e16c4506845107500965bce98c0f2fa22ea35310b69b973c2",
+      "reason": "versionCode and versionName format, project root and minification switch."
+    },
+    {
+      "path": "scripts/validate-mobile-release-config.mjs",
+      "sha256": "47295509ae1ed2228c8a1cf6e53e6334e8b726ee0ef4da4a7c5e9e33607e26f6",
+      "reason": "Reads versionCode and versionName from Gradle."
+    },
+    {
+      "path": ".github/workflows/android-build.yml",
+      "sha256": "26adc6ee5d21bd21c237e2918511dd1624e5cef7fe1d53c0c19cd539c266a849",
+      "reason": "The CI job that compiles this change and prints what the built app declares."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before the first source edit and before the dependency install."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Versions read from the npm registry on 26/12/2026: expo latest 58.1.5, expo-template-bare-minimum sdk-58 58.0.41. Native files compared with that template, with the unpacked packages and with a throwaway prebuild made outside the repository. Jest moves to 30.5 because expo install --check expects it and jest-expo 58 leaves a failing exit code on Jest 29; TypeScript stays 5.9 (Expo suggests 6.0)."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://registry.npmjs.org/expo",
+      "checkedAt": "2026-12-26",
+      "reason": "Latest stable SDK and its bundled package versions."
+    },
+    {
+      "url": "https://registry.npmjs.org/expo-template-bare-minimum",
+      "checkedAt": "2026-12-26",
+      "reason": "Official Android project for SDK 58."
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No access rule changes.",
+    "sensitiveData": "No user data handled; storage and permissions stay the same.",
+    "secretsLogging": "No secret read; .env not read. CI signs with a throwaway debug key only.",
+    "externalInput": "Downloaded packages and changelogs were unpacked in a scratch folder and read as data.",
+    "dependencies": "Expo, React Native and their companion packages from the npm registry, pinned by the lockfile with integrity hashes.",
+    "migrationRelease": "No migration, deploy, EAS build or release. Merging to main redeploys Admin staging and does not change the tester build.",
+    "stopCondition": "Stop if react-native-share or react-native-purchases cannot work with AGP 9, or if a fix needs a visible change.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Clean at c9cf56c before this record was written.",
+    "paths": []
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "No screen, text or flow is meant to change. The status bar loses its background colour setting because React Native removed it; bars on Android 14 and lower become transparent like they already are on Android 15 and 16, which is a platform default to check on a phone."
+  },
+  "validationCommands": [
+    "npm ci (clean install from the new lockfile)",
+    "npm run mobile:check",
+    "npm --workspace apps/mobile test -- --runInBand",
+    "npx expo install --check",
+    "npx expo-doctor",
+    "npm run web:check",
+    "npm run web:build",
+    "npm run admin:check",
+    "npm run admin:test",
+    "npm run ai-operations:test",
+    "npm run core-extra:test",
+    "npm run mobile:release:config:check",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Chưa có bản để thử: sau khi gộp cần duyệt riêng một bản dựng nội bộ, rồi thử theo mục 7 của kế hoạch (Back, mép màn hình, bàn phím, đăng nhập, thông báo, chia sẻ ảnh, xuất dữ liệu, Premium).",
+  "residualRisk": "Not run on any phone. The native Android build is only checked by CI after push; iOS is not built at all and needs iOS 16.4 or later.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}
