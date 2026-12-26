@@ -144,7 +144,7 @@
     },
     {
       "path": ".github/workflows/android-build.yml",
-      "sha256": "c34a1f684de6959ab6818902e8d8c21bb79fb72ac26ddaa5e6d46948840025ea",
+      "sha256": "d8f8ff15ba6afc58d5bcd6a2e6c295e60985eba7c4a495ff2b1cb4d033856428",
       "reason": "The CI job that compiles this change and prints what the built app declares."
     }
   ],

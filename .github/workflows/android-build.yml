@@ -72,6 +72,12 @@ jobs:
           -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000
           -dname "CN=Android Debug,O=Android,C=US"
 
+      # The Expo 54 project still runs Jetifier, which ran out of the 2 GB heap on main.
+      - name: Give the Expo 54 comparison build more memory
+        if: matrix.ref != ''
+        working-directory: apps/mobile/android
+        run: printf '\norg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=512m\n' >> gradle.properties
+
       - name: Compile the debug app for one architecture
         working-directory: apps/mobile/android
         run: sh ./gradlew :app:assembleDebug -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace
