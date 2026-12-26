@@ -173,6 +173,9 @@ import { CardLibrary } from "./src/features/tarot/CardLibrary";
 import { ExploreHome } from "./src/features/explore/ExploreHome";
 import { NumerologyScreen } from "./src/features/numerology/NumerologyScreen";
 import { NumberMapHomeCard } from "./src/features/numerology/NumberMapHomeCard";
+import type { ReportPlace, ReportResume } from "./src/features/numerology/NumerologyReport";
+import { reportSectionIds } from "./src/features/numerology/aiPayload";
+import { pageCopy } from "./src/features/numerology/reportContent";
 import type { ReportStorage } from "./src/features/numerology/reportStore";
 import { loadSavedName } from "./src/features/numerology/store";
 import { BookQuoteScreen } from "./src/features/bookQuote/BookQuoteScreen";
@@ -2686,6 +2689,20 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   // "Đọc báo cáo" (Home) and "Xem lại" (Tôi là ai) open the Number Map scrolled to the saved report.
   const [numerologyOpenReport, setNumerologyOpenReport] = useState(false);
   useEffect(() => { if (screen !== "numerology") setNumerologyOpenReport(false); }, [screen]);
+  // Board numfix-Journal: a question of the report opens the writing box, and every way out of it leads back to part 7.
+  const [journalReturn, setJournalReturn] = useState<ReportPlace | null>(null);
+  const journalReturnSaved = useRef(false);
+  const [numerologyResume, setNumerologyResume] = useState<ReportResume | undefined>(undefined);
+  const [journalSavedNote, setJournalSavedNote] = useState(false);
+  // While a current report is on the Number Map, the floating Oracle button does not cover the text (board numfix-Main).
+  const [numerologyReportShown, setNumerologyReportShown] = useState(false);
+  useEffect(() => { if (screen !== "numerology") { setNumerologyResume(undefined); setJournalSavedNote(false); } }, [screen]);
+  useEffect(() => { if (screen !== "journal") setJournalReturn(null); }, [screen]);
+  useEffect(() => {
+    if (!journalSavedNote) return;
+    const timer = setTimeout(() => setJournalSavedNote(false), 5000);
+    return () => clearTimeout(timer);
+  }, [journalSavedNote]);
   const [astrologyReport, setAstrologyReport] = useState<AstrologyReport | null>(null);
   const [remoteZodiacPulse, setRemoteZodiacPulse] = useState<{ requestKey: string; pulse: ZodiacPulse } | null>(null);
   const [revealedTodayPulseKey, setRevealedTodayPulseKey] = useState<string | null>(null);
@@ -3726,6 +3743,15 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   const openAppearance = () => {
     dismissThemeNotice();
     openProfileSection("appearance");
+  };
+  /** Board numfix-Journal: every way out of the writing box opened from a report question goes back to that report. */
+  const returnToNumerologyReport = () => {
+    if (!journalReturn) return;
+    const saved = journalReturnSaved.current;
+    setNumerologyResume({ open: journalReturn.open, written: saved ? journalReturn.question : undefined });
+    setJournalReturn(null);
+    setJournalSavedNote(saved);
+    leaveScreen();
   };
   const openNumerologyReport = () => {
     setNumerologyOpenReport(true);
@@ -5903,7 +5929,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         : null;
   const fullChatMode = chatMode === "room" || chatMode === "council" || chatMode === "oracle" || chatMode === "councilLibrary" || chatMode === "oracleHistory" || chatMode === "oracleArchive";
   const showNavigation = screen !== "tarot" && !(screen === "chat" && fullChatMode);
-  const showOracleLauncher = showNavigation && !hasDedicatedGenerationSurface && screen !== "home" && screen !== "explore" && !(screen === "journal" && journalComposing);
+  const showOracleLauncher = showNavigation && !hasDedicatedGenerationSurface && screen !== "home" && screen !== "explore" && !(screen === "journal" && journalComposing) && !(screen === "numerology" && numerologyReportShown);
   const navigation = (
     <AdaptiveNavigation
       items={tabs.map(item => ({ id: item, icon: tabIcon(item), label: tabLabel(item, language) }))}
@@ -5912,6 +5938,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
       chrome={navigationChrome}
       onSelect={item => {
         returnsRef.current = [];
+        // A tab press forgets the way back, so the writing box no longer offers one.
+        setJournalReturn(null);
         if (item === "chat") {
           setChatMode("list");
           setChatHandoffContext(undefined);
@@ -6088,8 +6116,14 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
               onEvent={(name, metadata) => recordEvent(name, metadata)}
               onRequestPrivateMessage={tarotServerMode ? (payload) => requestNumerologyMessage(payload, backendOptions) : undefined}
               onRequestReport={tarotServerMode ? (payload) => requestNumerologyReport(payload, backendOptions) : undefined}
-              onWriteJournal={writeInJournal}
+              onWriteJournal={(prompt, place) => {
+                journalReturnSaved.current = false;
+                setJournalReturn(place ?? null);
+                writeInJournal(prompt);
+              }}
               onOpenJournal={() => writeInJournal(null)}
+              resume={numerologyResume}
+              onCurrentReportChange={setNumerologyReportShown}
               openOnTime={numerologyFromTarot}
               openReport={numerologyOpenReport}
               premiumLocked={premiumOnSale && displayedTier === "free"}
@@ -6239,6 +6273,8 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 onComposingChange={setJournalComposing}
                 composePrompt={journalPrompt}
                 onComposeDone={() => setJournalPrompt(null)}
+                returnLabel={journalReturn ? pageCopy(language).page.backToReport.replace("{n}", String(reportSectionIds.indexOf("questions") + 1)) : undefined}
+                onReturn={journalReturn ? returnToNumerologyReport : undefined}
                 entries={hiddenJournalId ? journalEntries.filter((entry) => entry.id !== hiddenJournalId) : journalEntries}
                 initialSelectedEntryId={journalEntryToOpen}
                 draftStore={journalDraftStore}
@@ -6253,7 +6289,12 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                     || ((type === "oracle_turn" || type === "oracle_handoff") && (oracleTurns.some(item => item.id === entry.sourceId)
                       || oracleHistory.history.conversations.some(chat => chat.turns.some(item => item.id === entry.sourceId))));
                 }}
-                onCreateNote={(draft) => saveJournal({ ...draft, sourceType: "manual", sourceId: nowId(), sourceSnapshot: { type: "manual_note" } })}
+                onCreateNote={async (draft) => {
+                  // From the report the note gets its own «Đã lưu vào Nhật ký · Xem» back on the report.
+                  const saved = await saveJournal({ ...draft, sourceType: "manual", sourceId: nowId(), sourceSnapshot: { type: "manual_note" } }, { quiet: Boolean(journalReturn) });
+                  if (saved) journalReturnSaved.current = true;
+                  return saved;
+                }}
                 onUpdate={updateJournalEntry}
               />
             )}
@@ -6425,6 +6466,13 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
             <Text style={[styles.toastText, styles.flex]}>{language === "vi" ? "Đã xóa mục Nhật ký." : "Journal entry deleted."}</Text>
             <Pressable accessibilityRole="button" onPress={undoJournalDelete} hitSlop={8} style={styles.undoButton}>
               <Text style={styles.undoText}>{language === "vi" ? "Hoàn tác" : "Undo"}</Text>
+            </Pressable>
+          </View>
+        ) : journalSavedNote ? (
+          <View testID="journal-saved-note" style={[styles.toast, styles.undoToast]} accessibilityLiveRegion="polite">
+            <Text style={styles.toastText}>{pageCopy(language).page.savedToast}</Text>
+            <Pressable accessibilityRole="button" onPress={() => { setJournalSavedNote(false); writeInJournal(null); }} hitSlop={8} style={styles.undoButton}>
+              <Text style={styles.undoText}>{pageCopy(language).page.savedView}</Text>
             </Pressable>
           </View>
         ) : toast ? (
@@ -8902,7 +8950,9 @@ function JournalScreen({
   onUpdate,
   onComposingChange,
   composePrompt,
-  onComposeDone
+  onComposeDone,
+  returnLabel,
+  onReturn
 }: {
   /** Android Back asks the Journal first: composer or entry back to the list. */
   backHandlerRef: MutableRefObject<(() => boolean) | null>;
@@ -8923,6 +8973,9 @@ function JournalScreen({
   onComposingChange?: (composing: boolean) => void;
   composePrompt?: string | null;
   onComposeDone?: () => void;
+  /** Set when the writing box was opened from a reading: closing it in any way goes back there. */
+  returnLabel?: string;
+  onReturn?: () => void;
 }) {
   const styles = useThemedStyles(makeStyles);
   const [selectedEntryId, setSelectedEntryId] = useState<string | null>(initialSelectedEntryId ?? null);
@@ -8952,7 +9005,7 @@ function JournalScreen({
     backHandlerRef.current = () => {
       const submission = draftStore.getSnapshot().submission;
       const step = journalBackStep({ composing, saving: submission === "saving" || submission === "clearing", entryOpen: Boolean(selectedEntry) });
-      if (step === "closeComposer") setComposing(false);
+      if (step === "closeComposer") { setComposing(false); onReturn?.(); }
       else if (step === "closeEntry") closeEntry();
       return step !== null;
     };
@@ -8960,8 +9013,8 @@ function JournalScreen({
   });
   // The entry detail below has no light version yet (phase 2).
   const { colors: palette } = useTheme();
-  if (composing) return <JournalComposer language={language} draftStore={draftStore} prompt={prompt} onSave={onCreateNote}
-    onClose={() => setComposing(false)} />;
+  if (composing) return <JournalComposer language={language} draftStore={draftStore} prompt={prompt} onSave={onCreateNote} backLabel={returnLabel}
+    onClose={() => { setComposing(false); onReturn?.(); }} />;
 
   if (selectedEntry) {
     const openSource = () => onOpenSource?.(selectedEntry);
@@ -11432,7 +11485,11 @@ const makeStyles = (colors: Palette) => StyleSheet.create({
     width: "100%"
   },
   deckDetailHeroImage: {
-    ...StyleSheet.absoluteFillObject,
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     height: "100%",
     width: "100%"
   },

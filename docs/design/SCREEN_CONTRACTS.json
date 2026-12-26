@@ -71,6 +71,7 @@
     { "id": "chat-library-history-2026-12-24", "registryEntryId": "chat-library-history-2026-12-24" },
     { "id": "dot1-main-2026-12-24", "registryEntryId": "dot1-main-2026-12-24" },
     { "id": "ios-android-2026-12-25", "registryEntryId": "ios-android-main-screens-2026-12-25" },
+    { "id": "num-fix-2026-12-24", "registryEntryId": "num-fix-2026-12-24" },
     { "id": "admin-cost-cap-2026-12-26", "registryEntryId": "admin-cost-cap-2026-12-26" }
   ],
   "screens": [
@@ -676,6 +677,72 @@
       ],
       "plannedStep": "UX1"
     },
-    {"board":"admin-costcap-1","page":"admin-cost-cap-2026-12-26","title":"Admin · Trần chi phí mỗi lượt: ô nhập, bảng kiểm bước, trạng thái, điện thoại","group":"Admin trần chi phí (nháp 26/12, chờ Owner duyệt)","status":"blocked","verification":"code-read","code":["apps/admin/ai-features.js"],"gaps":["Chờ Owner duyệt mẫu; chưa viết ô nhập. Màn hiện chỉ hiện giá trị đang lưu."],"plannedStep":"MP1"}
+    {
+      "board": "numfix-Main",
+      "page": "num-fix-2026-12-24",
+      "title": "Sửa sau thử máy · đọc báo cáo",
+      "group": "Bản đồ số: sửa sau khi thử máy (Owner duyệt 25/12)",
+      "status": "partial",
+      "verification": "screenshot",
+      "code": [
+        "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+        "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+        "apps/mobile/App.tsx"
+      ],
+      "gaps": [
+        "Máy Android 25/12 (bản QA, chữ 0,92): chia đoạn, lưới số, mục lục tự theo, nút Oracle ẩn đã đúng.",
+        "Chữ 150%, TalkBack, máy 360 dp: chưa kiểm."
+      ],
+      "plannedStep": "R4"
+    },
+    {
+      "board": "numfix-Tail",
+      "page": "num-fix-2026-12-24",
+      "title": "Sửa sau thử máy · cuối trang",
+      "group": "Bản đồ số: sửa sau khi thử máy (Owner duyệt 25/12)",
+      "status": "partial",
+      "verification": "screenshot",
+      "code": [
+        "apps/mobile/src/features/numerology/NumerologyScreen.tsx"
+      ],
+      "gaps": [
+        "Máy Android 25/12: dòng Các con số khác, Lời nhắn riêng, Lưu trong máy, Tạo lại, Xóa, dòng lưu ý đã đúng.",
+        "Trường hợp đã nhập họ tên: chưa kiểm trên máy."
+      ],
+      "plannedStep": "R4"
+    },
+    {
+      "board": "numfix-Journal",
+      "page": "num-fix-2026-12-24",
+      "title": "Sửa sau thử máy · Nhật ký rồi về đúng chỗ",
+      "group": "Bản đồ số: sửa sau khi thử máy (Owner duyệt 25/12)",
+      "status": "partial",
+      "verification": "screenshot",
+      "code": [
+        "apps/mobile/App.tsx",
+        "apps/mobile/src/features/journal/JournalComposer.tsx",
+        "apps/mobile/src/features/numerology/NumerologyReport.tsx"
+      ],
+      "gaps": [
+        "Máy Android 25/12: Back, «Về báo cáo · phần 7», lưu rồi về, thông báo «Xem» và dấu đã viết đã đúng."
+      ],
+      "plannedStep": "R4"
+    },
+    {
+      "board": "numfix-States",
+      "page": "num-fix-2026-12-24",
+      "title": "Sửa sau thử máy · bản sáng, chữ lớn, điều cần chọn",
+      "group": "Bản đồ số: sửa sau khi thử máy (Owner duyệt 25/12)",
+      "status": "partial",
+      "verification": "code-read",
+      "code": [
+        "apps/mobile/src/features/numerology/NumerologyReport.tsx"
+      ],
+      "gaps": [
+        "Bản sáng, chữ 150% trên máy 360 dp: chưa kiểm trên bản chạy."
+      ],
+      "plannedStep": "R4"
+    },
+    {"board":"admin-costcap-1","page":"admin-cost-cap-2026-12-26","title":"Admin · Trần chi phí mỗi lượt: ô nhập, bảng kiểm bước, trạng thái, điện thoại","group":"Admin trần chi phí (Owner duyệt 26/12)","status":"missing","verification":"code-read","code":["apps/admin/ai-features.js"],"gaps":["Owner duyệt mẫu 26/12; chưa viết ô nhập."],"plannedStep":"MP1"}
   ]
 }

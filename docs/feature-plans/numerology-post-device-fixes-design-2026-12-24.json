@@ -1,0 +1,142 @@
+{
+ "schemaVersion": 1,
+ "taskId": "numerology-post-device-fixes-design-2026-12-24",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane thiết kế (chưa mã): sửa năm điểm thấy khi thử Lô 1 Bản đồ số trên máy Android 13. Chỉ tài liệu và bản vẽ; không đổi mã app, máy chủ hay SQL.",
+ "goal": "Có bản vẽ đã qua chân dung phản biện để Owner duyệt trước khi viết mã: bỏ nội dung lặp dưới báo cáo, chia đoạn và lưới số trong báo cáo, Viết vào Nhật ký rồi quay lại đúng chỗ, mục lục tự theo khi cuộn, nút Oracle không che chữ.",
+ "successCriteria": [
+  "Trang mới trên canvas thiết kế chính, không sửa hay xóa bảng cũ; có trước/sau cho từng điểm, bản sáng, chữ 150%, máy 360 dp.",
+  "Hồ sơ phản biện ghi ai nói gì, nhà thiết kế trả lời và điều còn mở.",
+  "Registry ghi trang ở trạng thái draft cho tới khi Owner duyệt; không có mã giao diện nào được viết."
+ ],
+ "writeScope": [
+  "PLAN.md",
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "docs/design/SCREEN_CONTRACTS.json",
+  "docs/design/ux-analysis/numerology-post-device-fixes-2026-12-24.md",
+  "docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md"
+ ],
+ "untouchedSurfaces": [
+  "Toàn bộ mã app, Edge Function, prompt, SQL, bí mật, cài đặt, .env."
+ ],
+ "impact": {
+  "entryPoint": "Hôm nay › thẻ Bản đồ số; trang Bản đồ số › tab Bạn; câu hỏi của báo cáo › Nhật ký.",
+  "dataWrite": "Không (tài liệu và bản vẽ).",
+  "backendContract": "Không đổi API, Edge Function hay SQL.",
+  "adminVisibility": "Không đổi; mỗi lần đẩy lên main là deploy Admin staging.",
+  "privacySafety": "Bản vẽ dùng ngày sinh và số giả; không chép chữ báo cáo hay tên thật của người dùng.",
+  "observability": "Không thêm sự kiện.",
+  "rollback": "Revert commit tài liệu.",
+  "surfacesUntouched": "Toàn bộ mã."
+ },
+ "canonicalContracts": [
+  "docs/design/ARTIFACT_REGISTRY.json",
+  "docs/design/SCREEN_CONTRACTS.json"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "reason": "Quy tắc repo và lệnh kiểm.",
+   "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d"
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "reason": "Giao thức hồ sơ và preflight.",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "reason": "Bảng định tuyến lệnh kiểm.",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+  },
+  {
+   "path": "apps/mobile/src/features/numerology/NumerologyScreen.tsx",
+   "reason": "Các khối cũ của tab Bạn còn nằm dưới báo cáo.",
+   "sha256": "703b93a9248d0b973d85ee1472e66ffdb79aa3ff1acfd2bbfba4e0d8776e9d4d"
+  },
+  {
+   "path": "apps/mobile/src/features/numerology/NumerologyReport.tsx",
+   "reason": "Mục lục, chia đoạn và nút Viết vào Nhật ký hiện tại.",
+   "sha256": "e0bb572793b89d48716b89620e16e2889034bc1219a57779712a94ad141f0ea4"
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Hồ sơ viết và preflight chạy trước khi sửa."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Phân tích UX, bản vẽ, chân dung, chờ Owner duyệt trước khi viết mã."
+  },
+  {
+   "name": "nilaza-customer-panel",
+   "decision": "verified-current",
+   "evidence": "Hai chân dung liên quan, chạy lần lượt, đã trả lời lại; hồ sơ trong docs/customer-reviews."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "Chỉ tài liệu và bản vẽ; không thêm gói."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Không chạm cơ sở dữ liệu hay quyền.",
+  "sensitiveData": "Không dữ liệu người dùng trong bản vẽ hay tài liệu.",
+  "secretsLogging": "Không đọc hay ghi bí mật.",
+  "externalInput": "Không thêm đầu vào ngoài.",
+  "dependencies": "Không thêm gói.",
+  "migrationRelease": "Không migration hay deploy.",
+  "stopCondition": "Dừng trước khi viết bất kỳ mã giao diện nào.",
+  "unresolvedHighRisks": []
+ },
+ "designReview": {
+  "status": "draft",
+  "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-num-fix-2026-12-24",
+  "screens": [
+   "numfix-Main",
+   "numfix-Tail",
+   "numfix-Journal",
+   "numfix-States"
+  ],
+  "ownerApprovalReference": "Chưa duyệt. Owner 24/12: «Làm bản vẽ».",
+  "contractScreens": []
+ },
+ "customerReview": {
+  "personas": [
+   "emotional_reflection_customer_qa_agent",
+   "gen_z_discovery_customer_qa_agent"
+  ],
+  "recordPath": "docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md",
+  "purchasePsychology": "Không đổi lời mời trả phí hay giá; trang gọn hơn để giá trị đã mua không bị lặp.",
+  "shareMotivation": "Không đổi thẻ chia sẻ; nút chia sẻ giữ nguyên."
+ },
+ "validationCommands": [
+  "node scripts/feature-preflight.mjs --record docs/feature-plans/numerology-post-device-fixes-design-2026-12-24.json",
+  "npm run design:contract-check",
+  "node scripts/check-plan-size.mjs"
+ ],
+ "managerTestPath": "Mở Artifact thiết kế chính › trang «Bản đồ số: sửa sau khi thử máy (24/12)».",
+ "residualRisk": "Bản vẽ chưa phải bản dựng; cuộn, Back và cỡ chữ phải thử lại trên máy sau khi viết mã. Trang trên claude.ai chưa mở xem trực tiếp (chỉ kiểm bằng ảnh chụp Edge từ cùng mã HTML).",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false,
+  "databaseRead": "None."
+ },
+ "workingTreeReview": {
+  "paths": [
+   "PLAN.md",
+   "docs/design/ARTIFACT_REGISTRY.json",
+   "docs/design/SCREEN_CONTRACTS.json",
+   "docs/design/ux-analysis/numerology-post-device-fixes-2026-12-24.md",
+   "docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md"
+  ],
+  "note": "Chỉ tài liệu; hồ sơ lập trước khi sửa. 26/12: làm mới sourceReview sau khi ghép main (AGENTS.md, apps/mobile/src/features/numerology/NumerologyScreen.tsx, apps/mobile/src/features/numerology/NumerologyReport.tsx)."
+ },
+ "note": "Lô thiết kế, không mã."
+}

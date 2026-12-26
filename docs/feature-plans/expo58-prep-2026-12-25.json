@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "taskId": "expo58-prep-2026-12-25",
+  "ownerAgent": "expo58_coordinator",
+  "lane": "Lane A/B mobile: step PR 0 of the Expo 58 upgrade (Owner UI-P3, 25/12), still on Expo 54.",
+  "goal": "Make the small fixes the Expo 58 upgrade needs that are safe on Expo 54, and record the upgrade plan.",
+  "successCriteria": [
+    "Personal-data export waits for the file to be written before sharing it, with a test.",
+    "No use of StyleSheet.absoluteFillObject (removed in Expo 56); the three react-native test mocks provide Platform; Jest resolves react packages with require.resolve.",
+    "All existing tests pass and no screen looks or behaves differently."
+  ],
+  "writeScope": [
+    "apps/mobile/App.tsx",
+    "apps/mobile/src/",
+    "apps/mobile/jest.config.js",
+    "apps/admin/workflow-catalog.js",
+    "docs/proposals/",
+    "docs/OWNER_QUEUE.md",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Dependencies, lockfile, native android folder, CI workflows, navigation, server, Admin screens, web."
+  ],
+  "impact": {
+    "entryPoint": "No entry point changes.",
+    "dataWrite": "The temporary export file is written as before; only the order (write completes, then share) is enforced.",
+    "backendContract": "No request or response changes.",
+    "adminVisibility": "Only the App.tsx digest in the workflow catalog is refreshed.",
+    "privacySafety": "The export keeps the same private folder, clean-up and account checks.",
+    "observability": "No new event or log.",
+    "rollback": "Revert the commit.",
+    "surfacesUntouched": "Server, Admin screens, web, content and billing."
+  },
+  "canonicalContracts": [
+    "docs/proposals/EXPO58_UPGRADE_PLAN_2026-12-25.vi.md section 6, PR 0",
+    "docs/design/ux-analysis/ux-platform-2026-12-24.vi.md"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/proposals/EXPO58_UPGRADE_PLAN_2026-12-25.vi.md",
+      "sha256": "82171fefa706aa98e006129f06d3e8279cb544f9b9332e335e1dd2abad85460b",
+      "reason": "The plan this step follows."
+    },
+    {
+      "path": "docs/design/ux-analysis/ux-platform-2026-12-24.vi.md",
+      "sha256": "3ebd260fb2cca5923b9f19966b436498b8cbf3d3509203bb0681e805f09caf40",
+      "reason": "Owner order: Expo 58 before the native navigation and phase 2."
+    },
+    {
+      "path": "apps/mobile/src/features/privacy/deliverExport.ts",
+      "sha256": "3a8a38145b213d91e948e2c6b54cd8c7d579739e9cb61ea07cfe0195ad103a4f",
+      "reason": "Writes then shares the export."
+    },
+    {
+      "path": "apps/mobile/jest.config.js",
+      "sha256": "8cacb367477ba6e23abf123c49d7a7da21f3b5a410edad5dc8b7c8a11915a5bf",
+      "reason": "Fixed node_modules paths."
+    },
+    {
+      "path": "apps/mobile/App.tsx",
+      "sha256": "466d683d011cb077d507dac3af324fb975f6e9b9bd33d3e012d925bece756091",
+      "reason": "One absoluteFillObject."
+    },
+    {
+      "path": "apps/admin/workflow-catalog.js",
+      "sha256": "97c56502d1ebe67d18d9138b19b76091a7f9c0c2ee393a52043f10ffaa8ec12c",
+      "reason": "Holds the App.tsx digest."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before the first source edit."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "SDK 58 facts checked on the npm registry on 25/12/2026 (expo latest 58.1.5); this step adds or upgrades no package."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://registry.npmjs.org/expo",
+      "checkedAt": "2026-12-25",
+      "reason": "Latest stable SDK and publish dates."
+    }
+  ],
+  "securityReview": {
+    "authzRls": "No access rule changes.",
+    "sensitiveData": "Personal-data export: same folder and clean-up; tests use invented values.",
+    "secretsLogging": "No secret read; .env not read.",
+    "externalInput": "Changelogs were read as data.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration, deploy or release. Merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop if a fix needs a dependency change or changes what a screen shows.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Clean at 518fbe2 apart from the plan document copied in from the scratch folder.",
+    "paths": [
+      "docs/proposals/EXPO58_UPGRADE_PLAN_2026-12-25.vi.md"
+    ]
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "No layout, text or flow change: the four absolute-position properties written out are the same values absoluteFillObject held (absoluteFill cannot be spread under the RN 0.81 types), and the export fix only orders the write before the share."
+  },
+  "validationCommands": [
+    "npm run mobile:check",
+    "npm --prefix apps/mobile test -- --runInBand",
+    "npm run validate:data",
+    "npm run admin:check",
+    "npm run admin:test",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Với bản build mới: mở mục Tôi, xuất dữ liệu cá nhân, mở tệp đã chia sẻ và xem có nội dung.",
+  "residualRisk": "Not tried on a phone.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}

@@ -34,6 +34,7 @@ jest.mock("react-native", () => {
     Image: createComponent("Image"),
     Pressable: createComponent("Pressable"),
     ScrollView: createComponent("ScrollView"),
+    Platform: { OS: "android", select: (o: any) => o.android ?? o.default },
     StyleSheet: {
       absoluteFill: {},
       create: (styles: any) => styles,

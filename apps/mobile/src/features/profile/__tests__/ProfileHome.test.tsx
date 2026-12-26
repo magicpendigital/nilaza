@@ -83,6 +83,35 @@ test("account deletion needs the typed phrase and reports failures", async () =>
   expect(onDelete).toHaveBeenCalledTimes(1);
 });
 
+const deleteButtonDisabled = (language: "vi" | "en", typed: string) => {
+  const screen = render(<DeleteAccountPanel language={language} onDelete={jest.fn()} />);
+  const label = language === "vi" ? "Gõ XÓA để xác nhận" : "Type DELETE to confirm";
+  fireEvent.changeText(screen.getByLabelText(label), typed);
+  return screen.getByRole("button").props.accessibilityState.disabled;
+};
+
+test.each([
+  ["vi", "XÓA"],
+  ["vi", "XOÁ"],
+  ["vi", "xóa"],
+  ["vi", " xoá "],
+  ["vi", "XÓA".normalize("NFD")],
+  ["vi", "xoá".normalize("NFD")],
+  ["en", "delete"]
+] as const)("the %s delete phrase accepts %j", (language, typed) => {
+  expect(deleteButtonDisabled(language, typed)).toBe(false);
+});
+
+test.each([
+  ["vi", "HỦY"],
+  ["vi", "XOA"],
+  ["vi", "XÓA NHÉ"],
+  ["vi", "DELETE"],
+  ["en", "XÓA"]
+] as const)("the %s delete phrase rejects %j", (language, typed) => {
+  expect(deleteButtonDisabled(language, typed)).toBe(true);
+});
+
 test("a new account sees an invitation instead of zero counters", () => {
   const { screen } = renderProfile({ stats: { streak: 0, journal: 0, readings: 0 } });
   expect(screen.getByText("Hành trình của bạn bắt đầu từ đây")).toBeTruthy();

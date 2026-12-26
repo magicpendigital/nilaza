@@ -1019,13 +1019,21 @@ const makeStyles = (colors: Palette, board = boardFor(colors)) => StyleSheet.cre
     width: "100%"
   },
   welcomeBackgroundImage: {
-    ...StyleSheet.absoluteFillObject,
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     height: "100%",
     opacity: 0.65,
     width: "100%"
   },
   welcomeScrim: {
-    ...StyleSheet.absoluteFillObject,
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     backgroundColor: alpha(colors.charcoal, 0.12)
   },
   languageMenu: {
