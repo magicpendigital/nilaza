@@ -35,17 +35,10 @@ jobs:
     name: Compile the Android debug app
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    # Temporary: also build the Expo 54 commit once, to compare what both apps declare.
-    strategy:
-      fail-fast: false
-      matrix:
-        ref: ["", "8c9db7b28f3a0049052135d67f143c76f47401bb"]
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: ${{ matrix.ref }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -71,12 +64,6 @@ jobs:
           keytool -genkeypair -keystore debug.keystore -storepass android -keypass android
           -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000
           -dname "CN=Android Debug,O=Android,C=US"
-
-      # The Expo 54 project still runs Jetifier, which ran out of the 2 GB heap on main.
-      - name: Give the Expo 54 comparison build more memory
-        if: matrix.ref != ''
-        working-directory: apps/mobile/android
-        run: printf '\norg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=512m\n' >> gradle.properties
 
       - name: Compile the debug app for one architecture
         working-directory: apps/mobile/android
