@@ -7,6 +7,8 @@
   // Reading needs ai.read. Saving a draft needs ai.manage, or ai.read + content.draft (editor; Owner decision 13/11,
   // migration 20261113090200); publishing and switches need ai.manage. NilazaAdminRpc and the database check again.
   // With no active version, Edge Functions keep the code defaults shown here.
+  // Per-turn cost cap (design admin-costcap-1, Owner 26/12): read by the step chain router only (runStepChain). The form
+  // checks the running chain of the feature (admin-model-router-config GET) and says which steps the cap would skip.
   // A6 release gate (migration 20261113110000, release-gate.js): the review dialog shows the eval gate of the draft;
   // publishing needs a passed safety layer; when only the quality layer is missing, ai.manage may bypass it with a reason
   // and a note (publish_ai_feature_config_bypass) and the version shows "Chưa chấm" until it is scored.
@@ -34,10 +36,48 @@
       configNote: "Chỉ Premium. Hạn mức cố định trong mã: 1 báo cáo mỗi ngày (giờ Việt Nam) + 2 lần lỗi; không tốn Nil; báo cáo chỉ lưu trên máy; prompt chưa sửa được ở Admin." }
   ]);
   const CONFIG_IDS = FEATURES.filter(item => item.config).map(item => item.id);
+  // Mirrors of _shared/model-router.ts DEFAULT_COST_CAP_MICRO and _shared/provider-registry.ts REFERENCE_PRICE_BOOK
+  // (micro-USD per token: input, output); scripts/admin-ai-cost.test.mjs keeps them equal.
+  const DEFAULT_TURN_CAP_MICRO = 50_000;
+  const CAP_MIN_MICRO = 1_000, CAP_MAX_MICRO = 1_000_000;
+  const PRICE_BOOK = Object.freeze({
+    "openrouter:deepseek/deepseek-v4.1-flash": [0.0507, 0.2028, "DeepSeek V4.1 Flash"],
+    "openrouter:xiaomi/mimo-v2.6-flash": [0.14, 0.28, "MiMo V2.6 Flash"],
+    "openrouter:deepseek/deepseek-v4.1-flash-1017": [0.02, 0.108, "DeepSeek V4.1 Flash 1017"],
+    "openrouter:openai/gpt-5.4-mini": [0.75, 4.5, "GPT-5.4 mini"],
+    "openrouter:openai/gpt-5.4": [2.5, 15, "GPT-5.4"],
+    "openrouter:anthropic/claude-sonnet-4.6": [3, 15, "Claude Sonnet 4.6"],
+    "openrouter:google/gemini-3.5-flash": [1.5, 9, "Gemini 3.5 Flash"],
+    "openrouter:deepseek/deepseek-v4-flash": [0.09, 0.18, "DeepSeek V4 Flash"],
+    "openrouter:deepseek/deepseek-v4-pro": [0.89, 1.5069, "DeepSeek V4 Pro"],
+    "anthropic:claude-haiku-4-5": [1, 5, "Claude Haiku 4.5"],
+    "anthropic:claude-sonnet-4-5": [3, 15, "Claude Sonnet 4.5"],
+    "anthropic:claude-sonnet-5-5": [2, 10, "Claude Sonnet 5.5"],
+    "openai:gpt-4o-mini": [0.15, 0.6, "GPT-4o mini"],
+    "openai:gpt-4.1-mini": [0.4, 1.6, "GPT-4.1 mini"],
+    "gemini:gemini-2.5-flash": [0.3, 2.5, "Gemini 2.5 Flash"],
+    "gemini:gemini-2.5-flash-lite": [0.1, 0.4, "Gemini 2.5 Flash-Lite"],
+    "gemini:gemini-2.5-pro": [1.25, 10, "Gemini 2.5 Pro"],
+    "deepseek:deepseek-flash": [0.3, 1.2, "DeepSeek Flash"],
+    "deepseek:deepseek-v4-pro": [1.8, 3, "DeepSeek V4 Pro"]
+  });
+  const CHAT_PROVIDERS = ["anthropic", "gemini", "openai", "deepseek", "openrouter"];
+  // Astrology keeps its routes under the old feature name.
+  const routeFeature = id => id === "astrology_insight" ? "astrology_report" : id;
+  const money = micro => (micro / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 6 });
+  /** The cap input: {micro: null} for "use the default", {invalid: true} for anything outside the range. */
+  function parseCap(text) {
+    const clean = String(text ?? "").trim();
+    if (!clean) return { micro: null };
+    if (!/^\d+([.,]\d{1,6})?$/.test(clean)) return { invalid: true };
+    const micro = Math.round(Number(clean.replace(",", ".")) * 1e6);
+    return micro >= CAP_MIN_MICRO && micro <= CAP_MAX_MICRO ? { micro } : { invalid: true };
+  }
+  const CAP_ERROR = `Nhập số từ ${money(CAP_MIN_MICRO)} đến ${money(CAP_MAX_MICRO)} USD, ví dụ 0,05, hoặc để trống.`;
   const MIGRATION_NOTE = "Máy chủ chưa có bảng cấu hình — cần Owner áp migration 20261113090100. Công tắc bật/tắt vẫn dùng được.";
   const COPY_KINDS = [["quotaExhausted", "Câu khi hết lượt"], ["paused", "Câu khi tạm nghỉ"]];
   const initialTransport = { target: window.NilazaAdminTransportTarget || "", url: window.ENV?.SUPABASE_URL || "", key: window.ENV?.SUPABASE_ANON_KEY || "" };
-  let invalidated = false, active = null, epoch = 0;
+  let invalidated = false, active = null, epoch = 0, routeRun = 0;
   // Unsaved form edits survive leaving the page for the same account (the shell keeps counting them);
   // a different account or backend starts empty.
   let forms = { owner: "", values: {}, dirty: new Set() };
@@ -85,6 +125,7 @@
       quotaDaily: Number.isInteger(base?.quotaDaily) ? String(base.quotaDaily) : "",
       followUps: Number.isInteger(base?.followUps) ? String(base.followUps) : "",
       deadlineSeconds: Number.isInteger(base?.deadlineMs) ? String(Math.round(base.deadlineMs / 1000)) : "",
+      costCapUsd: Number.isInteger(base?.costCapMicro) ? (base.costCapMicro / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 6, useGrouping: false }) : "",
       note: draftRow && typeof draftRow.note === "string" ? draftRow.note : ""
     };
     for (const [kind] of COPY_KINDS) for (const lang of ["vi", "en"]) values[`${kind}.${lang}`] = copyText(base, kind, lang);
@@ -96,13 +137,14 @@
     if (key === "quotaDaily") return Number.isInteger(row?.quotaDaily) ? `${row.quotaDaily} lượt/ngày` : `Mặc định: ${item.quota} lượt/ngày${item.quotaNote ? ` (${item.quotaNote})` : ""}`;
     if (key === "followUps") return Number.isInteger(row?.followUps) ? `${row.followUps} câu hỏi tiếp` : `Mặc định: ${item.followUps} câu hỏi tiếp`;
     if (key === "deadlineMs") return Number.isInteger(row?.deadlineMs) ? `Tổng tối đa ${Math.round(row.deadlineMs / 1000)} giây` : `Mặc định: mỗi model chờ tối đa ${item.wait} giây`;
+    if (key === "costCapMicro") return Number.isInteger(row?.costCapMicro) ? `${money(row.costCapMicro)} USD` : `Mặc định: ${money(DEFAULT_TURN_CAP_MICRO)} USD`;
     const [kind, lang] = key.split(".");
     return copyText(row, kind, lang) || "Mặc định: câu có sẵn trong app";
   }
   function settingKeys(item) {
-    return ["quotaDaily", ...(item.id === "ai_council" ? ["followUps"] : []), "deadlineMs", ...COPY_KINDS.flatMap(([kind]) => [`${kind}.vi`, `${kind}.en`])];
+    return ["quotaDaily", ...(item.id === "ai_council" ? ["followUps"] : []), "deadlineMs", "costCapMicro", ...COPY_KINDS.flatMap(([kind]) => [`${kind}.vi`, `${kind}.en`])];
   }
-  const settingLabels = { quotaDaily: "Lượt mỗi người mỗi ngày", followUps: "Câu hỏi tiếp trong một Hội đồng", deadlineMs: "Thời gian chờ model", "quotaExhausted.vi": "Câu khi hết lượt (VI)", "quotaExhausted.en": "Câu khi hết lượt (EN)", "paused.vi": "Câu khi tạm nghỉ (VI)", "paused.en": "Câu khi tạm nghỉ (EN)" };
+  const settingLabels = { quotaDaily: "Lượt mỗi người mỗi ngày", followUps: "Câu hỏi tiếp trong một Hội đồng", deadlineMs: "Thời gian chờ model", costCapMicro: "Trần chi phí mỗi lượt", "quotaExhausted.vi": "Câu khi hết lượt (VI)", "quotaExhausted.en": "Câu khi hết lượt (EN)", "paused.vi": "Câu khi tạm nghỉ (VI)", "paused.en": "Câu khi tạm nghỉ (EN)" };
 
   function buildPayload(item, values, base) {
     const integer = (text, min, max, label) => {
@@ -127,9 +169,11 @@
     const note = String(values.note ?? "").trim();
     if (note.length > 500) throw Error("Ghi chú nháp tối đa 500 ký tự.");
     payload.note = note || null;
-    // Not editable here yet (quota groups stay in code; cost cap is A7): keep what the base version had.
+    // Not editable here (quota groups stay in code): keep what the base version had.
     if (typeof base?.quotaGroup === "string") payload.quotaGroup = base.quotaGroup;
-    if (Number.isInteger(base?.costCapMicro)) payload.costCapMicro = base.costCapMicro;
+    const cap = parseCap(values.costCapUsd);
+    if (cap.invalid) throw Error(`Trần chi phí: ${CAP_ERROR}`);
+    if (cap.micro !== null) payload.costCapMicro = cap.micro;
     return payload;
   }
   const gateApi = () => window.NilazaReleaseGate;
@@ -162,12 +206,65 @@
         <button type="submit" class="button primary" ${active.busy ? "disabled" : ""}>${row.enabled ? "Xác nhận tắt" : "Xác nhận bật"}</button>
         <button type="button" class="button ghost" data-ai-switch-cancel>Hủy</button></form>` : ""}`;
   }
+  /** What the typed cap does to the running chain. Only the answer part of each step is priced; the prompt adds to it. */
+  function renderCapCheck(item) {
+    const parsed = parseCap(formFrom(item.id).costCapUsd);
+    if (parsed.invalid) return "";
+    const cap = parsed.micro ?? DEFAULT_TURN_CAP_MICRO;
+    if (active.routeStatus === "loading" || active.routeStatus === "idle") return '<p class="helper">Đang tải chuỗi model…</p>';
+    if (active.routeStatus !== "ok") return '<p class="helper">Chưa kiểm được các bước. Ô vẫn nhập và lưu được; bấm Tải lại để kiểm.</p>';
+    const route = active.routes.find(row => row?.feature === routeFeature(item.id) && row.status === "active");
+    const steps = (Array.isArray(route?.steps) ? route.steps : []).filter(step => CHAT_PROVIDERS.includes(step?.provider));
+    if (!steps.length) return '<p class="helper">Đang dùng một model chính và một dự phòng nên trần chưa có tác dụng. Trần được áp khi phát hành chuỗi nhiều bước.</p>';
+    const rows = steps.map((step, index) => {
+      const price = PRICE_BOOK[`${step.provider}:${step.model}`], tokens = Number(step.max_tokens) || 0;
+      const answer = price ? Math.ceil(tokens * price[1]) : null;
+      return { number: index + 1, label: price?.[2] ?? step.model, tokens, answer, skipped: answer !== null && answer >= cap };
+    });
+    const skipped = rows.filter(row => row.skipped);
+    if (!skipped.length) {
+      const unknown = rows.some(row => row.answer === null) ? " Bước chưa có giá trong bảng thì máy chủ không chặn theo trần." : "";
+      return `<p class="cap-ok">${rows.length > 1 ? `Cả ${rows.length} bước đều nằm` : "Bước duy nhất nằm"} trong trần (chưa tính lời gửi).${unknown}</p>`;
+    }
+    const verdict = skipped.length === rows.length ? "mọi bước đều bị bỏ qua. Người dùng nhận câu viết sẵn."
+      : rows[0].skipped ? "bước 1 sẽ bị bỏ qua. Người dùng nhận câu trả lời từ bước dự phòng."
+      : `bước ${skipped.map(row => row.number).join(", ")} sẽ bị bỏ qua khi tới lượt.`;
+    const answerCost = row => row.answer === null ? "Chưa có giá" : row.answer < 1_000 ? "dưới 0,001 USD" : `${money(row.answer)} USD`;
+    return `<div class="cap-warning"><p><strong>Với trần ${money(cap)} USD, ${verdict}</strong></p>
+      <table class="config-table cap-steps"><thead><tr><th scope="col">Bước của chuỗi đang chạy</th><th scope="col">Token trả lời</th><th scope="col">Riêng phần trả lời tốn tối đa</th><th scope="col">Kết quả</th></tr></thead>
+      <tbody>${rows.map(row => `<tr><th scope="row">${row.number} · ${escape(row.label)}</th><td data-label="Token trả lời">${row.tokens}</td><td data-label="Phần trả lời tốn tối đa">${answerCost(row)}</td>
+        <td><span class="pill ${row.skipped ? "state-off" : "state-on"}">${row.skipped ? "Bị bỏ qua" : row.answer === null ? "Không chặn" : "Trong trần"}</span></td></tr>`).join("")}</tbody></table>
+      <p class="helper">Lời gửi (hướng dẫn và câu hỏi) được cộng thêm, nên bước vừa đúng bằng trần vẫn bị bỏ qua. Đây là mức ước tính theo bảng giá, không phải số đã trả.</p></div>`;
+  }
+  /** Redraws one card's cap check without touching the form (focus and typed text stay). */
+  function updateCapCheck(id, showError) {
+    const box = active?.container.querySelector(`[data-cap-check="${id}"]`);
+    if (!box) return;
+    const field = active.container.querySelector(`#cfg-${id}-costCapUsd`), invalid = Boolean(showError && parseCap(formFrom(id).costCapUsd).invalid);
+    field?.toggleAttribute("aria-invalid", invalid);
+    active.container.querySelector(`[data-cap-error="${id}"]`)?.toggleAttribute("hidden", !invalid);
+    box.innerHTML = renderCapCheck(feature(id));
+  }
+  async function loadRoutes(owner) {
+    const base = String(window.ENV?.SUPABASE_URL || "").trim().replace(/\/$/, "");
+    let routes = null;
+    try {
+      if (!base || typeof window.NilazaAdminRequest !== "function") throw Error("no_transport");
+      const response = await window.NilazaAdminRequest(`${base}/functions/v1/admin-model-router-config`, { method: "GET", headers: { "Content-Type": "application/json" } }, "ai.read");
+      const body = await response.json();
+      if (!response.ok || body?.status !== "connected" || !Array.isArray(body.routes)) throw Error("routes_failed");
+      routes = body.routes;
+    } catch { routes = null; }
+    // Only the newest read for the same page instance counts; an account or backend change clears the instance.
+    if (active !== owner.view || owner.run !== routeRun || invalidated) return;
+    active.routes = routes ?? []; active.routeStatus = routes ? "ok" : "error";
+    for (const id of CONFIG_IDS) updateCapCheck(id, false);
+  }
   function renderValues(item, activeRow, draftRow) {
     return `<table class="config-table"><caption class="visually-hidden">Giá trị đang chạy và bản nháp của ${escape(item.label)}</caption>
       <thead><tr><th scope="col">Thiết lập</th><th scope="col">Đang chạy</th><th scope="col">Bản nháp</th></tr></thead><tbody>
       ${settingKeys(item).map(key => `<tr><th scope="row">${settingLabels[key]}</th><td>${escape(describe(item, activeRow, key))}</td><td>${draftRow ? escape(describe(item, draftRow, key)) : "—"}</td></tr>`).join("")}
       <tr><th scope="row">Nhóm dùng chung lượt</th><td colspan="2">Chưa áp dụng — nhóm lượt vẫn đặt trong mã (Trò chuyện và Oracle dùng chung).</td></tr>
-      <tr><th scope="row">Trần chi phí mỗi lượt</th><td colspan="2">Chưa áp dụng — cần backend (bước A7).</td></tr>
       </tbody></table>`;
   }
   function renderForm(item, draftRow, manage) {
@@ -181,7 +278,12 @@
         ${input("quotaDaily", "Lượt mỗi người mỗi ngày", `type="number" inputmode="numeric" min="1" max="100" placeholder="${item.quota}"`, `Để trống = mặc định ${item.quota}.`)}
         ${id === "ai_council" ? input("followUps", "Câu hỏi tiếp trong một Hội đồng", `type="number" inputmode="numeric" min="0" max="10" placeholder="${item.followUps}"`, `Để trống = mặc định ${item.followUps}.`) : ""}
         ${input("deadlineSeconds", "Tổng thời gian chờ model (giây)", 'type="number" inputmode="numeric" min="5" max="140"', `5–140 giây. Để trống = mỗi model chờ ${item.wait} giây.`)}
+        <div class="config-field"><label for="cfg-${id}-costCapUsd">Trần chi phí mỗi lượt (USD)</label>
+          <input class="input" id="cfg-${id}-costCapUsd" data-cfg-feature="${id}" data-cfg-field="costCapUsd" value="${escape(values.costCapUsd)}" inputmode="decimal" autocomplete="off" placeholder="${money(DEFAULT_TURN_CAP_MICRO)}" aria-describedby="cfg-${id}-cap-help">
+          <small class="helper" id="cfg-${id}-cap-help">Để trống = mặc định ${money(DEFAULT_TURN_CAP_MICRO)}. Từ ${money(CAP_MIN_MICRO)} đến ${money(CAP_MAX_MICRO)} USD.${id === "persona_chat" ? " Người dẫn có hạng riêng dùng «Ngân sách mỗi tin nhắn» của hạng." : ""}</small>
+          <small class="cap-error" data-cap-error="${id}" hidden>${CAP_ERROR}</small></div>
       </div>
+      <div data-cap-check="${id}" role="status">${renderCapCheck(item)}</div>
       <p class="helper">Câu khi hết lượt / tạm nghỉ được lưu cùng phiên bản nhưng app hiện vẫn dùng câu có sẵn (chưa áp dụng).</p>
       <div class="config-grid">
         ${COPY_KINDS.map(([kind, label]) => area(`${kind}.vi`, `${label} (tiếng Việt)`) + area(`${kind}.en`, `${label} (tiếng Anh)`)).join("")}
@@ -219,6 +321,8 @@
       const before = describe(item, activeRow, key), after = describe(item, draftRow, key);
       return `<tr class="${before === after ? "" : "changed"}"><th scope="row">${settingLabels[key]}</th><td>${escape(before)}</td><td>${escape(after)}</td><td>${before === after ? "Giữ nguyên" : "Đổi"}</td></tr>`;
     }).join("");
+    const capBefore = activeRow?.costCapMicro ?? DEFAULT_TURN_CAP_MICRO, capAfter = draftRow.costCapMicro ?? DEFAULT_TURN_CAP_MICRO;
+    const capRaised = capAfter > capBefore ? `<p class="cap-raised">Trần cao hơn nghĩa là một lượt có thể tốn nhiều hơn: tối đa ${money(capAfter)} USD thay vì ${money(capBefore)} USD.</p>` : "";
     const decision = gateDecision(dialog);
     const gate = gateApi();
     return `<div class="modal-backdrop ai-feature-dialog-backdrop"><section class="modal ai-feature-dialog" id="ai-feature-dialog" role="dialog" aria-modal="true" aria-labelledby="ai-feature-dialog-title" tabindex="-1">
@@ -226,6 +330,7 @@
       <p class="pill" id="ai-feature-dialog-environment">Đang ghi vào: ${escape(environmentLabel())}</p>
       <p>${activeRow ? `Phiên bản nháp ${draftRow.version} thay phiên bản đang chạy ${activeRow.version}; bản cũ được lưu trữ, không bị xóa.` : `Phiên bản nháp ${draftRow.version} thay mặc định trong mã.`} Áp dụng cho người dùng ngay khi Edge Function đọc lại cấu hình.</p>
       <table class="config-table diff-table"><thead><tr><th scope="col">Thiết lập</th><th scope="col">Đang chạy</th><th scope="col">Sau khi phát hành</th><th scope="col">Thay đổi</th></tr></thead><tbody>${rows}</tbody></table>
+      ${capRaised}
       <h3>Cổng phát hành (chạy thử & chấm điểm)</h3>
       ${gate ? gate.renderState(dialog.gate, "", item.id) : '<p class="muted">Không tải được mô-đun cổng phát hành; máy chủ vẫn tự kiểm khi phát hành.</p>'}
       ${gate && decision.mode === "bypass" ? gate.renderBypass("ai-feature", dialog.bypass) : ""}
@@ -264,7 +369,8 @@
     if (!active || active.busy) return;
     const snapshot = scope(), version = ++epoch;
     if (invalidated || !snapshot.account || typeof window.NilazaAdminRpc !== "function") { active.status = "Chưa xác minh được phiên đăng nhập"; render(); return; }
-    active.busy = true; active.status = "Đang tải…"; active.switchStatus = "loading"; active.configStatus = "loading"; render();
+    active.busy = true; active.status = "Đang tải…"; active.switchStatus = "loading"; active.configStatus = "loading"; active.routeStatus = "loading"; render();
+    void loadRoutes({ view: active, run: ++routeRun });
     if (!await window.NilazaRequireCapability?.("ai.read") || !current(snapshot, version)) { if (active && version === epoch) { active.busy = false; active.status = "Cần quyền ai.read"; render(); } return; }
     const [switches, configs] = await Promise.allSettled([
       window.NilazaAdminRpc("get_ai_feature_switches", {}, "ai.read"),
@@ -385,7 +491,7 @@
       if (forms.owner !== `${now.account}|${now.target}`) resetForms(`${now.account}|${now.target}`);
       if (active && active.container === container && active.account === now.account) { render(); return; }
       clear();
-      active = { container, account: now.account, switches: new Map(), switchStatus: "idle", configs: [], configStatus: "idle", busy: false, editing: null, dialog: null, messages: {}, status: "Chưa tải" };
+      active = { container, account: now.account, switches: new Map(), switchStatus: "idle", configs: [], configStatus: "idle", routes: [], routeStatus: "idle", busy: false, editing: null, dialog: null, messages: {}, status: "Chưa tải" };
       container.onclick = event => {
         if (!active || active.container !== container || invalidated || !can("ai.read")) return;
         if (event.target.closest("#ai-features-reload")) { void load(); return; }
@@ -424,11 +530,13 @@
         values[key] = event.target.value;
         forms.dirty.add(id);
         reportUnsaved();
+        if (key === "costCapUsd") updateCapCheck(id, false);
         container.querySelector(`[data-cfg-dirty="${id}"]`)?.removeAttribute("hidden");
         const review = container.querySelector(`[data-cfg-review="${id}"]`);
         if (review) review.disabled = true;
       };
       container.onchange = event => {
+        if (active && event.target.dataset?.cfgField === "costCapUsd") updateCapCheck(event.target.dataset.cfgFeature, true);
         if (active?.dialog && event.target.matches?.("[data-gate-reason]")) { active.dialog.bypass.reason = event.target.value; refreshDialogControls(); }
       };
       container.onkeydown = event => { if (event.key === "Escape" && active?.dialog) { event.preventDefault(); closeDialog(); } };

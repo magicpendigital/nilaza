@@ -501,7 +501,7 @@
   },
   {
     "path": "supabase/functions/_shared/model-router.ts",
-    "sha256": "1bea01d7755622a64d420ab59967caf95f810784fb8d84dcf460080d18c5d227"
+    "sha256": "f425f020b799004981bdbae38eeda768f12dde323bc7dfb2ba3c18009daad3fb"
   },
   {
     "path": "supabase/functions/_shared/notification-provider.ts",

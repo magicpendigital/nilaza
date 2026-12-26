@@ -17,7 +17,7 @@ export type ActiveFeatureConfig = {
   followUps?: number;
   /** Total wait for all model attempts of one request (passed to generateWithModelRoute). */
   deadlineMs?: number;
-  /** Stored only until the cost cap step (A7). */
+  /** Per-turn cap in micro-USD; the step chain router reads it (runStepChain). */
   costCapMicro?: number;
   /** Stored only: the app keeps its own limit and resting messages for now. */
   copy: { quotaExhausted?: LocalizedCopy; paused?: LocalizedCopy };

@@ -31,7 +31,18 @@ test("Admin cost card mirrors the current budget policy (read only, not a second
   assert.equal(values.campaignMicroUSD, policy.qaBudget.campaignMicroUSD);
   assert.equal(values.campaignDays, policy.qaBudget.campaignDays);
   assert.match(read(`supabase/migrations/${MIGRATION}`), /'defaultTurnCapMicro', 20000\)/);
-  assert.match(read("supabase/functions/_shared/model-router.ts"), /DEFAULT_COST_CAP_MICRO = 20_000;/, "turn cap mirror");
+  // The SQL summary still returns the old 20000; Admin shows its own mirror of the router default.
+  const cap = read("supabase/functions/_shared/model-router.ts").match(/DEFAULT_COST_CAP_MICRO = ([\d_]+);/)[1];
+  for (const file of ["apps/admin/overview.js", "apps/admin/ai-features.js"]) assert.equal(read(file).match(/DEFAULT_TURN_CAP_MICRO = ([\d_]+);/)?.[1], cap, file);
+});
+
+test("Admin's cost cap check prices steps with the router's price book", () => {
+  const server = Object.fromEntries([...read("supabase/functions/_shared/provider-registry.ts").matchAll(/"([a-z_]+:[^"]+)": \{ input: ([\d.]+), output: ([\d.]+),/g)].map((m) => [m[1], [Number(m[2]), Number(m[3])]]));
+  const block = read("apps/admin/ai-features.js").match(/const PRICE_BOOK = Object\.freeze\((\{[^]*?\n  \})\);/);
+  assert.ok(block, "ai-features.js declares PRICE_BOOK");
+  const admin = Object.fromEntries(Object.entries(Function(`return (${block[1]})`)()).map(([key, value]) => [key, value.slice(0, 2)]));
+  assert.ok(Object.keys(server).length > 10);
+  assert.deepEqual(admin, server);
 });
 
 test("migration reads only technical span columns", () => {

@@ -1412,6 +1412,18 @@ body[data-studio-section="audit"] #configuration-health { display: none; }
 .config-field label, .ai-switch-form label { font-size: 13px; font-weight: 600; }
 .config-field .input, .ai-switch-form .input { width: 100%; min-height: 44px; }
 .ai-switch-form { display: grid; gap: 8px; margin-top: 8px; }
+.cap-warning { border: 1px solid rgba(201, 130, 141, .5); border-radius: 12px; padding: 12px 14px; margin: 8px 0; overflow-x: auto; }
+.cap-warning strong, .cap-error { color: #f1aab4; }
+.cap-ok { color: #9be2bd; font-size: 13px; margin: 6px 0; }
+.cap-raised { color: var(--gold); font-size: 13px; }
+.config-field .input[aria-invalid] { border-color: #f1aab4; }
+@media (max-width: 600px) {
+  .cap-steps thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cap-steps tbody, .cap-steps tr, .cap-steps th, .cap-steps td { display: block; }
+  .cap-steps tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .cap-steps tbody th, .cap-steps td { border: 0; padding: 3px 0; width: auto; }
+  .cap-steps td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+}
 .ai-feature-card .button { min-height: 44px; }
 .ai-feature-dialog { max-width: 720px; }
 .ai-feature-dialog > .config-table, .ai-feature-dialog > .config-field, .ai-feature-dialog > p { margin-left: 18px; margin-right: 18px; width: auto; }

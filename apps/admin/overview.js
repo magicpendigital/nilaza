@@ -27,6 +27,8 @@
   let busy = false;
   let state = fresh();
   // Mirror of packages/agent-config/ai-usage-policy.json qaBudget (checked by scripts/admin-ai-cost.test.mjs). Display only.
+  // Mirror of _shared/model-router.ts DEFAULT_COST_CAP_MICRO (scripts/admin-ai-cost.test.mjs).
+  const DEFAULT_TURN_CAP_MICRO = 50_000;
   const BUDGET_POLICY_G1 = { version: "g1-2026-10-02", dailyMicroUSD: 5000000, campaignMicroUSD: 50000000, campaignDays: 14 };
   const COST_PERIODS = [7, 14, 30];
   let costDays = 7;
@@ -91,7 +93,8 @@
     return `<article class="overview-card wide reminder"><h2><span class="pill badge-unscored">Chưa chấm</span> Bản phát hành chờ chấm điểm</h2>${body}${goButton("#/ai-studio/test", "Mở Chạy thử & chấm điểm")}</article>`;
   }
   function renderBudget(data) {
-    const cap = num(data?.budget?.defaultTurnCapMicro) || 20000;
+    // The cost summary function still returns the old 20000 (migration 20261115120000); the router default is shown.
+    const cap = DEFAULT_TURN_CAP_MICRO;
     const campaigns = Array.isArray(data?.budget?.campaigns) ? data.budget.campaigns.filter(row => row && typeof row === "object") : [];
     const active = campaigns.find(row => row.status === "active");
     const total = num(data?.totals?.costMicro);
