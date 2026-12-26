@@ -98,14 +98,13 @@ Owner chốt: mặc định Anthropic `claude-sonnet-5-5` gọi thẳng (effort 
 | M3 | Triển khai lại các hàm Edge dùng route mặc định và gợi ý người dẫn (ghim DeepSeek). `ai-council` đã deploy 24/12 (v20); ✅ `ai-persona-chat` v31 (24/12, [biên nhận](release/persona-chat-dot0-2026-12-24/RECEIPT.vi.md)); các hàm khác còn chờ | Agent soạn danh sách, Owner duyệt | Deploy (riêng) |
 | M4 | Owner báo đã bật Gemini và OpenAI, nhưng đọc DB 22/12 chỉ thấy Anthropic và OpenRouter bật; Owner xem lại trong Admin | Owner | Cài đặt Admin |
 
-### Trần chi phí mỗi lượt đang chặn Sonnet (26/12/2026) — chờ gộp và deploy
+### Trần chi phí mỗi lượt đang chặn Sonnet (26/12/2026) — chờ deploy
 
-Owner duyệt phương án và bản vẽ 26/12; đã viết mã, **chưa gộp, chưa deploy**. Chi tiết và câu lệnh đọc CSDL: [đề xuất](proposals/COST_CAP_SONNET_2026-12-26.vi.md).
+Owner duyệt phương án, bản vẽ và gộp 26/12 (PR #282); **máy chủ chưa deploy**. Chi tiết và câu lệnh đọc CSDL: [đề xuất](proposals/COST_CAP_SONNET_2026-12-26.vi.md).
 
 | # | Việc | Ai làm | Loại duyệt |
 |---|---|---|---|
-| CC5 | Gộp PR (trần mặc định 0,05 USD; «Tri thức sâu» 0,12 USD; ô nhập trong Tính năng AI). Admin staging tự deploy | Owner duyệt, agent gộp | Commit → merge → push |
-| CC6 | Deploy 9 hàm AI để máy chủ áp mức mới (danh sách trong đề xuất); nên làm cùng lúc CC5 | Owner duyệt, agent deploy | Deploy |
+| CC6 | Deploy 9 hàm AI để máy chủ áp mức mới (danh sách trong đề xuất); Admin staging đã hiện mức mới nên cần làm sớm | Owner duyệt, agent deploy | Deploy |
 | CC4 | Cho đọc CSDL (chỉ đọc) để biết tuyến và hạng nào đang chạy hay nằm nháp; bảng hạng đã phát hành trong Admin thắng mức mặc định | Owner | SQL chỉ đọc |
 
 ## B3. Lô C — Admin chọn model từ danh sách nhà cung cấp (thiết kế Owner duyệt 24/12/2026)

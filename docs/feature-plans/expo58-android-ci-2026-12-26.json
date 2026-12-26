@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "taskId": "expo58-android-ci-2026-12-26",
+  "ownerAgent": "expo58_coordinator",
+  "lane": "Lane F cross-cutting: step PR 1 of the Expo 58 upgrade, a CI job that compiles the native Android app, still on Expo 54.",
+  "goal": "CI proves the committed Android project compiles, so the upgrade has a baseline and Gradle failures show before a paid EAS build.",
+  "successCriteria": [
+    "A workflow runs assembleDebug for one architecture on Expo 54 and is green on this pull request.",
+    "It uses no secret and no signing key of the Owner, and releases nothing."
+  ],
+  "writeScope": [
+    ".github/workflows/android-build.yml",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Application code, native android folder, dependencies, other workflows, EAS and Play."
+  ],
+  "impact": {
+    "entryPoint": "No app entry point changes; one new CI workflow.",
+    "dataWrite": "Nothing is written to any server; the debug APK stays on the CI runner and is not uploaded.",
+    "backendContract": "No request or response changes.",
+    "adminVisibility": "Nothing changes in Admin.",
+    "privacySafety": "No user data; the job has read-only repository permission.",
+    "observability": "A new check appears on pull requests that touch native build inputs.",
+    "rollback": "Delete the workflow file.",
+    "surfacesUntouched": "App, server, Admin, web, content and billing."
+  },
+  "canonicalContracts": [
+    "docs/proposals/EXPO58_UPGRADE_PLAN_2026-12-25.vi.md section 6, PR 1",
+    ".github/workflows/mobile-quality.yml conventions"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Repository rules."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Lane routing."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Record and check rules."
+    },
+    {
+      "path": "docs/proposals/EXPO58_UPGRADE_PLAN_2026-12-25.vi.md",
+      "sha256": "82171fefa706aa98e006129f06d3e8279cb544f9b9332e335e1dd2abad85460b",
+      "reason": "The plan this step follows."
+    },
+    {
+      "path": ".github/workflows/mobile-quality.yml",
+      "sha256": "aae153adbbe571a18b857945979a665bbf947ed87475f065589c4a252d172cd9",
+      "reason": "Existing CI conventions; never compiles native code."
+    },
+    {
+      "path": "apps/mobile/android/app/build.gradle",
+      "sha256": "46469b527de96de564c096fc8e44833d967b5eaf19aadb4e7861eedeedd5b3dd",
+      "reason": "Debug signing expects a debug.keystore that is not in the repository."
+    },
+    {
+      "path": "apps/mobile/android/build.gradle",
+      "sha256": "e3294f3a5af6aaf239ce16eb8ff2fc2df359e40f49ab2350e4c04acf6ebe6a83",
+      "reason": "SDK, NDK and repositories used by the build."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Record and preflight before the first edit."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "No package added; the job uses the Node version and checkout actions the other workflows use, plus actions/setup-java for JDK 17."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "No access rule changes.",
+    "sensitiveData": "None is used.",
+    "secretsLogging": "No secret is referenced. The debug keystore is generated on the runner with the public Android debug values and thrown away.",
+    "externalInput": "Runs on pull_request with read-only permission, so a fork cannot reach a secret or write to the repository.",
+    "dependencies": "No package added.",
+    "migrationRelease": "No migration, deploy or release. Merging to main redeploys Admin staging only.",
+    "stopCondition": "Stop if the job needs a secret, a real signing key or a change to application code.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Clean at 81653c4 when this record was written.",
+    "paths": []
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "GitHub Actions: Android build on this pull request"
+  ],
+  "managerTestPath": "Trên trang PR, mục kiểm tra «Compile the Android debug app» phải xanh.",
+  "residualRisk": "A debug build for one architecture does not prove the release build, signing or behaviour on a phone.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  }
+}

@@ -27,7 +27,7 @@ Hai lưu ý:
 
 ## Owner duyệt 26/12/2026 và đã làm trong mã
 
-Owner duyệt cả ba phần và [bản vẽ](https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-cost-cap-2026-12-26) («Duyệt phương án»). **Chưa gộp vào `main`, chưa deploy.**
+Owner duyệt cả ba phần và [bản vẽ](https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-cost-cap-2026-12-26) («Duyệt phương án»). Owner duyệt gộp 26/12 (PR #282). **Máy chủ chưa deploy.**
 
 1. **Trần mặc định 0,02 → 0,05 USD mỗi lượt.** Đủ cho 2000 token Sonnet kèm khoảng 45.000 chữ gửi đi. Bảng «Chi phí AI» dùng hằng số của Admin (hàm SQL vẫn trả số cũ 20000; không cần migration).
 2. **Hạng «Tri thức sâu»: 0,03 → 0,12 USD mỗi tin nhắn** (mức mặc định trong mã), giữ 8000 token. Nếu Admin đã phát hành bảng hạng riêng thì bảng đó vẫn thắng mức mặc định.
