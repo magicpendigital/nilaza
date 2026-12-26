@@ -2692,12 +2692,14 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
   // Board numfix-Journal: a question of the report opens the writing box, and every way out of it leads back to part 7.
   const [journalReturn, setJournalReturn] = useState<ReportPlace | null>(null);
   const journalReturnSaved = useRef(false);
+  // Writing opened straight from Hôm nay: Back leaves the box and returns there in one press.
+  const [journalFromToday, setJournalFromToday] = useState(false);
   const [numerologyResume, setNumerologyResume] = useState<ReportResume | undefined>(undefined);
   const [journalSavedNote, setJournalSavedNote] = useState(false);
   // While a current report is on the Number Map, the floating Oracle button does not cover the text (board numfix-Main).
   const [numerologyReportShown, setNumerologyReportShown] = useState(false);
   useEffect(() => { if (screen !== "numerology") { setNumerologyResume(undefined); setJournalSavedNote(false); } }, [screen]);
-  useEffect(() => { if (screen !== "journal") setJournalReturn(null); }, [screen]);
+  useEffect(() => { if (screen !== "journal") { setJournalReturn(null); setJournalFromToday(false); } }, [screen]);
   useEffect(() => {
     if (!journalSavedNote) return;
     const timer = setTimeout(() => setJournalSavedNote(false), 5000);
@@ -3752,6 +3754,16 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
     setJournalReturn(null);
     setJournalSavedNote(saved);
     leaveScreen();
+  };
+  const writeFromToday = (prompt: string) => {
+    journalReturnSaved.current = false;
+    setJournalFromToday(true);
+    writeInJournal(prompt);
+  };
+  /** Closed without saving: back to Hôm nay. A saved note stays on the Journal, where it can be seen. */
+  const closeWritingFromToday = () => {
+    setJournalFromToday(false);
+    if (!journalReturnSaved.current) leaveScreen();
   };
   const openNumerologyReport = () => {
     setNumerologyOpenReport(true);
@@ -5940,6 +5952,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
         returnsRef.current = [];
         // A tab press forgets the way back, so the writing box no longer offers one.
         setJournalReturn(null);
+        setJournalFromToday(false);
         if (item === "chat") {
           setChatMode("list");
           setChatHandoffContext(undefined);
@@ -6161,7 +6174,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                   storage={scope.userId ? storage : undefined} locked={premiumOnSale && displayedTier === "free"}
                   onOpen={birthDate ? openNumerologyReport : () => openScreen("numerology")}
                   onReadReport={openNumerologyReport}
-                  onWrite={writeInJournal} />}
+                  onWrite={writeFromToday} />}
                 dailyReminderOn={dailyReminder.enabled}
                 onOpenReminder={() => openScreen("profile")}
                 dailyInsight={effectiveDailyInsight}
@@ -6194,7 +6207,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 todayNote={todayNote}
                 onTodayNoteChange={setTodayNote}
                 onShareTodayCard={shareTodayPulseCard}
-                onWritePrompt={writeInJournal}
+                onWritePrompt={writeFromToday}
                 onAstrology={() => startAstrology("hub")}
                 onSky={() => startAstrology("sky")}
                 onBookQuote={openBookQuote}
@@ -6274,7 +6287,7 @@ function AccountApp({ session }: { session: ReturnType<typeof useAccountSession>
                 composePrompt={journalPrompt}
                 onComposeDone={() => setJournalPrompt(null)}
                 returnLabel={journalReturn ? pageCopy(language).page.backToReport.replace("{n}", String(reportSectionIds.indexOf("questions") + 1)) : undefined}
-                onReturn={journalReturn ? returnToNumerologyReport : undefined}
+                onReturn={journalReturn ? returnToNumerologyReport : journalFromToday ? closeWritingFromToday : undefined}
                 entries={hiddenJournalId ? journalEntries.filter((entry) => entry.id !== hiddenJournalId) : journalEntries}
                 initialSelectedEntryId={journalEntryToOpen}
                 draftStore={journalDraftStore}
@@ -8973,7 +8986,7 @@ function JournalScreen({
   onComposingChange?: (composing: boolean) => void;
   composePrompt?: string | null;
   onComposeDone?: () => void;
-  /** Set when the writing box was opened from a reading: closing it in any way goes back there. */
+  /** onReturn runs whenever the writing box closes; returnLabel names the reading it was opened from, if any. */
   returnLabel?: string;
   onReturn?: () => void;
 }) {

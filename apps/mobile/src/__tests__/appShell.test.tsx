@@ -150,7 +150,16 @@ const chartInput = {
   revision: 1, date: "2000-01-01", time: "12:00", precision: "exact" as const,
   place: { id: "fixture", source: "test", confirmed: true as const, latitude: 21, longitude: 105, timezone: "Asia/Ho_Chi_Minh" }
 };
+const reportQuestion = "What would you like to try?";
 const seeds = {
+  report: {
+    "nilaza.birthProfile": { birthDate: "2000-01-01", birthTime: "12:00", birthTimeUnknown: false, birthPlace: "Fixture", consentVersion: "test" },
+    "nilaza.numerology.report.v1": {
+      schemaVersion: 1, numbersHash: "fixture", createdAt: at, language: "en", promptVersion: "test",
+      sections: [{ id: "questions", title: "Questions", body: "Three questions.", blockIds: [] }],
+      questions: [reportQuestion, reportQuestion, reportQuestion]
+    }
+  },
   birth: { "nilaza.birthProfile": { birthDate: "2000-01-01", birthTime: "12:00", birthTimeUnknown: false, birthPlace: "Fixture", consentVersion: "test" } },
   chart: { [astrologyStorageKey]: { ...freshAstrologyData(), nextRevision: 2, reports: [{ id: "chart-1", createdAt: at, placeName: "Fixture", input: chartInput, chart: calculateChart(chartInput) }] } },
   oracle: (...kinds: string[]) => ({
@@ -275,7 +284,10 @@ describe("App shell", () => {
     ["Notifications > Journal", [button(/^Notifications, /), button("Open content: A notice")], ["journal", "inbox", "home"], seeds.notice("journal")],
     ["Notifications > Tarot", [button(/^Notifications, /), button("Open content: A notice")], ["tarotStart", "inbox", "home"], seeds.notice("tarot")],
     ["Notifications > Astrology", [button(/^Notifications, /), button("Open content: A notice")], ["astrology", "inbox", "home"], seeds.notice("astrology")],
-    ["Today > writing prompt", [button(/^Write about a relationship/)], ["journalComposer", "journal", "home"]],
+    ["Today > writing prompt", [button(/^Write about a relationship/)], ["journalComposer", "home"]],
+    ["Today > report question > Write in Journal", [() => fireEvent.press(screen.getByTestId("home-number-map-write"))],
+      ["journalComposer", "home"], seeds.report],
+    ["Today > writing prompt, then the Journal tab", [button(/^Write about a relationship/), tab("Journal")], ["journalComposer", "journal", "home"]],
     ["Me > Who am I", [tab("Me"), button("Test, open Who am I")], ["whoAmI", "me", "home"]],
     ["Who am I > Make my chart", [tab("Me"), button("Test, open Who am I"), button("Make my chart")], ["astrology", "whoAmI", "me", "home"]],
     ["Me > Other notifications > Open Notifications", [tab("Me"), text("Other notifications"), text("Open Notifications")],
@@ -324,6 +336,22 @@ describe("App shell", () => {
     expect(screen.getByLabelText("Back")).toBeTruthy();
     expect(screen.getByLabelText("Delete this entry")).toBeTruthy();
     expect(screen.getByLabelText("Private note").props.multiline).toBe(true);
+  });
+
+  it("keeps a note written from Today on the Journal, and the next one closes back to the Journal", async () => {
+    await openApp();
+    for (const tap of [button(/^Write about a relationship/), () => fireEvent.changeText(screen.getByLabelText("Note text"), "A quiet line"), text("Save to journal")]) {
+      tap();
+      await settle(1000);
+    }
+    expect(currentPlaces()).toEqual(["journal"]);
+    text("Write a few lines")();
+    await settle();
+    expect(currentPlaces()).toEqual(["journalComposer"]);
+    for (const place of ["journal", "home"]) {
+      expect(await pressAndroidBack()).toBe(true);
+      expect(currentPlaces()).toEqual([place]);
+    }
   });
 
   it("forgets the way back when a tab is pressed", async () => {

@@ -1,0 +1,128 @@
+{
+ "schemaVersion": 1,
+ "taskId": "journal-back-to-today-2026-12-26",
+ "ownerAgent": "orchestrator_claude_session",
+ "lane": "Lane mobile: sửa đích của nút Back sau ô viết mở từ Hôm nay. Không đổi máy chủ, SQL, prompt hay cài đặt.",
+ "goal": "Viết từ Hôm nay rồi Back (hoặc «Quay lại») thì về thẳng Hôm nay, không qua danh sách Nhật ký.",
+ "successCriteria": [
+  "Ô viết mở từ Hôm nay (gợi ý viết và câu hỏi từ báo cáo): Back Android hoặc «Quay lại» một lần về Hôm nay.",
+  "Đã lưu ghi chú thì vẫn ở danh sách Nhật ký như trước.",
+  "Bấm thẻ dưới, hoặc mở ô viết từ nơi khác: Back như trước.",
+  "tsc, Jest, kiểm Admin đạt."
+ ],
+ "writeScope": [
+  "apps/mobile/App.tsx",
+  "apps/mobile/src/__tests__/appShell.test.tsx",
+  "apps/admin/workflow-catalog.js",
+  "PLAN.md"
+ ],
+ "untouchedSurfaces": [
+  "Edge Function, SQL, bí mật, cài đặt, .env, nội dung, giao diện của ô viết."
+ ],
+ "impact": {
+  "entryPoint": "Hôm nay › gợi ý viết; Hôm nay › thẻ «Từ báo cáo của bạn» › Viết vào Nhật ký.",
+  "dataWrite": "Không thêm dữ liệu lưu; cờ «mở từ Hôm nay» chỉ nằm trong bộ nhớ.",
+  "backendContract": "Không đổi API, Edge Function hay SQL.",
+  "adminVisibility": "Chỉ đổi dấu vân tay App.tsx trong sổ luồng AI; đẩy lên main là deploy Admin staging.",
+  "privacySafety": "Không gửi thêm gì; bản nháp vẫn giữ trên máy như trước.",
+  "observability": "Không thêm hay đổi sự kiện nào.",
+  "rollback": "Revert commit của PR này.",
+  "surfacesUntouched": "Ô viết mở từ báo cáo, Tarot, bầu trời, lời người xưa và danh sách Nhật ký."
+ },
+ "canonicalContracts": [
+  "apps/mobile/src/navigation/backTargets.ts"
+ ],
+ "allowedDataClasses": [
+  "sanitized_project_context"
+ ],
+ "sourceReview": [
+  {
+   "path": "AGENTS.md",
+   "reason": "Quy tắc repo.",
+   "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d"
+  },
+  {
+   "path": "docs/PLAN_QC_PROTOCOL.md",
+   "reason": "Giao thức hồ sơ.",
+   "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+  },
+  {
+   "path": "docs/AGENT_TASK_ROUTER.md",
+   "reason": "Lệnh kiểm theo loại việc.",
+   "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+  },
+  {
+   "path": "apps/mobile/App.tsx",
+   "reason": "writeInJournal, leaveScreen, JournalScreen onReturn.",
+   "sha256": "08217abc9256eba8d4e04135fb288f66bce3fe11de98c1920ff43017fc833cae"
+  },
+  {
+   "path": "apps/mobile/src/navigation/backTargets.ts",
+   "reason": "Quy tắc Back chung.",
+   "sha256": "dd3cef8b0442aa6c91b08c9c1f1344e525d85b455bf740bb20aaa9d426ae0a98"
+  },
+  {
+   "path": "apps/mobile/src/__tests__/appShell.test.tsx",
+   "reason": "Bảng đường quay lui đang được kiểm.",
+   "sha256": "2b1e5564025783eb99b8be8aba33015a51913723ed18bebac90d5a1bcb627cb5"
+  },
+  {
+   "path": "apps/mobile/src/features/numerology/NumberMapHomeCard.tsx",
+   "reason": "Nút viết trên thẻ ở Hôm nay.",
+   "sha256": "ff6714c275f12f9afb489898286800795abbf75c81093778dd04383d1aad8c90"
+  }
+ ],
+ "skillReview": [
+  {
+   "name": "nilaza-plan-qc",
+   "decision": "verified-current",
+   "evidence": "Hồ sơ lập và preflight chạy trước khi sửa mã."
+  },
+  {
+   "name": "nilaza-ux-design-gate",
+   "decision": "verified-current",
+   "evidence": "Không vẽ bản mới: không đổi bố cục, chữ hay trạng thái; chỉ đổi đích Back theo quyết định của Owner."
+  }
+ ],
+ "dependencyReview": {
+  "usesVolatileExternalKnowledge": false,
+  "evidence": "Chỉ dùng state React và điều hướng có sẵn."
+ },
+ "externalSourceReview": [],
+ "securityReview": {
+  "authzRls": "Không chạm cơ sở dữ liệu hay quyền truy cập.",
+  "sensitiveData": "Không đổi cách xử lý ghi chú.",
+  "secretsLogging": "Không đọc, ghi hay log bí mật hoặc nội dung ghi chú.",
+  "externalInput": "Không nhận dữ liệu từ bên ngoài trong thay đổi này.",
+  "dependencies": "Không thêm gói.",
+  "migrationRelease": "Không migration, deploy hay phát hành gì.",
+  "stopCondition": "Dừng trước commit, gộp, đẩy; xin Owner duyệt.",
+  "unresolvedHighRisks": []
+ },
+ "designReview": {
+  "exempt": true,
+  "exemptReason": "Không đổi bố cục, chữ, màn hay trạng thái; chỉ đổi đích của Back sau ô viết mở từ Hôm nay, trả về đúng nơi người dùng vừa đứng. Owner quyết trong phiên 26/12: «Về thẳng Hôm nay»."
+ },
+ "validationCommands": [
+  "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+  "npm --prefix apps/mobile test -- --silent",
+  "npm run admin:check",
+  "node scripts/check-plan-size.mjs"
+ ],
+ "managerTestPath": "Điện thoại: Hôm nay › «Viết vào Nhật ký» › Back một lần về Hôm nay.",
+ "residualRisk": "Back trên Android thật của bản sửa này cần thử lại trên máy.",
+ "externalActions": {
+  "databaseWrite": false,
+  "productionRelease": false,
+  "databaseRead": "None."
+ },
+ "workingTreeReview": {
+  "paths": [
+   "PLAN.md",
+   "apps/mobile/App.tsx",
+   "apps/mobile/src/__tests__/appShell.test.tsx",
+   "apps/admin/workflow-catalog.js"
+  ],
+  "note": "Hồ sơ đạt preflight trước khi sửa mã 26/12; sourceReview làm mới sau khi đọc lại diff. Sổ Admin chỉ đổi dấu vân tay App.tsx, thẻ Xem tướng được tham chiếu không đổi."
+ }
+}
