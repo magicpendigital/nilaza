@@ -35,7 +35,8 @@
     "scripts/persona-model-tiers.test.mjs",
     "scripts/admin-persona-model-tiers.test.mjs",
     "apps/admin/workflow-catalog.js",
-    "supabase/functions/_shared/persona-model-tiers_test.ts"
+    "supabase/functions/_shared/persona-model-tiers_test.ts",
+    "docs/release/cost-cap-deploy-2026-12-26/RECEIPT.vi.md"
   ],
   "untouchedSurfaces": [
     "Không chạy SQL hay migration, không đổi hàm SQL get_ai_cost_summary (Admin tự hiện mức mặc định mới).",
@@ -167,7 +168,8 @@
       "scripts/persona-model-tiers.test.mjs",
       "scripts/admin-persona-model-tiers.test.mjs",
       "apps/admin/workflow-catalog.js",
-      "supabase/functions/_shared/persona-model-tiers_test.ts"
+      "supabase/functions/_shared/persona-model-tiers_test.ts",
+      "docs/release/cost-cap-deploy-2026-12-26/RECEIPT.vi.md"
     ],
     "note": "Hồ sơ lập trước khi sửa; nhánh cắt từ origin/main 6f6624ea."
   },
