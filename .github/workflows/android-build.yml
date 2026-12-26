@@ -1,0 +1,73 @@
+name: Android build
+
+# Compiles the committed native Android project. The other mobile checks only bundle JavaScript,
+# so without this a Gradle or native library failure first shows up in a paid EAS build.
+on:
+  pull_request:
+    paths:
+      - "apps/mobile/android/**"
+      - "apps/mobile/app.json"
+      - "apps/mobile/package.json"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/android-build.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/mobile/android/**"
+      - "apps/mobile/app.json"
+      - "apps/mobile/package.json"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/android-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assemble-debug:
+    name: Compile the Android debug app
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+          cache: npm
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      # A throwaway key with the public Android debug values that build.gradle already names.
+      # It signs only this debug build on the runner; no release key is involved.
+      - name: Create a throwaway debug keystore
+        working-directory: apps/mobile/android/app
+        run: >-
+          keytool -genkeypair -keystore debug.keystore -storepass android -keypass android
+          -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000
+          -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Compile the debug app for one architecture
+        working-directory: apps/mobile/android
+        run: sh ./gradlew :app:assembleDebug -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace
+
+      - name: Verify the APK exists
+        run: test -s apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
