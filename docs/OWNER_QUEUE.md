@@ -115,7 +115,7 @@ Gộp (#282) và deploy 9 hàm AI ngày 26/12 ([biên nhận](release/cost-cap-d
 
 | # | Việc | Ai làm | Loại duyệt |
 |---|---|---|---|
-| CC7 | **Hạng «Tri thức sâu» đang phát hành (v1, đọc 28/12)** dùng DeepSeek v4.1 Flash, dự phòng **Xiaomi** MiMo, ngân sách 0,03 USD, cho 10 người dẫn sách và cổ nhân; nó thắng mức mặc định nên không dùng Sonnet. Trang riêng tư không còn nêu Xiaomi. Sửa ở Admin → Hạng model người dẫn: bước 1 `claude-sonnet-5-5`, bước 2 `deepseek/deepseek-v4.1-flash`, ngân sách 0,12 USD (để 0,03 thì Sonnet bị bỏ qua), rồi phát hành | Owner | Cài đặt Admin |
+| CC7 | **Hạng «Tri thức sâu» đang phát hành (v1, đọc 28/12)** dùng DeepSeek v4.1 Flash, dự phòng **Xiaomi** MiMo, ngân sách 0,03 USD, cho 10 người dẫn sách và cổ nhân; nó thắng mức mặc định nên không dùng Sonnet. Trang riêng tư không còn nêu Xiaomi. Sửa ở Admin → Hạng model người dẫn: bước 1 `claude-sonnet-5-5`, bước 2 `deepseek/deepseek-v4.1-flash`, ngân sách 0,12 USD (để 0,03 thì Sonnet bị bỏ qua), rồi phát hành Đọc lại 28/12 (sau khi Owner báo đã đổi): vẫn là phiên bản 1, chưa có bản nháp | Owner | Cài đặt Admin |
 
 ## B3. Lô C — Admin chọn model từ danh sách nhà cung cấp (thiết kế Owner duyệt 24/12/2026)
 
