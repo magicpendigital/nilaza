@@ -23,7 +23,7 @@ Hai lưu ý:
 - **Chạy thử & chấm điểm** không truyền trần riêng, nên chấm một bản nháp dạng chuỗi Sonnet 2000 token thực ra là chấm câu trả lời của model dự phòng.
 - Hiện tính năng nhạy cảm còn bỏ qua Sonnet vì một lý do khác: mức dữ liệu của Anthropic (việc M1 trong hàng chờ Owner). **Làm M1 xong mà không nới trần thì các chuỗi trên vẫn bỏ qua Sonnet.**
 
-**Chưa biết:** tuyến và hạng nào đang chạy hay nằm nháp trên máy chủ. Cần Owner cho đọc CSDL (chỉ đọc), câu lệnh ở cuối tệp.
+**Đọc CSDL 28/12/2026 (Owner cho đọc, chỉ đọc):** route đang chạy của các tính năng viết chữ đều là chuỗi Sonnet 5.5 → DeepSeek; chưa bản trần nào được phát hành (có một bản nháp `persona_chat` 0,05 USD) nên áp mức mặc định 0,05; Anthropic ở mức «sensitive»; không có chiến dịch model. Theo cách tính của máy chủ, trước khi deploy 26/12 (trần 0,02) các bước Sonnet 2000 token này bị bỏ qua; nay chạy được. Hạng «Tri thức sâu» đang phát hành dùng DeepSeek → Xiaomi, 0,03 USD (việc CC7 trong hàng chờ). Chưa đọc nhật ký gọi model nên chưa thấy tận mắt model nào trả lời.
 
 ## Owner duyệt 26/12/2026 và đã làm trong mã
 

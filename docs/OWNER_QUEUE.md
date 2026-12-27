@@ -100,22 +100,22 @@ Việc sau: bảng ⓘ trong màn chi tiết người dẫn (GuideDetail) còn d
 
 ### Mặc định AI Sonnet 5.5 (Owner quyết 22/12/2026) — chờ Owner
 
-Owner chốt: mặc định Anthropic `claude-sonnet-5-5` gọi thẳng (effort thấp), dự phòng OpenRouter `deepseek/deepseek-v4.1-flash`, chấp nhận mức phí cao hơn (~40 lần DeepSeek) và tự chỉnh trong Admin nếu không hợp. Mã xong ([hồ sơ](feature-plans/model-defaults-sonnet-2026-12-22.json)); hàng trong DB **chưa đổi** (đọc 22/12: chỉ Tarot đã phát hành Sonnet; Oracle, chat, Chiêm tinh mới ở bản nháp, chưa phát hành).
+Owner chốt: mặc định Anthropic `claude-sonnet-5-5` gọi thẳng (effort thấp), dự phòng OpenRouter `deepseek/deepseek-v4.1-flash`, chấp nhận mức phí cao hơn (~40 lần DeepSeek) và tự chỉnh trong Admin nếu không hợp. Mã xong ([hồ sơ](feature-plans/model-defaults-sonnet-2026-12-22.json)); hàng trong DB **chưa đổi** (đọc 22/12: chỉ Tarot đã phát hành Sonnet; Oracle, chat, Chiêm tinh mới ở bản nháp, chưa phát hành). Đọc lại 28/12: đã đổi (M1, M2).
 
 | # | Việc | Ai làm | Loại duyệt |
 |---|---|---|---|
-| M1 | Đặt mức dữ liệu của Anthropic trong Admin từ «personal» lên «sensitive»; không đổi thì tính năng nhạy cảm (chat, Oracle, Hội đồng, Chiêm tinh, Thần số học) bỏ qua Sonnet và dùng dự phòng DeepSeek. Cần khớp điều khoản dữ liệu của Anthropic và trang «Ai đọc được chuyện bạn kể» | Owner | Cài đặt Admin (riêng) |
-| M2 | Phát hành các route Sonnet cho Oracle, chat, Chiêm tinh (đang nháp) và đổi các route còn DeepSeek/Xiaomi (Hội đồng, Hằng ngày, Ghi chú Tarot, Thần số học): bấm «Phát hành» trong Admin hoặc agent soạn gói SQL kèm mã băm | Owner hoặc agent soạn, Owner duyệt | SQL/Admin (riêng, theo mã băm) |
+| M1 | ✅ Đọc CSDL 28/12/2026: Anthropic đã ở mức «sensitive». Chưa rà lại trang «Ai đọc được chuyện bạn kể» cho khớp | — | — |
+| M2 | ✅ Đọc CSDL 28/12/2026: route đang chạy của Oracle, chat, Hội đồng, Chiêm tinh, Hằng ngày, Tarot, Ghi chú Tarot, Thần số học đều là Sonnet 5.5, dự phòng DeepSeek v4.1 Flash | — | — |
 | M3 | ✅ Xong 26/12/2026: các hàm dùng route mặc định đã chạy mã `main` ([biên nhận](release/cost-cap-deploy-2026-12-26/RECEIPT.vi.md)) | — | — |
-| M4 | Owner báo đã bật Gemini và OpenAI, nhưng đọc DB 22/12 chỉ thấy Anthropic và OpenRouter bật; Owner xem lại trong Admin | Owner | Cài đặt Admin |
+| M4 | Đọc CSDL 28/12: Gemini đã bật (mức «personal»), OpenAI và DeepSeek gọi thẳng đang tắt; Owner xem lại trong Admin nếu muốn bật OpenAI | Owner | Cài đặt Admin |
 
-### Trần chi phí mỗi lượt (26/12/2026) — đã deploy, còn một việc đọc CSDL
+### Trần chi phí mỗi lượt (26/12/2026) — xong, còn hạng «Tri thức sâu»
 
 Gộp (#282) và deploy 9 hàm AI ngày 26/12 ([biên nhận](release/cost-cap-deploy-2026-12-26/RECEIPT.vi.md)). Chưa gọi thật bằng tài khoản. Câu lệnh đọc CSDL: [đề xuất](proposals/COST_CAP_SONNET_2026-12-26.vi.md).
 
 | # | Việc | Ai làm | Loại duyệt |
 |---|---|---|---|
-| CC4 | Cho đọc CSDL (chỉ đọc) để biết tuyến và hạng nào đang chạy hay nằm nháp; bảng hạng đã phát hành trong Admin thắng mức mặc định | Owner | SQL chỉ đọc |
+| CC7 | **Hạng «Tri thức sâu» đang phát hành (v1, đọc 28/12)** dùng DeepSeek v4.1 Flash, dự phòng **Xiaomi** MiMo, ngân sách 0,03 USD, cho 10 người dẫn sách và cổ nhân; nó thắng mức mặc định nên không dùng Sonnet. Trang riêng tư không còn nêu Xiaomi. Sửa ở Admin → Hạng model người dẫn: bước 1 `claude-sonnet-5-5`, bước 2 `deepseek/deepseek-v4.1-flash`, ngân sách 0,12 USD (để 0,03 thì Sonnet bị bỏ qua), rồi phát hành | Owner | Cài đặt Admin |
 
 ## B3. Lô C — Admin chọn model từ danh sách nhà cung cấp (thiết kế Owner duyệt 24/12/2026)
 

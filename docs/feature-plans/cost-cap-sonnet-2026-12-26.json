@@ -190,7 +190,7 @@
     "productionRelease": false,
     "databaseRead": "None."
   },
-  "note": "Không deploy, không SQL, không bí mật. Mỗi push lên main tự deploy Admin staging; chưa merge khi Owner chưa duyệt.",
+  "note": "Không deploy, không SQL, không bí mật. Mỗi push lên main tự deploy Admin staging; chưa merge khi Owner chưa duyệt. 28/12/2026: Owner allowed one read-only SQL check of the AI configuration tables; results recorded in the queue and proposal.",
   "designReview": {
     "status": "owner-approved",
     "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-admin-cost-cap-2026-12-26",
