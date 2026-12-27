@@ -63,6 +63,17 @@ Owner đồng ý cả sáu đề xuất. Đây là chốt hướng và thứ t�
 | UI-IOS3 | Hỏi đồng ý trước lần gửi AI đầu tiên (trò chuyện, Oracle, trải bài), cả hai máy | ✅ Có. **Còn chờ Owner: tên nhà cung cấp AI đang bật** (chặn mã hộp đồng ý) |
 | UI-IOS4 | Bốn thay đổi nhỏ áp cho cả Android (nhãn AI, một nút nổi khi chữ lớn, hộp gói chỉ khi có gói, ngày sinh không chọn sẵn) | ✅ Đồng ý cả bốn |
 
+### MK. Marketing và nội dung — ✅ Owner chốt 28/12/2026
+
+Lý do và lộ trình: [chiến lược](proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md).
+
+| # | Câu hỏi cho Owner | Đề xuất | Cần duyệt riêng sau đó |
+|---|---|---|---|
+| MK1 | Duyệt hướng «ở lại trước khi quyết định» và năm dòng nội dung? | ✅ Duyệt để chạy chặng 1 | Từng bài trước khi đăng |
+| MK2 | Kênh nào trước, ai đứng tên tài khoản? | ✅ TikTok, dùng lại sang Reels; Owner tự mở | Có: tài khoản |
+| MK3 | Ai trả lời bình luận và tin nhắn mỗi ngày? | ✅ Một người thật, 15 phút mỗi ngày; Owner cho tên trước bài đầu | Không |
+| MK4 | Hình người: bàn tay quay thật hay nhân vật vẽ? | ✅ Nhân vật, dựng 3D và vẽ 2D (Owner chọn khác đề xuất) | Có: chọn tạo hình, duyệt hồ sơ nhân vật |
+
 ## B. Việc chỉ Owner làm được (agent không làm thay)
 
 | # | Việc | Vì sao | Loại duyệt |

@@ -1,6 +1,7 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 26/12/2026** — Đợt 1 gộp đủ (#277). Expo 58: PR 0–1 gộp, PR 2 chờ. Hội đồng + Lịch sử Oracle gộp (#271). Đợt 0 xong (#264). Bản đồ số sửa 5 điểm. AI mặc định Sonnet 5.5. Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Chính sách + Data safety ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 28/12/2026** — Đợt 1 gộp đủ (#277). Expo 58: PR 0–1 gộp, PR 2 chờ. Hội đồng + Lịch sử Oracle gộp (#271). Đợt 0 xong (#264). Bản đồ số sửa 5 điểm. AI mặc định Sonnet 5.5. Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Chính sách + Data safety ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> 28/12: Owner **duyệt** [chiến lược marketing cảm xúc và hệ thống nội dung tự động](docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md); MK1–MK4 đã chốt, hình ảnh dùng nhân vật 3D và 2D. Tiếp theo: ba hướng tạo hình cho Owner chọn. Chưa đăng bài, chưa chi tiền.
 > 26/12: trần chi phí mỗi lượt 0,05 USD, «Tri thức sâu» 0,12 USD: gộp (#282) và deploy 9 hàm AI ([biên nhận](docs/release/cost-cap-deploy-2026-12-26/RECEIPT.vi.md)). Chưa gọi thật; còn M1 và CC4 trong [hàng chờ](docs/OWNER_QUEUE.md).
 > 25/12: Owner chốt UI-P1..P6: iOS làm song song; nâng Expo 58 rồi đổi sang điều hướng gốc, trước Đợt 2 — [tóm tắt](docs/design/ux-analysis/ux-platform-2026-12-24.vi.md).
 > 25/12: Owner **duyệt** [mẫu iOS/Android 5 màn chính](https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-ios-android-2026-12-25) (chưa có mã; còn chờ tên nhà cung cấp AI) — [phản biện](docs/customer-reviews/ios-android-main-screens-2026-12-25.md).
