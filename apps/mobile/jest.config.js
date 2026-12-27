@@ -6,6 +6,8 @@ const packageDir = (name) => path.dirname(require.resolve(`${name}/package.json`
 
 module.exports = {
   ...expoPreset,
+  // Jest has no native worklets, so this package must load its web files.
+  resolver: require.resolve("react-native-worklets/jest/resolver.js"),
   transform: {
     // App.tsx calls Metro's require.context; the first matching pattern wins, so this entry stays above the preset.
     "[/\\\\]App\\.tsx$": ["<rootDir>/jest.app-transform.js", expoPreset.transform["\\.[jt]sx?$"][1]],
