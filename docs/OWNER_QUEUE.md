@@ -95,16 +95,15 @@ Owner chốt: mặc định Anthropic `claude-sonnet-5-5` gọi thẳng (effort 
 |---|---|---|---|
 | M1 | Đặt mức dữ liệu của Anthropic trong Admin từ «personal» lên «sensitive»; không đổi thì tính năng nhạy cảm (chat, Oracle, Hội đồng, Chiêm tinh, Thần số học) bỏ qua Sonnet và dùng dự phòng DeepSeek. Cần khớp điều khoản dữ liệu của Anthropic và trang «Ai đọc được chuyện bạn kể» | Owner | Cài đặt Admin (riêng) |
 | M2 | Phát hành các route Sonnet cho Oracle, chat, Chiêm tinh (đang nháp) và đổi các route còn DeepSeek/Xiaomi (Hội đồng, Hằng ngày, Ghi chú Tarot, Thần số học): bấm «Phát hành» trong Admin hoặc agent soạn gói SQL kèm mã băm | Owner hoặc agent soạn, Owner duyệt | SQL/Admin (riêng, theo mã băm) |
-| M3 | Triển khai lại các hàm Edge dùng route mặc định và gợi ý người dẫn (ghim DeepSeek). `ai-council` đã deploy 24/12 (v20); ✅ `ai-persona-chat` v31 (24/12, [biên nhận](release/persona-chat-dot0-2026-12-24/RECEIPT.vi.md)); các hàm khác còn chờ | Agent soạn danh sách, Owner duyệt | Deploy (riêng) |
+| M3 | ✅ Xong 26/12/2026: các hàm dùng route mặc định đã chạy mã `main` ([biên nhận](release/cost-cap-deploy-2026-12-26/RECEIPT.vi.md)) | — | — |
 | M4 | Owner báo đã bật Gemini và OpenAI, nhưng đọc DB 22/12 chỉ thấy Anthropic và OpenRouter bật; Owner xem lại trong Admin | Owner | Cài đặt Admin |
 
-### Trần chi phí mỗi lượt đang chặn Sonnet (26/12/2026) — chờ deploy
+### Trần chi phí mỗi lượt (26/12/2026) — đã deploy, còn một việc đọc CSDL
 
-Owner duyệt phương án, bản vẽ và gộp 26/12 (PR #282); **máy chủ chưa deploy**. Chi tiết và câu lệnh đọc CSDL: [đề xuất](proposals/COST_CAP_SONNET_2026-12-26.vi.md).
+Gộp (#282) và deploy 9 hàm AI ngày 26/12 ([biên nhận](release/cost-cap-deploy-2026-12-26/RECEIPT.vi.md)). Chưa gọi thật bằng tài khoản. Câu lệnh đọc CSDL: [đề xuất](proposals/COST_CAP_SONNET_2026-12-26.vi.md).
 
 | # | Việc | Ai làm | Loại duyệt |
 |---|---|---|---|
-| CC6 | Deploy 9 hàm AI để máy chủ áp mức mới (danh sách trong đề xuất); Admin staging đã hiện mức mới nên cần làm sớm | Owner duyệt, agent deploy | Deploy |
 | CC4 | Cho đọc CSDL (chỉ đọc) để biết tuyến và hạng nào đang chạy hay nằm nháp; bảng hạng đã phát hành trong Admin thắng mức mặc định | Owner | SQL chỉ đọc |
 
 ## B3. Lô C — Admin chọn model từ danh sách nhà cung cấp (thiết kế Owner duyệt 24/12/2026)
