@@ -31,7 +31,7 @@ export const PROVIDER_MODELS_CONTRACT = "provider_models_v1";
 export const LIST_PROVIDERS: readonly ListProvider[] = ["openrouter", "anthropic", "gemini", "openai", "deepseek"];
 /** Nilaza's short list; only ids the provider really lists are returned. */
 export const SUGGESTED_MODELS: Record<ListProvider, readonly string[]> = {
-  anthropic: ["claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"],
+  anthropic: ["claude-sonnet-5-6", "claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"],
   openrouter: ["deepseek/deepseek-v4.1-flash", "anthropic/claude-sonnet-5.5"],
   deepseek: ["deepseek-flash"],
   gemini: [],

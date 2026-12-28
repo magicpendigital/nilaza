@@ -98,16 +98,19 @@ Chữ và thiết kế đã duyệt; mã chờ duyệt gộp. Ba điều kiện 
 
 Việc sau: bảng ⓘ trong màn chi tiết người dẫn (GuideDetail) còn dòng «privacy» cũ từ `persona-roster-v4.json`, chưa đổi theo S30.
 
-### Mặc định AI Sonnet 5.5 (Owner quyết 22/12/2026) — chờ Owner
+### Mặc định AI Sonnet (Owner quyết 22/12/2026, đổi sang 5.6 ngày 28/12/2026) — M5 chờ Owner
+
+**28/12/2026:** Owner đổi mặc định sang `claude-sonnet-5-6` (Anthropic ra bản mới 21/12/2026; giá 2 / 10 USD mỗi triệu token như 5.5, đọc từ trang model chính thức 28/12). Mã, cấu hình và Admin đã đổi trong cùng PR ([hồ sơ](feature-plans/sonnet-5-6-default-2026-12-28.json)); DB và hàm đang chạy **vẫn là 5.5** cho đến khi Owner duyệt riêng M5 (gói SQL kèm mã băm) và deploy hàm. Thử thật persona_chat 27/12 trên 5.5: an toàn đạt, 10 lượt gọi đều Anthropic `claude-sonnet-5-5`, không rơi sang DeepSeek; chấm giọng 0/5 còn chờ Owner («Xem & chấm»).
 
 Owner chốt: mặc định Anthropic `claude-sonnet-5-5` gọi thẳng (effort thấp), dự phòng OpenRouter `deepseek/deepseek-v4.1-flash`, chấp nhận mức phí cao hơn (~40 lần DeepSeek) và tự chỉnh trong Admin nếu không hợp. Mã xong ([hồ sơ](feature-plans/model-defaults-sonnet-2026-12-22.json)); hàng trong DB **chưa đổi** (đọc 22/12: chỉ Tarot đã phát hành Sonnet; Oracle, chat, Chiêm tinh mới ở bản nháp, chưa phát hành).
 
 | # | Việc | Ai làm | Loại duyệt |
 |---|---|---|---|
-| M1 | Đặt mức dữ liệu của Anthropic trong Admin từ «personal» lên «sensitive»; không đổi thì tính năng nhạy cảm (chat, Oracle, Hội đồng, Chiêm tinh, Thần số học) bỏ qua Sonnet và dùng dự phòng DeepSeek. Cần khớp điều khoản dữ liệu của Anthropic và trang «Ai đọc được chuyện bạn kể» | Owner | Cài đặt Admin (riêng) |
-| M2 | Phát hành các route Sonnet cho Oracle, chat, Chiêm tinh (đang nháp) và đổi các route còn DeepSeek/Xiaomi (Hội đồng, Hằng ngày, Ghi chú Tarot, Thần số học): bấm «Phát hành» trong Admin hoặc agent soạn gói SQL kèm mã băm | Owner hoặc agent soạn, Owner duyệt | SQL/Admin (riêng, theo mã băm) |
+| M1 | ✅ Xong 26/12/2026: mức dữ liệu của Anthropic trong Admin đã lên «sensitive» | — | — |
+| M2 | ✅ Xong 26/12/2026: gói SQL (mã băm 12299c0d7dd4b068) phát hành 8 route Sonnet 5.5 (Oracle, chat, Hội đồng, Hằng ngày, Chiêm tinh, Ghi chú Tarot, Thần số học ×2); Tarot đọc bài và reader_router không đổi | — | — |
 | M3 | ✅ Xong 26/12/2026: các hàm dùng route mặc định đã chạy mã `main` ([biên nhận](release/cost-cap-deploy-2026-12-26/RECEIPT.vi.md)) | — | — |
-| M4 | Owner báo đã bật Gemini và OpenAI, nhưng đọc DB 22/12 chỉ thấy Anthropic và OpenRouter bật; Owner xem lại trong Admin | Owner | Cài đặt Admin |
+| M4 | Gemini đã bật. Còn: Owner thêm `OPENAI_API_KEY` (tùy chọn `DEEPSEEK_API_KEY`) trong Supabase Secrets, và soát chữ nhà cung cấp trên trang riêng tư | Owner | Bí mật + cài đặt (riêng) |
+| M5 | Đổi 9 route đang chạy (8 route M2 + Tarot đọc bài) từ Sonnet 5.5 sang 5.6: Owner duyệt gói SQL [`PACKET_publish.sql`](release/sonnet-5-6-default-2026-12-28/PACKET_publish.sql) (kèm gói hoàn tác), rồi deploy lại các hàm AI, rồi chạy thử persona_chat và đọc dấu vết | Owner duyệt, agent chạy | SQL + deploy (riêng, theo mã băm) |
 
 ### Trần chi phí mỗi lượt (26/12/2026) — đã deploy, còn một việc đọc CSDL
 
