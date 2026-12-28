@@ -56,6 +56,21 @@ Deno.test("Anthropic: reasoning fields per generation", () => {
   assert(f("claude-sonnet-5-5", undefined, "persona_chat").output_config?.effort === "low", "persona chat default off on new models");
 });
 
+// Sonnet 5.6 (Claude docs checked 28/12/2026): thinking is always on and cannot be disabled; "disabled" and "between_tools"
+// both return 400, so "off" must only lower the effort and never send a thinking field.
+Deno.test("Anthropic: claude-sonnet-5-6 never sends a thinking switch-off and keeps the 5.x request shape", () => {
+  const f = (reasoning?: ModelProviderRequest["reasoning"], feature = "persona_chat") =>
+    anthropicReasoningFields({ model: "claude-sonnet-5-6", reasoning, feature, temperature: 0.6, maxOutputTokens: 600 }) as Record<string, any>;
+  assert(anthropicGeneration("claude-sonnet-5-6") === "adaptive_fixed_sampling", "5.6 is a fixed-sampling adaptive model");
+  const off = f({ mode: "off" });
+  assert(!("thinking" in off) && off.output_config?.effort === "low" && !("temperature" in off) && off.max_tokens === 600, JSON.stringify(off));
+  const chat = f(undefined);
+  assert(!("thinking" in chat) && chat.output_config?.effort === "low", "persona chat default stays low effort: " + JSON.stringify(chat));
+  const high = f({ mode: "high" }, "tarot_reading");
+  assert(high.thinking?.type === "adaptive" && high.output_config?.effort === "high" && !("budget_tokens" in (high.thinking ?? {})), JSON.stringify(high));
+  assert(!JSON.stringify([off, chat, high]).includes("between_tools") && !JSON.stringify([off, chat, high]).includes("disabled"), "no switch-off value is ever sent");
+});
+
 Deno.test("Anthropic: refusal is a safety block that never moves on", async () => {
   const { error } = await call({ content: [], stop_reason: "refusal" }) as { error: ModelProviderError };
   assert(error?.safetyBlocked === true && error.code === "provider_safety_block", `got ${error?.code}`);

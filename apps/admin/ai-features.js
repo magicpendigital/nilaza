@@ -52,6 +52,7 @@
     "openrouter:deepseek/deepseek-v4-pro": [0.89, 1.5069, "DeepSeek V4 Pro"],
     "anthropic:claude-haiku-4-5": [1, 5, "Claude Haiku 4.5"],
     "anthropic:claude-sonnet-4-5": [3, 15, "Claude Sonnet 4.5"],
+    "anthropic:claude-sonnet-5-6": [2, 10, "Claude Sonnet 5.6"],
     "anthropic:claude-sonnet-5-5": [2, 10, "Claude Sonnet 5.5"],
     "openai:gpt-4o-mini": [0.15, 0.6, "GPT-4o mini"],
     "openai:gpt-4.1-mini": [0.4, 1.6, "GPT-4.1 mini"],
