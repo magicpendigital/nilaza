@@ -1,7 +1,7 @@
 // Admin A7 (E1/E5): step chain walking in the shared router. Provider calls are faked; no network.
 import { ModelRoute, ModelRouteStep, classifyProviderError, ModelProviderError } from "./model-provider.ts";
 import { DEFAULT_COST_CAP_MICRO, generateWithModelRoute, parseRouteSteps } from "./model-router.ts";
-import { ProviderRegistry, defaultProviderRegistry } from "./provider-registry.ts";
+import { ProviderRegistry, defaultProviderRegistry, projectCallCostMicro, referencePrice, referencePriceInfo } from "./provider-registry.ts";
 
 function assert(value: unknown, label: string) { if (!value) throw new Error(label); }
 function equal(actual: unknown, expected: unknown, label: string) {
@@ -249,6 +249,14 @@ Deno.test("A7: without a configured cap the default is 0.05 USD", async () => {
     await generateWithModelRoute({ ...noCap, env: { ...env, SUPABASE_URL: "", SUPABASE_SERVICE_ROLE_KEY: "" }, route: route([step("openrouter", "a/model")]), trace: t.trace, providerRegistry: registry() });
     assert((t.root().output as any).chain.costCapMicro === DEFAULT_COST_CAP_MICRO && DEFAULT_COST_CAP_MICRO === 50_000, "default cap");
   } finally { fake.restore(); }
+});
+
+// Owner 28/12/2026: Sonnet 5.6 is the default; its price (2 / 10 USD per MTok, official model page 28/12) must be in the book.
+Deno.test("A7: claude-sonnet-5-6 is priced like 5.5 and a 2000-token step fits the default cap", () => {
+  const p56 = referencePrice("anthropic", "claude-sonnet-5-6");
+  assert(p56?.[0] === 2 && p56?.[1] === 10, `price ${p56}`);
+  assert(referencePriceInfo("anthropic", "claude-sonnet-5-6")?.verified === true, "verified from the official page");
+  assert(projectCallCostMicro(p56, 30_000, 2000) <= DEFAULT_COST_CAP_MICRO, "fits the default cap");
 });
 
 // Owner 26/12/2026: at the old 0.02 cap a 2000-token Claude Sonnet 5.5 step was skipped before it could be called.

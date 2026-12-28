@@ -44,7 +44,7 @@ Deno.test("tiers: the default deep_knowledge budget covers its first step with f
   const first = tier.steps![0];
   const inputChars = tier.history!.turns * tier.history!.chars + 20_000;
   const projected = projectCallCostMicro(referencePrice(first.provider, first.model), inputChars, tier.maxOutputTokens!);
-  assert(first.model === "claude-sonnet-5-5" && projected > 80_000, `projection ${projected}`);
+  assert(first.model === "claude-sonnet-5-6" && projected > 80_000, `projection ${projected}`);
   assert(projected <= tier.costCapMicro!, `projection ${projected} over the budget ${tier.costCapMicro}`);
 });
 
