@@ -30,7 +30,7 @@ Schema/time-table changes require `node scripts/generate-astrology-contract.mjs`
 
 `places.json` contains 34,146 populated places from GeoNames cities15000, snapshot 2026-09-22, CC BY 4.0. Attribution appears in the input flow. Coordinates are settlement centers. Users confirm the selected place and timezone; an absent village or a timezone boundary is not silently guessed. Region names come from GeoNames admin1 codes.
 
-Rebuild with `scripts/build-astrology-places.mjs` using the documented input paths in that script; do not replace the snapshot without checking the source hash and historical timezone behavior. GeoNames' Hanoi zone is `Asia/Bangkok`; it represents the catalog's zone assignment, not the user's current location. Pre-1970 regional history needs additional review. The app displays a historical-data caveat.
+Rebuild with `scripts/build-astrology-places.mjs` using the documented input paths in that script; do not replace the snapshot without checking the source hash and historical timezone behavior. Vietnam is split at latitude 17 by `place-timezone.mjs` (south `Asia/Ho_Chi_Minh`, north `Asia/Bangkok`, applied to `places.json` and the build script) because the two zones differ by one hour from 1959 to mid-1975 and GeoNames assigns them by modern province: 5 southern places (Huế, Đông Hà, Phong Điền, Hương Trà, Cam Lộ) and 35 northern ones were corrected on 2026-12-29. Hanoi stays `Asia/Bangkok`; it is the catalog's zone assignment, not the user's current location. Other countries' pre-1970 regional history needs additional review. The app displays a historical-data caveat.
 
 ## Persistence and integration
 

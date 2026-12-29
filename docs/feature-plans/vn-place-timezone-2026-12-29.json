@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "taskId": "vn-place-timezone-2026-12-29",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Sửa dữ liệu múi giờ 40 địa danh Việt Nam trong danh sách địa điểm của bản đồ sao (phản hồi từ phiên khác, Owner chuyển 29/12).",
+  "goal": "Địa danh Việt Nam dưới vĩ tuyến 17 dùng Asia/Ho_Chi_Minh, từ vĩ tuyến 17 trở lên dùng Asia/Bangkok, để người sinh 1959–giữa 1975 không bị tính lệch 1 giờ. Không đổi quy ước MC, không tính lại bản đồ đã lưu.",
+  "successCriteria": [
+    "places.json và build-astrology-places.mjs cho cùng kết quả: 5 nơi phía nam đổi sang Ho_Chi_Minh, 35 nơi phía bắc đổi sang Bangkok.",
+    "Bài thử Huế và Sầm Sơn năm 1968 cho UTC lệch 1 giờ; các kiểm tra độ chính xác của astrology-core vẫn đạt."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "packages/astrology-core/place-timezone.mjs",
+    "packages/astrology-core/places.json",
+    "packages/astrology-core/README.md",
+    "packages/astrology-core/test/place-timezone.test.mjs",
+    "scripts/build-astrology-places.mjs"
+  ],
+  "untouchedSurfaces": [
+    "calculator.mjs (quy ước MC giữ nguyên, chờ Owner)",
+    "Mã app, Admin, Edge Function, migration SQL",
+    "Bản đồ đã lưu trên máy người dùng",
+    "Mọi cài đặt dịch vụ và bí mật"
+  ],
+  "impact": {
+    "entryPoint": "Ô tìm nơi sinh trong Chiêm tinh: chỉ đổi múi giờ gợi ý của 40 nơi ở Việt Nam.",
+    "dataWrite": "Chỉ đổi dữ liệu tĩnh trong repo; không ghi dữ liệu người dùng hay máy chủ.",
+    "backendContract": "Không đổi hợp đồng backend.",
+    "adminVisibility": "Không đổi màn Admin.",
+    "privacySafety": "Không đọc dữ liệu người dùng; không gửi gì ra ngoài.",
+    "observability": "Không thêm sự kiện.",
+    "rollback": "Revert PR; bản đồ lưu từ trước vẫn giữ giờ UTC đã tính.",
+    "surfacesUntouched": "Quy ước MC, bản đồ đã lưu, backend, Admin."
+  },
+  "canonicalContracts": [
+    "packages/astrology-core/README.md — mục Place data",
+    "packages/astrology-core/places.json — danh sách địa điểm GeoNames"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Đọc để lập hồ sơ cho thay đổi dữ liệu.",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Đọc để lập hồ sơ cho thay đổi dữ liệu.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Đọc để lập hồ sơ cho thay đổi dữ liệu.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "PLAN.md",
+      "reason": "Thêm một dòng trạng thái.",
+      "sha256": "42c379ee88db7d50a4795df4c4d4c9c19f2330651bfc98ea9c21014feff0a548"
+    },
+    {
+      "path": "packages/astrology-core/README.md",
+      "reason": "Sửa mục Place data.",
+      "sha256": "5b13f2ca0c2267a02fcb463e44bf367ef2b3def69264d8cf7697768dab5cd86d"
+    },
+    {
+      "path": "packages/astrology-core/calculator.mjs",
+      "reason": "Đọc calculateAngles để tái hiện lỗi MC; không sửa.",
+      "sha256": "3adb482e0adaf91b36ea29285ffa5325c0ed63ed0b1050cef7a28ef17aee459b"
+    },
+    {
+      "path": "scripts/build-astrology-places.mjs",
+      "reason": "Đọc để thêm quy tắc múi giờ.",
+      "sha256": "f913f1f674e5d50338c379050b6652f736718b88fba565fa4526a1aaef5aab2c"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ, preflight và giao việc về main cần Owner duyệt một lần."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Dựa vào tzdata có sẵn trong Node (kiểm trực tiếp: 1968 Asia/Bangkok = UTC+7, Asia/Ho_Chi_Minh = UTC+8)."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi quyền hay RLS.",
+    "sensitiveData": "Không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không đọc .env hay khóa.",
+    "externalInput": "Không nhận đầu vào ngoài; phản hồi từ phiên khác được tái hiện bằng mã trước khi sửa.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration; app nhận dữ liệu mới qua AAB sau.",
+    "stopCondition": "Dừng nếu cần đổi quy ước MC hay tính lại bản đồ đã lưu mà chưa có Owner duyệt.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Chỉ các tệp trong writeScope.",
+    "paths": [
+      "PLAN.md",
+      "packages/astrology-core/place-timezone.mjs",
+      "packages/astrology-core/places.json",
+      "packages/astrology-core/README.md",
+      "packages/astrology-core/test/place-timezone.test.mjs",
+      "scripts/build-astrology-places.mjs"
+    ]
+  },
+  "validationCommands": [
+    "npm --workspace packages/astrology-core test",
+    "npm run astrology:accuracy:check",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Chọn nơi sinh Huế, ngày 15/06/1968: múi giờ gợi ý phải là Asia/Ho_Chi_Minh; Sầm Sơn cùng ngày phải là Asia/Bangkok.",
+  "residualRisk": "Chưa thử trên máy thật. Bản đồ đã lưu cho 40 nơi này, sinh 1959–1975, vẫn giữ giờ UTC cũ. Ranh giới vĩ tuyến 17 là gần đúng sông Bến Hải; bộ dữ liệu không có nơi nào trong khoảng 16,8–17,3.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
