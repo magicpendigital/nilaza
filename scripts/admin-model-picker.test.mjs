@@ -139,6 +139,22 @@ test("picker keyboard and roles: arrows, Enter, Escape, tabs; focus returns to t
   assert.equal(pageKeys, 0);
 });
 
+// jsdom does not move focus on a mouse press, so this states the rule a real browser needs: the list itself can take
+// focus. Without tabindex the press went to the Studio tab panel (tabindex=0), the list closed and the click was lost (29/12).
+test("picker mouse: the list takes focus itself, so a press on a row does not close it before the click", async () => {
+  const h = pickerPage();
+  await settle(h.dom);
+  h.$("#m").click();
+  h.$("#m-tab-all").click();
+  const list = h.$(".a5-pop");
+  assert.equal(list.getAttribute("tabindex"), "-1");
+  list.focus();
+  assert.equal(h.w.document.activeElement, list);
+  const other = h.options().find((code) => code !== "claude-sonnet-5-5");
+  h.$(`[data-picker-option="${other}"]`).click();
+  assert.deepEqual(h.changes, [["m", other]]);
+});
+
 test("picker S3: nothing found says so, offers the nearest name, clearing and the whole list", async () => {
   const h = pickerPage();
   await settle(h.dom);

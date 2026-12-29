@@ -2,6 +2,7 @@
 
 > **Cập nhật lần cuối: 28/12/2026** — Đợt 1 gộp đủ (#277). Expo 58 gộp (#287), AAB 14 chờ thử máy. Hội đồng + Lịch sử Oracle gộp (#271). Đợt 0 xong (#264). AI mặc định Sonnet 5.6 (DB chờ M5). Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Chính sách + Data safety ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > 28/12: Owner **duyệt** [chiến lược marketing cảm xúc và hệ thống nội dung tự động](docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md); MK1–MK4 đã chốt, hình ảnh dùng nhân vật 3D và 2D. Tiếp theo: ba hướng tạo hình cho Owner chọn. Chưa đăng bài, chưa chi tiền.
+> 29/12: sửa lỗi Admin bấm chuột vào model không chọn được ([hồ sơ](docs/feature-plans/model-picker-click-2026-12-29.json)); CC7 còn chờ Owner phát hành.
 > 26/12: trần chi phí mỗi lượt 0,05 USD đã gộp (#282) và deploy; đọc CSDL 28/12: route Sonnet đang chạy (M1, M2 xong). Còn CC7: hạng «Tri thức sâu» đang phát hành dùng DeepSeek → Xiaomi — [hàng chờ](docs/OWNER_QUEUE.md).
 > 25/12: Owner chốt UI-P1..P6: iOS làm song song; nâng Expo 58 rồi đổi sang điều hướng gốc, trước Đợt 2 — [tóm tắt](docs/design/ux-analysis/ux-platform-2026-12-24.vi.md).
 > 25/12: Owner **duyệt** [mẫu iOS/Android 5 màn chính](https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-ios-android-2026-12-25) (chưa có mã; còn chờ tên nhà cung cấp AI) — [phản biện](docs/customer-reviews/ios-android-main-screens-2026-12-25.md).

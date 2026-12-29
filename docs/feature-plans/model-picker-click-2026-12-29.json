@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "taskId": "model-picker-click-2026-12-29",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Admin: sửa lỗi bấm chuột vào model trong bộ chọn model thì không chọn được.",
+  "goal": "Bấm chuột vào một dòng trong danh sách model thì model được chọn, ở mọi nơi dùng bộ chọn trong AI Studio.",
+  "successCriteria": [
+    "Bấm chuột thật trong trình duyệt: ô model đổi đúng mã đã bấm.",
+    "Chọn bằng bàn phím vẫn chạy.",
+    "admin:check, admin:test đạt."
+  ],
+  "writeScope": [
+    "apps/admin/model-picker.js",
+    "scripts/admin-model-picker.test.mjs",
+    "PLAN.md"
+  ],
+  "untouchedSurfaces": [
+    "Không đổi bố cục, chữ hay luồng; không đổi máy chủ, cấu hình hay dữ liệu."
+  ],
+  "impact": {
+    "entryPoint": "Admin, AI Studio: mọi ô chọn model (hạng người dẫn, chuỗi nhà cung cấp, tuyến một chính một dự phòng).",
+    "dataWrite": "Không ghi gì mới; chỉ để lượt chọn vào được biểu mẫu như thiết kế.",
+    "backendContract": "Không đổi hợp đồng hay hàm máy chủ nào.",
+    "adminVisibility": "Danh sách model không còn tự đóng khi bấm vào một dòng.",
+    "privacySafety": "Không đổi dữ liệu gửi đi hay quyền.",
+    "observability": "Không đổi dấu vết hay nhật ký nào.",
+    "rollback": "Revert PR là trở lại như cũ."
+  },
+  "canonicalContracts": [
+    "apps/admin/model-picker.js"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Đọc để tìm nguyên nhân hoặc sửa."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Đọc để tìm nguyên nhân hoặc sửa."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Đọc để tìm nguyên nhân hoặc sửa."
+    },
+    {
+      "path": "apps/admin/model-picker.js",
+      "sha256": "1cd636858c438492808f772a501655057e94db36d2e08fbf5e9cafef53f3315b",
+      "reason": "Đọc để tìm nguyên nhân hoặc sửa."
+    },
+    {
+      "path": "scripts/admin-model-picker.test.mjs",
+      "sha256": "e295feccba0e2597f07bed0ce404ca0473d801fd8186ee948d342b272f6205de",
+      "reason": "Đọc để tìm nguyên nhân hoặc sửa."
+    },
+    {
+      "path": "apps/admin/ai-studio.html",
+      "sha256": "0f0f5ca877f211a9e7cae71ce6b44a391ecfc093439efc15a0af6f47661b69fc",
+      "reason": "Đọc để tìm nguyên nhân hoặc sửa."
+    },
+    {
+      "path": "apps/admin/persona-model-tiers.js",
+      "sha256": "1bab39b553ff1b2f8460d3e3c1e80f65848250045bace127fc4e014d18565cb4",
+      "reason": "Đọc để tìm nguyên nhân hoặc sửa."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Áp quy tắc duyệt từng lần: chỉ đọc khi Owner cho, không đổi cài đặt, không gộp khi chưa duyệt."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Áp quy tắc duyệt từng lần: chỉ đọc khi Owner cho, không đổi cài đặt, không gộp khi chưa duyệt."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Chỉ ghi kết quả truy vấn và đối chiếu tệp trong repo; không thêm hay nâng gói."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi quyền hay RLS.",
+    "sensitiveData": "Không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không đọc bí mật hay .env.",
+    "externalInput": "Không thêm đầu vào mới.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration, không deploy.",
+    "stopCondition": "Dừng trước khi gộp vào main nếu Owner chưa duyệt.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [],
+    "note": "Chưa sửa tệp nào khi lập hồ sơ."
+  },
+  "validationCommands": [
+    "npm run admin:check",
+    "npm run admin:test"
+  ],
+  "managerTestPath": "Admin, Hạng model người dẫn: mở ô Model chính, bấm chuột vào một model, ô đổi theo model đã bấm.",
+  "residualRisk": "Chưa thử trên Admin staging đã đăng nhập; thử trên trang dựng tại máy dùng đúng mã Admin với máy chủ giả.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "Không."
+  },
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Sửa lỗi: không đổi bố cục hay luồng, chỉ để lượt bấm chuột được nhận."
+  }
+}

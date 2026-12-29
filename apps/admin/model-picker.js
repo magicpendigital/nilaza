@@ -251,7 +251,9 @@
       : field.readonly ? `Danh sách của ${name} (chỉ xem)` : open.query.trim() ? `Kết quả cho “${escape(open.query.trim())}”`
       : `Danh sách của ${name} · ${open.tab === "all" ? `${rows.all.length} model` : `${rows.suggested.length} model gợi ý`}`;
     const tab = (key, label, count) => `<button type="button" role="tab" id="${id}-tab-${key}" data-picker-tab="${key}" aria-selected="${open.tab === key}" aria-controls="${id}-body" tabindex="${open.tab === key ? 0 : -1}">${label} <span class="n">${count}</span></button>`;
-    return `<div class="a5-pop" role="dialog" id="${id}-pop" aria-label="Chọn model của ${name}">
+    // tabindex="-1": a mouse press on a row must keep focus inside the picker. Without it the browser focuses the nearest
+    // focusable ancestor (the Studio tab panel), the focusin rule below closes the list and the click is lost (29/12).
+    return `<div class="a5-pop" role="dialog" tabindex="-1" id="${id}-pop" aria-label="Chọn model của ${name}">
       <div class="a5-pop__hd"><div class="a5-pop__ttl" data-picker-title>${title}</div>
         ${view === "stale" ? messageHtml(field, view) : ""}
         ${field.readonly && hasList ? '<p class="a5-view">Bạn chỉ xem danh sách. Chọn model và phát hành cần quyền quản lý AI.</p>' : ""}
