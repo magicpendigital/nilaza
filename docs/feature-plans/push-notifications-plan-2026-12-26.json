@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "taskId": "push-notifications-plan-2026-12-26",
   "ownerAgent": "orchestrator_claude_session",
-  "lane": "Docs only: kế hoạch thông báo đẩy N0–N4 và ghi kết quả thử máy 26/12.",
+  "lane": "Docs only: kế hoạch thông báo đẩy N0–N4, phân tích UX N1 và hướng dẫn Firebase N0 cho Owner.",
   "goal": "Viết kế hoạch «báo khi kết quả AI sẵn sàng» (FCM, xin quyền đúng lúc, máy chủ gửi) và ghi 6 câu trả lời của Owner (29/12); ghi kết quả thử máy 26/12 vào PLAN.md. Không đổi mã, không chạm EAS, Firebase, Play hay Supabase.",
   "successCriteria": [
     "Kế hoạch nêu hiện trạng, các đợt N0–N4, cổng duyệt từng đợt và 6 câu hỏi cho Owner.",
@@ -10,7 +10,9 @@
   ],
   "writeScope": [
     "PLAN.md",
-    "docs/proposals/PUSH_NOTIFICATIONS_PLAN_2026-12-26.vi.md"
+    "docs/proposals/PUSH_NOTIFICATIONS_PLAN_2026-12-26.vi.md",
+    "docs/design/ux-analysis/push-notifications-2026-12-29.md",
+    "docs/release/push-notifications-n0/FIREBASE_OWNER_GUIDE.vi.md"
   ],
   "untouchedSurfaces": [
     "Toàn bộ mã app, Admin, web, Edge Function, migration SQL",
@@ -64,10 +66,16 @@
     }
   ],
   "dependencyReview": {
-    "usesVolatileExternalKnowledge": false,
-    "evidence": "Không thêm gói."
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "Hướng dẫn N0 dựa vào tài liệu Expo (đối chiếu qua Context7 29/12/2026); giao diện Firebase chưa nhìn thấy thật, đã ghi ở mục Chưa kiểm chứng."
   },
-  "externalSourceReview": [],
+  "externalSourceReview": [
+    {
+      "url": "https://docs.expo.dev/push-notifications/fcm-credentials/",
+      "checkedAt": "2026-12-29",
+      "reason": "Đối chiếu các bước FCM V1 và biến GOOGLE_SERVICES_JSON cho hướng dẫn N0."
+    }
+  ],
   "securityReview": {
     "authzRls": "Chỉ tài liệu, không đổi quyền hay RLS.",
     "sensitiveData": "Không đọc dữ liệu người dùng.",
@@ -82,7 +90,9 @@
     "note": "PLAN.md và một tệp kế hoạch; thư mục .claude/ (worktree tạm) không commit.",
     "paths": [
       "PLAN.md",
-      "docs/proposals/PUSH_NOTIFICATIONS_PLAN_2026-12-26.vi.md"
+      "docs/proposals/PUSH_NOTIFICATIONS_PLAN_2026-12-26.vi.md",
+      "docs/design/ux-analysis/push-notifications-2026-12-29.md",
+      "docs/release/push-notifications-n0/FIREBASE_OWNER_GUIDE.vi.md"
     ]
   },
   "validationCommands": [
