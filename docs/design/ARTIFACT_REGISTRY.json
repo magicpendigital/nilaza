@@ -654,6 +654,21 @@
       "featurePlans": [
         "docs/feature-plans/cost-cap-sonnet-2026-12-26.json"
       ]
+    },
+    {
+      "id": "astro-card-2026-12-29",
+      "title": "Thẻ bản đồ sao cá nhân trả phí (nháp 29/12/2026): ba mẫu, khổ hình nền, in và story, xem trước, mua, tải, trạng thái, giá thử, riêng tư",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-astro-card-2026-12-29",
+      "screens": [
+        "Ba mẫu thẻ (Đêm sao, Giấy in, Bình minh) ở khổ hình nền 9:19,5, khổ in 2:3 và story 9:16; dấu ấn cá nhân với công tắc tên và ngày giờ nơi sinh (tắt sẵn) và công tắc QR (tắt sẵn)",
+        "Lối vào (kết quả Chiêm tinh, Hôm nay, Tôi), xem trước có chữ NILAZA mờ, mua (Free, khách, Premium còn hoặc hết thẻ, một lần không tự gia hạn), tạo xong và tải về, bảng chia sẻ, tải lại, các trạng thái D1–D15, bảng giá thử và hai cách đo, riêng tư và xóa"
+      ],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Bản nháp 29/12/2026 sau bảng khách hàng giả định (3 chân dung; không P0; hai P1 đã sửa). Chữ là nháp, chưa qua nilaza-content-review; giá 39.000 ₫ là đề xuất chưa kiểm chứng. Owner mới đồng ý vẽ mẫu, chưa duyệt thiết kế; không viết mã giao diện trước khi có.",
+      "featurePlans": [
+        "docs/feature-plans/astro-card-design-2026-12-29.json"
+      ]
     }
   ]
 }
