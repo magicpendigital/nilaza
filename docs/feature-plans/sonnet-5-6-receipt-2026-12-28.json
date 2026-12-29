@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "taskId": "sonnet-5-6-receipt-2026-12-28",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Release: biên nhận deploy 11 hàm và SQL M5 v2 (Sonnet 5.6), chỉ tài liệu",
+  "goal": "Ghi lại việc đã làm theo duyệt của Owner 28/12/2026: deploy 11 hàm, chạy gói SQL M5 v2 (a9c794fb…9866), thử thật persona_chat; đưa gói v2 vào repo, cập nhật PLAN.md và OWNER_QUEUE.md. Chỉ tài liệu.",
+  "successCriteria": [
+    "Biên nhận ghi phiên bản hàm, mã băm gói, kết quả đọc lại CSDL, số đo thử thật, mục chưa kiểm chứng và cách quay lại.",
+    "PLAN.md và OWNER_QUEUE.md đánh dấu M5 xong và còn M4; kiểm kích thước PLAN.md đạt."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md",
+    "docs/release/sonnet-5-6-default-2026-12-28/PACKET_publish_v2.sql",
+    "docs/release/sonnet-5-6-default-2026-12-28/RECEIPT.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "Không đổi mã, không SQL mới, không deploy; PR này không ghi CSDL (việc đã làm xong trước PR và được ghi trong biên nhận).",
+    "Không đọc hay đặt bí mật."
+  ],
+  "impact": {
+    "entryPoint": "Không có lối vào mới; chỉ thêm tài liệu biên nhận trong thư mục release.",
+    "dataWrite": "PR không ghi dữ liệu; lần áp SQL đã xảy ra trước đó và được ghi lại.",
+    "backendContract": "Không đổi hợp đồng máy chủ; chỉ ghi lại việc đã chạy trước đó.",
+    "adminVisibility": "Không đổi; Admin đã hiện chín route chính claude-sonnet-5-6 sau khi áp SQL.",
+    "privacySafety": "Không chứa dữ liệu người dùng; vết gọi chỉ nêu số đo và mã phiên bản.",
+    "observability": "Biên nhận ghi cách đọc lại vết gọi.",
+    "rollback": "Gói hoàn tác M5 (cần Owner duyệt riêng); tài liệu thì revert PR."
+  },
+  "canonicalContracts": [
+    "docs/release/sonnet-5-6-default-2026-12-28/PACKET_publish_v2.sql"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Quy tắc làm việc."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy tắc làm việc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Cổng preflight."
+    },
+    {
+      "path": "docs/release/sonnet-5-6-default-2026-12-28/PACKET_publish.sql",
+      "sha256": "5f8548d92ccf4c88b8311559f6277e06848039f48ee9336589886f616408cb50",
+      "reason": "Gói gốc (không chạy), đối chiếu với v2."
+    },
+    {
+      "path": "docs/release/sonnet-5-6-default-2026-12-28/PACKET_rollback.sql",
+      "sha256": "1e89fb3eaec0bef681743c3fe861870d414338ee0e6c7d98d34c2393c85dced6",
+      "reason": "Gói hoàn tác, không đổi."
+    },
+    {
+      "path": "docs/proposals/SONNET_5_6_DEFAULT_2026-12-28.vi.md",
+      "sha256": "6cecfb32c0111c6afa442cc9436fe77ba4621bce9f6fe906c211deeabce4e006",
+      "reason": "Đề xuất đã được Owner duyệt."
+    },
+    {
+      "path": "docs/release/cost-cap-deploy-2026-12-26/RECEIPT.vi.md",
+      "sha256": "fb80bc8bd3dc837724b4f89e4d0b6ed3bc7d0886fdc35f9fee6740644e457120",
+      "reason": "Mẫu biên nhận deploy."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ trước khi sửa, preflight, không merge khi chưa duyệt; SQL và deploy do Owner duyệt riêng theo mã băm."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Đọc dấu vết thật sau khi áp: provider, model, routeVersion, fallbackUsed, finishReason."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Chỉ ghi lại kết quả đã đo trong phiên; không thêm gói hay đổi lời gọi API."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi xác thực, RLS hay quyền; PR chỉ chứa tài liệu.",
+    "sensitiveData": "Không có dữ liệu người dùng trong biên nhận.",
+    "secretsLogging": "Không đọc bí mật; không in khóa.",
+    "externalInput": "Không nhận dữ liệu ngoài; chỉ ghi lại số đo đã đọc từ CSDL.",
+    "dependencies": "Không thêm hay nâng gói nào.",
+    "migrationRelease": "Không migration trong PR; SQL và deploy đã chạy theo duyệt riêng.",
+    "stopCondition": "Dừng nếu cần SQL hay deploy thêm khi Owner chưa duyệt riêng.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md",
+      "docs/release/sonnet-5-6-default-2026-12-28/PACKET_publish_v2.sql",
+      "docs/release/sonnet-5-6-default-2026-12-28/RECEIPT.vi.md"
+    ],
+    "note": "Nhánh cắt từ origin/main dced0e0d; hồ sơ lập trước commit đầu tiên."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/sonnet-5-6-receipt-2026-12-28.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "node scripts/check-plan-size.mjs",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở RECEIPT.vi.md; Admin → Model và chiến dịch thấy chín route chính claude-sonnet-5-6.",
+  "residualRisk": "Chất lượng giọng 5.6 chưa được Owner chấm; mới thử thật persona_chat, tám tính năng còn lại chưa có dấu vết.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None trong PR."
+  },
+  "note": "Chỉ tài liệu. Mỗi push lên main tự deploy Admin staging.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ tài liệu, không đổi giao diện."
+  },
+  "customerReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ tài liệu, không đổi trải nghiệm khách."
+  }
+}
