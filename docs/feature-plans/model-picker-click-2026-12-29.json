@@ -50,12 +50,12 @@
     },
     {
       "path": "apps/admin/model-picker.js",
-      "sha256": "1cd636858c438492808f772a501655057e94db36d2e08fbf5e9cafef53f3315b",
+      "sha256": "25b01462de96c335e3e0db66b1cd34d90629d5a6b88583e7910fa6c3ef95a045",
       "reason": "Đọc để tìm nguyên nhân hoặc sửa."
     },
     {
       "path": "scripts/admin-model-picker.test.mjs",
-      "sha256": "e295feccba0e2597f07bed0ce404ca0473d801fd8186ee948d342b272f6205de",
+      "sha256": "9e234ae11ecce190a21d0037dfba7fc199ccb037430fe694745ed8095a3be967",
       "reason": "Đọc để tìm nguyên nhân hoặc sửa."
     },
     {
@@ -97,8 +97,12 @@
     "unresolvedHighRisks": []
   },
   "workingTreeReview": {
-    "paths": [],
-    "note": "Chưa sửa tệp nào khi lập hồ sơ."
+    "paths": [
+      "apps/admin/model-picker.js",
+      "scripts/admin-model-picker.test.mjs",
+      "PLAN.md"
+    ],
+    "note": "Hồ sơ lập trước khi sửa; mã băm cập nhật sau khi sửa xong."
   },
   "validationCommands": [
     "npm run admin:check",
