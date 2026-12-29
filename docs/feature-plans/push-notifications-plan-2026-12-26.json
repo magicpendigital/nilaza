@@ -3,7 +3,7 @@
   "taskId": "push-notifications-plan-2026-12-26",
   "ownerAgent": "orchestrator_claude_session",
   "lane": "Docs only: kế hoạch thông báo đẩy N0–N4 và ghi kết quả thử máy 26/12.",
-  "goal": "Viết kế hoạch «báo khi kết quả AI sẵn sàng» (FCM, xin quyền đúng lúc, máy chủ gửi) để Owner trả lời 6 câu; ghi kết quả thử máy 26/12 vào PLAN.md. Không đổi mã, không chạm EAS, Firebase, Play hay Supabase.",
+  "goal": "Viết kế hoạch «báo khi kết quả AI sẵn sàng» (FCM, xin quyền đúng lúc, máy chủ gửi) và ghi 6 câu trả lời của Owner (29/12); ghi kết quả thử máy 26/12 vào PLAN.md. Không đổi mã, không chạm EAS, Firebase, Play hay Supabase.",
   "successCriteria": [
     "Kế hoạch nêu hiện trạng, các đợt N0–N4, cổng duyệt từng đợt và 6 câu hỏi cho Owner.",
     "PLAN.md ghi đúng nguyên nhân E3 (thiếu FCM) và kết quả thử máy; check-plan-size, governance, preflight đạt; PR nháp tới khi Owner duyệt."
@@ -53,7 +53,7 @@
     {
       "path": "PLAN.md",
       "reason": "Đối chiếu trạng thái; PR này sửa dòng Thông báo và dòng thử máy thật.",
-      "sha256": "efa1b73099512dd1d24fc453b95638392a66d5e607bc6dacf4aaadef0230c7b1"
+      "sha256": "a27f97b8e28b5eab0f1addd2ae5c7b65d22b845f3470f14d84eb72bf38c646b9"
     }
   ],
   "skillReview": [

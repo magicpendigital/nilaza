@@ -1,6 +1,6 @@
 # Kế hoạch thông báo đẩy «báo khi kết quả AI sẵn sàng» (26/12/2026)
 
-> Trạng thái: **đề xuất, chờ Owner duyệt hướng và trả lời 6 câu ở mục 5.** Chưa có mã nào được viết. Nguồn: Owner báo lỗi E3 khi thử bản 13 (21/12) và chọn «làm trọn thông báo đẩy» (26/12).
+> Trạng thái: **Owner đã trả lời 6 câu (29/12, mục 5b); chưa có mã nào được viết.** Việc kế tiếp là N1 (bản mẫu), chưa được viết mã giao diện khi Owner chưa duyệt bản mẫu. Nguồn: Owner báo lỗi E3 khi thử bản 13 (21/12) và chọn «làm trọn thông báo đẩy» (26/12).
 
 ## 1. Điều Owner muốn
 1. Xin quyền thông báo đúng lúc, không để người dùng bấm «bật» rồi nhận lỗi.
@@ -38,6 +38,21 @@ Nguyên nhân E3 (suy luận từ mã, **chưa đọc nhật ký lỗi trên má
 4. **Tài khoản Firebase:** dùng tài khoản Google nào để tạo dự án (cần bạn là chủ sở hữu)?
 5. **Giờ yên lặng và trần 3 thông báo/ngày** như trên — duyệt, hay đổi con số?
 6. **Làm N2 (bản cục bộ) trước khi Firebase xong** — đồng ý?
+
+## 5b. Owner trả lời (29/12/2026)
+1. **Thời điểm xin quyền:** theo đề xuất của mình (đúng lúc chờ AI; sau đăng ký chỉ giới thiệu nhẹ, không bật hộp hệ thống).
+2. **Nội dung thông báo đẩy chung chung:** duyệt.
+3. **Phạm vi:** báo cáo dài **và cả phòng chat khi người dùng đã thoát ra trước lúc Người dẫn trả lời xong**. Phần chat cần kiểm xem máy chủ có viết xong câu trả lời khi app đã đóng kết nối hay không (xem mục 5c).
+4. **Tài khoản Firebase:** Owner tự thiết lập rồi gửi lại thông tin cần thiết (không gửi khóa qua chat).
+5. **Giờ yên lặng 22:00–07:00 và trần 3 thông báo đẩy mỗi ngày:** duyệt.
+6. **Làm N2 (bản cục bộ) trước khi Firebase xong:** đồng ý.
+
+Các câu trả lời là quyết định hướng đi. Chúng **không** thay cho các duyệt riêng ở mục 6 (khóa FCM/EAS, SQL, deploy, bản dựng).
+
+## 5c. Điều cần kiểm khi vào N2/N3 (chưa kiểm chứng)
+- Với phòng chat: khi người dùng thoát màn lúc Người dẫn đang trả lời, hàm `ai-persona-chat` có lưu xong câu trả lời và app có nhận lại được khi quay lại không; nếu chưa thì phải sửa trước khi thông báo đẩy có ý nghĩa.
+- Tách «thông báo cục bộ khi xong» (N2) và «thông báo đẩy từ máy chủ» (N3) để người dùng không nhận hai thông báo cho một kết quả.
+- Bản mẫu N1 phải phủ cả hai điểm vào: màn chờ báo cáo dài và phòng chat khi Người dẫn trả lời chậm.
 
 ## 6. Việc cần Owner duyệt riêng theo CLAUDE.md
 Đặt hoặc nạp khóa FCM/EAS (N0), chạy SQL và deploy hàm (N3), đổi cài đặt EAS hay Play, dựng và phát hành bản mới (N4). Duyệt kế hoạch này **không** thay cho các việc đó.
