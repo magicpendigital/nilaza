@@ -12,7 +12,10 @@
     "PLAN.md",
     "docs/proposals/PUSH_NOTIFICATIONS_PLAN_2026-12-26.vi.md",
     "docs/design/ux-analysis/push-notifications-2026-12-29.md",
-    "docs/release/push-notifications-n0/FIREBASE_OWNER_GUIDE.vi.md"
+    "docs/release/push-notifications-n0/FIREBASE_OWNER_GUIDE.vi.md",
+    "docs/customer-reviews/push-notifications-2026-12-29.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
   ],
   "untouchedSurfaces": [
     "Toàn bộ mã app, Admin, web, Edge Function, migration SQL",
@@ -55,7 +58,7 @@
     {
       "path": "PLAN.md",
       "reason": "Đối chiếu trạng thái; PR này sửa dòng Thông báo và dòng thử máy thật.",
-      "sha256": "a27f97b8e28b5eab0f1addd2ae5c7b65d22b845f3470f14d84eb72bf38c646b9"
+      "sha256": "e20d1193956e2c8d89689623c912ec8f9eea3032b4900bd785283a3923c4ac47"
     }
   ],
   "skillReview": [
@@ -92,7 +95,10 @@
       "PLAN.md",
       "docs/proposals/PUSH_NOTIFICATIONS_PLAN_2026-12-26.vi.md",
       "docs/design/ux-analysis/push-notifications-2026-12-29.md",
-      "docs/release/push-notifications-n0/FIREBASE_OWNER_GUIDE.vi.md"
+      "docs/release/push-notifications-n0/FIREBASE_OWNER_GUIDE.vi.md",
+      "docs/customer-reviews/push-notifications-2026-12-29.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json"
     ]
   },
   "validationCommands": [

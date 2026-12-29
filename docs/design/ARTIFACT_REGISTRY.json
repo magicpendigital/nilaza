@@ -654,6 +654,21 @@
       "featurePlans": [
         "docs/feature-plans/cost-cap-sonnet-2026-12-26.json"
       ]
+    },
+    {
+      "id": "push-notify-2026-12-29",
+      "title": "Báo khi kết quả sẵn sàng · thông báo đẩy (nháp 29/12/2026)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-push-notify-2026-12-29",
+      "screens": [
+        "Tấm trượt mời báo khi chờ báo cáo dài và chip trong phòng chat chậm, hộp xin quyền hệ thống, từ chối, bị chặn, giờ yên lặng 22:00–07:00 và trần 3 báo mỗi ngày",
+        "Thông báo màn khóa (báo cáo và chat, chung chung), danh sách Thông báo trong app có nhãn loại, Tôi → Thông báo (công tắc, Mở Cài đặt máy), trang Tìm hiểu thêm (gửi gì, qua ai, lưu bao lâu), các trạng thái, chữ 150%, sáng và tối, board tùy chọn lời giới thiệu và bản iOS"
+      ],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Bản nháp 29/12/2026, sau bảng khách hàng giả định (3 chân dung) và vòng sửa D1–D13. Chữ trên bản vẽ là nháp, chưa qua nilaza-content-review. Chưa có Owner duyệt; không viết mã giao diện trước khi có.",
+      "featurePlans": [
+        "docs/feature-plans/push-notifications-plan-2026-12-26.json"
+      ]
     }
   ]
 }
