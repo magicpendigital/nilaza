@@ -7,7 +7,7 @@ const features = [
     status: "Active",
     risk: "Medium",
     provider: "anthropic",
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     schema: "oracle_router_v1",
@@ -32,7 +32,7 @@ const features = [
     status: "Active",
     risk: "Medium",
     provider: "anthropic",
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     schema: "chat_reply_v2",
@@ -58,7 +58,7 @@ const features = [
     status: "Active",
     risk: "Medium",
     provider: "anthropic",
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     schema: "ai_council_rounds_v2",
@@ -87,7 +87,7 @@ const features = [
     status: "Active",
     risk: "Medium",
     provider: "anthropic",
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     schema: "tarot_reading_output_v3",
@@ -115,7 +115,7 @@ const features = [
     status: "Active",
     risk: "Low",
     provider: "anthropic",
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     schema: "daily_insight_v1",
@@ -169,7 +169,7 @@ const features = [
     status: "Draft",
     risk: "Medium",
     provider: "anthropic",
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     schema: "astrology_ai_insight_v1",
@@ -199,7 +199,7 @@ const features = [
     status: "Disabled",
     risk: "High",
     provider: "anthropic",
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     schema: "symbolic_face_reading_v0",
@@ -227,7 +227,7 @@ const features = [
     status: "Active",
     risk: "Medium",
     provider: "anthropic",
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     schema: "tarot_note_output_v1",
@@ -280,7 +280,7 @@ const features = [
     status: "Active",
     risk: "Medium",
     provider: "anthropic",
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     schema: "numerology_private_message_v1",
@@ -306,7 +306,7 @@ const features = [
     status: "Active",
     risk: "Medium",
     provider: "anthropic",
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     schema: "numerology_report_v1",
@@ -343,7 +343,7 @@ const providerCatalog = {
     label: "Anthropic",
     status: "Ready to connect",
     bestFor: "careful reasoning, safer long-form reflection, nuanced tone",
-    models: ["claude-sonnet-5-5", "claude-sonnet-4-5", "claude-haiku-4-5"]
+    models: ["claude-sonnet-5-6", "claude-sonnet-5-5", "claude-sonnet-4-5", "claude-haiku-4-5"]
   },
   openrouter: {
     label: "OpenRouter",
@@ -1048,7 +1048,7 @@ function renderModelRouteEditor(current) {
         <div><label class="helper" for="max-output-tokens">Số token trả lời tối đa</label><input id="max-output-tokens" class="input" type="number" min="64" max="8192" step="1" value="${escapeHtml(maxOutputTokens)}" ${locked} /></div>
         <div><label class="helper" for="reasoning-mode">Suy luận ẩn</label><select id="reasoning-mode" ${locked}><option value="" ${reasoning ? "" : "selected"}>Mặc định của model</option>${reasoningModes.map(([mode, label]) => `<option value="${mode}" ${reasoning?.mode === mode ? "selected" : ""}>${label}</option>`).join("")}</select></div>
         <div><label class="helper" for="reasoning-max-tokens">Giới hạn token suy luận (không bắt buộc)</label><input id="reasoning-max-tokens" class="input" type="number" min="64" max="8192" step="1" placeholder="Theo mức đã chọn" value="${escapeHtml(reasoning?.maxTokens ?? "")}" ${!viewer && reasoning && reasoning.mode !== "off" ? "" : "disabled"} /></div>
-        <p class="helper">Chỉ áp dụng với OpenRouter. Token suy luận tính vào số token trả lời tối đa; Tắt là nhanh và rẻ nhất.</p>
+        <p class="helper">Áp dụng cho model có hỗ trợ suy luận, không riêng OpenRouter. Với OpenRouter, token suy luận nằm trong số token trả lời tối đa; gọi thẳng Anthropic thì được cộng thêm ngân sách suy luận; OpenAI và DeepSeek chỉ cộng thêm khi bạn đặt giới hạn token suy luận. Tắt là mức nhanh và rẻ nhất.</p>
         ${reasoningBudgetProblem(current) ? `<div class="warning-card" role="alert"><strong>Không đủ chỗ cho câu trả lời</strong><p class="helper">${escapeHtml(reasoningBudgetProblem(current))}</p></div>` : ""}
         <div class="mini-grid">
           <div class="mini-card"><span>Nguồn cấu hình</span><strong>${draft ? "Nháp trên trình duyệt" : effectiveRoute?.status === "active" ? "Đang chạy trên máy chủ" : "Chưa tải"}</strong></div>

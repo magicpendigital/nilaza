@@ -1,7 +1,7 @@
 // Admin A7 (E1/E5): step chain walking in the shared router. Provider calls are faked; no network.
 import { ModelRoute, ModelRouteStep, classifyProviderError, ModelProviderError } from "./model-provider.ts";
 import { DEFAULT_COST_CAP_MICRO, generateWithModelRoute, parseRouteSteps } from "./model-router.ts";
-import { ProviderRegistry, defaultProviderRegistry } from "./provider-registry.ts";
+import { ProviderRegistry, defaultProviderRegistry, projectCallCostMicro, referencePrice, referencePriceInfo } from "./provider-registry.ts";
 
 function assert(value: unknown, label: string) { if (!value) throw new Error(label); }
 function equal(actual: unknown, expected: unknown, label: string) {
@@ -241,13 +241,38 @@ Deno.test("A7: cost cap: a step whose worst case exceeds the cap is skipped; spe
   } finally { spent.restore(); }
 });
 
-Deno.test("A7: without a configured cap the default is 0.02 USD", async () => {
+Deno.test("A7: without a configured cap the default is 0.05 USD", async () => {
   const fake = fakeFetch({ "openrouter.ai": [openRouterOk("ok")] });
   try {
     const t = fakeTrace();
     const { costCapMicro: _drop, ...noCap } = base;
     await generateWithModelRoute({ ...noCap, env: { ...env, SUPABASE_URL: "", SUPABASE_SERVICE_ROLE_KEY: "" }, route: route([step("openrouter", "a/model")]), trace: t.trace, providerRegistry: registry() });
-    assert((t.root().output as any).chain.costCapMicro === DEFAULT_COST_CAP_MICRO && DEFAULT_COST_CAP_MICRO === 20_000, "default cap");
+    assert((t.root().output as any).chain.costCapMicro === DEFAULT_COST_CAP_MICRO && DEFAULT_COST_CAP_MICRO === 50_000, "default cap");
+  } finally { fake.restore(); }
+});
+
+// Owner 28/12/2026: Sonnet 5.6 is the default; its price (2 / 10 USD per MTok, official model page 28/12) must be in the book.
+Deno.test("A7: claude-sonnet-5-6 is priced like 5.5 and a 2000-token step fits the default cap", () => {
+  const p56 = referencePrice("anthropic", "claude-sonnet-5-6");
+  assert(p56?.[0] === 2 && p56?.[1] === 10, `price ${p56}`);
+  assert(referencePriceInfo("anthropic", "claude-sonnet-5-6")?.verified === true, "verified from the official page");
+  assert(projectCallCostMicro(p56, 30_000, 2000) <= DEFAULT_COST_CAP_MICRO, "fits the default cap");
+});
+
+// Owner 26/12/2026: at the old 0.02 cap a 2000-token Claude Sonnet 5.5 step was skipped before it could be called.
+Deno.test("A7: the default cap lets a 2000-token Claude Sonnet 5.5 step run; 0.02 USD would skip it", async () => {
+  const chain = [step("anthropic", "claude-sonnet-5-5", { maxTokens: 2000 }), step("openrouter", "a/model", { maxTokens: 2000 })];
+  const long = { ...base, system: "x".repeat(30_000), env: { ...env, SUPABASE_URL: "", SUPABASE_SERVICE_ROLE_KEY: "" }, dataClass: "public" as const };
+  const { costCapMicro: _drop, ...noCap } = long;
+  const fake = fakeFetch({ "api.anthropic.com": [anthropicOk("sonnet")], "openrouter.ai": [openRouterOk("fallback")] });
+  try {
+    const t = fakeTrace();
+    const result = await generateWithModelRoute({ ...noCap, route: route(chain), trace: t.trace, providerRegistry: registry() });
+    equal([result.provider, result.text], ["anthropic", "sonnet"], "Sonnet answers at the default cap");
+    const old = fakeTrace();
+    const skipped = await generateWithModelRoute({ ...long, route: route(chain), trace: old.trace, providerRegistry: registry() });
+    equal(skipped.provider, "openrouter", "the old cap falls through");
+    equal((old.root().output as any).chain.skipped, [{ stepIndex: 0, provider: "anthropic", reason: "cost_cap" }], "old cap reason");
   } finally { fake.restore(); }
 });
 

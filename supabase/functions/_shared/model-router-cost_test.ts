@@ -114,7 +114,7 @@ Deno.test("P1-C: estimated and reported cost for every model in the book", () =>
   equal(referencePriceInfo("openrouter", PRIMARY, "deepseek/deepseek-v4.1-flash-1017")?.input, 0.02, "resolved model is tried first");
 });
 
-Deno.test("P1-C: the cost cap projection keeps its formula; default routes stay far below 0.02 USD", () => {
+Deno.test("P1-C: the cost cap projection keeps its formula; default routes stay far below the default cap", () => {
   for (const price of [[3, 15], [0.0507, 0.2028], [1.25, 10]] as Array<[number, number]>) {
     for (const [chars, maxTokens] of [[0, 0], [7, 500], [6000, 2000], [100_000, 4000]]) {
       equal(projectCallCostMicro(price, chars, maxTokens), Math.ceil(Math.ceil(chars / 3) * price[0] + maxTokens * price[1]), "same formula as before");

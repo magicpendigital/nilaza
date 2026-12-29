@@ -71,7 +71,7 @@ export const defaultModelRoutes: Record<string, ModelRoute> = {
     version: "2026-09-14-oracle-pinned-v2",
     status: "active",
     primaryProvider: "anthropic",
-    primaryModel: "claude-sonnet-5-5",
+    primaryModel: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     temperature: 0.62,
@@ -85,7 +85,7 @@ export const defaultModelRoutes: Record<string, ModelRoute> = {
     version: "2026-06-30-llm-routing-v1",
     status: "active",
     primaryProvider: "anthropic",
-    primaryModel: "claude-sonnet-5-5",
+    primaryModel: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     temperature: 0.72,
@@ -99,7 +99,7 @@ export const defaultModelRoutes: Record<string, ModelRoute> = {
     version: "2026-09-17-persona-openrouter-free-v1",
     status: "active",
     primaryProvider: "anthropic",
-    primaryModel: "claude-sonnet-5-5",
+    primaryModel: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     temperature: 0.68,
@@ -113,7 +113,7 @@ export const defaultModelRoutes: Record<string, ModelRoute> = {
     version: "2026-09-20-council-rounds-v2",
     status: "active",
     primaryProvider: "anthropic",
-    primaryModel: "claude-sonnet-5-5",
+    primaryModel: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     temperature: 0.62,
@@ -131,7 +131,7 @@ export const defaultModelRoutes: Record<string, ModelRoute> = {
     version: "2026-06-30-llm-routing-v1",
     status: "active",
     primaryProvider: "anthropic",
-    primaryModel: "claude-sonnet-5-5",
+    primaryModel: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     temperature: 0.64,
@@ -145,7 +145,7 @@ export const defaultModelRoutes: Record<string, ModelRoute> = {
     version: "2026-06-30-llm-routing-v1",
     status: "active",
     primaryProvider: "anthropic",
-    primaryModel: "claude-sonnet-5-5",
+    primaryModel: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     temperature: 0.58,
@@ -160,7 +160,7 @@ export const defaultModelRoutes: Record<string, ModelRoute> = {
     version: "2026-11-24-tarot-note-v1",
     status: "active",
     primaryProvider: "anthropic",
-    primaryModel: "claude-sonnet-5-5",
+    primaryModel: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     temperature: 0.7,
@@ -169,7 +169,7 @@ export const defaultModelRoutes: Record<string, ModelRoute> = {
     fallbackWhen: ["missing_api_key", "provider_timeout", "rate_limit", "provider_5xx", "malformed_response"],
     safetyPolicy: { allowSpiritualReflection: true, blockDeterministicPredictions: true, reasoning: { mode: "off" } },
     steps: [
-      { provider: "anthropic", model: "claude-sonnet-5-5", timeoutMs: 20_000, maxTokens: 700, temperature: 0.7, jsonMode: true, reasoning: { mode: "off" } },
+      { provider: "anthropic", model: "claude-sonnet-5-6", timeoutMs: 20_000, maxTokens: 700, temperature: 0.7, jsonMode: true, reasoning: { mode: "off" } },
       { provider: "openrouter", model: "deepseek/deepseek-v4.1-flash", timeoutMs: 20_000, maxTokens: 700, temperature: 0.7, jsonMode: true, reasoning: { mode: "off" } }
     ],
     totalDeadlineMs: 40_000
@@ -181,7 +181,7 @@ export const defaultModelRoutes: Record<string, ModelRoute> = {
     version: "2026-11-25-numerology-message-v1",
     status: "active",
     primaryProvider: "anthropic",
-    primaryModel: "claude-sonnet-5-5",
+    primaryModel: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     temperature: 0.6,
@@ -190,7 +190,7 @@ export const defaultModelRoutes: Record<string, ModelRoute> = {
     fallbackWhen: ["missing_api_key", "provider_timeout", "rate_limit", "provider_5xx", "malformed_response"],
     safetyPolicy: { approvedBlocksOnly: true, blockDeterministicPredictions: true, reasoning: { mode: "off" } },
     steps: [
-      { provider: "anthropic", model: "claude-sonnet-5-5", timeoutMs: 20_000, maxTokens: 600, temperature: 0.6, jsonMode: true, reasoning: { mode: "off" } },
+      { provider: "anthropic", model: "claude-sonnet-5-6", timeoutMs: 20_000, maxTokens: 600, temperature: 0.6, jsonMode: true, reasoning: { mode: "off" } },
       { provider: "openrouter", model: "deepseek/deepseek-v4.1-flash", timeoutMs: 20_000, maxTokens: 600, temperature: 0.6, jsonMode: true, reasoning: { mode: "off" } }
     ],
     totalDeadlineMs: 40_000
@@ -203,7 +203,7 @@ export const defaultModelRoutes: Record<string, ModelRoute> = {
     version: "2026-11-28-numerology-report-v1",
     status: "active",
     primaryProvider: "anthropic",
-    primaryModel: "claude-sonnet-5-5",
+    primaryModel: "claude-sonnet-5-6",
     fallbackProvider: "openrouter",
     fallbackModel: "deepseek/deepseek-v4.1-flash",
     temperature: 0.6,
@@ -212,7 +212,7 @@ export const defaultModelRoutes: Record<string, ModelRoute> = {
     fallbackWhen: ["missing_api_key", "provider_timeout", "rate_limit", "provider_5xx", "malformed_response"],
     safetyPolicy: { approvedBlocksOnly: true, blockDeterministicPredictions: true, reasoning: { mode: "off" } },
     steps: [
-      { provider: "anthropic", model: "claude-sonnet-5-5", timeoutMs: 60_000, maxTokens: 4000, temperature: 0.6, jsonMode: true, reasoning: { mode: "off" } },
+      { provider: "anthropic", model: "claude-sonnet-5-6", timeoutMs: 60_000, maxTokens: 4000, temperature: 0.6, jsonMode: true, reasoning: { mode: "off" } },
       { provider: "openrouter", model: "deepseek/deepseek-v4.1-flash", timeoutMs: 60_000, maxTokens: 4000, temperature: 0.6, jsonMode: true, reasoning: { mode: "off" } }
     ],
     totalDeadlineMs: 120_000
@@ -415,7 +415,7 @@ export async function generateWithModelRoute(input: {
   deadlineMs?: number | null;
   /**
    * Admin A7: per-turn cost cap in micro-USD for step chains. Undefined reads ai_feature_configs.cost_cap_micro;
-   * when that is unset too, 20 000 (0.02 USD, Owner 04/11) applies. Routes without steps ignore it (today's behaviour).
+   * when that is unset too, DEFAULT_COST_CAP_MICRO applies. Routes without steps ignore it (today's behaviour).
    */
   costCapMicro?: number | null;
   /** Tests and tools: provider switches/circuits to use instead of reading ai_providers. */
@@ -1035,8 +1035,12 @@ export function experimentTraceMetadata(experiment: { campaignId: string; varian
   return experiment ? { campaignId: experiment.campaignId, variant: experiment.variant } : {};
 }
 
-/** Owner 04/11: a fallback step may cost more than the first, but one turn stays under 0.02 USD unless configured. */
-export const DEFAULT_COST_CAP_MICRO = 20_000;
+/**
+ * Per-turn cap of a step chain when nothing is configured. Owner 26/12/2026: 0.05 USD, up from 0.02 (04/11), which
+ * 2000 output tokens of claude-sonnet-5-5 alone reached, so such a step was always skipped. Mirrored in
+ * apps/admin (scripts/admin-ai-cost.test.mjs).
+ */
+export const DEFAULT_COST_CAP_MICRO = 50_000;
 
 /** P1-C: the turn's cost_source is the least certain of its calls. */
 const COST_SOURCE_RANK: Record<CostSource, number> = { reported: 0, estimated: 1, unknown: 2 };

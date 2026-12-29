@@ -21,7 +21,7 @@ const activeRow = (config = defaults(), version = 1) => ({ id: `r${version}`, ve
 const draftRow = (config, version = 2) => ({ id: `r${version}`, version, status: "draft", config, note: "Nháp", createdAt: "2026-11-25T03:00:00Z" });
 
 // What the providers list (contract provider_models_v1), read by the shared model picker.
-const MODELS = { openrouter: ["deepseek/deepseek-v4.1-flash", "openai/gpt-5.1-mini"], anthropic: ["claude-sonnet-5-5"] };
+const MODELS = { openrouter: ["deepseek/deepseek-v4.1-flash", "openai/gpt-5.1-mini"], anthropic: ["claude-sonnet-5-5", "claude-sonnet-5-6"] };
 const modelLists = (url) => ({ ok: true, status: 200, json: async () => ({ status: "ok", contractVersion: "provider_models_v1", checkedAt: "2026-12-24T07:00:00Z", providers: new URL(url).searchParams.get("providers").split(",").map((provider) => ({ provider, state: "ok", fetchedAt: "2026-12-24T07:00:00Z", suggested: [], models: (MODELS[provider] || []).map((id) => ({ id, name: id, contextWindow: null, inputPerMillion: null, outputPerMillion: null, isNew: false, retiresOn: null })) })) }) });
 
 function harness({ capabilities = ["ai.read", "ai.manage"], rows = [], rpc, seed = SEED } = {}) {
@@ -145,9 +145,9 @@ test("model tiers: no published version shows the code defaults, every tier fiel
     assert.ok(h.c.querySelector(`[data-pmt-tier="deep_knowledge"][data-pmt-path="${path}"]`), `deep_knowledge ${path}`);
   }
   assert.equal($(h, '[data-pmt-tier="deep_knowledge"][data-pmt-path="timeoutMs"]').value, "300");
-  assert.equal($(h, '[data-pmt-tier="deep_knowledge"][data-pmt-path="costCapMicro"]').value, "0.03");
+  assert.equal($(h, '[data-pmt-tier="deep_knowledge"][data-pmt-path="costCapMicro"]').value, "0.12");
   assert.equal($(h, '[data-pmt-tier="deep_knowledge"][data-pmt-path="primaryShare"]').value, "65");
-  assert.equal($(h, '[data-pmt-step="deep_knowledge:0:model"]').value, "claude-sonnet-5-5");
+  assert.equal($(h, '[data-pmt-step="deep_knowledge:0:model"]').value, "claude-sonnet-5-6");
   assert.equal($(h, '[data-pmt-step="deep_knowledge:1:model"]').value, "deepseek/deepseek-v4.1-flash");
   assert.equal($(h, "#pmt-deep_knowledge-reasoning-mode").value, "medium");
   assert.equal($(h, "#pmt-deep_knowledge-style").value, "knowledge");
@@ -155,7 +155,7 @@ test("model tiers: no published version shows the code defaults, every tier fiel
   assert.match(wait, /tối đa 135 s/);
   assert.match(wait, /Đặt 300 s nhưng gói Free chỉ cho 135 s/);
   assert.match(wait, /300 s cần chuyển Supabase sang gói trả phí/);
-  assert.match($(h, '[data-pmt-budget="deep_knowledge"]').textContent, /\$0\.03 mỗi tin nhắn/);
+  assert.match($(h, '[data-pmt-budget="deep_knowledge"]').textContent, /\$0\.12 mỗi tin nhắn/);
   const rows = [...h.c.querySelectorAll("[data-pmt-persona-row]")];
   assert.equal(rows.length, SEED.personas.length);
   assert.equal(rows.length, 19);

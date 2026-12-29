@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "taskId": "sonnet-5-6-default-2026-12-28",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "AI runtime + Admin: đổi Claude Sonnet mặc định từ 5.5 sang 5.6 (Owner 28/12/2026).",
+  "goal": "Đổi mọi mặc định Claude Sonnet trong mã, cấu hình chung và bản sao hiển thị của Admin từ claude-sonnet-5-5 sang claude-sonnet-5-6, thêm giá 5.6, soạn gói SQL đổi các tuyến đang chạy; không chạy SQL, không deploy khi Owner chưa duyệt riêng.",
+  "successCriteria": [
+    "Mọi mặc định Sonnet trong model-router.ts, model-routing.json, persona-model-tiers.json và bản sao Admin là claude-sonnet-5-6 (test đối chiếu mã và Admin).",
+    "Bảng giá máy chủ và Admin có claude-sonnet-5-6 (2 USD vào, 10 USD ra) và khớp nhau; mục 5.5 vẫn còn.",
+    "Lớp gọi Anthropic với claude-sonnet-5-6 không gửi thinking disabled hay between_tools, đặt effort thấp, bỏ khối thinking khi đọc kết quả (test Deno).",
+    "Seed sinh lại khớp model-routing.json.",
+    "admin:check, admin:test, test Deno liên quan và validate:governance xanh.",
+    "Gói SQL đổi 9 tuyến đang chạy và gói hoàn tác có mã băm, chờ Owner duyệt."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "apps/admin/ai-features.js",
+    "apps/admin/app.js",
+    "apps/admin/model-providers.js",
+    "apps/admin/persona-model-tiers.js",
+    "apps/admin/workflow-catalog.js",
+    "docs/OWNER_QUEUE.md",
+    "docs/proposals/SONNET_5_6_DEFAULT_2026-12-28.vi.md",
+    "docs/release/sonnet-5-6-default-2026-12-28/PACKET_publish.sql",
+    "docs/release/sonnet-5-6-default-2026-12-28/PACKET_rollback.sql",
+    "packages/agent-config/model-routing.json",
+    "packages/agent-config/persona-model-tiers.json",
+    "scripts/admin-ai-studio-render.test.mjs",
+    "scripts/admin-persona-model-tiers.test.mjs",
+    "supabase/functions/_shared/model-router-steps_test.ts",
+    "supabase/functions/_shared/model-router.ts",
+    "supabase/functions/_shared/persona-model-tiers_test.ts",
+    "supabase/functions/_shared/provider-models.ts",
+    "supabase/functions/_shared/provider-registry.ts",
+    "supabase/functions/_shared/providers/anthropic_test.ts",
+    "supabase/functions/ai-numerology-report/handler_test.ts",
+    "supabase/seed.generated.sql"
+  ],
+  "untouchedSurfaces": [
+    "Không chạy SQL hay migration, không deploy Edge Function, không đọc cơ sở dữ liệu, không đọc hay đặt bí mật.",
+    "Không đổi bố cục, luồng hay chữ nhìn thấy của khách; không đổi giá, hạn mức lượt hay trần chi phí.",
+    "Giữ nguyên tài liệu lịch sử, công cụ đo scripts/report-bench và các tuyến không dùng Sonnet (reader_router, DeepSeek)."
+  ],
+  "impact": {
+    "entryPoint": "Máy chủ: bộ định tuyến model (mặc định khi chưa có tuyến phát hành). Admin: bản sao tuyến mặc định, bảng giá, danh sách gợi ý model.",
+    "dataWrite": "Trong PR không ghi dữ liệu. Gói SQL riêng (chờ duyệt) phát hành 9 tuyến mới trong model_route_versions và lưu trữ tuyến cũ.",
+    "backendContract": "Không đổi hợp đồng; chỉ đổi mã model mặc định và thêm một mục vào bảng giá.",
+    "adminVisibility": "Admin hiện tuyến mặc định mới, giá 5.6 và gợi ý 5.6 đầu danh sách; tuyến đang chạy trên máy chủ chỉ đổi sau khi Owner duyệt SQL.",
+    "privacySafety": "Cùng nhà cung cấp Anthropic (mức dữ liệu Nhạy cảm đã nâng ở M1), cùng dữ liệu gửi đi. Bộ lọc an toàn của 5.6 có thể từ chối nhiều hơn ở chủ đề sinh học và mật mã; lời từ chối vẫn không đổi sang model khác.",
+    "observability": "Không đổi; vết gọi vẫn ghi provider và model nên so sánh được 5.5 với 5.6.",
+    "rollback": "Revert PR rồi deploy lại hàm; gói hoàn tác SQL đưa 9 tuyến về phiên bản 5.5 đã lưu trữ."
+  },
+  "canonicalContracts": [
+    "supabase/functions/_shared/model-router.ts (DEFAULT_ROUTES)",
+    "packages/agent-config/model-routing.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Quy tắc làm việc."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy tắc làm việc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Cổng preflight."
+    },
+    {
+      "path": "supabase/functions/_shared/model-router.ts",
+      "sha256": "b7840d7d9c5e4f3532df0b3697bf68baef119f6a7f8c6749af264d248a41b26b",
+      "reason": "Mặc định tuyến được đổi sang claude-sonnet-5-6."
+    },
+    {
+      "path": "supabase/functions/_shared/provider-registry.ts",
+      "sha256": "2f5facc9fa216db4358dceb1964c3965682f81a432e4f09adf0e1146192cd07d",
+      "reason": "Thêm mục giá claude-sonnet-5-6; giữ mục 5.5."
+    },
+    {
+      "path": "supabase/functions/_shared/provider-models.ts",
+      "sha256": "7327d3e98374b166f86630b17ea8c43813509cace660c820a5139f83c08b72d8",
+      "reason": "Danh sách gợi ý model Anthropic."
+    },
+    {
+      "path": "supabase/functions/_shared/providers/anthropic.ts",
+      "sha256": "9622da3c363ce4c59d3f29399351b2b8e04f4e8cfab8b0cdefca145748e79c5a",
+      "reason": "Chỉ đọc: kiểm không gửi thinking disabled/between_tools."
+    },
+    {
+      "path": "packages/agent-config/model-routing.json",
+      "sha256": "e9edf74c7fdf4daa3ec708899e0c8a1e6ffc7176d52572206cd8ac6aa1466614",
+      "reason": "Mặc định tuyến dùng chung."
+    },
+    {
+      "path": "packages/agent-config/persona-model-tiers.json",
+      "sha256": "a19da3ecb696ac4ff6a6498afb61493df0e3cdcdf1e014b6b1fb175883115982",
+      "reason": "Hạng Tri thức sâu."
+    },
+    {
+      "path": "apps/admin/ai-features.js",
+      "sha256": "509cdf79e182d4dde7a1a8f45f75cf214a16d07bd176f8497159e40487051d2b",
+      "reason": "Bảng giá bản sao trong Admin."
+    },
+    {
+      "path": "apps/admin/app.js",
+      "sha256": "fcc35370cca97d4d7a35be1abfbbb4c4349ed92890602d5641f938c0f1587325",
+      "reason": "Bản sao tuyến mặc định trong Admin."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Impact brief, hồ sơ trước khi sửa, preflight, không merge/deploy/SQL khi chưa duyệt."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Kiểm lớp gọi Anthropic với model mới bằng test; đối chiếu tài liệu chính thức về thay đổi gây lỗi 5.5 sang 5.6."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": true,
+    "evidence": "claude-sonnet-5-6: giá 2 USD vào, 10 USD ra mỗi triệu token, effort mặc định medium, thinking luôn bật, between_tools và disabled trả 400; đối chiếu 28/12/2026 trên trang model chính thức. Không thêm gói hay đổi lời gọi API."
+  },
+  "externalSourceReview": [
+    {
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "checkedAt": "2026-12-28",
+      "reason": "Mã model và giá."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6",
+      "checkedAt": "2026-12-28",
+      "reason": "Thay đổi gây lỗi so với 5.5 (thinking, effort, giới hạn)."
+    }
+  ],
+  "securityReview": {
+    "authzRls": "Không đổi xác thực, RLS hay quyền.",
+    "sensitiveData": "Không đọc hay ghi dữ liệu người dùng.",
+    "secretsLogging": "Không đọc bí mật hay .env.",
+    "externalInput": "Chỉ đổi hằng số và danh sách; gói SQL dùng giá trị cố định, không nhận dữ liệu ngoài.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration, không deploy trong PR; gói SQL và deploy chờ Owner duyệt từng lần.",
+    "stopCondition": "Dừng nếu cần đọc CSDL, chạy SQL, deploy, đổi cài đặt hay gộp vào main khi Owner chưa duyệt riêng.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "apps/admin/ai-features.js",
+      "apps/admin/app.js",
+      "apps/admin/model-providers.js",
+      "apps/admin/persona-model-tiers.js",
+      "apps/admin/workflow-catalog.js",
+      "docs/OWNER_QUEUE.md",
+      "docs/proposals/SONNET_5_6_DEFAULT_2026-12-28.vi.md",
+      "docs/release/sonnet-5-6-default-2026-12-28/PACKET_publish.sql",
+      "docs/release/sonnet-5-6-default-2026-12-28/PACKET_rollback.sql",
+      "packages/agent-config/model-routing.json",
+      "packages/agent-config/persona-model-tiers.json",
+      "scripts/admin-ai-studio-render.test.mjs",
+      "scripts/admin-persona-model-tiers.test.mjs",
+      "supabase/functions/_shared/model-router-steps_test.ts",
+      "supabase/functions/_shared/model-router.ts",
+      "supabase/functions/_shared/persona-model-tiers_test.ts",
+      "supabase/functions/_shared/provider-models.ts",
+      "supabase/functions/_shared/provider-registry.ts",
+      "supabase/functions/_shared/providers/anthropic_test.ts",
+      "supabase/functions/ai-numerology-report/handler_test.ts",
+      "supabase/seed.generated.sql"
+    ],
+    "note": "Hồ sơ lập và preflight đạt trước khi sửa (nhánh cắt từ origin/main 15f57a23); sau khi sửa chạy lại để cập nhật mã băm và phạm vi."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/sonnet-5-6-default-2026-12-28.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npm run admin:check",
+    "npm run admin:test",
+    "node scripts/check-plan-size.mjs",
+    "npm run validate:governance",
+    "npx --yes deno@2 test --no-lock supabase/functions/_shared/"
+  ],
+  "managerTestPath": "Sau khi Owner duyệt từng bước (gộp PR, deploy hàm, chạy SQL): Admin → Model và chiến dịch thấy 9 tuyến chính claude-sonnet-5-6; Chạy thử & chấm điểm cho persona_chat, vết gọi ghi anthropic claude-sonnet-5-6 và không có bước dự phòng.",
+  "residualRisk": "Chưa gọi model 5.6 thật. Rủi ro: 5.6 ở effort thấp nghĩ nhiều hơn làm hết max_tokens nên câu trả lời bị cụt rồi rơi xuống DeepSeek mà khách không thấy lỗi; vì vậy phải chạy thử thật sau khi áp SQL và đọc vết gọi.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Không deploy, không SQL, không bí mật. Mỗi push lên main tự deploy Admin staging; chưa merge khi Owner chưa duyệt.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ đổi hằng số mã model, bảng giá và chữ mô tả tuyến trong Admin; không đổi bố cục, luồng hay thành phần giao diện."
+  },
+  "customerReview": {
+    "exempt": true,
+    "exemptReason": "Không đổi trải nghiệm khách; màn hình Admin chỉ dành cho người quản trị."
+  }
+}

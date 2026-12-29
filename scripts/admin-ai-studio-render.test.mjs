@@ -11,7 +11,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 // The model picker accepts only codes that a provider lists. These lists hold the codes the tests choose; they are marked
 // as cut short (truncated), so a running code outside them is not reported as removed.
-const pickerModels = ["synthetic-new-model", "fictional-model", "candidate", "reviewed", "changed-after-review", "changed-during-transport-refresh", "claude-sonnet-5-5"];
+const pickerModels = ["synthetic-new-model", "fictional-model", "candidate", "reviewed", "changed-after-review", "changed-during-transport-refresh", "claude-sonnet-5-5", "claude-sonnet-5-6"];
 const providerModelsReply = url => ({ ok: true, status: 200, json: async () => ({ status: "ok", contractVersion: "provider_models_v1", checkedAt: "2026-12-24T07:00:00Z",
   providers: new URL(url).searchParams.get("providers").split(",").map(provider => ({ provider, state: "ok", fetchedAt: "2026-12-24T07:00:00Z", truncated: true, suggested: [pickerModels[0]],
     models: pickerModels.map(id => ({ id, name: `Tên ${id}`, contextWindow: 200000, inputPerMillion: 3, outputPerMillion: 15, isNew: false, retiresOn: null })) })) }) });
@@ -188,7 +188,7 @@ test("Astrology Admin can publish the new schema over a stale active route", asy
   dom.window.close();
 });
 
-test("every default route uses Anthropic Sonnet 5.5 with the DeepSeek v4.1 Flash fallback on OpenRouter", () => {
+test("every default route uses Anthropic Sonnet 5.6 with the DeepSeek v4.1 Flash fallback on OpenRouter", () => {
   // Owner decision 2026-12-22 (replaces 2026-11-02: DeepSeek primary, Xiaomi fallback).
   // Batch C (2026-11-24): reader_router has one chat step (the decision step is not a primary/fallback pair).
   const routes = JSON.parse(read("packages/agent-config/model-routing.json"));
@@ -196,12 +196,12 @@ test("every default route uses Anthropic Sonnet 5.5 with the DeepSeek v4.1 Flash
     assert.deepEqual([route.primaryProvider, route.primaryModel, route.fallbackProvider, route.fallbackModel],
       route.feature === "reader_router"
         ? ["openrouter", "deepseek/deepseek-v4.1-flash", undefined, undefined]
-        : ["anthropic", "claude-sonnet-5-5", "openrouter", "deepseek/deepseek-v4.1-flash"], route.feature);
+        : ["anthropic", "claude-sonnet-5-6", "openrouter", "deepseek/deepseek-v4.1-flash"], route.feature);
   }
   const runtime = read("supabase/functions/_shared/model-router.ts");
   assert.doesNotMatch(runtime, /primaryProvider: "(openai|gemini)"/);
   assert.doesNotMatch(runtime, /xiaomi/);
-  assert.equal(runtime.split('primaryModel: "claude-sonnet-5-5"').length - 1, routes.filter(route => route.feature !== "reader_router").length);
+  assert.equal(runtime.split('primaryModel: "claude-sonnet-5-6"').length - 1, routes.filter(route => route.feature !== "reader_router").length);
   assert.equal(runtime.split('fallbackModel: "deepseek/deepseek-v4.1-flash"').length - 1, routes.filter(route => route.fallbackModel).length);
 });
 
@@ -384,7 +384,7 @@ test("Publish review clearly identifies the Model Call route and target project"
   doc.querySelector("#publish-button").click();
   await new Promise(resolve => dom.window.setTimeout(resolve, 0));
 
-  assert.match(doc.querySelector("#publish-summary").textContent, /persona_chat · anthropic\/claude-sonnet-5-5/);
+  assert.match(doc.querySelector("#publish-summary").textContent, /persona_chat · anthropic\/claude-sonnet-5-6/);
   assert.match(doc.querySelector("#publish-summary").textContent, /staging\.supabase\.co/);
   assert.equal(doc.querySelector("#publish-button").textContent, "Xem lại & phát hành");
   assert.match(doc.querySelector("#confirm-publish").textContent, /^Phát hành$/);
@@ -469,6 +469,9 @@ test("Hidden reasoning is set per route, blocks a budget with no room for the an
   doc.querySelector('[data-detail="modelRouter"]').click();
   doc.querySelector('[data-detail="modelRouter"]').click();
   assert.equal(doc.querySelector("#reasoning-max-tokens").disabled, true);
+  // 26/12: the Anthropic, OpenAI, Gemini and DeepSeek adapters apply reasoning too.
+  assert.doesNotMatch(doc.body.textContent, /Chỉ áp dụng với OpenRouter/);
+  assert.match(doc.body.textContent, /gọi thẳng Anthropic thì được cộng thêm ngân sách suy luận/);
   change("#max-output-tokens", "2000");
   change("#reasoning-mode", "high");
   assert.match(doc.body.textContent, /Không đủ chỗ cho câu trả lời/);
@@ -595,7 +598,7 @@ test("AI Studio search controls are keyboard tabs and use real model names", asy
     doc.getElementById(id).click();
     assert.equal(doc.getElementById(`${id}-q`).getAttribute("role"), "combobox");
     doc.getElementById(`${id}-tab-all`).click();
-    assert.match(doc.getElementById(`${id}-list`).textContent, /Tên claude-sonnet-5-5/);
+    assert.match(doc.getElementById(`${id}-list`).textContent, /Tên claude-sonnet-5-6/);
     doc.getElementById(id).click();
   }
   assert.equal(doc.querySelector('[data-detail="modelRouter"]').getAttribute("aria-selected"), "true");

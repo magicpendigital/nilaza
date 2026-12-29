@@ -37,7 +37,7 @@
         "label": { "vi": "Tri thức sâu", "en": "Deep knowledge" },
         "useActiveRoute": false,
         "steps": [
-          { "provider": "anthropic", "model": "claude-sonnet-5-5" },
+          { "provider": "anthropic", "model": "claude-sonnet-5-6" },
           { "provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash" }
         ],
         "temperature": 0.6,
@@ -45,7 +45,7 @@
         "maxOutputTokens": 8000,
         "timeoutMs": 300000,
         "primaryShare": 0.65,
-        "costCapMicro": 30000,
+        "costCapMicro": 120000,
         "history": { "turns": 12, "chars": 2500 },
         "outputStyle": "knowledge"
       }

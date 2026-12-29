@@ -249,6 +249,8 @@ export const REFERENCE_PRICE_BOOK: Record<string, ReferencePriceEntry> = {
   "anthropic:claude-sonnet-4-5": { input: 3, output: 15, verified: true, source: OPENROUTER_MIRROR, checkedOn: "2026-11-15" },
   // Owner 29/11/2026: first step of the Number Map full report (direct Anthropic key added by the Owner in Admin).
   "anthropic:claude-sonnet-5-5": { input: 2, output: 10, verified: true, source: OPENROUTER_MIRROR, checkedOn: "2026-11-29" },
+  // Owner 28/12/2026: Sonnet default moves to 5.6. Price read from the official model page (input 2, output 10 USD per MTok).
+  "anthropic:claude-sonnet-5-6": { input: 2, output: 10, verified: true, source: "Anthropic model page platform.claude.com/docs/en/models/sonnet-5-6/overview", checkedOn: "2026-12-28" },
   "openai:gpt-4o-mini": { input: 0.15, output: 0.6, verified: true, source: OPENROUTER_MIRROR, checkedOn: "2026-11-15" },
   "openai:gpt-4.1-mini": { input: 0.4, output: 1.6, verified: true, source: OPENROUTER_MIRROR, checkedOn: "2026-11-15" },
   "gemini:gemini-2.5-flash": { input: 0.3, output: 2.5, verified: true, source: OPENROUTER_MIRROR, checkedOn: "2026-11-15" },

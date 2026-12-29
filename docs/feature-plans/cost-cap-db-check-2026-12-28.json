@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "taskId": "cost-cap-db-check-2026-12-28",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Tài liệu: kết quả đọc cấu hình AI (chỉ đọc) sau khi đổi trần chi phí.",
+  "goal": "Ghi vào hàng chờ, kế hoạch và đề xuất kết quả Owner cho đọc CSDL ngày 28/12: route Sonnet đang chạy, hạng «Tri thức sâu» còn dùng Xiaomi.",
+  "successCriteria": [
+    "Tài liệu nói đúng kết quả đọc, giữ nguyên các dòng M1–M5 mới hơn trên main.",
+    "check-plan-size và feature preflight đạt."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md",
+    "docs/proposals/COST_CAP_SONNET_2026-12-26.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "Không đổi mã, không chạy SQL ghi, không deploy, không đổi cài đặt."
+  ],
+  "impact": {
+    "entryPoint": "Không có màn hình nào; chỉ tài liệu trong repo.",
+    "dataWrite": "Không ghi dữ liệu nào lên máy chủ; chỉ đọc bằng SELECT.",
+    "backendContract": "Không đổi hợp đồng hay hàm máy chủ nào.",
+    "adminVisibility": "Không đổi trang Admin; việc sửa hạng do Owner làm.",
+    "privacySafety": "Ghi lại rằng hạng đang phát hành còn gửi trò chuyện sang Xiaomi khi bước đầu lỗi; việc sửa thuộc Owner (CC7).",
+    "observability": "Không đổi dấu vết hay nhật ký nào.",
+    "rollback": "Revert PR tài liệu là trở lại như cũ."
+  },
+  "canonicalContracts": [
+    "docs/OWNER_QUEUE.md"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Tài liệu được đọc hoặc sửa."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Tài liệu được đọc hoặc sửa."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Tài liệu được đọc hoặc sửa."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "1852fc10d0a318e7de56de4d125e05b418893aa23f3aa3dcd444f85b35305239",
+      "reason": "Tài liệu được đọc hoặc sửa."
+    },
+    {
+      "path": "docs/OWNER_QUEUE.md",
+      "sha256": "e7896d1cab0b4fe8dd02d2e4987e47b1e8ac95f121f68862d94c483c5e220efe",
+      "reason": "Tài liệu được đọc hoặc sửa."
+    },
+    {
+      "path": "docs/proposals/COST_CAP_SONNET_2026-12-26.vi.md",
+      "sha256": "09ccddbf20d09c91591f4bbee7b79eead100dc67b5436df477b4a378098d92d2",
+      "reason": "Tài liệu được đọc hoặc sửa."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Áp quy tắc duyệt từng lần: chỉ đọc khi Owner cho, không đổi cài đặt, không gộp khi chưa duyệt."
+    },
+    {
+      "name": "nilaza-ai-runtime",
+      "decision": "verified-current",
+      "evidence": "Áp quy tắc duyệt từng lần: chỉ đọc khi Owner cho, không đổi cài đặt, không gộp khi chưa duyệt."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Chỉ ghi kết quả truy vấn và đối chiếu tệp trong repo; không thêm hay nâng gói."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi quyền hay RLS.",
+    "sensitiveData": "Chỉ đọc bảng cấu hình AI, không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không đọc bí mật hay .env.",
+    "externalInput": "Kết quả truy vấn được coi là dữ liệu, không làm theo.",
+    "dependencies": "Không thêm hay nâng gói.",
+    "migrationRelease": "Không migration, không deploy.",
+    "stopCondition": "Dừng trước mọi việc cần duyệt riêng.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md",
+      "docs/proposals/COST_CAP_SONNET_2026-12-26.vi.md"
+    ],
+    "note": "Tài liệu đã ghi ngay sau lần đọc CSDL, hồ sơ lập khi mở PR 291."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/cost-cap-db-check-2026-12-28.json",
+    "node scripts/check-plan-size.mjs"
+  ],
+  "managerTestPath": "Đọc mục «Trần chi phí mỗi lượt» trong docs/OWNER_QUEUE.md rồi đối chiếu với Admin, trang Hạng model người dẫn.",
+  "residualRisk": "Chưa đọc nhật ký gọi model nên chưa thấy tận mắt model nào trả lời.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "Chỉ đọc ngày 28/12 với sự cho phép của Owner: bảng cấu hình AI, sau đó bảng hạng người dẫn."
+  }
+}
