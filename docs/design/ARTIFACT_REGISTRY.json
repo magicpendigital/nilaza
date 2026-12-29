@@ -663,9 +663,9 @@
         "Ba mẫu thẻ (Đêm sao, Giấy in, Bình minh) ở khổ hình nền 9:19,5, khổ in 2:3 và story 9:16; dấu ấn cá nhân với công tắc tên và ngày giờ nơi sinh (tắt sẵn) và công tắc QR (tắt sẵn)",
         "Lối vào (kết quả Chiêm tinh, Hôm nay, Tôi), xem trước có chữ NILAZA mờ, mua (Free, khách, Premium còn hoặc hết thẻ, một lần không tự gia hạn), tạo xong và tải về, bảng chia sẻ, tải lại, các trạng thái D1–D15, bảng giá thử và hai cách đo, riêng tư và xóa"
       ],
-      "status": "draft",
-      "approvedOn": null,
-      "approvalNote": "Bản nháp 29/12/2026 sau bảng khách hàng giả định (3 chân dung; không P0; hai P1 đã sửa). Chữ là nháp, chưa qua nilaza-content-review; giá 39.000 ₫ là đề xuất chưa kiểm chứng. Owner mới đồng ý vẽ mẫu, chưa duyệt thiết kế; không viết mã giao diện trước khi có.",
+      "status": "owner-approved",
+      "approvedOn": "2026-12-29",
+      "approvalNote": "Owner 29/12/2026: «Duyệt, giá 39.000» (trả lời câu duyệt thiết kế thẻ bản đồ sao và giá thử). Duyệt bản vẽ như đã vẽ (canvas 1798538706-ea2f), gồm mặc định của nhà thiết kế: 1 thẻ Premium mỗi 12 tháng, một lần mua một mẫu gồm ba khổ, QR tắt sẵn. Chữ vẫn là nháp: cần nilaza-content-review và Owner duyệt chữ cuối trước khi đưa vào app. Chưa duyệt: tạo sản phẩm Play, viết mã, gộp, phát hành. Câu còn mở: cỡ chân thẻ và tắt, dải màu Bình minh, khổ 1:1/4:5, mất quyền tải lại khi xóa tài khoản, cách đo.",
       "featurePlans": [
         "docs/feature-plans/astro-card-design-2026-12-29.json"
       ]

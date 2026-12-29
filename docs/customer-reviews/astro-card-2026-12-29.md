@@ -82,6 +82,7 @@ Phát hiện mới sau vòng trả lời (người chia sẻ), **chưa sửa, đ
 Còn mở: không còn P0; P1-a ở mức `compromise` (khổ vuông/4:5 trước phát hành), P1-b `satisfied`. Chữ và ảnh render chưa được persona xem tận mắt.
 
 ## Decisions for the Owner
+- **Owner trả lời 29/12/2026:** «Duyệt, giá 39.000». Duyệt thiết kế như đã vẽ và giá thử 39.000 ₫; các mặc định của bản vẽ (1 thẻ Premium mỗi 12 tháng, một lần mua một mẫu, QR tắt sẵn) giữ nguyên cho tới khi Owner đổi. Chữ chưa duyệt; chưa duyệt tạo sản phẩm Play, viết mã, gộp, phát hành. Các câu còn mở dưới đây vẫn cần Owner trả lời khi tới lô tương ứng.
 - Thay đổi sau bảng khách: story 9:16, đổi tên «thẻ Premium», dòng khác biệt thẻ miễn phí/trả phí, chữ dễ hiểu hơn, một lần mua = một mẫu (nói trước), thuế/hoàn tiền (nháp), chu kỳ thẻ Premium, tóm tắt «đang in», chân thẻ đọc được, QR tắt sẵn.
 - Việc Owner quyết: giá thử (39.000 hay 49.000 ₫ hay theo nhóm); chu kỳ thẻ Premium (12 tháng hay một lần); một lần đổi mẫu hay gói ba mẫu; cỡ chân thẻ và cho tắt; QR; «ảnh gốc» hay «ảnh đầy đủ»; khổ 1:1/4:5; mất quyền tải lại khi xóa tài khoản; dải màu Bình minh (Design System ghi không dùng dải chuyển màu); cách đo (mua thật bằng tài khoản thử license-tester, hay màn «chưa mở bán» báo trước ngay trên xem trước).
 - Rejected P0/P1: không có.

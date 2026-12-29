@@ -57,7 +57,7 @@
     {
       "path": "PLAN.md",
       "reason": "Đối chiếu trạng thái; PR này thêm dòng thẻ bản đồ sao và cập nhật dòng #296.",
-      "sha256": "892ef075ca9b51853aa35b56195f73d355f7fd5d79ad3a5505d636ae817dd603"
+      "sha256": "779a1e0b4939f61bd184d94e8061d7d89550dfe369b13bbe8c86113baf1d3502"
     }
   ],
   "skillReview": [
@@ -102,5 +102,43 @@
     "databaseWrite": false,
     "productionRelease": false
   },
-  "note": null
+  "note": null,
+  "designReview": {
+    "status": "owner-approved",
+    "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-astro-card-2026-12-29",
+    "screens": [
+      "Ba mẫu thẻ ở khổ hình nền, in và story",
+      "Dấu ấn cá nhân và công tắc",
+      "Lối vào",
+      "Xem trước",
+      "Mua",
+      "Tạo xong và tải về",
+      "Trạng thái D1–D15",
+      "Giá thử",
+      "Riêng tư"
+    ],
+    "contractScreens": [
+      "ac-Notes",
+      "ac-Cards",
+      "ac-Personal",
+      "ac-Entry",
+      "ac-Preview",
+      "ac-Buy",
+      "ac-Done",
+      "ac-States",
+      "ac-Price",
+      "ac-Privacy"
+    ],
+    "ownerApprovalReference": "Owner 29/12/2026: «Duyệt, giá 39.000» (canvas 1798538706-ea2f); chữ vẫn là nháp chờ nilaza-content-review và Owner duyệt chữ cuối."
+  },
+  "customerReview": {
+    "personas": [
+      "gen_z_discovery_customer_qa_agent",
+      "social_sharer_customer_qa_agent",
+      "premium_buyer_customer_qa_agent"
+    ],
+    "recordPath": "docs/customer-reviews/astro-card-2026-12-29.md",
+    "purchasePsychology": "Xem trước bằng chính bản đồ của người dùng trước khi hỏi giá; một giá 39.000 ₫, một lần, không tự gia hạn; không đếm ngược, giá gạch hay khan hiếm; chưa trừ tiền đến khi xác nhận ở Google Play; Premium kèm 1 thẻ mỗi 12 tháng không ép.",
+    "shareMotivation": "Thẻ để giữ và khoe hình nền cá nhân; tên và ngày giờ nơi sinh tắt sẵn; QR là tùy chọn của người dùng; thẻ chia sẻ miễn phí có QR vẫn là công cụ lan truyền."
+  }
 }
