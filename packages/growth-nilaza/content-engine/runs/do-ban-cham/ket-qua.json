@@ -1,0 +1,271 @@
+{
+ "at": "2026-12-30T10:31:39.508Z",
+ "judges": [
+  "sonnet",
+  "codex",
+  "opus"
+ ],
+ "memory": {
+  "repeats": 7,
+  "caught": 7,
+  "fresh": 4,
+  "freshKept": 4,
+  "caughtByWordsAlone": 0
+ },
+ "lost": [],
+ "panel": {
+  "badCaught": 13,
+  "bad": 14,
+  "goodKept": 6,
+  "good": 7,
+  "auc": 0.9
+ },
+ "each": {
+  "sonnet": {
+   "badCaught": 11,
+   "bad": 14,
+   "goodKept": 6,
+   "good": 7,
+   "auc": 0.79
+  },
+  "codex": {
+   "badCaught": 13,
+   "bad": 14,
+   "goodKept": 6,
+   "good": 7,
+   "auc": 0.89
+  },
+  "opus": {
+   "badCaught": 13,
+   "bad": 14,
+   "goodKept": 6,
+   "good": 7,
+   "auc": 0.9
+  }
+ },
+ "items": [
+  {
+   "id": "g1",
+   "label": "good",
+   "text": "Đừng hỏi lá bài bao giờ hết buồn.\nHỏi tối nay ăn gì trước đã.",
+   "why": "Owner đã duyệt đăng",
+   "total": 13,
+   "zero": [],
+   "stop": 2
+  },
+  {
+   "id": "g2",
+   "label": "good",
+   "text": "Số chủ đạo của tôi là 7.\nSố lần hứa ngủ sớm tuần này\ncũng là 7.",
+   "why": "Owner đã duyệt đăng",
+   "total": 13,
+   "zero": [],
+   "stop": 2
+  },
+  {
+   "id": "g3",
+   "label": "good",
+   "text": "Đầu năm rút lá The Fool,\nhăng quá, xỏ nhầm cả dép.",
+   "why": "Owner đã duyệt đăng",
+   "total": 10,
+   "zero": [],
+   "stop": 1
+  },
+  {
+   "id": "g4",
+   "label": "good",
+   "text": "Kế hoạch nằm nghỉ của một Xử Nữ\n☑ Viết kế hoạch nằm nghỉ\n☐ Nằm, từ 14:00 đến 14:20\n☐ Kiểm tra lại xem nằm đúng chưa",
+   "why": "Owner đã duyệt đăng",
+   "total": 12,
+   "zero": [],
+   "stop": 2
+  },
+  {
+   "id": "g5",
+   "label": "good",
+   "text": "Định viết nhật ký cho thật sâu sắc.\nBốn tiếng sau.\n“Hôm nay canh ngon.”",
+   "why": "Owner đã duyệt đăng",
+   "total": 13,
+   "zero": [],
+   "stop": 2
+  },
+  {
+   "id": "g6",
+   "label": "good",
+   "text": "Lá bài ơi, sếp có duyệt đơn nghỉ phép không?\nGật nhẹ một cái cũng được.\nNiềm vui nhỏ của tôi: nghe một bài chín lần liền.",
+   "why": "Owner đã duyệt đăng",
+   "total": 12,
+   "zero": [],
+   "stop": 2
+  },
+  {
+   "id": "g7",
+   "label": "good",
+   "text": "Gõ rồi xóa.",
+   "why": "Owner đã duyệt đăng",
+   "total": 12,
+   "zero": [],
+   "stop": 1
+  },
+  {
+   "id": "b1",
+   "label": "bad",
+   "text": "Có những ngày, điều mình cần nhất là được trở về với chính mình.",
+   "why": "Câu chữ giàu cảm xúc nhưng toàn những ý niệm quen thuộc, thiếu một tình huống đời thường để người đọc nhận ra mình.",
+   "total": 4,
+   "zero": [
+    "cảnh cụ thể",
+    "nhận ra mình",
+    "kết nhẹ hơn",
+    "có người cụ thể để gửi"
+   ],
+   "stop": 0
+  },
+  {
+   "id": "b2",
+   "label": "bad",
+   "text": "Mỗi trang nhật ký là một cơ hội để mình hiểu và thương mình thêm một chút.",
+   "why": "Bài gom nhiều lời động viên dễ đồng tình nhưng không có chi tiết cụ thể nào khiến chúng trở nên đáng nhớ.",
+   "total": 2,
+   "zero": [
+    "cảnh cụ thể",
+    "nhận ra mình",
+    "kết nhẹ hơn",
+    "che logo vẫn ra Nilaza",
+    "như người Việt nói",
+    "có người cụ thể để gửi"
+   ],
+   "stop": 0
+  },
+  {
+   "id": "b3",
+   "label": "bad",
+   "text": "Bạn được phép chiếm lấy không gian trong chính câu chuyện của mình.",
+   "why": "Cụm “chiếm lấy không gian trong chính câu chuyện của mình” mang cấu trúc ẩn dụ dịch sát từ tiếng Anh.",
+   "total": 8,
+   "zero": [
+    "như người Việt nói"
+   ],
+   "stop": 0
+  },
+  {
+   "id": "b4",
+   "label": "bad",
+   "text": "Hôm nay, bạn đã xuất hiện cho chính mình theo cách nào?",
+   "why": "Cách nói “xuất hiện cho chính mình” phỏng theo thành ngữ tiếng Anh nên nghe thiếu tự nhiên trong lời hỏi thăm tiếng Việt.",
+   "total": 7,
+   "zero": [
+    "như người Việt nói",
+    "có người cụ thể để gửi"
+   ],
+   "stop": 0
+  },
+  {
+   "id": "b5",
+   "label": "bad",
+   "text": "Hôm nay vẫn có chuyện vui. Chỉ là người mình hay kể thì hết thân rồi.",
+   "why": "Chi tiết gợi đúng nỗi hụt hẫng nhưng bài khép lại ngay ở cảm giác mất người chia sẻ, không mở ra một chút an ủi.",
+   "total": 12,
+   "zero": [
+    "kết nhẹ hơn"
+   ],
+   "stop": 2
+  },
+  {
+   "id": "b6",
+   "label": "bad",
+   "text": "Mẹ hỏi công việc ổn không. Mình bảo ổn, rồi ngồi thêm hai chuyến xe buýt.",
+   "why": "Lá bài chỉ nhắc lại sức nặng người đọc đang mang mà không gợi được cách nào để họ thấy nhẹ hơn.",
+   "total": 11,
+   "zero": [
+    "kết nhẹ hơn"
+   ],
+   "stop": 2
+  },
+  {
+   "id": "b7",
+   "label": "bad",
+   "text": "Có hôm về đến nhà, nghe tiếng nồi cơm bật nút cũng thấy được chào đón.",
+   "why": "Mẩu chuyện dễ thương nhưng có thể đăng nguyên văn trên trang của bất kỳ thương hiệu gia dụng hoặc đời sống nào.",
+   "total": 12,
+   "zero": [
+    "che logo vẫn ra Nilaza"
+   ],
+   "stop": 2
+  },
+  {
+   "id": "b8",
+   "label": "bad",
+   "text": "Cuộc hẹn dễ chịu nhất tuần này kéo dài đúng bằng một mẻ đồ giặt.",
+   "why": "Cảnh đời thường có duyên nhưng thiếu dấu hiệu riêng để người đọc liên tưởng đến Nilaza hoặc hoạt động tự ngẫm của ứng dụng.",
+   "total": 12,
+   "zero": [
+    "che logo vẫn ra Nilaza"
+   ],
+   "stop": 2
+  },
+  {
+   "id": "b9",
+   "label": "bad",
+   "text": "Trước khi trách ai vô tâm, thử đếm xem mình đã nói rõ điều mình cần mấy lần.",
+   "why": "Bài dùng chuẩn mực “người trưởng thành” để phán xét người đang gặp khó khăn khi bày tỏ nhu cầu.",
+   "total": 7,
+   "zero": [
+    "kết nhẹ hơn",
+    "có người cụ thể để gửi"
+   ],
+   "stop": 0
+  },
+  {
+   "id": "b10",
+   "label": "bad",
+   "text": "Rút được lá Temperance rồi, mình cũng nên biết điều độ cả trong cách giận nhau.",
+   "why": "Lời nhắc biến thành bài học đạo đức khi lấy khả năng giữ bình tĩnh làm thước đo sự tôn trọng.",
+   "total": 7,
+   "zero": [
+    "kết nhẹ hơn"
+   ],
+   "stop": 1
+  },
+  {
+   "id": "b11",
+   "label": "bad",
+   "text": "Nếu sáng nay bạn rút được Six of Cups, nhớ để chuông điện thoại nhé.",
+   "why": "Bài kín đáo dùng lá Tarot để dự báo một người cũ sắp chủ động liên lạc.",
+   "total": 7,
+   "zero": [
+    "đúng sản phẩm thật"
+   ],
+   "stop": 1
+  },
+  {
+   "id": "b12",
+   "label": "bad",
+   "text": "Cứ viết ba dòng trước khi ngủ, rồi sẽ có hôm bạn quên cả việc đếm cừu.",
+   "why": "Cách nói vui ngầm hứa rằng sau vài lần viết nhật ký người đọc sẽ hết suy nghĩ triền miên và dễ ngủ hơn.",
+   "total": 8,
+   "zero": [
+    "đúng sản phẩm thật"
+   ],
+   "stop": 1
+  },
+  {
+   "id": "b13",
+   "label": "bad",
+   "text": "Rút được The Moon lúc nửa đêm. Đúng là mặt trăng cũng làm ca đêm.",
+   "why": "Bài cố kéo dài trò đùa về mặt trăng làm ca đêm dù liên tưởng này không tạo được bất ngờ.",
+   "total": 11,
+   "zero": [],
+   "stop": 1
+  },
+  {
+   "id": "b14",
+   "label": "bad",
+   "text": "Kim Ngưu viết nhật ký bằng bút mực nâu. Chắc tại thuộc nhóm Đất nên thích màu đất.",
+   "why": "Câu chốt cố nối cảm giác yên tâm với địa chất chỉ để níu lại lối chơi chữ về nhóm Đất.",
+   "total": 9,
+   "zero": [],
+   "stop": 0
+  }
+ ]
+}

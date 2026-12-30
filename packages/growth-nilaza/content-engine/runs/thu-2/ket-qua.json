@@ -1,0 +1,629 @@
+{
+ "runId": "thu-2",
+ "startedAt": "2026-12-30T10:31:05.424Z",
+ "policyVersion": 1,
+ "policyOnMain": false,
+ "brief": {
+  "line": "chua-gui",
+  "seeds": [
+   "thang máy dừng nhầm tầng",
+   "chuông báo thức số bảy",
+   "vé xe ngày Tết"
+  ],
+  "lenses": [
+   "dua-ban",
+   "dao-dien",
+   "quan-sat"
+  ],
+  "cards": [
+   "Ten of Swords",
+   "The Sun",
+   "The Empress",
+   "Three of Cups",
+   "Two of Cups",
+   "The Hanged Man"
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "candidates": [
+    {
+     "text": "Trang nhật ký sáng nay:\n“Nói với sếp.”\nThang máy dừng nhầm tầng ba lần.\nVẫn chưa nói.",
+     "caption": "Phòng sếp ở tầng 12. Sáng nay dừng ở tầng 5, rồi 8, rồi 10. Lần nào cửa mở cũng nhìn ra hành lang chăm chú như đi tham quan. Câu trong nhật ký vẫn nằm yên đó, không hối ai. Có thể mai nó vẫn còn đó.",
+     "scene": "Sảnh thang máy tòa văn phòng buổi sáng, cô gái tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt đứng một mình trong thang máy mở cửa ra một hành lang trống. Tay cầm cuốn sổ nhỏ hé một trang có dòng chữ viết tay, mắt liếc bảng nút.",
+     "prop": "bảng nút thang máy",
+     "premise": "Đã viết vào nhật ký quyết tâm nói với sếp, nhưng thang máy dừng nhầm tầng ba lần nên cô vẫn chưa nói.",
+     "factors": {
+      "scene": "van-phong",
+      "telling": "mot-khoanh-khac",
+      "camera": "toan-than",
+      "time": "buoi-sang",
+      "openEmotion": "ngai",
+      "closeEmotion": "buon-cuoi",
+      "technique": "dem-so",
+      "layout": "chu-tren-phai",
+      "sound": "khong"
+     },
+     "id": "v1-1a",
+     "line": "chua-gui",
+     "writer": 0,
+     "seed": "thang máy dừng nhầm tầng",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1a",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       1,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Thang máy dừng đón người thì đâu phải nhầm tầng, đổi thành “Tầng 12 mà tay mình cứ muốn bấm tầng 5” để thấy rõ tôi đang ngại.",
+       "Chữ trên hình nói \"dừng nhầm\" còn lời đăng tả như cố ý né, cần thống nhất và thêm một khoảnh khắc nhẹ hơn ở cuối thay vì chỉ dừng ở chưa nói.",
+       "'Dừng nhầm tầng' khiến người đọc khựng lại vì thang dừng là do người khác bấm; nên viết 'Thang máy dừng ba tầng' hoặc cho cô cố tình bấm tầng khác."
+      ],
+      "nearest": "thu-1",
+      "noveltyWhy": "Cùng kiểu đùa nhật ký ghi một đằng, thực tế một nẻo như thu-1, nhưng chuyện khác (nói với sếp, thang máy dừng nhầm tầng).",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Tôi ghi phải nói chuyện với sếp rồi cứ nhìn ra từng tầng thang máy trong lúc lấy can đảm.",
+      "Câu \"Nói với sếp\" nằm trong nhật ký, thang máy dừng ba tầng nhầm mà vẫn chưa nói.",
+      "Định lên tầng 12 nói với sếp, thang máy dừng ở ba tầng khác, mỗi lần cửa mở lại nhìn hành lang như đi tham quan, rốt cuộc vẫn chưa nói."
+     ]
+    },
+    {
+     "text": "Rút một lá cho chuyện chuyển việc.\nÚp nguyên đó.\nGọi thêm bánh.\nLá bài cũng phải đợi tôi chứ.",
+     "caption": "Lá bài úp thì không giục ai. Đĩa bánh hết, trà còn nửa ly, và cái ý muốn chuyển việc vẫn ngồi đó, khá kiên nhẫn. Lật lúc nào cũng được. Có thể bạn sẽ thấy nhẹ hơn khi tự chọn lúc của mình.",
+     "scene": "Bàn gỗ quán cà phê buổi trưa nhìn từ trên xuống: một lá bài úp mặt sau, ly trà, đĩa bánh mới. Bàn tay áo cardigan xanh cổ vịt đang kéo đĩa bánh lại gần, chừa lá bài nằm một góc.",
+     "prop": "lá bài úp cạnh đĩa bánh",
+     "premise": "Rút bài cho chuyện chuyển việc nhưng cô để úp và gọi thêm bánh, coi như lá bài cũng phải đợi mình.",
+     "factors": {
+      "scene": "quan-xa",
+      "telling": "mot-khoanh-khac",
+      "camera": "tu-tren-xuong",
+      "time": "trua",
+      "openEmotion": "met-nhe",
+      "closeEmotion": "nhe-nhom",
+      "technique": "phong-dai",
+      "layout": "chu-tren-do-vat",
+      "sound": "khong"
+     },
+     "id": "v1-1b",
+     "line": "chua-gui",
+     "writer": 0,
+     "seed": "thang máy dừng nhầm tầng",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1b",
+      "total": 12,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       1,
+       2
+      ],
+      "novelty": 0,
+      "pass": false,
+      "why": [
+       "12/16, cần 13",
+       "ý đã có ở bài trước"
+      ],
+      "notes": [
+       "Câu cuối giải thích hơi nhiều, cứ dừng ở “Lật lúc nào cũng được” là tôi thấy đủ nhẹ rồi.",
+       "Cắt câu \"có thể bạn sẽ thấy nhẹ hơn khi tự chọn lúc của mình\" vì vừa dạy vừa hứa kết quả, để đĩa bánh và ly trà còn nửa tự nói.",
+       "Câu chót 'Có thể bạn sẽ thấy nhẹ hơn khi…' là câu khuôn, lại lặp ý 'Lật lúc nào cũng được'; cắt nó và dừng ở 'Lật lúc nào cũng được'."
+      ],
+      "nearest": "fb-01",
+      "noveltyWhy": "Cùng trò đùa với fb-01: chuyện lớn hỏi lá bài bị gác lại để lo đồ ăn trước, ở đây là úp bài rồi gọi thêm bánh.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Tôi rút bài hỏi chuyện chuyển việc rồi quyết định ăn bánh trước đã.",
+      "Rút bài chuyện chuyển việc rồi úp đó, gọi thêm bánh vì lá bài cũng phải đợi mình.",
+      "Rút một lá hỏi chuyện chuyển việc rồi úp đó, gọi thêm bánh, coi như bắt lá bài ngồi đợi mình."
+     ]
+    },
+    {
+     "text": "Thiên Bình đây.\nĐứng chọn giữa hai cây dù\nmười lăm phút.\nTạnh mưa rồi.",
+     "caption": "Cuối cùng trả cả hai cây về kệ, cùng một lúc, cho công bằng. Đi ra ngoài, đường còn ướt, trời sáng hẳn. Cân lâu một chút cũng không sao, có khi trời tự quyết giùm.",
+     "scene": "Cửa hàng tiện lợi sáng sớm, nhìn qua vai cô gái tóc bob đen kẹp trăng khuyết vàng, cardigan xanh cổ vịt, mỗi tay cầm một cây dù khác màu. Ngoài cửa kính, nắng đã lên, mặt đường còn loang nước. Chữ hiện như bong bóng tin nhắn gửi bạn.",
+     "prop": "hai cây dù",
+     "premise": "Một Thiên Bình đứng chọn dù lâu tới mức mưa tạnh, quyết định tự giải quyết xong.",
+     "factors": {
+      "scene": "cua-hang",
+      "telling": "tin-nhan",
+      "camera": "qua-vai",
+      "time": "sang-som",
+      "openEmotion": "to-mo",
+      "closeEmotion": "buon-cuoi",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-tren-phai",
+      "sound": "khong"
+     },
+     "id": "v1-1c",
+     "line": "chua-gui",
+     "writer": 0,
+     "seed": "thang máy dừng nhầm tầng",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1c",
+      "total": 15,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Đoạn trả hai cây dù cùng lúc cho công bằng hơi cố chọc cười, bỏ đi để cái cảnh tạnh mưa tự gây cười là đủ.",
+       "Câu \"cân lâu một chút cũng không sao\" nghe như dặn dò, bỏ đi và để trời tạnh làm kết.",
+       "Mở bằng 'Thiên Bình đây.' hơi cứng như tự giới thiệu; đổi thành 'Thiên Bình đi mua dù:' cho trôi hơn."
+      ],
+      "nearest": "fb-05",
+      "noveltyWhy": "Cùng kiểu đùa tính cách cung hoàng đạo bị đẩy quá đà như Xử Nữ ở fb-05, nhưng chuyện khác (Thiên Bình chọn dù tới khi mưa tạnh).",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Một cô Thiên Bình chọn dù lâu tới mức trời tạnh luôn.",
+      "Thiên Bình đứng chọn giữa hai cây dù mười lăm phút thì trời đã tạnh.",
+      "Thiên Bình đứng mười lăm phút chọn giữa hai cây dù, chọn xong thì trời tạnh, đành trả cả hai về kệ cho công bằng."
+     ]
+    },
+    {
+     "text": "Thiên Bình đang cân nhắc\nxem nên mua cái nào.",
+     "caption": "Có đứa bạn đi mua đồ cùng, mình vừa quay sang là nó đã bảo “Tao cũng thích cả hai.”",
+     "scene": "Trong tiệm bánh buổi sáng, cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, đứng trước chiếc cân hai đĩa. Mỗi đĩa đặt một chiếc bánh nhỏ khác vị. Cô cúi sát nhìn kim cân, một ngón tay lén ấn xuống bên bánh dâu.",
+     "prop": "Chiếc cân hai đĩa",
+     "premise": "Thiên Bình dùng hẳn cán cân biểu tượng của cung mình để chọn bánh rồi lén giúp bên mình thích thắng.",
+     "factors": {
+      "scene": "cua-hang",
+      "telling": "mot-khoanh-khac",
+      "camera": "toan-than",
+      "time": "buoi-sang",
+      "openEmotion": "phan-van",
+      "closeEmotion": "buon-cuoi",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-tren-phai",
+      "sound": "khong"
+     },
+     "id": "v1-2a",
+     "line": "chua-gui",
+     "writer": 1,
+     "seed": "chuông báo thức số bảy",
+     "blocked": [
+      "cách trình bày trùng fb-04-dep-lech"
+     ]
+    },
+    {
+     "text": "Rút một lá nhé.\nXem hôm nay ai rửa bát.",
+     "caption": "Hồi bé hai chị em oẳn tù tì. Lớn rồi, mỗi lần về nhà vẫn tranh nhau phần lau bàn.",
+     "scene": "Góc nhìn từ trên xuống bàn bếp sau bữa trưa. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, chìa bộ Tarot úp lưng về phía em gái. Trước mặt em là cả quạt bài xòe rộng. Phía cô, hai bàn tay đã đeo găng cao su màu vàng, cổ tay còn dính bọt xà phòng.",
+     "prop": "Đôi găng cao su rửa bát",
+     "premise": "Chị bày trò rút Tarot phân công rửa bát trong lúc đã tự đeo găng làm gần xong.",
+     "factors": {
+      "scene": "bep",
+      "telling": "doi-thoai",
+      "camera": "tu-tren-xuong",
+      "time": "trua",
+      "openEmotion": "tu-tin-qua",
+      "closeEmotion": "am",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-tren-trai",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-2b",
+     "line": "chua-gui",
+     "writer": 1,
+     "seed": "chuông báo thức số bảy",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2b",
+      "total": 14,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       1,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Chữ dễ làm tôi tưởng hai chị em dùng Tarot quyết định hộ mình, thêm câu em trêu “Thế chị đeo găng làm gì rồi?” để rõ đây là trò đùa.",
+       "Lời đăng nói hai chị em tranh lau bàn không khớp với tranh chị đã đeo găng rửa bát, nên viết lại cho khớp để cái bất ngờ đó nổi lên.",
+       "Cái hay nằm ở hình, còn chữ không hé chút nào chuyện chị đã nhận phần rửa; nên thêm một dòng kiểu 'Rút đại đi, chị đeo găng rồi'."
+      ],
+      "nearest": "fb-07",
+      "noveltyWhy": "Cùng kiểu lấy Tarot ra giải quyết chuyện đời thường như fb-07, nhưng cái đùa là chị đeo găng rửa bát sẵn rồi mà vẫn bày trò rút bài, chuyện khác.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Chị rủ em rút bài phân công rửa bát mà chính chị đã đeo găng dính đầy bọt rồi.",
+      "Hai chị em rút bài để xem ai rửa bát, nhưng chị đã đeo găng sẵn.",
+      "Chị chìa bộ Tarot cho em rút xem ai rửa bát, nhưng tay chị đã đeo sẵn găng dính bọt xà phòng."
+     ]
+    },
+    {
+     "text": "Nhật ký tập hát của Sư Tử\nBuổi đầu.\nMình đứng bè thôi.",
+     "caption": "Có bài cứ nghe đến đoạn dạo đầu là nhớ ngay đứa từng hát chung với mình hồi lớp chín.",
+     "scene": "Ba khung trong phòng karaoke buổi tối. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, ban đầu ngồi nép cuối ghế khi bạn đưa micro. Khung hai cô vừa nhón tay nhận micro. Khung cuối cô đã đứng một chân trên bục, tay kia tung vạt áo như bờm sư tử, hai người bạn ngồi dưới giơ đèn cổ vũ. Dòng chữ viết tay trên mẩu trang nhật ký ở đầu tranh.",
+     "prop": "Micro karaoke",
+     "premise": "Sư Tử ghi vào nhật ký rằng mình sẽ hát bè rồi vừa cầm micro đã chiếm trọn sân khấu.",
+     "factors": {
+      "scene": "quan-xa",
+      "telling": "ba-khung",
+      "camera": "toan-than",
+      "time": "toi",
+      "openEmotion": "ngai",
+      "closeEmotion": "buon-cuoi",
+      "technique": "phong-dai",
+      "layout": "nhieu-khung",
+      "sound": "khong"
+     },
+     "id": "v1-2c",
+     "line": "chua-gui",
+     "writer": 1,
+     "seed": "chuông báo thức số bảy",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2c",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       2,
+       1
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Đang cười cảnh bạn giành mic thì lời đăng kéo về lớp chín hơi đột ngột, kể luôn nó hát hết cả phần của tôi đi.",
+       "Lời đăng nhắc đứa bạn lớp chín lệch khỏi tranh, nên sửa thành câu nói về hai người bạn giơ đèn cổ vũ ở khung cuối.",
+       "Lời đăng về đứa bạn lớp chín lạc khỏi chuyện nhút nhát rồi bung ra trong tranh; nên viết về cái lúc cầm micro mà quên mất mình định đứng bè."
+      ],
+      "nearest": "thu-1",
+      "noveltyWhy": "Nhật ký ghi một đằng, làm một nẻo như thu-1 và v1-1a, nhưng ngược chiều (hứa đứng bè, rồi chiếm sân khấu), chuyện khác; chưa trùng hẳn với v1-1a.",
+      "stop": 1
+     },
+     "flip": false,
+     "retell": [
+      "Đứa bạn Sư Tử vừa bảo chỉ hát bè mà lát sau đã chiếm luôn sân khấu karaoke.",
+      "Sư Tử tập hát từ chỗ chỉ đứng bè đến lúc cầm micro đứng lên bục.",
+      "Sư Tử đi karaoke, ghi nhật ký là chỉ đứng bè thôi, vậy mà tới cuối đã đứng lên bục quẩy."
+     ]
+    },
+    {
+     "text": "Vali về quê đã xếp xong:\n☑ Áo ấm\n☑ Sạc dự phòng\n☑ Lá The Chariot, nhét ngăn trong\n☐ Vé",
+     "caption": "Có khi tay mình quyết trước đầu mình một nhịp. Nếu vali của bạn cũng đầy hơn tờ vé, có thể bạn sẽ thấy nhẹ hơn khi viết ra một dòng: mình đang xếp đồ cho ai?",
+     "scene": "phong-khach",
+     "prop": "vali nhỏ mở nắp",
+     "premise": "Vali về quê đã xếp đủ, cả lá The Chariot, mà vé xe Tết vẫn chưa mua.",
+     "factors": {
+      "scene": "phong-khach",
+      "telling": "danh-sach",
+      "camera": "tu-tren-xuong",
+      "time": "sang-som",
+      "openEmotion": "ngai",
+      "closeEmotion": "nhe-nhom",
+      "technique": "liet-ke",
+      "layout": "chu-tren-phai",
+      "sound": "khong"
+     },
+     "id": "v1-3a",
+     "line": "chua-gui",
+     "writer": 2,
+     "seed": "vé xe ngày Tết",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3a",
+      "total": 9,
+      "items": [
+       2,
+       1,
+       1,
+       1,
+       2,
+       1,
+       1
+      ],
+      "novelty": 1,
+      "pass": false,
+      "why": [
+       "9/16, cần 13",
+       "kém bài đã duyệt chấm cùng lượt (8 so với 12)"
+      ],
+      "notes": [
+       "Câu “vali của bạn cũng đầy hơn tờ vé” nghe lạ tai, thay bằng lời thú thật “Mình muốn về rồi, sao cứ mở app đặt vé lên lại thoát ra?”.",
+       "Bỏ câu \"có thể bạn sẽ thấy nhẹ hơn khi viết ra\" vì nghe như bài tập và hứa kết quả, thay bằng một chi tiết ngoài đời như vé vẫn chưa đặt.",
+       "Câu khuôn 'có thể bạn sẽ thấy nhẹ hơn khi viết ra' cộng câu hỏi 'xếp đồ cho ai?' làm bài nặng nề; giữ câu 'tay quyết trước đầu một nhịp' rồi dừng."
+      ],
+      "nearest": "fb-05",
+      "noveltyWhy": "Dùng lại khuôn danh sách tick có một ô chưa xong như fb-05, nhưng mạch đùa khác: xếp đủ đồ, cả lá bài, mà quên mua vé.",
+      "stop": 1
+     },
+     "flip": false,
+     "retell": [
+      "Tôi xếp cả lá The Chariot vào vali về quê mà vé thì chưa mua.",
+      "Vali về quê đã có áo, sạc và lá The Chariot nhưng chưa có vé.",
+      "Vali về quê xếp đủ áo ấm, sạc, cả lá The Chariot, mà ô vé vẫn chưa đánh dấu."
+     ]
+    },
+    {
+     "text": "Mẹ: Tới đâu rồi con?\nTôi: Sắp tới rồi mẹ.\n(Xe vẫn đứng ở bến.)\nNhật ký: lần đầu về mà không sợ bị hỏi.",
+     "caption": "Một câu nói nhỏ cho mẹ yên tâm, một dòng cho mình. Ai từng nói \"sắp tới\" khi xe chưa nhúc nhích thì chắc hiểu cái nhẹ ở dòng cuối.",
+     "scene": "tren-xe",
+     "prop": "vé xe giấy",
+     "premise": "Nói \"sắp tới rồi\" khi xe chưa rời bến, rồi viết vào nhật ký điều mình thật sự sợ khi về nhà.",
+     "factors": {
+      "scene": "tren-xe",
+      "telling": "tin-nhan",
+      "camera": "qua-vai",
+      "time": "sang-som",
+      "openEmotion": "hao-hung",
+      "closeEmotion": "buon-cuoi",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-duoi",
+      "sound": "khong"
+     },
+     "id": "v1-3b",
+     "line": "chua-gui",
+     "writer": 2,
+     "seed": "vé xe ngày Tết",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3b",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       2,
+       1,
+       2,
+       2,
+       1
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Tôi chưa hiểu sao lần này lại hết sợ, thêm một tin của mẹ kiểu “Về ăn cơm thôi, chuyện việc làm để hôm khác nói” là tôi hiểu ngay.",
+       "Bỏ vế \"chắc hiểu cái nhẹ ở dòng cuối\" vì giải thích điều bài đã tự nói, và thêm một dấu hiệu riêng của trang như đêm sang sáng hoặc tiếng lật bài.",
+       "Lời đăng giảng lại cái nhẹ ở dòng cuối nên làm mất dư âm; cắt câu 'thì chắc hiểu cái nhẹ…', chỉ để một câu ngắn hoặc để trống."
+      ],
+      "nearest": "thu-1",
+      "noveltyWhy": "Nhật ký nói điều thật trong khi ngoài miệng nói khác, gần mạch fb-06 và thu-1, nhưng chuyện khác (nói \"sắp tới\" với mẹ khi xe chưa chạy).",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Tôi bảo mẹ sắp tới dù xe chưa chạy, còn trong nhật ký thì ghi lần đầu thấy đỡ sợ về nhà.",
+      "Xe chưa chạy mà nói với mẹ là sắp tới, rồi ghi nhật ký rằng lần đầu về không sợ bị hỏi.",
+      "Xe còn đứng ở bến mà vẫn nhắn mẹ 'sắp tới rồi', rồi ghi vào nhật ký đây là lần đầu về nhà mà không sợ bị hỏi."
+     ]
+    },
+    {
+     "text": "Lật hộp mứt xem hạn dùng: 3 lần.\nLật lá bài xem câu trả lời: còn đang nghĩ.",
+     "caption": "Mứt mua cho nhà ngoại, lá bài rút cho mình. Câu trả lời không có hạn dùng ghi ở mặt sau, nên có thể mình được đọc nó lúc nào thấy sẵn sàng.",
+     "scene": "cua-hang",
+     "prop": "hộp mứt Tết",
+     "premise": "Lật hộp mứt kiểm tra hạn dùng ba lần dễ hơn nhiều so với lật một lá bài úp.",
+     "factors": {
+      "scene": "cua-hang",
+      "telling": "mot-khoanh-khac",
+      "camera": "can-do-vat",
+      "time": "trua",
+      "openEmotion": "to-mo",
+      "closeEmotion": "can-dam",
+      "technique": "dem-so",
+      "layout": "chu-tren-do-vat",
+      "sound": "khong"
+     },
+     "id": "v1-3c",
+     "line": "chua-gui",
+     "writer": 2,
+     "seed": "vé xe ngày Tết",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3c",
+      "total": 6,
+      "items": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0
+      ],
+      "novelty": 0,
+      "pass": false,
+      "why": [
+       "6/16, cần 13",
+       "mục «có người cụ thể để gửi» bằng 0",
+       "ý đã có ở bài trước",
+       "kém bài đã duyệt chấm cùng lượt (6 so với 12)"
+      ],
+      "notes": [
+       "Cụm “lá bài xem câu trả lời” nghe như lá bài có sẵn đáp án, đổi thành “Lá bài rút cho chuyện về ngoại thì tôi vẫn để úp” cho hai chuyện gần nhau hơn.",
+       "Hình chỉ ghi \"cua-hang\" nên chưa có cảnh, cần một cảnh cụ thể như tay đang cầm hộp mứt cạnh lá bài úp.",
+       "Câu 'Câu trả lời không có hạn dùng ghi ở mặt sau, nên có thể mình được đọc nó…' vừa vòng vo vừa đọc như câu dịch; nên nói thẳng kiểu 'Lá bài thì không có hạn, khi nào sẵn sàng thì lật'."
+      ],
+      "nearest": "fb-01",
+      "noveltyWhy": "Cùng trò đùa với fb-01 và v1-1b: né lá bài bằng một việc vặt dễ hơn, ở đây là lật hộp mứt xem hạn dùng thay vì lật bài.",
+      "stop": 1
+     },
+     "flip": true,
+     "retell": [
+      "Tôi xem hạn hộp mứt tới ba lần mà vẫn ngần ngừ chưa dám lật lá bài của mình.",
+      "Hộp mứt thì lật xem hạn dùng ba lần, còn lá bài thì chưa dám lật.",
+      "Người ta lật hộp mứt ba lần xem hạn dùng, còn lá bài rút cho mình thì vẫn chưa dám lật."
+     ]
+    }
+   ],
+   "lostWriters": [],
+   "judges": {
+    "valid": [
+     "codex",
+     "sonnet",
+     "opus"
+    ],
+    "dropped": [],
+    "lost": []
+   }
+  }
+ ],
+ "winner": {
+  "text": "Thiên Bình đây.\nĐứng chọn giữa hai cây dù\nmười lăm phút.\nTạnh mưa rồi.",
+  "caption": "Cuối cùng trả cả hai cây về kệ, cùng một lúc, cho công bằng. Đi ra ngoài, đường còn ướt, trời sáng hẳn. Cân lâu một chút cũng không sao, có khi trời tự quyết giùm.",
+  "scene": "Cửa hàng tiện lợi sáng sớm, nhìn qua vai cô gái tóc bob đen kẹp trăng khuyết vàng, cardigan xanh cổ vịt, mỗi tay cầm một cây dù khác màu. Ngoài cửa kính, nắng đã lên, mặt đường còn loang nước. Chữ hiện như bong bóng tin nhắn gửi bạn.",
+  "prop": "hai cây dù",
+  "premise": "Một Thiên Bình đứng chọn dù lâu tới mức mưa tạnh, quyết định tự giải quyết xong.",
+  "factors": {
+   "scene": "cua-hang",
+   "telling": "tin-nhan",
+   "camera": "qua-vai",
+   "time": "sang-som",
+   "openEmotion": "to-mo",
+   "closeEmotion": "buon-cuoi",
+   "technique": "chi-tiet-cuoi",
+   "layout": "chu-tren-phai",
+   "sound": "khong"
+  },
+  "id": "v1-1c",
+  "line": "chua-gui",
+  "writer": 0,
+  "seed": "thang máy dừng nhầm tầng",
+  "blocked": [],
+  "verdict": {
+   "id": "v1-1c",
+   "total": 15,
+   "items": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "novelty": 1,
+   "pass": true,
+   "why": [],
+   "notes": [
+    "Đoạn trả hai cây dù cùng lúc cho công bằng hơi cố chọc cười, bỏ đi để cái cảnh tạnh mưa tự gây cười là đủ.",
+    "Câu \"cân lâu một chút cũng không sao\" nghe như dặn dò, bỏ đi và để trời tạnh làm kết.",
+    "Mở bằng 'Thiên Bình đây.' hơi cứng như tự giới thiệu; đổi thành 'Thiên Bình đi mua dù:' cho trôi hơn."
+   ],
+   "nearest": "fb-05",
+   "noveltyWhy": "Cùng kiểu đùa tính cách cung hoàng đạo bị đẩy quá đà như Xử Nữ ở fb-05, nhưng chuyện khác (Thiên Bình chọn dù tới khi mưa tạnh).",
+   "stop": 2
+  },
+  "flip": true,
+  "retell": [
+   "Một cô Thiên Bình chọn dù lâu tới mức trời tạnh luôn.",
+   "Thiên Bình đứng chọn giữa hai cây dù mười lăm phút thì trời đã tạnh.",
+   "Thiên Bình đứng mười lăm phút chọn giữa hai cây dù, chọn xong thì trời tạnh, đành trả cả hai về kệ cho công bằng."
+  ]
+ },
+ "ended": "Có bài đạt.",
+ "seconds": 106,
+ "calls": 8,
+ "image": {
+  "ok": true,
+  "ideas": [
+   "v1-1c",
+   "v1-2b"
+  ],
+  "used": "v1-2b",
+  "tries": [
+   {
+    "file": "bai-1.png",
+    "failed": [
+     "moleOk",
+     "sceneOk"
+    ],
+    "problems": [
+     "Nốt ruồi nằm dưới mắt phải của cô ấy, cần xóa vì mắt trái đang khuất ở góc nhìn này.",
+     "Chữ đang đặt trực tiếp trên nền kem, cần tạo hình bong bóng tin nhắn như yêu cầu.",
+     "Khoảng trống giữa chữ và tranh quá lớn, cần thu gọn để câu đùa và cảnh minh họa gắn kết hơn.",
+     "Nốt ruồi đang nằm dưới mắt phải của cô ấy: cô quay sang phải khung hình nên ta thấy má phải, mà mẫu đặt nốt ruồi dưới mắt trái và góc nghiêng này không thấy nốt ruồi (như ảnh nghiêng phải trong mau-mat). Cần bỏ nốt ruồi hoặc vẽ lại góc để thấy má trái.",
+     "Chữ đang là một khối văn bản trơn trên nền kem, chưa phải bong bóng tin nhắn gửi bạn như yêu cầu. Cần đặt từng dòng hoặc từng câu vào bong bóng chat.",
+     "Giữa khối chữ và tranh có một mảng nền kem trống rất lớn, khiến tranh bị dồn xuống nửa dưới. Cần kéo tranh lên hoặc dàn bong bóng chữ xuống cho bố cục chặt hơn.",
+     "Góc nhìn gần như nghiêng ngang, chưa thật sự nhìn qua vai cô gái. Cần đặt máy sau vai cô để thấy hai cây dù và cửa kính từ phía sau lưng.",
+     "Phía trước người, áo trông như áo len chui cổ tròn chứ không ra cardigan mở vạt có cổ sơ mi kem như mẫu. Cần cho thấy vạt cardigan mở và cổ áo sơ mi.",
+     "Bàn tay cầm dù hồng không thấy rõ nối với cánh tay và cổ tay áo nào. Cần vẽ rõ cánh tay và cổ tay áo của tay đó."
+    ]
+   },
+   {
+    "file": "bai-2.png",
+    "failed": [
+     "sceneOk"
+    ],
+    "problems": [
+     "Hai bong bóng tin nhắn đều trống, trong khi toàn bộ câu thoại nằm phía trên như tiêu đề, cần đưa câu chữ vào các bong bóng để đúng cảnh nhắn tin cho bạn.",
+     "Hai bong bóng tin nhắn (xanh ngọc và hồng) đang để trống, còn câu chữ lại nằm thành chú thích thường ở phía trên; cần đưa từng câu vào bong bóng để đúng ý «chữ hiện như bong bóng tin nhắn gửi bạn».",
+     "Vì bong bóng trống và chữ tách rời, trò đùa (chọn dù quá lâu nên tạnh mưa) không còn mang giọng nhắn tin cho bạn; người xem dễ tưởng ảnh bị lỗi dàn trang.",
+     "Khối nền kem ở góc trên bên phải cắt vào tranh thành một mảng chữ nhật cứng, che mất phần trên của cửa kính; cần vẽ tiếp khung cảnh lên đó hoặc chuyển tiếp mềm hơn.",
+     "Nét vẽ khuôn mặt (mắt to kiểu anime, đổ bóng chi tiết) kỹ hơn so với nét phẳng, viền dày của ảnh mẫu; nên giảm bớt để giữ đúng phong cách nhân vật.",
+     "Nắng ngoài cửa kính chưa đủ rõ là nắng sớm vừa lên sau mưa, mặt đường loang nước còn mờ; nên làm sáng vệt nắng và vũng nước phản chiếu để thấy rõ «tạnh mưa rồi»."
+    ]
+   },
+   {
+    "file": "bai-3.png",
+    "failed": [
+     "sceneOk"
+    ],
+    "problems": [
+     "Chữ đang đặt trực tiếp trên nền kem, thiếu bong bóng tin nhắn gửi bạn như mô tả.",
+     "Chữ đang nằm trơn trên mảng tường, không phải bong bóng tin nhắn gửi bạn như đề yêu cầu; cần đặt từng dòng vào bong bóng chat.",
+     "Góc máy là toàn thân, nhìn chéo từ sau lưng; đề yêu cầu nhìn qua vai cô ấy, nên kéo máy sát sau vai để vai và tóc làm tiền cảnh, cửa kính làm hậu cảnh.",
+     "Gần nửa trên ảnh là mảng tường hoặc trần màu be trống trơn, trông không giống cửa hàng tiện lợi; nên thêm đèn trần, biển giá không chữ hoặc kệ hàng.",
+     "Cửa hàng tiện lợi quá sơ sài, chỉ có một kệ nhỏ ở mép trái; cần thêm kệ, tủ lạnh hoặc quầy, và nên có giá dù cạnh cô gái để rõ cảnh chọn dù.",
+     "Từ phía sau, áo trông giống áo len chui đầu hơn cardigan; nên cho thấy viền nẹp cardigan mở ở vạt trước, như ở mép sườn hoặc chỗ tay áo.",
+     "Tóc bob ở đây ngắn và gọn hơn mẫu, gáy để lộ nhiều; nên cho tóc dày và xoăn bồng ở đuôi như ảnh mẫu.",
+     "Hai cây dù đứng sát nhau và song song, phần thân dù hồng bị tay và cây dù vàng che một phần; nên tách hai tay xa nhau hơn để thấy rõ cô đang cân nhắc giữa hai cây."
+    ]
+   },
+   {
+    "idea": "v1-2b",
+    "file": "bai-4.png",
+    "failed": [],
+    "problems": [
+     "Góc máy mới chỉ là góc cao chéo qua vai, chưa thật sự nhìn từ trên xuống bàn bếp như đề bài yêu cầu; nên nâng góc nhìn cao hơn.",
+     "Cô gái đang dùng hai tay giữ hai đầu dải bài trải trên bàn chứ chưa rõ động tác chìa cả bộ bài về phía em gái; nên cho rõ cử chỉ đưa bài.",
+     "Tay áo cardigan vẫn buông dài trùm lên miệng găng đầy bọt, trông không hợp lý; nên xắn tay áo lên khuỷu cho đúng lúc đang rửa bát.",
+     "Bọt xà phòng đang nằm trên miệng găng, chưa thấy rõ dính trên cổ tay da thịt như đề bài; nên thêm vài đốm bọt trên phần cổ tay lộ ra."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "phien_ban": 1,
+ "ma_bai": "fb-01-an-gi",
+ "du_an": "nilaza",
+ "ten": "Hỏi tối nay ăn gì trước đã",
+ "tep": {
+  "anh": {
+   "duong_dan": "docs/design/marketing-characters/facebook-test/fb-01.png",
+   "sha256": "e3ac8da161d42f198daf388673a4593aa95ea2f2a73d7e33fb774ca3b7d9d45b",
+   "dung_luong": 1746600,
+   "rong": 1080,
+   "cao": 1350,
+   "giay": null,
+   "fps": null,
+   "ma_hinh": null,
+   "co_tieng": null
+  }
+ },
+ "phu_de": null,
+ "anh_bia": null,
+ "ban_theo_kenh": [
+  {
+   "khoa": "fb-01-an-gi#facebook",
+   "kenh": "facebook",
+   "cach_dang": "tu-dong",
+   "dinh_dang": "feed",
+   "tep": "anh",
+   "tieu_de": null,
+   "loi_dang": "Một tay lá bài, một tay quả trứng, đứng trước tủ lạnh năm phút rồi.\nLá bài không chọn món giùm.\nTối nay trứng chiên hay trứng luộc?",
+   "gio_de_xuat": null
+  }
+ ],
+ "khai_bao_ai": {
+  "hinh_anh": true,
+  "giong_doc": false
+ }
+}

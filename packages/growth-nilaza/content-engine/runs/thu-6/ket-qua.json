@@ -1,0 +1,598 @@
+{
+ "runId": "thu-6",
+ "startedAt": "2026-12-30T11:04:25.031Z",
+ "policyVersion": 1,
+ "policyOnMain": false,
+ "brief": {
+  "line": "gui-cho-dua-ban",
+  "seeds": [
+   "mèo nằm lên sổ",
+   "hộp sữa hết hạn hôm qua",
+   "đôi tất lệch màu"
+  ],
+  "lenses": [
+   "dua-ban",
+   "dao-dien",
+   "quan-sat"
+  ],
+  "cards": [
+   "The Devil",
+   "The Lovers",
+   "Page of Pentacles",
+   "Seven of Cups",
+   "Ace of Pentacles",
+   "Six of Cups"
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "candidates": [
+    {
+     "text": "Nhật ký khuya nay:\n“Hôm nay mình đã nghĩ\nrất nhiều về”\n(mèo nằm từ đây)",
+     "caption": "Có hôm chưa kịp nghĩ xong, đã có ai đó ấm ấm ngồi lên suy nghĩ của mình, còn kêu rừ rừ. Phần còn lại chắc để mai. Có thể bạn sẽ thấy nhẹ hơn khi thôi nghĩ nốt.",
+     "scene": "Bàn gỗ dưới đèn vàng khuya. Cô gái tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, nghiêng ba phần tư, tay cầm bút lơ lửng. Con mèo mướp nằm dài chắn kín nửa dưới cuốn sổ đang mở. Cô mím môi cười, chịu thua.",
+     "prop": "con mèo mướp nằm trên sổ",
+     "premise": "Trang nhật ký định viết sâu lắng bị con mèo nằm lên đúng giữa câu, và đó thành kết bài.",
+     "factors": {
+      "scene": "ban-lam-viec",
+      "telling": "mot-khoanh-khac",
+      "camera": "tu-tren-xuong",
+      "time": "khuya",
+      "openEmotion": "phan-van",
+      "closeEmotion": "binh-yen",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-tren-phai",
+      "sound": "khong"
+     },
+     "id": "v1-1a",
+     "line": "gui-cho-dua-ban",
+     "writer": 0,
+     "seed": "mèo nằm lên sổ",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1a",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       1,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Câu cuối 'Có thể bạn sẽ thấy nhẹ hơn khi thôi nghĩ nốt' nghe như dạy đời; bỏ đi, kết ở tiếng rừ rừ.",
+       "Câu cuối quay sang khuyên mình thôi nghĩ nghe hơi khó làm theo, dừng ở câu để mai là mình đã thấy nhẹ rồi.",
+       "Câu chốt 'Có thể bạn sẽ thấy nhẹ hơn khi thôi nghĩ nốt' nghe vừa dịch vừa dạy, nên cắt để bài dừng ở 'Phần còn lại chắc để mai.'"
+      ],
+      "nearest": "fb-06-nhat-ky",
+      "noveltyWhy": "Cùng kiểu đùa với fb-06: nhật ký định viết sâu sắc nhưng bị cắt ngang bởi chuyện đời thường. Khác ở chỗ lần này là con mèo nằm lên trang giấy.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Cô viết 'hôm nay mình đã nghĩ rất nhiều về' thì mèo nằm lên sổ, phần còn lại để mai.",
+      "Mình đang viết dở chuyện nghĩ nhiều thì con mèo nằm đè lên sổ, thế là để mai viết tiếp.",
+      "Viết nhật ký khuya được nửa câu thì con mèo nằm đè lên phần còn lại."
+     ]
+    },
+    {
+     "text": "Bạch Dương nấu mì ly.\nHướng dẫn: chờ 3 phút.\nĐã chờ: 40 giây.\nĐang ăn.",
+     "caption": "Mì hơi cứng, nhưng tinh thần thì chín rồi. Ai từng ngồi ăn trưa cạnh một Bạch Dương chắc quen tiếng nắp giấy bật ra sớm nhất phòng.",
+     "scene": "Góc pantry văn phòng buổi trưa, ánh nắng qua rèm. Cô gái tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, nghiêng ba phần tư, một tay lật nắp ly mì bốc hơi. Sợi mì bên trong còn vuông cứng nguyên tảng. Mặt cô đầy tự tin.",
+     "prop": "ly mì mở nắp sớm",
+     "premise": "Bạch Dương thiếu kiên nhẫn tới mức ly mì ba phút chỉ được chờ bốn mươi giây.",
+     "factors": {
+      "scene": "van-phong",
+      "telling": "truoc-sau",
+      "camera": "nua-nguoi",
+      "time": "trua",
+      "openEmotion": "tu-tin-qua",
+      "closeEmotion": "buon-cuoi",
+      "technique": "dem-so",
+      "layout": "chu-tren-trai",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-1b",
+     "line": "gui-cho-dua-ban",
+     "writer": 0,
+     "seed": "mèo nằm lên sổ",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1b",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Chữ 'Bạch Dương' gần kiểu meme cung hoàng đạo ở trang nào cũng có; thêm chi tiết riêng của trang như đêm khuya hay lá bài.",
+       "Câu tinh thần chín rồi nghe cố chơi chữ quá, để đứa ngồi cạnh kể nó còn chưa rót xong nước thì bà kia đã ăn.",
+       "Gần như ổn, chỉ cần bỏ dòng 'Hướng dẫn:' cho nhịp gọn hơn."
+      ],
+      "nearest": "fb-05-danh-sach",
+      "noveltyWhy": "Cùng kiểu đùa cung hoàng đạo với fb-05: tính cách cung bị đẩy lên cực đoan trong một việc nhỏ. Chuyện khác (Bạch Dương nóng vội với ly mì, không phải Xử Nữ lên kế hoạch nằm nghỉ).",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Bạch Dương chờ mì ly 40 giây trên 3 phút rồi ăn luôn, mì còn cứng nguyên tảng.",
+      "Đồng nghiệp mình mới úp mì được bốn mươi giây đã mở ra ăn nguyên tảng.",
+      "Bạch Dương đọc hướng dẫn chờ ba phút, chờ được bốn mươi giây là mở nắp ăn mì còn nguyên tảng."
+     ]
+    },
+    {
+     "text": "Số chủ đạo 4.\nBa năm ăn đúng một quán phở,\ngọi đúng một tô tái.\nSáng nay quán treo bảng:\n“Thêm món mới.”",
+     "caption": "Món mới tên gì thì chưa dám đọc kỹ. Đứng ngoài thêm chút đã. Chắc ai cũng có một người bạn số 4, đổi một món thôi cũng cần năm phút chuẩn bị tinh thần.",
+     "scene": "Vỉa hè sáng sớm trước quán phở nhỏ, hơi nồi nước dùng bốc lên. Cô gái tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, đứng nghiêng ba phần tư, một tay chạm cằm, nhìn tấm bảng gỗ mới treo cạnh cửa. Mặt vừa ngại vừa tò mò.",
+     "prop": "tấm bảng gỗ báo món mới",
+     "premise": "Người số chủ đạo 4 trung thành ba năm với một tô phở, nay phải đứng hình trước tấm bảng thêm món mới.",
+     "factors": {
+      "scene": "ngoai-duong",
+      "telling": "tin-nhan",
+      "camera": "toan-than",
+      "time": "sang-som",
+      "openEmotion": "ngai",
+      "closeEmotion": "to-mo",
+      "technique": "loi-noi-that",
+      "layout": "chu-duoi",
+      "sound": "khong"
+     },
+     "id": "v1-1c",
+     "line": "gui-cho-dua-ban",
+     "writer": 0,
+     "seed": "mèo nằm lên sổ",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1c",
+      "total": 14,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Lời đăng dài và giải thích cả cái đùa 'chắc ai cũng có một người bạn số 4'; cắt còn một hai câu.",
+       "Quán vẫn bán phở tái nên đứng ngoài sợ đọc bảng thấy hơi gượng, cho cô ấy đọc hết thực đơn mới rồi vẫn gọi tô tái như mọi hôm.",
+       "Chữ trên hình dài bốn dòng nên cú lật chậm, nên rút còn 'Ba năm một tô tái. / Quán vừa treo: Thêm món mới.'"
+      ],
+      "nearest": "fb-02-ngu-som",
+      "noveltyWhy": "Cùng kiểu đùa thần số học với fb-02: con số chủ đạo gắn với một thói quen đời thường. Chuyện khác (số 4 và thói quen ăn một tô phở, không phải số 7 và việc thất hứa ngủ sớm).",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Ba năm ăn một tô phở tái, quán treo bảng thêm món mới, cô đứng ngoài chuẩn bị tinh thần.",
+      "Ăn phở tái suốt ba năm nên mới thấy bảng thêm món đã phải đứng ngoài lấy tinh thần.",
+      "Người số 4 ăn đúng một tô tái suốt ba năm, sáng nay đứng chết trân trước tấm bảng 'Thêm món mới'."
+     ]
+    },
+    {
+     "text": "Thiên Bình chia bánh\ncông bằng tới từng miếng.",
+     "caption": "Hồi nhỏ nhà mình có luật đứa nào cắt thì đứa kia chọn trước. Hai chị em đứng ngắm cái bánh lâu ghê.",
+     "scene": "Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, ngồi nghiêng ba phần tư bên bàn ăn trưa. Cô chăm chú đặt thước kẻ ngang chiếc bánh kem tròn dưới ánh nắng.",
+     "prop": "Thước kẻ trong suốt",
+     "premise": "Thiên Bình coi chuyện chia đều bánh kem nghiêm túc đến mức lấy thước ra đo.",
+     "factors": {
+      "scene": "bep",
+      "telling": "mot-khoanh-khac",
+      "camera": "nua-nguoi",
+      "time": "trua",
+      "openEmotion": "tu-tin-qua",
+      "closeEmotion": "buon-cuoi",
+      "technique": "phong-dai",
+      "layout": "chu-tren-phai",
+      "sound": "khong"
+     },
+     "id": "v1-2a",
+     "line": "gui-cho-dua-ban",
+     "writer": 1,
+     "seed": "hộp sữa hết hạn hôm qua",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2a",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Lời đăng kể chuyện hai chị em mà chữ trên hình không nối tới; thêm một dòng trên hình về cái thước hoặc luật ai cắt ai chọn.",
+       "Chữ trên hình kể hết điều mình đã thấy, đưa luật đứa cắt phải cho đứa kia chọn trước lên hình sẽ khiến mình nhớ ngay tới chị mình.",
+       "Chữ trên hình chỉ nói lại cái hình đang cho thấy, nên thêm vế lật như 'Bánh tan hết rồi, vẫn đang đo.'"
+      ],
+      "nearest": "fb-05-danh-sach",
+      "noveltyWhy": "Cùng kiểu đùa cung hoàng đạo với fb-05: tính cách cung được làm quá lên thành hành động cực đoan, ở đây là lấy thước đo bánh kem. Chuyện khác.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Thiên Bình đo bánh bằng thước kẻ cho công bằng từng miếng, nhớ luật hai chị em hồi nhỏ.",
+      "Chia bánh mà phải lôi thước ra đo vì hồi nhỏ đứa cắt bánh luôn phải nhường đứa kia chọn trước.",
+      "Thiên Bình lấy thước kẻ đo bánh kem cho chia đều, gợi nhớ luật nhà đứa cắt thì đứa kia chọn."
+     ]
+    },
+    {
+     "text": "Rút được The Hermit.\nTối nay mình muốn ở một mình.\n\nỪ, tụi tao hiểu.",
+     "caption": "Có mấy đứa bạn quý ghê. Qua chơi cả buổi, ai đọc sách nấy, lâu lâu có đứa chìa qua một múi quýt.",
+     "scene": "Phòng khách đèn vàng ấm. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, ngồi chính diện trên sofa, tay cầm một lá Tarot quay lưng ra ngoài. Ba con mèo nằm chen kín lòng cô. Cô mím môi cười.",
+     "prop": "Lá Tarot úp mặt",
+     "premise": "Cô muốn có một tối tĩnh lặng như The Hermit, còn ba con mèo mặc nhiên tính mình vào phần một mình ấy.",
+     "factors": {
+      "scene": "phong-khach",
+      "telling": "doi-thoai",
+      "camera": "nua-nguoi",
+      "time": "toi",
+      "openEmotion": "met-nhe",
+      "closeEmotion": "am",
+      "technique": "hieu-lam",
+      "layout": "chu-duoi",
+      "sound": "khong"
+     },
+     "id": "v1-2b",
+     "line": "gui-cho-dua-ban",
+     "writer": 1,
+     "seed": "hộp sữa hết hạn hôm qua",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2b",
+      "total": 15,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Chữ trên hình 'Ừ, tụi tao hiểu' lệch giọng với hình có mèo; thống nhất ai đang nói để đỡ rối.",
+       "Đang tưởng ba đứa mèo lên tiếng thì đọc đến múi quýt lại phải đổi sang hình dung bạn bè, giữ lời đăng theo góc nhìn của lũ mèo sẽ duyên hơn.",
+       "Lời đăng kể chuyện bạn bè ngồi đọc sách mà hình lại là mèo, nên chọn một bên, ví dụ nói luôn bạn quý nhất là ba đứa bốn chân."
+      ],
+      "nearest": "fb-07-hoi-la-bai",
+      "noveltyWhy": "Cùng kiểu đùa Tarot với fb-07 và fb-04: rút lá bài rồi đời thực làm lệch ý. Chuyện khác (The Hermit muốn ở một mình nhưng có ba con mèo nằm đầy lòng).",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Cô rút The Hermit muốn ở một mình, mấy đứa bạn qua chơi, ai đọc sách nấy, ba con mèo nằm đầy lòng.",
+      "Mình vừa bảo muốn ở một mình thì ba đứa mèo đã ngồi kín lòng rồi.",
+      "Rút được lá The Hermit, muốn ở một mình, rồi ba con mèo leo kín lòng như thể tụi nó hiểu."
+     ]
+    },
+    {
+     "text": "Nhật ký du lịch\nNgày đầu ở Đà Lạt\nÉp một bông hoa làm kỷ niệm.",
+     "caption": "Mấy năm rồi mình vẫn nhớ cô bán rau dúi thêm cho một nắm ngò. Bà còn giữ món gì từ chuyến đi đầu tiên tụi mình đi chung không?",
+     "scene": "Nắng sớm bên bàn gỗ cạnh cửa sổ. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, nghiêng mặt ba phần tư, nhíu mày ấn bìa sổ xuống một bông súp lơ trắng to tướng kẹp giữa hai trang giấy.",
+     "prop": "Bông súp lơ trắng",
+     "premise": "Trang nhật ký ép hoa Đà Lạt phồng lên vì cô chọn một bông súp lơ nguyên cây.",
+     "factors": {
+      "scene": "ban-lam-viec",
+      "telling": "danh-sach",
+      "camera": "can-do-vat",
+      "time": "sang-som",
+      "openEmotion": "hao-hung",
+      "closeEmotion": "buon-cuoi",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-tren-phai",
+      "sound": "khong"
+     },
+     "id": "v1-2c",
+     "line": "gui-cho-dua-ban",
+     "writer": 1,
+     "seed": "hộp sữa hết hạn hôm qua",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2c",
+      "total": 13,
+      "items": [
+       2,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Chữ trên hình hơi gồng kiểu 'kỷ niệm'; bỏ dòng 'Ép một bông hoa làm kỷ niệm' để cú bông súp lơ tự bật ra.",
+       "Đang cười vì bông súp lơ lại phải nghĩ sang nắm ngò, kể luôn chuyện mua bông súp lơ ở chợ Đà Lạt đi.",
+       "Chữ trên hình không đẩy cú súp lơ còn lời đăng lạc sang chuyện nắm ngò, nên để chữ nói thẳng 'bông hoa to nhất chợ' cho khớp hình và giữ chuyện cô bán rau làm nhịp sau."
+      ],
+      "nearest": "fb-06-nhat-ky",
+      "noveltyWhy": "Cùng kiểu đùa nhật ký với fb-06: một ý định đẹp bị đời thực làm lệch. Chuyện khác (ép nguyên cây súp lơ thay cho bông hoa).",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Cô gái ép bông súp lơ to tướng vào sổ du lịch Đà Lạt, rồi hỏi mình còn giữ món gì từ chuyến đi chung đầu tiên.",
+      "Đi Đà Lạt về, bà này định ép nguyên bông súp lơ vào sổ làm kỷ niệm.",
+      "Cô gái lên Đà Lạt định ép hoa làm kỷ niệm mà kẹp nhầm nguyên bông súp lơ."
+     ]
+    },
+    {
+     "text": "Cự Giải mở tủ lạnh lần thứ ba.\nVẫn hũ kim chi,\nnửa quả chanh,\nvà một chút hy vọng.",
+     "caption": "Đèn tủ lạnh lúc khuya vừa đủ sáng để nghĩ vài chuyện. Mai nhớ mua thêm rau nhé.",
+     "scene": "Căn bếp nhỏ lúc khuya, đèn tủ lạnh hắt sáng lên cô gái tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt. Cô nghiêng ba phần tư, một tay giữ cánh tủ mở, mắt tò mò nhìn vào ngăn gần trống có hũ kim chi và nửa quả chanh.",
+     "prop": "tủ lạnh",
+     "premise": "Cự Giải mở tủ lạnh lần thứ ba, như thể đồ ăn sẽ tự xuất hiện hoặc lòng sẽ tự dịu đi.",
+     "factors": {
+      "scene": "bep",
+      "telling": "mot-khoanh-khac",
+      "camera": "nua-nguoi",
+      "time": "khuya",
+      "openEmotion": "to-mo",
+      "closeEmotion": "buon-cuoi",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-duoi",
+      "sound": "khong"
+     },
+     "id": "v1-3a",
+     "line": "gui-cho-dua-ban",
+     "writer": 2,
+     "seed": "đôi tất lệch màu",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3a",
+      "total": 14,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "'Mai nhớ mua thêm rau nhé' là nhắc nhở nghe như dạy; thay bằng một câu tả ánh đèn tủ lạnh hoặc bỏ.",
+       "Câu nhắc mua rau nghe y như mẹ mình dặn, bỏ đi để mình cười thêm chút với nửa quả chanh.",
+       "Câu 'một chút hy vọng' sáo và chẳng dính gì tới Cự Giải, nên thay bằng một chi tiết đúng chất cung này như 'vẫn chưa nỡ bỏ hộp cơm mẹ gửi'."
+      ],
+      "nearest": "fb-01-an-gi",
+      "noveltyWhy": "Gần fb-01 ở chỗ nỗi lòng được quy về chuyện ăn uống. Chuyện khác (mở tủ lạnh lần thứ ba, tủ gần trống).",
+      "stop": 1
+     },
+     "flip": false,
+     "retell": [
+      "Cự Giải mở tủ lạnh lần ba lúc khuya, vẫn kim chi, nửa quả chanh và chút hy vọng.",
+      "Khuya rồi mà vẫn mở tủ lạnh lần thứ ba xem có món gì mới tự mọc ra không.",
+      "Cự Giải mở tủ lạnh lần thứ ba lúc khuya, vẫn chỉ có hũ kim chi với nửa quả chanh."
+     ]
+    },
+    {
+     "text": "Số chủ đạo 3 nhắn: “Tới rồi nè!”\nVị trí thật: trước cửa nhà,\nđang tìm cái ví.",
+     "caption": "Tới rồi, theo nghĩa của người sắp tới. Có thể số 3 chỉ đang lạc quan về mười phút nữa.",
+     "scene": "Sáng sớm trước cửa nhà, ánh nắng nhạt. Cô gái tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, nghiêng ba phần tư, một tay cầm điện thoại, tay kia lục trong túi vải to, vẻ mặt tự tin dù túi lộn xộn. Nhìn từ trên xuống.",
+     "prop": "cái ví",
+     "premise": "Người mang số chủ đạo 3 nhắn “tới rồi” trong lúc còn chưa ra khỏi cửa.",
+     "factors": {
+      "scene": "cua-nha",
+      "telling": "tin-nhan",
+      "camera": "tu-tren-xuong",
+      "time": "sang-som",
+      "openEmotion": "tu-tin-qua",
+      "closeEmotion": "binh-yen",
+      "technique": "loi-noi-that",
+      "layout": "chu-tren-phai",
+      "sound": "phim-go"
+     },
+     "id": "v1-3b",
+     "line": "gui-cho-dua-ban",
+     "writer": 2,
+     "seed": "đôi tất lệch màu",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3b",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       1,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Lời đăng giải thích lại cú đùa và 'số 3 lạc quan' nghe như đoán tính cách; bỏ, giữ một câu về cái ví.",
+       "Câu lạc quan về mười phút nữa nghe hơi dịch, thay bằng tin nhắn tiếp theo của đứa đang đợi là “Tới cửa nhà mày hả?”",
+       "Câu 'lạc quan về mười phút nữa' nghe như dịch, nên đổi thành 'Số 3 tính giờ theo kiểu số 3.'"
+      ],
+      "nearest": "fb-02-ngu-som",
+      "noveltyWhy": "Cùng kiểu đùa thần số học với fb-02: con số chủ đạo gắn với thói quen đời thường. Chuyện khác (số 3 nhắn 'tới rồi' khi chưa ra khỏi cửa, không phải số 7 và việc thất hứa ngủ sớm).",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Số 3 nhắn 'tới rồi nè' trong khi thật ra đang đứng trước cửa nhà tìm ví.",
+      "Đứa bạn nhắn tới rồi trong lúc vẫn đang đứng trước cửa nhà nó tìm ví.",
+      "Số chủ đạo 3 nhắn 'tới rồi nè' trong khi vẫn đứng trước cửa nhà tìm ví."
+     ]
+    },
+    {
+     "text": "Nhật ký hôm nay:\nShipper: “Chúc chị ngon miệng.”\nMình: “Dạ anh cũng vậy.”\nGhi lại cho khỏi quên.",
+     "caption": "Có những câu thoát ra nhanh hơn cả suy nghĩ. Trang nhật ký nhận hết, không chấm điểm.",
+     "scene": "Bàn làm việc buổi trưa, ánh sáng cửa sổ. Cô gái tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, nghiêng ba phần tư, bật cười ngượng, tay cầm bút ghi vào cuốn nhật ký mở. Bên cạnh là túi đồ ăn giao còn chưa mở, nhìn từ trên xuống.",
+     "prop": "túi đồ ăn giao",
+     "premise": "Câu “anh cũng vậy” đáp lại lời chúc ngon miệng của shipper đáng được ghi hẳn vào nhật ký.",
+     "factors": {
+      "scene": "ban-lam-viec",
+      "telling": "doi-thoai",
+      "camera": "tu-tren-xuong",
+      "time": "trua",
+      "openEmotion": "met-nhe",
+      "closeEmotion": "buon-cuoi",
+      "technique": "cau-hoi",
+      "layout": "chu-tren-do-vat",
+      "sound": "khong"
+     },
+     "id": "v1-3c",
+     "line": "gui-cho-dua-ban",
+     "writer": 2,
+     "seed": "đôi tất lệch màu",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3c",
+      "total": 14,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Lời đăng giải thích 'trang nhật ký nhận hết, không chấm điểm' hơi thừa; bỏ bớt để tình huống tự nói.",
+       "Câu trang nhật ký không chấm điểm hơi giống lời quảng cáo, kể thêm lúc ngồi ăn mình vẫn còn cười ngượng là đủ.",
+       "Câu 'anh cũng vậy' là meme ai cũng đăng rồi, nên thêm một chi tiết riêng như dòng chữ cô viết dở trong sổ để bài mang dấu của trang."
+      ],
+      "nearest": "fb-06-nhat-ky",
+      "noveltyWhy": "Cùng kiểu đùa nhật ký với fb-06 và thu-3: chuyện nhỏ vụng về được ghi lại như một sự kiện. Chuyện khác (đáp 'anh cũng vậy' với shipper).",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Shipper chúc ngon miệng, cô đáp 'anh cũng vậy' rồi ghi vào nhật ký cho khỏi quên.",
+      "Mình lỡ chúc anh giao đồ ăn ngon miệng lại rồi còn ghi vào sổ để nhớ mà cười.",
+      "Shipper chúc ngon miệng, cô buột miệng đáp 'anh cũng vậy' rồi ghi vào nhật ký cho khỏi quên."
+     ]
+    }
+   ],
+   "lostWriters": [],
+   "judges": {
+    "valid": [
+     "sonnet",
+     "codex",
+     "opus"
+    ],
+    "dropped": [],
+    "lost": []
+   }
+  }
+ ],
+ "winner": {
+  "text": "Rút được The Hermit.\nTối nay mình muốn ở một mình.\n\nỪ, tụi tao hiểu.",
+  "caption": "Có mấy đứa bạn quý ghê. Qua chơi cả buổi, ai đọc sách nấy, lâu lâu có đứa chìa qua một múi quýt.",
+  "scene": "Phòng khách đèn vàng ấm. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, ngồi chính diện trên sofa, tay cầm một lá Tarot quay lưng ra ngoài. Ba con mèo nằm chen kín lòng cô. Cô mím môi cười.",
+  "prop": "Lá Tarot úp mặt",
+  "premise": "Cô muốn có một tối tĩnh lặng như The Hermit, còn ba con mèo mặc nhiên tính mình vào phần một mình ấy.",
+  "factors": {
+   "scene": "phong-khach",
+   "telling": "doi-thoai",
+   "camera": "nua-nguoi",
+   "time": "toi",
+   "openEmotion": "met-nhe",
+   "closeEmotion": "am",
+   "technique": "hieu-lam",
+   "layout": "chu-duoi",
+   "sound": "khong"
+  },
+  "id": "v1-2b",
+  "line": "gui-cho-dua-ban",
+  "writer": 1,
+  "seed": "hộp sữa hết hạn hôm qua",
+  "blocked": [],
+  "verdict": {
+   "id": "v1-2b",
+   "total": 15,
+   "items": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "novelty": 1,
+   "pass": true,
+   "why": [],
+   "notes": [
+    "Chữ trên hình 'Ừ, tụi tao hiểu' lệch giọng với hình có mèo; thống nhất ai đang nói để đỡ rối.",
+    "Đang tưởng ba đứa mèo lên tiếng thì đọc đến múi quýt lại phải đổi sang hình dung bạn bè, giữ lời đăng theo góc nhìn của lũ mèo sẽ duyên hơn.",
+    "Lời đăng kể chuyện bạn bè ngồi đọc sách mà hình lại là mèo, nên chọn một bên, ví dụ nói luôn bạn quý nhất là ba đứa bốn chân."
+   ],
+   "nearest": "fb-07-hoi-la-bai",
+   "noveltyWhy": "Cùng kiểu đùa Tarot với fb-07 và fb-04: rút lá bài rồi đời thực làm lệch ý. Chuyện khác (The Hermit muốn ở một mình nhưng có ba con mèo nằm đầy lòng).",
+   "stop": 2
+  },
+  "flip": true,
+  "retell": [
+   "Cô rút The Hermit muốn ở một mình, mấy đứa bạn qua chơi, ai đọc sách nấy, ba con mèo nằm đầy lòng.",
+   "Mình vừa bảo muốn ở một mình thì ba đứa mèo đã ngồi kín lòng rồi.",
+   "Rút được lá The Hermit, muốn ở một mình, rồi ba con mèo leo kín lòng như thể tụi nó hiểu."
+  ]
+ },
+ "ended": "Có bài đạt.",
+ "seconds": 85,
+ "calls": 8,
+ "image": {
+  "ok": true,
+  "ideas": [
+   "v1-2b"
+  ],
+  "used": "v1-2b",
+  "tries": [
+   {
+    "idea": "v1-2b",
+    "file": "bai-1.png",
+    "failed": [],
+    "problems": [
+     "Nốt ruồi dưới mắt trái nằm hơi xa ra phía gò má và gần tai so với mẫu; dời nó lên sát ngay dưới đuôi mắt trái như trong mau-mat.png.",
+     "Logo NILAZA ở góc dưới trái nằm đè lên tay sofa hồng và mép quần tối nên kém nổi; chuyển logo sang vùng nền trơn hoặc thêm nền mờ phía sau.",
+     "Ánh đèn vàng ấm mới chỉ có quanh chiếc đèn cây, còn tường và người cô gần như phẳng màu kem; cần thêm quầng sáng ấm lan sang tường và viền sáng trên tóc và vai phía có đèn.",
+     "Vai và thân trên trông quá rộng so với đầu, khác tỉ lệ thon trong mau-dang.png; thu hẹp vai và ngực cho khớp với mẫu.",
+     "Phần quần tối ở đáy khung trải rộng thành một mảng lớn, không thấy rõ đầu gối nên khó đọc tư thế ngồi; vẽ rõ hai đầu gối hoặc cắt khung gọn hơn."
+    ]
+   }
+  ]
+ }
+}

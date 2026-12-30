@@ -1,0 +1,37 @@
+{
+ "phien_ban": 1,
+ "ma_bai": "fb-06-nhat-ky",
+ "du_an": "nilaza",
+ "ten": "Hôm nay canh ngon",
+ "tep": {
+  "anh": {
+   "duong_dan": "docs/design/marketing-characters/facebook-test/fb-06.png",
+   "sha256": "ae955634fdaf058d46788a3f3c346ffb43af9ded3c07ccca832cd321002a6867",
+   "dung_luong": 1733192,
+   "rong": 1080,
+   "cao": 1350,
+   "giay": null,
+   "fps": null,
+   "ma_hinh": null,
+   "co_tieng": null
+  }
+ },
+ "phu_de": null,
+ "anh_bia": null,
+ "ban_theo_kenh": [
+  {
+   "khoa": "fb-06-nhat-ky#facebook",
+   "kenh": "facebook",
+   "cach_dang": "tu-dong",
+   "dinh_dang": "feed",
+   "tep": "anh",
+   "tieu_de": null,
+   "loi_dang": "Bốn tiếng nghĩ, bốn chữ viết.\nMột dòng thôi cũng tính là viết nhật ký rồi.",
+   "gio_de_xuat": null
+  }
+ ],
+ "khai_bao_ai": {
+  "hinh_anh": true,
+  "giong_doc": false
+ }
+}

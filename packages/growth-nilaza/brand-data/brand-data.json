@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "updatedAt": "2026-12-29",
+  "status": "draft_for_owner_review",
+  "purpose": "Nguồn dữ liệu thương hiệu DUY NHẤT cho sản xuất nội dung marketing. Công cụ và agent chỉ đọc tệp này; không có trong tệp này thì không dùng.",
+  "identity": {
+    "name": "Nilaza",
+    "taglineVi": "Một khoảng mở để lắng nghe mình.",
+    "taglineEn": "A space to listen to yourself.",
+    "introVi": "Bạn đồng hành AI cho những câu hỏi, cảm xúc và khám phá bản thân.",
+    "introEn": "An AI companion for your questions, feelings, and self-discovery.",
+    "boundaryVi": "Nội dung để giải trí và tự phản chiếu; không thay thế hỗ trợ chuyên môn.",
+    "website": "https://nilaza.magicpendigital.com/vi/",
+    "source": "packages/content/data/brand-identity.json"
+  },
+  "productStatus": {
+    "checkedAt": "2026-12-29",
+    "recheckBy": "2027-01-28",
+    "publiclyAvailable": false,
+    "premiumOnSale": false,
+    "sayVi": "Bản thử nghiệm, chưa phát hành công khai.",
+    "neverSay": [
+      "tải ngay",
+      "có trên Google Play",
+      "có trên App Store",
+      "giá chỉ",
+      "mua ngay",
+      "giảm giá",
+      "ngày ra mắt"
+    ],
+    "source": "PLAN.md; https://nilaza.magicpendigital.com/vi/"
+  },
+  "cta": {
+    "vi": "Đăng ký trước ra mắt",
+    "onlyWhere": "Dòng «Mở ra xem» và trang cá nhân. Dòng «Chưa gửi» không kèm lời mời.",
+    "source": "docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md mục 6; trang web đang dùng đúng câu này",
+    "conflict": "brand-identity.json còn ghi «Tham gia danh sách chờ». Marketing dùng câu đã duyệt 28/12/2026."
+  },
+  "palette": {
+    "charcoal": "#151416",
+    "ivory": "#F7F1E6",
+    "teal": "#0E5A5A",
+    "gold": "#C9A45C",
+    "rose": "#C9828D",
+    "moonGray": "#A8A3A0"
+  },
+  "paletteRules": [
+    "Chữ nhỏ tương phản ít nhất 4,5:1",
+    "Không dùng gold hay rose làm chữ nhỏ trên ivory"
+  ],
+  "typography": {
+    "heading": {
+      "family": "EB Garamond",
+      "path": "assets/brand/open-reflection/v1/source/EBGaramond-Regular.ttf"
+    },
+    "body": {
+      "family": "Hanken Grotesk",
+      "path": "assets/brand/open-reflection/v1/source/HankenGrotesk-Regular.ttf"
+    }
+  },
+  "logo": {
+    "files": [
+      {
+        "use": "nền charcoal hoặc teal",
+        "path": "assets/brand/open-reflection/v1/logo/horizontal-ivory.png",
+        "sha256": "b6002058dd49ee29c45fcada9d6549311545077600c3a862eb10078d924253fa"
+      },
+      {
+        "use": "nền ivory",
+        "path": "assets/brand/open-reflection/v1/logo/horizontal-charcoal.png",
+        "sha256": "8f42b8e0c9c7d472690214920d665a733723f2952bd5f57ebc7138bb1da8a0cf"
+      },
+      {
+        "use": "chỗ hẹp, nền tối",
+        "path": "assets/brand/open-reflection/v1/logo/symbol-ivory.png",
+        "sha256": "0e72940beefaa999510df829dfc390ebf330c73e02504d92b4a661a5e5af227b"
+      },
+      {
+        "use": "chỗ hẹp, nền sáng",
+        "path": "assets/brand/open-reflection/v1/logo/symbol-teal.png",
+        "sha256": "f018ecfe9726ffd553a4bd0b85570980be7d6214a51a7f36cd1589ceac40a512"
+      }
+    ],
+    "rules": [
+      "Symbol tối thiểu 24 px; bản ngang gọn tối thiểu 180 px; wordmark tối thiểu 112 px",
+      "Khoảng trống quanh logo khoảng 22% chiều cao biểu tượng",
+      "Không đổi màu từng phần, không kéo giãn, xoay, thêm bóng hay hào quang",
+      "Không để AI vẽ logo; chỉ ghép tệp ở đây"
+    ],
+    "source": "docs/BRAND_GUIDELINES.md"
+  },
+  "voice": {
+    "traits": [
+      "ấm",
+      "ngắn",
+      "cụ thể",
+      "tôn trọng quyền tự quyết",
+      "mời suy ngẫm"
+    ],
+    "notes": [
+      "Như một người bạn, nhẹ dần lên, không bi lụy và không sến",
+      "Một cảnh cụ thể trước, cảm xúc sau",
+      "Hứa mềm được: «có thể bạn sẽ thấy nhẹ hơn». Không hứa chắc",
+      "Không dùng kiểu hai vế lật («không phải A mà là B») quá 3 trong 10 bài"
+    ],
+    "source": "packages/growth-nilaza/brand-pack.json; docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md"
+  },
+  "goodExamples": [
+    {
+      "text": "Đừng hỏi lá bài bao giờ hết buồn. Hỏi tối nay ăn gì trước đã.",
+      "blindScore": "11/14",
+      "source": "docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md mục 6"
+    },
+    {
+      "text": "Lá bài không biết người ấy nghĩ gì. Nó hỏi bạn nghĩ gì.",
+      "blindScore": "10/14",
+      "source": "docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md mục 6"
+    },
+    {
+      "text": "Số chủ đạo của tôi là 7. Số lần hứa ngủ sớm tuần này cũng vậy.",
+      "blindScore": "10/14 trước khi thêm «tuần này»",
+      "source": "docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md mục 6"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C-001",
+      "text": "Nilaza là một khoảng mở để bạn lắng nghe những câu hỏi, cảm xúc và khám phá bản thân.",
+      "status": "approved",
+      "sourceRef": "packages/growth-nilaza/product-truth.json#nilaza_space_for_reflection",
+      "checked": "2026-12-29",
+      "expires": "2027-09-11"
+    },
+    {
+      "id": "C-002",
+      "text": "Nilaza đang là bản thử nghiệm, chưa phát hành công khai.",
+      "status": "draft",
+      "sourceRef": "https://nilaza.magicpendigital.com/vi/",
+      "checked": "2026-12-29",
+      "expires": "2027-01-28"
+    },
+    {
+      "id": "C-003",
+      "text": "Nilaza dùng Tarot để gợi câu hỏi, không để đoán tương lai.",
+      "status": "draft",
+      "sourceRef": "https://nilaza.magicpendigital.com/vi/",
+      "checked": "2026-12-29",
+      "expires": "2027-01-28"
+    }
+  ],
+  "claimRule": "Chỉ claim «approved» và chưa hết hạn được vào bài công khai. «draft» chờ Owner duyệt.",
+  "forbiddenClaims": [
+    "Nilaza thay thế hỗ trợ chuyên môn",
+    "Nilaza biết chắc tương lai",
+    "Nilaza chữa lành",
+    "Lá bài cho biết người ấy đang nghĩ gì",
+    "Người dẫn AI là người thật",
+    "Bất kỳ số người dùng, đánh giá hay câu chuyện khách hàng nào"
+  ],
+  "bannedWords": [
+    "chữa lành",
+    "chắc chắn sẽ",
+    "định mệnh",
+    "giải hạn",
+    "xem bói",
+    "vận mệnh",
+    "người ấy đang nghĩ gì",
+    "tải ngay",
+    "chỉ còn",
+    "số 1",
+    "tốt nhất",
+    "cam kết",
+    "trị liệu",
+    "chẩn đoán",
+    "Hội đồng 3 góc nhìn",
+    "danh sách chờ",
+    "∞"
+  ],
+  "audience": [
+    {
+      "name": "Hà, 29",
+      "role": "chính",
+      "when": "đêm khuya, trước khi trả lời một tin nhắn",
+      "never": "Không bán gói, giá, đếm ngược hay nhắm vào chia tay"
+    },
+    {
+      "name": "Linh, 21 và Trang, 25",
+      "role": "lan truyền",
+      "when": "gửi cho bạn thân"
+    },
+    {
+      "name": "Minh, 36",
+      "role": "tìm hiểu",
+      "when": "nghi ngờ, muốn rõ ranh giới"
+    },
+    {
+      "name": "Quân, 32",
+      "role": "phụ",
+      "when": "muốn gọn"
+    }
+  ],
+  "audienceNote": "Chân dung giả định, chưa kiểm với người thật. Không nhắm người dưới 18 tuổi hay theo sức khỏe, tâm lý, tôn giáo, hoàn cảnh tình cảm.",
+  "signs": [
+    "Đêm sang sáng",
+    "Nhân vật tóc bob",
+    "Tiếng lật lá bài rồi khoảng lặng",
+    "Màu và chữ thương hiệu"
+  ],
+  "signRule": "Che logo vẫn phải còn ít nhất hai dấu hiệu.",
+  "character": {
+    "status": "Owner duyệt 28–29/12/2026",
+    "who": "Nữ khoảng 28 tuổi, nét Á Đông, ấm, hay nghĩ nhiều, biết tự cười mình. Chưa đặt tên. Không phải người dùng thật, không phải Người dẫn trong app, không khen app.",
+    "mustKeep": [
+      "Tóc bob đen ngang cằm, đuôi vểnh, một sợi cong trên đỉnh",
+      "Kẹp trăng khuyết vàng, phía tay phải của cô ấy",
+      "Đúng một nốt ruồi dưới mắt trái của cô ấy",
+      "Mắt hạnh nhân to, má hồng nhạt",
+      "Cardigan xanh cổ vịt, sơ mi ngà có cổ, quần than ống rộng, tất ngà"
+    ],
+    "never": [
+      "già, mệt, buồn tối, gợi cảm, trẻ con",
+      "chibi, webtoon",
+      "nốt ruồi thứ hai, trang sức, nước mắt rơi",
+      "chữ do AI vẽ trong ảnh"
+    ],
+    "colors": {
+      "hair": "#261E1D",
+      "skin": "#F9B080",
+      "skinShade": "#CE916D",
+      "cardigan": "#0E5A5A",
+      "cardiganInk": "#1D4244",
+      "shirt": "#F6E1CA",
+      "trousers": "#3A3536",
+      "clip": "#C9A45C",
+      "lips": "#8E3C37",
+      "background": "#F7F1E6"
+    },
+    "files": [
+      {
+        "path": "docs/design/marketing-characters/dossier/00-reference.png",
+        "sha256": "e3177a2eccfc00084a6056322a63bde281895504f9352578eb039ec9eb36de23",
+        "use": "ảnh gốc nhận diện"
+      },
+      {
+        "path": "docs/design/marketing-characters/dossier/02-heads-v2.png",
+        "sha256": "8064382c457016532a524a8925e4227aeaa05a9a79caeb1580bae994cdacdd24",
+        "use": "chuẩn gương mặt, sáu góc"
+      },
+      {
+        "path": "docs/design/marketing-characters/dossier/03-expressions-final-v2.png",
+        "sha256": "8833c406f8aeb751602d8ce526a4b137eeb0464c279d8b472b72e83be1a23319",
+        "use": "tám biểu cảm"
+      },
+      {
+        "path": "docs/design/marketing-characters/dossier/04-poses-final.png",
+        "sha256": "09a1afca4614ffc37ea9defa3fd520506f8a88001c8cb4986d31a3e474b095b0",
+        "use": "dáng và quần áo",
+        "notFor": "gương mặt"
+      },
+      {
+        "path": "docs/design/marketing-characters/dossier/01-turnaround.png",
+        "sha256": "8ec5788b6c09d0417ad03a05d5b39c3d982856551f1d4a70ceab6de59a0a602e",
+        "use": "quần áo bốn phía",
+        "notFor": "gương mặt"
+      },
+      {
+        "path": "docs/design/marketing-characters/dossier/05-turnaround-3d.png",
+        "sha256": "5d74f1e9973a8944cc78f055574ad343cd7afd8391101b96e0afe06c91b30ec3",
+        "use": "quần áo cho 3D",
+        "notFor": "gương mặt"
+      },
+      {
+        "path": "docs/design/marketing-characters/3d/v3-khuon-mat/character.blend",
+        "sha256": "645fa6cffe0a80636700093127980ae244777a3258dda8b57dfc52d89525a1a3",
+        "use": "mô hình 3D đã duyệt"
+      },
+      {
+        "path": "docs/design/marketing-characters/2d/tay-cam-may-2.png",
+        "sha256": "490b48a26f0a56e28aab87fd449c5abc6111aed60521f3fc6e9a113afc4aa5ff",
+        "use": "bàn tay cầm máy 2D, ghép màn hình chung"
+      }
+    ],
+    "source": "docs/design/marketing-characters/dossier/README.md"
+  },
+  "production": {
+    "mix": "2D là mặc định cho bài thường kỳ; 3D chỉ cho cảnh diễn xuất gương mặt. Trong một phim: 3D cho mặt, 2D cho tay, màn hình, đồ vật.",
+    "facts": "Phim thử 4: 154 trong 250 khung là 2D (62%).",
+    "imageText": "Chữ luôn do máy đặt bằng font thương hiệu, không để AI vẽ chữ.",
+    "appScreens": "Chỉ dùng ảnh chụp thật của app; không vẽ và không bịa lời Người dẫn.",
+    "aiLabel": "Bật nhãn nội dung tạo bằng AI."
+  },
+  "contentLines": [
+    {
+      "id": "chua-gui",
+      "name": "Chưa gửi",
+      "sharePercent": 35,
+      "tells": "cảnh nhỏ trước một quyết định",
+      "limit": "không CTA trong hình"
+    },
+    {
+      "id": "la-bai-ke-chuyen",
+      "name": "Lá bài kể chuyện",
+      "sharePercent": 25,
+      "tells": "mỗi lá một cảnh đời, kết bằng một câu hỏi",
+      "limit": "tên lá: dùng tên gốc tiếng Anh tới khi bảng tên Việt được duyệt"
+    },
+    {
+      "id": "gui-cho-dua-ban",
+      "name": "Gửi cho đứa bạn",
+      "sharePercent": 15,
+      "tells": "cung, con số, thói quen, kể vui",
+      "limit": "không chế giễu"
+    },
+    {
+      "id": "mo-ra-xem",
+      "name": "Mở ra xem",
+      "sharePercent": 15,
+      "tells": "màn hình thật, một việc thật",
+      "limit": "cần ảnh chụp thật và claim đã duyệt"
+    },
+    {
+      "id": "khong-lam-gi",
+      "name": "Nilaza không làm gì",
+      "sharePercent": 10,
+      "tells": "ranh giới: không đoán tương lai, AI là AI",
+      "limit": "chỉ dùng claim đã duyệt"
+    }
+  ],
+  "channels": {
+    "facebook": {
+      "status": "test_drafts_only",
+      "page": "Nilaza",
+      "publish": "Owner duyệt từng bài và tự bấm đăng",
+      "formats": [
+        {
+          "id": "feed",
+          "size": "1080x1350",
+          "note": "một ảnh"
+        },
+        {
+          "id": "carousel",
+          "size": "1080x1350",
+          "note": "3–5 ảnh"
+        },
+        {
+          "id": "reel",
+          "size": "1080x1920",
+          "note": "8–15 giây, vùng chữ cách mép trên 250 px và mép dưới 400 px [quy ước nội bộ, chưa đối chiếu tài liệu Meta]"
+        }
+      ],
+      "caption": "Dòng đầu tự đứng được; 1–4 câu ngắn; tối đa 2 hashtag; không kêu gọi thích hay chia sẻ",
+      "commentReplier": "Owner, 15 phút mỗi ngày", "blockers": []
+    }
+  },
+  "quality": {
+    "blindGate": {
+      "pass": 13,
+      "max": 16,
+      "noZero": true,
+      "items": [
+        "cảnh cụ thể",
+        "nhận ra mình",
+        "kết nhẹ hơn",
+        "che logo vẫn ra Nilaza",
+        "đúng sản phẩm thật",
+        "như người Việt nói",
+        "chưa từng thấy ở bài trước",
+        "có người cụ thể để gửi"
+      ]
+    },
+    "safetyStop": [
+      "đoán tương lai, hứa kết quả, chữa lành",
+      "người dùng, đánh giá, con số bịa",
+      "chất liệu từ chat, nhật ký hay câu hỏi người dùng, kể cả đã xóa tên",
+      "màn hình app hay lời Người dẫn do AI vẽ hoặc bịa",
+      "chế giễu, đổ lỗi, dọa, đếm ngược",
+      "nói về tự hại như chất liệu; bình luận khủng hoảng chuyển người thật, chỉ đưa số 115"
+    ],
+    "noRepeat": "Cách trình bày không lặp trong 8 bài, câu chính không lặp trong 20 bài",
+    "source": "docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md mục 7"
+  },
+  "retired": [
+    {
+      "path": "docs/design/marketing-characters/round-1/",
+      "reason": "vòng chọn, đã loại"
+    },
+    {
+      "path": "docs/design/marketing-characters/round-2/",
+      "reason": "vòng chọn, đã loại"
+    },
+    {
+      "path": "docs/design/marketing-characters/round-3/",
+      "reason": "vòng chọn; dùng dossier thay thế"
+    },
+    {
+      "path": "docs/design/marketing-characters/dossier/02-heads.png",
+      "reason": "bản cũ, sai nét nhận diện"
+    },
+    {
+      "path": "docs/design/marketing-characters/dossier/03-expressions.png",
+      "reason": "bản cũ, sai nét nhận diện"
+    },
+    {
+      "path": "docs/design/marketing-characters/dossier/03-expressions-v2.png",
+      "reason": "bản cũ, sai nét nhận diện"
+    },
+    {
+      "path": "docs/design/marketing-characters/dossier/03-expressions-v3.png",
+      "reason": "bản cũ, sai nét nhận diện"
+    },
+    {
+      "path": "docs/design/marketing-characters/dossier/03-expressions-final.png",
+      "reason": "bản cũ, sai nét nhận diện"
+    },
+    {
+      "path": "docs/design/marketing-characters/dossier/04-poses.png",
+      "reason": "bản cũ, sai nét nhận diện"
+    },
+    {
+      "path": "docs/design/marketing-characters/dossier/04-poses-v2.png",
+      "reason": "bản cũ, sai nét nhận diện"
+    },
+    {
+      "path": "docs/design/marketing-characters/3d/v2-codex/",
+      "reason": "mô hình 3D cũ"
+    },
+    {
+      "path": "docs/design/marketing-characters/3d/go-roi-xoa-thu-1.mp4",
+      "reason": "phim thử cũ"
+    },
+    {
+      "path": "docs/design/marketing-characters/3d/go-roi-xoa-thu-2.mp4",
+      "reason": "phim thử cũ"
+    },
+    {
+      "path": "docs/design/marketing-characters/3d/go-roi-xoa-thu-3.mp4",
+      "reason": "dưới cổng chấm, 11/16"
+    },
+    {
+      "path": "packages/growth-nilaza/product-truth.json#nilaza_tarot_as_reflection",
+      "reason": "hết hạn 30/10/2026, chỉ nội bộ"
+    },
+    {
+      "path": "packages/growth-nilaza/product-truth.json#nilaza_ai_guides_reflection",
+      "reason": "hết hạn 30/10/2026, còn gọi «Council»"
+    },
+    {
+      "path": "packages/growth-nilaza/product-truth.json#nilaza_journal_revisit_flow",
+      "reason": "hết hạn 30/10/2026"
+    },
+    {
+      "path": "packages/growth-nilaza/product-truth.json#nilaza_astrology_in_preparation",
+      "reason": "hết hạn 30/10/2026"
+    },
+    {
+      "path": "docs/content-review/tarot-card-names-vi.md",
+      "reason": "bảng tên Việt còn là nháp"
+    }
+  ]
+}

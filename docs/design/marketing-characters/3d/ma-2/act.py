@@ -1,0 +1,114 @@
+# Timing, acting and per-frame posing. Shots: A types, B erases, C breath + light, D three words, E stays.
+CUT=[('A',1),('B',39),('C',83),('D',129),('E',155)];END=192
+def shot(f):return [n for n,a in CUT if f>=a][-1]
+def tr(f,K):
+ if f<=K[0][0]:return K[0][1]
+ for (a,u),(b,v) in zip(K,K[1:]):
+  if f<=b:
+   t=(f-a)/(b-a);t=t*t*(3-2*t);return u+(v-u)*t
+ return K[-1][1]
+def life(f,a,b):return .5*sin(f*a+b)+.5*sin(f*a*.43+b*2.1)
+def head(f): # pitch, yaw, roll in degrees
+ p=tr(f,[(1,12),(16,14),(30,15),(38,14),(82,13),(83,13),(100,18),(106,18),(116,2),(124,1),(128,3),(154,3),(155,12),(168,12),(180,5),(192,4)])
+ y=tr(f,[(1,-2),(20,1),(38,-3),(82,-3),(83,0),(100,-3),(106,-3),(117,13),(124,14),(128,10),(154,10),(155,-1),(168,0),(181,9),(192,10)])
+ r=tr(f,[(1,-2),(24,1),(38,4),(82,4),(83,2),(100,-3),(116,3),(128,4),(154,4),(155,3),(168,4),(181,-3),(192,-4)])
+ return p+.7*life(f,.11,1),y+.8*life(f,.09,2),r+.6*life(f,.07,3)
+def spine(f):return tr(f,[(1,4),(38,5),(82,5),(83,4),(92,1.5),(102,7.5),(108,7),(120,3),(154,4),(155,4),(168,4),(180,2),(192,2)])+.45*sin(f*.105)
+def face(f):
+ blink=tr(f,[(1,.2),(17,.2),(20,1),(21,1),(25,.2),(83,.16),(95,.18),(99,1),(107,1),(112,.05),(124,0),(128,0),(155,.2),(161,.2),(164,1),(165,1),(169,.16),(182,.02),(192,.1)])
+ smile=tr(f,[(1,.25),(10,.15),(30,-.6),(83,-.75),(108,-.7),(113,-.3),(122,.6),(128,.7),(155,.35),(166,.4),(182,.95),(192,1)])
+ worry=tr(f,[(1,.1),(18,.45),(34,1.25),(83,1.35),(102,1.15),(113,.1),(120,0),(155,.25),(168,.2),(178,0),(192,0)])
+ up=tr(f,[(1,.1),(83,0),(107,0),(115,.75),(128,.4),(155,.1),(168,.15),(180,.5),(192,.4)])
+ return dict(blink=blink,smile=smile,worry=worry,brow_up=up)
+def gaze(f):
+ x=tr(f,[(1,-4),(7,-1),(12,-4),(18,-1),(28,-3),(38,-2),(83,-2),(107,-2),(111,7),(126,7),(128,4),(155,-1),(168,1),(174,6),(192,6)])
+ z=tr(f,[(1,-9),(38,-9.5),(83,-9),(107,-9),(111,-1),(126,-1),(128,-2),(155,-9),(169,-9),(175,-1.5),(192,-1.5)])
+ return x,z
+TAP={-1:[4,11,17,25]+list(range(47,78,4))+[133,138,143,149],1:[7,14,21,29,135,141,146]}
+def tap(s,f):
+ if s<0 and 55<f<77:return .85+.15*cos(f*2.1) # backspace held down
+ return max([max(0,1-abs(f-t)/2.2) for t in TAP[s]]+[0])
+def thumbxy(s,f):
+ if s<0:
+  bx=tr(f,[(1,.018),(38,.02),(44,.031),(78,.031),(83,.02),(192,.018)]);bz=tr(f,[(1,-.022),(38,-.024),(44,-.036),(78,-.036),(84,-.034),(192,-.026)])
+ else:bx=tr(f,[(1,.018),(40,.02),(48,.031),(80,.031),(192,.019)]);bz=tr(f,[(1,-.02),(40,-.024),(48,-.04),(82,-.04),(131,-.022),(192,-.026)])
+ if not 40<f<84:bx+=.006*sin(f*.9+s);bz+=.006*sin(f*.61+2*s)
+ return s*bx,bz
+# Hair follows the head like a soft spring, simulated once from frame -40.
+def sim(freq,z,gain):
+ st=[list(head(1)),[0,0,0]];o={};sub=4;dt=1/24/sub;k=(2*pi*freq)**2;c=2*z*2*pi*freq
+ for f in range(-40,END+1):
+  for _ in range(sub):
+   h=head(max(1,f))
+   for i in range(3):
+    st[1][i]+=(k*(h[i]-st[0][i])-c*st[1][i])*dt;st[0][i]+=st[1][i]*dt
+  h=head(max(1,f));o[f]=[max(-11,min(11,gain*(st[0][i]-h[i]))) for i in range(3)]
+ return o
+HS={'hairL':sim(1.7,.3,.8),'hairR':sim(1.5,.28,.8),'hairB':sim(1.35,.32,.7),'ahoge':sim(2.3,.16,1.7)}
+def eul(p,y,r):return Quaternion((0,0,1),radians(y))@Quaternion((1,0,0),radians(p))@Quaternion((0,1,0),radians(r))
+PB=rig.pose.bones
+def turn(n,q):
+ b=PB[n];b.matrix=Matrix.Translation(b.head)@q.to_matrix().to_4x4()@b.bone.matrix_local.to_3x3().to_4x4();bpy.context.view_layer.update()
+def basis(B,A):
+ b=B.normalized();c=b.cross(A).normalized();return Matrix([b,c.cross(b),c]).transposed()
+def ik(n1,n2,T,pole,base=None):
+ S=PB[n1].head.copy();b1,b2=PB[n1].bone,PB[n2].bone;l1,l2=b1.length,b2.length
+ D=T-S;L=min(D.length,(l1+l2)*.995);n=D.normalized();T=S+n*L
+ u=(L*L+l1*l1-l2*l2)/(2*L);E=S+n*u+(pole-n*pole.dot(n)).normalized()*sqrt(max(0,l1*l1-u*u))
+ out=[]
+ for b,d in((b1,E-S),(b2,T-E)):
+  v=b.tail_local-b.head_local;q=(base@v).rotation_difference(d)@base if base else v.rotation_difference(d);out.append(q)
+ return S,E,T,out
+TAU=radians(33);nn=V((0,cos(TAU),sin(TAU)));uu=V((0,-sin(TAU),cos(TAU)));xx=V((1,0,0))
+def phone(f):
+ z=tr(f,[(1,0),(38,0),(83,0),(92,.006),(103,-.02),(116,-.016),(155,0),(192,-.006)])
+ return V((.0+.0012*life(f,.13,4),-.285,1.135+z+.0012*life(f,.17,1)))
+eyebase={}
+for o in O:
+ if o.type=='MESH' and o.data.shape_keys:
+  for k in o.data.shape_keys.key_blocks[1:]:k.slider_min=-1;k.slider_max=2
+for s,L in((-1,'_R'),(1,'_L')):
+ for p in('Iris','Catchlight'):
+  o=O[p+L];eyebase[p+L]=[np.array([v.co[:] for v in k.data],float) for k in o.data.shape_keys.key_blocks]
+def eyeY(a,z):return 89-.69*(a-54)-.011*(a-54)**2-.006*np.maximum(a-54,0)**2+10*np.sqrt(np.maximum(0,1-((a-54)/43)**2-((z-124)/34)**2))
+# 'soft' lids: inner corner up, outer corner down, so a lowered look stays gentle.
+SOFT=[]
+def gs(x):return np.exp(-x*x)
+for o in O:
+ if o.type=='MESH' and(o.name=='Head' or o.name.startswith(('Lashes','Lid fold'))):
+  P=co(o)*1000;a=np.abs(P[:,0]);z=P[:,2]-1280;q=(a-53)/34
+  e=124+3.5*q+19.6*np.maximum(0,1-q*q)**.58
+  dz=(6.5*gs((q+.5)/.5)-4.2*gs((q-.85)/.42))*ss((z-120)/9)*gs(np.maximum(0,z-e-3)/12)*(P[:,1]<-30)
+  k=o.shape_key_add(name='soft',from_mix=False);C=co(o);C[:,2]+=dz*.001;C[:,1]-=(eyeY(a,z+dz)-eyeY(a,z))*.001*gs(np.maximum(0,z-e-2)/8)
+  k.data.foreach_set('co',C.ravel());SOFT.append(k)
+def pose(f):
+ fc=face(f)
+ for k,v in fc.items():O['Head'].data.shape_keys.key_blocks[k].value=v
+ so=tr(f,[(1,.7),(30,1),(108,1),(118,.55),(128,.5),(155,.8),(170,.7),(182,.5)])*(1-max(0,fc['blink']-.2)/.8)
+ for k in SOFT:k.value=so
+ gx,gz=gaze(f)
+ for s,L in((-1,'_R'),(1,'_L')):
+  for p,m in(('Iris',1),('Catchlight',.8)):
+   for k,B in zip(O[p+L].data.shape_keys.key_blocks,eyebase[p+L]):
+    a=s*B[:,0]*1000;z=B[:,2]*1000-1280;C=B.copy()
+    C[:,0]+=gx*m*.001;C[:,2]+=gz*m*.001;C[:,1]-=(eyeY(a+s*gx*m,z+gz*m)-eyeY(a,z))*.001;k.data.foreach_set('co',C.ravel())
+   O[p+L].data.update()
+ p,y,r=head(f);sp=spine(f)
+ turn('spine',eul(sp,0,0));turn('neck',eul(sp*.5+p*.35,y*.35,r*.3));turn('head',eul(p,y,r))
+ for n,S in HS.items():
+  a=S[f];turn(n,eul(p+a[0],y+a[1],r+a[2]))
+ P=phone(f);loc=lambda x,n,u:P+xx*x+nn*n+uu*u
+ PH.matrix_world=Matrix.Translation(P)@Matrix((xx,-nn,uu)).transposed().to_4x4()
+ for s,L in((-1,'_R'),(1,'_L')):
+  turn('thigh'+L,eul(-77,0,0));turn('shin'+L,eul(-6,0,0))
+  B=(-xx*.24*s-nn*.64+uu*.73);A=(nn*.70+uu*.66-xx*.05*s)
+  hand=(basis(B,A)@basis(V((.54*s,0,-.842)),V((.842*s,0,.54))).transposed()).to_quaternion()
+  _,_,_,(qa,qf)=ik('arm'+L,'forearm'+L,loc(s*.077,.022,-.103),V((.42*s,.22,-1)))
+  fb=PB['forearm'+L].bone;v=fb.tail_local-fb.head_local;q2=(hand@v).rotation_difference(qf@v)@hand
+  turn('arm'+L,qa);turn('forearm'+L,qf.slerp(q2,.69));turn('hand'+L,hand)
+  for i in range(4):
+   T=loc(s*[.028,.017,.013,.016][i],-.0175-[.0,.0,.0,.0][i],[-.052,-.030,-.008,.015][i])
+   S,E,_,(q1,q2)=ik(f'f{i}a'+L,f'f{i}b'+L,T,-nn+xx*s*.5,hand);turn(f'f{i}a'+L,q1);turn(f'f{i}b'+L,q2)
+  tx,tz=thumbxy(s,f);t=tap(s,f)
+  _,_,_,(q1,q2)=ik('t1'+L,'t2'+L,loc(tx,.0145+.013*(1-t),tz),nn+xx*s*.6,hand);turn('t1'+L,q1);turn('t2'+L,q2)
+ return P,loc
