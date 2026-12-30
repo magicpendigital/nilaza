@@ -50,3 +50,14 @@ Hướng dẫn soạn chữ, không phải duyệt chữ cuối, gộp #298, s�
 - Suy ngược ngày/giờ sinh từ bảng/bánh xe chưa thử bằng phần mềm thật (giữ «có thể»); tỉ lệ ngày đổi cung chưa tính bằng bộ tính.
 - Điều kiện đồng bộ ngày giờ sinh vào tài khoản (công tắc đồng ý, xóa tài khoản, khách) chưa kiểm; chưa kiểm thẻ mới vẽ trên máy.
 - Chữ có sẵn của màn Hôm nay (ENT-11, 18, 19, 20) lọt vào lô, ngoài phạm vi thẻ, cần rà riêng.
+
+## 6. Owner trả lời 8 câu mở (30/12/2026, khi duyệt gộp #298)
+
+1. Câu 1 (thẻ khi chưa có giờ sinh chính xác): nhờ phân tích; đề xuất C (thẻ rút gọn miễn phí + thẻ trả phí cần giờ chính xác) trong [đề xuất](../proposals/ASTRO_CARD_CIRCLE_2026-12-30.vi.md), chờ Owner duyệt.
+2. Câu 2 (thẻ Premium): theo đề xuất; Premium xem 1 thẻ cho chính họ; thẻ cho người khác trả phí như người dùng thường, Premium giảm 50%. Đổi thiết kế đã duyệt «chỉ làm cho chính bạn»: cần thiết kế, chính sách dữ liệu người thứ ba/trẻ em, sản phẩm Play riêng.
+3. Câu 3, 4, 5: theo phương án đề xuất.
+4. Câu 6: duyệt cập nhật bản vẽ cho công tắc «Hiện chi tiết vị trí» (chưa làm, cần cổng thiết kế).
+5. Câu 7: đồng ý dựng lại thẻ mẫu bằng bộ tính thật (chưa làm).
+6. Câu 8: đồng ý soạn riêng bộ 36 mô tả cung (chưa làm, lô riêng).
+
+Chữ cuối vẫn **chưa được duyệt**: các dòng hold chờ chốt mô hình thẻ cho người khác và câu 1.
