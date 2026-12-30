@@ -11,7 +11,8 @@
   "writeScope": [
     "PLAN.md",
     "docs/content-reviews/astro-card-copy-2026-12-30.json",
-    "docs/content-reviews/astro-card-copy-2026-12-30.vi.md"
+    "docs/content-reviews/astro-card-copy-2026-12-30.vi.md",
+    "docs/content-reviews/astro-card-copy-2026-12-30.wording.vi.md"
   ],
   "untouchedSurfaces": [
     "Toàn bộ mã app, Admin, web, Edge Function, migration SQL",
@@ -55,7 +56,7 @@
     {
       "path": "PLAN.md",
       "reason": "Đối chiếu trạng thái; PR này cập nhật dòng thẻ bản đồ sao.",
-      "sha256": "d70e1135664650466fe5e1d806dc8a78c9f18f054d73c1575928e964b7c4427a"
+      "sha256": "d30bbefac4de3dbad774167d98d44a6069d66f117baeefbac1582447ffd5c880"
     }
   ],
   "skillReview": [
@@ -85,7 +86,8 @@
     "paths": [
       "PLAN.md",
       "docs/content-reviews/astro-card-copy-2026-12-30.json",
-      "docs/content-reviews/astro-card-copy-2026-12-30.vi.md"
+      "docs/content-reviews/astro-card-copy-2026-12-30.vi.md",
+      "docs/content-reviews/astro-card-copy-2026-12-30.wording.vi.md"
     ]
   },
   "validationCommands": [

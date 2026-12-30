@@ -1,69 +1,52 @@
-# Thẻ bản đồ sao cá nhân: rà chữ vòng 1 (30/12/2026)
+# Thẻ bản đồ sao cá nhân: rà chữ, 5 vòng (30/12/2026)
 
-Hồ sơ máy đọc: [`astro-card-copy-2026-12-30.json`](astro-card-copy-2026-12-30.json) (305 dòng chữ, từng dòng có kết quả của bốn chuyên gia). Chữ nằm trên bản vẽ (canvas trang `astro-card-2026-12-29`), không có tệp dữ liệu trong repo.
+Hồ sơ máy đọc: [`astro-card-copy-2026-12-30.json`](astro-card-copy-2026-12-30.json) (291 dòng chữ, mỗi dòng có kết quả của bốn chuyên gia và mã băm). **Bản chữ xin duyệt: [`astro-card-copy-2026-12-30.wording.vi.md`](astro-card-copy-2026-12-30.wording.vi.md).** Chữ nằm trên bản vẽ (canvas trang `astro-card-2026-12-29`), không có tệp dữ liệu trong repo.
 
-**Trạng thái: chưa duyệt chữ.** Owner gõ «Duyệt chữ thẻ» ngày 30/12/2026 để bắt đầu bước này. Chữ chưa được trình bản cuối, vòng 1 còn 1 dòng bị chặn, 122 dòng cần sửa, 21 dòng chưa rõ. Theo quy trình `nilaza-content-review`, bản sửa phải qua rà lại (vòng 2) trước khi được tính là Đạt.
+**Trạng thái: chưa duyệt chữ.** Owner gõ «Duyệt chữ thẻ» (bắt đầu bước duyệt) và «Theo đề xuất» cho 4 câu ở vòng 1 (mục 4). Bản chữ cuối chưa được Owner đọc và duyệt. Chuyên gia là sub-agent AI, không phải người thật.
 
-## 1. Kết quả vòng 1
+## 1. Kết quả
 
-Bốn chuyên gia độc lập (sub-agent, không ai rà chữ do mình viết): ngôn ngữ, an toàn và đạo đức, chiêm tinh, nguồn và quyền sử dụng. Gộp theo quy tắc: có một Chặn thì Chặn; có một Sửa thì Sửa; còn Chưa rõ thì chưa Đạt.
+| Vòng | Số dòng | Kết quả |
+|---|---|---|
+| 1 | 305 | 161 đạt, 122 sửa, 21 chưa rõ, **1 chặn** (STA-33: «không gửi đi đâu» sai với app) |
+| 2 | 285 | hết chặn; ngôn ngữ 272 đạt, 13 sửa |
+| 3 | 290 | ngôn ngữ 254/32/4; an toàn 5 sửa; chiêm tinh 5 sửa; nguồn 2 sửa |
+| 4 | 33 dòng vừa sửa | ngôn ngữ 24 đạt/7 sửa; chiêm tinh 8/3; an toàn 30/3; nguồn 24/2/7 chưa rõ |
+| 5 | 9 dòng vừa sửa | không chặn; còn 5 chỗ sửa nhỏ (đã áp dụng) |
 
-| Kết quả gộp | Số dòng |
-|---|---|
-| Đạt | 161 |
-| Sửa | 122 |
-| Chưa rõ | 21 |
-| Chặn | 1 (AC-STA-33) |
+**Gộp cuối: 232 đạt · 6 sửa (đã áp dụng, chưa rà lại độc lập) · 53 chưa rõ · 0 chặn · 2 dòng bỏ.** Phần «chưa rõ» chủ yếu là chữ phải chờ Owner quyết, chờ mã, chờ chính sách Google Play hoặc chờ bộ 36 mô tả cung.
 
-Dòng cần xử lý theo bảng: Trạng thái 32, Mua 27, Xem trước 20, Tạo xong 17, Thẻ 15, Dấu ấn cá nhân 15, Lối vào 11, Riêng tư 7.
+## 2. Đã sửa so với bản vẽ
 
-## 2. Việc phải xử lý trước khi chữ có thể Đạt
+- Bỏ mọi câu «không gửi đi đâu»; chữ chỉ nói «tên, ngày giờ nơi sinh và chi tiết vị trí chỉ hiện trên thẻ khi bạn bật». Câu cảnh báo bánh xe vẫn lộ vị trí hành tinh (PRI-12).
+- Bảng độ/nhà ẩn mặc định, có công tắc «Hiện chi tiết vị trí» (dòng NEW-01..06) và câu cảnh báo riêng tư (NEW-05, giữ «có thể»).
+- «ảnh đầy đủ» thay «ảnh gốc»; một tệp 2000×3000 px, «hợp in 10×15 cm»; bỏ lời hứa tải lại không giới hạn, đổi mẫu 7 ngày, 1 thẻ mỗi 12 tháng (các dòng này ở trạng thái **hold**).
+- Chữ chuyển sang «hiện trên thẻ» thay «in»; «Mặc định tắt»; nút ≤ 24 ký tự (ví dụ «Đăng nhập một chạm», «Thử gửi thẻ miễn phí»).
+- Trường hợp không có giờ sinh chính xác viết đúng theo bộ tính: chỉ có Mặt Trời và Mặt Trăng (khi xác định được cung); Cung mọc, nhà, bánh xe, bảng chi tiết cần giờ sinh chính xác. Có biến thể riêng cho ngày Mặt Trăng (NEW-09) và ngày Mặt Trời (NEW-15) đổi cung.
+- Lỗi thanh toán chờ (STA-44, STA-51): «đừng mua lại», xem đơn hàng trong Google Play trước, có đường email hỗ trợ. Lỗi vẽ thẻ (STA-36) dùng email vì nút «Báo lỗi cho Nilaza» chưa có trong app.
+- Bỏ 2 dòng chỉ có trên bản vẽ (BUY-34, BUY-35). Ghi chú thiết kế lọt vào chữ người dùng đã bị loại.
 
-**A. Lời hứa về dữ liệu sinh đang sai (Chặn, AC-STA-33).** Bản vẽ ghi «Ngày giờ nơi sinh không gửi đi đâu». Mình đã đọc mã: `supabase/functions/profile-upsert` ghi ngày, giờ, nơi sinh vào bảng `birth_profiles`, và `apps/mobile/src/auth/birthSync.ts` gọi nó. Mình chưa kiểm điều kiện (đồng ý, đăng nhập) nên không nói được ai bị ảnh hưởng, chỉ biết câu hiện tại không đúng với app. Cụm «vẽ ngay trên máy bạn» (AC-PRI-12) chưa kiểm cho thẻ mới; thẻ chia sẻ hiện có chụp bằng `captureRef` trên máy (`captureShareCard.ts`). Đề xuất: bỏ mọi câu «không gửi đi đâu» và chỉ nói điều đúng: «Ảnh thẻ chỉ in tên, ngày giờ nơi sinh khi bạn bật.»
+## 3. Câu hỏi còn mở (chỉ Owner hoặc mã trả lời được)
 
-**B. Khẳng định về thanh toán là lời của Google, không phải của Nilaza.** «Google Play sẽ hoàn lại» (AC-STA-51), «Đã gồm thuế», «Biên nhận trong lịch sử đơn» (AC-BUY-16), «chưa bị trừ tiền», «không tự gia hạn», «Nilaza không thu thẻ ngân hàng» (AC-BUY-35). Chưa ai tra chính sách chính thức. Đề xuất: đổi thành câu không khẳng định thay Google («Thanh toán và hoàn tiền do Google Play xử lý.»), bỏ «đã gồm thuế». Giá 39.000 ₫ đang ghi cứng ở 14 chỗ; khi làm app nên lấy giá Google Play trả về.
+1. **Thẻ khi chưa có giờ sinh chính xác:** đề xuất thẻ chỉ có Mặt Trời (và Mặt Trăng nếu cả ngày một cung), không Cung mọc, nhà, bánh xe, bảng. Cần ba biến thể (cả hai rõ, Mặt Trăng đổi cung, Mặt Trời đổi cung ~3% ngày sinh). Giờ **gần đúng** có đủ xác định cung không là quyết định thiết kế (NEW-08/09/15, BUY-08, PER-15, PRV-30).
+2. **Thẻ Premium và hạn mức «1 thẻ»:** cơ chế chưa có mã; chữ BUY-21..29, STA-13..20, DON-42 giữ ở hold.
+3. **Lưu thẻ, tải lại, xóa tài khoản:** chính sách chưa có (DON-39/43, STA-55/57, PRI-05..11). Chữ hiện giữ ở hold hoặc chưa rõ.
+4. **Một nút mua duy nhất:** «Mua thẻ · {giá}» đụng «thẻ Premium» (phiếu dùng); nút đang là «Mua ảnh đầy đủ» theo câu 2 của Owner. Cần chốt tên nút.
+5. **Cảnh báo khi đặt hình nền màn hình khóa** (DON-16/17): thẻ có tên/ngày sinh thì ai cầm máy cũng thấy; hiện chỉ có cảnh báo ở bảng F1, chưa ngay bước chọn.
+6. **Công tắc mới «Hiện chi tiết vị trí»:** đổi bản vẽ đã duyệt, cần cập nhật canvas, sổ đăng ký và `SCREEN_CONTRACTS.json` trước khi viết mã giao diện.
+7. **Thẻ mẫu phải dựng lại bằng bộ tính thật:** bản vẽ ghi Cung mọc Ma Kết nhưng số nhà khớp Cung mọc Bảo Bình (app dùng nhà theo cung): đúng phải là nhà 6, 10, 12; vị trí Sao Mộc, Hỏa, Thổ, Diêm Vương cho 07/06/1993 nghi sai.
+8. **36 mô tả cung** (12 cung × 3 vị trí, CRD-08..11, NEW-10, NEW-11): lô riêng, có hồ sơ nguồn và bản tiếng Anh riêng.
 
-**C. Lời hứa chưa có mã hay chính sách đỡ lưng.** Tải lại miễn phí «bất cứ lúc nào» (mâu thuẫn xóa tài khoản), đổi mẫu miễn phí trong 7 ngày (AC-DON-38; ba chỗ nói khác nhau), một thẻ Premium mỗi 12 tháng (hai dòng lệch nhau), «xóa khỏi Nilaza», «QR không chứa dữ liệu sinh», «không lưu được ảnh xem trước» (chụp màn hình vẫn được). Đề xuất: tới khi có mã, bản chữ không hứa; chỉ nói những gì đã chắc.
+## 4. Quyết định Owner đã đưa ra (30/12, «Theo đề xuất»)
 
-**D. Ghi chú thiết kế lọt vào chữ người dùng.** Ví dụ «(Owner chốt, Q4)», «NHÁP», «(giả định, cần kiểm chứng)», «(cần nhà chiêm tinh xác nhận)», cùng các dòng chỉ có ở bản vẽ. Hơn 20 dòng. Loại khỏi bộ chữ app.
+Hướng dẫn soạn chữ, không phải duyệt chữ cuối, gộp #298, sản phẩm Play, mã hay phát hành: (1) ẩn bảng độ/nhà mặc định + công tắc; (2) «ảnh đầy đủ»; (3) không hứa tải lại/đổi mẫu/1 thẻ mỗi 12 tháng khi chưa có mã và chính sách; (4) một tệp 2000×3000, «hợp in 10×15 cm».
 
-**E. Số nhà trên thẻ mẫu sai hệ.** Bản vẽ chia nhà đều 30° từ độ Cung mọc. App dùng hệ nhà theo cung (Whole Sign). Cung mọc Ma Kết thì Mặt Trời Song Tử ở nhà 6, bản vẽ ghi nhà 5 (10 dòng, AC-CRD-15 đến 24; chuyên gia đã kèm số đúng). Cần dựng lại thẻ mẫu bằng bản đồ tính thật của app. Vị trí Sao Mộc, Hỏa, Thổ, Diêm Vương cho ngày 07/06/1993 cũng nghi sai (theo trí nhớ của chuyên gia, chưa kiểm).
+## 5. Chưa kiểm chứng
 
-**F. Bảng 10 thiên thể kèm độ-phút và số nhà làm công tắc riêng tư thành giả.** Tắt «In ngày giờ nơi sinh» mà thẻ vẫn in vị trí hành tinh thì người có phần mềm tính ngược được ngày giờ sinh gần đúng (suy luận của chuyên gia, chưa thử). Đề xuất: giữ công tắc nhưng thêm một dòng nói thật, hoặc mặc định ẩn bảng độ-phút khỏi ảnh chia sẻ. Cần Owner chọn (mục 3, câu 1).
-
-**G. Số liệu in.** Bản giao chỉ có một tệp 2000×3000 px. Bảng ghi 1200×1800 px (300 dpi) cho 10×15 cm là sai tệp; 2000×3000 px ở 10×15 cm là khoảng 508 dpi. Câu «nét nhất ở 20×30» sai logic. Cần chốt kích thước xuất một lần rồi sửa mọi dòng.
-
-**H. Bộ mô tả 12 cung × 3 vị trí chưa có.** Bản vẽ chỉ có câu mẫu «Một người tò mò, tìm sự hài hòa và bước đi vững vàng.» Cần 36 mô tả (kèm bản tiếng Anh, biến thể khi thiếu giờ sinh), viết theo tiêu chí: 2 đến 5 âm tiết (tối đa 7), tích cực hoặc trung tính, không «sẽ, phải, luôn, cần», không nói ngoại hình hay giới tính, thêm «thường» để không khẳng định cứng. Một phần tái dùng được từ `packages/content/data/astrology-big3.json` (Owner duyệt 31/10): `sunHeadline` bỏ chữ «Người», `moonClause`; `risingLook` phải rút ngắn. Hai chỗ lệch chữ đã duyệt: Mặt Trăng Thiên Bình («tìm sự hài hòa» và «quý sự hòa thuận»), Cung mọc Ma Kết («bước đi vững vàng» và «chín chắn, điềm đạm»). Lô này cần rà riêng, kể cả 1.728 tổ hợp ghép câu.
-
-**I. Thuật ngữ thống nhất (đề xuất).**
-
-| Hiện lẫn lộn | Chốt đề xuất |
-|---|---|
-| lá số, bản đồ sao, bánh xe sao | «lá số» là dữ liệu của bạn; «thẻ bản đồ sao» là sản phẩm; «bánh xe lá số» |
-| góc chiếu, góc hợp | góc hợp (đang dùng trong app) |
-| tiệm in, nhà in | nhà in |
-| ba khổ, 3 khổ | ba khổ |
-| «ba dấu hiệu», «Big 3» | «Mặt Trời, Mặt Trăng, Cung mọc» |
-| Thiên Vương, Hải Vương, Diêm Vương | Sao Thiên Vương, Sao Hải Vương, Sao Diêm Vương |
-| Bọ Cạp, Thiên Yết | giữ «Bọ Cạp» như app đang dùng |
-| Premium, thẻ tặng | thẻ Premium |
-| ảnh gốc, ảnh đầy đủ | chờ Owner (mục 3, câu 2) |
-
-**J. Chữ gây áp lực và nơi đặt lời mời.** Hạn đổi mẫu 7 ngày (AC-DON-38) là một kiểu hạn chót; nhãn «Dành cho bạn» (AC-ENT-21) cần xem lại. Quy tắc nơi đặt lời mời thẻ (chưa có trong bản vẽ): không hiện trong phòng chat hay luồng an toàn, không sau check-in tâm trạng thấp, không trong thông báo đẩy, không lặp lại sau khi bấm «Để sau». Thẻ chỉ gắn với lá số của chính người dùng, không với lá số người thứ hai đã lưu.
-
-**K. Lỗi ngôn ngữ nhỏ.** Calque và câu cụt («Còn 1 trên 1», «34 trên 40 ký tự», «Bạn cảm thế nào»), «Bạn đã nhận 1 thẻ» (thực ra là đã dùng), nút «Thanh toán 39.000 ₫ qua Google Play» (34 ký tự, dễ xuống dòng ở màn 360 px), hai nút trùng nghĩa «Đăng lên story hoặc gửi» và «Chia sẻ». Chi tiết từng dòng và bản sửa đề xuất nằm trong hồ sơ JSON.
-
-## 3. Bốn quyết định cần Owner
-
-1. **Công tắc riêng tư (mục F):** (a) giữ bảng độ-phút nhưng thêm dòng «Vị trí hành tinh vẫn phản ánh ngày sinh», hay (b) ẩn bảng độ-phút khỏi ảnh chia sẻ theo mặc định? Đề xuất (b).
-2. **«Ảnh gốc» hay «ảnh đầy đủ»** cho nút mua và nhãn xem trước? Một chuyên gia ghi như bạn đã chọn «ảnh đầy đủ» ở Q9 nhưng mình không thấy bạn chọn. Đề xuất «ảnh đầy đủ» (không cần thuật ngữ thiết kế).
-3. **Lời hứa chưa có mã (mục C):** bản chữ đầu không ghi «tải lại bất cứ lúc nào», «đổi mẫu trong 7 ngày», «một thẻ mỗi 12 tháng» tới khi có mã và chính sách. Đồng ý?
-4. **Kích thước tệp xuất** (mục G): giữ 2000×3000 px và ghi «hợp in 10×15 cm», hay chọn kích thước khác?
-
-## 4. Chưa kiểm
-
-Không có chuyên gia người thật (chiêm tinh, ngôn ngữ, pháp lý, thuế). Chưa tra chính sách, phí, thuế, hoàn tiền Google Play; chưa kiểm nhãn «Lịch sử đặt hàng» tiếng Việt. Chưa rà bản tiếng Anh (bản vẽ không có), chữ lời mời và chú thích chia sẻ, chữ đồng ý dữ liệu sinh, bộ 36 mô tả cung. Chưa đo độ dài chữ trên màn 360 px. Chưa đối chiếu thiên văn.
-
-## 5. Bước tiếp theo (không cần Owner)
-
-Sửa bộ chữ theo các mục A đến K (sau khi Owner trả lời mục 3), rà lại vòng 2 với đúng bốn chuyên gia, rồi trình bản cuối để Owner duyệt. Sau khi chữ Đạt: Owner tạo sản phẩm trên Play Console, đối chiếu chính sách Play, rồi mới tới kế hoạch mã.
+- Chuyên gia là AI; không có người thật (chiêm tinh, ngôn ngữ, pháp lý, thuế).
+- Chưa tra chính sách, phí, thuế, hoàn tiền của Google Play; chưa kiểm nhãn «Lịch sử đặt hàng» tiếng Việt trên máy thật.
+- Chưa rà bản tiếng Anh (bản vẽ không có).
+- 6 dòng sửa theo vòng 5 chưa có vòng rà độc lập sau sửa.
+- Suy ngược ngày/giờ sinh từ bảng/bánh xe chưa thử bằng phần mềm thật (giữ «có thể»); tỉ lệ ngày đổi cung chưa tính bằng bộ tính.
+- Điều kiện đồng bộ ngày giờ sinh vào tài khoản (công tắc đồng ý, xóa tài khoản, khách) chưa kiểm; chưa kiểm thẻ mới vẽ trên máy.
+- Chữ có sẵn của màn Hôm nay (ENT-11, 18, 19, 20) lọt vào lô, ngoài phạm vi thẻ, cần rà riêng.
