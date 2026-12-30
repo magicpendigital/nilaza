@@ -18,18 +18,7 @@
     "packages/growth-nilaza/brand-data/brand-data.json",
     "packages/growth-nilaza/brand-data/README.md",
     "packages/growth-nilaza/brand-data/mca-guide.md",
-    "docs/design/marketing-characters/README.md",
-    "docs/design/marketing-characters/3d/README.md",
-    "docs/design/marketing-characters/facebook-test/dung-anh.py",
-    "docs/design/marketing-characters/facebook-test/dung-reel-2d.py",
-    "docs/design/marketing-characters/facebook-test/dong-goi.py",
-    "docs/design/marketing-characters/facebook-test/loi-dang.md",
-    "docs/design/marketing-characters/3d/ma-4/post.py",
-    "docs/design/marketing-characters/facebook-test/dung-lot-2.py",
-    "docs/design/marketing-characters/facebook-test/dung-reel-lot-2.py",
-    "docs/design/marketing-characters/facebook-test/ve-tai-nghe.py",
-    "docs/design/marketing-characters/facebook-page/dung-page.py",
-    "docs/design/marketing-characters/facebook-test/tieng-anh/"
+    "docs/design/marketing-characters/"
   ],
   "untouchedSurfaces": [
     "Toàn bộ mã app, Admin, web, Edge Function, migration SQL",
