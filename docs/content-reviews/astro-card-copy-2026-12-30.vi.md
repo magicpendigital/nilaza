@@ -53,7 +53,7 @@ Hướng dẫn soạn chữ, không phải duyệt chữ cuối, gộp #298, s�
 
 ## 6. Owner trả lời 8 câu mở (30/12/2026, khi duyệt gộp #298)
 
-1. Câu 1 (thẻ khi chưa có giờ sinh chính xác): nhờ phân tích; đề xuất C (thẻ rút gọn miễn phí + thẻ trả phí cần giờ chính xác) trong [đề xuất](../proposals/ASTRO_CARD_CIRCLE_2026-12-30.vi.md), chờ Owner duyệt.
+1. Câu 1 (thẻ khi chưa có giờ sinh chính xác): nhờ phân tích; đề xuất C (thẻ rút gọn miễn phí + thẻ trả phí cần giờ chính xác) trong [đề xuất](../proposals/ASTRO_CARD_CIRCLE_2026-12-30.vi.md), Owner duyệt 30/12 («Duyệt đề xuất»).
 2. Câu 2 (thẻ Premium): theo đề xuất; Premium xem 1 thẻ cho chính họ; thẻ cho người khác trả phí như người dùng thường, Premium giảm 50%. Đổi thiết kế đã duyệt «chỉ làm cho chính bạn»: cần thiết kế, chính sách dữ liệu người thứ ba/trẻ em, sản phẩm Play riêng.
 3. Câu 3, 4, 5: theo phương án đề xuất.
 4. Câu 6: duyệt cập nhật bản vẽ cho công tắc «Hiện chi tiết vị trí» (chưa làm, cần cổng thiết kế).
@@ -61,3 +61,5 @@ Hướng dẫn soạn chữ, không phải duyệt chữ cuối, gộp #298, s�
 6. Câu 8: đồng ý soạn riêng bộ 36 mô tả cung (chưa làm, lô riêng).
 
 Chữ cuối vẫn **chưa được duyệt**: các dòng hold chờ chốt mô hình thẻ cho người khác và câu 1.
+
+Sau đó Owner gõ «Duyệt đề xuất» (30/12): duyệt phương án C, mô hình lời mời, lộ trình ba bước. Bước kế tiếp là lô thiết kế (cổng thiết kế + hội đồng khách hàng giả định) trước mọi mã.

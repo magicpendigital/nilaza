@@ -1,6 +1,6 @@
 # Thẻ bản đồ sao: không có giờ sinh, thẻ cho người khác, vòng kết nối (đề xuất 30/12/2026)
 
-Trạng thái: **đề xuất, chưa Owner duyệt**. Mọi nhận định về khách hàng là giả thuyết, chưa hỏi người thật. Chưa tra văn bản luật gốc; chưa chạy hội đồng khách hàng giả định cho phần này.
+Trạng thái: **Owner duyệt đề xuất ngày 30/12/2026 («Duyệt đề xuất»)**: phương án C cho thẻ khi chưa có giờ sinh chính xác, mô hình lời mời cho thẻ người khác, lộ trình ba bước cho vòng kết nối. Đây là duyệt hướng: chưa duyệt bản vẽ, chữ cuối, mã, sản phẩm Play hay phát hành; mỗi bước giao diện vẫn qua cổng thiết kế. Mọi nhận định về khách hàng là giả thuyết, chưa hỏi người thật. Chưa tra văn bản luật gốc; chưa chạy hội đồng khách hàng giả định cho phần này.
 
 ## 1. Khi không có giờ sinh chính xác (trả lời câu 1)
 
@@ -41,7 +41,11 @@ Lý do chưa nên làm ngay:
 - **Bước 2:** khi đã bán thẻ và có người bấm mời: màn «Những người bạn đã mời», chỉ gồm người đã **tự** tạo thẻ và đồng ý hiện; không nhãn hợp/khắc.
 - **Bước 3:** màn vòng kết nối đầy đủ (nhiều nhóm quan hệ); cần chính sách dữ liệu, hội đồng khách hàng giả định (`social_sharer`, `premium_buyer`, `emotional_reflection`) và duyệt riêng của Owner.
 
-## 4. Việc cần Owner quyết (không tự làm)
+## 4. Việc còn lại sau khi Owner duyệt hướng
+
+Các mục 1–3 của phần này Owner đã duyệt cùng đề xuất; còn lại là việc làm tiếp, mỗi việc cần cổng thiết kế và duyệt riêng:
+
+## 4a. Việc cần Owner quyết (đã duyệt hướng; chi tiết khi vẽ)
 
 1. Chọn C cho câu 1 (hoặc A/B).
 2. Thẻ cho người khác: theo mô hình lời mời (người nhận tự nhập) hay người mua nhập hộ? Có làm cho trẻ dưới 18 không (đề xuất: không ở bản đầu).
