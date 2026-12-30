@@ -1,0 +1,37 @@
+{
+ "phien_ban": 1,
+ "ma_bai": "fb-02-ngu-som",
+ "du_an": "nilaza",
+ "ten": "Số lần hứa ngủ sớm cũng là 7",
+ "tep": {
+  "video": {
+   "duong_dan": "docs/design/marketing-characters/facebook-test/fb-02-reel-2d.mp4",
+   "sha256": "61d57c9cb8fc758028d08e2808ec0d914d8ed642fa14a34e80f82c3cc317c0c8",
+   "dung_luong": 3529719,
+   "rong": 1080,
+   "cao": 1920,
+   "giay": 8.21,
+   "fps": 24.0,
+   "ma_hinh": "h264",
+   "co_tieng": true
+  }
+ },
+ "phu_de": null,
+ "anh_bia": null,
+ "ban_theo_kenh": [
+  {
+   "khoa": "fb-02-ngu-som#facebook",
+   "kenh": "facebook",
+   "cach_dang": "tu-dong",
+   "dinh_dang": "reel",
+   "tep": "video",
+   "tieu_de": null,
+   "loi_dang": "Gửi cho đứa bạn tối nào cũng úp điện thoại xuống, xong lại cầm lên.",
+   "gio_de_xuat": null
+  }
+ ],
+ "khai_bao_ai": {
+  "hinh_anh": true,
+  "giong_doc": false
+ }
+}

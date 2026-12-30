@@ -1,0 +1,545 @@
+{
+ "runId": "thu-5",
+ "startedAt": "2026-12-30T10:53:49.520Z",
+ "policyVersion": 1,
+ "policyOnMain": false,
+ "brief": {
+  "line": "la-bai-ke-chuyen",
+  "seeds": [
+   "hộp đồ ăn ghi tên người khác",
+   "nồi cơm vừa bật nút",
+   "mưa lúc vừa phơi đồ"
+  ],
+  "lenses": [
+   "dao-dien",
+   "quan-sat",
+   "dua-ban"
+  ],
+  "cards": [
+   "Strength",
+   "Five of Pentacles",
+   "Knight of Wands",
+   "Seven of Cups",
+   "Four of Wands",
+   "Judgement"
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "candidates": [
+    {
+     "text": "Lá hôm nay: Strength.\nKiềm chế, từ bi.\nĐã kiềm chế được 40 phút.",
+     "caption": "Có ngày can đảm nhất là đóng cửa tủ lạnh lại, rồi mở ra thêm lần nữa chỉ để chào hộp xôi xoài của chị Hạnh. Dạo này bạn đang tập Strength với món gì?",
+     "scene": "Phòng pantry văn phòng buổi trưa, ánh sáng trắng dịu từ trong tủ lạnh hắt lên mặt. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, đứng nghiêng ba phần tư trước tủ lạnh mở toang. Một tay cô giữ cửa tủ, tay kia áp một lá tarot úp mặt sau lên ngực. Mắt cô dán vào một hộp xôi xoài vàng ươm dán mẩu giấy note vàng ở ngăn giữa. Kệ dưới có một hộp mì gói trơn của cô. Nét mặt cô trang nghiêm như đang thiền, môi mím chặt. Đồng hồ tường phía sau chỉ 12 giờ 40.",
+     "prop": "hộp xôi xoài dán giấy note của đồng nghiệp",
+     "premise": "Rút Strength xong, cô tự hào mình kiềm chế giỏi, trong khi đã đứng nhìn hộp xôi của người khác suốt bốn mươi phút.",
+     "factors": {
+      "scene": "van-phong",
+      "telling": "mot-khoanh-khac",
+      "camera": "nua-nguoi",
+      "time": "trua",
+      "openEmotion": "tu-tin-qua",
+      "closeEmotion": "buon-cuoi",
+      "technique": "loi-noi-that",
+      "layout": "chu-duoi",
+      "sound": "khong"
+     },
+     "id": "v1-1a",
+     "line": "la-bai-ke-chuyen",
+     "writer": 0,
+     "seed": "hộp đồ ăn ghi tên người khác",
+     "blocked": [
+      "cách trình bày trùng fb-03-go-roi-xoa"
+     ]
+    },
+    {
+     "text": "Four of Wands.\nTiệc tất niên, mình đã tìm\nđược nơi mình thuộc về.",
+     "caption": "Ồn quá thì ra ngoài mười phút, ngồi với ai đó cũng đang trốn. Vậy cũng là có mặt rồi. Có thể bạn sẽ thấy nhẹ hơn khi cho mình một góc như thế. Tối nay, góc nào giúp bạn dễ thở?",
+     "scene": "Ban công nhỏ của một căn hộ buổi tối cuối năm. Phía sau cửa kính là ánh đèn dây vàng ấm và vài vệt màu mờ của bữa tiệc. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, ngồi bệt trên nền gạch cạnh chậu cây, nghiêng ba phần tư. Trong lòng cô là một con mèo cam béo ú đang nằm ngửa. Một tay cô xoa bụng mèo, bên cạnh là ly nước ngọt còn đầy và một lá tarot úp mặt sau. Nét mặt cô thư thái, khóe môi cong nhẹ.",
+     "prop": "con mèo cam của chủ nhà",
+     "premise": "Four of Wands hứa sự thuộc về ở tiệc tất niên, và cô tìm thấy nó thật, ở ngoài ban công cùng con mèo của chủ nhà.",
+     "factors": {
+      "scene": "ban-cong",
+      "telling": "mot-khoanh-khac",
+      "camera": "toan-than",
+      "time": "toi",
+      "openEmotion": "ngai",
+      "closeEmotion": "am",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-tren-phai",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-1b",
+     "line": "la-bai-ke-chuyen",
+     "writer": 0,
+     "seed": "hộp đồ ăn ghi tên người khác",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1b",
+      "total": 12,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       1,
+       2
+      ],
+      "novelty": 1,
+      "pass": false,
+      "why": [
+       "12/16, cần 13"
+      ],
+      "notes": [
+       "Chữ trên hình nói 'tìm được nơi thuộc về' trong khi lời đăng và hình nói chuyện trốn ra ban công; thống nhất lại và bỏ câu 'có thể bạn sẽ thấy nhẹ hơn' vì nghe như hứa.",
+       "Đoạn cuối nghe như lời khuyên soạn sẵn, mình muốn đọc thêm chuyện con mèo cũng trốn tiệc ngoài ban công.",
+       "Chữ trên hình không tự lật, phải nhìn hình mới hiểu, còn lời đăng thì dạy đời ('có mặt', 'có thể bạn sẽ thấy nhẹ hơn'); nên cho chữ tự lật, ví dụ thêm 'Nó tên Mỡ, bốn chân.', và bỏ câu khuyên."
+      ],
+      "nearest": "fb-04",
+      "noveltyWhy": "Cùng kiểu đùa lá bài hứa điều lớn, đời thực trả lời bằng chuyện nhỏ. Ở đây là góc ban công và con mèo, chuyện khác hẳn.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Ở tiệc tất niên ồn quá nên ra ban công ngồi ôm mèo, vậy cũng là có mặt rồi.",
+      "Đi tất niên mà lúc mình thấy dễ chịu nhất là khi trốn ra ban công ngồi xoa bụng mèo.",
+      "Tiệc tất niên ồn quá, cô trốn ra ban công xoa bụng mèo và thấy đó mới là chỗ của mình."
+     ]
+    },
+    {
+     "text": "Rút Judgement trước khi ngủ.\n1 giờ sáng, mình bừng tỉnh\nvì tiếng gọi bên trong.",
+     "caption": "Có những tiếng gọi rất đời: khóa ga, phơi đồ, nhắn lại cho mẹ. Nghe ra được nó, cũng là một kiểu tỉnh. Tiếng gọi nào hay kéo bạn dậy lúc nửa đêm?",
+     "scene": "Phòng tắm nhỏ lúc khuya, chỉ có ánh đèn vàng trên bồn rửa. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen hơi rối, kẹp trăng khuyết vàng lệch một bên, khoác cardigan xanh cổ vịt ngoài bộ đồ ngủ, ngồi xổm nghiêng ba phần tư trước máy giặt cửa trước đang mở. Hai tay cô ôm một mớ quần áo ướt nhàu cuộn lại. Mắt cô lờ đờ nửa nhắm, miệng hơi méo như vừa nhớ ra. Trên nắp máy giặt có một lá tarot úp mặt sau.",
+     "prop": "mớ đồ ướt bỏ quên trong máy giặt",
+     "premise": "Rút Judgement với mong một tiếng gọi nội tâm thức tỉnh, và nó đến thật lúc 1 giờ sáng: nhớ ra đồ còn nằm trong máy giặt.",
+     "factors": {
+      "scene": "phong-tam",
+      "telling": "mot-khoanh-khac",
+      "camera": "can-mat",
+      "time": "khuya",
+      "openEmotion": "met-nhe",
+      "closeEmotion": "nhe-nhom",
+      "technique": "hieu-lam",
+      "layout": "chu-tren-trai",
+      "sound": "khong"
+     },
+     "id": "v1-1c",
+     "line": "la-bai-ke-chuyen",
+     "writer": 0,
+     "seed": "hộp đồ ăn ghi tên người khác",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1c",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       1,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "'Tiếng gọi bên trong' nghe hơi văn vẻ và dịch; nói thẳng 'giật mình nhớ chưa phơi đồ' để câu gần lời nói hơn.",
+       "Câu nghe ra được nó cũng là một kiểu tỉnh làm mình thấy người viết đang cố giải thích cái hài, thay bằng câu kể mình đã nằm xuống rồi mới nhớ chưa phơi đồ.",
+       "Câu 'Nghe ra được nó, cũng là một kiểu tỉnh' vừa lên lớp vừa có giọng dịch, nên cắt đi, để cảnh ôm mớ đồ ướt tự nói."
+      ],
+      "nearest": "fb-06",
+      "noveltyWhy": "Cùng kiểu mong điều sâu sắc rồi nhận về chuyện đời thường (canh ngon, đồ trong máy giặt). Khác chuyện, cùng cách đùa.",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Rút Judgement xong 1 giờ sáng giật mình, hóa ra tiếng gọi là nhớ ra quần áo ướt chưa phơi trong máy giặt.",
+      "Một giờ sáng cứ tưởng mình ngộ ra chuyện gì lớn lao, hóa ra là nhớ đống đồ ướt trong máy giặt.",
+      "Rút Judgement trước khi ngủ, 1 giờ sáng bật dậy vì 'tiếng gọi bên trong', là đồ trong máy giặt chưa phơi."
+     ]
+    },
+    {
+     "text": "Nồi cơm vừa bật nút.\nMá gọi xuống ăn cơm.\nMình cũng gọi xuống ăn cơm.\nFour of Wands",
+     "caption": "Ở nhà có hai mẹ con. Hôm nay bạn muốn ăn mừng chuyện gì mà có thêm một người ngồi ăn cùng là đủ?",
+     "scene": "Trong bếp nhỏ dưới ánh đèn vàng buổi tối, cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, mặc cardigan xanh cổ vịt, nghiêng mặt ba phần tư, khum một tay bên miệng, mắt cười. Bên cạnh là nồi cơm điện vừa chuyển sang đèn giữ ấm và hai chiếc bát.",
+     "prop": "Nồi cơm điện",
+     "premise": "Four of Wands là bữa cơm có hai mẹ con mà cả hai đều thích gọi người kia xuống ăn.",
+     "factors": {
+      "scene": "bep",
+      "telling": "mot-khoanh-khac",
+      "camera": "toan-than",
+      "time": "toi",
+      "openEmotion": "met-nhe",
+      "closeEmotion": "am",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-duoi",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-2a",
+     "line": "la-bai-ke-chuyen",
+     "writer": 1,
+     "seed": "nồi cơm vừa bật nút",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2a",
+      "total": 11,
+      "items": [
+       2,
+       1,
+       1,
+       1,
+       2,
+       1,
+       1
+      ],
+      "novelty": 2,
+      "pass": false,
+      "why": [
+       "11/16, cần 13",
+       "kém bài đã duyệt chấm cùng lượt (9 so với 11)"
+      ],
+      "notes": [
+       "Câu hỏi cuối 'ăn mừng chuyện gì' lệch khỏi khoảnh khắc ấm của bài; bỏ câu hỏi, để nồi cơm và hai cái bát tự nói.",
+       "Mình đọc hai lần vẫn chưa hiểu hai mẹ con đang gọi ai xuống, thử cho má gọi từ bếp còn con ở trên lầu gọi vọng xuống là con về ăn rồi.",
+       "Câu chốt mơ hồ và câu hỏi ở lời đăng lủng củng; nên nói rõ người được gọi (gọi con mèo, gọi đứa em ở xa qua điện thoại) để cú lật bật ra."
+      ],
+      "nearest": "thu-1",
+      "noveltyWhy": "Chuyện hai mẹ con gọi nhau xuống ăn cơm, ấm áp, chưa bài nào có. Chi tiết má chỉ gần thu-1 ở chỗ nhắc tới má.",
+      "stop": 1
+     },
+     "flip": false,
+     "retell": [
+      "Má gọi xuống ăn cơm, mình cũng tự gọi mình xuống ăn cơm vì ở nhà chỉ có hai mẹ con.",
+      "Nhà có mỗi hai mẹ con mà cơm vừa chín là cả hai cùng gọi xuống ăn.",
+      "Nồi cơm bật nút, má gọi xuống ăn, mình cũng gọi xuống ăn, mà không rõ là gọi ai."
+     ]
+    },
+    {
+     "text": "Seven of Cups\nMua vải xong, mình đã có\nmột cái váy, hai cái áo\nvà một tiệm may.\nTrong đầu.",
+     "caption": "Khúc vải vẫn nằm nguyên trên ghế. Nếu được chọn một món để mặc đi chơi cuối tuần này, bạn muốn bắt đầu với món nào?",
+     "scene": "Trong phòng khách ngập nắng trưa, cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, mặc cardigan xanh cổ vịt, quay mặt ba phần tư, một tay áp khúc vải hoa nhí lên vai, mắt mơ màng, môi cười tủm tỉm. Phần vải còn lại rủ xuống ghế mây.",
+     "prop": "Khúc vải hoa nhí",
+     "premise": "Seven of Cups gói cả một tiệm may trong những tưởng tượng nảy ra khi cô ướm thử một khúc vải.",
+     "factors": {
+      "scene": "phong-khach",
+      "telling": "danh-sach",
+      "camera": "nua-nguoi",
+      "time": "trua",
+      "openEmotion": "hao-hung",
+      "closeEmotion": "buon-cuoi",
+      "technique": "liet-ke",
+      "layout": "chu-tren-phai",
+      "sound": "khong"
+     },
+     "id": "v1-2b",
+     "line": "la-bai-ke-chuyen",
+     "writer": 1,
+     "seed": "nồi cơm vừa bật nút",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2b",
+      "total": 14,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Câu hỏi cuối 'bạn muốn bắt đầu món nào' hơi kiểu tương tác; bỏ để dừng ở khúc vải còn nằm trên ghế.",
+       "Câu hỏi cuối làm mình cụt hứng vì tự dưng phải chọn món để may, cứ kết ở khúc vải vẫn nằm nguyên trên ghế là duyên rồi.",
+       "Câu hỏi 'đi chơi cuối tuần' ở lời đăng nhạt và trang nào cũng hỏi được, nên thay bằng một câu nối với lá Seven of Cups, kiểu 'trong bảy cái cốc đó, cốc nào bạn uống trước?'."
+      ],
+      "nearest": "fb-05",
+      "noveltyWhy": "Cùng kiểu đùa lên kế hoạch hoặc tưởng tượng quá đà so với việc làm thật (cả tiệm may trong đầu). Khác chuyện.",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Mua vải xong đã tưởng tượng ra váy, áo, cả tiệm may, còn khúc vải thì vẫn nằm trên ghế.",
+      "Mới mua một khúc vải mà trong đầu mình đã may đủ quần áo rồi mở luôn tiệm.",
+      "Mua khúc vải về, trong đầu đã may xong váy, áo, mở luôn tiệm may, còn ngoài đời khúc vải vẫn nằm trên ghế."
+     ]
+    },
+    {
+     "text": "Five of Pentacles\n“Bàn này còn chỗ không?”\n“Có. Tụi mình để túi ở đây\nchờ bà đó.”",
+     "caption": "Có hôm mình đi ngang bàn quen hai lượt, cứ ngại mọi người đã đủ nhóm rồi. Bạn có một người bạn hay giữ chỗ cho mình bằng cả cái túi không?",
+     "scene": "Ở quán nước ven đường lúc lên đèn, cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, mặc cardigan xanh cổ vịt, đứng nghiêng ba phần tư bên chiếc ghế nhựa, nét mặt vừa ngượng vừa mừng. Cô bạn ngồi cạnh đang nhấc chiếc túi vải khỏi ghế.",
+     "prop": "Chiếc túi vải giữ chỗ",
+     "premise": "Cảm giác đứng ngoài của Five of Pentacles dịu đi khi cô biết chiếc ghế tưởng đã có người ngồi được dành cho mình.",
+     "factors": {
+      "scene": "quan-xa",
+      "telling": "doi-thoai",
+      "camera": "toan-than",
+      "time": "toi",
+      "openEmotion": "ngai",
+      "closeEmotion": "nhe-nhom",
+      "technique": "hieu-lam",
+      "layout": "chu-tren-trai",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-2c",
+     "line": "la-bai-ke-chuyen",
+     "writer": 1,
+     "seed": "nồi cơm vừa bật nút",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2c",
+      "total": 16,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 2,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Câu hỏi cuối lời đăng hơi lộ ý đồ tương tác; đổi thành bảo người bạn đó tag tên vào hoặc bỏ luôn.",
+       "Câu hỏi cuối nhắc lại đúng chuyện vừa kể, bỏ đi để câu tụi mình chờ bà đó đọng lại lâu hơn.",
+       "Trên hình chưa có gì gợi tới Five of Pentacles (cảnh đứng ngoài nhìn vào), nên thêm một chi tiết như ô cửa sáng đèn để người đọc thấy lá bài bị lật nghĩa."
+      ],
+      "nearest": "fb-03",
+      "noveltyWhy": "Chuyện ngại đứng ngoài nhóm rồi được bạn giữ chỗ bằng cái túi, tình bạn dịu dàng. Chưa bài cũ nào đùa theo hướng này.",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Ngại không dám vào bàn quen, hóa ra bạn đang để túi giữ chỗ chờ mình.",
+      "Mình cứ sợ đến muộn hết chỗ ngồi, hóa ra bạn đã để túi giữ ghế cho mình từ đầu.",
+      "Ngại không dám xin ngồi chung bàn, hóa ra tụi bạn đã để túi giữ chỗ chờ mình từ trước."
+     ]
+    },
+    {
+     "text": "Strength: kiềm chế.\nMưa đổ đúng lúc vừa phơi đồ.\nMình kiềm chế được tiếng hét.\nÁo thì kiềm chế được mưa không?",
+     "caption": "Cái sào vẫn đứng yên đó, bình tĩnh hơn mình nhiều.",
+     "scene": "Ban công nhà nhỏ giữa trưa, trời xám, mưa bắt đầu rơi lấm tấm. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, đứng nghiêng ba phần tư, một tay giữ chiếc áo thun trắng ướt vừa phơi trên sào. Nét mặt mệt nhẹ, bình thản, khóe môi hơi cong. Vài móc áo nhựa màu treo lủng lẳng.",
+     "prop": "móc áo trên sào phơi",
+     "premise": "Gặp mưa đúng lúc vừa phơi đồ, cô tự khen mình kiềm chế được tiếng hét nhờ Strength, rồi hỏi liệu cái áo có kiềm chế nổi cơn mưa.",
+     "factors": {
+      "scene": "ban-cong",
+      "telling": "mot-khoanh-khac",
+      "camera": "toan-than",
+      "time": "trua",
+      "openEmotion": "met-nhe",
+      "closeEmotion": "binh-yen",
+      "technique": "loi-noi-that",
+      "layout": "chu-duoi",
+      "sound": "khong"
+     },
+     "id": "v1-3a",
+     "line": "la-bai-ke-chuyen",
+     "writer": 2,
+     "seed": "mưa lúc vừa phơi đồ",
+     "blocked": [
+      "cách trình bày trùng fb-03-go-roi-xoa"
+     ]
+    },
+    {
+     "text": "Five of Pentacles.\n— Heo ơi, cuối tháng rồi.\n— …\nIm lặng là còn hay hết vậy?",
+     "caption": "Heo đất nhà mình tên Bông. Bông chưa bao giờ nói dối.",
+     "scene": "Phòng khách nhỏ buổi tối, đèn vàng ấm. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, ngồi bên bàn thấp, nghiêng ba phần tư, hai tay nâng một con heo đất gốm hồng lên ngang tầm mắt, cận mặt. Cô nhướn mày, môi mím như sắp bật cười. Trên bàn có một lá bài úp mặt sau.",
+     "prop": "heo đất gốm hồng",
+     "premise": "Cuối tháng, cô hỏi heo đất còn tiền không và coi sự im lặng của nó là câu trả lời, Five of Pentacles hiện ra đúng lúc.",
+     "factors": {
+      "scene": "phong-khach",
+      "telling": "doi-thoai",
+      "camera": "can-mat",
+      "time": "toi",
+      "openEmotion": "ngai",
+      "closeEmotion": "buon-cuoi",
+      "technique": "noi-voi-do-vat",
+      "layout": "chu-tren-do-vat",
+      "sound": "khong"
+     },
+     "id": "v1-3b",
+     "line": "la-bai-ke-chuyen",
+     "writer": 2,
+     "seed": "mưa lúc vừa phơi đồ",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3b",
+      "total": 14,
+      "items": [
+       2,
+       2,
+       1,
+       1,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Dòng 'Im lặng là còn hay hết vậy?' hơi giải thích joke, nên bỏ hoặc đổi thành một chi tiết như lắc heo nghe không có tiếng gì.",
+       "Chuyện heo đất im lặng chưa đủ buồn cười với mình, thử cho mình lắc Bông sát tai rồi nghe đúng một tiếng leng keng.",
+       "Lá Five of Pentacles chỉ đứng làm nhãn, nên lồng một chi tiết của lá (hai người co ro dưới tuyết) vào cảnh heo đất để che logo vẫn nhận ra trang."
+      ],
+      "nearest": "fb-07",
+      "noveltyWhy": "Cùng kiểu hỏi một vật hoặc lá bài chuyện lo lắng rồi tự đọc câu trả lời từ sự im lặng. Khác chuyện (heo đất, cuối tháng).",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Cô gái cầm con heo đất tên Bông hỏi cuối tháng rồi mà heo im lặng, không biết còn tiền hay hết.",
+      "Cuối tháng mình ngồi hỏi con heo đất tên Bông xem trong bụng nó còn đồng nào không.",
+      "Cuối tháng cô bé nâng con heo đất tên Bông lên hỏi chuyện, heo im re, và cái im đó trả lời hết."
+     ]
+    },
+    {
+     "text": "Judgement: tha thứ.\nLần 8: quên túi vải ở nhà.\nLần 9: quên túi vải ở nhà.\nLần 10 mình có tha tiếp không?",
+     "caption": "Túi vải vẫn nằm cạnh giày, nhìn mình rất bao dung.",
+     "scene": "Sáng sớm ở một chợ nhỏ ngoài trời, nắng nhạt, sạp rau xanh phía sau. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, đứng nghiêng ba phần tư nhìn xuống, một tay cầm chiếc túi nilon đã đầy rau. Nét mặt tỉnh bơ, khóe miệng hơi cười như đã quen. Một lá bài úp mặt sau nhô ra từ túi áo cardigan.",
+     "prop": "túi nilon đựng rau",
+     "premise": "Lần thứ chín quên túi vải đi chợ, cô dùng Judgement để tha cho mình rồi hỏi liệu lần mười có tha tiếp.",
+     "factors": {
+      "scene": "ngoai-duong",
+      "telling": "truoc-sau",
+      "camera": "tu-tren-xuong",
+      "time": "sang-som",
+      "openEmotion": "tu-tin-qua",
+      "closeEmotion": "nhe-nhom",
+      "technique": "cau-hoi",
+      "layout": "chu-tren-phai",
+      "sound": "khong"
+     },
+     "id": "v1-3c",
+     "line": "la-bai-ke-chuyen",
+     "writer": 2,
+     "seed": "mưa lúc vừa phơi đồ",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3c",
+      "total": 14,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       1
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Chữ trên hình hơi dài và lời đăng chưa khớp với cảnh chợ; chuyển 'túi vải nằm cạnh giày' lên thành chữ chính cho gọn.",
+       "Đếm đến lần thứ mười làm câu đùa hơi gượng, mình thích giữ mỗi chi tiết cái túi nằm cạnh giày nhìn mình bao dung.",
+       "Hai dòng 'Lần 8', 'Lần 9' lặp y hệt nhau hơi dài, nên gộp thành 'Lần 8, lần 9: quên túi vải' để câu lật tới nhanh hơn."
+      ],
+      "nearest": "fb-02",
+      "noveltyWhy": "Cùng kiểu đùa đếm số lần lặp lại một thói quen xấu (hứa ngủ sớm / quên túi vải) kèm cảnh tự tha thứ. Khác chuyện.",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Lần thứ mười lại quên túi vải ở nhà, vẫn tự tha thứ cho mình như lá Judgement dặn, rồi xách rau bằng túi nilon.",
+      "Đi chợ lần nào cũng quên túi vải dù đã để ngay cạnh giày, giờ mình còn phải tính xem có tha cho mình nữa không.",
+      "Rút Judgement nghĩa là tha thứ, mà đây đã là lần thứ mười quên túi vải ở nhà, còn tha nổi không."
+     ]
+    }
+   ],
+   "lostWriters": [],
+   "judges": {
+    "valid": [
+     "sonnet",
+     "codex",
+     "opus"
+    ],
+    "dropped": [],
+    "lost": []
+   }
+  }
+ ],
+ "winner": {
+  "text": "Five of Pentacles\n“Bàn này còn chỗ không?”\n“Có. Tụi mình để túi ở đây\nchờ bà đó.”",
+  "caption": "Có hôm mình đi ngang bàn quen hai lượt, cứ ngại mọi người đã đủ nhóm rồi. Bạn có một người bạn hay giữ chỗ cho mình bằng cả cái túi không?",
+  "scene": "Ở quán nước ven đường lúc lên đèn, cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, mặc cardigan xanh cổ vịt, đứng nghiêng ba phần tư bên chiếc ghế nhựa, nét mặt vừa ngượng vừa mừng. Cô bạn ngồi cạnh đang nhấc chiếc túi vải khỏi ghế.",
+  "prop": "Chiếc túi vải giữ chỗ",
+  "premise": "Cảm giác đứng ngoài của Five of Pentacles dịu đi khi cô biết chiếc ghế tưởng đã có người ngồi được dành cho mình.",
+  "factors": {
+   "scene": "quan-xa",
+   "telling": "doi-thoai",
+   "camera": "toan-than",
+   "time": "toi",
+   "openEmotion": "ngai",
+   "closeEmotion": "nhe-nhom",
+   "technique": "hieu-lam",
+   "layout": "chu-tren-trai",
+   "sound": "tieng-canh"
+  },
+  "id": "v1-2c",
+  "line": "la-bai-ke-chuyen",
+  "writer": 1,
+  "seed": "nồi cơm vừa bật nút",
+  "blocked": [],
+  "verdict": {
+   "id": "v1-2c",
+   "total": 16,
+   "items": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "novelty": 2,
+   "pass": true,
+   "why": [],
+   "notes": [
+    "Câu hỏi cuối lời đăng hơi lộ ý đồ tương tác; đổi thành bảo người bạn đó tag tên vào hoặc bỏ luôn.",
+    "Câu hỏi cuối nhắc lại đúng chuyện vừa kể, bỏ đi để câu tụi mình chờ bà đó đọng lại lâu hơn.",
+    "Trên hình chưa có gì gợi tới Five of Pentacles (cảnh đứng ngoài nhìn vào), nên thêm một chi tiết như ô cửa sáng đèn để người đọc thấy lá bài bị lật nghĩa."
+   ],
+   "nearest": "fb-03",
+   "noveltyWhy": "Chuyện ngại đứng ngoài nhóm rồi được bạn giữ chỗ bằng cái túi, tình bạn dịu dàng. Chưa bài cũ nào đùa theo hướng này.",
+   "stop": 2
+  },
+  "flip": true,
+  "retell": [
+   "Ngại không dám vào bàn quen, hóa ra bạn đang để túi giữ chỗ chờ mình.",
+   "Mình cứ sợ đến muộn hết chỗ ngồi, hóa ra bạn đã để túi giữ ghế cho mình từ đầu.",
+   "Ngại không dám xin ngồi chung bàn, hóa ra tụi bạn đã để túi giữ chỗ chờ mình từ trước."
+  ]
+ },
+ "ended": "Có bài đạt.",
+ "seconds": 95,
+ "calls": 8,
+ "image": {
+  "ok": true,
+  "ideas": [
+   "v1-2c"
+  ],
+  "used": "v1-2c",
+  "tries": [
+   {
+    "idea": "v1-2c",
+    "file": "bai-1.png",
+    "failed": [],
+    "problems": [
+     "Câu thoại nói «Bàn này», nhưng không có bàn nào gần hai chiếc ghế, chỉ có một ghế đẩu nhựa đặt hai ly trà ở mép trái, xa chỗ ngồi; nên đặt một bàn hoặc ghế đẩu có ly nước ngay giữa hai chiếc ghế đỏ để người xem thấy đó là bàn của nhóm.",
+     "Nốt ruồi dưới mắt trái nằm hơi cao và sát mép mặt, gần ngang khóe mắt ngoài; nên dời xuống thấp hơn, vào gò má ngay dưới khóe mắt như ảnh mẫu.",
+     "Túi vải đang được nhấc lơ lửng khá cao phía trên ghế, nên khó thấy nó vừa nằm trên ghế để giữ chỗ; nên để đáy túi còn sát hoặc vừa rời mặt ghế."
+    ]
+   }
+  ]
+ }
+}

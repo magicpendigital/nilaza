@@ -1,0 +1,37 @@
+{
+ "phien_ban": 1,
+ "ma_bai": "fb-05-danh-sach",
+ "du_an": "nilaza",
+ "ten": "Kế hoạch nằm nghỉ của một Xử Nữ",
+ "tep": {
+  "anh": {
+   "duong_dan": "docs/design/marketing-characters/facebook-test/fb-05.png",
+   "sha256": "e2bb6572be62e61820453d01e93f843a4d558b14e18b28d1d1440a5262760d86",
+   "dung_luong": 2018335,
+   "rong": 1080,
+   "cao": 1350,
+   "giay": null,
+   "fps": null,
+   "ma_hinh": null,
+   "co_tieng": null
+  }
+ },
+ "phu_de": null,
+ "anh_bia": null,
+ "ban_theo_kenh": [
+  {
+   "khoa": "fb-05-danh-sach#facebook",
+   "kenh": "facebook",
+   "cach_dang": "tu-dong",
+   "dinh_dang": "feed",
+   "tep": "anh",
+   "tieu_de": null,
+   "loi_dang": "Nằm tới 14:21 là trễ lịch rồi.",
+   "gio_de_xuat": null
+  }
+ ],
+ "khai_bao_ai": {
+  "hinh_anh": true,
+  "giong_doc": false
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "phien_ban": 1,
+ "ma_bai": "fb-03-go-roi-xoa",
+ "du_an": "nilaza",
+ "ten": "Gõ rồi xóa",
+ "tep": {
+  "video": {
+   "duong_dan": "docs/design/marketing-characters/3d/go-roi-xoa-thu-4.mp4",
+   "sha256": "b183b104590b35e5f7ad1c28c943d4585caf1066e0de2067c5d7f043122ce846",
+   "dung_luong": 4977807,
+   "rong": 1080,
+   "cao": 1920,
+   "giay": 10.42,
+   "fps": 24.0,
+   "ma_hinh": "h264",
+   "co_tieng": true
+  }
+ },
+ "phu_de": null,
+ "anh_bia": null,
+ "ban_theo_kenh": [
+  {
+   "khoa": "fb-03-go-roi-xoa#facebook",
+   "kenh": "facebook",
+   "cach_dang": "tu-dong",
+   "dinh_dang": "reel",
+   "tep": "video",
+   "tieu_de": null,
+   "loi_dang": "Gõ vài chữ, dừng tay, xóa sạch.\nRồi viết cho mình một câu khác.",
+   "gio_de_xuat": null
+  }
+ ],
+ "khai_bao_ai": {
+  "hinh_anh": true,
+  "giong_doc": false
+ }
+}

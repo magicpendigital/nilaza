@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "taskId": "content-engine-auto-2026-12-31",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Công cụ sản xuất nội dung marketing chạy ở máy: không đụng app, Admin, web, backend.",
+  "goal": "Owner đồng ý có giới hạn ngày 31/12/2026 (MK11): nối dây chuyền nội dung với quyền tự đăng của mca. Mỗi ngày một nhịp, tối đa một bài mỗi hai ngày, chỉ ba dòng tự động. Dây chuyền chỉ nộp gói; mca kiểm lại và đăng.",
+  "successCriteria": [
+    "Quyền trong mca đang tắt thì không làm bài và không nộp gói.",
+    "Gói chỉ được tạo khi mọi cổng đạt và ngưỡng trùng bản trên main.",
+    "Còn bài tự đăng đang chờ thì không làm thêm; giờ đăng cách bài gần nhất ít nhất hai ngày.",
+    "Số liệu Facebook từ mca về đúng bài trong sổ.",
+    "Tệp hình và lời đăng đều ghi nguồn AI.",
+    "Chạy thử trọn một nhịp mà không ghi lịch, không đăng."
+  ],
+  "writeScope": [
+    ".gitignore",
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md",
+    "package.json",
+    "mca-tu-dang.json",
+    "scripts/content-engine.mjs",
+    "scripts/content-engine.test.mjs",
+    "scripts/content-engine-auto.mjs",
+    "scripts/content-engine-auto.test.mjs",
+    "packages/growth-nilaza/content-engine/"
+  ],
+  "untouchedSurfaces": [
+    "Toàn bộ mã app, Admin, web, Edge Function, migration SQL",
+    "Mọi cài đặt Supabase, Vercel, EAS, Play, GitHub",
+    "Bí mật và tệp .env"
+  ],
+  "impact": {
+    "entryPoint": "Không có lối vào trong app: chỉ công cụ dòng lệnh cho người làm nội dung.",
+    "dataWrite": "Ghi tệp trong packages/growth-nilaza/content-engine; bài thật ở san-xuat/ (ngoài git). Nộp gói vào lịch nội dung của mca.",
+    "backendContract": "Không đổi hợp đồng backend, không Edge Function, không SQL.",
+    "adminVisibility": "Không đổi trường hay màn nào của Admin.",
+    "privacySafety": "Agent viết và chấm chỉ nhận dữ liệu thương hiệu đã chuẩn hóa; cấm chất liệu từ người dùng.",
+    "observability": "Mỗi nhịp ghi một dòng trong san-xuat/nhat-ky.log; khi tự dừng thì gửi cảnh báo vào mca.",
+    "rollback": "Tắt ngay: mca «Tự đăng» › tắt, và timer off. Revert PR để bỏ mã. Bài đã lên Facebook phải gỡ trên Facebook.",
+    "surfacesUntouched": "App, Admin, web, backend, SQL, cài đặt dịch vụ."
+  },
+  "canonicalContracts": [
+    "packages/content/data/brand-identity.json — màu, câu thương hiệu, logo",
+    "packages/growth-nilaza/product-truth.json — sổ sự thật",
+    "docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md — chiến lược đã duyệt"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Quy tắc repo.",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Định tuyến việc.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Quy trình hồ sơ.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/BRAND_GUIDELINES.md",
+      "reason": "Giọng, màu, câu định vị.",
+      "sha256": "bce12144fa7d6074c3213c977b0bc0187e2c9fa2d43453fab81f1145fa0129de"
+    },
+    {
+      "path": "packages/growth-nilaza/product-truth.json",
+      "reason": "Tuyên bố nào được dùng và ngày hết hạn.",
+      "sha256": "0946eb65b9de71a593f822ba5c9c4149d285fde46ec948f1a251bb35c8645e5c"
+    },
+    {
+      "path": "packages/content/data/brand-identity.json",
+      "reason": "Màu, câu thương hiệu, mã băm logo.",
+      "sha256": "28388937d32d5738beb561bb1fb261f95eb7316de0acb4d872b922e667ba020a"
+    },
+    {
+      "path": "docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md",
+      "reason": "Dòng nội dung, cổng chấm, lời mời.",
+      "sha256": "dee85a847bb85a7469157d7f3ac45be426f055e2819649cfd1515e97964148bd"
+    },
+    {
+      "path": "packages/growth-nilaza/brand-data/brand-data.json",
+      "reason": "Từ cấm, cổng chấm, dòng nội dung.",
+      "sha256": "d1d6d3168397fb3128370ab3146ca46023fb8c2f17997e7d3ecf2f84aa6123ad"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Dùng quy trình hồ sơ, kiểm tra và bàn giao."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không dựa vào tài liệu ngoài; quy cách Facebook ghi rõ là quy ước nội bộ."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Chỉ dữ liệu và công cụ kiểm, không đổi quyền hay RLS.",
+    "sensitiveData": "Không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không đọc .env hay khóa. Khóa Facebook chỉ ở mca; dây chuyền chỉ gọi lệnh mca để đọc kết quả, đọc trạng thái quyền và nộp gói.",
+    "externalInput": "Đầu ra của mô hình là dữ liệu: đi qua lược đồ và cổng máy, không được chạy như lệnh; agent chạy không có công cụ.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy trong PR này; gộp vào main chỉ deploy lại Admin staging.",
+    "stopCondition": "Dừng nếu cần nới giới hạn MK11, cần khóa Facebook, hoặc cần bật quyền hay hẹn giờ thay Owner.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Gồm cả tệp của hồ sơ marketing-brand-data-2026-12-29 đang chờ duyệt trên cùng nhánh.",
+    "paths": [
+      ".gitignore",
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md",
+      "docs/design/marketing-characters/3d/README.md",
+      "docs/design/marketing-characters/3d/ma-4/post.py",
+      "docs/design/marketing-characters/README.md",
+      "docs/design/marketing-characters/facebook-page/dung-page.py",
+      "docs/design/marketing-characters/facebook-test/dong-goi.py",
+      "docs/design/marketing-characters/facebook-test/dung-anh.py",
+      "docs/design/marketing-characters/facebook-test/dung-lot-2.py",
+      "docs/design/marketing-characters/facebook-test/dung-reel-2d.py",
+      "docs/design/marketing-characters/facebook-test/dung-reel-lot-2.py",
+      "docs/design/marketing-characters/facebook-test/loi-dang.md",
+      "docs/design/marketing-characters/facebook-test/tieng-anh/dung-tieng-anh.py",
+      "docs/design/marketing-characters/facebook-test/tieng-anh/loi-dang-en.md",
+      "docs/design/marketing-characters/facebook-test/ve-tai-nghe.py",
+      "docs/feature-plans/content-engine-2026-12-30.json",
+      "docs/feature-plans/content-engine-auto-2026-12-31.json",
+      "mca-tu-dang.json",
+      "package.json",
+      "packages/growth-nilaza/brand-data/README.md",
+      "packages/growth-nilaza/brand-data/brand-data.json",
+      "packages/growth-nilaza/brand-data/mca-guide.md",
+      "packages/growth-nilaza/content-engine/README.md",
+      "packages/growth-nilaza/content-engine/calibration.json",
+      "packages/growth-nilaza/content-engine/dat-chu.py",
+      "packages/growth-nilaza/content-engine/ledger.json",
+      "packages/growth-nilaza/content-engine/policy.json",
+      "packages/growth-nilaza/content-engine/runs/.gitignore",
+      "packages/growth-nilaza/content-engine/runs/do-ban-cham/ket-qua.json",
+      "packages/growth-nilaza/content-engine/runs/thu-1/bai.png",
+      "packages/growth-nilaza/content-engine/runs/thu-1/ket-qua.json",
+      "packages/growth-nilaza/content-engine/runs/thu-2/bai.png",
+      "packages/growth-nilaza/content-engine/runs/thu-2/ket-qua.json",
+      "packages/growth-nilaza/content-engine/runs/thu-3/ket-qua.json",
+      "packages/growth-nilaza/content-engine/runs/thu-4/ket-qua.json",
+      "packages/growth-nilaza/content-engine/runs/thu-5/bai.png",
+      "packages/growth-nilaza/content-engine/runs/thu-5/ket-qua.json",
+      "packages/growth-nilaza/content-engine/runs/thu-6/bai.png",
+      "packages/growth-nilaza/content-engine/runs/thu-6/ket-qua.json",
+      "scripts/brand-data.mjs",
+      "scripts/brand-data.test.mjs",
+      "scripts/content-engine-auto.mjs",
+      "scripts/content-engine-auto.test.mjs",
+      "scripts/content-engine.mjs",
+      "scripts/content-engine.test.mjs"
+    ]
+  },
+  "validationCommands": [
+    "npm run content:engine:check",
+    "npm run brand:data:check",
+    "npm run validate:governance",
+    "npm run feature:preflight -- --record docs/feature-plans/content-engine-auto-2026-12-31.json"
+  ],
+  "managerTestPath": "mca › Nội dung › Lịch › «Lập lịch» › «Tự đăng»: xem dòng bài, giới hạn, bật hoặc tắt. Chạy thử: node scripts/content-engine-auto.mjs --dry-run.",
+  "residualRisk": "Người xem thật chưa chấm bài nào của dây chuyền. Chưa kiểm chứng Facebook tự hiện nhãn AI từ nhãn trong tệp. Hồ sơ này lập sau khi đã viết phần lớn mã.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  }
+}

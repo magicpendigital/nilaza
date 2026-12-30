@@ -71,8 +71,15 @@ Lý do và lộ trình: [chiến lược](proposals/MARKETING_CONTENT_STRATEGY_2
 |---|---|---|---|
 | MK1 | Duyệt hướng «ở lại trước khi quyết định» và năm dòng nội dung? | ✅ Duyệt để chạy chặng 1 | Từng bài trước khi đăng |
 | MK2 | Kênh nào trước, ai đứng tên tài khoản? | ✅ TikTok, dùng lại sang Reels; Owner tự mở | Có: tài khoản |
-| MK3 | Ai trả lời bình luận và tin nhắn mỗi ngày? | ✅ Một người thật, 15 phút mỗi ngày; Owner cho tên trước bài đầu | Không |
+| MK3 | Ai trả lời bình luận và tin nhắn mỗi ngày? | ✅ Một người thật, 15 phút mỗi ngày: Owner tự trả lời (chốt 29/12/2026) | Không |
 | MK4 | Hình người: bàn tay quay thật hay nhân vật vẽ? | ✅ Nhân vật, dựng 3D và vẽ 2D (Owner chọn khác đề xuất) | Có: chọn tạo hình, duyệt hồ sơ nhân vật |
+| MK5 | Lời mời dùng câu nào: «Đăng ký trước ra mắt» hay «Tham gia danh sách chờ»? | ⏳ Dùng «Đăng ký trước ra mắt» (chiến lược); tệp nhận diện còn ghi câu kia | Không |
+| MK6 | Hai câu giới thiệu C-002, C-003 trong [bộ dữ liệu](../packages/growth-nilaza/brand-data/README.md) dùng được không? | ⏳ Chờ Owner đọc; hiện máy không được dùng | Không |
+| MK7 | Mục tiêu «người thấy có ích ở ít nhất 2 ngày trong 7 ngày» là bao nhiêu người? | ✅ 10 người (Owner chốt 29/12/2026) | Không: đã áp dụng, Trang Nilaza đã nối |
+| MK8 | Ba nháp Facebook có được đăng không? | ✅ Đã duyệt trong mca 29/12/2026; hẹn 20:00 29/12/2026, 08:00 30/12/2026 và 20:00 9/1/2027. Đã xem trên Trang 30/12: `fb-01`, `fb-02` đã lên; `fb-02` có nhãn AI | Gắn tay nhãn AI cho bài ảnh `fb-01` (đã lên, chưa thấy nhãn) |
+| MK9 | Bốn bài 2D lô 2 (1/1, 3/1, 5/1, 7/1/2027, đều 20:00) có được đăng không? | ✅ Đã duyệt trong mca 30/12/2026, đã hẹn giờ | Gắn tay nhãn AI cho ba bài ảnh (1/1, 3/1, 5/1) sau khi lên |
+| MK10 | Dùng ảnh đại diện và ảnh bìa mới cho Trang Facebook? | ✅ Owner duyệt, đã đặt lên Trang 30/12/2026 | Xem lại bìa trên điện thoại; đổi dòng giới thiệu tiếng Anh sang tiếng Việt |
+| MK11 | Cho hệ thống tự đăng bài đã qua mọi cổng, không duyệt từng bài? | ✅ **Owner đồng ý có giới hạn 31/12**: chỉ Trang Facebook Nilaza, tối đa 1 bài mỗi 2 ngày, chỉ ba dòng đang chạy tự động, tự tắt sau 30 ngày. Không bao giờ tự làm: chạy quảng cáo, đưa câu giới thiệu mới, trả lời người đang khủng hoảng, đổi ngưỡng | Đã viết, chưa bật: chờ duyệt đưa vào `main` của hai repo; Owner tự bật quyền và hẹn giờ |
 
 ## B. Việc chỉ Owner làm được (agent không làm thay)
 

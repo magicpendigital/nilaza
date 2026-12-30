@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "note": "Ngưỡng của hệ thống. Agent không được sửa: bản đang dùng phải trùng bản trên nhánh main thì bài mới được tính là sẵn sàng. Đổi ngưỡng là việc của Owner.",
+  "paused": false,
+  "publish": "mca-standing",
+  "schedule": { "hour": "20:00", "gapDays": 2, "leadDays": 3, "noticeHours": 14 },
+  "pass": { "total": 13, "max": 16, "noZero": true, "minValidJudges": 2, "minStop": 1 },
+  "maxRounds": 3,
+  "emptyRunsBeforeStop": 2,
+  "repeat": {
+    "presentationWindow": 8, "propWindow": 8, "lineWindow": 20, "textSimilarity": 0.5,
+    "compareWith": 3, "minDifferentFactors": 6, "flipMax": 3, "flipWindow": 10
+  },
+  "limits": { "sceneWords": 60, "imageWords": 28, "captionWords": 60, "imageLines": 5 },
+  "learning": { "minMeasured": 10, "minPerLine": 5, "low": 0.7, "high": 1.3, "stopBelow": 0.5, "stopAfter": 3 },
+  "autoLines": ["chua-gui", "la-bai-ke-chuyen", "gui-cho-dua-ban"],
+  "manualLines": { "mo-ra-xem": "cần ảnh chụp app thật và câu giới thiệu đã duyệt", "khong-lam-gi": "cần Owner duyệt câu C-003" },
+  "writers": ["opus", "codex", "sonnet"],
+  "judges": ["sonnet", "opus", "codex"],
+  "factors": {
+    "scene": ["bep", "giuong", "ban-lam-viec", "phong-khach", "cua-nha", "ngoai-duong", "quan-xa", "van-phong", "ban-cong", "phong-tam", "cua-hang", "tren-xe"],
+    "telling": ["mot-khoanh-khac", "ba-khung", "danh-sach", "doi-thoai", "truoc-sau", "tin-nhan"],
+    "camera": ["toan-than", "nua-nguoi", "can-mat", "tu-tren-xuong", "qua-vai", "can-do-vat"],
+    "time": ["sang-som", "buoi-sang", "trua", "chieu", "toi", "khuya"],
+    "openEmotion": ["phan-van", "met-nhe", "hao-hung", "tu-tin-qua", "buc-nhe", "to-mo", "ngai"],
+    "closeEmotion": ["buon-cuoi", "nhe-nhom", "am", "can-dam", "binh-yen", "to-mo"],
+    "technique": ["hai-ve-lat", "dem-so", "phong-dai", "cau-hoi", "loi-noi-that", "liet-ke", "noi-voi-do-vat", "hieu-lam", "chi-tiet-cuoi"],
+    "layout": ["chu-tren-trai", "chu-tren-phai", "chu-duoi", "chu-tren-do-vat", "nhieu-khung"],
+    "sound": ["khong", "lat-bai", "phim-go", "tieng-canh"]
+  },
+  "seeds": ["nồi cơm vừa bật nút", "thang máy dừng nhầm tầng", "đôi tất lệch màu", "hộp sữa hết hạn hôm qua", "giỏ đồ chưa gấp", "áo mưa treo ngoài cửa", "nhóm chat gia đình", "vé xe ngày Tết", "ổ bánh mì ăn dở", "chìa khóa để quên", "cây sen đá", "ly cà phê nguội", "gương nhà tắm mờ hơi", "hàng chờ gửi xe", "tủ quần áo mùa đông", "đơn giao hàng gọi sai tên", "cái quạt kêu", "mèo nằm lên sổ", "bút hết mực", "đèn ngủ hình trăng", "vở ghi hồi cấp ba", "ghế trống trên xe buýt", "món canh mẹ dặn", "tin nhắn thoại dài bốn phút", "lịch treo tường xé dở", "cuộc họp có thể là một email", "đôi giày mới đau chân", "hộp đồ ăn ghi tên người khác", "chuông báo thức số bảy", "mưa lúc vừa phơi đồ"],
+  "lenses": {
+    "quan-sat": "Bắt đầu từ một chi tiết nhỏ có thật ngoài đời mà ai cũng từng làm nhưng chưa ai nói ra. Không giải thích chi tiết đó.",
+    "dao-dien": "Để hình gánh trò đùa: chữ nói một đằng, hình cho thấy một nẻo. Bỏ hình đi thì bài mất nghĩa.",
+    "dua-ban": "Viết như tin nhắn đứa bạn thân gửi lúc rảnh: tỉnh bơ, cụt, có duyên, không khuyên gì cả."
+  }
+}

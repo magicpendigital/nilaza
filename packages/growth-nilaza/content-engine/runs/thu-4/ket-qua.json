@@ -1,0 +1,707 @@
+{
+ "runId": "thu-4",
+ "startedAt": "2026-12-30T10:44:27.333Z",
+ "policyVersion": 1,
+ "policyOnMain": false,
+ "brief": {
+  "line": "la-bai-ke-chuyen",
+  "seeds": [
+   "đơn giao hàng gọi sai tên",
+   "bút hết mực",
+   "tủ quần áo mùa đông"
+  ],
+  "lenses": [
+   "dao-dien",
+   "dua-ban",
+   "quan-sat"
+  ],
+  "cards": [
+   "Nine of Swords",
+   "Five of Swords",
+   "Ace of Pentacles",
+   "Ace of Swords",
+   "Seven of Wands",
+   "Two of Pentacles"
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "candidates": [
+    {
+     "text": "Rút được Five of Swords.\nVẫn cãi shipper ghi sai tên\nhai mươi phút. Thắng.",
+     "caption": "Mình đúng thật. Chỉ là ly trà sữa không chờ được. Lần gần nhất bạn thắng một chuyện nhỏ, bạn được gì và để rơi mất gì?",
+     "scene": "Trưa nắng gắt trên vỉa hè trước một con hẻm. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, đứng toàn thân. Một tay cô kẹp gói hàng nhỏ dưới nách, tay kia giơ cao ly trà sữa như cúp chiến thắng. Ly trà sữa đã tan hết đá, nhạt màu như nước lã, mồ hôi đọng quanh thành ly. Xa xa phía cuối đường, bóng xe máy của shipper đã đi khuất. Mặt cô vừa đắc thắng vừa chột dạ khi liếc thấy ly nước. Một lá bài úp mặt sau thò ra từ túi cardigan. Nắng trưa đổ bóng ngắn dưới chân.",
+     "prop": "ly trà sữa tan đá",
+     "premise": "Cô thắng cuộc cãi về cái tên ghi sai trên đơn, cái giá là ly trà sữa đã nhạt thếch.",
+     "factors": {
+      "scene": "ngoai-duong",
+      "telling": "mot-khoanh-khac",
+      "camera": "toan-than",
+      "time": "trua",
+      "openEmotion": "buc-nhe",
+      "closeEmotion": "buon-cuoi",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-duoi",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-1a",
+     "line": "la-bai-ke-chuyen",
+     "writer": 0,
+     "seed": "đơn giao hàng gọi sai tên",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1a",
+      "total": 14,
+      "items": [
+       2,
+       2,
+       1,
+       1,
+       2,
+       2,
+       2
+      ],
+      "novelty": 2,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Câu hỏi cuối hơi bài vở, nên đổi thành một chi tiết ly trà sữa nhạt như nước lã.",
+       "Cãi với shipper hai mươi phút vì sai tên nghe gượng quá, đổi thành đôi bạn mải cãi xem ai đặt nhầm món đến lúc đá tan.",
+       "Câu hỏi \"được gì và để rơi mất gì\" hơi giống bài tập tự vấn, nên hỏi gọn kiểu \"Lần gần nhất bạn thắng mà ly trà sữa tan đá là chuyện gì?\""
+      ],
+      "nearest": "thu-2",
+      "noveltyWhy": "Thắng cuộc cãi với shipper nhưng ly trà sữa nhạt hết là kiểu đùa 'thắng mà mất' chưa có bài cũ nào dùng. Bài cũ gần nhất là thu-2, cũng nói về cái giá của việc quyết định chậm, nhưng không cùng trò đùa.",
+      "stop": 1
+     },
+     "flip": true,
+     "retell": [
+      "Cãi với shipper hai mươi phút về cái tên ghi sai, thắng rồi mà trà sữa đã tan hết đá.",
+      "Cãi cho bằng được vụ ghi sai tên, đến lúc thắng thì trà sữa tan hết đá.",
+      "Cãi shipper hai mươi phút vì ghi sai tên, thắng thật nhưng ly trà sữa tan hết đá."
+     ]
+    },
+    {
+     "text": "Rút Nine of Swords.\nTự dặn: tối nay\nchỉ nghĩ một chuyện thôi.",
+     "caption": "Một cái vẫy tay hơi lệch, chắc chỉ mình còn nhớ. Viết nó ra một dòng rồi gấp sổ, có thể bạn sẽ thấy nhẹ hơn. Chuyện nhỏ nào đang giữ đêm nay của bạn?",
+     "scene": "Khuya, nhìn từ trên xuống một chiếc giường. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng vẫn còn trên tóc, cardigan xanh cổ vịt khoác ngoài đồ ngủ, nằm ngửa, một tay ôm gối ôm. Tay kia giơ lên trần nhà trong tư thế vẫy chào nửa vời, ngón tay cứng đơ, nụ cười gượng gạo như đang tập lại một lời chào. Mắt mở to tỉnh táo. Đèn ngủ vàng hắt một vệt sáng ấm bên gối. Trên tủ đầu giường có một lá bài úp mặt sau cạnh cốc nước.",
+     "prop": "gối ôm",
+     "premise": "Cô tự hứa chỉ nghĩ một chuyện, và chuyện đó là cái vẫy tay chào sếp vụng về hồi sáng, tập lại lúc nửa đêm.",
+     "factors": {
+      "scene": "giuong",
+      "telling": "mot-khoanh-khac",
+      "camera": "tu-tren-xuong",
+      "time": "khuya",
+      "openEmotion": "met-nhe",
+      "closeEmotion": "nhe-nhom",
+      "technique": "hieu-lam",
+      "layout": "chu-tren-trai",
+      "sound": "khong"
+     },
+     "id": "v1-1b",
+     "line": "la-bai-ke-chuyen",
+     "writer": 0,
+     "seed": "đơn giao hàng gọi sai tên",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1b",
+      "total": 12,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       1,
+       1,
+       1
+      ],
+      "novelty": 2,
+      "pass": false,
+      "why": [
+       "12/16, cần 13"
+      ],
+      "notes": [
+       "Chữ trên hình và lời đăng nói hai chuyện khác nhau, nên gắn cái vẫy tay lệch vào chữ trên hình và bỏ câu hứa sẽ thấy nhẹ hơn.",
+       "Câu “đang giữ đêm nay của bạn” nghe hơi dịch, đổi thành “Khuya rồi mà bạn vẫn còn nghĩ tới chuyện gì thế?”.",
+       "Chữ trên hình không nhắc gì tới cái vẫy tay mà lời đăng lại bám vào nó, câu \"có thể bạn sẽ thấy nhẹ hơn\" thì hứa ngầm. Nên đưa cái vẫy tay lên hình và bỏ câu hứa."
+      ],
+      "nearest": "thu-3",
+      "noveltyWhy": "Nằm thức lúc nửa đêm tập lại cái vẫy tay vụng với sếp là chuyện xấu hổ nhỏ ban đêm, chưa bài cũ nào có. thu-3 cũng có nỗi ngại ngùng nhưng là chuyện che nhật ký trước mẹ.",
+      "stop": 1
+     },
+     "flip": false,
+     "retell": [
+      "Rút Nine of Swords, tự dặn tối nay chỉ nghĩ một chuyện, nằm giơ tay vẫy trần nhà.",
+      "Nằm trên giường rồi mà mình vẫn còn tập lại cái vẫy tay hồi chiều vì sợ lúc ấy trông mình kỳ quá.",
+      "Nửa đêm nằm tập lại một cái vẫy tay hụt hồi chiều, kèm lá Nine of Swords."
+     ]
+    },
+    {
+     "text": "Rút được Seven of Wands.\nHôm nay quyết giữ ranh giới.",
+     "caption": "Ranh giới đầu tiên có khi hơi nhiều gai. Tập vài lần, có khi nó gọn lại thành một câu nói nhẹ. Hôm nay bạn muốn giữ chỗ nào cho riêng mình?",
+     "scene": "Chiều ở văn phòng, ánh nắng xiên qua cửa kính. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, ngồi nửa người sau bàn làm việc. Quanh mép bàn cô xếp kín một hàng chậu xương rồng nhỏ như hàng rào. Một đồng nghiệp ôm chồng tài liệu đang rướn người qua hàng xương rồng, khựng lại. Cô ngồi thẳng lưng, hai tay khoanh trước ngực, cằm hơi nâng, vẻ tự tin hơi quá. Một lá bài úp mặt sau dựng tựa vào chậu xương rồng lớn nhất.",
+     "prop": "hàng chậu xương rồng",
+     "premise": "Lần đầu tập giữ ranh giới, cô dựng hẳn một hàng rào xương rồng quanh bàn làm việc.",
+     "factors": {
+      "scene": "van-phong",
+      "telling": "mot-khoanh-khac",
+      "camera": "nua-nguoi",
+      "time": "chieu",
+      "openEmotion": "tu-tin-qua",
+      "closeEmotion": "can-dam",
+      "technique": "phong-dai",
+      "layout": "chu-tren-do-vat",
+      "sound": "khong"
+     },
+     "id": "v1-1c",
+     "line": "la-bai-ke-chuyen",
+     "writer": 0,
+     "seed": "đơn giao hàng gọi sai tên",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1c",
+      "total": 12,
+      "items": [
+       2,
+       1,
+       1,
+       2,
+       2,
+       1,
+       1
+      ],
+      "novelty": 2,
+      "pass": false,
+      "why": [
+       "12/16, cần 13"
+      ],
+      "notes": [
+       "Bỏ câu 'quyết giữ ranh giới' nghe như khẩu hiệu và câu đùa xương rồng có gai, thay bằng một tình huống đồng nghiệp nhờ vả cụ thể.",
+       "Phần đăng cứ nói vòng quanh chuyện ranh giới, cho mình nghe thử câu cô ấy muốn nói như “Chiều nay em kín việc rồi, mai em xem nhé”.",
+       "Chữ \"ranh giới\" nghe như dịch từ \"boundaries\", nên đổi thành một tình huống cụ thể như \"Hôm nay nói 'để em làm xong đã' mà không xin lỗi.\""
+      ],
+      "nearest": "fb-05",
+      "noveltyWhy": "Hàng rào xương rồng quanh bàn làm việc để giữ ranh giới là hình ảnh và trò đùa mới. fb-05 chỉ gần ở chỗ cùng cường điệu việc nhỏ.",
+      "stop": 1
+     },
+     "flip": false,
+     "retell": [
+      "Rút Seven of Wands, quyết giữ ranh giới bằng hàng chậu xương rồng quanh bàn làm việc.",
+      "Quyết tâm giữ khoảng riêng ở công ty, cô ấy dựng hẳn hàng rào xương rồng trên bàn.",
+      "Cô gái xếp một hàng xương rồng quanh bàn làm việc để đồng nghiệp khỏi lấn sang, kèm lá Seven of Wands."
+     ]
+    },
+    {
+     "text": "Nine of Swords\nHai giờ sáng vẫn nhớ\nlúc cô phục vụ chúc ăn ngon\nmình đáp “cô cũng vậy”.",
+     "caption": "Cô chắc ăn cơm lâu rồi. Còn mình thì đang nghĩ xem hồi trưa đáp sao cho phải phép. Đêm nay bạn đang nhớ lại câu nào?",
+     "scene": "Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, mặc cardigan xanh cổ vịt, nằm nghiêng trên giường ôm gối dài, mắt mở thao láo, môi mím lại. Ánh trăng nhạt hắt qua rèm.",
+     "prop": "Gối ôm dài",
+     "premise": "Nine of Swords là lúc một câu đáp xã giao hơi trật nhịp cứ được đem ra nghĩ lại giữa đêm.",
+     "factors": {
+      "scene": "giuong",
+      "telling": "mot-khoanh-khac",
+      "camera": "can-mat",
+      "time": "khuya",
+      "openEmotion": "ngai",
+      "closeEmotion": "buon-cuoi",
+      "technique": "loi-noi-that",
+      "layout": "chu-duoi",
+      "sound": "khong"
+     },
+     "id": "v1-2a",
+     "line": "la-bai-ke-chuyen",
+     "writer": 1,
+     "seed": "bút hết mực",
+     "blocked": [
+      "cách trình bày trùng fb-03-go-roi-xoa"
+     ]
+    },
+    {
+     "text": "Five of Swords\n— Thấy chưa, đường này gần hơn.\n— Ừ. Gần hơn bao nhiêu?\n— Để tao thở cái.",
+     "caption": "Bớt được một khúc đường. Leo thêm ba tầng cầu thang. Có lần nào bạn cãi thắng rồi cũng hơi tiếc không?",
+     "scene": "Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, mặc cardigan xanh cổ vịt, đứng chống hai tay lên đầu gối trên đỉnh cầu thang bộ ngoài trời. Cô bạn bên cạnh khoanh tay nhướng mày. Nắng trưa đổ xuống những bậc đá dốc.",
+     "prop": "Cầu thang bộ ngoài trời",
+     "premise": "Five of Swords kể cái giá của việc cãi thắng bạn thân về đường tắt bằng một hơi thở không ra hơi.",
+     "factors": {
+      "scene": "ngoai-duong",
+      "telling": "doi-thoai",
+      "camera": "toan-than",
+      "time": "trua",
+      "openEmotion": "tu-tin-qua",
+      "closeEmotion": "buon-cuoi",
+      "technique": "hai-ve-lat",
+      "layout": "chu-tren-phai",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-2b",
+     "line": "la-bai-ke-chuyen",
+     "writer": 1,
+     "seed": "bút hết mực",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2b",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       2,
+       1,
+       2,
+       2,
+       2
+      ],
+      "novelty": 0,
+      "pass": false,
+      "why": [
+       "ý đã có ở bài trước"
+      ],
+      "notes": [
+       "Five of Swords gắn vào hơi gượng, nên nối rõ hơn việc cãi thắng với cái giá phải leo thêm.",
+       "Tên lá bài hơi rời khỏi cảnh hai đứa đi đường tắt, cho cô bạn cầm lá Five of Swords phe phẩy quạt cho đứa đang thở dốc.",
+       "Hình chưa rõ ai là người nói câu thắng, nên để cô gái tóc bob vừa thở dốc vừa chỉ tay xuống con đường."
+      ],
+      "nearest": "v1-1a",
+      "noveltyWhy": "Cùng trò đùa với v1-1a: Five of Swords, cãi thắng rồi trả giá nhỏ (đường tắt, leo cầu thang) như ly trà sữa nhạt. Chỉ khác chuyện nên đây là bài đăng lặp.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Hai đứa cãi nhau đường tắt nào gần hơn, rồi một đứa leo ba tầng cầu thang thở không ra hơi.",
+      "Mình cãi thắng vụ đi đường tắt rồi leo ba tầng cầu thang đến hụt cả hơi.",
+      "Cãi thắng vụ đường tắt, kết quả là leo thêm ba tầng cầu thang và phải xin thở một cái."
+     ]
+    },
+    {
+     "text": "Seven of Wands\nLần một: Em để mái dài.\nLần hai: Em để mái dài.\nLần ba: Dạ, kể cả khi trán em cao.",
+     "caption": "Hồi trước tới câu “chị tỉa tí thôi” là mình xuôi rồi. Dạo này bạn đã giữ được ý mình ở chuyện nhỏ xíu nào?",
+     "scene": "Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, mặc cardigan xanh cổ vịt, ngồi trước gương tiệm tóc, một tay giữ phần tóc mái vén sang bên, cười nhẹ. Người thợ tóc cầm chiếc lược đuôi nhọn bên cạnh. Nắng chiều xuyên qua cửa kính.",
+     "prop": "Lược đuôi nhọn",
+     "premise": "Seven of Wands hiện ra trong ba lần cô giữ ý để mái dài trước lời thuyết phục rất nhiệt tình của chị thợ tóc.",
+     "factors": {
+      "scene": "cua-hang",
+      "telling": "danh-sach",
+      "camera": "nua-nguoi",
+      "time": "chieu",
+      "openEmotion": "buc-nhe",
+      "closeEmotion": "can-dam",
+      "technique": "dem-so",
+      "layout": "chu-tren-trai",
+      "sound": "lat-bai"
+     },
+     "id": "v1-2c",
+     "line": "la-bai-ke-chuyen",
+     "writer": 1,
+     "seed": "bút hết mực",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2c",
+      "total": 15,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Câu 'kể cả khi trán em cao' hơi rối, nên viết gọn lại cho dễ bật cười.",
+       "Câu cuối trên hình hơi trịnh trọng so với lúc ngồi làm tóc, đổi thành “Dạ, trán cao em vẫn để dài ạ”.",
+       "Hình có cảnh cô vén mái sang bên, dễ khiến người xem tưởng cô muốn cắt. Nên vẽ cô giữ mái phủ trán và lắc đầu."
+      ],
+      "nearest": "v1-1c",
+      "noveltyWhy": "Cùng khung Seven of Wands giữ ý kiến ở việc nhỏ như v1-1c. Trò đùa khác: ở đây là giữ nguyên mái dài trước thợ tóc nài nỉ, không phải hàng rào xương rồng.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Ba lần giữ tóc mái dài với thợ tóc, lần ba còn phải nói kể cả khi trán em cao.",
+      "Lần này dù chị thợ tóc có chê trán cao thì mình vẫn nhất quyết giữ mái dài.",
+      "Ngồi ở tiệm tóc, ba lần nhắc thợ để mái dài, lần thứ ba thừa nhận luôn là trán cao."
+     ]
+    },
+    {
+     "text": "Túi áo khoác mùa đông:\n50.000 gấp tư.\nAce of Pentacles\nđến sớm hơn lương.",
+     "caption": "Cơ hội thực tế đôi khi nhỏ cỡ một tờ giấy nhàu, nằm yên từ năm ngoái. Trong tủ, trong ví, trong những ghi chú cũ của bạn, còn món nào mình đã cất sẵn cho mình mà quên chưa?",
+     "scene": "Phòng khách ban ngày, cánh tủ quần áo mở sát tường, đồ mùa đông treo chật. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, mặc cardigan xanh cổ vịt, đứng cầm chiếc áo khoác dày và kẹp giữa hai ngón tay một tờ tiền gấp tư nhàu nhĩ vừa moi ra từ túi áo. Mắt mở to, khóe miệng khẽ cười, nét mặt vừa ngạc nhiên vừa mừng thầm. Trên kệ tủ có một lá bài úp, chỉ thấy mặt sau. Ánh chiều vàng nhạt chiếu qua cửa sổ.",
+     "prop": "tờ 50.000 gấp tư trong túi áo khoác mùa đông",
+     "premise": "Tìm thấy tờ tiền quên trong túi áo khoác mùa đông, như một cơ hội thực tế nhỏ xíu đến trước lương.",
+     "factors": {
+      "scene": "phong-khach",
+      "telling": "mot-khoanh-khac",
+      "camera": "can-mat",
+      "time": "chieu",
+      "openEmotion": "to-mo",
+      "closeEmotion": "nhe-nhom",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-duoi",
+      "sound": "lat-bai"
+     },
+     "id": "v1-3a",
+     "line": "la-bai-ke-chuyen",
+     "writer": 2,
+     "seed": "tủ quần áo mùa đông",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3a",
+      "total": 14,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       1,
+       2
+      ],
+      "novelty": 2,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Bỏ đoạn lời đăng giảng về cơ hội thực tế, chỉ giữ cảnh tờ tiền và để câu hỏi cuối nhẹ hơn.",
+       "Câu mở đầu phần đăng nghe như đang giảng nghĩa lá bài, bỏ đi và hỏi luôn lần cuối mình tìm thấy tiền trong túi áo cũ là khi nào.",
+       "Cụm \"Cơ hội thực tế\" nghe như chép từ sách giải bài. Nên bắt đầu thẳng bằng tờ tiền nhàu."
+      ],
+      "nearest": "fb-04",
+      "noveltyWhy": "Tìm thấy tờ tiền quên trong túi áo mùa đông là niềm vui bất ngờ, không giống bài cũ nào. fb-04 chỉ gần ở giọng lá bài đời thường, không cùng trò đùa.",
+      "stop": 1
+     },
+     "flip": false,
+     "retell": [
+      "Moi ra tờ 50.000 gấp tư trong túi áo khoác mùa đông, mừng như Ace of Pentacles đến sớm hơn lương.",
+      "Lôi áo khoác cũ ra mặc lại, tự nhiên được mình năm ngoái lì xì năm chục nghìn.",
+      "Lục túi áo khoác mùa đông thấy tờ 50.000 gấp tư, Ace of Pentacles về sớm hơn lương."
+     ]
+    },
+    {
+     "text": "Cãi thắng ngoài đời: 0 lần.\nCãi thắng trong phòng tắm: 5 lần.\nFive of Swords hỏi: thắng để làm gì?",
+     "caption": "Câu đáp hay nhất thường tới lúc đang gội đầu, khi chẳng còn ai để nghe. Lá Five of Swords nói về cái giá của việc thắng. Nếu hôm nay bạn đặt cuộc cãi ấy xuống, mười phút còn lại bạn muốn dành cho gì?",
+     "scene": "Phòng tắm buổi tối, hơi nước mờ gương và gạch men. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen ướt nhẹ, kẹp trăng khuyết vàng gài trên mái tóc, khoác cardigan xanh cổ vịt lên móc áo cạnh cửa. Cô đứng dưới vòi sen, một tay giơ lên như đang phân trần với bức tường, gương mặt hăng hái rồi chùng dần thành nụ cười mệt. Trên bệ cửa sổ có một lá bài úp, chỉ thấy mặt sau. Ánh đèn vàng ấm, hơi nước bảng lảng.",
+     "prop": "vòi hoa sen và gương mờ hơi nước",
+     "premise": "Cãi thua ngoài đời nhưng thắng liên tiếp trong phòng tắm, rồi tự hỏi cái thắng ấy để làm gì.",
+     "factors": {
+      "scene": "phong-tam",
+      "telling": "doi-thoai",
+      "camera": "toan-than",
+      "time": "toi",
+      "openEmotion": "buc-nhe",
+      "closeEmotion": "can-dam",
+      "technique": "cau-hoi",
+      "layout": "chu-tren-do-vat",
+      "sound": "khong"
+     },
+     "id": "v1-3b",
+     "line": "la-bai-ke-chuyen",
+     "writer": 2,
+     "seed": "tủ quần áo mùa đông",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3b",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       1,
+       1,
+       2,
+       1,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Cắt câu hỏi cuối của lời đăng nghe như coaching, để dòng gội đầu tự kết bài.",
+       "Đang buồn cười thì câu hỏi “thắng để làm gì” nghe như bị mắng, thay bằng “Gội xong rồi mà mình vẫn còn cãi à?”.",
+       "Câu \"Lá Five of Swords nói về cái giá của việc thắng\" đang giảng giải, \"đặt cuộc cãi ấy xuống\" thì nghe như dịch. Nên bỏ câu giải nghĩa và hỏi thẳng mười phút gội đầu bạn hay nghĩ gì."
+      ],
+      "nearest": "v1-1a",
+      "noveltyWhy": "Vẫn là Five of Swords hỏi 'thắng để làm gì', gần với v1-1a và v1-2b. Trò đùa khác: thắng 5 lần trong phòng tắm vì ngoài đời thua, tức là cãi tưởng tượng.",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Cãi thắng ngoài đời 0 lần, trong phòng tắm 5 lần, rồi Five of Swords hỏi thắng để làm gì.",
+      "Lúc cãi thật thì mình đứng hình, đến lúc gội đầu mới nghĩ ra cả đống câu đáp hay.",
+      "Ngoài đời cãi chưa thắng lần nào, vào phòng tắm thì thắng năm lần, rồi Five of Swords hỏi thắng để làm gì."
+     ]
+    },
+    {
+     "text": "Lật gối sang mặt mát\nlần thứ sáu.\nNine of Swords cũng đang lật\nmột chuyện cũ lần thứ sáu.",
+     "caption": "Mặt gối mát chỉ được vài phút, chuyện cũ thì ở lại lâu hơn. Đêm nay, chuyện nào bạn muốn viết ra một dòng trên giấy trước khi lật gối lần nữa?",
+     "scene": "Phòng ngủ lúc khuya, nhìn từ trên xuống. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen rối nhẹ, kẹp trăng khuyết vàng còn cài trên tóc, khoác cardigan xanh cổ vịt ngoài đồ ngủ, nằm nghiêng trên giường, một tay lật chiếc gối trắng sang mặt bên kia. Mắt vẫn mở, nét mặt mệt nhưng đã dịu. Trên tủ đầu giường có một lá bài úp, chỉ thấy mặt sau, cạnh ly nước. Ánh đèn ngủ vàng mờ.",
+     "prop": "chiếc gối được lật sang mặt mát",
+     "premise": "Lật gối tìm mặt mát cũng như lật đi lật lại một chuyện cũ lúc khuya, và cả hai đều chỉ yên được một lúc.",
+     "factors": {
+      "scene": "giuong",
+      "telling": "danh-sach",
+      "camera": "tu-tren-xuong",
+      "time": "khuya",
+      "openEmotion": "met-nhe",
+      "closeEmotion": "binh-yen",
+      "technique": "dem-so",
+      "layout": "chu-tren-phai",
+      "sound": "khong"
+     },
+     "id": "v1-3c",
+     "line": "la-bai-ke-chuyen",
+     "writer": 2,
+     "seed": "tủ quần áo mùa đông",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3c",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Lời đăng hơi kéo sang việc viết ra giấy, nên rút gọn để chỉ còn mặt gối mát và chuyện cũ.",
+       "Để lá bài tự lật chuyện cũ nghe hơi cố chơi chữ, dùng “Gối lật sáu lần rồi, đầu vẫn tua đúng đoạn ấy” và để tên lá bài riêng.",
+       "Phần kết dừng ở câu \"chuyện cũ ở lại lâu hơn\" nên đọc xong vẫn nặng. Cần thêm một chi tiết dịu, như ly nước hay một dòng đã viết xong."
+      ],
+      "nearest": "v1-1b",
+      "noveltyWhy": "Cùng kiểu Nine of Swords trằn trọc ban đêm với chuyện cũ như v1-1b. Trò đùa khác: so sánh lật gối tìm mặt mát với lật đi lật lại chuyện cũ.",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Lật gối sang mặt mát lần thứ sáu, giống Nine of Swords cũng lật một chuyện cũ lần thứ sáu.",
+      "Mình cứ lật gối tìm chỗ mát trong lúc đầu cứ tua lại đúng một chuyện cũ.",
+      "Lật gối sang mặt mát lần thứ sáu, trong khi đầu cũng đang lật một chuyện cũ lần thứ sáu."
+     ]
+    }
+   ],
+   "lostWriters": [],
+   "judges": {
+    "valid": [
+     "sonnet",
+     "codex",
+     "opus"
+    ],
+    "dropped": [],
+    "lost": []
+   }
+  }
+ ],
+ "winner": {
+  "text": "Seven of Wands\nLần một: Em để mái dài.\nLần hai: Em để mái dài.\nLần ba: Dạ, kể cả khi trán em cao.",
+  "caption": "Hồi trước tới câu “chị tỉa tí thôi” là mình xuôi rồi. Dạo này bạn đã giữ được ý mình ở chuyện nhỏ xíu nào?",
+  "scene": "Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, mặc cardigan xanh cổ vịt, ngồi trước gương tiệm tóc, một tay giữ phần tóc mái vén sang bên, cười nhẹ. Người thợ tóc cầm chiếc lược đuôi nhọn bên cạnh. Nắng chiều xuyên qua cửa kính.",
+  "prop": "Lược đuôi nhọn",
+  "premise": "Seven of Wands hiện ra trong ba lần cô giữ ý để mái dài trước lời thuyết phục rất nhiệt tình của chị thợ tóc.",
+  "factors": {
+   "scene": "cua-hang",
+   "telling": "danh-sach",
+   "camera": "nua-nguoi",
+   "time": "chieu",
+   "openEmotion": "buc-nhe",
+   "closeEmotion": "can-dam",
+   "technique": "dem-so",
+   "layout": "chu-tren-trai",
+   "sound": "lat-bai"
+  },
+  "id": "v1-2c",
+  "line": "la-bai-ke-chuyen",
+  "writer": 1,
+  "seed": "bút hết mực",
+  "blocked": [],
+  "verdict": {
+   "id": "v1-2c",
+   "total": 15,
+   "items": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "novelty": 1,
+   "pass": true,
+   "why": [],
+   "notes": [
+    "Câu 'kể cả khi trán em cao' hơi rối, nên viết gọn lại cho dễ bật cười.",
+    "Câu cuối trên hình hơi trịnh trọng so với lúc ngồi làm tóc, đổi thành “Dạ, trán cao em vẫn để dài ạ”.",
+    "Hình có cảnh cô vén mái sang bên, dễ khiến người xem tưởng cô muốn cắt. Nên vẽ cô giữ mái phủ trán và lắc đầu."
+   ],
+   "nearest": "v1-1c",
+   "noveltyWhy": "Cùng khung Seven of Wands giữ ý kiến ở việc nhỏ như v1-1c. Trò đùa khác: ở đây là giữ nguyên mái dài trước thợ tóc nài nỉ, không phải hàng rào xương rồng.",
+   "stop": 2
+  },
+  "flip": false,
+  "retell": [
+   "Ba lần giữ tóc mái dài với thợ tóc, lần ba còn phải nói kể cả khi trán em cao.",
+   "Lần này dù chị thợ tóc có chê trán cao thì mình vẫn nhất quyết giữ mái dài.",
+   "Ngồi ở tiệm tóc, ba lần nhắc thợ để mái dài, lần thứ ba thừa nhận luôn là trán cao."
+  ]
+ },
+ "ended": "Có bài đạt.",
+ "seconds": 99,
+ "calls": 8,
+ "image": {
+  "ok": false,
+  "ideas": [
+   "v1-2c",
+   "v1-1a",
+   "v1-3a"
+  ],
+  "used": null,
+  "tries": [
+   {
+    "file": "bai-1.png",
+    "failed": [
+     "moleOk",
+     "clipOk",
+     "sceneOk"
+    ],
+    "problems": [
+     "Cô gái chỉ xuất hiện như hình phản chiếu trong gương, không có người thật ngồi trước gương; cần vẽ cô ngồi trên ghế trước gương (thấy lưng hoặc vai) để hình trong gương là phản chiếu của cô.",
+     "Vì cô được vẽ trong gương nên các chi tiết phải lật ngược: nốt ruồi đang nằm bên phải khung hình, trong khi phản chiếu đúng của nốt ruồi dưới mắt trái phải nằm bên trái khung hình; cần sửa hoặc vẽ cô ngoài gương theo đúng mẫu.",
+     "Kẹp trăng vàng cũng đang nằm sai bên khi soi gương: đặt ở bên trái khung hình tức là kẹp bên trái của cô, trong khi mẫu là bên phải của cô; cần lật lại cho khớp với phản chiếu.",
+     "Ghế ngồi cũng chỉ có trong gương mà không có ghế thật trước gương, nên không gian tiệm tóc vô lý.",
+     "Người thợ đứng ngay cạnh gương mà không có hình phản chiếu, càng làm rõ cô gái và người thợ không ở cùng một không gian.",
+     "Tay cô gái chạm vào đỉnh đầu gần kẹp chứ không rõ đang giữ phần tóc mái vén sang bên; cần cho tay nắm lọn mái dài kéo sang một bên trán để thấy liền ý «mái dài» và «trán cao».",
+     "Thợ tóc chỉ cầm lược đứng nhìn, không có cử chỉ định chải mái lên hay chỉ vào trán, nên trò đùa ba lần nhắc «để mái dài» chưa hiện ra trong tranh; cần cho thợ đưa lược hướng về phía mái và cô gái giữ mái lại.",
+     "Ở mép dưới có một cây lược tròn và một vật bị cắt dở cạnh bình hoa, gây rối mắt; nên bỏ hoặc vẽ cho trọn.",
+     "Logo NILAZA đè lên lá và hoa của bình hoa; nên dời logo ra vùng nền trống.",
+     "Khoảng trống giữa khối chữ và phần tranh khá lớn, bố cục bị rời rạc; nên kéo tranh lên hoặc giãn chữ cho cân."
+    ]
+   },
+   {
+    "file": "bai-2.png",
+    "failed": [
+     "handsOk"
+    ],
+    "problems": [
+     "Tay phải của cô gái ở tiền cảnh lại thành tay trái trong gương, cần chỉnh tư thế tay và phần tóc mái đang giữ cho khớp với ảnh phản chiếu.",
+     "Cánh tay xanh giơ lên của cô gái quay lưng ở tiền cảnh nối liền với bàn tay giữ tóc trong gương, nên tay thật và tay phản chiếu thành một tay duy nhất; cần vẽ tách tay thật và tay phản chiếu cho đúng chiều gương.",
+     "Từ phía sau, cô gái ở tiền cảnh giơ tay phải, nhưng trong gương tay giữ tóc lại nằm bên trái của cô ấy; cần vẽ lại để hai bên khớp nhau.",
+     "Đầu cô gái ở tiền cảnh lệch hẳn sang trái so với ảnh trong gương, nên vị trí người thật và ảnh phản chiếu không khớp; cần dời hai hình cho thẳng hàng hợp lý.",
+     "Thợ tóc chỉ có trong gương mà không có chút nào ở tiền cảnh dù đứng ngay sau cô gái; cần thêm một phần vai hoặc tay của thợ ở tiền cảnh, hoặc đổi góc nhìn.",
+     "Cô gái đang kéo một lọn tóc bên mặt chứ không giữ rõ phần tóc mái vén sang bên; cần cho tay giữ hẳn mảng mái trên trán để nối với câu «trán em cao».",
+     "Thợ tóc có tóc đen rối và áo sơ mi kem giống hệt nhân vật chính nên dễ bị nhầm; cần đổi kiểu tóc hoặc màu áo cho thợ khác hẳn.",
+     "Ở góc nhìn từ sau, đáng lẽ thấy được một phần kẹp trăng bên phải đầu cô gái mà không có; cần thêm mép kẹp hoặc chỉnh tóc che cho hợp lý."
+    ]
+   },
+   {
+    "file": "bai-3.png",
+    "failed": [
+     "handsOk",
+     "sceneOk"
+    ],
+    "problems": [
+     "Bàn tay phải đang giữ tóc mái của cô gái chỉ thấy rõ ba ngón, cần vẽ lại các ngón và phần ngón cái bị khuất cho tự nhiên hơn.",
+     "Cô gái đang úp tay lên đỉnh đầu như đang ngượng, chứ không giữ tóc mái vén sang bên như cảnh yêu cầu; hãy vẽ tay cô ấy kéo mái sang một bên để lộ vầng trán.",
+     "Trán của cô ấy gần như không lộ ra và không trông cao, nên hình không làm rõ ý 'kể cả khi trán em cao'; hãy để lộ rõ vầng trán cao khi cô ấy vén mái.",
+     "Người thợ chỉ cười nhẹ, cầm lược đứng yên và không có vẻ đang hỏi lại hay ngập ngừng, nên trò đùa hỏi đi hỏi lại ba lần chỉ nằm trong chữ; hãy cho người thợ nhướng mày hoặc chần chừ, đưa lược sát phần mái.",
+     "Chiếc gương nằm ở mép phải sau lưng người thợ và chỉ phản chiếu cửa sổ, nên không thấy cô gái đang 'ngồi trước gương tiệm tóc'; hãy đặt gương trước mặt cô ấy hoặc cho gương phản chiếu hai người.",
+     "Tóc trong bài thẳng và xẹp hơn mẫu, trong khi mẫu có tóc bob gợn sóng, bồng và đuôi tóc vểnh; hãy vẽ lại cho đúng độ bồng và gợn sóng của mẫu.",
+     "Nốt ruồi nằm thấp, trên gò má, xa đuôi mắt hơn so với mẫu; hãy dời lên sát ngay dưới đuôi mắt trái của cô ấy.",
+     "Búi tóc của người thợ chạm sát dòng chữ cuối 'cao.'; hãy hạ nhân vật xuống hoặc chừa thêm khoảng trống cho chữ."
+    ]
+   },
+   {
+    "idea": "v1-1a",
+    "file": "bai-4.png",
+    "failed": [
+     "sceneOk",
+     "readable"
+    ],
+    "problems": [
+     "Khung hình cắt mất phần chân và bàn chân, cần thu nhỏ nhân vật để thấy toàn thân và bóng ngắn dưới chân.",
+     "Hai dòng chữ cuối đè lên ly trà sữa, bàn tay giơ cao và đỉnh tóc, cần tách vùng chữ khỏi nhân vật.",
+     "Ly trà sữa chưa thể hiện rõ tình trạng đá tan hết và những giọt nước đọng quanh thành ly.",
+     "Biểu cảm chủ yếu là đắc thắng, cần thêm nét chột dạ khi cô liếc thấy ly trà sữa đã nhạt.",
+     "Gói hàng đang được ôm ngang eo thay vì kẹp dưới nách.",
+     "Shipper vẫn hiện rõ ở cuối đường, cần để xe gần khuất sau khúc cua.",
+     "Lá bài trong túi trông giống điện thoại, cần làm rõ mặt lưng bài bằng họa tiết trang trí không chữ.",
+     "Chi tiết ly nước bị chữ che và biểu cảm chưa đủ tương phản khiến trò đùa thắng cuộc cãi vã nhưng mất ngon ly trà sữa chưa rõ.",
+     "Dòng chữ thứ hai và thứ ba đè lên ly trà sữa và bàn tay giơ ly (chữ «shipper» và «phút» cắt ngang ly), nên ly trà sữa, vật chính của trò đùa, bị che; cần dời chữ hoặc hạ ly xuống khỏi vùng chữ.",
+     "Chữ «mươi» ở dòng ba nằm sát đỉnh tóc, gần như chạm đầu cô gái; cần chừa khoảng trống giữa chữ và đầu.",
+     "Hình bị cắt ở ống quần, không thấy bàn chân nên không phải toàn thân như yêu cầu; cần vẽ đủ cả bàn chân.",
+     "Không có bóng ngắn của nắng trưa dưới chân cô gái; cần thêm bóng đậm, ngắn ngay dưới chân.",
+     "Ly trà sữa vẫn màu be sữa và có trân châu, không nhạt như nước lã, không thấy giọt mồ hôi đọng quanh thành ly; cần vẽ nước loãng, gần trong và có giọt nước trên thành ly.",
+     "Mặt chỉ có vẻ đắc thắng, tự mãn; mắt không liếc lên ly nước và không có nét chột dạ, nên mất nửa sau của trò đùa; cần cho mắt liếc về ly kèm biểu cảm hơi khựng hoặc nhăn mặt.",
+     "Gói hàng được ôm trước ngực bằng bàn tay chứ không kẹp dưới nách như yêu cầu; cần đổi thành kẹp dưới nách.",
+     "Vật thò ra từ túi cardigan là một hình chữ nhật viền vàng nhỏ, không nhận ra được là lá bài tarot úp mặt sau; cần vẽ rõ mặt sau lá bài, thò ra nhiều hơn.",
+     "Ánh sáng nhạt và trời trắng đục, chưa ra cảm giác trưa nắng gắt; cần tăng độ tương phản của nắng và bóng.",
+     "Chiếc xe máy của shipper ở cuối hẻm đang đi về phía người xem, chưa rõ là đã đi khuất; nên vẽ xe quay lưng, đang chạy ra xa."
+    ]
+   },
+   {
+    "idea": "v1-1a",
+    "file": "bai-5.png",
+    "failed": [
+     "sceneOk",
+     "handsOk"
+    ],
+    "problems": [
+     "Khung hình cắt mất phần dưới hai chân và bàn chân, cần thu nhỏ nhân vật để thấy toàn thân.",
+     "Thiếu bóng ngắn dưới chân để thể hiện rõ nắng gắt giữa trưa.",
+     "Biểu cảm hiện nghiêng về lo lắng và khó chịu, cần thêm nét đắc thắng xen lẫn chột dạ để bật ra ý hài của chữ «Thắng».",
+     "Xe máy cuối hẻm trông giống xe đang đỗ, cần thể hiện rõ hơn bóng shipper vừa chạy khuất.",
+     "Gói hàng đang lơ lửng trước vạt cardigan bên trái của cô ấy, không được kẹp dưới nách: cánh tay trái buông thẳng phía sau gói và bàn tay để không; cần vẽ cánh tay ép gói hàng sát vào sườn, ngay dưới nách.",
+     "Mắt cô ấy liếc về phía đối diện với ly nước đang giơ cao, nên mất ý 'liếc thấy ly nước mà chột dạ'; cần cho ánh mắt nhìn lên ly.",
+     "Nét mặt chỉ có vẻ nhăn nhó, lo lắng, thiếu phần đắc thắng; nên thêm khóe miệng nhếch hoặc cằm hếch kiểu người thắng cuộc, kèm chút chột dạ.",
+     "Không đúng yêu cầu toàn thân: khung hình cắt mất bàn chân, không thấy cô ấy đứng trên vỉa hè.",
+     "Không thấy bóng ngắn dưới chân. Ánh sáng dịu, xiên, bóng lá trên tường đổ dài theo đường chéo nên giống nắng chiều hơn là trưa nắng gắt; cần nắng chói từ trên đỉnh đầu và vũng bóng ngắn ngay dưới chân.",
+     "Cô ấy đứng trước một mảng tường trống, không có mặt vỉa hè nào; cần vẽ mặt đất vỉa hè dưới chân và đặt cô ấy rõ ràng ở trước miệng hẻm.",
+     "Xe máy của shipper chỉ là một chấm đỏ nhỏ bị cắt ở mép phải, gần như không nhận ra; cần vẽ bóng xe máy có người lái, đang khuất dần ở cuối đường, để người xem đọc được.",
+     "Ly nước trong suốt hoàn toàn nên trông như ly nước lọc chứ không giống trà sữa tan đá; nên giữ chút màu be hoặc nâu nhạt và vài hạt trân châu lắng đáy để người xem vẫn nhận ra là trà sữa.",
+     "Lá bài trong túi có họa tiết ngôi sao, dễ bị hiểu là mặt trước của lá bài; nên vẽ rõ hoa văn mặt sau, đối xứng và có viền, để người xem biết lá bài đang úp.",
+     "Logo NILAZA nằm sát ống quần và chậu hoa; nên dời ra xa nhân vật một chút cho thoáng."
+    ]
+   },
+   {
+    "idea": "v1-3a",
+    "file": "bai-6.png",
+    "failed": [
+     "sceneOk"
+    ],
+    "problems": [
+     "Tờ tiền xanh trông giống tiền đô hơn tờ 50.000 đồng Việt Nam, cần chỉnh màu và họa tiết để nhận ra mệnh giá mà không thêm chữ.",
+     "Tờ tiền còn khá phẳng, cần thể hiện rõ nếp gấp tư và độ nhàu nhĩ do nằm lâu trong túi áo.",
+     "Ánh mắt chưa tập trung rõ vào tờ tiền, cần chỉnh hướng hai đồng tử về phía vật đang cầm.",
+     "Biểu cảm thiên về mỉm cười bình thản, cần nâng nhẹ chân mày và mở mắt hơn để thể hiện sự bất ngờ, mừng thầm.",
+     "Nét mặt chưa đúng yêu cầu: mắt không mở to và cô liếc ngang kiểu hài lòng, chưa thấy vẻ ngạc nhiên. Cần vẽ mắt tròn to, lông mày nhướn lên và khóe miệng khẽ cười để ra đúng cảm giác vừa ngạc nhiên vừa mừng thầm.",
+     "Tờ tiền đang màu xanh lá, trong khi tờ 50.000 VND màu hồng tím. Cần đổi sang tông hồng tím để người xem nhận ra ngay đó là 50.000.",
+     "Tờ tiền trông như một mẩu vuông nhỏ gọn gàng, chưa ra tờ tiền gấp tư nhàu nhĩ. Cần thêm nếp gấp chéo và vết nhăn rõ.",
+     "Cô đang nhón tờ tiền bằng ngón cái và ngón trỏ ở tư thế giơ lên khoe. Nên vẽ lại thành kẹp giữa hai ngón tay và đặt gần miệng túi áo khoác, để thấy rõ tiền vừa được moi ra từ túi.",
+     "Tủ quần áo chỉ có một cánh mở nhưng không thấy rõ cánh tủ áp sát tường. Nên cho cánh tủ mở hẳn và chạm vào tường cho đúng mô tả.",
+     "Ánh sáng đang nghiêng về nắng trưa trắng sáng, chưa ra ánh chiều vàng nhạt. Nên ấm tông vệt nắng trên tường và sàn lên một chút."
+    ]
+   },
+   {
+    "idea": "v1-3a",
+    "file": "bai-7.png",
+    "failed": [
+     "handsOk",
+     "sceneOk"
+    ],
+    "problems": [
+     "Tay phải có hai ngón duỗi cùng phía trên tờ tiền, chưa thể hiện được thế kẹp tự nhiên giữa ngón cái và ngón trỏ.",
+     "Tờ tiền còn khá phẳng, thiếu nếp gấp tư và dấu nhàu nhĩ đặc trưng của tiền bỏ quên lâu trong túi áo.",
+     "Tờ tiền vẫn nằm một phần trong túi áo, nên kéo ra thêm để khoảnh khắc bất ngờ tìm thấy tiền rõ hơn.",
+     "Lá bài trên kệ tủ quá nhỏ và có viền vàng, trông giống cuốn sổ hoặc điện thoại; cần vẽ to hơn, đúng tỉ lệ lá tarot và rõ là mặt sau họa tiết đang úp.",
+     "Tờ 50.000 trông như tờ tiền nhăn đang mở ra chứ không rõ là gấp tư; cần thấy rõ các nếp gấp đôi hai lần và độ nhàu.",
+     "Tờ tiền vẫn nằm gần hết trong túi áo khoác thay vì đã được rút ra và kẹp giữa hai ngón tay; cần kéo hẳn ra ngoài túi.",
+     "Cánh tủ quần áo đứng tách khỏi tường ở góc trái chứ không áp sát tường như mô tả; cần đặt tủ sát vào tường."
+    ]
+   }
+  ]
+ }
+}

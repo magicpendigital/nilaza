@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "taskId": "marketing-brand-data-2026-12-29",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Dữ liệu marketing và tài sản nhân vật: không đụng app, Admin, backend.",
+  "goal": "Owner yêu cầu 29/12/2026: bộ dữ liệu thương hiệu chuẩn hóa để hệ thống nội dung tự động không dùng nhầm dữ liệu cũ; khai báo vào mca; chạy thử nháp Facebook, xen kẽ 2D và 3D. Không đăng bài, không chi tiền.",
+  "successCriteria": [
+    "Một tệp dữ liệu duy nhất, có nguồn, hạn dùng, mã băm tệp duyệt và danh sách bỏ.",
+    "Bộ kiểm báo lỗi khi tệp đổi, câu hết hạn, màu lệch hoặc dùng lại đồ cũ.",
+    "governance và preflight đạt."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md",
+    "package.json",
+    "scripts/brand-data.mjs",
+    "scripts/brand-data.test.mjs",
+    "packages/growth-nilaza/brand-data/brand-data.json",
+    "packages/growth-nilaza/brand-data/README.md",
+    "packages/growth-nilaza/brand-data/mca-guide.md",
+    "docs/design/marketing-characters/README.md",
+    "docs/design/marketing-characters/3d/README.md",
+    "docs/design/marketing-characters/facebook-test/dung-anh.py",
+    "docs/design/marketing-characters/facebook-test/dung-reel-2d.py",
+    "docs/design/marketing-characters/facebook-test/dong-goi.py",
+    "docs/design/marketing-characters/facebook-test/loi-dang.md",
+    "docs/design/marketing-characters/3d/ma-4/post.py",
+    "docs/design/marketing-characters/facebook-test/dung-lot-2.py",
+    "docs/design/marketing-characters/facebook-test/dung-reel-lot-2.py",
+    "docs/design/marketing-characters/facebook-test/ve-tai-nghe.py",
+    "docs/design/marketing-characters/facebook-page/dung-page.py",
+    "docs/design/marketing-characters/facebook-test/tieng-anh/"
+  ],
+  "untouchedSurfaces": [
+    "Toàn bộ mã app, Admin, web, Edge Function, migration SQL",
+    "Mọi cài đặt Supabase, Vercel, EAS, Play, GitHub",
+    "Bí mật và tệp .env"
+  ],
+  "impact": {
+    "entryPoint": "Không có lối vào trong app: chỉ công cụ dòng lệnh cho người làm nội dung.",
+    "dataWrite": "Không ghi cơ sở dữ liệu nào: chỉ thêm tệp dữ liệu trong repo.",
+    "backendContract": "Không đổi hợp đồng backend, không Edge Function, không SQL.",
+    "adminVisibility": "Không đổi trường hay màn nào của Admin.",
+    "privacySafety": "Dữ liệu cấm dùng chat, nhật ký hay câu hỏi người dùng; không chứa bí mật hay thông tin cá nhân.",
+    "observability": "Không thêm sự kiện hay số đo nào.",
+    "rollback": "Revert PR là đủ; không có thay đổi cần hoàn tác ở máy chủ.",
+    "surfacesUntouched": "App, Admin, web, backend, SQL, cài đặt dịch vụ."
+  },
+  "canonicalContracts": [
+    "packages/content/data/brand-identity.json — màu, câu thương hiệu, logo",
+    "packages/growth-nilaza/product-truth.json — sổ sự thật",
+    "docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md — chiến lược đã duyệt"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Quy tắc repo.",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Định tuyến việc.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Quy trình hồ sơ.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "docs/BRAND_GUIDELINES.md",
+      "reason": "Giọng, màu, câu định vị.",
+      "sha256": "bce12144fa7d6074c3213c977b0bc0187e2c9fa2d43453fab81f1145fa0129de"
+    },
+    {
+      "path": "packages/growth-nilaza/product-truth.json",
+      "reason": "Tuyên bố nào được dùng và ngày hết hạn.",
+      "sha256": "0946eb65b9de71a593f822ba5c9c4149d285fde46ec948f1a251bb35c8645e5c"
+    },
+    {
+      "path": "packages/content/data/brand-identity.json",
+      "reason": "Màu, câu thương hiệu, mã băm logo.",
+      "sha256": "28388937d32d5738beb561bb1fb261f95eb7316de0acb4d872b922e667ba020a"
+    },
+    {
+      "path": "docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md",
+      "reason": "Dòng nội dung, cổng chấm, lời mời.",
+      "sha256": "dee85a847bb85a7469157d7f3ac45be426f055e2819649cfd1515e97964148bd"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Dùng quy trình hồ sơ, kiểm tra và bàn giao."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Không dựa vào tài liệu ngoài; quy cách Facebook ghi rõ là quy ước nội bộ."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Chỉ dữ liệu và công cụ kiểm, không đổi quyền hay RLS.",
+    "sensitiveData": "Không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không đọc .env hay khóa.",
+    "externalInput": "Không nhận dữ liệu ngoài; kết quả mca được xem lại trước khi dùng.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy trong PR này; gộp vào main chỉ deploy lại Admin staging.",
+    "stopCondition": "Dừng nếu cần đăng bài, chi tiền, mở tài khoản, đọc bí mật hoặc dữ liệu người dùng.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Chỉ tệp của việc này.",
+    "paths": [
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md",
+      "docs/design/marketing-characters/3d/README.md",
+      "docs/design/marketing-characters/3d/ma-4/post.py",
+      "docs/design/marketing-characters/README.md",
+      "docs/design/marketing-characters/facebook-test/dong-goi.py",
+      "docs/design/marketing-characters/facebook-test/dung-anh.py",
+      "docs/design/marketing-characters/facebook-test/dung-lot-2.py",
+      "docs/design/marketing-characters/facebook-test/dung-reel-2d.py",
+      "docs/design/marketing-characters/facebook-test/dung-reel-lot-2.py",
+      "docs/design/marketing-characters/facebook-test/ve-tai-nghe.py",
+      "docs/design/marketing-characters/facebook-page/dung-page.py",
+      "docs/design/marketing-characters/facebook-test/loi-dang.md",
+      "package.json",
+      "packages/growth-nilaza/brand-data/README.md",
+      "packages/growth-nilaza/brand-data/brand-data.json",
+      "packages/growth-nilaza/brand-data/mca-guide.md",
+      "scripts/brand-data.mjs",
+      "scripts/brand-data.test.mjs",
+      "docs/design/marketing-characters/facebook-test/tieng-anh/dung-tieng-anh.py",
+      "docs/design/marketing-characters/facebook-test/tieng-anh/loi-dang-en.md",
+      "docs/design/marketing-characters/facebook-test/tieng-anh/fb-01-en.png",
+      "docs/design/marketing-characters/facebook-test/tieng-anh/fb-05-en.png",
+      "docs/design/marketing-characters/facebook-test/tieng-anh/fb-06-en.png",
+      "docs/design/marketing-characters/facebook-test/tieng-anh/xem-thu.png"
+    ]
+  },
+  "validationCommands": [
+    "npm run brand:data:check",
+    "npm run validate:brand",
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Đọc packages/growth-nilaza/brand-data/README.md, chạy npm run brand:data:check, rồi xem các nháp Facebook trong báo cáo.",
+  "residualRisk": "Hai câu về sản phẩm còn là nháp chờ Owner duyệt. Bốn câu trong sổ sự thật đã hết hạn từ 30/10/2026. Quy cách vùng chữ Facebook là quy ước nội bộ.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  }
+}
