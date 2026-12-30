@@ -9794,7 +9794,7 @@
   "ownerDecision": {
     "status": "pending",
     "date": null,
-    "note": "Owner gõ «Duyệt chữ thẻ» (30/12/2026, bắt đầu bước duyệt chữ) và «Theo đề xuất» cho 4 câu (ẩn bảng độ/nhà mặc định + công tắc «Hiện chi tiết vị trí»; «ảnh đầy đủ»; chưa hứa tải lại không giới hạn/đổi mẫu 7 ngày/1 thẻ mỗi 12 tháng; một tệp 2000×3000, «hợp in 10×15 cm»). Chưa duyệt chữ cuối: chờ Owner đọc bản chữ và trả lời các câu mở trong tóm tắt."
+    "note": "Owner gõ «Duyệt chữ thẻ» (30/12/2026, bắt đầu bước duyệt chữ) và «Theo đề xuất» cho 4 câu (ẩn bảng độ/nhà mặc định + công tắc «Hiện chi tiết vị trí»; «ảnh đầy đủ»; chưa hứa tải lại không giới hạn/đổi mẫu 7 ngày/1 thẻ mỗi 12 tháng; một tệp 2000×3000, «hợp in 10×15 cm»). Chưa duyệt chữ cuối: chờ Owner đọc bản chữ và trả lời các câu mở trong tóm tắt. | 30/12/2026 (bản gộp #298): Owner trả lời 8 câu mở: (1) nhờ phân tích và đề xuất, đã có đề xuất C trong docs/proposals/ASTRO_CARD_CIRCLE_2026-12-30.vi.md, chờ duyệt; (2) thẻ Premium theo đề xuất + Premium xem 1 thẻ cho chính họ; thẻ cho người khác trả phí như người dùng thường, Premium giảm 50%; (3) lưu thẻ/tải lại/xóa tài khoản, (4) tên nút mua, (5) cảnh báo hình nền/màn khóa: theo phương án đề xuất; (6) duyệt cập nhật bản vẽ cho công tắc «Hiện chi tiết vị trí»; (7) đồng ý dựng lại thẻ mẫu bằng bộ tính thật; (8) đồng ý soạn riêng bộ 36 mô tả cung. Đây là quyết định hướng; chưa duyệt chữ cuối. | 30/12/2026 sau đó: Owner gõ «Duyệt đề xuất»: duyệt phương án C (thẻ rút gọn miễn phí khi chưa có giờ chính xác, thẻ trả phí cần giờ chính xác), mô hình lời mời cho thẻ người khác, lộ trình ba bước cho vòng kết nối. Duyệt hướng, chưa duyệt chữ cuối."
   },
   "droppedItems": [
     {
