@@ -90,8 +90,11 @@
   {
    "k": "c4.ai.body",
    "role": "body",
-   "vi": "Có, để trả lời bạn. Khi bạn nhắn cho Oracle hoặc một Người dẫn, tin nhắn đi qua máy chủ Nilaza tới một nhà cung cấp AI, thường qua OpenRouter (một dịch vụ trung gian), rồi tới mô hình viết câu trả lời. Nilaza dùng nhiều nhà cung cấp, hiện gồm {providerList}; khi một bên gặp lỗi, Nilaza có thể chuyển sang bên khác. Danh sách này có thể thay đổi.",
-   "en": "Yes, to reply to you. When you message the Oracle or a Guide, the message goes through the Nilaza server to an AI provider, usually via OpenRouter (an intermediary service), and then to the model that writes the reply. Nilaza uses several providers, currently including {providerList}; if one has a problem, Nilaza may switch to another. This list may change."
+   "vi": "Có, để trả lời bạn. Khi bạn nhắn cho Oracle hoặc một Người dẫn, tin nhắn đi qua máy chủ Nilaza tới một nhà cung cấp AI rồi tới mô hình viết câu trả lời. Nhà cung cấp này do Nilaza chọn và có thể đổi theo thời gian. Khi bên đó gặp lỗi, Nilaza có thể chuyển sang một nhà cung cấp khác, qua OpenRouter (một dịch vụ trung gian). Các tính năng AI khác như Tarot, chiêm tinh, thần số học cũng đi theo cách tương tự. Nilaza đã cấu hình nhiều nhà cung cấp, hiện gồm {providerList}; không phải bên nào trong danh sách cũng nhận tin nhắn của bạn, và danh sách có thể thay đổi.",
+   "en": "Yes, to reply to you. When you message the Oracle or a Guide, the message goes through the Nilaza server to an AI provider and then to the model that writes the reply. Nilaza chooses this provider and may change it over time. If that provider has a problem, Nilaza may switch to another one, through OpenRouter (an intermediary service). Other AI features such as Tarot, astrology and numerology work in a similar way. Nilaza has set up several providers, currently including {providerList}; not every provider on the list receives your messages, and the list may change.",
+   "previousVi": "Có, để trả lời bạn. Khi bạn nhắn cho Oracle hoặc một Người dẫn, tin nhắn đi qua máy chủ Nilaza tới một nhà cung cấp AI, thường qua OpenRouter (một dịch vụ trung gian), rồi tới mô hình viết câu trả lời. Nilaza dùng nhiều nhà cung cấp, hiện gồm {providerList}; khi một bên gặp lỗi, Nilaza có thể chuyển sang bên khác. Danh sách này có thể thay đổi.",
+   "previousEn": "Yes, to reply to you. When you message the Oracle or a Guide, the message goes through the Nilaza server to an AI provider, usually via OpenRouter (an intermediary service), and then to the model that writes the reply. Nilaza uses several providers, currently including {providerList}; if one has a problem, Nilaza may switch to another. This list may change.",
+   "status": "revised-after-content-review-2026-12-31"
   },
   {
    "k": "c4.sent.title",
@@ -178,11 +181,11 @@
   {
    "k": "c4.retain.body",
    "role": "body",
-   "vi": "Khi gửi tin nhắn trò chuyện qua OpenRouter, Nilaza yêu cầu chỉ chọn nơi chạy mô hình có chính sách không lưu và không thu thập dữ liệu. Thực tế mỗi nhà cung cấp giữ gì và trong bao lâu còn do điều khoản của họ, và Nilaza chưa xác nhận được điều này.",
-   "en": "When chat messages are sent through OpenRouter, Nilaza asks to use only providers whose policy is not to store or collect data. What each provider actually keeps, and for how long, depends on its own terms, and Nilaza has not confirmed this yet.",
-   "previousVi": "Khi gửi qua OpenRouter, Nilaza yêu cầu chỉ chọn nơi chạy mô hình có chính sách không lưu và không thu thập dữ liệu. Thực tế mỗi nhà cung cấp giữ gì và trong bao lâu còn do điều khoản của họ, và Nilaza chưa xác nhận được điều này.",
-   "previousEn": "When sending through OpenRouter, Nilaza asks to use only providers whose policy is not to store or collect data. What each provider actually keeps, and for how long, depends on its own terms, and Nilaza has not confirmed this yet.",
-   "status": "revised-after-code-check-2026-12-18"
+   "vi": "Tin nhắn trò chuyện được máy chủ Nilaza gửi tới nhà cung cấp AI chính hoặc, khi chuyển sang nhà cung cấp khác, qua OpenRouter. Với OpenRouter, Nilaza yêu cầu chỉ dùng nơi chạy mô hình tuyên bố không lưu và không thu thập dữ liệu; với đường gửi tới nhà cung cấp chính, Nilaza không gửi yêu cầu tương tự. Mỗi nhà cung cấp giữ gì, trong bao lâu và có dùng để huấn luyện mô hình hay không là do điều khoản của họ, và Nilaza chưa xác nhận được những điều này.",
+   "en": "Chat messages are sent by the Nilaza server to the main AI provider or, if Nilaza switches to another provider, through OpenRouter. For OpenRouter, Nilaza asks to use only model hosts that state they do not store or collect data; for the route to the main provider, Nilaza makes no similar request. What each provider keeps, for how long, and whether it uses messages to train models depends on its own terms, and Nilaza has not confirmed these things yet.",
+   "previousVi": "Khi gửi tin nhắn trò chuyện qua OpenRouter, Nilaza yêu cầu chỉ chọn nơi chạy mô hình có chính sách không lưu và không thu thập dữ liệu. Thực tế mỗi nhà cung cấp giữ gì và trong bao lâu còn do điều khoản của họ, và Nilaza chưa xác nhận được điều này.",
+   "previousEn": "When chat messages are sent through OpenRouter, Nilaza asks to use only providers whose policy is not to store or collect data. What each provider actually keeps, and for how long, depends on its own terms, and Nilaza has not confirmed this yet.",
+   "status": "revised-after-content-review-2026-12-31"
   },
   {
    "k": "c4.notebook.title",

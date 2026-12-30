@@ -109,7 +109,7 @@ Owner chốt: mặc định Anthropic `claude-sonnet-5-5` gọi thẳng (effort 
 | M1 | ✅ Xong 26/12/2026: mức dữ liệu của Anthropic trong Admin đã lên «sensitive» | — | — |
 | M2 | ✅ Xong 26/12/2026: gói SQL (mã băm 12299c0d7dd4b068) phát hành 8 route Sonnet 5.5 (Oracle, chat, Hội đồng, Hằng ngày, Chiêm tinh, Ghi chú Tarot, Thần số học ×2); Tarot đọc bài và reader_router không đổi. Đọc CSDL 28/12 xác nhận | — | — |
 | M3 | ✅ Xong 26/12/2026: các hàm dùng route mặc định đã chạy mã `main` ([biên nhận](release/cost-cap-deploy-2026-12-26/RECEIPT.vi.md)) | — | — |
-| M4 | Gemini đã bật (đọc CSDL 28/12: OpenAI và DeepSeek gọi thẳng đang tắt). Còn: Owner thêm `OPENAI_API_KEY` (tùy chọn `DEEPSEEK_API_KEY`) trong Supabase Secrets, và soát chữ nhà cung cấp trên trang riêng tư | Owner | Bí mật + cài đặt (riêng) |
+| M4 | Gemini đã bật (đọc CSDL 28/12: OpenAI và DeepSeek gọi thẳng đang tắt). Chữ trang riêng tư đã Owner duyệt 31/12 (PR chờ duyệt gộp). Còn: Owner thêm `OPENAI_API_KEY` (tùy chọn `DEEPSEEK_API_KEY`) trong Supabase Secrets; chưa route nào dùng OpenAI | Owner | Bí mật + cài đặt (riêng) |
 | M5 | ✅ Xong 28/12/2026: deploy 11 hàm, SQL [`PACKET_publish_v2.sql`](release/sonnet-5-6-default-2026-12-28/PACKET_publish_v2.sql) (mã băm `a9c794fb…9866`; gói gốc không chạy vì hai route vừa phát hành lại), thử thật persona_chat đạt. Hoàn tác: [`PACKET_rollback.sql`](release/sonnet-5-6-default-2026-12-28/PACKET_rollback.sql) chỉ khi Owner duyệt | — | — |
 
 ### Trần chi phí mỗi lượt (26/12/2026) — xong, còn hạng «Tri thức sâu»
