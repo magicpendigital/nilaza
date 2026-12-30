@@ -669,6 +669,25 @@
       "featurePlans": [
         "docs/feature-plans/astro-card-design-2026-12-29.json"
       ]
+    },
+    {
+      "id": "astro-card-v2-2026-12-30",
+      "title": "Thẻ bản đồ sao · bản 2 (nháp 30/12/2026): thẻ dựng bằng bộ tính thật, thẻ rút gọn miễn phí khi chưa có giờ sinh, lời mời người thân, giá Premium và thẻ cho người khác, đặt hình nền",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-astro-card-v2-2026-12-30",
+      "screens": [
+        "Đọc trước (bản 2): sáu thay đổi, bảng các bảng, quyết định của Owner, số liệu thật, câu hỏi mở, điều chưa kiểm chứng",
+        "Thẻ đầy đủ dựng lại bằng bộ tính thật: ba mẫu ở khổ hình nền, in và story; công tắc «Hiện chi tiết vị trí»; thử màn khóa; tên dài",
+        "Thẻ rút gọn miễn phí khi chưa có giờ sinh chính xác: lối vào, ba biến thể, xem trước, hoàn tất, thêm giờ sinh rồi xem thẻ đầy đủ, thẻ rút gọn khổ story",
+        "Gửi lời mời cho người thân: «Tạo xong», soạn lời mời, màn người nhận (đã cài, chưa cài, thẻ được tặng, trang web máy không phải Android)",
+        "Giá Premium, thẻ cho chính mình và thẻ cho người khác (chưa bán cho tới khi Owner quyết hoàn tiền và hết hạn)",
+        "Đặt hình nền và màn hình khóa: chọn nơi đặt, mô phỏng, hoàn tất, máy không hỗ trợ, lỗi, chữ 150%"
+      ],
+      "status": "draft",
+      "approvedOn": null,
+      "approvalNote": "Bản vẽ nháp 30/12/2026 sau vòng hội đồng khách hàng giả định (5 persona, vòng 1 và kiểm lại). Chưa Owner duyệt. Chữ mới đều là nháp chờ nilaza-content-review và Owner. Không mở bán thẻ cho người thân cho tới khi Owner quyết chính sách hoàn tiền và hết hạn.",
+      "featurePlans": [
+        "docs/feature-plans/astro-card-design-v2-2026-12-30.json"
+      ]
     }
   ]
 }

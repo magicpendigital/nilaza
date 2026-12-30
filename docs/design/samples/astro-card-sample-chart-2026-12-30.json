@@ -1,0 +1,225 @@
+{
+  "note": "Số liệu mẫu do bộ tính thật của app (packages/astrology-core, candidate, chưa kiểm chứng độc lập) tính cho ngày giờ nơi sinh HƯ CẤU dùng để vẽ bản mẫu. Không phải của người thật.",
+  "calculationVersion": "nilaza-a3-utc-tt-2",
+  "engine": "astronomy-engine 2.1.19",
+  "input": {
+    "date": "1993-06-07",
+    "time": "20:45",
+    "place": "Đà Lạt (GeoNames 1584071)",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "precision": "exact"
+  },
+  "houseSystem": "whole-sign",
+  "placements": [
+    {
+      "body": "sun",
+      "sign": "gemini",
+      "degreeInSign": 16.81,
+      "longitude": 76.81,
+      "retrograde": false
+    },
+    {
+      "body": "moon",
+      "sign": "capricorn",
+      "degreeInSign": 24.21,
+      "longitude": 294.21,
+      "retrograde": false
+    },
+    {
+      "body": "mercury",
+      "sign": "cancer",
+      "degreeInSign": 8.72,
+      "longitude": 98.72,
+      "retrograde": false
+    },
+    {
+      "body": "venus",
+      "sign": "taurus",
+      "degreeInSign": 1.08,
+      "longitude": 31.08,
+      "retrograde": false
+    },
+    {
+      "body": "mars",
+      "sign": "leo",
+      "degreeInSign": 21.09,
+      "longitude": 141.09,
+      "retrograde": false
+    },
+    {
+      "body": "jupiter",
+      "sign": "libra",
+      "degreeInSign": 4.82,
+      "longitude": 184.82,
+      "retrograde": false
+    },
+    {
+      "body": "saturn",
+      "sign": "pisces",
+      "degreeInSign": 0.32,
+      "longitude": 330.32,
+      "retrograde": false
+    },
+    {
+      "body": "uranus",
+      "sign": "capricorn",
+      "degreeInSign": 21.5,
+      "longitude": 291.5,
+      "retrograde": true
+    },
+    {
+      "body": "neptune",
+      "sign": "capricorn",
+      "degreeInSign": 20.63,
+      "longitude": 290.63,
+      "retrograde": true
+    },
+    {
+      "body": "pluto",
+      "sign": "scorpio",
+      "degreeInSign": 23.51,
+      "longitude": 233.51,
+      "retrograde": true
+    }
+  ],
+  "angles": [
+    {
+      "body": "ascendant",
+      "sign": "capricorn",
+      "degreeInSign": 24.04,
+      "longitude": 294.04
+    },
+    {
+      "body": "midheaven",
+      "sign": "scorpio",
+      "degreeInSign": 2.87,
+      "longitude": 212.87
+    }
+  ],
+  "houses": [
+    {
+      "house": 1,
+      "sign": "capricorn"
+    },
+    {
+      "house": 2,
+      "sign": "aquarius"
+    },
+    {
+      "house": 3,
+      "sign": "pisces"
+    },
+    {
+      "house": 4,
+      "sign": "aries"
+    },
+    {
+      "house": 5,
+      "sign": "taurus"
+    },
+    {
+      "house": 6,
+      "sign": "gemini"
+    },
+    {
+      "house": 7,
+      "sign": "cancer"
+    },
+    {
+      "house": 8,
+      "sign": "leo"
+    },
+    {
+      "house": 9,
+      "sign": "virgo"
+    },
+    {
+      "house": 10,
+      "sign": "libra"
+    },
+    {
+      "house": 11,
+      "sign": "scorpio"
+    },
+    {
+      "house": 12,
+      "sign": "sagittarius"
+    }
+  ],
+  "houseOfBody": {
+    "sun": 6,
+    "moon": 1,
+    "mercury": 7,
+    "venus": 5,
+    "mars": 8,
+    "jupiter": 10,
+    "saturn": 3,
+    "uranus": 1,
+    "neptune": 1,
+    "pluto": 11
+  },
+  "aspectCount": 9,
+  "noBirthTimeVariants": [
+    {
+      "date": "1993-06-07",
+      "description": "Cả ngày: Mặt Trời Song Tử, Mặt Trăng Ma Kết (cả hai chắc chắn)",
+      "possibleSigns": {
+        "sun": [
+          "gemini"
+        ],
+        "moon": [
+          "capricorn"
+        ]
+      },
+      "placementsReturned": 0,
+      "anglesReturned": 0,
+      "housesReturned": 0
+    },
+    {
+      "date": "1993-06-22",
+      "description": "Mặt Trời Cự Giải chắc chắn; Mặt Trăng đổi cung trong ngày (Cự Giải sang Sư Tử): không nêu cung Mặt Trăng",
+      "possibleSigns": {
+        "sun": [
+          "cancer"
+        ],
+        "moon": [
+          "cancer",
+          "leo"
+        ]
+      },
+      "placementsReturned": 0,
+      "anglesReturned": 0,
+      "housesReturned": 0
+    },
+    {
+      "date": "1993-06-21",
+      "description": "Mặt Trời đổi cung trong ngày (Song Tử sang Cự Giải): không nêu cung Mặt Trời; Mặt Trăng Cự Giải chắc chắn",
+      "possibleSigns": {
+        "sun": [
+          "gemini",
+          "cancer"
+        ],
+        "moon": [
+          "cancer"
+        ]
+      },
+      "placementsReturned": 0,
+      "anglesReturned": 0,
+      "housesReturned": 0
+    }
+  ],
+  "signVi": {
+    "aries": "Bạch Dương",
+    "taurus": "Kim Ngưu",
+    "gemini": "Song Tử",
+    "cancer": "Cự Giải",
+    "leo": "Sư Tử",
+    "virgo": "Xử Nữ",
+    "libra": "Thiên Bình",
+    "scorpio": "Bọ Cạp",
+    "sagittarius": "Nhân Mã",
+    "capricorn": "Ma Kết",
+    "aquarius": "Bảo Bình",
+    "pisces": "Song Ngư"
+  }
+}
