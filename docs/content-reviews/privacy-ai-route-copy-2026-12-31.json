@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "batchId": "privacy-ai-route-copy-2026-12-31",
+  "feature": "Trang «Ai đọc được chuyện bạn kể»: hai câu về nơi tin nhắn đi và việc lưu dữ liệu, sửa cho đúng tuyến AI đang chạy",
+  "dataFiles": [
+    "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json",
+    "apps/mobile/src/features/privacy/whoReadsCopy.ts"
+  ],
+  "reviewedAt": "2026-12-31",
+  "editor": "editor-in-chief agent (Claude Code, phiên này)",
+  "drafter": "Người điều phối viết bản đề xuất; hai reviewer là sub-agent độc lập, khác người soạn",
+  "panel": [
+    "language-translation",
+    "safety-ethics",
+    "sources-rights"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "scope": "c4.ai.body và c4.retain.body (vi + en), bản đề xuất đầu",
+      "verdict": "REVISE",
+      "note": "Ngôn ngữ: tách ý sau dấu chấm phẩy, thống nhất «chuyển sang nhà cung cấp khác». Nguồn/an toàn: danh sách {providerList} dễ bị hiểu là mọi bên đều nhận tin nhắn; chỉ đường OpenRouter được yêu cầu không lưu, đường tới nhà cung cấp chính thì không; «thường là Anthropic» sẽ sai khi đổi tuyến; thiếu các tính năng AI khác. Không có BLOCK."
+    },
+    {
+      "round": 2,
+      "scope": "Bản đã chỉnh theo reviewer, phương án A (không gọi tên nhà cung cấp chính)",
+      "verdict": "REVISE-then-adopted",
+      "note": "Chữ cuối do người điều phối ghép từ đề xuất của hai reviewer, chưa qua vòng rà thứ hai; Owner duyệt bản này ngày 31/12/2026."
+    }
+  ],
+  "changedStrings": [
+    {
+      "k": "c4.ai.body",
+      "previousVi": "Có, để trả lời bạn. Khi bạn nhắn cho Oracle hoặc một Người dẫn, tin nhắn đi qua máy chủ Nilaza tới một nhà cung cấp AI, thường qua OpenRouter (một dịch vụ trung gian), rồi tới mô hình viết câu trả lời. Nilaza dùng nhiều nhà cung cấp, hiện gồm {providerList}; khi một bên gặp lỗi, Nilaza có thể chuyển sang bên khác. Danh sách này có thể thay đổi.",
+      "previousEn": "Yes, to reply to you. When you message the Oracle or a Guide, the message goes through the Nilaza server to an AI provider, usually via OpenRouter (an intermediary service), and then to the model that writes the reply. Nilaza uses several providers, currently including {providerList}; if one has a problem, Nilaza may switch to another. This list may change."
+    },
+    {
+      "k": "c4.retain.body",
+      "previousVi": "Khi gửi tin nhắn trò chuyện qua OpenRouter, Nilaza yêu cầu chỉ chọn nơi chạy mô hình có chính sách không lưu và không thu thập dữ liệu. Thực tế mỗi nhà cung cấp giữ gì và trong bao lâu còn do điều khoản của họ, và Nilaza chưa xác nhận được điều này.",
+      "previousEn": "When chat messages are sent through OpenRouter, Nilaza asks to use only providers whose policy is not to store or collect data. What each provider actually keeps, and for how long, depends on its own terms, and Nilaza has not confirmed this yet."
+    }
+  ],
+  "notVerified": [
+    "Người rà đều là AI; không có chuyên gia con người (luật, ngôn ngữ).",
+    "Tuyến «Anthropic chính, OpenRouter dự phòng» đo ngày 28/12/2026 trên chat persona (10/10 lượt tới Anthropic); các tính năng AI khác chưa gọi thật với tuyến này.",
+    "Chính sách lưu trữ và huấn luyện của từng nhà cung cấp chưa xác nhận; chữ trên trang nói rõ điều đó.",
+    "Chưa kiểm hiển thị trên máy thật; cần bản build mới."
+  ],
+  "ownerDecision": {
+    "status": "owner-approved-revised-strings",
+    "note": "Owner duyệt hướng sửa ngày 31/12/2026 («Đồng ý») và chọn phương án A (không gọi tên nhà cung cấp chính) sau khi xem bản đã chỉnh theo reviewer. Danh sách {providerList} vẫn giữ OpenAI theo lựa chọn trước của Owner."
+  }
+}
