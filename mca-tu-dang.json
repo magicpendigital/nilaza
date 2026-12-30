@@ -1,0 +1,26 @@
+{
+  "phien_ban": 1,
+  "luat": [
+    "packages/growth-nilaza/content-engine/policy.json",
+    "packages/growth-nilaza/content-engine/calibration.json",
+    "packages/growth-nilaza/content-engine/dat-chu.py",
+    "packages/growth-nilaza/brand-data/brand-data.json",
+    "scripts/brand-data.mjs",
+    "scripts/content-engine.mjs",
+    "scripts/content-engine-auto.mjs"
+  ],
+  "dong": [
+    {
+      "ma": "chua-gui",
+      "ten": "Chưa gửi"
+    },
+    {
+      "ma": "la-bai-ke-chuyen",
+      "ten": "Lá bài kể chuyện"
+    },
+    {
+      "ma": "gui-cho-dua-ban",
+      "ten": "Gửi cho đứa bạn"
+    }
+  ]
+}

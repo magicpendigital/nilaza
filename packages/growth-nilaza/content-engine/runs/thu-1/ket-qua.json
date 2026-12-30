@@ -1,0 +1,594 @@
+{
+ "runId": "thu-1",
+ "startedAt": "2026-12-30T10:29:04.236Z",
+ "policyVersion": 1,
+ "policyOnMain": false,
+ "brief": {
+  "line": "chua-gui",
+  "seeds": [
+   "mèo nằm lên sổ",
+   "giỏ đồ chưa gấp",
+   "chìa khóa để quên"
+  ],
+  "lenses": [
+   "dao-dien",
+   "dua-ban",
+   "quan-sat"
+  ],
+  "cards": [
+   "Three of Pentacles",
+   "Page of Wands",
+   "Ace of Swords",
+   "King of Swords",
+   "Knight of Swords",
+   "The Devil"
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "candidates": [
+    {
+     "text": "Hôm nay quyết rồi.\nViết xong trang nhật ký này\nlà nhắn xin nghỉ.",
+     "caption": "Con mèo đâu biết bạn sắp quyết chuyện gì, nó chỉ biết trang giấy đang ấm. Ngồi chờ nó dậy thêm một lúc cũng là được nghĩ thêm một lúc. Nhà bạn có ai hay bị mèo giữ lại vậy không?",
+     "scene": "Phòng khách buổi sáng, nhìn từ trên xuống. Cô gái tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt ngồi khoanh chân bên bàn trà, tay cầm bút lơ lửng. Một con mèo mướp nằm dài, ngủ say chiếm trọn trang nhật ký đang mở, chỉ lộ ra dòng ngày tháng. Bên cạnh là điện thoại úp mặt và cốc trà còn bốc khói.",
+     "prop": "cuốn nhật ký bị mèo nằm lên",
+     "premise": "Quyết tâm viết xong trang nhật ký rồi hành động, nhưng mèo đã nằm lên trang giấy trước.",
+     "factors": {
+      "scene": "phong-khach",
+      "telling": "mot-khoanh-khac",
+      "camera": "tu-tren-xuong",
+      "time": "buoi-sang",
+      "openEmotion": "tu-tin-qua",
+      "closeEmotion": "buon-cuoi",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-tren-trai",
+      "sound": "khong"
+     },
+     "id": "v1-1a",
+     "line": "chua-gui",
+     "writer": 0,
+     "seed": "mèo nằm lên sổ",
+     "blocked": [
+      "đồ vật chính trùng fb-06-nhat-ky"
+     ]
+    },
+    {
+     "text": "Rút một lá cho dứt khoát.\nLá nào ra thì làm theo.",
+     "caption": "Đến lá thứ mấy thì bạn nhận ra mình đang chờ một lá cụ thể? Lúc đó có thể bạn đã có câu trả lời rồi. Lá bài chỉ ngồi cùng cho đỡ trống. Gửi cho người bạn hay rút lại bài.",
+     "scene": "Quán cà phê buổi trưa, khung toàn thân. Cô gái tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt ngồi bên bàn gỗ nhỏ cạnh cửa sổ, đang rút thêm một lá. Cạnh tay là một chồng cao lá bài đã rút rồi đặt lại, tất cả đều úp mặt sau. Ly cà phê đá đã tan gần hết.",
+     "prop": "chồng lá bài đã rút lại nhiều lần",
+     "premise": "Nói rút một lá cho dứt khoát nhưng cứ rút mãi cho tới khi ra lá mình muốn.",
+     "factors": {
+      "scene": "quan-xa",
+      "telling": "mot-khoanh-khac",
+      "camera": "toan-than",
+      "time": "trua",
+      "openEmotion": "tu-tin-qua",
+      "closeEmotion": "to-mo",
+      "technique": "phong-dai",
+      "layout": "chu-tren-phai",
+      "sound": "lat-bai"
+     },
+     "id": "v1-1b",
+     "line": "chua-gui",
+     "writer": 0,
+     "seed": "mèo nằm lên sổ",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1b",
+      "total": 15,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       1,
+       2,
+       2
+      ],
+      "novelty": 2,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Caption dài và câu cuối \"Gửi cho người bạn hay rút lại bài\" lủng củng, lại như đang chỉ ra đáp án; để ly cà phê đá tan và chồng bài úp kể, cắt còn một câu.",
+       "Đọc riêng chữ trên hình dễ tưởng trang khuyên làm theo bài, thêm một câu nhỏ «Thôi, lá vừa rồi không tính» để lộ ngay chuyện tự mặc cả với mình.",
+       "Chữ trên hình đứng riêng thì đọc như lời khuyên làm theo lá bài, nên thêm dòng thứ ba kiểu 'Lá thứ mười bốn rồi.' để tự lật lại ngay trên hình."
+      ],
+      "nearest": "fb-07",
+      "noveltyWhy": "Cơ chế đùa mới: rút lại liên tục cho tới khi ra lá mình muốn, trong khi fb-07 là hỏi lá bài chuyện sếp.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Rút bài cho dứt khoát nhưng cứ rút thêm lá nữa, vì mình đang chờ một lá cụ thể.",
+      "Miệng bảo rút một lá thôi mà mình cứ rút mãi để gặp đúng lá mình mong.",
+      "Rút bài 'cho dứt khoát' tới cả chồng lá, rồi mới nhận ra mình đang chờ đúng một lá, tức là trong bụng đã có câu trả lời."
+     ]
+    },
+    {
+     "text": "Thiên Bình chọn áo đi phỏng vấn.\nPhân vân giữa hai màu.",
+     "caption": "Có những lựa chọn mình cân rất lâu dù hai bên gần như giống nhau. Có khi lấy cái gần tay hơn rồi đi cũng được. Có thể bạn sẽ thấy nhẹ hơn. Tag một Thiên Bình mà bạn thương.",
+     "scene": "Trong cửa hàng quần áo buổi chiều, nhìn qua vai cô gái tóc bob đen, kẹp trăng khuyết vàng, đang mặc cardigan xanh cổ vịt. Trước gương, mỗi tay cô cầm một móc áo, cả hai đều là đúng chiếc cardigan xanh cổ vịt y hệt chiếc đang mặc. Trong gương, cô nhíu mày cân nhắc rất nghiêm túc.",
+     "prop": "hai chiếc cardigan giống hệt nhau",
+     "premise": "Thiên Bình đắn đo giữa hai lựa chọn mà thật ra giống hệt nhau.",
+     "factors": {
+      "scene": "cua-hang",
+      "telling": "mot-khoanh-khac",
+      "camera": "qua-vai",
+      "time": "chieu",
+      "openEmotion": "ngai",
+      "closeEmotion": "can-dam",
+      "technique": "hieu-lam",
+      "layout": "chu-duoi",
+      "sound": "khong"
+     },
+     "id": "v1-1c",
+     "line": "chua-gui",
+     "writer": 0,
+     "seed": "mèo nằm lên sổ",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1c",
+      "total": 11,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       1,
+       2
+      ],
+      "novelty": 1,
+      "pass": false,
+      "why": [
+       "11/16, cần 13",
+       "kém bài đã duyệt chấm cùng lượt (10 so với 11)"
+      ],
+      "notes": [
+       "Bỏ \"Có thể bạn sẽ thấy nhẹ hơn\" và lời khuyên lấy cái gần tay, vì đó là hứa kết quả và dạy đời; để cảnh hai móc áo giống nhau tự nói.",
+       "Lời đăng giải thích hết trò đùa rồi còn khuyên với kêu tag, rút lại thành «Cuối cùng mặc luôn cái đang mặc» là đủ.",
+       "Lời đăng toàn câu khuôn mẫu như 'có thể bạn sẽ thấy nhẹ hơn', nên bỏ đi, rồi thêm dòng thứ ba lên hình kiểu 'Cả hai đều xanh cổ vịt.' để chữ có cú lật."
+      ],
+      "nearest": "fb-05",
+      "noveltyWhy": "Vẫn là kiểu đùa cung hoàng đạo với nét tính cách bị phóng đại như Xử Nữ ở fb-05, nhưng khác nét tính cách và khác chuyện.",
+      "stop": 1
+     },
+     "flip": false,
+     "retell": [
+      "Cô gái Thiên Bình cầm hai chiếc áo y hệt nhau mà vẫn phân vân đi phỏng vấn.",
+      "Cô bạn Thiên Bình chọn áo phỏng vấn mà ba cái áo nhìn y chang nhau.",
+      "Thiên Bình đứng trước gương phân vân giữa hai chiếc cardigan giống hệt nhau, giống luôn cả chiếc đang mặc."
+     ]
+    },
+    {
+     "text": "Bốc được lá The Lovers.\nBốc thêm hai chiếc tất trong giỏ.\nHai đứa này cũng đang tìm nhau.",
+     "caption": "Còn một đứa sọc ngang. Ai phơi đồ sân thượng hôm qua có gặp nó không?",
+     "scene": "Buổi sáng ngoài ban công, cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, ngồi xổm bên giỏ đồ chưa gấp. Cô vừa nhặt được hai chiếc tất hình quả lê giống hệt nhau. Một lá Tarot úp trên ghế thấp cạnh giỏ.",
+     "prop": "Giỏ đồ chưa gấp",
+     "premise": "Vừa rút The Lovers, cô ngồi ghép đôi cho đám tất trong giỏ đồ.",
+     "factors": {
+      "scene": "ban-cong",
+      "telling": "mot-khoanh-khac",
+      "camera": "toan-than",
+      "time": "buoi-sang",
+      "openEmotion": "met-nhe",
+      "closeEmotion": "buon-cuoi",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-tren-trai",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-2a",
+     "line": "chua-gui",
+     "writer": 1,
+     "seed": "giỏ đồ chưa gấp",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2a",
+      "total": 15,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       2,
+       1
+      ],
+      "novelty": 2,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Câu \"Hai đứa này cũng đang tìm nhau\" hơi cố đùa; bỏ đi và để chiếc tất sọc ngang ở caption làm điểm nhấn.",
+       "Hai chiếc tất đã thành đôi mà chữ vẫn bảo đang tìm nhau, đổi thành «Đôi này tìm được nhau rồi» cho khớp hình.",
+       "Hình đặt ở ban công mà lời đăng hỏi người phơi đồ trên sân thượng, nên sửa cho cùng một chỗ."
+      ],
+      "nearest": "fb-04",
+      "noveltyWhy": "Chơi chữ The Lovers với việc ghép đôi tất, chưa bài cũ nào có; fb-04 chỉ gần ở chỗ lá bài đi cùng đồ vật nhỏ.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Rút The Lovers xong nhặt được hai chiếc tất giống nhau trong giỏ đồ, còn một chiếc sọc ngang đang lạc.",
+      "Vừa bốc The Lovers xong thì mình cũng tìm được một đôi tất cho nhau.",
+      "Rút được lá The Lovers, ngoài ban công lại nhặt được đúng hai chiếc tất cùng đôi, còn một chiếc sọc ngang thì vẫn mất tích."
+     ]
+    },
+    {
+     "text": "— Hai vị kem này em thích vị nào hơn?\n— Em cung Thiên Bình.\n— À. Chị lấy hai muỗng cho em thử lại nhé.",
+     "caption": "Chị nhớ cả vị lần trước tao chọn. Tao thì quên rồi.",
+     "scene": "Trưa ở quầy kem, nhìn qua vai cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt. Cô còn cầm hai muỗng thử kem bé xíu. Chị bán hàng cười, chìa thêm hai muỗng mới qua tủ kính.",
+     "prop": "Muỗng thử kem",
+     "premise": "Cô vừa khai cung Thiên Bình là chị bán kem hiểu ngay chuyện chọn vị còn lâu mới xong.",
+     "factors": {
+      "scene": "cua-hang",
+      "telling": "doi-thoai",
+      "camera": "qua-vai",
+      "time": "trua",
+      "openEmotion": "ngai",
+      "closeEmotion": "buon-cuoi",
+      "technique": "phong-dai",
+      "layout": "chu-tren-phai",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-2b",
+     "line": "chua-gui",
+     "writer": 1,
+     "seed": "giỏ đồ chưa gấp",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2b",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 0,
+      "pass": false,
+      "why": [
+       "ý đã có ở bài trước"
+      ],
+      "notes": [
+       "Caption \"Chị nhớ cả vị lần trước tao chọn. Tao thì quên rồi.\" hơi khó hiểu; viết lại rõ ràng hơn.",
+       "Câu trả lời bằng cung hoàng đạo nghe hơi diễn, để chị bán kem quen mặt tự hỏi «Lại phân vân như lần trước hả em?» sẽ tự nhiên hơn.",
+       "Muốn câu 'chị nhớ cả vị lần trước' có sức nặng hơn thì hình nên có thêm chi tiết chị chỉ đúng vị cũ."
+      ],
+      "nearest": "v1-1c",
+      "noveltyWhy": "Cùng một trò đùa với v1-1c: Thiên Bình không chọn nổi giữa hai thứ gần như giống nhau, chỉ đổi từ áo sang kem.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Em cung Thiên Bình không chọn nổi vị kem, chị bán hàng lặng lẽ đưa thêm hai muỗng thử.",
+      "Chị bán kem nghe mình là Thiên Bình thì cho thử lại cả hai vị luôn.",
+      "Bị hỏi thích vị kem nào thì trả lời 'em cung Thiên Bình', chị bán hàng hiểu ý liền đưa thêm hai muỗng cho thử lại."
+     ]
+    },
+    {
+     "text": "Hồi tháng Ba viết trong nhật ký:\n“Ước gì có nhà riêng.”\nHôm nay đứng trước cửa nhà riêng.\nMuốn qua nhà má ngủ.",
+     "caption": "Má bảo cái gối của tao vẫn nằm bên trái. Bên phải giờ có con mèo.",
+     "scene": "Chập tối ở cửa căn hộ mới, cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, đứng giữa mấy thùng chuyển nhà. Tay cô giữ chiếc chìa khóa vừa tra vào ổ, đầu hơi ngoảnh về phía thang máy.",
+     "prop": "Chìa khóa nhà mới",
+     "premise": "Đứng trước căn nhà từng ao ước trong nhật ký, cô phân vân có nên về ngủ ké má ngay đêm đầu tiên.",
+     "factors": {
+      "scene": "cua-nha",
+      "telling": "truoc-sau",
+      "camera": "nua-nguoi",
+      "time": "toi",
+      "openEmotion": "phan-van",
+      "closeEmotion": "am",
+      "technique": "loi-noi-that",
+      "layout": "chu-tren-trai",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-2c",
+     "line": "chua-gui",
+     "writer": 1,
+     "seed": "giỏ đồ chưa gấp",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2c",
+      "total": 16,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 2,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Phần buồn còn hơi bỏ lửng; thêm một chi tiết ấm nhỏ ở chữ trên hình để người đọc thấy nhẹ hơn khi đọc xong.",
+       "Chi tiết cái gối rất đắt nhưng dễ bị lướt mất, đưa lời má lên hình dưới dạng tin nhắn nhỏ.",
+       "Hình là cảnh chập tối, có thể thêm một khung sáng hôm sau để khớp dấu hiệu đêm sang sáng của trang, phần chữ thì giữ nguyên."
+      ],
+      "nearest": "fb-06",
+      "noveltyWhy": "Chuyện mới: ước có nhà riêng rồi lại muốn về nhà má. fb-06 chỉ gần ở chỗ có nhật ký.",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Tháng Ba ước có nhà riêng, giờ đứng trước cửa nhà riêng lại muốn về nhà má ngủ.",
+      "Mãi mới có nhà riêng mà tối đầu tiên mình lại muốn về ngủ với má.",
+      "Hồi tháng Ba ước có nhà riêng, giờ đứng trước cửa nhà riêng rồi lại muốn về nhà má ngủ, mà chỗ bên phải gối giờ là của con mèo."
+     ]
+    },
+    {
+     "text": "Lá bài bảo: tin trực giác.\nTrực giác bảo: lên xem bếp tắt chưa.\nLần thứ ba.",
+     "caption": "Trước khi ra cửa, ai cũng có một thứ phải kiểm tra thêm lần nữa. Nếu hôm nay bạn đang đứng trước một quyết định, có thể bạn sẽ thấy nhẹ hơn khi cho mình đi một bước thôi, rồi tính tiếp.",
+     "scene": "cua-nha",
+     "prop": "chìa khóa cắm trong ổ khóa cửa",
+     "premise": "Lá bài dặn tin trực giác, còn trực giác thì cứ quay lên kiểm tra bếp lần thứ ba.",
+     "factors": {
+      "scene": "cua-nha",
+      "telling": "mot-khoanh-khac",
+      "camera": "toan-than",
+      "time": "sang-som",
+      "openEmotion": "ngai",
+      "closeEmotion": "buon-cuoi",
+      "technique": "hieu-lam",
+      "layout": "chu-tren-trai",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-3a",
+     "line": "chua-gui",
+     "writer": 2,
+     "seed": "chìa khóa để quên",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3a",
+      "total": 10,
+      "items": [
+       2,
+       2,
+       0,
+       1,
+       1,
+       1,
+       1
+      ],
+      "novelty": 2,
+      "pass": false,
+      "why": [
+       "10/16, cần 13",
+       "mục «kết nhẹ hơn» bằng 0",
+       "kém bài đã duyệt chấm cùng lượt (8 so với 11)"
+      ],
+      "notes": [
+       "Caption khuyên \"cho mình đi một bước\" và hứa \"sẽ thấy nhẹ hơn\" là lên lớp; thay bằng một câu kể cụ thể như đã khóa cửa mà vẫn kéo thử tay nắm.",
+       "Đang nói chuyện kiểm tra bếp lại chuyển sang khuyên cách ra quyết định, thay đoạn đó bằng một chi tiết thật như «Điện thoại mình có hẳn một album ảnh núm bếp».",
+       "Câu 'có thể bạn sẽ thấy nhẹ hơn khi cho mình đi một bước thôi' vừa sáo vừa lạc ý, nên bỏ đi, giữ lại câu kiểm tra trước khi ra cửa, và thay mã hình 'cua-nha' bằng cảnh cụ thể."
+      ],
+      "nearest": "fb-01",
+      "noveltyWhy": "Mới ở chỗ trực giác bị chứng kiểm tra bếp lặp lại phá đám, khác hẳn việc ưu tiên bữa tối ở fb-01.",
+      "stop": 1
+     },
+     "flip": true,
+     "retell": [
+      "Lá bài bảo tin trực giác, trực giác bảo quay lên xem bếp tắt chưa, lần thứ ba.",
+      "Trực giác của mình cứ giục quay lại kiểm tra bếp đến lần thứ ba.",
+      "Lá bài bảo tin trực giác, còn trực giác thì bắt quay lên xem bếp tắt chưa lần thứ ba."
+     ]
+    },
+    {
+     "text": "Kim Ngưu đọc thực đơn 11 phút.\nRồi gọi lại món tuần trước.\nĐã cân nhắc kỹ.",
+     "caption": "Ai quanh bạn cũng có một người luôn nói \"để xem đã\" rồi gọi \"như cũ\". Có khi quen cũng là một lựa chọn, và chọn xong thì ăn ngon là được.",
+     "scene": "quan-xa",
+     "prop": "thực đơn",
+     "premise": "Kim Ngưu cân nhắc cả thực đơn rồi chọn lại đúng món cũ, và coi đó là đã suy nghĩ kỹ.",
+     "factors": {
+      "scene": "quan-xa",
+      "telling": "truoc-sau",
+      "camera": "tu-tren-xuong",
+      "time": "trua",
+      "openEmotion": "to-mo",
+      "closeEmotion": "am",
+      "technique": "dem-so",
+      "layout": "chu-duoi",
+      "sound": "khong"
+     },
+     "id": "v1-3b",
+     "line": "chua-gui",
+     "writer": 2,
+     "seed": "chìa khóa để quên",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3b",
+      "total": 12,
+      "items": [
+       2,
+       2,
+       1,
+       1,
+       2,
+       1,
+       2
+      ],
+      "novelty": 1,
+      "pass": false,
+      "why": [
+       "12/16, cần 13"
+      ],
+      "notes": [
+       "Caption mở đầu bằng \"Ai quanh bạn cũng có một người\" nghe chung chung và kết bằng lời khuyên; thay bằng một món ăn cụ thể và để câu chữ trên hình tự kết.",
+       "Đoạn «Có khi quen cũng là một lựa chọn» nghe như cố rút ra bài học, kết ở «Đã cân nhắc kỹ» duyên hơn.",
+       "Câu 'Ai quanh bạn cũng có một người' lủng củng, 'quen cũng là một lựa chọn' thì sáo, nên bỏ cả hai, thay bằng một chi tiết như chị phục vụ ghi sẵn món, và thay mã hình 'quan-xa' bằng cảnh cụ thể."
+      ],
+      "nearest": "v1-1c",
+      "noveltyWhy": "Cùng khuôn đùa cung hoàng đạo cân nhắc rất lâu rồi kết quả như không cân nhắc (giống v1-1c), nhưng khác cung, khác chuyện món ăn.",
+      "stop": 1
+     },
+     "flip": true,
+     "retell": [
+      "Kim Ngưu đọc thực đơn 11 phút rồi vẫn gọi lại món tuần trước, và bảo đã cân nhắc kỹ.",
+      "Bạn Kim Ngưu của mình xem thực đơn cả buổi rồi vẫn gọi món cũ.",
+      "Kim Ngưu đọc thực đơn 11 phút rồi gọi lại đúng món tuần trước."
+     ]
+    },
+    {
+     "text": "Mở tủ lạnh lần thứ ba.\nVẫn không có câu trả lời trong đó.\nLá bài úp trên bàn thì có thể.",
+     "caption": "Tủ lạnh sáng đèn lúc khuya, mình đứng đó như đang chờ nó nói giúp. Nếu bạn đã mở ba lần, có thể ngồi xuống với một lá bài còn úp và một trang giấy trắng. Chưa cần lật vội.",
+     "scene": "bep",
+     "prop": "tủ lạnh đang mở và lá bài úp trên bàn bếp",
+     "premise": "Mở tủ lạnh ba lần để tìm câu trả lời, trong khi lá bài úp ngoài bàn mới là thứ còn chờ mình.",
+     "factors": {
+      "scene": "bep",
+      "telling": "mot-khoanh-khac",
+      "camera": "qua-vai",
+      "time": "khuya",
+      "openEmotion": "met-nhe",
+      "closeEmotion": "to-mo",
+      "technique": "liet-ke",
+      "layout": "chu-tren-phai",
+      "sound": "khong"
+     },
+     "id": "v1-3c",
+     "line": "chua-gui",
+     "writer": 2,
+     "seed": "chìa khóa để quên",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3c",
+      "total": 11,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       1,
+       1,
+       1
+      ],
+      "novelty": 1,
+      "pass": false,
+      "why": [
+       "11/16, cần 13",
+       "kém bài đã duyệt chấm cùng lượt (10 so với 11)"
+      ],
+      "notes": [
+       "Caption khuyên \"có thể ngồi xuống với một lá bài\" nghe như hướng dẫn; kể lại cảnh ánh đèn tủ lạnh trong bếp khuya rồi dừng, đừng chỉ cách làm.",
+       "Câu cuối trên hình khiến mình tưởng lá bài có thể trả lời thay mình, đổi thành «Hay viết thử xem mình đang muốn hỏi gì?».",
+       "Câu 'Lá bài úp trên bàn thì có thể' ngầm nói lá bài có đáp án, sai tinh thần tự ngẫm, nên đổi thành 'Trang giấy trắng thì có thể', đồng thời thay mã hình 'bep' bằng cảnh cụ thể."
+      ],
+      "nearest": "v1-3a",
+      "noveltyWhy": "Cùng kiểu lặp hành động lần thứ ba để tìm câu trả lời như v1-3a, và hướng về lá bài như fb-01, nhưng đổi sang chuyện tủ lạnh.",
+      "stop": 1
+     },
+     "flip": true,
+     "retell": [
+      "Mở tủ lạnh lần thứ ba vẫn không có câu trả lời, nên ngồi với lá bài còn úp.",
+      "Khuya rồi mình cứ mở tủ lạnh tìm câu trả lời trong khi trên bàn còn một lá bài chưa lật.",
+      "Nửa đêm mở tủ lạnh lần thứ ba mà vẫn không tìm ra câu trả lời, nên được rủ ngồi xuống với một lá bài úp và trang giấy trắng."
+     ]
+    }
+   ],
+   "lostWriters": [],
+   "judges": {
+    "valid": [
+     "sonnet",
+     "codex",
+     "opus"
+    ],
+    "dropped": [],
+    "lost": []
+   }
+  }
+ ],
+ "winner": {
+  "text": "Hồi tháng Ba viết trong nhật ký:\n“Ước gì có nhà riêng.”\nHôm nay đứng trước cửa nhà riêng.\nMuốn qua nhà má ngủ.",
+  "caption": "Má bảo cái gối của tao vẫn nằm bên trái. Bên phải giờ có con mèo.",
+  "scene": "Chập tối ở cửa căn hộ mới, cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, đứng giữa mấy thùng chuyển nhà. Tay cô giữ chiếc chìa khóa vừa tra vào ổ, đầu hơi ngoảnh về phía thang máy.",
+  "prop": "Chìa khóa nhà mới",
+  "premise": "Đứng trước căn nhà từng ao ước trong nhật ký, cô phân vân có nên về ngủ ké má ngay đêm đầu tiên.",
+  "factors": {
+   "scene": "cua-nha",
+   "telling": "truoc-sau",
+   "camera": "nua-nguoi",
+   "time": "toi",
+   "openEmotion": "phan-van",
+   "closeEmotion": "am",
+   "technique": "loi-noi-that",
+   "layout": "chu-tren-trai",
+   "sound": "tieng-canh"
+  },
+  "id": "v1-2c",
+  "line": "chua-gui",
+  "writer": 1,
+  "seed": "giỏ đồ chưa gấp",
+  "blocked": [],
+  "verdict": {
+   "id": "v1-2c",
+   "total": 16,
+   "items": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "novelty": 2,
+   "pass": true,
+   "why": [],
+   "notes": [
+    "Phần buồn còn hơi bỏ lửng; thêm một chi tiết ấm nhỏ ở chữ trên hình để người đọc thấy nhẹ hơn khi đọc xong.",
+    "Chi tiết cái gối rất đắt nhưng dễ bị lướt mất, đưa lời má lên hình dưới dạng tin nhắn nhỏ.",
+    "Hình là cảnh chập tối, có thể thêm một khung sáng hôm sau để khớp dấu hiệu đêm sang sáng của trang, phần chữ thì giữ nguyên."
+   ],
+   "nearest": "fb-06",
+   "noveltyWhy": "Chuyện mới: ước có nhà riêng rồi lại muốn về nhà má. fb-06 chỉ gần ở chỗ có nhật ký.",
+   "stop": 2
+  },
+  "flip": true,
+  "retell": [
+   "Tháng Ba ước có nhà riêng, giờ đứng trước cửa nhà riêng lại muốn về nhà má ngủ.",
+   "Mãi mới có nhà riêng mà tối đầu tiên mình lại muốn về ngủ với má.",
+   "Hồi tháng Ba ước có nhà riêng, giờ đứng trước cửa nhà riêng rồi lại muốn về nhà má ngủ, mà chỗ bên phải gối giờ là của con mèo."
+  ]
+ },
+ "ended": "Có bài đạt.",
+ "seconds": 85,
+ "calls": 8,
+ "image": {
+  "ok": true,
+  "tries": [
+   {
+    "file": "bai-1.png",
+    "failed": [
+     "handsOk",
+     "sceneOk"
+    ],
+    "problems": [
+     "Bàn tay trái buông bên hông có các ngón dính nhau, chỉ phân biệt được bốn ngón, cần vẽ lại cho rõ cấu trúc năm ngón.",
+     "Cô ấy đang cười mãn nguyện, môi hơi nhếch, nên người xem không thấy chút nhớ nhà hay lưỡng lự nào; trò đùa «muốn qua nhà má ngủ» vì vậy không ăn khớp với hình. Nên vẽ lại nét mặt hơi chần chừ, mắt nhìn về phía thang máy đầy luyến tiếc.",
+     "Chỉ có ba thùng nằm rải rác phía sau và ở góc dưới, chưa ra cảnh «đứng giữa mấy thùng chuyển nhà». Nên thêm thùng quanh chân cô, có thùng đặt sát cửa.",
+     "Chìa khóa và ổ khóa được vẽ chung thành một khối giống tay nắm cửa, khó nhận ra đây là chiếc chìa vừa tra vào ổ. Nên vẽ rõ ổ khóa và chìa đang cắm trong đó.",
+     "Chấm tròn trên cánh cửa nằm ngang ngực, trông như mắt thần đặt quá thấp hoặc một vết lạ. Nên dời lên ngang tầm mắt hoặc xóa đi.",
+     "Ánh hoàng hôn hắt lên tường hành lang, nhưng trong cảnh không có cửa sổ nào làm nguồn sáng. Nên thêm cửa sổ ở hành lang hoặc dùng ánh đèn vàng trong nhà để vẫn ra cảnh chập tối."
+    ]
+   },
+   {
+    "file": "bai-2.png",
+    "failed": [],
+    "problems": [
+     "Mép dưới cắt mất chân cô gái và nửa dưới mấy thùng carton, nên cảnh đứng giữa đống thùng chuyển nhà chưa rõ; nên thu nhỏ hoặc hạ khung để thấy đủ chân và thùng.",
+     "Thang máy chỉ có hai tấm cửa kim loại trơn, không có nút gọi hay bảng số tầng nên dễ bị nhìn thành tủ hay cửa kho; nên thêm bảng nút gọi cạnh cửa.",
+     "Nét mặt hơi ngơ ngác và trống rỗng, chưa ra vẻ nhớ nhà rõ để khớp câu chốt «Muốn qua nhà má ngủ»; nên vẽ ánh mắt lưu luyến hơn, khóe miệng hơi mếu nhẹ.",
+     "Khoảng trống màu kem giữa khối chữ và tranh khá lớn (khoảng 150px), làm bố cục rời rạc; nên kéo tranh lên hoặc cho chữ giãn dòng hơn.",
+     "Chùm chìa khóa và móc khóa quá nhỏ, khó thấy cô vừa tra chìa vào ổ; nên vẽ chìa và móc khóa to hơn, rõ hơn một chút."
+    ]
+   }
+  ]
+ }
+}

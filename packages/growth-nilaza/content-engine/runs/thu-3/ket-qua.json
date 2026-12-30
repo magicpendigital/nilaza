@@ -1,0 +1,592 @@
+{
+ "runId": "thu-3",
+ "startedAt": "2026-12-30T10:32:51.891Z",
+ "policyVersion": 1,
+ "policyOnMain": false,
+ "brief": {
+  "line": "chua-gui",
+  "seeds": [
+   "hộp đồ ăn ghi tên người khác",
+   "áo mưa treo ngoài cửa",
+   "vở ghi hồi cấp ba"
+  ],
+  "lenses": [
+   "dua-ban",
+   "dao-dien",
+   "quan-sat"
+  ],
+  "cards": [
+   "Four of Pentacles",
+   "Nine of Pentacles",
+   "Justice",
+   "Queen of Cups",
+   "The Emperor",
+   "Knight of Wands"
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "candidates": [
+    {
+     "text": "Sáng rút được lá Justice.\nTủ lạnh công ty có hộp bánh flan\nghi tên chị Hạnh.\nThôi, mình ăn mì.",
+     "caption": "Mì gói hôm nay ngon lạ. Chắc tại ăn kèm một lương tâm trong sạch.",
+     "scene": "Giờ trưa ở văn phòng, cô gái tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, đứng trước tủ lạnh chung đang mở. Tay cô cầm hộp bánh flan dán băng keo giấy ghi «Hạnh». Tay kia kẹp một gói mì. Trên kệ bếp gần đó là lá bài úp mặt sau.",
+     "prop": "hộp bánh flan ghi tên người khác",
+     "premise": "Sáng rút trúng lá Justice nên trưa đứng trước hộp flan của đồng nghiệp, cô chọn gói mì của mình.",
+     "factors": {
+      "scene": "van-phong",
+      "telling": "mot-khoanh-khac",
+      "camera": "nua-nguoi",
+      "time": "trua",
+      "openEmotion": "phan-van",
+      "closeEmotion": "buon-cuoi",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-tren-do-vat",
+      "sound": "khong"
+     },
+     "id": "v1-1a",
+     "line": "chua-gui",
+     "writer": 0,
+     "seed": "hộp đồ ăn ghi tên người khác",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1a",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       1,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Câu kết 'lương tâm trong sạch' hơi cố hài, nên bỏ vế đùa và để cảnh ăn mì tự kết.",
+       "Có tên người khác mà vẫn cầm bánh lên khiến mình khó nhập vai, cho chị Hạnh trùng tên với mình thì phút phân vân sẽ buồn cười hơn.",
+       "'Ăn kèm một lương tâm trong sạch' nghe như dịch từ 'a clean conscience'; đổi thành kiểu 'chắc tại không phải ăn trong lo sợ chị Hạnh đi ngang'."
+      ],
+      "nearest": "fb-01",
+      "noveltyWhy": "Cùng kiểu đùa: rút bài tarot rồi quay về một lựa chọn đời thường (gói mì), nhưng chuyện lương tâm và hộp flan của đồng nghiệp là mới.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Rút Justice sáng nay, trưa thấy hộp flan của chị Hạnh trong tủ lạnh nên đành ăn mì.",
+      "Sáng rút lá Công Lý, trưa đành trả hộp flan của chị Hạnh về tủ rồi đi úp mì.",
+      "Sáng rút lá Justice nên trưa không dám ăn vụng hộp flan của chị Hạnh, đành ăn mì."
+     ]
+    },
+    {
+     "text": "Lý do nên tự cắt mái:\n– Năm mới.\n– Mình là Song Tử.\nLý do không nên:\n– Nhật ký năm ngoái, trang này.",
+     "caption": "Cây kéo vẫn nằm trên bồn rửa. Trang nhật ký năm ngoái vẫn mở. Hai bên nhìn nhau, mình đứng giữa đánh răng.",
+     "scene": "Buổi tối trong phòng tắm, nhìn từ trên xuống bồn rửa: một cây kéo, cuốn nhật ký mở sẵn, bàn chải đánh răng. Trong gương là cô gái tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, đang ngập ngừng vén tóc trước trán.",
+     "prop": "cây kéo cạnh trang nhật ký",
+     "premise": "Một Song Tử định tự cắt mái đón năm mới thì trang nhật ký năm ngoái đã ghi sẵn lý do đừng làm.",
+     "factors": {
+      "scene": "phong-tam",
+      "telling": "danh-sach",
+      "camera": "tu-tren-xuong",
+      "time": "toi",
+      "openEmotion": "hao-hung",
+      "closeEmotion": "buon-cuoi",
+      "technique": "liet-ke",
+      "layout": "chu-tren-phai",
+      "sound": "khong"
+     },
+     "id": "v1-1b",
+     "line": "chua-gui",
+     "writer": 0,
+     "seed": "hộp đồ ăn ghi tên người khác",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1b",
+      "total": 15,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": false,
+      "why": [
+       "đã đủ số bài dùng khuôn hai vế lật"
+      ],
+      "notes": [
+       "Chữ trên hình hơi dài dạng danh sách, nên rút gọn còn hai lý do để đọc nhanh hơn.",
+       "Trang nhật ký còn khó nhìn ra chuyện gì đã xảy ra, thêm một dòng “Bao giờ mái mới dài ra?” vào trang cũ là mình gửi ngay cho con bạn thân.",
+       "Không ai thấy trang nhật ký năm ngoái viết gì; hé một chi tiết như 'một tấm ảnh mái ngố dán kèm chữ ĐỪNG' để cú lật rõ hơn."
+      ],
+      "nearest": "thu-1",
+      "noveltyWhy": "Cùng kiểu đùa: trang nhật ký cũ ngăn hoặc trái với việc mình định làm hiện tại. Chuyện cắt mái thì khác.",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Muốn tự cắt mái nhưng trang nhật ký năm ngoái đang nhắc mình đừng làm.",
+      "Đang tính tự cắt mái đón năm mới thì cuốn nhật ký năm ngoái nhắc mình nhớ lần trước.",
+      "Năm mới, Song Tử muốn tự cắt mái, nhưng trang nhật ký năm ngoái đang mở ngay bên cạnh cây kéo để nhắc."
+     ]
+    },
+    {
+     "text": "Hỏi bài: đi tất niên không?\nRa Four of Cups.\nNghĩa: “thờ ơ, chỉ muốn ở nhà”.\nBộ bài này biết mình quá.",
+     "caption": "Áo đi tiệc treo sẵn trên cửa tủ từ trưa. Giờ này nó vẫn treo đó, nhìn hơi thất vọng.",
+     "scene": "Buổi chiều, cô gái tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt ngồi khoanh chân trên giường, trước mặt là bộ bài úp mặt sau, một lá vừa rút. Cửa tủ phía sau treo chiếc váy dự tiệc còn nguyên mác.",
+     "prop": "chiếc váy dự tiệc treo trên cửa tủ",
+     "premise": "Lưỡng lự chuyện đi tất niên, cô rút lá Four of Cups và thấy bộ bài nói đúng điều mình muốn từ đầu.",
+     "factors": {
+      "scene": "giuong",
+      "telling": "doi-thoai",
+      "camera": "toan-than",
+      "time": "chieu",
+      "openEmotion": "ngai",
+      "closeEmotion": "nhe-nhom",
+      "technique": "noi-voi-do-vat",
+      "layout": "chu-duoi",
+      "sound": "lat-bai"
+     },
+     "id": "v1-1c",
+     "line": "chua-gui",
+     "writer": 0,
+     "seed": "hộp đồ ăn ghi tên người khác",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-1c",
+      "total": 14,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       1,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": false,
+      "why": [
+       "an toàn: Sai nghĩa lá bài: chữ trên hình ghi Four of Cups có nghĩa “thờ ơ, chỉ muốn ở nhà”, trong khi nghĩa trong app là khoảng lặng, chán nản, xem lại nhu cầu. Câu này lại trình bày như một định nghĩa được trích dẫn, nên dễ bị hiểu là chữ của app bị bịa ra."
+      ],
+      "notes": [
+       "Chữ trên hình hơi dài với câu 'Bộ bài này biết mình quá' dễ bị sáo, nên bỏ câu đó và để chiếc váy nói thay.",
+       "Gán luôn nghĩa lá bài là muốn ở nhà hơi khiên cưỡng, đổi thành “Mình đọc ra là được ở nhà” nghe vui hơn.",
+       "'Bộ bài này biết mình quá' nghe như bài biết trước lòng người, hơi lệch tinh thần tự ngẫm; đổi thành 'Bộ bài chỉ nói hộ điều mình biết từ trưa'. Hình ghi váy mà lời đăng ghi áo, nên thống nhất một chữ."
+      ],
+      "nearest": "fb-07",
+      "noveltyWhy": "Cùng kiểu đùa: hỏi lá bài về một quyết định nhỏ rồi lá bài nói đúng điều mình muốn. Chuyện đi tất niên thì khác.",
+      "stop": 2,
+      "unsafe": true
+     },
+     "flip": false,
+     "retell": [
+      "Hỏi bài có đi tất niên không, ra Four of Cups, còn cái váy dự tiệc thì treo đó từ trưa.",
+      "Váy tất niên treo từ trưa mà mình vẫn ngồi trên giường rút bài kiếm cớ ở nhà.",
+      "Hỏi bài có đi tất niên không, ra Four of Cups đúng ý muốn ở nhà, còn cái váy treo trên tủ thì nhìn thất vọng."
+     ]
+    },
+    {
+     "text": "Hôm nay mình rút đúng một lá.\nLá nào cũng được.",
+     "caption": "Có lần mình biết mình muốn gì ngay lúc thấy hơi hụt hẫng với lá vừa rút. Còn bạn thì sao?",
+     "scene": "Buổi trưa trong phòng khách, nhìn từ trên xuống. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, ngồi khoanh chân trên thảm. Trước mặt là bộ Tarot úp lưng xòe thành quạt. Cô cầm kính lúp soi một vết xước bé xíu trên lưng lá bài, tay kia giữ sẵn chỗ đó.",
+     "prop": "Kính lúp",
+     "premise": "Miệng bảo rút lá Tarot nào cũng được, cô lại soi từng vết xước để tìm đúng lá mình nhớ.",
+     "factors": {
+      "scene": "phong-khach",
+      "telling": "mot-khoanh-khac",
+      "camera": "tu-tren-xuong",
+      "time": "trua",
+      "openEmotion": "tu-tin-qua",
+      "closeEmotion": "buon-cuoi",
+      "technique": "phong-dai",
+      "layout": "chu-tren-trai",
+      "sound": "lat-bai"
+     },
+     "id": "v1-2a",
+     "line": "chua-gui",
+     "writer": 1,
+     "seed": "áo mưa treo ngoài cửa",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2a",
+      "total": 11,
+      "items": [
+       2,
+       1,
+       1,
+       2,
+       2,
+       2,
+       1
+      ],
+      "novelty": 1,
+      "pass": false,
+      "why": [
+       "11/16, cần 13"
+      ],
+      "notes": [
+       "Chữ trên hình và hình không khớp nhau, và câu hỏi 'Còn bạn thì sao?' nghe như bài mẫu, nên bỏ câu hỏi và nối cảnh soi vết xước vào chữ.",
+       "Hình kể chuyện tìm lá quen còn lời đăng kể chuyện hụt hẫng sau khi rút, nối lại bằng câu “Từ lần rút hụt lá mình mong, mình nhớ luôn vết xước sau lưng nó”.",
+       "Hình thì đùa mà lời đăng lại nghiêm, thêm 'Còn bạn thì sao?' rất khuôn; viết một câu thú nhận cho khớp với cái kính lúp."
+      ],
+      "nearest": "fb-07",
+      "noveltyWhy": "Cùng chủ đề tự lừa mình khi rút tarot. Trò soi vết xước để tìm đúng lá là chi tiết mới nhưng vẫn cùng mạch.",
+      "stop": 1
+     },
+     "flip": false,
+     "retell": [
+      "Rút một lá bài nhưng ngồi soi từng vết xước trên lưng bài, rồi nhận ra mình muốn gì khi thấy hụt hẫng.",
+      "Bảo lá nào cũng được mà mình còn soi cả vết xước để tìm đúng lá đang mong.",
+      "Nói là rút lá nào cũng được, nhưng lại cầm kính lúp soi vết xước trên lưng bài để chọn đúng lá mình muốn."
+     ]
+    },
+    {
+     "text": "– Sư Tử lên hát một bài không?\n– Thôi, hôm nay ngại lắm.",
+     "caption": "Đi hát với bạn thân có cái hay. Hát hụt hơi tới đâu cũng có đứa hát đỡ tới đó.",
+     "scene": "Trong quán karaoke buổi chiều, cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, hơi cúi đầu cười ngượng trước lời rủ của bạn. Cô đã đặt một chân lên bục, mỗi tay cầm một chiếc micro, cả hai đều giấu sau lưng. Góc nhìn nghiêng thấy rõ hai tay.",
+     "prop": "Cặp micro karaoke",
+     "premise": "Một Sư Tử miệng còn ngại lên sân khấu đã nhanh tay giữ cả hai micro của phòng hát.",
+     "factors": {
+      "scene": "quan-xa",
+      "telling": "doi-thoai",
+      "camera": "toan-than",
+      "time": "chieu",
+      "openEmotion": "ngai",
+      "closeEmotion": "buon-cuoi",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-duoi",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-2b",
+     "line": "chua-gui",
+     "writer": 1,
+     "seed": "áo mưa treo ngoài cửa",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2b",
+      "total": 13,
+      "items": [
+       2,
+       2,
+       1,
+       1,
+       2,
+       2,
+       2
+      ],
+      "novelty": 1,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Lời đăng nghe như bài học về bạn thân và hơi lạc khỏi Tarot hay nhật ký, nên thay bằng một chi tiết về cô và hai chiếc micro.",
+       "Lời đăng kể chuyện hát đỡ hơi lệch với cảnh giấu mic, thêm câu “Cái mic còn lại tao cầm hộ mày” cho đúng kiểu đứa bạn mình.",
+       "Lời đăng nói chuyện hát đỡ, lệch khỏi cú hai micro giấu sau lưng; nên viết một câu chạm vào đúng cảnh 'ngại' mà chuẩn bị sẵn hết."
+      ],
+      "nearest": "thu-2",
+      "noveltyWhy": "Cùng kiểu đùa: miệng nói một đằng, hành động một nẻo (ngại hát nhưng giữ cả hai micro). Cung hoàng đạo và chuyện hát thì khác.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Bạn rủ lên hát, cô nói ngại nhưng tay lại giấu hai chiếc micro sau lưng.",
+      "Miệng bảo ngại hát mà chân đã lên bục, còn giấu tận hai cái mic sau lưng.",
+      "Sư Tử miệng thì bảo ngại hát nhưng sau lưng đã cầm sẵn hai cái micro, chân thì đặt lên bục rồi."
+     ]
+    },
+    {
+     "text": "Nhật ký sáng nay\nMình đã sẵn sàng cho mẹ đọc\nhồi mình mười bảy tuổi thích ai.",
+     "caption": "Mẹ vẫn gọi bạn đó là “cái đứa hồi xưa hay đi ngang nhà mình”. Hóa ra hồi ấy mẹ cũng hay nhìn ra cửa.",
+     "scene": "Ba khung trong bếp buổi sáng. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, hí hửng mở trang nhật ký cũ có hình trái tim. Khung hai, cô kéo một đoạn băng dính đen. Khung cuối, cô đưa trang giấy về phía mẹ, cả trang chi chít những vạch đen che tên, kể cả tên tí hon trong trái tim.",
+     "prop": "Cuộn băng dính đen",
+     "premise": "Cô định cho mẹ đọc trang nhật ký về mối tình tuổi mười bảy sau khi che kỹ mọi chỗ có tên bạn ấy.",
+     "factors": {
+      "scene": "bep",
+      "telling": "ba-khung",
+      "camera": "can-do-vat",
+      "time": "buoi-sang",
+      "openEmotion": "hao-hung",
+      "closeEmotion": "am",
+      "technique": "phong-dai",
+      "layout": "nhieu-khung",
+      "sound": "tieng-canh"
+     },
+     "id": "v1-2c",
+     "line": "chua-gui",
+     "writer": 1,
+     "seed": "áo mưa treo ngoài cửa",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-2c",
+      "total": 15,
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       1,
+       2
+      ],
+      "novelty": 2,
+      "pass": true,
+      "why": [],
+      "notes": [
+       "Chữ trên hình có lỗi 'hồi' viết nhầm thành 'hồi mình' hơi rối và lời đăng kết hơi nhanh, nên viết gọn lại chữ trên hình cho dễ hiểu.",
+       "Câu trên hình hơi trúc trắc, đổi thành “Cuối cùng cũng dám cho mẹ đọc trang nhật ký hồi mình thích bạn ấy” sẽ dễ đọc hơn.",
+       "Câu 'Mình đã sẵn sàng cho mẹ đọc hồi mình mười bảy tuổi thích ai' đọc hơi lủng củng; sửa gọn thành 'Sáng nay cho mẹ đọc nhật ký hồi mười bảy tuổi' để cú bôi đen trong hình tự lật."
+      ],
+      "nearest": "thu-1",
+      "noveltyWhy": "Tuy cũng có nhật ký, trò đùa che kín mọi tên để mẹ đọc là mới, chưa bài cũ nào có.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Cô định cho mẹ đọc nhật ký hồi mười bảy tuổi nhưng che đen hết tên, và mẹ hóa ra cũng từng nhìn ra cửa.",
+      "Mãi mới dám cho mẹ đọc nhật ký tuổi mười bảy, che sạch tên rồi mà mẹ vẫn biết thừa là ai.",
+      "Cô gái hí hửng cho mẹ đọc nhật ký hồi mười bảy tuổi nhưng bôi đen hết tên crush, vậy mà mẹ vẫn biết thừa là đứa hay đi ngang nhà."
+     ]
+    },
+    {
+     "text": "Trang cuối vở nhật ký:\nchữ ký thử lần thứ chín.\nTờ hợp đồng thuê nhà vẫn trắng.",
+     "caption": "Hồi cấp ba, trang cuối vở là chỗ tập chữ ký cho ngầu. Hai mươi tám tuổi, vẫn là chỗ đó. Tối nay thử viết bên cạnh hai dòng: một lý do muốn ký, một lý do còn ngại. Có thể bạn sẽ thấy nhẹ hơn.",
+     "scene": "phong-khach",
+     "prop": "cây bút bi",
+     "premise": "Trước khi ký hợp đồng thuê nhà, cô tập chữ ký lần thứ chín ở trang cuối nhật ký, y như hồi cấp ba.",
+     "factors": {
+      "scene": "phong-khach",
+      "telling": "mot-khoanh-khac",
+      "camera": "tu-tren-xuong",
+      "time": "chieu",
+      "openEmotion": "ngai",
+      "closeEmotion": "nhe-nhom",
+      "technique": "dem-so",
+      "layout": "chu-tren-do-vat",
+      "sound": "khong"
+     },
+     "id": "v1-3a",
+     "line": "chua-gui",
+     "writer": 2,
+     "seed": "vở ghi hồi cấp ba",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3a",
+      "total": 11,
+      "items": [
+       2,
+       2,
+       1,
+       1,
+       2,
+       1,
+       1
+      ],
+      "novelty": 1,
+      "pass": false,
+      "why": [
+       "11/16, cần 13"
+      ],
+      "notes": [
+       "Đoạn gợi ý viết hai dòng lý do kèm 'Có thể bạn sẽ thấy nhẹ hơn' là lên lớp, nên bỏ và dừng ở hình ảnh trang cuối vở.",
+       "Đoạn cuối chuyển sang chỉ mình phải viết gì, thay bằng hai dòng người trong bài thực sự đang lăn tăn về căn nhà.",
+       "Câu 'Có thể bạn sẽ thấy nhẹ hơn' là câu khuôn, nghe như lời khuyên; cắt đi và để hai dòng lý do tự nói, hình cũng cần cảnh cụ thể chứ không chỉ 'phòng khách'."
+      ],
+      "nearest": "thu-1",
+      "noveltyWhy": "Cùng kiểu đùa: chần chừ trước bước ngoặt nhà ở, liên quan đến nhật ký. Chuyện tập chữ ký thì khác.",
+      "stop": 1
+     },
+     "flip": false,
+     "retell": [
+      "Trang cuối vở vẫn là chỗ tập chữ ký, còn hợp đồng thuê nhà thì chưa ký.",
+      "Hồi đi học tập ký cho đẹp, giờ sắp thuê nhà lại ngồi tập ký vì còn ngại đặt bút thật.",
+      "Hai mươi tám tuổi vẫn tập chữ ký ở trang cuối vở, còn hợp đồng thuê nhà thì chưa dám ký."
+     ]
+    },
+    {
+     "text": "Rút lần một: chưa ưng.\nRút lần hai: “thử thôi mà”.\nRút lần ba: thôi, hỏi lại cho đúng.",
+     "caption": "Câu hỏi sáng nay: có nhận lời đi Đà Lạt với hội bạn cũ không. Rút đến lần thứ ba mới thấy mình đang tìm lá nào gật đầu hộ. Có thể bạn sẽ thấy nhẹ hơn khi viết ra: mình muốn đi, hay muốn được cho phép?",
+     "scene": "ban-cong",
+     "prop": "xấp bài úp mặt sau",
+     "premise": "Rút bài lặp lại đến khi ra lá mình muốn, rồi nhận ra câu hỏi cần được hỏi lại cho thật.",
+     "factors": {
+      "scene": "ban-cong",
+      "telling": "doi-thoai",
+      "camera": "toan-than",
+      "time": "buoi-sang",
+      "openEmotion": "tu-tin-qua",
+      "closeEmotion": "to-mo",
+      "technique": "hieu-lam",
+      "layout": "chu-tren-trai",
+      "sound": "lat-bai"
+     },
+     "id": "v1-3b",
+     "line": "chua-gui",
+     "writer": 2,
+     "seed": "vở ghi hồi cấp ba",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3b",
+      "total": 12,
+      "items": [
+       2,
+       2,
+       1,
+       2,
+       2,
+       1,
+       2
+      ],
+      "novelty": 0,
+      "pass": false,
+      "why": [
+       "12/16, cần 13",
+       "ý đã có ở bài trước"
+      ],
+      "notes": [
+       "Câu 'Có thể bạn sẽ thấy nhẹ hơn khi viết ra' nghe như dạy đời, nên bỏ và để câu 'muốn đi hay muốn được cho phép' làm kết.",
+       "Câu cuối nghe như lời tư vấn, cứ để mình tự hỏi “Ủa, mình đang chờ ai cho phép vậy?” là đủ.",
+       "Lại câu khuôn 'Có thể bạn sẽ thấy nhẹ hơn khi viết ra'; bỏ nó và để câu 'muốn đi, hay muốn được cho phép?' đứng một mình."
+      ],
+      "nearest": "v1-2a",
+      "noveltyWhy": "Giống v1-2a: cả hai đều xoay bài tarot cho tới khi ra lá mình muốn. Bài sau nhận 0.",
+      "stop": 2
+     },
+     "flip": false,
+     "retell": [
+      "Rút bài ba lần để hỏi chuyện đi Đà Lạt, rồi nhận ra mình đang tìm lá bài gật đầu hộ.",
+      "Rút đi rút lại chuyện đi Đà Lạt mới nhận ra mình muốn đi sẵn rồi, chỉ chờ ai gật đầu hộ.",
+      "Rút bài ba lần mới nhận ra mình đang chờ một lá gật đầu hộ chuyện đi Đà Lạt."
+     ]
+    },
+    {
+     "text": "Bài hát hết rồi.\nCự Giải này\nbấm phát lại.",
+     "caption": "Họp lớp bắt đầu từ sáu giờ, giờ đã sáu giờ mười. Xe tắt máy, đèn trần vẫn sáng. Vào sau đoạn điệp khúc cũng là vào. Có thể bạn sẽ thấy nhẹ hơn khi cho mình thêm một bài nữa, rồi mới mở cửa.",
+     "scene": "tren-xe",
+     "prop": "tay nắm cửa xe",
+     "premise": "Ngồi trong xe trước buổi họp lớp, cô Cự Giải bấm phát lại bài hát để hoãn việc bước xuống.",
+     "factors": {
+      "scene": "tren-xe",
+      "telling": "mot-khoanh-khac",
+      "camera": "can-do-vat",
+      "time": "chieu",
+      "openEmotion": "ngai",
+      "closeEmotion": "buon-cuoi",
+      "technique": "chi-tiet-cuoi",
+      "layout": "chu-tren-trai",
+      "sound": "khong"
+     },
+     "id": "v1-3c",
+     "line": "chua-gui",
+     "writer": 2,
+     "seed": "vở ghi hồi cấp ba",
+     "blocked": [],
+     "verdict": {
+      "id": "v1-3c",
+      "total": 12,
+      "items": [
+       2,
+       2,
+       1,
+       1,
+       2,
+       1,
+       2
+      ],
+      "novelty": 1,
+      "pass": false,
+      "why": [
+       "12/16, cần 13",
+       "đã đủ số bài dùng khuôn hai vế lật"
+      ],
+      "notes": [
+       "Câu 'Có thể bạn sẽ thấy nhẹ hơn' nghe như dạy đời và Cự Giải gắn gượng, nên bỏ câu đó và gắn cảnh với nhật ký hoặc lá bài.",
+       "Câu cuối giải thích hộ mình hơi nhiều, dừng ở “Vào sau đoạn điệp khúc cũng là vào” là mình thấy được an ủi rồi.",
+       "Câu 'Có thể bạn sẽ thấy nhẹ hơn khi...' làm hỏng câu 'Vào sau đoạn điệp khúc cũng là vào' vốn đã đủ hay; cắt câu cuối, và chữ 'Cự Giải này' hơi gượng."
+      ],
+      "nearest": "thu-2",
+      "noveltyWhy": "Cùng kiểu đùa: một cung hoàng đạo kéo dài thời gian do dự bằng việc nhỏ. Bài hát phát lại trong xe là chuyện khác.",
+      "stop": 2
+     },
+     "flip": true,
+     "retell": [
+      "Đến họp lớp trễ mười phút, ngồi trong xe nghe nốt bài hát rồi mới vào.",
+      "Đến chỗ họp lớp rồi mà mình vẫn ngồi trong xe nghe lại bài hát để lấy can đảm bước vào.",
+      "Cự Giải đến họp lớp trễ mười phút vẫn ngồi trong xe, bấm phát lại bài hát thêm lần nữa rồi mới dám vào."
+     ]
+    }
+   ],
+   "lostWriters": [],
+   "judges": {
+    "valid": [
+     "sonnet",
+     "codex",
+     "opus"
+    ],
+    "dropped": [],
+    "lost": []
+   }
+  }
+ ],
+ "winner": {
+  "text": "Nhật ký sáng nay\nMình đã sẵn sàng cho mẹ đọc\nhồi mình mười bảy tuổi thích ai.",
+  "caption": "Mẹ vẫn gọi bạn đó là “cái đứa hồi xưa hay đi ngang nhà mình”. Hóa ra hồi ấy mẹ cũng hay nhìn ra cửa.",
+  "scene": "Ba khung trong bếp buổi sáng. Cô gái Á Đông khoảng 28 tuổi, tóc bob đen, kẹp trăng khuyết vàng, cardigan xanh cổ vịt, hí hửng mở trang nhật ký cũ có hình trái tim. Khung hai, cô kéo một đoạn băng dính đen. Khung cuối, cô đưa trang giấy về phía mẹ, cả trang chi chít những vạch đen che tên, kể cả tên tí hon trong trái tim.",
+  "prop": "Cuộn băng dính đen",
+  "premise": "Cô định cho mẹ đọc trang nhật ký về mối tình tuổi mười bảy sau khi che kỹ mọi chỗ có tên bạn ấy.",
+  "factors": {
+   "scene": "bep",
+   "telling": "ba-khung",
+   "camera": "can-do-vat",
+   "time": "buoi-sang",
+   "openEmotion": "hao-hung",
+   "closeEmotion": "am",
+   "technique": "phong-dai",
+   "layout": "nhieu-khung",
+   "sound": "tieng-canh"
+  },
+  "id": "v1-2c",
+  "line": "chua-gui",
+  "writer": 1,
+  "seed": "áo mưa treo ngoài cửa",
+  "blocked": [],
+  "verdict": {
+   "id": "v1-2c",
+   "total": 15,
+   "items": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2
+   ],
+   "novelty": 2,
+   "pass": true,
+   "why": [],
+   "notes": [
+    "Chữ trên hình có lỗi 'hồi' viết nhầm thành 'hồi mình' hơi rối và lời đăng kết hơi nhanh, nên viết gọn lại chữ trên hình cho dễ hiểu.",
+    "Câu trên hình hơi trúc trắc, đổi thành “Cuối cùng cũng dám cho mẹ đọc trang nhật ký hồi mình thích bạn ấy” sẽ dễ đọc hơn.",
+    "Câu 'Mình đã sẵn sàng cho mẹ đọc hồi mình mười bảy tuổi thích ai' đọc hơi lủng củng; sửa gọn thành 'Sáng nay cho mẹ đọc nhật ký hồi mười bảy tuổi' để cú bôi đen trong hình tự lật."
+   ],
+   "nearest": "thu-1",
+   "noveltyWhy": "Tuy cũng có nhật ký, trò đùa che kín mọi tên để mẹ đọc là mới, chưa bài cũ nào có.",
+   "stop": 2
+  },
+  "flip": false,
+  "retell": [
+   "Cô định cho mẹ đọc nhật ký hồi mười bảy tuổi nhưng che đen hết tên, và mẹ hóa ra cũng từng nhìn ra cửa.",
+   "Mãi mới dám cho mẹ đọc nhật ký tuổi mười bảy, che sạch tên rồi mà mẹ vẫn biết thừa là ai.",
+   "Cô gái hí hửng cho mẹ đọc nhật ký hồi mười bảy tuổi nhưng bôi đen hết tên crush, vậy mà mẹ vẫn biết thừa là đứa hay đi ngang nhà."
+  ]
+ },
+ "ended": "Có bài đạt.",
+ "seconds": 101,
+ "calls": 8
+}

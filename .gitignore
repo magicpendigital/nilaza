@@ -76,3 +76,14 @@ credentials.json
 
 # Supabase CLI link state (local to each machine)
 supabase/.temp/
+
+# Content engine production state (posts made by the daily run; local to the machine that runs it)
+packages/growth-nilaza/content-engine/san-xuat/
+
+# Marketing characters: rejected rounds and rebuildable 3D exports stay on the Owner's machine
+docs/design/marketing-characters/round-*/
+docs/design/marketing-characters/3d/v2-codex/
+docs/design/marketing-characters/3d/**/*.glb
+docs/design/marketing-characters/3d/**/compare.png
+docs/design/marketing-characters/3d/**/overview.png
+docs/design/marketing-characters/3d/*-khung.png

@@ -1,0 +1,37 @@
+{
+ "phien_ban": 1,
+ "ma_bai": "fb-07-hoi-la-bai",
+ "du_an": "nilaza",
+ "ten": "Hỏi lá bài sếp có duyệt đơn nghỉ phép không",
+ "tep": {
+  "video": {
+   "duong_dan": "docs/design/marketing-characters/facebook-test/fb-07-reel-2d.mp4",
+   "sha256": "c24155e0b48b181d4e44e49e186ba8e8af6967b779038d052ae1fe33820986b1",
+   "dung_luong": 2086693,
+   "rong": 1080,
+   "cao": 1920,
+   "giay": 16.5,
+   "fps": 24.0,
+   "ma_hinh": "h264",
+   "co_tieng": true
+  }
+ },
+ "phu_de": null,
+ "anh_bia": null,
+ "ban_theo_kenh": [
+  {
+   "khoa": "fb-07-hoi-la-bai#facebook",
+   "kenh": "facebook",
+   "cach_dang": "tu-dong",
+   "dinh_dang": "reel",
+   "tep": "video",
+   "tieu_de": null,
+   "loi_dang": "Lật lên, ai ngờ nó hỏi ngược lại mình.\nCòn đơn nghỉ phép thì vẫn phải đi hỏi sếp thôi.\nNiềm vui nhỏ của bạn dạo này là gì?",
+   "gio_de_xuat": null
+  }
+ ],
+ "khai_bao_ai": {
+  "hinh_anh": true,
+  "giong_doc": false
+ }
+}

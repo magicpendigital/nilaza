@@ -1,0 +1,37 @@
+{
+ "phien_ban": 1,
+ "ma_bai": "fb-04-dep-lech",
+ "du_an": "nilaza",
+ "ten": "Đầu năm rút lá The Fool",
+ "tep": {
+  "anh": {
+   "duong_dan": "docs/design/marketing-characters/facebook-test/fb-04.png",
+   "sha256": "479b43b05eb102903f40df176610e706302a879f2e74729642f25bb3c3e48d20",
+   "dung_luong": 2148648,
+   "rong": 1080,
+   "cao": 1350,
+   "giay": null,
+   "fps": null,
+   "ma_hinh": null,
+   "co_tieng": null
+  }
+ },
+ "phu_de": null,
+ "anh_bia": null,
+ "ban_theo_kenh": [
+  {
+   "khoa": "fb-04-dep-lech#facebook",
+   "kenh": "facebook",
+   "cach_dang": "tu-dong",
+   "dinh_dang": "feed",
+   "tep": "anh",
+   "tieu_de": null,
+   "loi_dang": "The Fool là lá số 0: khoác túi lên và đi, có con chó nhỏ chạy theo.\nRa tới đầu ngõ mới nhìn xuống chân.\nNăm nay bạn định bắt đầu việc gì, dù chưa thấy mình sẵn sàng?",
+   "gio_de_xuat": null
+  }
+ ],
+ "khai_bao_ai": {
+  "hinh_anh": true,
+  "giong_doc": false
+ }
+}

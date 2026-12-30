@@ -83,6 +83,8 @@
     "supabase:seed:verify": "node scripts/apply-supabase-seed.mjs --dry-run",
     "supabase:seed:apply": "node scripts/apply-supabase-seed.mjs",
     "validate:brand": "node scripts/validate-brand.mjs",
+    "brand:data:check": "node scripts/brand-data.mjs && node --test scripts/brand-data.test.mjs",
+    "content:engine:check": "node scripts/content-engine.mjs && node --test scripts/content-engine.test.mjs scripts/content-engine-auto.test.mjs",
     "validate:launch": "node scripts/validate-launch.mjs",
     "skills:sync": "node scripts/sync-project-skills.mjs",
     "skills:validate": "node scripts/validate-repo-skills.mjs",

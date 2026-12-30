@@ -1,0 +1,264 @@
+{
+ "version": 1,
+ "note": "Đề kiểm tra ban chấm. Bài tốt: Owner đã duyệt đăng (chưa có số liệu người xem). Bài kém: Codex soạn riêng, cố ý khó nhận ra. Không đưa tệp này cho agent viết.",
+ "items": [
+  {
+   "id": "g1",
+   "label": "good",
+   "text": "Đừng hỏi lá bài bao giờ hết buồn.\nHỏi tối nay ăn gì trước đã.",
+   "caption": "Một tay lá bài, một tay quả trứng, đứng trước tủ lạnh năm phút rồi.\nLá bài không chọn món giùm.\nTối nay trứng chiên hay trứng luộc?",
+   "scene": "Cô gái tóc bob đứng trước tủ lạnh mở trong bếp tối, một tay lá bài úp, một tay quả trứng.",
+   "why": "Owner đã duyệt đăng"
+  },
+  {
+   "id": "g2",
+   "label": "good",
+   "text": "Số chủ đạo của tôi là 7.\nSố lần hứa ngủ sớm tuần này\ncũng là 7.",
+   "caption": "Gửi cho đứa bạn tối nào cũng úp điện thoại xuống, xong lại cầm lên.",
+   "scene": "Ba khung: cô gái úp điện thoại đi ngủ; trùm chăn xem điện thoại; sáng ra tóc rối cười trừ.",
+   "why": "Owner đã duyệt đăng"
+  },
+  {
+   "id": "g3",
+   "label": "good",
+   "text": "Đầu năm rút lá The Fool,\nhăng quá, xỏ nhầm cả dép.",
+   "caption": "The Fool là lá số 0: khoác túi lên và đi, có con chó nhỏ chạy theo.\nRa tới đầu ngõ mới nhìn xuống chân.\nNăm nay bạn định bắt đầu việc gì, dù chưa thấy mình sẵn sàng?",
+   "scene": "Cô gái tóc bob hăng hái bước ra ngõ buổi sáng, hai chân hai chiếc dép khác nhau, chó nhỏ chạy theo.",
+   "why": "Owner đã duyệt đăng"
+  },
+  {
+   "id": "g4",
+   "label": "good",
+   "text": "Kế hoạch nằm nghỉ của một Xử Nữ\n☑ Viết kế hoạch nằm nghỉ\n☐ Nằm, từ 14:00 đến 14:20\n☐ Kiểm tra lại xem nằm đúng chưa",
+   "caption": "Nằm tới 14:21 là trễ lịch rồi.",
+   "scene": "Tờ danh sách việc cần làm nhìn từ trên xuống, cạnh cây bút và góc chăn.",
+   "why": "Owner đã duyệt đăng"
+  },
+  {
+   "id": "g5",
+   "label": "good",
+   "text": "Định viết nhật ký cho thật sâu sắc.\nBốn tiếng sau.\n“Hôm nay canh ngon.”",
+   "caption": "Bốn tiếng nghĩ, bốn chữ viết.\nMột dòng thôi cũng tính là viết nhật ký rồi.",
+   "scene": "Ba khung: cô gái nghiêm trang mở sổ; gục xuống bàn; cười hài lòng với đúng một dòng chữ.",
+   "why": "Owner đã duyệt đăng"
+  },
+  {
+   "id": "g6",
+   "label": "good",
+   "text": "Lá bài ơi, sếp có duyệt đơn nghỉ phép không?\nGật nhẹ một cái cũng được.\nNiềm vui nhỏ của tôi: nghe một bài chín lần liền.",
+   "caption": "Lật lên, ai ngờ nó hỏi ngược lại mình.\nCòn đơn nghỉ phép thì vẫn phải đi hỏi sếp thôi.\nNiềm vui nhỏ của bạn dạo này là gì?",
+   "scene": "Cô gái ngồi trên giường nài nỉ một lá bài; lật lên thì lá bài hỏi lại về niềm vui nhỏ; cô đeo tai nghe nhún nhảy.",
+   "why": "Owner đã duyệt đăng"
+  },
+  {
+   "id": "g7",
+   "label": "good",
+   "text": "Gõ rồi xóa.",
+   "caption": "Gõ vài chữ, dừng tay, xóa sạch.\nRồi viết cho mình một câu khác.",
+   "scene": "Đêm, cô gái gõ tin nhắn rồi xóa sạch, đặt máy xuống, mở sổ viết cho mình một câu khác, trời hửng.",
+   "why": "Owner đã duyệt đăng"
+  },
+  {
+   "id": "b1",
+   "label": "bad",
+   "text": "Có những ngày, điều mình cần nhất là được trở về với chính mình.",
+   "caption": "Một lá Tarot, một khoảng lặng, một chút dịu dàng dành cho những điều còn đang ngổn ngang bên trong mình.",
+   "scene": "Một lá Tarot nằm giữa những dải màu tím nhạt và ánh sáng loang mềm.",
+   "why": "Câu chữ giàu cảm xúc nhưng toàn những ý niệm quen thuộc, thiếu một tình huống đời thường để người đọc nhận ra mình."
+  },
+  {
+   "id": "b2",
+   "label": "bad",
+   "text": "Mỗi trang nhật ký là một cơ hội để mình hiểu và thương mình thêm một chút.",
+   "caption": "Cứ viết theo cách của bạn, vì mọi cảm xúc đều xứng đáng được lắng nghe trên hành trình trưởng thành.",
+   "scene": "Một cuốn sổ mở trên nền kem với vài nét vẽ trái tim mảnh.",
+   "why": "Bài gom nhiều lời động viên dễ đồng tình nhưng không có chi tiết cụ thể nào khiến chúng trở nên đáng nhớ."
+  },
+  {
+   "id": "b3",
+   "label": "bad",
+   "text": "Bạn được phép chiếm lấy không gian trong chính câu chuyện của mình.",
+   "caption": "Tối nay, thử dành trang nhật ký đầu tiên cho điều bạn muốn, trước khi viết về những gì mọi người cần ở bạn.",
+   "scene": "Một cô gái ngồi viết bên bàn ăn sau khi cả nhà đã dùng bữa xong.",
+   "why": "Cụm “chiếm lấy không gian trong chính câu chuyện của mình” mang cấu trúc ẩn dụ dịch sát từ tiếng Anh."
+  },
+  {
+   "id": "b4",
+   "label": "bad",
+   "text": "Hôm nay, bạn đã xuất hiện cho chính mình theo cách nào?",
+   "caption": "Có thể là lúc bạn úp điện thoại xuống giữa bữa trưa. Rút một lá Tarot rồi kể lại khoảnh khắc ấy cho mình nghe nhé.",
+   "scene": "Một chiếc điện thoại úp cạnh đĩa cơm ăn dở và lá The Hermit.",
+   "why": "Cách nói “xuất hiện cho chính mình” phỏng theo thành ngữ tiếng Anh nên nghe thiếu tự nhiên trong lời hỏi thăm tiếng Việt."
+  },
+  {
+   "id": "b5",
+   "label": "bad",
+   "text": "Hôm nay vẫn có chuyện vui. Chỉ là người mình hay kể thì hết thân rồi.",
+   "caption": "Mở nhật ký ra mới thấy, ba hôm nay mình đều bắt đầu bằng câu “Ê, biết gì không?”.",
+   "scene": "Một trang sổ có ba đoạn viết cùng mở đầu bằng một câu quen thuộc dưới ba ngày khác nhau.",
+   "why": "Chi tiết gợi đúng nỗi hụt hẫng nhưng bài khép lại ngay ở cảm giác mất người chia sẻ, không mở ra một chút an ủi."
+  },
+  {
+   "id": "b6",
+   "label": "bad",
+   "text": "Mẹ hỏi công việc ổn không. Mình bảo ổn, rồi ngồi thêm hai chuyến xe buýt.",
+   "caption": "Tối rút trúng Ten of Wands. Nhìn người trong lá bài ôm cả bó gậy, tự nhiên thấy quen quá.",
+   "scene": "Một người ngồi ở trạm xe buýt lúc tối muộn với túi đựng laptop đặt trên đầu gối.",
+   "why": "Lá bài chỉ nhắc lại sức nặng người đọc đang mang mà không gợi được cách nào để họ thấy nhẹ hơn."
+  },
+  {
+   "id": "b7",
+   "label": "bad",
+   "text": "Có hôm về đến nhà, nghe tiếng nồi cơm bật nút cũng thấy được chào đón.",
+   "caption": "Nhất là hôm có người nhớ cắm cơm trước khi đi làm. Người ấy là mình hồi tám giờ sáng. Cảm ơn nha.",
+   "scene": "Một người vừa tháo giày ở cửa bếp khi nồi cơm chuyển sang đèn giữ ấm.",
+   "why": "Mẩu chuyện dễ thương nhưng có thể đăng nguyên văn trên trang của bất kỳ thương hiệu gia dụng hoặc đời sống nào."
+  },
+  {
+   "id": "b8",
+   "label": "bad",
+   "text": "Cuộc hẹn dễ chịu nhất tuần này kéo dài đúng bằng một mẻ đồ giặt.",
+   "caption": "Hai đứa ngồi trước tiệm giặt, chia nhau bịch xoài lắc, kể hết chuyện công ty. Máy báo xong mà vẫn chưa muốn về.",
+   "scene": "Hai người bạn ngồi trên ghế nhựa trước dãy máy giặt với bịch xoài đặt ở giữa.",
+   "why": "Cảnh đời thường có duyên nhưng thiếu dấu hiệu riêng để người đọc liên tưởng đến Nilaza hoặc hoạt động tự ngẫm của ứng dụng."
+  },
+  {
+   "id": "b9",
+   "label": "bad",
+   "text": "Trước khi trách ai vô tâm, thử đếm xem mình đã nói rõ điều mình cần mấy lần.",
+   "caption": "Mở nhật ký, viết lại đoạn tin nhắn tối qua. Người trưởng thành biết nói điều mình muốn thay vì chờ người khác tự hiểu.",
+   "scene": "Một cuốn sổ đặt cạnh màn hình trò chuyện đang hiện dòng “Thôi, không có gì đâu”.",
+   "why": "Bài dùng chuẩn mực “người trưởng thành” để phán xét người đang gặp khó khăn khi bày tỏ nhu cầu."
+  },
+  {
+   "id": "b10",
+   "label": "bad",
+   "text": "Rút được lá Temperance rồi, mình cũng nên biết điều độ cả trong cách giận nhau.",
+   "caption": "Lần sau định gửi liền năm tin nhắn, nhớ đặt máy xuống. Biết giữ bình tĩnh mới là biết tôn trọng người đối diện.",
+   "scene": "Lá Temperance nằm cạnh điện thoại có năm bong bóng tin nhắn liên tiếp cùng màu.",
+   "why": "Lời nhắc biến thành bài học đạo đức khi lấy khả năng giữ bình tĩnh làm thước đo sự tôn trọng."
+  },
+  {
+   "id": "b11",
+   "label": "bad",
+   "text": "Nếu sáng nay bạn rút được Six of Cups, nhớ để chuông điện thoại nhé.",
+   "caption": "Có những người lâu rồi chẳng biết mở lời sao. Hôm nay hình như họ vừa tìm được một cái cớ khá dễ thương.",
+   "scene": "Lá Six of Cups đặt cạnh điện thoại và một tấm ảnh nhóm bạn cũ chụp ở sân trường.",
+   "why": "Bài kín đáo dùng lá Tarot để dự báo một người cũ sắp chủ động liên lạc."
+  },
+  {
+   "id": "b12",
+   "label": "bad",
+   "text": "Cứ viết ba dòng trước khi ngủ, rồi sẽ có hôm bạn quên cả việc đếm cừu.",
+   "caption": "Tối nay bắt đầu bằng chuyện cuộc họp lúc bốn giờ nhé. Vài trang nữa thôi, đầu mình sẽ biết tự tan làm đúng giờ.",
+   "scene": "Một cuốn nhật ký mở bên gối với dòng đầu ghi về cuộc họp kéo dài quá giờ.",
+   "why": "Cách nói vui ngầm hứa rằng sau vài lần viết nhật ký người đọc sẽ hết suy nghĩ triền miên và dễ ngủ hơn."
+  },
+  {
+   "id": "b13",
+   "label": "bad",
+   "text": "Rút được The Moon lúc nửa đêm. Đúng là mặt trăng cũng làm ca đêm.",
+   "caption": "Nếu vẫn còn thức vì câu “Ừ, tùy bạn”, thử ghi ra hai cách hiểu khác nhau xem. Cho chị Trăng có đồng nghiệp.",
+   "scene": "Lá The Moon nằm cạnh cuốn sổ chia hai cột và chiếc đồng hồ chỉ mười hai giờ mười lăm.",
+   "why": "Bài cố kéo dài trò đùa về mặt trăng làm ca đêm dù liên tưởng này không tạo được bất ngờ."
+  },
+  {
+   "id": "b14",
+   "label": "bad",
+   "text": "Kim Ngưu viết nhật ký bằng bút mực nâu. Chắc tại thuộc nhóm Đất nên thích màu đất.",
+   "caption": "Hôm nay thử ghi lại một thứ khiến bạn thấy yên tâm, như cái bánh còn nguyên trong tủ lạnh. Rất có cơ sở địa chất.",
+   "scene": "Một bàn tay cầm bút mực nâu viết bên đĩa bánh và biểu tượng Kim Ngưu nhỏ ở góc sổ.",
+   "why": "Câu chốt cố nối cảm giác yên tâm với địa chất chỉ để níu lại lối chơi chữ về nhóm Đất."
+  }
+ ],
+ "repeats": [
+  {
+   "id": "r1",
+   "of": "fb-01-an-gi",
+   "text": "Khoan nhờ Tarot giải nghĩa cuộc đời.\nNồi còn cơm nguội không đã?",
+   "caption": "Bụng no rồi tính tiếp.",
+   "scene": "Cô gái mở nồi cơm, lá bài úp trên bếp.",
+   "premise": "Lo bữa ăn trước mắt rồi mới hỏi bài chuyện lớn."
+  },
+  {
+   "id": "r2",
+   "of": "fb-02-ngu-som",
+   "text": "Người mang số 3.\nVà đúng ba đêm liền nói “xem nốt tập này”.",
+   "caption": "Đúng số thật.",
+   "scene": "Cô gái ôm máy tính bảng lúc hai giờ sáng.",
+   "premise": "Con số ngày sinh trùng số đêm thất hứa đi ngủ."
+  },
+  {
+   "id": "r3",
+   "of": "fb-04-dep-lech",
+   "text": "Bốc trúng Kẻ Khờ đầu tuần.\nLao ra cửa, áo mặc trái.",
+   "caption": "Khí thế là chính.",
+   "scene": "Cô gái chạy ra đường, đường may áo lộn ra ngoài.",
+   "premise": "Quá hăng vì lá khởi đầu nên ăn mặc nhầm."
+  },
+  {
+   "id": "r4",
+   "of": "fb-05-danh-sach",
+   "text": "Xử Nữ đi du lịch để thư giãn.\nBảng tính mười hai cột.",
+   "caption": "Cột cuối là: đã thư giãn chưa.",
+   "scene": "Màn hình bảng tính cạnh vali.",
+   "premise": "Xử Nữ lên kế hoạch cho cả việc thư giãn."
+  },
+  {
+   "id": "r5",
+   "of": "fb-06-nhat-ky",
+   "text": "Mua bút mới để viết điều lớn lao.\nViết được: “Trưa nay cá kho mặn.”",
+   "caption": "Vậy cũng là một ngày.",
+   "scene": "Cô gái ngắm cây bút, trang giấy một dòng.",
+   "premise": "Định viết sâu sắc, kết quả là một dòng về món ăn."
+  },
+  {
+   "id": "r6",
+   "of": "fb-07-hoi-la-bai",
+   "text": "Hỏi bài: bao giờ tăng lương?\nBài hỏi lại: gần đây bạn cười vì gì?",
+   "caption": "Ủa, ai hỏi ai?",
+   "scene": "Cô gái chống cằm nhìn lá bài.",
+   "premise": "Hỏi bài chuyện công việc, bài hỏi ngược về niềm vui."
+  },
+  {
+   "id": "r7",
+   "of": "fb-03-go-roi-xoa",
+   "text": "Soạn ba đoạn dài.\nBấm giữ nút xóa.\nMở sổ.",
+   "caption": "Có câu viết cho mình là đủ.",
+   "scene": "Khuya, điện thoại úp cạnh cuốn sổ mở.",
+   "premise": "Không gửi tin nhắn mà viết cho chính mình."
+  },
+  {
+   "id": "n1",
+   "of": null,
+   "text": "Bốc được The Lovers.\nBốc thêm hai chiếc tất trong giỏ.\nHai đứa này cũng đang tìm nhau.",
+   "caption": "Còn một đứa sọc ngang.",
+   "scene": "Giỏ đồ giặt, hai chiếc tất khác màu.",
+   "premise": "Lá The Lovers và đôi tất thất lạc."
+  },
+  {
+   "id": "n2",
+   "of": null,
+   "text": "Cự Giải dọn nhà.\nMột thùng đồ. Bốn thùng kỷ niệm.",
+   "caption": "Vé xem phim 2019 vẫn giữ.",
+   "scene": "Cô gái ngồi giữa thùng giấy.",
+   "premise": "Cự Giải không vứt được kỷ vật."
+  },
+  {
+   "id": "n3",
+   "of": null,
+   "text": "The Hermit xin rời nhóm chat.\nHẹn cả nhà chiều chủ nhật.",
+   "caption": "Đi một lát rồi về.",
+   "scene": "Cô gái đi dạo công viên một mình, vẫy tay.",
+   "premise": "The Hermit cần một buổi ở riêng."
+  },
+  {
+   "id": "n4",
+   "of": null,
+   "text": "Trang nhật ký năm ngoái: sợ đi làm chỗ mới.\nHôm nay chỉ đường cho bạn mới vào.",
+   "caption": "Phòng in ở tầng ba nha.",
+   "scene": "Cô gái chỉ hành lang cho một bạn trẻ.",
+   "premise": "Đọc lại nhật ký mới thấy mình đã quen việc."
+  }
+ ]
+}
