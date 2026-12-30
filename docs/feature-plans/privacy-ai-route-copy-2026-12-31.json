@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "taskId": "privacy-ai-route-copy-2026-12-31",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Mobile copy + content: sửa hai câu trên trang «Ai đọc được chuyện bạn kể» cho đúng tuyến AI đang chạy (Owner duyệt 31/12/2026).",
+  "goal": "Hai chuỗi c4.ai.body và c4.retain.body đang nói tin nhắn «thường qua OpenRouter», trong khi từ 26/12 chat đi thẳng tới Anthropic và chỉ dự phòng mới qua OpenRouter. Sửa chữ (vi + en) trong mã và tệp copy gốc sau khi rà nội dung độc lập; không đổi bố cục hay luồng.",
+  "successCriteria": [
+    "Hai chuỗi trong whoReadsCopy.ts khớp từng ký tự với tệp copy.json (test whoReadsCopy đạt).",
+    "Chữ nói đúng tuyến đang chạy: thường Anthropic, dự phòng qua OpenRouter; không hứa điều chưa xác nhận.",
+    "Có bản ghi rà nội dung với phán quyết từng chuỗi; mobile tsc, jest, validate:data, preflight đạt."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md",
+    "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+    "docs/content-reviews/privacy-ai-route-copy-2026-12-31.json",
+    "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json"
+  ],
+  "untouchedSurfaces": [
+    "Không đổi bố cục, luồng, màn hình khách hay bảng ⓘ của S30 (đã bỏ cụm OpenRouter từ trước).",
+    "Không đổi danh sách nhà cung cấp, cấu hình AI, SQL, deploy hay bí mật; không đọc .env."
+  ],
+  "impact": {
+    "entryPoint": "Tôi → Riêng tư & dữ liệu → «Ai đọc được chuyện bạn kể»; chỉ hai đoạn chữ đổi.",
+    "dataWrite": "Không ghi dữ liệu người dùng; không SQL.",
+    "backendContract": "Không đổi; chữ phản ánh tuyến đã chạy từ 26/12 (Anthropic chính, OpenRouter DeepSeek dự phòng).",
+    "adminVisibility": "Không đổi; Admin vẫn là nơi đổi tuyến, danh sách {providerList} nằm ở tệp công khai.",
+    "privacySafety": "Làm chữ đúng hơn về nơi tin nhắn đi; giữ câu «chưa xác nhận» về việc nhà cung cấp lưu gì.",
+    "observability": "Không đổi; không thêm sự kiện hay đo đạc mới.",
+    "rollback": "Revert PR; không có dữ liệu hay hàm cần hoàn tác."
+  },
+  "canonicalContracts": [
+    "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Quy tắc làm việc."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy tắc làm việc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Cổng preflight."
+    },
+    {
+      "path": "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+      "sha256": "b2ea6cdcc3161a54b7c2a10d789c5ad1dd73d357e691f3f4e15e15eb4c0d0d08",
+      "reason": "Hai chuỗi c4.ai.body và c4.retain.body sẽ đổi."
+    },
+    {
+      "path": "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json",
+      "sha256": "f27a6f2d9e5f35ecff5740fef84b9522b84c03dd1a052f19f2b765f3313a20cc",
+      "reason": "Nguồn chữ đã duyệt; test đối chiếu từng ký tự."
+    },
+    {
+      "path": "apps/mobile/src/features/privacy/__tests__/whoReadsCopy.test.ts",
+      "sha256": "0cf8db8954092a1aa6dd052bf91a6036e1757f5d93829d0ec7ff268c3eb0fc73",
+      "reason": "Test đối chiếu chuỗi với tệp copy."
+    },
+    {
+      "path": "packages/agent-config/ai-provider-disclosure.json",
+      "sha256": "d6be40ed57fd036db94a2a0adff5eb4ba8586ec4a27d57643fd8676deda13fb7",
+      "reason": "Danh sách nhà cung cấp {providerList}, không đổi."
+    },
+    {
+      "path": "docs/release/sonnet-5-6-default-2026-12-28/RECEIPT.vi.md",
+      "sha256": "aa3efc1b41eb6052a805476b9eca9043c356b84ee3d3507a812c87ab49eb2a88",
+      "reason": "Tuyến đang chạy: Anthropic chính, OpenRouter DeepSeek dự phòng."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ trước khi sửa, preflight, không merge khi chưa duyệt."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Rà độc lập: ngôn ngữ vi/en, an toàn và nguồn; ghi bản rà vào docs/content-reviews."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Chỉ đổi chữ theo tuyến đã đo ở biên nhận M5; không nêu chính sách lưu trữ của nhà cung cấp."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi xác thực, RLS hay quyền; chỉ đổi hai chuỗi hiển thị.",
+    "sensitiveData": "Không đọc hay ghi dữ liệu người dùng.",
+    "secretsLogging": "Không đọc bí mật hay .env.",
+    "externalInput": "Không nhận dữ liệu ngoài; chuỗi cố định trong mã.",
+    "dependencies": "Không thêm hay nâng gói nào.",
+    "migrationRelease": "Không migration, không deploy; bản app mới chỉ có chữ này sau lần build kế tiếp.",
+    "stopCondition": "Dừng nếu rà nội dung báo BLOCK hoặc chữ hứa điều chưa xác nhận.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md",
+      "apps/mobile/src/features/privacy/whoReadsCopy.ts",
+      "docs/content-reviews/privacy-ai-route-copy-2026-12-31.json",
+      "docs/design/ux-analysis/customer-privacy-c4-trimmed-2026-12-18.copy.json"
+    ],
+    "note": "Nhánh cắt từ origin/main 473dc820; hồ sơ lập và preflight đạt trước khi sửa; băm sourceReview cập nhật sau khi sửa hai tệp nguồn (đã nằm trong writeScope)."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/privacy-ai-route-copy-2026-12-31.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "npx --prefix apps/mobile tsc --noEmit -p apps/mobile",
+    "npm --prefix apps/mobile test -- --silent whoReads",
+    "npm run validate:data",
+    "node scripts/check-plan-size.mjs",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Tôi → Riêng tư & dữ liệu → «Ai đọc được chuyện bạn kể»: mục «AI có đọc không?» nói thường là Anthropic, dự phòng qua OpenRouter; mục «Nhà cung cấp AI có giữ…» nhắc cả Anthropic. Cần bản build mới trên máy mới thấy.",
+  "residualRisk": "Chữ chưa kiểm trên máy thật. Chưa xác nhận chính sách lưu của từng nhà cung cấp (câu «chưa xác nhận» giữ nguyên). Danh sách {providerList} vẫn có OpenAI dù chưa route nào dùng.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Chỉ đổi chữ. Mỗi push lên main tự deploy Admin staging.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ đổi hai đoạn chữ trên màn có sẵn; không đổi bố cục, luồng hay thành phần."
+  },
+  "customerReview": {
+    "exempt": true,
+    "exemptReason": "Chữ do Owner duyệt trực tiếp ngày 31/12/2026; không đổi trải nghiệm hay luồng, chỉ sửa cho đúng tuyến AI thật."
+  }
+}
