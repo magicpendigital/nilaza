@@ -682,9 +682,9 @@
         "Giá Premium, thẻ cho chính mình và thẻ cho người khác (chưa bán cho tới khi Owner quyết hoàn tiền và hết hạn)",
         "Đặt hình nền và màn hình khóa: chọn nơi đặt, mô phỏng, hoàn tất, máy không hỗ trợ, lỗi, chữ 150%"
       ],
-      "status": "draft",
-      "approvedOn": null,
-      "approvalNote": "Bản vẽ nháp 30/12/2026 sau vòng hội đồng khách hàng giả định (5 persona, vòng 1 và kiểm lại). Chưa Owner duyệt. Chữ mới đều là nháp chờ nilaza-content-review và Owner. Không mở bán thẻ cho người thân cho tới khi Owner quyết chính sách hoàn tiền và hết hạn.",
+      "status": "owner-approved",
+      "approvedOn": "2026-12-31",
+      "approvalNote": "Owner duyệt bản vẽ v2 ngày 31/12/2026, nguyên văn: «Duyệt bản vẽ v2». Chỉ duyệt BẢN VẼ (bố cục, luồng, trạng thái). Chưa duyệt chữ cuối (mọi chữ mới là nháp, cần nilaza-content-review và Owner), chưa duyệt mã, sản phẩm Play, phát hành. Các câu hỏi mở và nhãn [CHỜ …] trên bảng Notes phải được trả lời hoặc ẩn trước khi tới khách. Không mở bán thẻ cho người thân cho tới khi Owner quyết hoàn tiền và hết hạn.",
       "featurePlans": [
         "docs/feature-plans/astro-card-design-v2-2026-12-30.json"
       ]

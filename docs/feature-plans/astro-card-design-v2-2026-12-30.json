@@ -58,7 +58,7 @@
     {
       "path": "PLAN.md",
       "reason": "Đối chiếu trạng thái; PR này cập nhật dòng thẻ bản đồ sao.",
-      "sha256": "8a0fc08d7af8b46daeed81bc9ec6c4fd28cc53e945c30e8d7541ec8a46c625b0"
+      "sha256": "fc29983f67faf4c348563f29a89293225ceeb7fde6277ad8d3f46b306b312e26"
     }
   ],
   "skillReview": [
@@ -106,7 +106,7 @@
   },
   "note": null,
   "designReview": {
-    "status": "draft",
+    "status": "owner-approved",
     "artifactUrl": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-astro-card-v2-2026-12-30",
     "screens": [
       "Đọc trước bản 2",
@@ -124,7 +124,7 @@
       "ac2-Price",
       "ac2-Wallpaper"
     ],
-    "ownerApprovalReference": "Chưa có: chờ Owner duyệt bản vẽ (canvas 1798655102-9f81)."
+    "ownerApprovalReference": "Owner 31/12/2026: «Duyệt bản vẽ v2» (canvas 1798655102-9f81, trang astro-card-v2-2026-12-30). Chỉ duyệt bản vẽ, chưa duyệt chữ cuối, mã, Play hay phát hành."
   },
   "customerReview": {
     "personas": [
