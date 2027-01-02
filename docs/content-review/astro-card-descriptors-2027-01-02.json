@@ -1,8 +1,13 @@
 {
-  "version": "2027-01-02-draft",
-  "status": "draft-for-owner-review",
-  "approval": null,
-  "scope": "36 cụm mô tả cung (12 cung × Mặt Trời, Mặt Trăng, Cung mọc) cho thẻ bản đồ sao trả phí. Chưa đưa vào app; chưa có chữ nào được Owner duyệt.",
+  "version": "2027-01-02",
+  "status": "owner-approved-wording",
+  "approval": {
+    "by": "Owner",
+    "date": "2027-01-02",
+    "reference": "Owner gõ trong phiên: «Duyệt bộ 36 mô tả.» + giữ Mặt Trời Ma Kết «đi đường dài từng bước một» + đổi Mặt Trăng Thiên Yết thành «chậm tin nhưng đã tin thì bền».",
+    "scope": "Chỉ chữ của 36 cụm. Không bao gồm gộp PR, mã app, sản phẩm Play hay phát hành."
+  },
+  "scope": "36 cụm mô tả cung (12 cung × Mặt Trời, Mặt Trăng, Cung mọc) cho thẻ bản đồ sao trả phí. Chưa đưa vào app; Owner duyệt chữ 02/01/2027; chưa đưa vào app.",
   "frame": {
     "vi": "Một người thường {Mặt Trời}, {Mặt Trăng} và {Cung mọc}.",
     "viReduced": [
@@ -316,8 +321,8 @@
       "id": "moon-scorpio",
       "sign": "scorpio",
       "position": "moon",
-      "vi": "tin người chậm mà chắc",
-      "en": "trust people slowly but surely",
+      "vi": "chậm tin nhưng đã tin thì bền",
+      "en": "be slow to trust but steady once they do",
       "basis": {
         "file": "packages/content/data/astrology-big3.json",
         "field": "moonClause",
@@ -567,5 +572,9 @@
         "rights": "nilaza-original"
       }
     }
+  ],
+  "notesForCodeLot": [
+    "Cân nhắc dấu phẩy trước «và» khi cụm Mặt Trăng chứa «nhưng/but» (vd Thiên Yết), để «…đã tin thì bền, và toát lên vẻ…» không bị đọc dính; kiểm bản en tương tự.",
+    "Bộ Big 3 cũ (astrology-big3.json) giữ nguyên «trao lòng tin chậm mà chắc»; 36 cụm này là tệp riêng, không thay tệp cũ."
   ]
 }

@@ -285,7 +285,7 @@
       "ownerSpotCheck": true,
       "previousTextVi": "kiên nhẫn đi đường dài",
       "previousTextEn": "stay patient for the long haul",
-      "spotCheckReason": "Các chuyên gia bất đồng về «kiên nhẫn»; đã bỏ chữ này, Owner nên xem lại."
+      "spotCheckReason": "Owner giữ «đi đường dài từng bước một» (02/01)."
     },
     {
       "id": "sun-aquarius",
@@ -535,11 +535,11 @@
     },
     {
       "id": "moon-scorpio",
-      "contentSha256": "c91d490fe4cd4fbce6bc2f5ad4aa514d70012272b8fb837347d0e8663c6b40ed",
+      "contentSha256": "4b964d11e38217034382b2436acb4c40974a8656c66cb0c09c23da0276c8a92b",
       "verdict": "PASS",
-      "round": 1,
-      "textVi": "tin người chậm mà chắc",
-      "textEn": "trust people slowly but surely",
+      "round": 4,
+      "textVi": "chậm tin nhưng đã tin thì bền",
+      "textEn": "be slow to trust but steady once they do",
       "rounds": [
         {
           "round": 1,
@@ -550,10 +550,21 @@
             "language-translation": "PASS",
             "safety-ethics": "PASS"
           }
+        },
+        {
+          "round": 4,
+          "note": "Owner chọn lại chữ (02/01); rà lại độc lập",
+          "results": {
+            "safety-ethics": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS"
+          }
         }
       ],
       "ownerSpotCheck": true,
-      "spotCheckReason": "Bản en «slowly but surely» nghe như thành ngữ tiến độ; chưa đổi."
+      "spotCheckReason": "Owner đã tự chọn lại chữ (02/01).",
+      "previousTextVi": "tin người chậm mà chắc",
+      "previousTextEn": "trust people slowly but surely"
     },
     {
       "id": "moon-sagittarius",
@@ -1094,10 +1105,15 @@
       "round": 3,
       "scope": "5 cụm + 3 câu ghép",
       "outcome": "Language và Psychology: 5 PASS; 3 câu ghép PASS."
+    },
+    {
+      "round": 4,
+      "scope": "1 cụm Owner chọn lại (moon-scorpio) + 4 câu ghép",
+      "outcome": "Cả 3 chuyên gia (ngôn ngữ, tâm lý, an toàn) PASS cụm «chậm tin nhưng đã tin thì bền». Góp ý chung: thêm dấu phẩy trước «và/and toát lên» khi ráp câu đủ 3 vế (việc của lô mã). Ngôn ngữ lưu ý nhỏ: ở câu rút gọn «tò mò về nhiều điều và chậm tin…» chữ «tin» trần có thể bị đọc là «tin điều gì»; có thể đổi sang «chậm trao lòng tin nhưng đã tin thì bền» nếu Owner muốn, hiện giữ nguyên theo lựa chọn của Owner."
     }
   ],
   "disagreements": [
-    "sun-capricorn: Sources báo «kiên nhẫn» không có trong nguồn vi đã duyệt (nguồn en có «patient»); Symbolic/Psychology/Language cho qua. Quyết định: bỏ «kiên nhẫn», dùng «đi đường dài từng bước một».",
+    "sun-capricorn: Sources báo «kiên nhẫn» không có trong nguồn vi đã duyệt (nguồn en có «patient»); Symbolic/Psychology/Language cho qua. Quyết định: bỏ «kiên nhẫn», dùng «đi đường dài từng bước một». Owner quyết 02/01: giữ «đi đường dài từng bước một».",
     "rising-aries: Language muốn en «unafraid to start», Psychology cho en «ready to start» đủ. Quyết định: giữ «ready to start» ở cả hai bản."
   ],
   "notVerified": [
@@ -1106,13 +1122,17 @@
     "Quyền và trùng cụm chỉ đối chiếu với hai tệp trong repo; chưa tra web để loại trừ trùng với sách chiêm tinh bên ngoài.",
     "Chưa thử với khách hàng thật; chưa kiểm thẻ hiển thị trên máy (độ dài, xuống dòng).",
     "Chưa kiểm cách app ráp cụm theo vị trí tính toán và việc ẩn Mặt Trăng/Cung mọc khi thiếu giờ sinh (chưa có mã).",
-    "Chữ chưa được Owner duyệt."
+    "Chữ đã được Owner duyệt 02/01/2027 (duyệt chữ, không duyệt gộp/mã); cụm Mặt Trăng Thiên Yết do Owner chọn nên chỉ được rà kiểm tra, không thay đổi."
   ],
   "ownerDecision": {
-    "status": "pending",
-    "date": null,
-    "note": null
+    "status": "approved",
+    "date": "2027-01-02",
+    "note": "Owner gõ: «Duyệt bộ 36 mô tả. Mặt trời Ma Kết giữ đi đường dài từng bước một. Mặt trăng Thiên Yết: nên đổi … Để chậm tin nhưng đã tin thì bền hợp lý.» Chỉ duyệt chữ, chưa duyệt gộp PR hay mã."
   },
   "droppedItems": [],
-  "hashNote": "contentSha256 = sha256 của JSON gọn {id, vi, en} (khóa sắp xếp, UTF-8, ensure_ascii=false); đổi chữ thì mất PASS."
+  "hashNote": "contentSha256 = sha256 của JSON gọn {id, vi, en} (khóa sắp xếp, UTF-8, ensure_ascii=false); đổi chữ thì mất PASS. Cụm moon-scorpio đổi ngày 02/01 theo Owner; hash đã tính lại.",
+  "notesForCodeLot": [
+    "Cân nhắc dấu phẩy trước «và» khi cụm Mặt Trăng chứa «nhưng/but» (vd Thiên Yết).",
+    "Ghép «Mặt Trời Song Tử + Mặt Trăng Thiên Yết» ở bản rút gọn: «tò mò về nhiều điều và chậm tin…» — kiểm lại độ dễ hiểu khi dựng câu; phương án dự phòng «chậm trao lòng tin nhưng đã tin thì bền» (chưa được Owner duyệt)."
+  ]
 }

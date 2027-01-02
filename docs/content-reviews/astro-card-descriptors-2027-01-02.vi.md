@@ -1,6 +1,6 @@
 # Bộ 36 mô tả cung cho thẻ bản đồ sao — bản nháp chờ Owner đọc (02/01/2027)
 
-> **Trạng thái: NHÁP, chưa vào app.** Chữ chưa được Owner duyệt. Các chuyên gia rà đều là sub-agent, không phải người thật.
+> **Trạng thái: Owner đã duyệt chữ 02/01/2027, chưa vào app** (chưa duyệt gộp PR hay mã). Các chuyên gia rà đều là sub-agent, không phải người thật.
 > Dữ liệu: `docs/content-review/astro-card-descriptors-2027-01-02.json` · Hồ sơ rà: `docs/content-reviews/astro-card-descriptors-2027-01-02.json`
 
 ## 1. Đây là gì
@@ -24,7 +24,7 @@ Mỗi cụm viết lại từ bộ Big 3 Owner đã duyệt ngày 31/10/2026 (`a
 | Sư Tử | sáng tạo bằng cả trái tim | cần được trân trọng chân thành | toát lên vẻ ấm áp, tự tin |
 | Xử Nữ | tận tâm giúp đỡ | quan tâm bằng việc nhỏ | toát lên vẻ gọn gàng, tinh ý |
 | Thiên Bình | cân nhắc mọi phía | quý sự hòa thuận | toát lên vẻ nhã nhặn, thân thiện |
-| Thiên Yết | tìm chiều sâu | tin người chậm mà chắc | toát lên vẻ kín đáo, cuốn hút |
+| Thiên Yết | tìm chiều sâu | chậm tin nhưng đã tin thì bền | toát lên vẻ kín đáo, cuốn hút |
 | Nhân Mã | khám phá thế giới | vui khi gặp điều mới | toát lên vẻ cởi mở, vui tính |
 | Ma Kết | đi đường dài từng bước một | vững lòng nhờ kế hoạch | toát lên vẻ chững chạc, có trách nhiệm |
 | Bảo Bình | dám nghĩ khác | cần khoảng riêng | toát lên vẻ độc đáo, khó trộn lẫn |
@@ -41,7 +41,7 @@ Mỗi cụm viết lại từ bộ Big 3 Owner đã duyệt ngày 31/10/2026 (`a
 | Sư Tử | create from the heart | need to feel sincerely appreciated | come across as warm and self-assured |
 | Xử Nữ | help out with real care | show care through small acts | come across as neat and observant |
 | Thiên Bình | weigh up every side | treasure harmony | come across as gracious and friendly |
-| Thiên Yết | look for depth | trust people slowly but surely | come across as reserved and magnetic |
+| Thiên Yết | look for depth | be slow to trust but steady once they do | come across as reserved and magnetic |
 | Nhân Mã | explore the world | light up at something new | come across as open and good-humored |
 | Ma Kết | go the distance one step at a time | feel steady with a plan | come across as composed and responsible |
 | Bảo Bình | be unafraid to think differently | need some space of their own | come across as original and distinctive |
@@ -71,7 +71,7 @@ Chuyên gia: chiêm tinh (biểu tượng), tâm lý, ngôn ngữ và dịch, an
 | Mặt Trời Cự Giải «chu đáo với người thân» | Từ «chu đáo» Owner yêu cầu xem riêng; «với người thân» là phần thêm của Nilaza. |
 | Cung mọc Sư Tử «toát lên vẻ ấm áp, tự tin» | Từ «ấm áp» Owner yêu cầu xem riêng. |
 | Mặt Trăng Sư Tử «cần được trân trọng chân thành» | Thêm lại «chân thành» để khỏi nghe như đòi được khen. |
-| Mặt Trăng Thiên Yết «tin người chậm mà chắc» | Bản Anh «slowly but surely» nghe như thành ngữ về tiến độ; chưa đổi. Có thể đổi thành «chậm tin nhưng đã tin thì bền». |
+| Mặt Trăng Thiên Yết «chậm tin nhưng đã tin thì bền» | Bản Anh «slowly but surely» nghe như thành ngữ về tiến độ; chưa đổi. Có thể đổi thành «chậm tin nhưng đã tin thì bền». |
 | Cung mọc Thiên Yết «kín đáo, cuốn hút» | Xem lại sắc thái có giống nhãn tính cách không. |
 | Bạch Dương (Mặt Trời), Xử Nữ (Mặt Trăng), Thiên Bình (Cung mọc), Nhân Mã (Mặt Trăng) | Mẫu ngẫu nhiên 10%. |
 
@@ -84,8 +84,16 @@ Các từ «biết lắng nghe cảm xúc của mình» và «chu đáo»/«ấm
 - Chưa thử với khách hàng thật; chưa xem thẻ hiển thị trên máy (độ dài câu, xuống dòng).
 - Chưa có mã: chưa kiểm cách app ráp cụm và ẩn Mặt Trăng/Cung mọc khi thiếu giờ sinh.
 
-## 7. Cần Owner quyết
+## 7. Quyết định của Owner (02/01/2027)
+
+1. Duyệt bộ 36 mô tả.
+2. Mặt Trời Ma Kết giữ «đi đường dài từng bước một» (không dùng «kiên nhẫn»).
+3. Mặt Trăng Thiên Yết đổi thành «chậm tin nhưng đã tin thì bền» (bản Anh «be slow to trust but steady once they do»), vì «chậm mà chắc» ít được dùng trong văn phong Việt. Cụm này được rà lại độc lập: an toàn và tâm lý đạt; các chuyên gia góp ý thêm dấu phẩy trước «và toát lên» khi ráp câu (việc của lô mã).
+
+## 8. Việc đã hết / còn lại
+
+Dưới đây là danh sách cũ trước khi Owner quyết:
 
 1. Đọc hai bảng trên và sửa chữ nếu muốn. Chữ chỉ được đưa vào app sau khi Owner duyệt (và sau khi thẻ qua cổng thiết kế và mã).
 2. Mặt Trời Ma Kết: giữ «đi đường dài từng bước một» hay muốn giữ «kiên nhẫn».
-3. Mặt Trăng Thiên Yết: giữ «tin người chậm mà chắc» hay đổi.
+3. Mặt Trăng Thiên Yết: giữ «chậm tin nhưng đã tin thì bền» hay đổi.
