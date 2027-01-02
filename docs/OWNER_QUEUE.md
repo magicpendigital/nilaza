@@ -119,13 +119,13 @@ Owner chốt: mặc định Anthropic `claude-sonnet-5-5` gọi thẳng (effort 
 | M4 | Gemini đã bật (đọc CSDL 28/12: OpenAI và DeepSeek gọi thẳng đang tắt). Chữ trang riêng tư đã Owner duyệt 31/12 và gộp (#300). 02/01/2027 Owner báo Admin đã hiện kết nối khóa OpenAI (agent không đọc khóa, chưa tự kiểm); chưa thử gọi thật vì chưa nạp tiền vào khóa. Còn: thử gọi sau khi nạp tiền; tùy chọn `DEEPSEEK_API_KEY`; chưa route nào dùng OpenAI | Owner | Bí mật + cài đặt (riêng) |
 | M5 | ✅ Xong 28/12/2026: deploy 11 hàm, SQL [`PACKET_publish_v2.sql`](release/sonnet-5-6-default-2026-12-28/PACKET_publish_v2.sql) (mã băm `a9c794fb…9866`; gói gốc không chạy vì hai route vừa phát hành lại), thử thật persona_chat đạt. Hoàn tác: [`PACKET_rollback.sql`](release/sonnet-5-6-default-2026-12-28/PACKET_rollback.sql) chỉ khi Owner duyệt | — | — |
 
-### Trần chi phí mỗi lượt (26/12/2026) — xong, còn hạng «Tri thức sâu»
+### Trần chi phí mỗi lượt (26/12/2026) — xong
 
 Gộp (#282) và deploy 9 hàm AI ngày 26/12 ([biên nhận](release/cost-cap-deploy-2026-12-26/RECEIPT.vi.md)). Chưa gọi thật bằng tài khoản. Câu lệnh đọc CSDL: [đề xuất](proposals/COST_CAP_SONNET_2026-12-26.vi.md).
 
 | # | Việc | Ai làm | Loại duyệt |
 |---|---|---|---|
-| CC7 | **Hạng «Tri thức sâu» đang phát hành (v1, đọc 28/12)** dùng DeepSeek v4.1 Flash, dự phòng **Xiaomi** MiMo, ngân sách 0,03 USD, cho 10 người dẫn sách và cổ nhân; nó thắng mức mặc định nên không dùng Sonnet. Trang riêng tư không còn nêu Xiaomi. Sửa ở Admin → Hạng model người dẫn: bước 1 `claude-sonnet-5-6` (chỉ sau khi deploy mã 5.6 của M5, nếu không trần chi phí không chặn được; muốn sửa ngay thì dùng `claude-sonnet-5-5`), bước 2 `deepseek/deepseek-v4.1-flash`, ngân sách 0,12 USD (để 0,03 thì Sonnet bị bỏ qua), rồi phát hành. Đọc lại 28/12 (sau khi Owner báo đã đổi): vẫn là phiên bản 1, chưa có bản nháp | Owner | Cài đặt Admin |
+| CC7 | ✅ Xong 02/01/2027: Owner phát hành bản 4 của hạng «Tri thức sâu»: bước 1 Anthropic `claude-sonnet-5-6`, bước 2 OpenRouter `deepseek/deepseek-v4.1-flash`, ngân sách 0,12 USD, 10 người dẫn sách và cổ nhân (agent đọc lại trên Admin cùng ngày). Trước đó khóa Anthropic bị từ chối (HTTP 401); Owner thay khóa, «Kiểm tra khóa» lúc 19:53 báo Ổn. Khóa mới phải gắn **một workspace**, không dùng khóa cả tổ chức vì máy chủ không gửi mã workspace. Chưa xem câu trả lời thật nào của người dẫn để xác nhận chạy Sonnet | — | — |
 
 ## B3. Lô C — Admin chọn model từ danh sách nhà cung cấp (thiết kế Owner duyệt 24/12/2026)
 
