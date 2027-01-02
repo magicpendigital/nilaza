@@ -1,0 +1,1138 @@
+{
+  "schemaVersion": 1,
+  "batchId": "astro-card-descriptors-2027-01-02",
+  "feature": "Thẻ bản đồ sao trả phí — 36 mô tả cung",
+  "dataFiles": [
+    "docs/content-review/astro-card-descriptors-2027-01-02.json"
+  ],
+  "reviewedAt": "2027-01-02",
+  "editor": "editor-in-chief agent (Claude Code)",
+  "drafter": "AI (sub-agent của phiên này)",
+  "panel": [
+    {
+      "role": "symbolic-systems",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "psychology",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "language-translation",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "safety-ethics",
+      "engine": "claude-subagent"
+    },
+    {
+      "role": "sources-rights",
+      "engine": "claude-subagent"
+    }
+  ],
+  "items": [
+    {
+      "id": "sun-aries",
+      "contentSha256": "0c4864a90a99484e51bce0595719e0d8d5487e84b2200e0b28b1ed6b6ac6c0ed",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "thích mở đường",
+      "textEn": "blaze a trail",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": true,
+      "spotCheckReason": "Mẫu ngẫu nhiên 10%"
+    },
+    {
+      "id": "sun-taurus",
+      "contentSha256": "c424c22003fa9a7b2c88ef3e3184596d4000f82571f35e45b6e6de0edf62b66c",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "bền bỉ vun đắp",
+      "textEn": "build things up steadily",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "sun-gemini",
+      "contentSha256": "d80dc92fab8b884a2b80f88fcdf3215d53f6e4738b2ba04b9974155ecef33632",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "tò mò về nhiều điều",
+      "textEn": "stay curious about many things",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "sun-cancer",
+      "contentSha256": "8cc4a6a4d18b6d26dda4b62d22c7b3cb79d194ce00fd13d619c952dd51325a13",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "chu đáo với người thân",
+      "textEn": "look after the people close to them",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "REVISE",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": true,
+      "previousTextVi": "chu đáo với người thân",
+      "previousTextEn": "look after those close by",
+      "spotCheckReason": "Từ «chu đáo» Owner yêu cầu rà riêng."
+    },
+    {
+      "id": "sun-leo",
+      "contentSha256": "162504b6bce5fc5c282bc8c725e56e3c5b368a8a80f9485bba40ad06a727fd62",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "sáng tạo bằng cả trái tim",
+      "textEn": "create from the heart",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "sáng tạo từ trái tim",
+      "previousTextEn": "create from the heart"
+    },
+    {
+      "id": "sun-virgo",
+      "contentSha256": "0f26203eeb93b57bba312aa95ff8edd5f549e6e683bed6508e9078f6c5e581bd",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "tận tâm giúp đỡ",
+      "textEn": "help out with real care",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "sun-libra",
+      "contentSha256": "4d9307f15e3212c59ad3c24f1fa17fc0d7e118904f76472d83c53660da0f1120",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "cân nhắc mọi phía",
+      "textEn": "weigh up every side",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "sun-scorpio",
+      "contentSha256": "923dcc9f31d2aee0f668d56540843d0eaedac02b3a99feb6d8d7dfbe30a59bc6",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "tìm chiều sâu",
+      "textEn": "look for depth",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "sun-sagittarius",
+      "contentSha256": "da08b54b161823c3ef844a6c68b99d8eb36ea3569216bf6abf5c4e02d56bd440",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "khám phá thế giới",
+      "textEn": "explore the world",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "sun-capricorn",
+      "contentSha256": "1cce55e42059e55e7954f7b74d4bad10997bb151ca551a40259279c381226e1e",
+      "verdict": "PASS",
+      "round": 3,
+      "textVi": "đi đường dài từng bước một",
+      "textEn": "go the distance one step at a time",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "REVISE",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        },
+        {
+          "round": 3,
+          "results": {
+            "language-translation": "PASS",
+            "psychology": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": true,
+      "previousTextVi": "kiên nhẫn đi đường dài",
+      "previousTextEn": "stay patient for the long haul",
+      "spotCheckReason": "Owner giữ «đi đường dài từng bước một» (02/01)."
+    },
+    {
+      "id": "sun-aquarius",
+      "contentSha256": "b8d3bb2c190e1e71fe1aff15aa932d4db48c52ee6bad4d622d24cde14c89bc6c",
+      "verdict": "PASS",
+      "round": 3,
+      "textVi": "dám nghĩ khác",
+      "textEn": "be unafraid to think differently",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "REVISE",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        },
+        {
+          "round": 3,
+          "results": {
+            "language-translation": "PASS",
+            "psychology": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "nghĩ ngoài lối quen",
+      "previousTextEn": "think outside the usual paths"
+    },
+    {
+      "id": "sun-pisces",
+      "contentSha256": "56ea0bfb972928b76f76960c783b3f864fac262bc2b489408ddfdc3657813d42",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "nuôi những giấc mơ đẹp",
+      "textEn": "nurture beautiful dreams",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "moon-aries",
+      "contentSha256": "3a17ed4438cf3305a707050a40392f5b65c762901d03cf16507272c4f04cc345",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "thẳng thắn với cảm xúc",
+      "textEn": "be upfront about feelings",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "moon-taurus",
+      "contentSha256": "aebacf85af3f83249798ac8b92d468289ed1b71c1b9eb133633363dce71121a1",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "cần nhịp sống bình yên",
+      "textEn": "need a calm, unhurried pace of life",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "cần nhịp sống bình yên",
+      "previousTextEn": "need a calm unhurried pace"
+    },
+    {
+      "id": "moon-gemini",
+      "contentSha256": "6f9877e54e39a0658265b075151516f8fa38f2fd6239763400b6a34288fd906a",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "nhẹ lòng khi trò chuyện",
+      "textEn": "feel lighter when talking things over",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "nhẹ lòng khi trò chuyện",
+      "previousTextEn": "feel lighter after a good talk"
+    },
+    {
+      "id": "moon-cancer",
+      "contentSha256": "4df54df3106044172c1b0d5efdc299a8ebd0e4f8c904b9dda7e88ca3421f1cfc",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "cần một chốn an toàn",
+      "textEn": "need a safe place",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "REVISE",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "moon-leo",
+      "contentSha256": "5a197704169912d89498470002cc2adaac0f780613874ac3d51cffbb1117a8c4",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "cần được trân trọng chân thành",
+      "textEn": "need to feel sincerely appreciated",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": true,
+      "previousTextVi": "cần được trân trọng",
+      "previousTextEn": "need sincere appreciation",
+      "spotCheckReason": "Thêm lại «chân thành» để khỏi nghe như đòi được khen."
+    },
+    {
+      "id": "moon-virgo",
+      "contentSha256": "944df7be8032148d365d43ceed9efede8e8518a3847e5fffd781799f45d9b508",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "quan tâm bằng việc nhỏ",
+      "textEn": "show care through small acts",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": true,
+      "spotCheckReason": "Mẫu ngẫu nhiên 10%"
+    },
+    {
+      "id": "moon-libra",
+      "contentSha256": "84abc09412c8e304767412dc6924ce3c5ec18e9e5c5c2d94b7f6b333db88c3c7",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "quý sự hòa thuận",
+      "textEn": "treasure harmony",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "moon-scorpio",
+      "contentSha256": "4b964d11e38217034382b2436acb4c40974a8656c66cb0c09c23da0276c8a92b",
+      "verdict": "PASS",
+      "round": 4,
+      "textVi": "chậm tin nhưng đã tin thì bền",
+      "textEn": "be slow to trust but steady once they do",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 4,
+          "note": "Owner chọn lại chữ (02/01); rà lại độc lập",
+          "results": {
+            "safety-ethics": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": true,
+      "spotCheckReason": "Owner đã tự chọn lại chữ (02/01).",
+      "previousTextVi": "tin người chậm mà chắc",
+      "previousTextEn": "trust people slowly but surely"
+    },
+    {
+      "id": "moon-sagittarius",
+      "contentSha256": "cd80ddddbf0620a920f608353af3f9f90da48daed6a3606cee80cc110bf009d6",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "vui khi gặp điều mới",
+      "textEn": "light up at something new",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": true,
+      "spotCheckReason": "Mẫu ngẫu nhiên 10%"
+    },
+    {
+      "id": "moon-capricorn",
+      "contentSha256": "705187580b8b714ec6b3b6c7a524371848b65f45906614e65d2d14cf88eb228a",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "vững lòng nhờ kế hoạch",
+      "textEn": "feel steady with a plan",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "moon-aquarius",
+      "contentSha256": "3e72715a646802007d98b03773b548e26eee83c050d017f08b4be1f26e63a28c",
+      "verdict": "PASS",
+      "round": 1,
+      "textVi": "cần khoảng riêng",
+      "textEn": "need some space of their own",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "PASS",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false
+    },
+    {
+      "id": "moon-pisces",
+      "contentSha256": "6c88658b41c669215490bbdd13715dff48e828aad667b79f1a00b003debe5308",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "dễ đồng cảm",
+      "textEn": "empathize with others easily",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "dễ đồng cảm",
+      "previousTextEn": "feel for others easily"
+    },
+    {
+      "id": "rising-aries",
+      "contentSha256": "992f14c7bb8affe250c90a6d21d04eea766bb23330e5c268095717fd22498df8",
+      "verdict": "PASS",
+      "round": 3,
+      "textVi": "toát lên vẻ nhanh nhẹn, sẵn sàng bắt đầu",
+      "textEn": "come across as quick and ready to start",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "REVISE",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        },
+        {
+          "round": 3,
+          "results": {
+            "language-translation": "PASS",
+            "psychology": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "nhanh nhẹn dám bắt đầu",
+      "previousTextEn": "come across as quick and ready to start"
+    },
+    {
+      "id": "rising-taurus",
+      "contentSha256": "7b5bf07be525816564bad5f679c6b427fd3e2e8d894e3271a10cadc45d6b09e5",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "toát lên vẻ thư thái, đáng tin",
+      "textEn": "come across as relaxed and dependable",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "thư thái đáng tin",
+      "previousTextEn": "come across as relaxed and dependable"
+    },
+    {
+      "id": "rising-gemini",
+      "contentSha256": "dcd8f93698252609785f32ad39f267c6b21badbe01c43a44eb0a4db9acb7b4ec",
+      "verdict": "PASS",
+      "round": 3,
+      "textVi": "toát lên vẻ lanh lợi, dễ bắt chuyện",
+      "textEn": "come across as quick-witted and easy to talk to",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        },
+        {
+          "round": 3,
+          "results": {
+            "language-translation": "PASS",
+            "psychology": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "lanh lợi dễ bắt chuyện",
+      "previousTextEn": "come across as sharp and easy to talk to"
+    },
+    {
+      "id": "rising-cancer",
+      "contentSha256": "29961aa1217a65fd32f015573aa032f4a05f33254ea05f17b721f7834b2d443f",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "toát lên vẻ ân cần, dễ gần",
+      "textEn": "come across as caring and approachable",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "ân cần dễ gần",
+      "previousTextEn": "come across as caring and approachable"
+    },
+    {
+      "id": "rising-leo",
+      "contentSha256": "b4ace5e493d69713025720f4b7669c6e5741ea3142b0e3f126dc840a8a9a7e02",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "toát lên vẻ ấm áp, tự tin",
+      "textEn": "come across as warm and self-assured",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": true,
+      "previousTextVi": "ấm áp tự tin",
+      "previousTextEn": "come across as warm and self-assured",
+      "spotCheckReason": "Từ «ấm áp» Owner yêu cầu rà riêng."
+    },
+    {
+      "id": "rising-virgo",
+      "contentSha256": "47f73327358761f99a9f3877aecda322726cca2a981e6a16f658b13916b18d53",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "toát lên vẻ gọn gàng, tinh ý",
+      "textEn": "come across as neat and observant",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "gọn gàng tinh ý",
+      "previousTextEn": "come across as neat and observant"
+    },
+    {
+      "id": "rising-libra",
+      "contentSha256": "d44a71482e3fcffe2d52ff9a131fa67db433e38d57574b58d91e0e97f21aa0b1",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "toát lên vẻ nhã nhặn, thân thiện",
+      "textEn": "come across as gracious and friendly",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": true,
+      "previousTextVi": "nhã nhặn thân thiện",
+      "previousTextEn": "come across as gracious and friendly",
+      "spotCheckReason": "Mẫu ngẫu nhiên 10%"
+    },
+    {
+      "id": "rising-scorpio",
+      "contentSha256": "e22db18fc5d40d9d0e47409bea2c12c8a8f44260524937904336287eb3ea5cfa",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "toát lên vẻ kín đáo, cuốn hút",
+      "textEn": "come across as reserved and magnetic",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": true,
+      "previousTextVi": "kín đáo cuốn hút",
+      "previousTextEn": "come across as reserved yet magnetic",
+      "spotCheckReason": "«Kín đáo, cuốn hút» — xem lại sắc thái."
+    },
+    {
+      "id": "rising-sagittarius",
+      "contentSha256": "55d0e812f142c30381516b408bdb1025165076ce2f1de0f37df9bc427f443718",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "toát lên vẻ cởi mở, vui tính",
+      "textEn": "come across as open and good-humored",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "cởi mở vui tính",
+      "previousTextEn": "come across as open and good-humored"
+    },
+    {
+      "id": "rising-capricorn",
+      "contentSha256": "b3f4416d0d4a18e0807143375c4007c00597d5bf7a166ac463ecb88d36e8e823",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "toát lên vẻ chững chạc, có trách nhiệm",
+      "textEn": "come across as composed and responsible",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "REVISE",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "chững chạc có trách nhiệm",
+      "previousTextEn": "come across as grounded and responsible"
+    },
+    {
+      "id": "rising-aquarius",
+      "contentSha256": "bc40659a8502cdef14fe34b0edceee754bcc61ef6ea2ce23dce6b67f8e533d88",
+      "verdict": "PASS",
+      "round": 2,
+      "textVi": "toát lên vẻ độc đáo, khó trộn lẫn",
+      "textEn": "come across as original and distinctive",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "PASS",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "độc đáo khó trộn lẫn",
+      "previousTextEn": "come across as original and one of a kind"
+    },
+    {
+      "id": "rising-pisces",
+      "contentSha256": "63d8e1cebf87fea99a4dcf6342ea84e102b038e7f6a4829ada81ce46c4071ad7",
+      "verdict": "PASS",
+      "round": 3,
+      "textVi": "toát lên vẻ dịu dàng, giàu tưởng tượng",
+      "textEn": "come across as gentle and imaginative",
+      "rounds": [
+        {
+          "round": 1,
+          "results": {
+            "sources-rights": "PASS",
+            "psychology": "REVISE",
+            "symbolic-systems": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS"
+          }
+        },
+        {
+          "round": 2,
+          "results": {
+            "symbolic-systems": "PASS",
+            "psychology": "PASS",
+            "language-translation": "REVISE",
+            "safety-ethics": "PASS",
+            "sources-rights": "PASS"
+          }
+        },
+        {
+          "round": 3,
+          "results": {
+            "language-translation": "PASS",
+            "psychology": "PASS"
+          }
+        }
+      ],
+      "ownerSpotCheck": false,
+      "previousTextVi": "nhẹ nhàng giàu tưởng tượng",
+      "previousTextEn": "come across as gentle and imaginative"
+    }
+  ],
+  "summary": {
+    "pass": 36,
+    "revise": 0,
+    "block": 0,
+    "unsure": 0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "scope": "36 mục",
+      "outcome": "Safety 36 PASS; Sources 34 PASS 2 REVISE; Symbolic 33 PASS 3 REVISE; Psychology 22 PASS 14 REVISE; Language 15 PASS 21 REVISE (chồng lấn giữa các vai). 20 cụm sửa."
+    },
+    {
+      "round": 2,
+      "scope": "20 cụm đã sửa + 6 câu ghép",
+      "outcome": "Safety/Sources/Symbolic 20 PASS; Psychology 19 PASS 1 REVISE; Language 15 PASS 5 REVISE. 5 cụm sửa."
+    },
+    {
+      "round": 3,
+      "scope": "5 cụm + 3 câu ghép",
+      "outcome": "Language và Psychology: 5 PASS; 3 câu ghép PASS."
+    },
+    {
+      "round": 4,
+      "scope": "1 cụm Owner chọn lại (moon-scorpio) + 4 câu ghép",
+      "outcome": "Cả 3 chuyên gia (ngôn ngữ, tâm lý, an toàn) PASS cụm «chậm tin nhưng đã tin thì bền». Góp ý chung: thêm dấu phẩy trước «và/and toát lên» khi ráp câu đủ 3 vế (việc của lô mã). Ngôn ngữ lưu ý nhỏ: ở câu rút gọn «tò mò về nhiều điều và chậm tin…» chữ «tin» trần có thể bị đọc là «tin điều gì»; có thể đổi sang «chậm trao lòng tin nhưng đã tin thì bền» nếu Owner muốn, hiện giữ nguyên theo lựa chọn của Owner."
+    }
+  ],
+  "disagreements": [
+    "sun-capricorn: Sources báo «kiên nhẫn» không có trong nguồn vi đã duyệt (nguồn en có «patient»); Symbolic/Psychology/Language cho qua. Quyết định: bỏ «kiên nhẫn», dùng «đi đường dài từng bước một». Owner quyết 02/01: giữ «đi đường dài từng bước một».",
+    "rising-aries: Language muốn en «unafraid to start», Psychology cho en «ready to start» đủ. Quyết định: giữ «ready to start» ở cả hai bản."
+  ],
+  "notVerified": [
+    "Không có chuyên gia người thật (chiêm tinh, tâm lý, ngôn ngữ); tất cả người rà là sub-agent Claude, cùng họ mô hình với người viết.",
+    "Không dùng công cụ «second opinion» của engine khác.",
+    "Quyền và trùng cụm chỉ đối chiếu với hai tệp trong repo; chưa tra web để loại trừ trùng với sách chiêm tinh bên ngoài.",
+    "Chưa thử với khách hàng thật; chưa kiểm thẻ hiển thị trên máy (độ dài, xuống dòng).",
+    "Chưa kiểm cách app ráp cụm theo vị trí tính toán và việc ẩn Mặt Trăng/Cung mọc khi thiếu giờ sinh (chưa có mã).",
+    "Chữ đã được Owner duyệt 02/01/2027 (duyệt chữ, không duyệt gộp/mã); cụm Mặt Trăng Thiên Yết do Owner chọn nên chỉ được rà kiểm tra, không thay đổi."
+  ],
+  "ownerDecision": {
+    "status": "approved",
+    "date": "2027-01-02",
+    "note": "Owner gõ: «Duyệt bộ 36 mô tả. Mặt trời Ma Kết giữ đi đường dài từng bước một. Mặt trăng Thiên Yết: nên đổi … Để chậm tin nhưng đã tin thì bền hợp lý.» Chỉ duyệt chữ, chưa duyệt gộp PR hay mã."
+  },
+  "droppedItems": [],
+  "hashNote": "contentSha256 = sha256 của JSON gọn {id, vi, en} (khóa sắp xếp, UTF-8, ensure_ascii=false); đổi chữ thì mất PASS. Cụm moon-scorpio đổi ngày 02/01 theo Owner; hash đã tính lại.",
+  "notesForCodeLot": [
+    "Cân nhắc dấu phẩy trước «và» khi cụm Mặt Trăng chứa «nhưng/but» (vd Thiên Yết).",
+    "Ghép «Mặt Trời Song Tử + Mặt Trăng Thiên Yết» ở bản rút gọn: «tò mò về nhiều điều và chậm tin…» — kiểm lại độ dễ hiểu khi dựng câu; phương án dự phòng «chậm trao lòng tin nhưng đã tin thì bền» (chưa được Owner duyệt)."
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "version": "2027-01-02",
+  "status": "owner-approved-wording",
+  "approval": {
+    "by": "Owner",
+    "date": "2027-01-02",
+    "reference": "Owner gõ trong phiên: «Duyệt bộ 36 mô tả.» + giữ Mặt Trời Ma Kết «đi đường dài từng bước một» + đổi Mặt Trăng Thiên Yết thành «chậm tin nhưng đã tin thì bền».",
+    "scope": "Chỉ chữ của 36 cụm. Không bao gồm gộp PR, mã app, sản phẩm Play hay phát hành."
+  },
+  "scope": "36 cụm mô tả cung (12 cung × Mặt Trời, Mặt Trăng, Cung mọc) cho thẻ bản đồ sao trả phí. Chưa đưa vào app; Owner duyệt chữ 02/01/2027; chưa đưa vào app.",
+  "frame": {
+    "vi": "Một người thường {Mặt Trời}, {Mặt Trăng} và {Cung mọc}.",
+    "viReduced": [
+      "Một người thường {Mặt Trời} và {Mặt Trăng}.",
+      "Một người thường {Mặt Trời}."
+    ],
+    "en": "A person who tends to {Sun}, {Moon} and {Rising}.",
+    "enReduced": [
+      "A person who tends to {Sun} and {Moon}.",
+      "A person who tends to {Sun}."
+    ]
+  },
+  "roles": {
+    "sun": "điều thúc đẩy, cách hướng về cuộc sống",
+    "moon": "cách cảm và điều cần để thấy yên",
+    "rising": "cách người khác thường thấy khi gặp (cụm vi luôn mở bằng «toát lên vẻ»)"
+  },
+  "conditions": [
+    "Chữ «thường»/«tends to» phải có ở mọi bản ráp, gồm hai bản rút gọn.",
+    "Thẻ cần một dòng nói đây là mô tả chung của cung, không viết riêng cho người đọc.",
+    "Không nối thêm câu đoán hay khuyên quanh thẻ.",
+    "Cụm Mặt Trăng và Cung mọc chỉ hiện khi có giờ sinh chính xác (theo thiết kế thẻ đã duyệt)."
+  ],
+  "items": [
+    {
+      "id": "sun-aries",
+      "sign": "aries",
+      "position": "sun",
+      "vi": "thích mở đường",
+      "en": "blaze a trail",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "sunHeadline",
+        "quoteVi": "Người tiên phong",
+        "quoteEn": "The pioneer",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "sun-taurus",
+      "sign": "taurus",
+      "position": "sun",
+      "vi": "bền bỉ vun đắp",
+      "en": "build things up steadily",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "sunHeadline",
+        "quoteVi": "Người bền bỉ",
+        "quoteEn": "The steady cultivator",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "sun-gemini",
+      "sign": "gemini",
+      "position": "sun",
+      "vi": "tò mò về nhiều điều",
+      "en": "stay curious about many things",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "sunHeadline",
+        "quoteVi": "Người tò mò",
+        "quoteEn": "The curious connector",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "sun-cancer",
+      "sign": "cancer",
+      "position": "sun",
+      "vi": "chu đáo với người thân",
+      "en": "look after the people close to them",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "sunHeadline",
+        "quoteVi": "Người chu đáo",
+        "quoteEn": "The nurturer",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "sun-leo",
+      "sign": "leo",
+      "position": "sun",
+      "vi": "sáng tạo bằng cả trái tim",
+      "en": "create from the heart",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "sunHeadline",
+        "quoteVi": "Người sáng tạo",
+        "quoteEn": "The warm-hearted creator",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "sun-virgo",
+      "sign": "virgo",
+      "position": "sun",
+      "vi": "tận tâm giúp đỡ",
+      "en": "help out with real care",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "sunHeadline",
+        "quoteVi": "Người tận tâm",
+        "quoteEn": "The thoughtful helper",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "sun-libra",
+      "sign": "libra",
+      "position": "sun",
+      "vi": "cân nhắc mọi phía",
+      "en": "weigh up every side",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "sunHeadline",
+        "quoteVi": "Người giữ cân bằng",
+        "quoteEn": "The balance keeper",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "sun-scorpio",
+      "sign": "scorpio",
+      "position": "sun",
+      "vi": "tìm chiều sâu",
+      "en": "look for depth",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "sunHeadline",
+        "quoteVi": "Người sâu sắc",
+        "quoteEn": "The depth seeker",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "sun-sagittarius",
+      "sign": "sagittarius",
+      "position": "sun",
+      "vi": "khám phá thế giới",
+      "en": "explore the world",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "sunHeadline",
+        "quoteVi": "Người khám phá",
+        "quoteEn": "The explorer",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "sun-capricorn",
+      "sign": "capricorn",
+      "position": "sun",
+      "vi": "đi đường dài từng bước một",
+      "en": "go the distance one step at a time",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "sunHeadline",
+        "quoteVi": "Người đi đường dài",
+        "quoteEn": "The patient builder",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "sun-aquarius",
+      "sign": "aquarius",
+      "position": "sun",
+      "vi": "dám nghĩ khác",
+      "en": "be unafraid to think differently",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "sunHeadline",
+        "quoteVi": "Người dám nghĩ khác",
+        "quoteEn": "The free thinker",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "sun-pisces",
+      "sign": "pisces",
+      "position": "sun",
+      "vi": "nuôi những giấc mơ đẹp",
+      "en": "nurture beautiful dreams",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "sunHeadline",
+        "quoteVi": "Người mơ mộng",
+        "quoteEn": "The dreamer",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "moon-aries",
+      "sign": "aries",
+      "position": "moon",
+      "vi": "thẳng thắn với cảm xúc",
+      "en": "be upfront about feelings",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "moonClause",
+        "quoteVi": "thẳng thắn với cảm xúc",
+        "quoteEn": "who is upfront about feelings",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "moon-taurus",
+      "sign": "taurus",
+      "position": "moon",
+      "vi": "cần nhịp sống bình yên",
+      "en": "need a calm, unhurried pace of life",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "moonClause",
+        "quoteVi": "cần nhịp sống bình yên",
+        "quoteEn": "who needs a calm, unhurried pace",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "moon-gemini",
+      "sign": "gemini",
+      "position": "moon",
+      "vi": "nhẹ lòng khi trò chuyện",
+      "en": "feel lighter when talking things over",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "moonClause",
+        "quoteVi": "nhẹ lòng khi được trò chuyện",
+        "quoteEn": "who feels lighter after a good talk",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "moon-cancer",
+      "sign": "cancer",
+      "position": "moon",
+      "vi": "cần một chốn an toàn",
+      "en": "need a safe place",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "moonNeed",
+        "quoteVi": "Bạn cảm nhận sâu và cần một chốn an toàn trước khi mở lòng.",
+        "quoteEn": "You feel deeply and need a safe place before you open up.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "moon-leo",
+      "sign": "leo",
+      "position": "moon",
+      "vi": "cần được trân trọng chân thành",
+      "en": "need to feel sincerely appreciated",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "moonClause",
+        "quoteVi": "cần được trân trọng chân thành",
+        "quoteEn": "who needs sincere appreciation",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "moon-virgo",
+      "sign": "virgo",
+      "position": "moon",
+      "vi": "quan tâm bằng việc nhỏ",
+      "en": "show care through small acts",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "moonClause",
+        "quoteVi": "chăm sóc bằng việc nhỏ",
+        "quoteEn": "who cares through small acts",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "moon-libra",
+      "sign": "libra",
+      "position": "moon",
+      "vi": "quý sự hòa thuận",
+      "en": "treasure harmony",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "moonClause",
+        "quoteVi": "quý sự hòa thuận",
+        "quoteEn": "who treasures harmony",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "moon-scorpio",
+      "sign": "scorpio",
+      "position": "moon",
+      "vi": "chậm tin nhưng đã tin thì bền",
+      "en": "be slow to trust but steady once they do",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "moonClause",
+        "quoteVi": "trao lòng tin chậm mà chắc",
+        "quoteEn": "who gives trust slowly but surely",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "moon-sagittarius",
+      "sign": "sagittarius",
+      "position": "moon",
+      "vi": "vui khi gặp điều mới",
+      "en": "light up at something new",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "moonClause",
+        "quoteVi": "vui lên khi gặp điều mới",
+        "quoteEn": "who lights up at something new",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "moon-capricorn",
+      "sign": "capricorn",
+      "position": "moon",
+      "vi": "vững lòng nhờ kế hoạch",
+      "en": "feel steady with a plan",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "moonClause",
+        "quoteVi": "vững lòng khi có kế hoạch",
+        "quoteEn": "who feels secure with a plan",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "moon-aquarius",
+      "sign": "aquarius",
+      "position": "moon",
+      "vi": "cần khoảng riêng",
+      "en": "need some space of their own",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "moonClause",
+        "quoteVi": "cần khoảng riêng để hiểu lòng",
+        "quoteEn": "who needs space to sort out feelings",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "moon-pisces",
+      "sign": "pisces",
+      "position": "moon",
+      "vi": "dễ đồng cảm",
+      "en": "empathize with others easily",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "moonClause",
+        "quoteVi": "dễ đồng cảm với người khác",
+        "quoteEn": "who easily feels for others",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "rising-aries",
+      "sign": "aries",
+      "position": "rising",
+      "vi": "toát lên vẻ nhanh nhẹn, sẵn sàng bắt đầu",
+      "en": "come across as quick and ready to start",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "risingLook",
+        "quoteVi": "Người khác thường thấy ở bạn sự nhanh nhẹn, thẳng thắn và dám bắt đầu.",
+        "quoteEn": "Others often first notice your energy, directness and readiness to begin.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "rising-taurus",
+      "sign": "taurus",
+      "position": "rising",
+      "vi": "toát lên vẻ thư thái, đáng tin",
+      "en": "come across as relaxed and dependable",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "risingLook",
+        "quoteVi": "Người khác thường thấy ở bạn sự thư thái, dễ chịu và đáng tin.",
+        "quoteEn": "Others often first notice how relaxed, pleasant and dependable you seem.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "rising-gemini",
+      "sign": "gemini",
+      "position": "rising",
+      "vi": "toát lên vẻ lanh lợi, dễ bắt chuyện",
+      "en": "come across as quick-witted and easy to talk to",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "risingLook",
+        "quoteVi": "Người khác thường thấy ở bạn sự lanh lợi, vui vẻ và dễ bắt chuyện.",
+        "quoteEn": "Others often first see you as quick-witted, cheerful and easy to talk to.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "rising-cancer",
+      "sign": "cancer",
+      "position": "rising",
+      "vi": "toát lên vẻ ân cần, dễ gần",
+      "en": "come across as caring and approachable",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "risingLook",
+        "quoteVi": "Người khác thường thấy ở bạn sự dịu dàng, ân cần và dễ gần.",
+        "quoteEn": "Others often first notice your gentleness, thoughtfulness and warmth.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "rising-leo",
+      "sign": "leo",
+      "position": "rising",
+      "vi": "toát lên vẻ ấm áp, tự tin",
+      "en": "come across as warm and self-assured",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "risingLook",
+        "quoteVi": "Người khác thường thấy ở bạn sự ấm áp, tự tin và một nét rất riêng.",
+        "quoteEn": "Others often first notice your warmth, confidence and a style all your own.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "rising-virgo",
+      "sign": "virgo",
+      "position": "rising",
+      "vi": "toát lên vẻ gọn gàng, tinh ý",
+      "en": "come across as neat and observant",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "risingLook",
+        "quoteVi": "Người khác thường thấy ở bạn sự gọn gàng, tinh ý và khiêm tốn.",
+        "quoteEn": "Others often first see you as neat, observant and modest.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "rising-libra",
+      "sign": "libra",
+      "position": "rising",
+      "vi": "toát lên vẻ nhã nhặn, thân thiện",
+      "en": "come across as gracious and friendly",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "risingLook",
+        "quoteVi": "Người khác thường thấy ở bạn sự nhã nhặn, hòa đồng và dễ mến.",
+        "quoteEn": "Others often first see you as gracious, sociable and easy to like.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "rising-scorpio",
+      "sign": "scorpio",
+      "position": "rising",
+      "vi": "toát lên vẻ kín đáo, cuốn hút",
+      "en": "come across as reserved and magnetic",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "risingLook",
+        "quoteVi": "Người khác thường thấy ở bạn sự kín đáo, cuốn hút và có chiều sâu.",
+        "quoteEn": "Others often first sense something reserved, magnetic and deep about you.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "rising-sagittarius",
+      "sign": "sagittarius",
+      "position": "rising",
+      "vi": "toát lên vẻ cởi mở, vui tính",
+      "en": "come across as open and good-humored",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "risingLook",
+        "quoteVi": "Người khác thường thấy ở bạn sự cởi mở, vui tính và ham khám phá.",
+        "quoteEn": "Others often first see you as open, good-humored and eager to explore.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "rising-capricorn",
+      "sign": "capricorn",
+      "position": "rising",
+      "vi": "toát lên vẻ chững chạc, có trách nhiệm",
+      "en": "come across as composed and responsible",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "risingLook",
+        "quoteVi": "Người khác thường thấy ở bạn sự chín chắn, điềm đạm và có trách nhiệm.",
+        "quoteEn": "Others often first see you as mature, composed and responsible.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "rising-aquarius",
+      "sign": "aquarius",
+      "position": "rising",
+      "vi": "toát lên vẻ độc đáo, khó trộn lẫn",
+      "en": "come across as original and distinctive",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "risingLook",
+        "quoteVi": "Người khác thường thấy ở bạn sự thân thiện và một nét độc đáo khó trộn lẫn.",
+        "quoteEn": "Others often first notice your friendliness and an originality that stands out.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    },
+    {
+      "id": "rising-pisces",
+      "sign": "pisces",
+      "position": "rising",
+      "vi": "toát lên vẻ dịu dàng, giàu tưởng tượng",
+      "en": "come across as gentle and imaginative",
+      "basis": {
+        "file": "packages/content/data/astrology-big3.json",
+        "field": "risingLook",
+        "quoteVi": "Người khác thường thấy ở bạn sự nhẹ nhàng, mơ màng và giàu tưởng tượng.",
+        "quoteEn": "Others often first see you as gentle, dreamy and imaginative.",
+        "relation": "Nilaza viết lại, bám đúng ý trường nguồn (không trích nguyên văn nơi khác)",
+        "rights": "nilaza-original"
+      }
+    }
+  ],
+  "notesForCodeLot": [
+    "Cân nhắc dấu phẩy trước «và» khi cụm Mặt Trăng chứa «nhưng/but» (vd Thiên Yết), để «…đã tin thì bền, và toát lên vẻ…» không bị đọc dính; kiểm bản en tương tự.",
+    "Bộ Big 3 cũ (astrology-big3.json) giữ nguyên «trao lòng tin chậm mà chắc»; 36 cụm này là tệp riêng, không thay tệp cũ."
+  ]
+}
