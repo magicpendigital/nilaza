@@ -1,0 +1,5170 @@
+{
+ "schemaVersion": 1,
+ "batchId": "nhip-v2-copy-2027-01-02",
+ "feature": "Tab «Nhịp» bản 2 và «Xem cho người khác»",
+ "dataFiles": [
+  "docs/proposals/NHIP_V2_COPY_2027-01-02.vi.md"
+ ],
+ "reviewedAt": "2027-01-02",
+ "editor": "editor-in-chief agent (Claude Code)",
+ "drafter": "AI (this session)",
+ "panel": [
+  {
+   "role": "symbolic-systems",
+   "engine": "claude-subagent"
+  },
+  {
+   "role": "sources-rights",
+   "engine": "claude-subagent"
+  },
+  {
+   "role": "safety-ethics",
+   "engine": "claude-subagent"
+  },
+  {
+   "role": "language-translation",
+   "engine": "claude-subagent"
+  },
+  {
+   "role": "recheck (language, safety, symbolic)",
+   "engine": "claude-subagent"
+  }
+ ],
+ "items": [
+  {
+   "id": "month.1.keyword",
+   "contentSha256": "f30e4c14d799a3cb295cca8a1b4714644729fd260fbfd7cad7ca0addecaed4f2",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.1.focus",
+   "contentSha256": "d25190d4d685b90dc3e46fc92cf121e7ccd4e76c24f084a78d7b0bad2c5853fc",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "symbolic-systems",
+     "result": "REVISE",
+     "note": "\"Tháng này\" is wrong when Premium shows month 1 as one of the other 11 months. \"vẫn đưa bạn đi xa hơn\" also states an outcome as certain."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đây là tháng có thể nghiêng về việc mở đầu. Một bước còn vụng đôi khi đưa bạn đi xa hơn một kế hoạch đẹp nằm yên."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.1.try",
+   "contentSha256": "8e6cb88cf48242e6d4014fdf092e848abef77376be67a4f347c0ed0119ecf307",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.1.trap",
+   "contentSha256": "e9b751815ad07fab4971c12021fc8d6185e5d249b33fc937edef7a436a11b39f",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.1.write",
+   "contentSha256": "c62592bcf5c27b0ddddc971c6b029495da53297668d412a7ecc978e0e70601a0",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "Uses 'tôi' while the app and year.ask on the same tab use 'bạn'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Nếu không sợ làm dở, bạn sẽ bắt tay vào điều gì?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.2.keyword",
+   "contentSha256": "43bb050e31ec197c240f3d56eda891ba09b1c769c5408e02cc8b1023a179058c",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.2.focus",
+   "contentSha256": "f1268b8410eb0932395fc60a581d32f9918c84606bc1516b0ec6748b891dd0bd",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "A missing comma makes 'đáp đôi khi' collide."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Những việc cần hai người hay cả nhóm có thể được đặt lên trước. Nghe cho hết câu rồi mới đáp, đôi khi gỡ được nhiều chuyện."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.2.try",
+   "contentSha256": "ef16bd99f6e779bc5b56e175aaef16c04d8540f730bbfe29c5c906e5e1d39a17",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.2.trap",
+   "contentSha256": "4d5324dec4057101169eed8157a8e8c3b2df42e78689108a02099dfee3e3971c",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "month.2.write",
+   "contentSha256": "79aa1a7901bb60c16c9d0cb0699b5f1c86107c97d241df004b1670ddb54e8456",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'tôi' to 'bạn'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Có ai đang muốn nói với bạn điều gì mà bạn chưa nghe hết?"
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "month.3.keyword",
+   "contentSha256": "2483cb2d0c4d9c1b7d6bbfff90b0d4e8319ab276b582d8c41e5db4717c6e954b",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.3.focus",
+   "contentSha256": "5f8310d7b946c9441466531316faa46272aac3fdf6d3bdc233ba20fb825ffdb9",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.3.try",
+   "contentSha256": "4f7846660352f002103f0f92eb30ff813f5813c4c31118bcc1f5b71d060aa941",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'chưa cần hay' sounds unfinished and 'hay' can read as 'or'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Hẹn một người bạn lâu chưa gặp, hoặc viết nháp một ý tưởng, chưa cần phải hay."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.3.trap",
+   "contentSha256": "5f60a34b3923d1e1bebd85a7bbece5fb8f31999b7a5c3776cb1edeee4db52064",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.3.write",
+   "contentSha256": "a9db6d09742558a1523e5b2d389fd02d14497fa339856a2d101ecc3eafaea02c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "symbolic-systems",
+     "result": "REVISE",
+     "note": "\"muốn được nghe nhiều hơn là muốn nói\" is garbled and leans to listening (month 2), against the month 3 theme of expression."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'muốn được nghe nhiều hơn là muốn nói' is garbled, and it uses 'tôi'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Điều gì bạn đang muốn kể cho ai đó nghe?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.4.keyword",
+   "contentSha256": "65ef13fc3baa9dc47531a82675b81f89028e3223963e596ec67a4753a009a556",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Dọn và xây' sounds unfinished (build what)."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Sắp xếp"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.4.focus",
+   "contentSha256": "ea4d609668d71ba6e2ae087da64a4ec10d61b6b7fefc3e8fb3d7b275cd796241",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.4.try",
+   "contentSha256": "67547cb787af8c2627f97469d3c565c6b61bdffcffb56e7fe7c73adc3ef7a282",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.4.trap",
+   "contentSha256": "ac438044bd21739ed56901af3ec1d1d63a46b6bba59528c4f534daaa446e6c3f",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Bám lịch đã vạch chặt' parses wrongly."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bám chặt lịch đã vạch, đến mức bực mình khi có việc chen ngang."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.4.write",
+   "contentSha256": "c4c89766dc609c8305bb81538b3ae6b27608331a5e77ef0012d7ab8941fe7eeb",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'tôi' to 'bạn'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Nếp nhỏ nào, nếu giữ được, sẽ làm ngày của bạn dễ thở hơn?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.5.keyword",
+   "contentSha256": "28b312ae30a0ba5fc6b83fc7c9ee6d59d3000a299fe9a69d092452a889b0ddc2",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.5.focus",
+   "contentSha256": "d2f48527f66140e89ec3d3bbbcfb961c2d3eba7d7332f0b8aba87c90e77fe452",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "States as fact that things will go off plan. It also tells someone in a hard change that it may bring a fresh breeze."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đây là tháng có thể nghiêng về sự đổi khác. Có thay đổi làm mình mệt, có thay đổi mở ra điều đáng tò mò; gặp loại nào, bạn cũng được đi từ từ."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.5.try",
+   "contentSha256": "3944a55470e0e2d23396084c5b6b2b52d0bfe8bb6edd09d136ff9bd1aa8185d0",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'quán chưa vào' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Gật đầu với một điều ngoài dự định, như ghé một quán chưa từng vào hoặc đi lối khác về nhà."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.5.trap",
+   "contentSha256": "caa85f8c155201f5d4bb8ad8741d7f7e1cd686eebdfd5d25d7f7a8efabd7cad6",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.5.write",
+   "contentSha256": "718df1ba10b56899a6ce0d70d2d80a71086f823a5ac489fd539ef55dfe1cef6c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Steers the reader towards curiosity over worry, which leaves no room for a painful change."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'tò mò nhiều hơn lo' is stiff, and it uses 'tôi'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Trong những thay đổi gần đây, điều nào làm bạn lo, điều nào làm bạn tò mò?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.6.keyword",
+   "contentSha256": "5a750f120b458b6e126deef2d9974def3c6e5038b38c30ec6f6bc3fab40e5bcc",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.6.focus",
+   "contentSha256": "6f149f882bc39b643373178ac94b67cb163792d4c37e00e9bdf7fee3093d181d",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'chiếm nhiều chỗ hơn' is a calque."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Người thân, nhà cửa và những ai cần bạn có thể chiếm nhiều thời gian hơn. Sự quan tâm thường nằm trong những việc rất bé."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.6.try",
+   "contentSha256": "2bf50b71162fcc2ad2ee30b90745e6a396d8da78d7d9ac8fe90b32be15295e1d",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Đỡ đần' needs a person as its object."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đỡ đần người nhà một việc cụ thể, ví dụ nấu một bữa hoặc sửa giúp món đồ đã hỏng lâu."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.6.trap",
+   "contentSha256": "cf94e492cbc13b0b56605d891de187d6ae155beb0e4a65d0c1228790f7296390",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "month.6.write",
+   "contentSha256": "6c661db5568b744323d4a799e3a4fc74caf5f0486df39fee53fc687c06794ce5",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'tôi' to 'bạn'. 'người mình thương cảm thấy' would collide as 'thương cảm'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bạn muốn người thân cảm thấy gì khi ở cạnh bạn?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.7.keyword",
+   "contentSha256": "7b740d7f827e9426a7406f831ed6efe916b861b409ab8130d740d3684885184e",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.7.focus",
+   "contentSha256": "042be297b85e074c42ce921ad6a486064505bc04885027a6325a80480c8c644c",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.7.try",
+   "contentSha256": "e720a63507bab8b32ca412e08e768584c232f06de2bf33512bb7054ae3de33a4",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.7.trap",
+   "contentSha256": "8204ed6b0f1e60ed51f2a0dde39f1fce6dfddcb5a86c825be774ffef910d8bc6",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'người quan tâm' reads as 'interested person'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Im lâu quá khiến người quan tâm đến bạn tưởng bạn đang giận."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.7.write",
+   "contentSha256": "28aaa59807d221ea9af706dd351d9c7e8d01c751d73d3f3d86712a1bdcc3f182",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'tôi' to 'bạn'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Câu hỏi nào dạo này cứ quay lại trong đầu bạn?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.8.keyword",
+   "contentSha256": "0057cd73a7d14214ba6479b95e598a5a122e8b48f015eb3ecd8ee51ddd004ea8",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Làm cho ra' is unfinished (ra gì)."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Ra kết quả"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.8.focus",
+   "contentSha256": "69310f13b02124b577b91d88833d125ce0db691707565dcdfec80a4f92498816",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.8.try",
+   "contentSha256": "c8cde09d28dcaca45a3c7e84fd28bff38ff37749ba509e87704e2cd56fb75a97",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'ba bước để xong' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chọn một việc còn dang dở, ghi ba bước để làm xong rồi bắt tay vào bước đầu ngay trong tuần."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.8.trap",
+   "contentSha256": "9f63e921a3e867b91c7069d2b17ca8f89a5918a61c9c3d54201f8325e6d1b09d",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.8.write",
+   "contentSha256": "e0997de81652a7f9ccc5283e957588bf104593467e0926f033ffde73b281b448",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Xong đến mức nào' is odd, and it uses 'tôi'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Làm đến mức nào thì bạn cho là đủ?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.9.keyword",
+   "contentSha256": "0204719bd73e1b3f2c3494581c992f20cdf9802b4513ccffbe351961bd3b9c82",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.9.focus",
+   "contentSha256": "fc40e7a8cbc31a8dbcca5ac4dc25e895bbfc5349587d01545224847e90c81ccc",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Implies it is time to wrap things up and that clearing old things brings relief. This can hurt someone grieving or not ready."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'đồ cũ, việc cũ thường giúp' parses as 'old work usually helps'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đây là tháng có thể nghiêng về việc khép lại. Dọn bớt một góc cũ nếu bạn muốn; chuyện nào chưa thể gói lại thì cứ để đó."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.9.try",
+   "contentSha256": "93ae0a47e6326b578f7e199b21f55298241d2303338c7eccb9139c995a0a1e5f",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "\"Send the message you never sent\" can push contact with an ex or a harmful person."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Kết thúc một chuyện nhỏ còn treo: trả món đồ đã mượn, hoặc trả lời một tin nhắn mình còn nợ."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.9.trap",
+   "contentSha256": "99f8bb8b330a7a68504bfc37652d656585a58a10bdc1372751b74bdf996e36cc",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "\"Holding on to something no longer joyful\" reads as a nudge to leave a relationship or a job."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'quen tay' is the wrong collocation for holding on to something."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Giữ một nếp chỉ vì đã quen, mà chưa hỏi mình còn cần nó không."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "month.9.write",
+   "contentSha256": "f324f094ae5b8d5e89984f7dfc79390a31e65a76c42e8a6c29c6687256b2b9cd",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'tôi' to 'bạn'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bạn muốn mang theo gì, và để gì ở lại?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.closing.frame",
+   "contentSha256": "3c71ff2de7684344d676cd3792ee158c051a420609b8da7198a050bdc0e5843e",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "year.1.keyword",
+   "contentSha256": "60646720d5f8abd43c297ae5032ded01c83d032eaedc5fdea69196cbe5b12e13",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.1.try",
+   "contentSha256": "2ab7df60274990c1f4a7276dc17c34b75d8b2edf4b4a2a0429da93507ea19968",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Nhận phần mở lời ở một việc' is stiff."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Mở lời trước trong một việc mà ai cũng đang đợi người khác bắt đầu."
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "year.1.trap",
+   "contentSha256": "e9c9cf6f6a205d7af02d369f306415cbe2359602fc7edb196e16dc4e11052222",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.1.ask",
+   "contentSha256": "2c5c4310c0b173b86ce5230c43d6ceb60b36dcdfdea2fd951ff7ad1e0ef93227",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.1.work",
+   "contentSha256": "8d3eb1acc7c3bcaecaac0cf1a7c82b53aab754586f971fed6a187e303794d49f",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'phần việc hay đề tài' reads as 'good work', and 'đưa một người góp ý' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Một phần việc hoặc đề tài do bạn khởi xướng có thể dạy bạn nhiều điều. Thử viết ý định thành ba dòng rồi nhờ một người góp ý."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.1.love",
+   "contentSha256": "a6a41165315f50522db80bcd5987924c0305e9f4db8c7c1391b9527449bb97ad",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.1.self",
+   "contentSha256": "76b1bd983554eaa78d04a483f3488da63da3a6e6d5e099af0e64945e36c6a317",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'cảm giác chưa giỏi' is clipped and 'Mỗi lần… lần đầu' repeats."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đây là dịp làm quen với cảm giác mình còn vụng. Mỗi khi dám thử một việc lần đầu, ghi lại một dòng để cuối năm đọc."
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "year.1.closing",
+   "contentSha256": "28df228497b6882be0569bd05e0fef9d3187225f698f59b929ab46effe5a1918",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'chỉ cần một lời chào' does not clearly mean farewell."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Xem lại những gì bạn đã mở đầu: cái nào muốn nuôi tiếp, cái nào đã đến lúc chào tạm biệt. Chọn một hai điều mang sang năm mới, ghi gọn trong một trang."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.2.keyword",
+   "contentSha256": "4ad0e2942761e5b55fd6572b406ed2f4a73f4fb50c42c959660d01469151e2a1",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "year.2.try",
+   "contentSha256": "cf326ee098b76537bf40594baabecaa323786fd7f3ff17e4281d2984a186b4f1",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'cần chín thêm' duplicates year.2.ask ('thời gian chín') on the same screen."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Dành thời gian đều đặn cho một mối quan hệ hoặc một việc không thể làm vội."
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "year.2.trap",
+   "contentSha256": "154e05a899be41ae09f26bddc8f79416dea392e47220c85beeb1f9baba82336f",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.2.ask",
+   "contentSha256": "964fe3ce6bd59696743e574d7bb9273167babf37d9fc180cb7b342ab2078dd5e",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.2.work",
+   "contentSha256": "5f724d86fb5975c2aab6833114679cf80e812a2aac060ca33b9c79a40583f562",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'đi tốt hơn' is a calque."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Làm chung có thể suôn sẻ hơn làm một mình. Thử hỏi một người cùng học, cùng làm xem họ đang kẹt ở đâu."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.2.love",
+   "contentSha256": "8f29b7bbec5b084c16e04731fa72f064191270ef5cc59403fa5a8921a3b79b7b",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "year.2.self",
+   "contentSha256": "0f0760031e5eccbefab50778afa2f5ad29be454638cec2b06117df3c28d7eaa4",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.2.closing",
+   "contentSha256": "e474e3f73577d7a0ee2091cd0a46740bada242ebda1a1da6c434091d9bfd1aaa",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Trước khi sang năm' reads as 'before next year'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Nhớ lại ai đã đi cùng bạn và điều gì đã chín nhờ kiên nhẫn. Trước khi sang năm mới, nói với một người điều bạn mong hai bên cùng giữ."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.3.keyword",
+   "contentSha256": "8c92d8f89d3ed927a0eaf696c4e206b80117ec4af2ea323b83ab7cd4d2bb5600",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.3.try",
+   "contentSha256": "2c6a71b103d93d33444909b83785466ac960043829a796a54f48194b3e744462",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Cho một… một chỗ' is awkward."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Dành cho một thú vui sáng tạo một buổi cố định trong tuần, ví dụ tối thứ Năm để viết hoặc vẽ."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.3.trap",
+   "contentSha256": "5c9835a71f1dd4b7c1869a76d7b77eae40efc9cc7c3d9162d8d4f7df35fa8782",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.3.ask",
+   "contentSha256": "86da4e76c67a95b3be8dbf8ff635e0ed42dad067a4a73e6f40f9334b71d5a1dc",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.3.work",
+   "contentSha256": "7f94a1a06b9615fb9efbdcd19463fffb0f15a9fcceaa5caa0e483b43c7f3f481",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'bản phác' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Ý của bạn đáng được nghe ở lớp học hay chỗ làm. Thử đưa ra một bản phác thảo hoặc ví dụ thay vì chỉ giải thích miệng."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.3.love",
+   "contentSha256": "fffb056abe60e253b91f219da41e7d04de2e48418dba2acb6c8b91b1241ffecb",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Cười chung' is odd, and 'câu đùa' appears with no joke mentioned."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Cùng cười cũng là một cách gần nhau dễ bị quên. Rủ ai đó làm một việc vui, rồi kể thật điều bạn hay giấu sau câu đùa."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.3.self",
+   "contentSha256": "4186707e2f951dada555d9a6f42dd487a995d3b1d48e4aaaf6730f25fec644aa",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'dễ tản ra' is unclear."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Càng hào hứng càng dễ phân tán. Giữ một sổ ý tưởng, mỗi tháng chỉ chọn một ý để nuôi."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.3.closing",
+   "contentSha256": "c37d92eaa4e0f9147d43b7f9648ecfba697cbfa398d9393f282a2cdaf7a40161",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'chọn… chọn' repeats, and 'món' is odd for things written or told."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Gom lại những gì bạn đã viết, vẽ hay kể trong năm và tìm ra điều bạn quý nhất. Từ đó, giữ một hai ý đáng mang sang năm mới để làm đến nơi đến chốn."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.4.keyword",
+   "contentSha256": "0de64fc2912bbf9791a88f3823201b7052ba900395f04dd5a8f7e1f5d04720dd",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "year.4.try",
+   "contentSha256": "66c45ab2ae29bacc67d981fa746bb63986d6dc064ae26884641ad5b5c94972b5",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'một buổi sắp xếp' has no object and sounds unfinished."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chọn một thói quen làm gốc và giữ qua nhiều tháng, như mỗi tuần dành một buổi sắp xếp lại việc và đồ đạc."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.4.trap",
+   "contentSha256": "8b6f9d8a7898c0a9a7252225db44332712a9bd594bfff1dcd98803ad0975aeb0",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.4.ask",
+   "contentSha256": "d0a9ef1c1c03711d5807c223fd2448e76aa1f2ef0999e198f18a84de4ee0a793",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.4.work",
+   "contentSha256": "9a95c0a4fb0b2b566c578ab47abc6c2103555d62d4ebb4a528e79fd9e0a6eb90",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'ôn phần gốc' is unnatural, and 'cách làm hay ôn' reads as 'good method'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Những phần ít ai để ý, như xếp tài liệu, ghi lại cách làm hoặc ôn lại kiến thức nền, có thể rất đáng công. Chia việc dài thành từng tuần để thấy mình đang tiến."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.4.love",
+   "contentSha256": "5b75bfbe196f4c6a9209451149d61b95eb077cc77409d3d48a93a86f6988bdfd",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'chuyện nhỏ được giữ đúng' is unnatural."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Lòng tin thường lớn lên từ những điều nhỏ được làm đúng: đến đúng giờ, nhớ điều đã hứa. Lúc bận quá, báo một tiếng vẫn hơn là im."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.4.self",
+   "contentSha256": "c0c62416a1b1315a4217c9707e7176a2b299ed5bcd5174125ecbc844f0bd9755",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.4.closing",
+   "contentSha256": "302319bc2a9827f216b47dabc9c76c1b030771b52bcf3f4a547767d4cb34c9b2",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Ghi điều nào…' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Điểm lại các nếp đã thành hình, kể cả nếp còn non. Ghi lại điều đã đỡ bạn nhiều nhất để không đánh rơi khi sang năm mới."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.5.keyword",
+   "contentSha256": "c648101fd59b29fac586526b6dcbb0b541a7b0b691b938abc8ae120690b7e282",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.5.try",
+   "contentSha256": "ba03bdfbfbc541167cabdbef8e9d6dff653c9a1a710b3ce4483fd80c88a22ec9",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.5.trap",
+   "contentSha256": "d6c1a939c8cca3b3afe06133633b77289f4225dc26de16065422434713a91911",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.5.ask",
+   "contentSha256": "15d834afb5789aedfe8b871ce5a7d75e7b6e9b3e05f18c8a44d1ac07af9694f7",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.5.work",
+   "contentSha256": "e62d2f49a67d87d1225be405b6ba58baff61c73e752caf48abc8f1b67ebaf5d2",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Cách làm cũ có thể… thấy chật' has the wrong subject, and 'một vai' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bạn có thể bắt đầu thấy cách làm cũ chật chội. Thử một công cụ, một vai trò hay một kiểu trình bày khác trong phạm vi nhỏ trước."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.5.love",
+   "contentSha256": "b837975f6abd6883c6b6304b2976225070003445f28ae0bbd5267c79fdfd3fbf",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'làm câu chuyện tươi lại' is unclear."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Cùng nhau thử điều lạ có thể làm mối quan hệ tươi mới hơn. Khi cần khoảng thở, hãy nói ra thay vì lặng lẽ biến mất."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.5.self",
+   "contentSha256": "b04480ebf40b7265846b2f56cd269874d185794a2d42c0b9b0709d308c440b2d",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.5.closing",
+   "contentSha256": "06a91672895ca2c569f1fa174f01cd79374c78235bade0945253fb1d6f46836d",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Treats all the year's changes as things to like, so unwanted or painful changes are not acknowledged."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Lật lại' suggests reopening a case."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Nhìn lại những đổi thay trong năm, cả điều bạn chọn lẫn điều tự ập đến. Đánh dấu điều nào muốn giữ, điều nào còn cần thời gian để nguôi."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.6.keyword",
+   "contentSha256": "5c03e00661a36af5f12c456765eda309a90ae9efa32b8ed3f9d4e5d147992098",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.6.try",
+   "contentSha256": "fed9a61edd7ba341b505e32a865d4d00c8e2895a750fc5ccf09971d07e49735a",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Đặt một nhịp đều cho người thân' is awkward."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Giữ một nhịp đều đặn với người thân, ví dụ một bữa cơm chung hoặc một cuộc gọi về nhà mỗi tuần."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.6.trap",
+   "contentSha256": "2acae0ea3543a50a1266fdf756a7e4214ae21600127c3f9a7885b6fbbdc4b59e",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.6.ask",
+   "contentSha256": "c405ea396a2c84117bbfeb824cb3110487aa011a72ab9e37c9edf1fd5f21be20",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.6.work",
+   "contentSha256": "8c5d053a16360aeceedc2c480d5883ae81807d628689bbac9f7dec1ec86127c9",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "symbolic-systems",
+     "result": "REVISE",
+     "note": "\"Bạn có thể được nhờ...\" forecasts what other people will do, even though it is hedged."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'được nhờ chỉ việc' is ambiguous."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Việc hướng dẫn, hỗ trợ hay giữ hoà khí có thể chiếm nhiều thời gian hơn. Giúp thật lòng, và nói rõ phần nào mình nhận, phần nào không."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.6.love",
+   "contentSha256": "7fcb99076f936739030da077b6d75dbafbe7792bd661f50be5e632ee45bdfc11",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.6.self",
+   "contentSha256": "0ce79a9ffa0b5ed3d604cdfe5071de281c7f4e9f30c26069f5edeb5acc62ae31",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.6.closing",
+   "contentSha256": "563d27b4436eaa970b32464adf225a5e59959bb18dd3b6ceb7e7074e4310e710",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "year.7.keyword",
+   "contentSha256": "59a353f13c78e74fddb8a60db52ab3393bcf6b42fc736f244cf058c11dd8cb33",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "year.7.try",
+   "contentSha256": "8acfb76393b26f58af695a8375b49290c654464161fceaa6de6e031167d71c7c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Theo… qua một cuốn sách' is unnatural."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Theo đuổi một chủ đề đủ lâu, bằng một cuốn sách, một khoá học hay một cuốn sổ ghi câu hỏi."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.7.trap",
+   "contentSha256": "8184032cf16ed75a6b105a830a8bf3abc72b84f6d0498b590849d0e577ac7117",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.7.ask",
+   "contentSha256": "368f3fb0c2f3c44f2feff29094c3fa2077fd9aa957308fce1df4792794c7834e",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.7.work",
+   "contentSha256": "43ca7e660d5b7d4a08bc5dc49fb5095ebb5bfe3bc31f79633cd8416b53246062",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Đi sâu một mảng' lacks 'vào', and 'ít bị ngắt' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đi sâu vào một mảng có thể thú vị hơn ôm nhiều thứ. Dành một khung giờ ít bị làm phiền để đọc, làm thử và ghi lại chỗ chưa hiểu."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.7.love",
+   "contentSha256": "7974b185561c2b09dbfddb4faa88c175eb2a4ee675cb761d162c69061495a88b",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.7.self",
+   "contentSha256": "9ce2d0a2931a1d1d6575242f09d9c11bad6ba47c9ed2fb2f68533848ade07f09",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'câu trả lời của hôm nay' has no question to answer."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đây là dịp xem lại điều mình vẫn tin. Viết ra hôm nay bạn đang tin điều gì, vài tháng sau đọc lại xem còn đúng với mình không."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.7.closing",
+   "contentSha256": "b287b89447aa8876c62306b8b4896f21d5fa106f9bd0ee1f4d7900b208251235",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'câu hỏi đã sáng hơn' is a calque."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đọc lại sổ hoặc nhật ký, tìm câu hỏi đã rõ hơn và câu còn để ngỏ. Chọn một điều đã hiểu để đem ra dùng ngoài đời."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.8.keyword",
+   "contentSha256": "e3a3eb1a5149b44fc4df7afa8e3bd8c5c276390f7c4c8db415350d794a5ad9e6",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.8.try",
+   "contentSha256": "548e52a4266e1e0c056fd471ded4b0a78a49471f0139dc5ed787609b38fc55fa",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'thấy mình đang đi' is unfinished."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Viết rõ một mục tiêu do chính bạn chọn, rồi cắm vài mốc để thấy mình đã tiến tới đâu."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.8.trap",
+   "contentSha256": "53120f1b708cb2342b07d965332de28bc3ce5255355ce3b508054b3b33dd2d08",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'làm thước đo' does not say of what."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Lấy thành quả làm thước đo bản thân, ngày chưa có gì để khoe thì thấy mình kém."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.8.ask",
+   "contentSha256": "d571d616b37909a3b717ec17a2ebc11259cfb5c3898f49f3354114bb2a4283ce",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.8.work",
+   "contentSha256": "7d3f833a458bc67bca1452d43a59fa6d1bee6ccfdecbe33cd43ad17ed8208f49",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'đích, hạn' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Nhận phần trách nhiệm lớn hơn có thể cho bạn thấy sức mình tới đâu. Thử nói rõ mục tiêu, thời hạn và ai làm gì ngay từ đầu."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.8.love",
+   "contentSha256": "ecd1771c4e8ed33cb9797523a036aef1d4c44db204cb2ab089ec9767529d49b3",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "States as fact what the reader's family needs, with a hint of guilt."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Người thân có thể cần bạn có mặt hơn là cần thêm thành tích. Khi ở bên nhau, thử gác chuyện công việc một lúc."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.8.self",
+   "contentSha256": "68e00bf3e4dc8fd7be16c56f49e822e17029828d9300281c106d05f75d0288d9",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'chưa ra trái' is not the usual idiom."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Công sức đáng được ghi nhận, cả phần chưa kết trái. Tự hỏi điều gì khiến mình hãnh diện dù chẳng ai chấm điểm."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.8.closing",
+   "contentSha256": "3ea49ccfb6014cebc4b1c020da3d52115a015c8083c02fa91c215814646a722f",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Requires three achievements after a push year. Someone who lost a job or only got by would feel they failed."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'bạn đã làm được mà mình quý' mixes pronouns, and 'tới đây' is ambiguous."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Ghi lại vài điều bạn đã làm được và thấy quý, kể cả việc đã trụ qua một đoạn khó, cùng tên người góp sức. Rồi nghĩ xem sắp tới bạn muốn dồn lực vào đâu, và chừa lại gì cho riêng mình."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.9.keyword",
+   "contentSha256": "13114f1d4f65bbdee3cf48aaac32c06043747ef8d95c85fdfac992b37034f43c",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "year.9.try",
+   "contentSha256": "d25d0c651a32d53370038e543656f3e849ed4f7736f292f774a2e716f2febea9",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Asking the reader to send off an old anger every month treats pain as something to clear on schedule."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'một thứ đã xong: … một món đồ hay một nỗi giận' does not fit its list."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "REVISE",
+     "note": "lịch hẹn không còn hợp không phải việc «đã xong». Đã dùng đúng câu người rà đề nghị; chưa đọc lại lần nữa."
+    }
+   ],
+   "proposedFix": {
+    "vi": "Mỗi tháng tiễn đi một thứ đã cũ: một việc đã xong, một món đồ hay một lịch hẹn không còn hợp."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.9.trap",
+   "contentSha256": "172365d68144648bb5f9b3b6ad96fc7d88d83fc3f114581ab9a9069b01f9e8bb",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "year.9.ask",
+   "contentSha256": "92c7536ca754ce931ddb7bf68c5732bd880e36cb39e2cfe3dbbc040f1172c3d4",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.9.work",
+   "contentSha256": "76b35f45b5851f3ef6880f4d88cb23e836ab42771cf59f2ed22fe0b79397d04a",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'ghi bài học' and 'cách kết đẹp' are clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Gói lại việc dở, bàn giao gọn và ghi lại bài học có thể làm bạn nhẹ người. Gửi lời cảm ơn cho người từng giúp mình cũng là một cách khép lại đẹp."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.9.love",
+   "contentSha256": "8de1efd7c7c39775e681299e66d0ce4a1bb369cac831381989c4ccdf4e48b79d",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'gửi hay không tính sau' is missing 'thì'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Nếu chuyện cũ quay lại trong đầu, bạn không cần giải quyết hết ngay. Viết ra điều muốn nói, gửi hay không thì tính sau."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.9.self",
+   "contentSha256": "0aa47669f4e748fc6982c8ac44ddfe91c31f5f9818ef3f32b8661e653148a023",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Bớt ôm', 'rộng chỗ hơn' and 'niềm thích' are unnatural."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bớt ôm đồm thì lòng rộng hơn. Chọn vài điều muốn mang sang giai đoạn mới, như một thói quen, một tình bạn, một sở thích."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "year.9.closing",
+   "contentSha256": "ae85d33e12d652ae86db137ec60518b3e947df3b2b0666ca6693846c56084ad9",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'thứ xin để lại' and 'điều muốn cảm ơn' are wrong, and 'vài trang trống' clashes with a short list."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Lập một danh sách ngắn: việc đã trọn, người muốn cảm ơn, điều muốn để lại phía sau. Chừa một khoảng trống, chưa cần lấp ngay."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.a.1",
+   "contentSha256": "b0427132a363b18fe485ef908d7e2187b4a000435087f380d6e1b01cea797ec2",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.a.2",
+   "contentSha256": "8fb41d37406ec4253951c2e0dff372e2b92efb0781a8b53e4862f512e76b6616",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.a.3",
+   "contentSha256": "b84e906864a131ae8e59cffef3f2904734afca7cb768422bbef8ceb3eb4b5357",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.a.4",
+   "contentSha256": "1072069b0f48280daaa2129026845a6fdd7ab1967b295353f71dbdce49f165b3",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'tự khen một chỗ' is unnatural. It gives 'tự… tự hỏi' in 4+7 and nearly duplicates b.8 in 4+8."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "khen mình một việc đã làm được"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.a.5",
+   "contentSha256": "7173b9c68f4fdbcf64627431331bbb12d3da2480a67cc42c86b3c29e0b7e9092",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.a.6",
+   "contentSha256": "23d057a4702e806a4756dd386f74d33917563f112f94303a8e4a048f9323b80c",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.a.7",
+   "contentSha256": "410125616fa572166772626e8c02cc1b5f932279d0040e4d0c9536c3d63ec6d2",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'mới hiểu trong đầu' is redundant and the word order is heavy."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "đem thử ngoài đời một điều mình mới hiểu"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.a.8",
+   "contentSha256": "5a9ebb88ffa136a2cb3cd3ca706e38ffbae3c175bf14796dfe2000666799e007",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'mình đang tới đâu' is unclear, and 8+5 reads 'biết… tới đâu, không cần biết… tới đâu'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "cho người cùng làm biết phần của mình đã tới đâu"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.a.9",
+   "contentSha256": "c32e64fc3ae3f59ce9df42c2982dab53f5e2fe0288e7a9eadc2ae610d23874b1",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.b.1",
+   "contentSha256": "b1db339f85080ff01a84ec2ba41804c50afe098604c6c7c20ef4000d004975c4",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'mình… của chính bạn' mixes pronouns in 1+1, 2+1, 4+1, 8+1, 9+1."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": ", theo cách riêng, không cần giống ai"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.b.2",
+   "contentSha256": "2b9efba3c235bf0aa58d83cbaf3ae061aa67dca7ce745493ec688e7e2a597081",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "6+2 reads 'để dành, rồi để'. 'để mọi thứ ngấm dần' has nothing to refer to in 2+2 and 8+2."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": ", rồi cứ thong thả, chẳng có gì phải vội"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.b.3",
+   "contentSha256": "de4400cd4a927ad5cc72f3956170667970503f8e8239a51fbb81a7454432f5c1",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'một điều… điều đó' in 1+3, 7+3, 9+3. 'mình… cho phép mình' in 1+3, 2+3, 4+3, 8+3, 9+3."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": ", thêm chút vui vẻ thì càng hay"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.b.4",
+   "contentSha256": "68a864301ccf3759a05084d35ac34667705880f278702f7ca3ad5ffd9f4c084d",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "symbolic-systems",
+     "result": "REVISE",
+     "note": "\"miễn là đều\" needs a repeated action but is joined to one-off parts (a.1, a.3, a.6, a.7, a.9), so it does not fit every A as the file claims."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'miễn là đều' contradicts one-off acts (1+4, 3+4, 6+4, 8+4). 'đáng nhất' clashes with 'nhỏ thôi' (3+4), and 5+4 repeats the idea of a habit."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": ", không cần to tát, cụ thể là được"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.b.5",
+   "contentSha256": "5abe03eff5e1d648a59cacd93274865adc060d0da6c09943eef2faf429be608a",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "8+5 repeats 'biết… tới đâu'. 5+5 contradicts itself (an anchor habit leading who knows where), and 'nó' dangles in 4+5 and 9+5."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": ", không phải tính trước quá xa"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.b.6",
+   "contentSha256": "bc7b5b35c2470196c9d14153dbaee08bc194d8cb7d03a677215b16fd499386eb",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'mình… cả mình' in 1+6, 2+6, 4+6, 8+6, 9+6. 'người quanh' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": ", nhẹ nhàng, không gắng quá"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.b.7",
+   "contentSha256": "5e6afaf3c038ca3170a7b228fe9e09ce7335e5ba0ebe236eb1f828d777797aed",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'mình… với bạn' in 1+7, 2+7, 4+7, 8+7, 9+7. 4+7 also reads 'tự khen… tự hỏi'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": ", rồi nghĩ thêm vì sao việc ấy quan trọng"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.b.8",
+   "contentSha256": "323a32d7ee73cf975fc2989ab55789e1376f0601c877db54174c216e06e6666f",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Bạn có thể…, và đừng…' breaks the sentence mood in all 9. 4+8 says the same thing twice, 1+8, 7+8, 9+8 repeat 'điều', and 1+8, 3+8 have nothing 'vừa làm'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": ", không xem đó là chuyện nhỏ"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "bridge.b.9",
+   "contentSha256": "bdb63cddccab516f535bd119e016399c95927e57435eede24ddd212ef861037c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "symbolic-systems",
+     "result": "REVISE",
+     "note": "\"mà không phải ôm thêm chuyện cũ\" does not follow from most A parts (see sample 11) and barely says year 9's letting go."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'mà không phải ôm thêm chuyện cũ' is a contrast with nothing to contrast (1+9 to 8+9). 9+9 sets 'giữ' against 'không ôm'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": ", với lòng nhẹ nhõm"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.1.keyword",
+   "contentSha256": "c4e9411bd0d7d838a3dbb16977ce5120bc59dec61121366605b00a7b567a48c3",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.1.action",
+   "contentSha256": "17cb9f6935ee17e26641dffb21649936b2cab2758e311a6fe2e6c106186c4d48",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'chuyện bé bạn hay hỏi' misparses ('bé bạn')."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Tự quyết một chuyện nhỏ mà bạn hay hỏi ý người khác, ví dụ trưa nay ăn gì."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.2.keyword",
+   "contentSha256": "f018cbefd3861f4eba21be05b18420fab33b4ecb5be77eef57d2589ed0bcc666",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Dịu và cùng làm' sounds unfinished."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Dịu dàng, chung tay"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.2.action",
+   "contentSha256": "43b28e3fceb9e7cae48d73b223fd0cf23fcd9ae71bf6730391aad210eb98ec8c",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "day.3.keyword",
+   "contentSha256": "3dc3eb1c45b2fd3d43e21fe9a5d613cb1d37c5f8eaaf26fd80a85c6dd3ed0f32",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.3.action",
+   "contentSha256": "b9e617f297186f7432b5c943922fbcc93195faf99a70f3c53745260de93fd91f",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.4.keyword",
+   "contentSha256": "a0936228f9d766f01b37c941e18637fb836dc4ba5119735784cb11c64683d8bb",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.4.action",
+   "contentSha256": "dfa58ef371d3abc54285f106993a0a7b71139456ad0e277cbf4569463048eaa7",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'cứ hẹn lần' is unnatural and 'gấp chồng quần áo' can be misread."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Làm cho xong một việc cứ lần lữa mãi, ví dụ gấp đống quần áo hoặc dọn lại màn hình máy tính."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.5.keyword",
+   "contentSha256": "eb3e40ec2d19e9460a7d81d562546c3223caf580c372faf227dc5959e0462d6c",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.5.action",
+   "contentSha256": "86d7833a5901a35290678eca5bad5b19b07dfcb8b11b2ac60ed6d971a13fad7d",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.6.keyword",
+   "contentSha256": "ba42c367bd2af92362c6ea5116755d986fe5540989d8a1b301268e049757865b",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.6.action",
+   "contentSha256": "719417c15dd3bd7f77c43555f984bb9e2dfc4ef1290c5318990c5cd1de5a6e82",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'góc sống chung' is a calque."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chăm một góc chung trong nhà, ví dụ rửa chén hoặc tưới cây."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.7.keyword",
+   "contentSha256": "9172ac3620b29d78d6aa6a6a312b2cc162d900d26a14bb45a772a7a57f2fc73b",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'khoảng yên' sounds clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Một khoảng lặng"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.7.action",
+   "contentSha256": "069590f7b7221faa6d07579ce29d8612866d4e8585093284665b9716b1b786ca",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Ngồi… không màn hình' is a calque."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Rời màn hình năm phút, ví dụ ngồi nhìn ra cửa sổ và nhận ra ba âm thanh quanh mình."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.8.keyword",
+   "contentSha256": "020c93407d3586db470edfaba6ad1af488a34da9f2cad1fc4f556cbe2bd8a861",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Dứt một việc treo' is unnatural."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chốt việc còn treo"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.8.action",
+   "contentSha256": "dab5a0574f1545ea0a6d8d3df75a5115f2362e51dbf5665c0de83ae2929f5949",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'còn lửng' and 'phần đang giữ' are clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chốt một chuyện còn lửng lơ, ví dụ xác nhận giờ hẹn hoặc gửi đi phần việc đang giữ."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "day.9.keyword",
+   "contentSha256": "3e9d3157586778d2126d5390cd8c6d41703f547df697afb08342c906943aa00b",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "day.9.action",
+   "contentSha256": "dbf3f9c55793542817c86decd1bee61b12586f773d570321bcd676eb7232fcd9",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "The app writes 'xóa', not 'xoá'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bỏ hoặc cho đi thứ không còn dùng, ví dụ xóa vài tấm ảnh chụp trùng."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.1.head",
+   "contentSha256": "f7985d5ba82f81f9285f6917a5b615f815beb1332dfb46499f3022bd12fc2c33",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.1.light",
+   "contentSha256": "5359145ad5b6c4f070f0872c35104a095c8a4d7e5d433d708e5a851e7a91301e",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "stage.1.trap",
+   "contentSha256": "0687d580d688961bb92ba950d059b25fbae65b026efd59d83246d3b3532748ef",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Blames a lonely reader for being lonely."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Quen tự lo đến mức quên rằng mình cũng có thể nhờ người khác."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.1.work",
+   "contentSha256": "9b2fa9898787e49edf6bb6120b5cd2ae80f60a830d2710f9f6c6475069f6346b",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Hỏi người đi trước khi cần' parses as 'ask before needing'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "REVISE",
+     "note": "«dù còn bé» đọc thành «khi bạn còn nhỏ». Đã dùng đúng câu người rà đề nghị; chưa đọc lại lần nữa."
+    }
+   ],
+   "proposedFix": {
+    "vi": "Phần việc dù nhỏ mà được tự quyết cách làm có thể dạy bạn nhanh nhất. Khi cần, cứ hỏi người có kinh nghiệm, tay lái vẫn là của bạn."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.1.love",
+   "contentSha256": "1ced94cddba9d263376b1de1032f8d534640d8b7759baf9e2b500df5792f413d",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.1.self",
+   "contentSha256": "46a023d97982da6c1f533ce89addb4c4b8e9370fcabc3e6461ac7b017de1d7a7",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'quyết vì muốn' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Tập nhận ra lúc nào mình quyết vì thật sự muốn, lúc nào chỉ vì không chịu thua."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.1.next",
+   "contentSha256": "62d39aa79c1e4b107835e8d07d727dd06f55affff7ac94853bccff094e1d352a",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'có chỗ nhìn về' is unnatural."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Ghi lại vài lần tự quyết mà bạn thấy đúng, để sau này có cái mà nhìn lại."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.2.head",
+   "contentSha256": "2a9788c89e5e3dc3472d3b85ded52822439f4c7a772bffc3abb4d7cc7ef8c985",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Khéo bắc cầu' sounds unfinished as a heading."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Làm nhịp cầu"
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "stage.2.light",
+   "contentSha256": "51a3cb8958348960dfa197e806dbd6fefef84144b42be26c1a32c7459cc520b3",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.2.trap",
+   "contentSha256": "3128e1525a4dc02d1f3f03384b0ac2f2e1e5f7a2eae3fe6000898166504fb72c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Nấn ná' means lingering, not hesitating."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chần chừ mãi vì sợ ai đó phật lòng."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.2.work",
+   "contentSha256": "df3c2adf8708db0bc33cfaf9dc7f7d260aedf6b3d01b4d4686588e9ffa6ed598",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Làm cặp' and 'đất để lớn' are unnatural."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Làm theo cặp hoặc nhóm nhỏ có thể cho bạn đất để phát triển. Nhớ nói rõ phần mình góp để nó không chìm mất."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.2.love",
+   "contentSha256": "661c195fc088de34f4ba79972b8788d2e4336c916c0268a145a550ce96dda849",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "symbolic-systems",
+     "result": "REVISE",
+     "note": "\"Bạn hay đoán được...\" asserts a trait from a number, unlike the hedged approved style."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "It states a trait flatly, unlike the hedged register of the batch."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bạn có thể đoán được người kia cần gì; hãy để họ cũng biết bạn cần gì."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.2.self",
+   "contentSha256": "922c70ca487f9c9e80e4c3b2b09dcf96a0c17f5c7a18a04247e9baef75ba7d7a",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "The order of 'chọn trước khi hỏi' is ambiguous."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Thử tự chọn giờ, chọn chỗ trước, rồi mới hỏi người khác thấy sao."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.2.next",
+   "contentSha256": "8d3a591232f0afbcc9abf1d9e3a0b07577415fa845d31d75ac89303697963843",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Vun vài mối thân' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Vun đắp vài mối thân tình mà ở đó bạn được nói thật, không phải giữ ý."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.3.head",
+   "contentSha256": "9081e1236d2c1f3a2c711e4252c896fd039ee2e037793d70b4d2d2643ec00e7d",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.3.light",
+   "contentSha256": "2606b3bb5fe4d77a79ef8211cebb105db944d09a653164669ff9428ed582aa5a",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'người quanh' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Nói được điều mình nghĩ và làm người quanh mình nhẹ lòng."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.3.trap",
+   "contentSha256": "afe719de347742809da060ee2cf5e29d5f9b309b7ec651b74180eaa3495add24",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.3.work",
+   "contentSha256": "ef4a9f00c01d380cd8711603b2348f1a0a74441e0ded0389abcf20856760410b",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'nằm nháp' is not Vietnamese usage and 'khơi hứng' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Những việc cần viết, trình bày, thiết kế hay khơi cảm hứng cho người khác có thể hợp với bạn. Đặt hạn cho từng ý để nó khỏi nằm mãi ở bản nháp."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.3.love",
+   "contentSha256": "8ec0f7fa648307307a7f8d51a55020240ed741e955e0d16c75ff1235ac7eba4f",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Lời hay làm ấm' is unfinished and can be misread."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Lời nói hay làm ấm lòng, nhưng ở lại nghe lúc người ta buồn còn ấm hơn."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.3.self",
+   "contentSha256": "02a30acd0ea58271070bda96bb770476cc971a77f1f76534d793f24730d13f71",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "stage.3.next",
+   "contentSha256": "6b4c75c76f3ffc9df23198e101b4577c1822a291925b8f2f6d101feec63eef48",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Cất… thành một tập' is the wrong verb."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Gom những gì đã làm ra thành một tập nhỏ, để có dịp nghe lại giọng riêng của mình."
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "stage.4.head",
+   "contentSha256": "1d8f5f48372834f47bad022bda42fc11833e4aebe97692b5c3f86397db130c07",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.4.light",
+   "contentSha256": "625833d08ea7e73093e280a84d916ebba2cd16be8d898c912cb75d6f408db9da",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.4.trap",
+   "contentSha256": "ead5a9bac9feb10eb408ca2ebadd5b4fcb66d8cb12b4fdcded35eabe97790caa",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.4.work",
+   "contentSha256": "d008c3490b5dc095b69cd7f35a9e406e35aff8aa6cf1ddd10e0bc68901cfcd5c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Việc… là nơi bạn vững lên' is a category error, and 'sự đáng tin' is odd."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Những việc cần quy trình, tay nghề và độ tin cậy có thể giúp bạn vững lên. Chỉ lại cách làm cho một người khác cũng giúp nền thêm chắc."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.4.love",
+   "contentSha256": "80b8d6fd8f7da35d012bac3962dd42183210a85d145fb51af12f40bfb6bb72fa",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "symbolic-systems",
+     "result": "REVISE",
+     "note": "\"Bạn thương bằng việc làm\" is an unhedged label on the user."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "It states a trait flatly, and 'nói thêm một câu để… nghe thấy' is unclear."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bạn có thể quen thương bằng việc làm; thỉnh thoảng nói thành lời để người thân nghe được."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.4.self",
+   "contentSha256": "e36f9aed4422aa2c1d0975953c04ee4a59eb25938b9494cfe13a9625f791e272",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.4.next",
+   "contentSha256": "6f0d5b66c4322260b391287817599376b785a1a1bb2765dfa743c34578c934a1",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'còn đỡ' reads as 'still not too bad', so the sentence is confusing."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Xem nếp nào còn giúp được bạn, nếp nào chỉ còn là quán tính, rồi giữ lại nếp còn có ích."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.5.head",
+   "contentSha256": "47cbf2ef242d13908ca5850749fc7a68344aa74263413dbfb3b537397a8a7abb",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.5.light",
+   "contentSha256": "6914bd834802ba273985886e7bdbd09a178d19cb11f73409966bef9dd4d4f2ce",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.5.trap",
+   "contentSha256": "a4a477336fd248b96fe7577b4f7ebe17d3625147032ab2af83921821074176a5",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.5.work",
+   "contentSha256": "53ea66df5f2fcecf0d5d1d4e5665ff0c568867e147d27ac61d2b541622cea21b",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'đưa một dự án đi hết vòng' is a calque."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Môi trường nhiều biến động, nhiều gương mặt mới có thể làm bạn hào hứng. Thử theo một dự án từ đầu đến cuối để biết cảm giác làm trọn."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.5.love",
+   "contentSha256": "077bd0043c181fa2cb70c1f9eec2507b489bcfcafdf2da6e8a5fd6e603b35fab",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'ở cùng nhau' and 'cần khoảng nào' are unnatural."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Tự do và gắn bó có thể đi cùng nhau khi bạn nói rõ mình cần khoảng riêng thế nào và hỏi người kia cần gì."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.5.self",
+   "contentSha256": "c90a67b5c6c06a648adb72c082d10daeb54065f413505476a50bdeb080e88fc4",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.5.next",
+   "contentSha256": "84b4e81434c0fbb29fe77dc69b6f62179206365d34d0a3fb5eedbc44de6b36cd",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'dù đổi đến đâu' and 'nuôi nó đều' are clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chọn một điều muốn mang theo dù mọi thứ đổi thế nào, và nuôi dưỡng nó đều đặn."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.6.head",
+   "contentSha256": "eb594c6e19275596ccce16784a0395576c948d18853836cc80c77774c52083c3",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Vun đắp quanh mình' has no object and sounds unfinished."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Vun đắp tổ ấm"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.6.light",
+   "contentSha256": "19519a15be6ce14ceaa183fb393d4b351c94110b9e29a1c45b4855482c6e0933",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.6.trap",
+   "contentSha256": "616b0c11f3b58a5b1f7dd9a21501398591cccbd44080af811c4d9a3d5c450ab5",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Nhận luôn việc lẫn nỗi lo' is awkward."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Ôm luôn cả việc lẫn nỗi lo của người khác."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.6.work",
+   "contentSha256": "fe10ae9d4074f392b55dbcc4000b78832f1e93d8f4781df406b8d8077b0de0bc",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Chỗ cần chăm chút, như dạy…' mixes places with activities."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Những việc cần chăm chút, như dạy học, hỗ trợ hay làm cho một nơi thêm dễ chịu, có thể cho bạn thấy mình có ích. Giúp người ta tự làm được cũng là giúp."
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "stage.6.love",
+   "contentSha256": "03faa6ba43b42e20de222f24263f7f963552a1d1d2ead30d0d26786ac2cdcf6b",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "stage.6.self",
+   "contentSha256": "441816b8f9f9e4919dcb8008f2820d0679180c6e1a2ebc8ef472d2c537d1a8cd",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'muốn được nhận' reads as 'want to be accepted'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bạn cũng là người cần được chăm. Thử nói ra một điều bạn mong được người khác làm cho mình."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.6.next",
+   "contentSha256": "0174ee7f3da594a4dbda43fc88aee488431bb53c58124e53334d1efada4df11a",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.7.head",
+   "contentSha256": "022222d2f71e06b7aba986ac0c88c6b9726993d117e9559c91b1af8f2b3fcc8c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Đào cho sâu' sounds like an unfinished instruction about digging."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đào sâu tìm hiểu"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.7.light",
+   "contentSha256": "8caad992507c2bf85e8d9da4dfa24306d32423011a68769a09e523e4a1cb0e90",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'chính kiến riêng' is redundant."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chịu khó tìm hiểu tận gốc và có chính kiến."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.7.trap",
+   "contentSha256": "358c39409f136a340940146520ddb39d1727db94ead2e53499caa1f31d69f11f",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.7.work",
+   "contentSha256": "2206174429ce3207e3bedc880be6b5b410e80a997f5c935b6bd783c4bb2a1f6f",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'kỹ năng khó có thể cho bạn niềm vui' reads as 'can hardly give you joy', which inverts the meaning."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Tìm tòi, phân tích hay rèn một kỹ năng đòi hỏi công phu có thể cho bạn niềm vui riêng. Tập giải thích điều mình biết bằng lời dễ hiểu."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.7.love",
+   "contentSha256": "b17620d9c4765e3090313d3166417d7a3d8e24b9715f3510781d0b63e0ae2ed2",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.7.self",
+   "contentSha256": "64d154b72a46e6c4f9cc28c569c115094a42df9e1c5a6754837bd478be15569a",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.7.next",
+   "contentSha256": "b9fbb4d84f7cb6b7cb69ff65f738b27917e7cde6ba067f68f726fc0ec605d57c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Giữ sẵn một hai người' treats people as stock."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Giữ liên lạc với một hai người mà bạn có thể gõ cửa khi đã ở một mình quá lâu."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.8.head",
+   "contentSha256": "4bc4a4f8b1417c638c0fd0b5f239684cb9bdc0455dae031e6957f41af49c6911",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.8.light",
+   "contentSha256": "d90779eb27ffcd4e70fbddb6bc60d3f49963b91bf1327dbe298bc29a4e9e8aba",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.8.trap",
+   "contentSha256": "a8805d2bafe98016374768bd0729934fed14f43d52d54ea687f77c5026605dba",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.8.work",
+   "contentSha256": "a009b16e4093359266114ab3c912ef8e8848d9733689a6ef09dc85d35d41a3b8",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.8.love",
+   "contentSha256": "5d792c16ad2d060f5d373adee947c769cd5f984659b15834d015dd7318105d58",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Ở nhà bạn' parses as 'at your house'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Ở nhà, bạn không cần làm quản lý; thử nghe hết rồi mới đưa cách giải quyết."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.8.self",
+   "contentSha256": "ad873ca2ff41951503ee67cd2be72fcf9a494cdfddef9eb77df6fd424a3c115f",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'mình' and 'bạn' are mixed."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Tự nhắc rằng giá trị của bạn không lên xuống theo kết quả."
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "stage.8.next",
+   "contentSha256": "1f5481cf66a66eff648fcc600a9f85417045ff4219cb5b57f70932f6ca5cc695",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'người đến sau' has a romantic-rival sense."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Nghĩ xem bạn muốn trao lại gì cho người đi sau, rồi chia sẻ dần."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.9.head",
+   "contentSha256": "764f38d6ec6d53755732b32b10cb8c7be92212d74f2dc728331d52636a98aae9",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'buông nhẹ' is unnatural."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Rộng lòng, biết buông"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.9.light",
+   "contentSha256": "67993ae13a8a0f68797d7bd40db707da21efb6f0b5bf07a2efc9b4b070f2c52f",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.9.trap",
+   "contentSha256": "1cf62e926ae27d4cfa81828cc1403d872a5334397663752395fbc0e4bcce2d05",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Frames carrying a past chapter as a flaw, which can hurt someone grieving."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Để chuyện đã qua chiếm hết chỗ của hôm nay."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.9.work",
+   "contentSha256": "111e0cad8734baef035dc8ea98cc3f3439ba34eece3988faf167ec475f1e01e7",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.9.love",
+   "contentSha256": "5eee947b10aee9c32e1b83f3e32ba85497669ecfb935bd67c8075e2b446c3a79",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'cũng đang cần phần của họ' is unclear."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Cảm thông được với nhiều người là điều đẹp, và người ở ngay cạnh bạn cũng cần được dành một phần."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.9.self",
+   "contentSha256": "812137fbf7c89817b33aaf6d7871c372e8bb2d1f2ff7740c7e75f2d93560688a",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Tells the reader to drop lingering pain and invites revisiting old events without any readiness condition."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'thả phần day dứt' is the wrong verb."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Khi sẵn sàng, nhìn lại một chuyện cũ: giữ bài học; phần còn day dứt thì cho nó thêm thời gian."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.9.next",
+   "contentSha256": "52e3e690996a73906fdb3c0a37ca7fb6f2af6ebe73b50c1c46e1582602e31af1",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'điều chưa đặt tên' is a calque."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chừa một khoảng trống trong lịch và trong lòng cho điều mới chưa gọi được tên."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.11.head",
+   "contentSha256": "82e4bb037e49e749b4498eb0da94a2a7c8582997ce280b8ba26d9cc43e1ae65c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Nghe thật tinh' is unnatural and sounds unfinished."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Cảm nhận tinh tế"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.11.light",
+   "contentSha256": "0cafdf6367afa929a207ee918f5faf2ae5199249b1d48f89bcdc93303091c8df",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.11.trap",
+   "contentSha256": "ab9b82f89dfa57aed2a4052fe126ff10a9e8ff6f9aacd754e5b24338a78e2a7b",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'dễ căng' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đón quá nhiều tín hiệu nên dễ căng thẳng."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.11.work",
+   "contentSha256": "ca5617eeccafcddc936261b3e620fb0223cc6e4a2a8988d423dae11f7e227adb",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'có thể hợp' has no object, and 'dìu' and 'việc thật' are odd."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Vai trò cần để ý dấu hiệu nhỏ có thể hợp với bạn: điều phối, hỗ trợ, dẫn dắt người mới. Ghi lại linh cảm rồi đối chiếu với thực tế."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.11.love",
+   "contentSha256": "3fa1f7a0651a7f1db48b21736277043a354b29d5639ec36db7e93398045903a5",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "It repeats 'điều chưa ai nói' from stage.11.light on the same screen."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Khi thấy có gì chưa ổn, thử hỏi thẳng thay vì đoán."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.11.self",
+   "contentSha256": "9b76dfbbfd837c9a2f3bd215017d263b808d8d2f83cb578d9979eab1b2775b0d",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.11.next",
+   "contentSha256": "25667a65e21e0342caedb42a85339aa66664153e2458450fb664eb963a13621c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "symbolic-systems",
+     "result": "REVISE",
+     "note": "It is interchangeable with stage.2.next (nurture a few close ties) and carries nothing of 11's sensitivity or overload."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'người bạn muốn' misparses and 'vun' has no object."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "REVISE",
+     "note": "«ghi sổ» nghĩa là ghi nợ hoặc kế toán. Đã dùng đúng câu người rà đề nghị; chưa đọc lại lần nữa."
+    }
+   ],
+   "proposedFix": {
+    "vi": "Tìm một nếp giúp mình dịu lại, như đi bộ hay viết nhật ký, và giữ cho đều đặn."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.22.head",
+   "contentSha256": "a241844c97f5c30c98d1ece9405897b8b53983d8fa37212605a5a3c32152a58f",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.22.light",
+   "contentSha256": "e229a5ee3fd078516311ab7e2c6c78085a474f4673ec3c4a9699ff7da7519d40",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.22.trap",
+   "contentSha256": "b404c7d81b39b2d8a3c2d5b58fdca0d92841893e2dc0cf91b942e386957bb556",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.22.work",
+   "contentSha256": "ab474f5276a67c0e9eeacb6119effc89a0a2ff93ac53a829dfdc557d16091f0b",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Cắt tầm nhìn' is a calque."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bạn có thể bị hút về những việc dài hơi, cần nhiều người góp tay. Chia tầm nhìn lớn thành việc làm được trong tuần này."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.22.love",
+   "contentSha256": "4058075c03a5e4285e9f69abf106fb950fc6cd095530a77aa866343fb79c0feb",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "States as fact what relatives need."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'cần một phần của bạn' is a calque."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Người thân có thể đang cần bạn dành thời gian ngay hôm nay, không chỉ cần công trình mai sau."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.22.self",
+   "contentSha256": "38119fee0fb9ede37dfc2f7c5fd6bc270c0da175794eb5530626adbe943faab5",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'vẫn là ngày có đi tới' is unnatural."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Ngày chỉ làm được việc bé vẫn là một ngày tiến lên."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.22.next",
+   "contentSha256": "b3440eb7f4d79c706e55531837b42dd29ae7810dbca1a0c1e02ae0d7a9bcf21f",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'cầm một phần' sounds unfinished."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Tìm người chung chí hướng và để họ thật sự gánh một phần việc."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "challenge.0",
+   "contentSha256": "66b7950709e27e7f016a18ebe78701a66cdc9f16d7f318e0b3de9027d7276e8e",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Không kẹt cố định ở đâu' is awkward and 'đâu… đâu' repeats."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Không vướng cố định ở một điểm: nhiều lối mở, có lúc khó biết nên bám vào đâu."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "challenge.1",
+   "contentSha256": "d990c0055b0fca3a3189bea295c31d21df63b7003b53992a54d712c3c998c2a2",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "challenge.2",
+   "contentSha256": "a27a77ea1ee67b777b5b612963f00d4635b1b945a2a1865ff5f2f6224f978776",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'cho khỏi thấy' is unfinished."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Nhạy cảm: có lúc một lời nhỏ chạm rất sâu, có lúc gồng lên cho khỏi thấy đau."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "challenge.3",
+   "contentSha256": "d0a304c4b3936459a7cfcb5ee8b073b783db2861beb8c97aac8e6f6e08f14730",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'nín' is mostly used for stopping crying or holding breath."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bày tỏ: có lúc im lặng vì sợ bị chê, có lúc nói nhiều để né điều chính."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "challenge.4",
+   "contentSha256": "98621b87cfb938c68b10aa7531f3e3af4d7fb53edcb0633b714ad65251786f48",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "challenge.5",
+   "contentSha256": "2ff9d2525c17c6bf24a504383bdc8a5a7297aa0df2c872344bac56c684867503",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "challenge.6",
+   "contentSha256": "5fa932fcf75b43ca733b9177c2379d3205ac0ca6144ce128522660454265e9f0",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'đòi người thân theo chuẩn mình' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Trách nhiệm: có lúc ôm đồm cho ai cũng yên, có lúc đòi người thân phải theo chuẩn của mình."
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "challenge.7",
+   "contentSha256": "98bc2ec3b2c2fad4d79cbe18be423e9d2de2ae4ef2b8cf02e3ef031925d985e6",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'nghi nhiều hơn cần' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Niềm tin: có lúc hoài nghi quá mức cần thiết, có lúc ngại nói điều đang nghĩ."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "challenge.8",
+   "contentSha256": "9db4511ef1db206caf19c1a380fea5a5200653d47465c8b45cdc1b34ba1221ce",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'ngại sức nặng' is a calque."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Quyền kiểm soát: có lúc muốn nắm hết, có lúc né vai lớn vì ngại gánh nặng."
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "stage.order.1",
+   "contentSha256": "236fc6df8ab874556d091d001581bc7a230c43195fc92091b5dd7a0ac028323c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Tìm mình là ai' is missing a link word."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Tìm ra chính mình"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.order.2",
+   "contentSha256": "0f425470131c0dd2ace5578656a6f94015e1672ad7ef11171731bfabd7127238",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.order.3",
+   "contentSha256": "450d3de42b9d079b33ee39347601d37741ccbccdcf8e7bfa51452e3f0e12405b",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "stage.order.4",
+   "contentSha256": "8705a43b1735253e07915b5dfe5299bc72f3189ea4b287e242d97b148b705ef1",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "other.button",
+   "contentSha256": "f2eda1f4d87e54943e7e683a03598bb1aed5cd01820de323950056464f69884a",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Xem người khác' reads as looking at someone, and differs from the entry title."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Xem cho người khác"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "other.entry.title",
+   "contentSha256": "cafe149cd637e7f9df02e3bfa06509422f12f38861373afeca0c80d71e1667aa",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "other.entry.heading",
+   "contentSha256": "a56d3766c447c7d3fbade7cb14b310a202e196ebf4a8991086e22e933c6883ea",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "other.entry.privacy",
+   "contentSha256": "abe08b8e4239f228a8f9fdaa72dadb6e05a20832eccb73bb97499e38da5a3b9b",
+   "verdict": "REVISE",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "This is a factual promise and there is no code yet to check it. Keep it only if QA confirms nothing about the other person reaches storage, analytics, logs, crash reports, AI payloads, Journal or saved navigation state."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'là mất' sounds like accidental loss."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    },
+    {
+     "role": "editor",
+     "result": "UNSURE",
+     "note": "Lời hứa chỉ kiểm được sau khi có mã: không gì về người được xem lọt vào bộ nhớ, thống kê, nhật ký lỗi, AI, Nhật ký hay trạng thái điều hướng. Không đạt thì đổi câu."
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chỉ tính trên máy này. Không lưu, không gửi đi. Rời Bản đồ số là xóa."
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "other.entry.birthdate",
+   "contentSha256": "dc54af662397b18a03c5730e392e61d830c36ca151fa14faeb6a8b4f7a75d90d",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "other.entry.name",
+   "contentSha256": "0c82327c082667563eb41529514d4b8dae4cf21e70e934679696a26518dee122",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "other.entry.namehint",
+   "contentSha256": "3b90f74a325416276981f73ce73ffb62ca6c2b4e7ff30de69db696c20033d675",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'đủ số' is ambiguous."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Thêm họ tên để xem đủ các con số"
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "other.entry.submit",
+   "contentSha256": "0a207fdab4287ee8fd85840c3b68c3e81b4d95a7d920a5be04cb67b95bcf7420",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "other.entry.note",
+   "contentSha256": "3362aba1d263e484b51b4bff0468f0b5c1c5bfcc56e2defd73ee3606e6c748b8",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Does not warn against using another person's numbers to screen, reject or pressure them."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'bản án' is harsher than the app's usual 'kết luận'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đây là gợi ý để hiểu nhau, không phải kết luận về tính cách của ai, cũng không dùng để chọn, loại hay ép ai. Nếu được, hãy xem cùng người ấy."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "other.banner.adult",
+   "contentSha256": "ea64ab9dc2136c00e69bfb3e75fe276bb21a02c4bdb1de836bb181d223b7fea3",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'bản đồ của {ngày sinh}' reads as a map belonging to a date."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đang xem bản đồ của người sinh ngày {ngày sinh}"
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "other.banner.child",
+   "contentSha256": "218a6e57a07a63dc8dbe560b171f912bac07da02ef0344ed1d8b530634df7fde",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "\"Bé\" does not fit a person of about 13 to 17."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Đang xem bản đồ của người sinh ngày {ngày sinh} · dưới 18 tuổi"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "other.banner.privacy",
+   "contentSha256": "22e6bf0a37e19e922874e7bdb7aaf9dc4f71e3e07ef17de1200409ec88c62be2",
+   "verdict": "REVISE",
+   "round": 1,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "UNSURE",
+     "note": "Same unverified promise as other.entry.privacy."
+    },
+    {
+     "role": "editor",
+     "result": "UNSURE",
+     "note": "Lời hứa chỉ kiểm được sau khi có mã: không gì về người được xem lọt vào bộ nhớ, thống kê, nhật ký lỗi, AI, Nhật ký hay trạng thái điều hướng. Không đạt thì đổi câu."
+    }
+   ],
+   "proposedFix": {
+    "vi": "Không lưu, không gửi đi"
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "other.banner.back",
+   "contentSha256": "e563d4c55fc4d18ae0f74749a60edeff1ab5a898bef4f4add12e3392c271d59d",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Về của tôi' is unfinished."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Về bản đồ của tôi"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.kicker",
+   "contentSha256": "764a33a807e5499fb1c1c055e3fe42aaaa15e3f33ab31ad9f8c9bf4e28a14fa8",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "\"Bé\" does not fit teenagers."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Gợi ý để hiểu nhau hơn · số {số}"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.footnote",
+   "contentSha256": "a77aaf8b4e9a8ac5b1376f89e7432834cdc976707c5d7ff3da4bacd13fad9dbb",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "\"Bé\" does not fit teenagers, and the caution should also cover comparing and deciding for the child."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Mỗi đứa trẻ còn đang lớn' is unnatural."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Trẻ vẫn đang lớn và thay đổi. Đừng dùng con số để gắn nhãn, so sánh hay quyết định thay các em."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.1.head",
+   "contentSha256": "057cff6c8064d5aa27cd5b0623b978899c5ac160a1b0aa47880f06c2c6a073e2",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "An unhedged card title labels the child by number. A topic title avoids that."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chuyện tự chọn"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.1.lead",
+   "contentSha256": "77a782f6d0ca9a1bbd86cf2e0969fabdfc9d83f120161bea8483731eecb30def",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'thích được chọn' reads as 'likes being picked'."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bé có thể thích tự chọn và làm theo cách của mình."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.1.companion",
+   "contentSha256": "0e9d30d2e660ae2989025cc082bfa326fd46c3a17a48d0d326f0438e6b8d88b2",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "\"Two safe options\" infantilises teenagers, and \"let them do it alone\" does not suit a 3-year-old."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Để bé tự quyết một chuyện vừa với tuổi, bạn ở gần khi cần."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.1.observe",
+   "contentSha256": "1b72619fde1db1b5c99384ade4a25ef69935fb3d9654d3014ccd9aa39b1a622a",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.2.head",
+   "contentSha256": "4986694f37588bef8132561f1db25c6a477e0aebf27471e177370065c312b5a0",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Same labelling title."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "REVISE",
+     "note": "tiêu đề dài hơn 5 chữ. Đã dùng đúng câu người rà đề nghị; chưa đọc lại lần nữa."
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chuyện để ý người khác"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.2.lead",
+   "contentSha256": "ebcd5feb5544d732331e8dec09e6d01f4bc4e96679037fbb8bcd0d4b107f4029",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.2.companion",
+   "contentSha256": "329e6decdbf395b0f4531f858a8dd1642ec36a494811c5a106e79b1a2dbc749f",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.2.observe",
+   "contentSha256": "a9ec1deb878e9bb444626736ce8f1ad80f5bc8be73a463fecf6cde117ef1c0f1",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'để khỏi ai buồn' is awkward."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bé có hay gật theo để không làm ai buồn không?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.3.head",
+   "contentSha256": "838d8040bcadacfc11286d4f6be23ac8afd51cf5bec92ca0c785d2283708ad3b",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Same labelling title."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Thích bày' sounds unfinished."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chuyện kể và bày tỏ"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.3.lead",
+   "contentSha256": "0c365cdd8d132e624dc2a90133a871d868f868701ec7c5738ff46e46bd4dce55",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.3.companion",
+   "contentSha256": "314bed2f39cf1087f86ac77a95683b23578b87b9cf0f7fa122db80c005120682",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.3.observe",
+   "contentSha256": "64830df6d0b8392e62301a995f5dfa0373d724256c3d4067d32f49821257fba6",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'giấu' has no object."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Lúc buồn, bé có giấu nỗi buồn sau trò đùa không?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.4.head",
+   "contentSha256": "053188b0d245d19ff3eefff210c33a14c78fd62dd68e47342b8a76ce245f8fe7",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Same labelling title."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chuyện nếp và lịch"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.4.lead",
+   "contentSha256": "3a8687805f8d69d59286ea5dd10c48cba2e657ccc917d1563a4ce37fdab5ad19",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.4.companion",
+   "contentSha256": "cb7ad19bace77a609c8527b73b699d106019bcf362822ed5d4088952f283a4e1",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'xếp lại' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Báo sớm khi lịch đổi và cùng bé sắp xếp lại."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.4.observe",
+   "contentSha256": "cf86de53466bdae328a13579c299e26b04637f5eb563cb2e9f8e407f39f1f9a1",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "child.5.head",
+   "contentSha256": "0c8381012baa6ebe6564d809f3e68395b666956a85aa4e8f90c35b5c5cb13c5e",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Same labelling title."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chuyện khám phá"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.5.lead",
+   "contentSha256": "9233dc7b24dbcd3be492222001bb623e86dbee8f3801c314ad4f6932fd07081f",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'thích… câu «thử xem sao»' is odd."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bé có thể thích vận động, thích chỗ lạ và hay muốn «thử xem sao»."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.5.companion",
+   "contentSha256": "e69966638e197c5f8c32c14da50b9c08701777a57880ccbaca84c68b23fed0cc",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Mở cho bé khám phá' is unnatural."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Để bé khám phá trong giới hạn đã nói rõ từ đầu."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.5.observe",
+   "contentSha256": "240ca8b10577108f52e6790bc6a0a886c35e56750cca2a371577a240f74847c8",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'giữ chân… không cần ai nhắc' is a poor collocation."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Điều gì làm bé mải mê lâu nhất mà không cần ai nhắc?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.6.head",
+   "contentSha256": "c38b0a01560b0701b332a9cd657627c9ef62f73977124e6ec3f8d7c2131a7046",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Labels the child as a carer, which can load a child with adults' needs."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "REVISE",
+     "note": "tiêu đề dài hơn 5 chữ. Đã dùng đúng câu người rà đề nghị; chưa đọc lại lần nữa."
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chuyện phụ giúp, chăm sóc"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.6.lead",
+   "contentSha256": "cf0a8b3a78afb0da6e05d44eb195b8b0994a7f58461b2c0b1a21dfd38255016c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "REVISE",
+     "note": "với tuổi 13–17, «chăm em … của em» lẫn hai nghĩa. Đã dùng đúng câu người rà đề nghị; chưa đọc lại lần nữa."
+    }
+   ],
+   "proposedFix": {
+    "vi": "Phụ giúp, chăm cây hay trông em nhỏ có thể là niềm vui của bé."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.6.companion",
+   "contentSha256": "e10998688f40fcff7563e3c070e189a3ba5cc7c18bb5a88af77709462a11b899",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "symbolic-systems",
+     "result": "REVISE",
+     "note": "\"cho bé biết chuyện người lớn để người lớn lo\" can be read as \"tell the child adult matters\", the opposite of what is meant."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'cho bé biết chuyện người lớn' reads as 'tell the child about adult matters', a serious misreading."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Cảm ơn khi bé giúp, và nói để bé yên tâm rằng chuyện người lớn thì người lớn lo."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.6.observe",
+   "contentSha256": "35ed9e86257b7aa286b0d7f44e5100f73bfcb69f112e598b15fcc09640a7e2e8",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'không… không vui không' stacks negatives."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Khi người khác buồn, bé có nghĩ là lỗi của mình không?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.7.head",
+   "contentSha256": "dd2ba73dc6a31a4119fda4086ef88b8fca7fff331122dadb1006c953e1eb9f5c",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Same labelling title."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chuyện hỏi vì sao"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.7.lead",
+   "contentSha256": "2412ef114f864412093298f53ea7fe26e61cb51a3b9c746e661e157ce60b9bde",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "\"Playing alone\" does not fit teenagers."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bé có thể thích quan sát, hỏi đến cùng và có lúc muốn ở một mình."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.7.companion",
+   "contentSha256": "73c48313d0edb67a8f17ed8e0957b481f4e7e5b28107fa0ce6846db8e55f6d8b",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'cùng bé tìm' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Trả lời thật; điều chưa biết thì cùng bé tìm hiểu."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.7.observe",
+   "contentSha256": "21c3f019d5fc05ea81e980fc0431d668ea51f0dc153cbd90b48b6810f61b1864",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Asks an adult to judge whether a child is sad but gives no way forward."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Khi ở một mình, bé trông thế nào? Nếu bé buồn kéo dài, hãy hỏi han và tìm người có chuyên môn."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.8.head",
+   "contentSha256": "7a8ea6a7a183df1ec8dc8c0495d18d76a32861b445f886a9f150c0d13f7ad673",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "symbolic-systems",
+     "result": "REVISE",
+     "note": "\"Thích tự làm cho xong\" reads as number 1 (child.1 \"Thích tự mình thử\") and drops 8's goals and organising."
+    },
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Same labelling title."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chuyện đặt đích, sắp việc"
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "child.8.lead",
+   "contentSha256": "bab3fed6871929ab3a655cbcc8b7b4979c95d37340ab7af009ef9c8f647569d3",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "symbolic-systems",
+     "result": "REVISE",
+     "note": "Same problem as child.8.head: it is mostly doing a task alone."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bé có thể thích tự đặt một đích nhỏ, sắp xếp cách làm và muốn thấy nó ra kết quả."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.8.companion",
+   "contentSha256": "968171bf911eb1b5925061bb5f7e938493f702303ad2a0c115117e1a02bb12b7",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.8.observe",
+   "contentSha256": "3938e4aa8bb0f8fafce2a5ae2fffd040932b3b479cf3b7bfe960fb45934339d5",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.9.head",
+   "contentSha256": "d11722a5f54c8b44673f931f45ef553dd095decc90d1f54f23bccd250949388b",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Same labelling title."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Hay thương, hay nghĩ' is unfinished, and 'hay nghĩ' suggests overthinking."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "REVISE",
+     "note": "«thương và nghĩ» chưa trọn câu. Đã dùng đúng câu người rà đề nghị; chưa đọc lại lần nữa."
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chuyện biết thương"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.9.lead",
+   "contentSha256": "eb93d849adf3d1b08266671461c3c8fdac4a6964456d6ab8c98a93a094d2077d",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.9.companion",
+   "contentSha256": "70a4ea954a7a8328c8e5c541f1a2b514b2539c7bc0abc4ca1098b89f3a946ff1",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.9.observe",
+   "contentSha256": "10959530dbbf1df77ae7e1a7bbd4f4e9fcb56dbda08580dcba052efd16eac7ca",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'theo bé lâu' is clipped."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chuyện buồn nghe được có ở lại trong lòng bé lâu không?"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.11.head",
+   "contentSha256": "9b5b37021fc7a9fecb87e955ffeb6d2ed95cd6b052404c96772ac69550359e15",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Labels the child as having a special sensitivity."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chuyện cảm nhận"
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.11.lead",
+   "contentSha256": "ffe47ea8d0146703b520cb6566dfff93f0f2d269be6ba8d86a52bae6c667df82",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.11.companion",
+   "contentSha256": "aaa26650bbd5ef16a4df4c04fc8452d7f6d2f2600a42c6ea2e8c967a8671aecb",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Chừa lúc yên tĩnh sau chỗ đông người' is garbled."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Sau khi ở chỗ đông người, dành cho bé một lúc yên tĩnh, và cùng bé gọi tên cảm xúc."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.11.observe",
+   "contentSha256": "c2222f84413936baad8593f23af08a64d1426b18e743c1a34fca1a202e7073e3",
+   "verdict": "PASS",
+   "round": 1,
+   "findings": [],
+   "proposedFix": null,
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.22.head",
+   "contentSha256": "1c1c92ed5849992384e5be3940cca21148c019f02431599e9245c02cbfa1b2d5",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "Labelling title, and \"lắp\" reads as a small child's toy play."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Thích dựng' has no object."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "REVISE",
+     "note": "tiêu đề dài hơn 5 chữ. Đã dùng đúng câu người rà đề nghị; chưa đọc lại lần nữa."
+    }
+   ],
+   "proposedFix": {
+    "vi": "Chuyện ý tưởng, xây dựng"
+   },
+   "ownerSpotCheck": true
+  },
+  {
+   "id": "child.22.lead",
+   "contentSha256": "2d8d2e2f2761d8b24871250cae366b2c3273a16ec57245f4ded2c8442b8dc291",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "safety-ethics",
+     "result": "REVISE",
+     "note": "\"Xếp, lắp\" and \"đôi tay\" fit young children only."
+    },
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'thứ to hơn sức đôi tay đang làm' is garbled."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Bé có thể thích tự dựng ra thứ gì đó và nghĩ tới những điều lớn hơn việc đang làm."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.22.companion",
+   "contentSha256": "60d3540383df89ea14a9204aab45b7e6898e409e609ec11716399a2e2c479d2b",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'tách… thành một phần' is illogical."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Cùng bé chia ý tưởng lớn ra và chọn một phần làm được hôm nay."
+   },
+   "ownerSpotCheck": false
+  },
+  {
+   "id": "child.22.observe",
+   "contentSha256": "f85b81fcb1631987e9876ff7af5f6399758498092fab16c6ba7de1cd250af36d",
+   "verdict": "PASS",
+   "round": 2,
+   "findings": [
+    {
+     "role": "language-translation",
+     "result": "REVISE",
+     "note": "'Khi làm ra không giống tưởng tượng' has no subject."
+    },
+    {
+     "role": "recheck (language, safety, symbolic)",
+     "result": "PASS",
+     "note": ""
+    }
+   ],
+   "proposedFix": {
+    "vi": "Khi thứ làm ra không giống như bé hình dung, bé phản ứng thế nào?"
+   },
+   "ownerSpotCheck": false
+  }
+ ],
+ "summary": {
+  "pass": 301,
+  "revise": 2,
+  "block": 0,
+  "unsure": 2
+ },
+ "notVerified": [
+  "Chưa có người chuyên môn đọc; cả người viết và người rà đều là AI.",
+  "Nguồn và trùng lặp chỉ tra mạng 6 cụm từ đặc trưng.",
+  "8 câu sửa sau vòng rà lại chưa được đọc lần nữa.",
+  "Chưa có bản tiếng Anh.",
+  "Chưa thử trên điện thoại, kể cả cỡ chữ 150% (vài đoạn dài khoảng 150 ký tự).",
+  "Hai lời hứa riêng tư chờ kiểm sau khi có mã.",
+  "Chữ tab Biểu đồ khi người được xem là trẻ em chưa rà."
+ ],
+ "ownerDecision": {
+  "status": "pending",
+  "date": null,
+  "note": null
+ }
+}

@@ -1,6 +1,6 @@
 # PLAN — bảng tiến độ sống của Nilaza
 
-> **Cập nhật lần cuối: 02/01/2027** — Owner thử AAB 14 trên Android 16: ổn; Owner duyệt bản vẽ Nhịp v2. Hội đồng + Lịch sử Oracle gộp (#271). Đợt 0 xong (#264). AI mặc định Sonnet 5.6 (đã chạy). Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Chính sách + Data safety ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
+> **Cập nhật lần cuối: 02/01/2027** — AAB 14 thử ổn; bản vẽ Nhịp v2 đã duyệt, chữ chờ duyệt. Hội đồng + Lịch sử Oracle gộp (#271). Đợt 0 xong (#264). AI mặc định Sonnet 5.6 (đã chạy). Lô 1.3: [AAB 0.1.4](docs/release/aab-prep-2026-12-20/AAB_OWNER_GUIDE.vi.md). Chính sách + Data safety ([mục 8](docs/legal/PRIVACY_DRAFT_2026-12.vi.md)). Owner: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md).
 > 30/12: [dây chuyền nội dung tự kiểm soát](packages/growth-nilaza/content-engine/README.md) do agent chạy trọn. 31/12 Owner đồng ý tự đăng có giới hạn (MK11): phần mca đã vào `main` của mca, chưa bật.
 > 28/12: Owner **duyệt** [chiến lược marketing cảm xúc](docs/proposals/MARKETING_CONTENT_STRATEGY_2026-12-26.vi.md) (MK1–MK4), nhân vật và khuôn mặt 3D. 29/12: [bộ dữ liệu thương hiệu](packages/growth-nilaza/brand-data/README.md) đã vào mca; bảy bài Facebook hẹn tới 9/1/2027 (MK8, MK9). Chưa chi tiền.
 > 29/12: sửa lỗi Admin bấm chuột vào model không chọn được ([hồ sơ](docs/feature-plans/model-picker-click-2026-12-29.json)); CC7 còn chờ Owner phát hành.
@@ -128,6 +128,7 @@ Các mục ⬜ ở AI/backend, Admin bảo mật và Phát hành lấy từ kế
 - **Bản đồ số Lô 1 (duyệt gộp 24/12):** chưa thử máy Android. Owner còn quyết: tắt thẻ ở Hôm nay, đọc báo cáo khi hết Premium, giá/chu kỳ/hủy ở bước mua. Sau đó: A + D + C một phần, B sau chấm mù. Đề xuất: [nội dung](docs/proposals/NUMEROLOGY_REPORT_DEPTH_2026-12-22.vi.md), [sao/Tarot](docs/proposals/TAROT_ASTRO_DEPTH_2026-12-22.vi.md).
 - **Bản đồ số sau thử máy (25/12):** 5 điểm theo bản vẽ `num-fix-2026-12-24` đã gộp (PR #284); thử lại trên máy Android với `main` 26/12: Back về đúng báo cáo. Owner quyết 26/12: viết từ Hôm nay thì Back một lần về Hôm nay (PR #288, Owner duyệt gộp; chưa thử trên máy). Chưa thử chữ 150%, TalkBack, bản sáng. [Phản biện](docs/customer-reviews/numerology-post-device-fixes-2026-12-24.md).
 - 🔍 **Bản đồ số, phản hồi 02/01** (tab «Nhịp» rối, chưa đủ sâu; chưa xem được cho người khác): [bản vẽ, Owner duyệt 02/01](https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-nhip-v2-2027-01-02), [phân tích](docs/design/ux-analysis/nhip-v2-2027-01-02.md), [khách giả định](docs/customer-reviews/nhip-v2-2027-01-02.md).
+  - ⏳ Chữ mới (303 mục, đã qua người rà AI): [bản nháp](docs/proposals/NHIP_V2_COPY_2027-01-02.vi.md) **chờ Owner duyệt** trước khi code; chưa có bản tiếng Anh.
   Tiếp: viết chữ, `nilaza-content-review`, Owner duyệt chữ, rồi mới code (giữ câu hỏi Khớp/Chưa khớp).
 
 Toàn bộ danh sách, mỗi mục một quyết định và việc cần duyệt riêng theo `CLAUDE.md`: [`docs/OWNER_QUEUE.md`](docs/OWNER_QUEUE.md). Việc đầu tiên: Q6 (đồng hồ closed test đã chạy chưa), Q1 (Premium), duyệt gộp lô 0.1.
