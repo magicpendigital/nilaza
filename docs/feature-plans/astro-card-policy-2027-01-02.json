@@ -54,7 +54,7 @@
     {
       "path": "PLAN.md",
       "reason": "Đối chiếu trạng thái; PR này cập nhật dòng thẻ bản đồ sao.",
-      "sha256": "c59800d883c8a7e5c635fa2cc10e829c564fb00fe136c476a2aeb8db2310db35"
+      "sha256": "261480ace3d965587a4d194e8c30cf396e9e0f1bf2e963e56f6a4e4773d16926"
     }
   ],
   "skillReview": [
@@ -90,8 +90,8 @@
     "npm run validate:governance",
     "node scripts/feature-preflight.mjs --ci --base origin/main"
   ],
-  "managerTestPath": "Đọc docs/proposals/ASTRO_CARD_POLICY_2027-01-02.vi.md, xác nhận hoặc sửa mục 1 (hoàn tiền, hết hạn) và mục 2 (dữ liệu người nhận).",
-  "residualRisk": "Chỉ là tài liệu. Đề xuất hoàn tiền và dữ liệu do agent viết sau câu trả lời của Owner, chưa được Owner đọc lại; chưa tra chính sách Google Play, Play Billing, thuế, luật dữ liệu; chưa có chuyên gia pháp lý; chữ chưa được Owner duyệt.",
+  "managerTestPath": "Đọc docs/proposals/ASTRO_CARD_POLICY_2027-01-02.vi.md; Owner đã xác nhận mục 1 và 2 ngày 02/01/2027.",
+  "residualRisk": "Chỉ là tài liệu. Đề xuất hoàn tiền và dữ liệu do agent viết; Owner xác nhận hướng ngày 02/01/2027 nhưng chưa tra chính sách Google Play, Play Billing, thuế, luật dữ liệu; chưa có chuyên gia pháp lý; chữ chưa được Owner duyệt.",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false

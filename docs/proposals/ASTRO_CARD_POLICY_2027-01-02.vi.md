@@ -2,7 +2,7 @@
 
 Trạng thái: **Owner trả lời ba mục ngày 02/01/2027, mỗi mục «Theo đề xuất» / «Theo phương án đề xuất»** (sau khi duyệt bản vẽ v2 ngày 31/12/2026, PR #302). Đây là duyệt **hướng**: chưa duyệt chữ cuối, mã, sản phẩm Google Play, chính sách đăng công khai hay phát hành. Mọi chữ dưới đây là nháp. Chưa tra chính sách Google Play, Play Billing, thuế, luật bảo vệ dữ liệu; các điểm đó ghi rõ «chưa kiểm chứng».
 
-**Lưu ý trung thực:** ở mục 1 và 2, trước đó **chưa có** đề xuất cụ thể bằng văn bản (bản vẽ chỉ ghi «[CHỜ OWNER QUYẾT]» và «[CHỜ OWNER/CHÍNH SÁCH]»). Đề xuất dưới đây được viết **sau** câu trả lời của Owner để «theo đề xuất» có nội dung cụ thể. Owner đọc và xác nhận lại hai mục này trước khi viết chính sách thật hay bán thẻ cho người thân.
+**Lưu ý trung thực:** ở mục 1 và 2, trước đó **chưa có** đề xuất cụ thể bằng văn bản (bản vẽ chỉ ghi «[CHỜ OWNER QUYẾT]» và «[CHỜ OWNER/CHÍNH SÁCH]»). Đề xuất dưới đây được viết **sau** câu trả lời của Owner để «theo đề xuất» có nội dung cụ thể. **Owner đã đọc và xác nhận hai mục này ngày 02/01/2027 («Xác nhận 2 đề xuất»).** Đây vẫn là xác nhận hướng: chưa duyệt chữ chính sách đăng công khai, mã, sản phẩm Play, bán thẻ cho người thân hay phát hành; phải tra tài liệu chính thức của Google Play và đối chiếu chính sách riêng tư trước.
 
 ## 1. Hoàn tiền và hết hạn cho thẻ mua cho người thân (đề xuất)
 
@@ -61,7 +61,7 @@ Dùng đúng phương án đã **vẽ sẵn hoặc ghi «đề xuất»** trên 
 
 ## 4. Việc làm tiếp (mỗi việc cần cổng và duyệt riêng)
 
-1. Owner đọc mục 1 và 2, xác nhận hoặc sửa.
+1. ~~Owner đọc mục 1 và 2~~ đã xác nhận 02/01/2027.
 2. Tra tài liệu chính thức của Google Play (sản phẩm dùng một lần, hoàn tiền, sản phẩm giá giảm) và đối chiếu chính sách riêng tư.
 3. Lô 36 mô tả cung (rà nội dung); lô thiết kế mục Premium; quyết ba hướng ở board 5.
 4. Mã app chỉ sau khi chữ được Owner duyệt, có `designReview` và `customerReview` trong hồ sơ, và Owner tạo sản phẩm trên Play.
