@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "taskId": "astro-card-policy-2027-01-02",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Docs: ghi câu trả lời của Owner 02/01/2027 về hoàn tiền, dữ liệu người nhận và câu hỏi mở của bản vẽ v2 thẻ bản đồ sao. Chưa mã.",
+  "goal": "Ghi ba câu «theo đề xuất» của Owner (02/01/2027) và viết đề xuất cụ thể cho hoàn tiền/hết hạn và dữ liệu người nhận, ghi rõ điều chưa kiểm chứng. Chỉ tài liệu: không mã app, không sản phẩm Play, không dữ liệu, không đăng chính sách.",
+  "successCriteria": [
+    "Có docs/proposals/ASTRO_CARD_POLICY_2027-01-02.vi.md nói rõ mục 1 và 2 chưa có đề xuất bằng văn bản trước đó, điều chưa kiểm chứng và các câu còn mở; PLAN.md ghi đúng trạng thái.",
+    "check-plan-size, governance và preflight đạt; PR nháp tới khi Owner duyệt gộp."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/proposals/ASTRO_CARD_POLICY_2027-01-02.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "Toàn bộ mã app, Admin, web, Edge Function, migration SQL",
+    "Mọi cài đặt Supabase, Vercel, EAS, Play, GitHub",
+    "Sản phẩm Google Play và RevenueCat",
+    "Bí mật và tệp .env"
+  ],
+  "impact": {
+    "entryPoint": "Không có lối vào nào trong app: chỉ là tài liệu và bản vẽ.",
+    "dataWrite": "Không ghi dữ liệu nào.",
+    "backendContract": "Không đổi hợp đồng backend, không Edge Function, không SQL.",
+    "adminVisibility": "Không đổi Admin.",
+    "privacySafety": "Chỉ tài liệu; bản vẽ dùng hồ sơ hư cấu, không dữ liệu người thật; thẻ trả phí mặc định không in tên, ngày giờ nơi sinh.",
+    "observability": "Không thêm sự kiện.",
+    "rollback": "Revert PR; bản vẽ nằm trên canvas, không xóa bảng cũ.",
+    "surfacesUntouched": "App, Admin, web, backend, SQL, cài đặt dịch vụ, Play, RevenueCat."
+  },
+  "canonicalContracts": [
+    "PLAN.md — bảng tiến độ sống (nguồn đối chiếu)",
+    "docs/HANDOFF_CURRENT_STATE.vi.md — quyết định và việc cấm tự làm"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "PLAN.md",
+      "reason": "Đối chiếu trạng thái; PR này cập nhật dòng thẻ bản đồ sao.",
+      "sha256": "261480ace3d965587a4d194e8c30cf396e9e0f1bf2e963e56f6a4e4773d16926"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Bảng chọn model/effort dùng cho lộ trình; giao việc về main cần Owner duyệt một lần."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "PR chỉ có tài liệu; chính sách Google Play, hoàn tiền, thuế và luật dữ liệu được ghi là chưa kiểm chứng và phải tra tài liệu chính thức trước khi viết mã hay mở bán."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Chỉ tài liệu, không đổi quyền hay RLS.",
+    "sensitiveData": "Không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không đọc .env hay khóa.",
+    "externalInput": "Nội dung bản vẽ do sub-agent soạn trên canvas; không nhận đầu vào ngoài.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy; gộp vào main chỉ deploy lại Admin staging.",
+    "stopCondition": "Dừng nếu cần đọc giá trị bí mật, chạy SQL hoặc ghi lên dịch vụ thật.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "PLAN.md và tệp đề xuất; thư mục .claude/ (worktree tạm) không commit.",
+    "paths": [
+      "PLAN.md",
+      "docs/proposals/ASTRO_CARD_POLICY_2027-01-02.vi.md"
+    ]
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Đọc docs/proposals/ASTRO_CARD_POLICY_2027-01-02.vi.md; Owner đã xác nhận mục 1 và 2 ngày 02/01/2027.",
+  "residualRisk": "Chỉ là tài liệu. Đề xuất hoàn tiền và dữ liệu do agent viết; Owner xác nhận hướng ngày 02/01/2027 nhưng chưa tra chính sách Google Play, Play Billing, thuế, luật dữ liệu; chưa có chuyên gia pháp lý; chữ chưa được Owner duyệt.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
