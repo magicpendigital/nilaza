@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "taskId": "grading-result-2027-01-02",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Docs: ghi kết quả chấm giọng persona_chat (27/12 và 28/12) và trạng thái khóa OpenAI theo lời Owner 02/01/2027.",
+  "goal": "Ghi điểm Owner đã chấm mù (giọng trung bình nháp 8.4 / đang chạy 7.6 ở lượt 27/12, nháp 8.4 / đang chạy 7.8 ở lượt 28/12, 5/5 câu đạt mỗi lượt), lưu ý mẫu nhỏ, ghi M4 theo lời Owner (Admin báo đã kết nối, chưa nạp tiền nên chưa thử gọi thật) và cập nhật dòng chữ trang riêng tư thành đã gộp #300. Chỉ tài liệu.",
+  "successCriteria": [
+    "PLAN.md và docs/OWNER_QUEUE.md nêu đúng số điểm, ngày chạy và giới hạn của mẫu (5 câu, một người chấm).",
+    "Không ghi điều chưa kiểm chứng như đã kiểm chứng: khóa OpenAI chưa thử gọi thật; chưa biết bản nháp khác bản đang chạy ở điểm nào.",
+    "check-plan-size, validate:governance và preflight đạt."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/OWNER_QUEUE.md"
+  ],
+  "untouchedSurfaces": [
+    "Không đổi mã, cấu hình AI, SQL, hàm máy chủ, bí mật hay Admin; không xuất bản bản nháp."
+  ],
+  "impact": {
+    "entryPoint": "Không có; chỉ tài liệu kế hoạch cho Owner và agent.",
+    "dataWrite": "Không ghi dữ liệu người dùng; không SQL.",
+    "backendContract": "Không đổi hợp đồng máy chủ nào; chỉ ghi tài liệu.",
+    "adminVisibility": "Không đổi; điểm chấm đã nằm trong Admin (Chạy thử & chấm điểm).",
+    "privacySafety": "Không có dữ liệu cá nhân; điểm là điểm chấm của Owner trên bộ câu mẫu tự viết.",
+    "observability": "Không đổi; không thêm sự kiện hay đo đạc mới.",
+    "rollback": "Revert PR; không có gì phải hoàn tác ngoài tài liệu."
+  },
+  "canonicalContracts": [
+    "docs/release/sonnet-5-6-default-2026-12-28/RECEIPT.vi.md"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d",
+      "reason": "Quy tắc làm việc."
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c",
+      "reason": "Quy tắc làm việc."
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8",
+      "reason": "Cổng preflight."
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "a5a1d87dfbb109aacadf220f8197c480611731b7150ab259280a3610f08ed816",
+      "reason": "Hai dòng trạng thái AI 22/12 và chữ trang riêng tư sẽ đổi."
+    },
+    {
+      "path": "docs/OWNER_QUEUE.md",
+      "sha256": "36bf156794b32300819abf5e95aa71e4678eb5ce38399b3f04fc2dbc78d4f322",
+      "reason": "Đoạn «Mặc định AI Sonnet» và hàng M4 sẽ đổi."
+    },
+    {
+      "path": "docs/release/sonnet-5-6-default-2026-12-28/RECEIPT.vi.md",
+      "sha256": "aa3efc1b41eb6052a805476b9eca9043c356b84ee3d3507a812c87ab49eb2a88",
+      "reason": "Nguồn số liệu lượt thử thật 28/12 (10/10 lượt Sonnet 5.6)."
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Hồ sơ trước khi sửa, preflight, cập nhật PLAN.md cùng PR, xin duyệt gộp một lần."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Chỉ ghi lại số liệu Owner cung cấp qua ảnh chụp Admin và lời của Owner; không dựa vào tài liệu bên ngoài."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi xác thực, RLS hay quyền.",
+    "sensitiveData": "Không đọc hay ghi dữ liệu người dùng.",
+    "secretsLogging": "Không đọc bí mật hay .env; không ghi giá trị khóa nào.",
+    "externalInput": "Không nhận dữ liệu ngoài; số điểm lấy từ ảnh chụp Admin Owner gửi.",
+    "dependencies": "Không thêm hay nâng gói nào.",
+    "migrationRelease": "Không migration, không deploy.",
+    "stopCondition": "Dừng nếu phải đọc khóa hay sửa cấu hình để hoàn tất.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "paths": [
+      "PLAN.md",
+      "docs/OWNER_QUEUE.md"
+    ],
+    "note": "Nhánh cắt từ origin/main 79c4e178; hồ sơ lập trước khi sửa PLAN.md và OWNER_QUEUE.md; mã băm PLAN.md và OWNER_QUEUE.md trong sourceReview được tạo lại sau khi sửa hai tệp này."
+  },
+  "validationCommands": [
+    "npm run feature:preflight -- --record docs/feature-plans/grading-result-2027-01-02.json",
+    "node scripts/feature-preflight.mjs --ci --base origin/main",
+    "node scripts/check-plan-size.mjs",
+    "npm run validate:governance"
+  ],
+  "managerTestPath": "Mở PLAN.md và docs/OWNER_QUEUE.md: thấy điểm chấm 27/12 và 28/12, ghi chú mẫu nhỏ và trạng thái M4.",
+  "residualRisk": "Mẫu nhỏ (5 câu, một người chấm) nên chưa đủ để kết luận 5.6 hay hơn 5.5 hay để xuất bản bản nháp; khóa OpenAI chưa được thử gọi thật.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false,
+    "databaseRead": "None."
+  },
+  "note": "Chỉ tài liệu. Mỗi push lên main tự deploy Admin staging.",
+  "designReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ ghi tài liệu kế hoạch; không đổi giao diện, bố cục hay luồng."
+  },
+  "customerReview": {
+    "exempt": true,
+    "exemptReason": "Chỉ ghi tài liệu kế hoạch; không có thay đổi hướng tới khách hàng."
+  }
+}
