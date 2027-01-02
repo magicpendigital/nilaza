@@ -96,7 +96,7 @@
     "node scripts/feature-preflight.mjs --ci --base origin/main"
   ],
   "managerTestPath": "Mở canvas trang nhip-v2-2027-01-02 (link trong registry).",
-  "residualRisk": "Bản vẽ chưa được Owner duyệt; chữ nháp chưa qua nilaza-content-review; khách là giả định; chưa xem trên máy.",
+  "residualRisk": "Owner đã duyệt bản vẽ 02/01/2027; chữ nháp chưa qua nilaza-content-review; khách là giả định; chưa xem trên máy.",
   "externalActions": {
     "databaseWrite": false,
     "productionRelease": false
