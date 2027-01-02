@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "taskId": "astro-card-descriptors-2027-01-02",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Content: soạn và rà bộ 36 mô tả cung (12 cung × Mặt Trời, Mặt Trăng, Cung mọc) cho thẻ bản đồ sao trả phí. Chỉ bản nháp và hồ sơ rà; chưa đưa vào app.",
+  "goal": "Viết bản nháp 36 mô tả vi/en cho khung «Một người thường {Mặt Trời}, {Mặt Trăng} và {Cung mọc}.», dựa trên nội dung Big 3 đã được Owner duyệt (31/10/2026), rà bằng các chuyên gia độc lập theo nilaza-content-review, ghi hồ sơ nguồn. Không mã app, không đổi dữ liệu app, không đăng; chữ cuối chờ Owner duyệt.",
+  "successCriteria": [
+    "Có bản nháp 36 mô tả (vi + en) kèm hồ sơ nguồn từng mô tả; có hồ sơ rà docs/content-reviews/astro-card-descriptors-2027-01-02.json với kết quả từng chuyên gia và phần chưa kiểm chứng; PLAN.md ghi đúng trạng thái.",
+    "Mọi mô tả đã qua rà PASS hoặc ghi rõ REVISE/UNSURE còn lại; ownerDecision ở trạng thái pending; check-plan-size, governance và preflight đạt."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/content-review/astro-card-descriptors-2027-01-02.json",
+    "docs/content-reviews/astro-card-descriptors-2027-01-02.json",
+    "docs/content-reviews/astro-card-descriptors-2027-01-02.vi.md"
+  ],
+  "untouchedSurfaces": [
+    "Toàn bộ mã app, Admin, web, Edge Function, migration SQL",
+    "Mọi cài đặt Supabase, Vercel, EAS, Play, GitHub",
+    "Sản phẩm Google Play và RevenueCat",
+    "Bí mật và tệp .env"
+  ],
+  "impact": {
+    "entryPoint": "Không có lối vào nào trong app: chỉ là tài liệu và bản vẽ.",
+    "dataWrite": "Không ghi dữ liệu nào.",
+    "backendContract": "Không đổi hợp đồng backend, không Edge Function, không SQL.",
+    "adminVisibility": "Không đổi Admin.",
+    "privacySafety": "Chỉ tài liệu; bản vẽ dùng hồ sơ hư cấu, không dữ liệu người thật; thẻ trả phí mặc định không in tên, ngày giờ nơi sinh.",
+    "observability": "Không thêm sự kiện.",
+    "rollback": "Revert PR; bản vẽ nằm trên canvas, không xóa bảng cũ.",
+    "surfacesUntouched": "App, Admin, web, backend, SQL, cài đặt dịch vụ, Play, RevenueCat."
+  },
+  "canonicalContracts": [
+    "PLAN.md — bảng tiến độ sống (nguồn đối chiếu)",
+    "docs/HANDOFF_CURRENT_STATE.vi.md — quyết định và việc cấm tự làm"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "PLAN.md",
+      "reason": "Đối chiếu trạng thái; PR này cập nhật dòng thẻ bản đồ sao.",
+      "sha256": "3bf3b3f79541065203c51d5f81355be737d156b5159e7c3855cca41382d0e323"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Lập hồ sơ và chạy preflight trước khi soạn; giao việc về main cần Owner duyệt một lần."
+    },
+    {
+      "name": "nilaza-content-review",
+      "decision": "verified-current",
+      "evidence": "Dùng quy trình nhiều chuyên gia độc lập: symbolic-systems, language-translation, safety-ethics, sources-rights, psychology; hồ sơ theo review-record.md."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Chữ dựa trên nội dung Big 3 đã duyệt của Nilaza (packages/content/data/astrology-big3.json, Owner duyệt 31/10/2026) và bộ cung hoàng đạo trong repo; không sao chép sách hay trang web; khung biểu tượng truyền thống được ghi trong hồ sơ nguồn."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Chỉ tài liệu, không đổi quyền hay RLS.",
+    "sensitiveData": "Không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không đọc .env hay khóa.",
+    "externalInput": "Nội dung bản vẽ do sub-agent soạn trên canvas; không nhận đầu vào ngoài.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy; gộp vào main chỉ deploy lại Admin staging.",
+    "stopCondition": "Dừng nếu cần đọc giá trị bí mật, chạy SQL hoặc ghi lên dịch vụ thật.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Bản nháp, hồ sơ rà, tóm tắt tiếng Việt và PLAN.md; thư mục .claude/ (worktree tạm) không commit.",
+    "paths": [
+      "PLAN.md",
+      "docs/content-review/astro-card-descriptors-2027-01-02.json",
+      "docs/content-reviews/astro-card-descriptors-2027-01-02.json",
+      "docs/content-reviews/astro-card-descriptors-2027-01-02.vi.md"
+    ]
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Đọc docs/content-reviews/astro-card-descriptors-2027-01-02.vi.md, duyệt hoặc sửa chữ từng mô tả.",
+  "residualRisk": "Chuyên gia rà là sub-agent, không phải người thật; chưa có chuyên gia chiêm tinh hay ngôn ngữ con người; chưa thử với khách hàng; chữ chưa được Owner duyệt nên chưa được đưa vào app.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}
