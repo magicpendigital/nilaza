@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "taskId": "nhip-v2-design-2027-01-02",
+  "ownerAgent": "orchestrator_claude_session",
+  "lane": "Docs và thiết kế: bản vẽ nháp tab «Nhịp» bản 2 và xem Bản đồ số cho người khác. Chưa có mã.",
+  "goal": "Đáp phản hồi thử máy 02/01 của Owner bằng bản vẽ để duyệt, qua cổng thiết kế và khách giả định; chưa sửa mã app.",
+  "successCriteria": [
+    "Có phân tích UX, bản vẽ nháp trên canvas, bản gộp khách giả định, đăng ký draft ở registry và bảng hợp đồng màn hình.",
+    "PLAN.md ghi kết quả thử AAB 14; design:contract-check, governance và preflight đạt."
+  ],
+  "writeScope": [
+    "PLAN.md",
+    "docs/design/ux-analysis/nhip-v2-2027-01-02.md",
+    "docs/customer-reviews/nhip-v2-2027-01-02.md",
+    "docs/design/ARTIFACT_REGISTRY.json",
+    "docs/design/SCREEN_CONTRACTS.json"
+  ],
+  "untouchedSurfaces": [
+    "Toàn bộ mã app, Admin, web, Edge Function, SQL",
+    "Mọi cài đặt Supabase, Vercel, EAS, Play, GitHub",
+    "Bí mật và tệp .env"
+  ],
+  "impact": {
+    "entryPoint": "Không có lối vào nào trong app: chỉ là tài liệu và bản vẽ.",
+    "dataWrite": "Không ghi dữ liệu nào.",
+    "backendContract": "Không đổi hợp đồng backend, không Edge Function, không SQL.",
+    "adminVisibility": "Không đổi Admin.",
+    "privacySafety": "Bản vẽ dùng ngày sinh hư cấu. Đề xuất: xem cho người khác tính trên máy, không lưu, không gửi; dưới 18 chỉ hiện phần cơ bản.",
+    "observability": "Không thêm sự kiện.",
+    "rollback": "Revert PR; bản vẽ là trang mới trên canvas.",
+    "surfacesUntouched": "App, Admin, web, backend, SQL, Play, RevenueCat."
+  },
+  "canonicalContracts": [
+    "PLAN.md — bảng tiến độ sống",
+    "docs/HANDOFF_CURRENT_STATE.vi.md — quyết định và việc cấm tự làm"
+  ],
+  "allowedDataClasses": [
+    "sanitized_project_context"
+  ],
+  "sourceReview": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "e6e5a520c770743f58143a859f5dd3aa52f772156a37ce947d99f87c6e05436d"
+    },
+    {
+      "path": "docs/AGENT_TASK_ROUTER.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "3b586c71ccbb3a2fc17bde8c9a1f31e10ce6fa702437a00ca9ce2684473a2f9c"
+    },
+    {
+      "path": "docs/PLAN_QC_PROTOCOL.md",
+      "reason": "Đọc để lập hồ sơ cho PR chỉ-tài-liệu.",
+      "sha256": "eded9a547398ff0e0e79c9153942b4bc9d8c6c5c1c91e1fafa1990942cb00db8"
+    },
+    {
+      "path": "apps/mobile/src/features/numerology/NumerologyTime.tsx",
+      "reason": "Đọc cấu trúc tab Nhịp hiện tại để vẽ bản 2.",
+      "sha256": "09f2d672140884043b5ee8d26a8493454fa9dcfeb66233b6db873b28f2a2c128"
+    }
+  ],
+  "skillReview": [
+    {
+      "name": "nilaza-plan-qc",
+      "decision": "verified-current",
+      "evidence": "Quy trình cổng thiết kế trước khi code; gộp vào main cần Owner duyệt."
+    }
+  ],
+  "dependencyReview": {
+    "usesVolatileExternalKnowledge": false,
+    "evidence": "Chỉ tài liệu và bản vẽ."
+  },
+  "externalSourceReview": [],
+  "securityReview": {
+    "authzRls": "Không đổi quyền hay RLS.",
+    "sensitiveData": "Không đọc dữ liệu người dùng.",
+    "secretsLogging": "Không đọc .env hay khóa.",
+    "externalInput": "Không nhận đầu vào ngoài.",
+    "dependencies": "Không thêm gói.",
+    "migrationRelease": "Không migration, không deploy; gộp vào main chỉ deploy lại Admin staging.",
+    "stopCondition": "Dừng nếu cần bí mật, SQL hoặc ghi lên dịch vụ thật.",
+    "unresolvedHighRisks": []
+  },
+  "workingTreeReview": {
+    "note": "Tài liệu thiết kế, PLAN.md, registry và bảng hợp đồng.",
+    "paths": [
+      "PLAN.md",
+      "docs/design/ux-analysis/nhip-v2-2027-01-02.md",
+      "docs/customer-reviews/nhip-v2-2027-01-02.md",
+      "docs/design/ARTIFACT_REGISTRY.json",
+      "docs/design/SCREEN_CONTRACTS.json"
+    ]
+  },
+  "validationCommands": [
+    "npm run validate:governance",
+    "node scripts/feature-preflight.mjs --ci --base origin/main"
+  ],
+  "managerTestPath": "Mở canvas trang nhip-v2-2027-01-02 (link trong registry).",
+  "residualRisk": "Owner đã duyệt bản vẽ 02/01/2027; chữ nháp chưa qua nilaza-content-review; khách là giả định; chưa xem trên máy.",
+  "externalActions": {
+    "databaseWrite": false,
+    "productionRelease": false
+  },
+  "note": null
+}

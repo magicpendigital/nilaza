@@ -688,6 +688,22 @@
       "featurePlans": [
         "docs/feature-plans/astro-card-design-v2-2026-12-30.json"
       ]
+    },
+    {
+      "id": "nhip-v2-2027-01-02",
+      "title": "Bản đồ số · tab «Nhịp» bản 2 và xem cho người khác (duyệt bản vẽ 02/01/2027)",
+      "url": "https://claude.ai/artifact/UyhXpoqEUT3RMFJzgPUJ8y#page-nhip-v2-2027-01-02",
+      "screens": [
+        "Nhịp v2: nhìn nhanh bốn quãng, ghép lúc này, tháng này, năm, lưới 12 tháng, chặng đời (Free và Premium)",
+        "Tháng bị khoá, bản sáng, chữ 150%",
+        "Xem Bản đồ số cho người khác: lối vào, nhập, đang xem, người dưới 18"
+      ],
+      "status": "owner-approved",
+      "approvedOn": "2027-01-02",
+      "approvalNote": "Owner trong phiên 02/01/2027: \"Duyệt vẽ và gộp PR 305\". Áp cho canvas phiên bản 1798892352-02fa, trang nhip-v2-2027-01-02 (gồm chia miễn phí/Premium và giới hạn dưới 18 tuổi). Chữ trong bản vẽ vẫn là nháp. Bản vẽ không vẽ câu hỏi «Khớp / Một phần / Chưa khớp» đang có ở năm và chặng hiện tại: khi code giữ nguyên. Các bảng TG1 cũ giữ nguyên tới khi code và so lại.",
+      "featurePlans": [
+        "docs/feature-plans/nhip-v2-design-2027-01-02.json"
+      ]
     }
   ]
 }
